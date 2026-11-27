@@ -21,17 +21,56 @@
 
 ## Table of Contents
 
-1. [Official Zero-Free-Field Statement (`ClayMillenniumHodgeConjecture`)](#1-official-zero-free-field-statement-claymillenniumhodgeconjecture)
-2. [Formalization Pipeline & Repository Architecture](#2-formalization-pipeline--repository-architecture)
-3. [Formalized Mathematical Milestones & Key Theorems](#3-formalized-mathematical-milestones--key-theorems)
-4. [Technical Reports & Academic Documentation (`reports/`)](#4-technical-reports--academic-documentation-reports)
-5. [Verification, Anti-Vacuity, and Red-Team Audit (`AUDIT_REPORT.md`)](#5-verification-anti-vacuity-and-red-team-audit-audit_reportmd)
-6. [Installation, RAM-Friendly Build, and Audit Commands](#6-installation-ram-friendly-build-and-audit-commands)
-7. [Author, Architecture, Citation & License](#7-author-architecture-citation--license)
+1. [What Is the Hodge Conjecture? (The Clay Millennium Prize Problem)](#1-what-is-the-hodge-conjecture-the-clay-millennium-prize-problem)
+2. [Official Zero-Free-Field Statement (`ClayMillenniumHodgeConjecture`)](#2-official-zero-free-field-statement-claymillenniumhodgeconjecture)
+3. [Formalization Pipeline & Repository Architecture](#3-formalization-pipeline--repository-architecture)
+4. [Formalized Mathematical Milestones & Key Theorems](#4-formalized-mathematical-milestones--key-theorems)
+5. [Technical Reports & Academic Documentation (`reports/`)](#5-technical-reports--academic-documentation-reports)
+6. [Verification, Anti-Vacuity, and Red-Team Audit (`AUDIT_REPORT.md`)](#6-verification-anti-vacuity-and-red-team-audit-audit_reportmd)
+7. [Installation, RAM-Friendly Build, and Audit Commands](#7-installation-ram-friendly-build-and-audit-commands)
+8. [Author, Architecture, Citation & License](#8-author-architecture-citation--license)
 
 ---
 
-## 1. Official Zero-Free-Field Statement (`ClayMillenniumHodgeConjecture`)
+## 1. What Is the Hodge Conjecture? (The Clay Millennium Prize Problem)
+
+<p align="center">
+  <img src="assets/hodge_torus_3d.gif" alt="Animated 3D Complex Torus Visualizing the Hodge Conjecture" width="860" />
+</p>
+
+<p align="center">
+  <em>Animated 3D visualization of a complex torus $X(\mathbb{C})$ with topological basis cycles ($\gamma_1, \gamma_2$), a closed rational $(2,3)$ algebraic cycle $Z \subset X$, and an elliptic harmonic $(p, p)$-form wave.</em><br/>
+  <strong>Interactive 3D Explorer</strong> (drag to rotate, scroll to zoom, adjust $(m, n)$ winding, or toggle the non-projective Kähler $\sqrt{2}$ obstruction): open <a href="docs/hodge_torus_3d.html"><code>docs/hodge_torus_3d.html</code></a> in any modern browser (zero external dependencies).
+</p>
+
+Named by the **Clay Mathematics Institute (2000)** as one of the seven **Millennium Prize Problems** (each carrying a \$1,000,000 prize), the **Hodge Conjecture** (W. V. D. Hodge, 1950; P. Deligne, 2000) sits at the intersection of **algebraic geometry**, **differential topology**, and **complex harmonic analysis**.
+
+### Intuitive Picture: Building Topological Shapes from Polynomials
+
+A **smooth complex projective algebraic variety** $X \subset \mathbb{CP}^N$ is a geometric shape defined as the common zero set of homogeneous polynomial equations with no singular points (no cusps, sharp corners, or self-intersections).
+
+- **The Torus Intuition ($d = 1$):** Even in complex dimension $1$, a smooth cubic polynomial equation in $\mathbb{CP}^2$ (an elliptic curve $E(\mathbb{C}) \cong \mathbb{C}/\Lambda$) is topologically a **2-dimensional torus (donut)**, as illustrated above. Its global topology is captured by its fundamental "holes"—the meridian loop $\gamma_1$ and longitude loop $\gamma_2$—while algebraic subvarieties (and rational-slope curves on higher complex tori / abelian varieties) trace closed rational cycles inside it.
+- **Higher Dimensions ($d \ge 2$):** In higher dimensions, topology tracks multi-dimensional "holes" via rational singular cohomology groups $H^{2p}(X(\mathbb{C}), \mathbb{Q})$. Because $X(\mathbb{C})$ is a compact Kähler manifold, **Hodge's Theorem** decomposes its complexified cohomology into harmonic $(r, s)$-bidegree pieces:
+
+$$H^{2p}(X(\mathbb{C}), \mathbb{C}) = \bigoplus_{r + s = 2p} H^{r, s}(X), \qquad \overline{H^{r, s}(X)} = H^{s, r}(X).$$
+
+- **Algebraic Cycles and Their Shadows:** Every irreducible closed algebraic subvariety $Z \subseteq X$ of complex codimension $p$ (cut out locally by $p$ polynomial equations) determines a cohomology class $[Z] = \mathrm{cl}_p([Z]) \in H^{2p}(X(\mathbb{C}), \mathbb{Q})$. By complex geometry, this class always lands inside the central $(p, p)$-piece $H^{p, p}(X)$. Extending linearly to formal $\mathbb{Q}$-linear combinations of codimension-$p$ subvarieties $Z^p(X)_{\mathbb{Q}}$ produces the **cycle class map**:
+
+$$\mathrm{cl}_p : Z^p(X)_{\mathbb{Q}} \longrightarrow \mathrm{Hdg}^p(X) := H^{2p}(X(\mathbb{C}), \mathbb{Q}) \cap H^{p, p}(X).$$
+
+### The Open Conjecture and Its Sharp Mathematical Boundaries
+
+> **The Hodge Conjecture:** For every smooth complex projective algebraic variety $X$ and every integer $p \ge 0$, the cycle class map $\mathrm{cl}_p : Z^p(X)_{\mathbb{Q}} \to \mathrm{Hdg}^p(X)$ is **surjective**—every rational Hodge class is a rational linear combination of classes of algebraic subvarieties.
+
+Why has this question resisted proof (or disproof) for over 75 years?
+
+1. **Known Low-Dimensional Cases:** The conjecture holds for $p = 0$ and $p = d$ (fundamental and point classes), for $p = 1$ by the **Lefschetz $(1,1)$ Theorem** (1924), and for $p = d - 1$ via Hard Lefschetz—hence for **all smooth projective varieties of dimension $d \le 3$**. The frontier begins at **fourfolds ($d \ge 4$) and intermediate codimension $2 \le p \le d - 2$** (formally proved in `clay_counterexample_must_have_dim_ge_four`).
+2. **Rational Coefficients ($\mathbb{Q}$) Are Essential:** Replacing $\mathbb{Q}$ by $\mathbb{Z}$ makes the statement **false**—both for torsion classes (Atiyah–Hirzebruch, 1962) and non-torsion classes on smooth projective threefolds (Kollár, 1992).
+3. **Projectivity Is Essential:** Dropping projectivity to allow general compact Kähler manifolds makes the statement **false**—on generic non-projective complex tori (analogous to the non-closing irrational $\sqrt{2}$-slope mode in [`docs/hodge_torus_3d.html`](docs/hodge_torus_3d.html)), Hodge classes exist that cannot even be generated by Chern classes of coherent analytic sheaves (Zucker, 1977; Voisin, 2002).
+
+---
+
+## 2. Official Zero-Free-Field Statement (`ClayMillenniumHodgeConjecture`)
 
 The **sole official Millennium Prize target** of this repository is defined in
 [`HodgeConjecture/Statement/ClayHodgeConjecture.lean`](HodgeConjecture/Statement/ClayHodgeConjecture.lean).
@@ -91,7 +130,7 @@ principles:
 
 ---
 
-## 2. Formalization Pipeline & Repository Architecture
+## 3. Formalization Pipeline & Repository Architecture
 
 ### End-to-End Dependency Pipeline
 
@@ -131,12 +170,13 @@ flowchart TD
 | [`HodgeConjecture/Legacy/`](HodgeConjecture/Legacy/) | 1 | 166 | **Quarantined backward-compatibility archive** (`LegacyHodgePackage.lean`). Retains early packaged `SmoothProjectiveHodgePackage` definitions solely for historical reference and transitive compatibility with early research modules; **not** imported by the root `HodgeConjecture.lean`, `Statement/`, or `Tests/`. |
 | Root (`HodgeConjecture.lean`, `Tests.lean`) | 2 | 110 | Public library and test entry points. |
 | [`reports/`](reports/README.md) | 4 MD | — | Long-form academic technical reports, formal-verification audit studies, research program synthesis, and archive for future manuscripts/proof drafts. |
-| [`docs/`](docs/ARCHITECTURE.md) | 2 MD | — | Full module dependency DAG ([`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)) and core bibliography ([`docs/LITERATURE.md`](docs/LITERATURE.md)). |
+| [`docs/`](docs/ARCHITECTURE.md) | 2 MD + 1 HTML | — | Full module dependency DAG ([`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)), core bibliography ([`docs/LITERATURE.md`](docs/LITERATURE.md)), and interactive 3D torus explorer ([`docs/hodge_torus_3d.html`](docs/hodge_torus_3d.html)). |
+| [`assets/`](assets/) | 1 GIF | — | 3D animated complex torus visualization ([`assets/hodge_torus_3d.gif`](assets/hodge_torus_3d.gif)) rendered for README exposition. |
 | **Total Audited Lean Baseline** | **83** | **136,088** | **1,052 `theorem` · 1,624 `lemma` · 1,118 `def`/`abbrev` · 91 `structure`/`class` · 98 `instance` · 1 `inductive` (3,984 decls)** |
 
 ---
 
-## 3. Formalized Mathematical Milestones & Key Theorems
+## 4. Formalized Mathematical Milestones & Key Theorems
 
 | Mathematical Milestone | Key Lean 4 Declarations | Source Module |
 | :--- | :--- | :--- |
@@ -157,7 +197,7 @@ flowchart TD
 
 ---
 
-## 4. Technical Reports & Academic Documentation (`reports/`)
+## 5. Technical Reports & Academic Documentation (`reports/`)
 
 Extended technical reports, verification studies, and future mathematical papers or proof/counterexample drafts are maintained in **[`reports/`](reports/README.md)**:
 
@@ -173,7 +213,7 @@ Additional reference documentation: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.m
 
 ---
 
-## 5. Verification, Anti-Vacuity, and Red-Team Audit (`AUDIT_REPORT.md`)
+## 6. Verification, Anti-Vacuity, and Red-Team Audit (`AUDIT_REPORT.md`)
 
 Full raw source excerpts, build logs, Mathlib integrity checks, and kernel `#print axioms` traces
 are archived verbatim in **[`AUDIT_REPORT.md`](AUDIT_REPORT.md)** and analyzed in
@@ -223,7 +263,7 @@ Summary of verified guarantees across the 83-file baseline:
 
 ---
 
-## 6. Installation, RAM-Friendly Build, and Audit Commands
+## 7. Installation, RAM-Friendly Build, and Audit Commands
 
 ### Prerequisites
 
@@ -281,7 +321,7 @@ git -C .lake/packages/mathlib status --short
 
 ---
 
-## 7. Author, Architecture, Citation & License
+## 8. Author, Architecture, Citation & License
 
 ### Author & Architecture
 

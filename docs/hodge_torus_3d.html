@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hodge Conjecture — Interactive 3D Torus &amp; Cycles Explorer</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --gold: #fbbf24;
+      --rose: #f43f5e;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 30% 20%, #111c36 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(8px);
+    }
+    header h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    header h1 span { color: var(--cyan); }
+    .subtitle {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 0;
+    }
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .stage {
+      position: relative;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+    }
+    .stage:active { cursor: grabbing; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .hud-hint {
+      position: absolute;
+      bottom: 16px;
+      left: 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--panel-border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .hud-formula {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      max-width: 390px;
+      pointer-events: none;
+    }
+    .hud-formula .eq {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.02rem;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+    .hud-formula .cap {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    aside {
+      background: var(--panel);
+      border-left: 1px solid var(--panel-border);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .card h2 {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    button.mode-btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    button.mode-btn:hover { border-color: var(--cyan); }
+    button.mode-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.84rem;
+    }
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px currentColor;
+    }
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+    .slider-row {
+      margin-top: 8px;
+    }
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--rose);
+    }
+    .explain {
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .explain strong { color: #f8fafc; }
+    .diamond {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+    }
+    .diamond .cell {
+      padding: 6px 4px;
+      border-radius: 6px;
+      background: #162033;
+      border: 1px solid #26354f;
+    }
+    .diamond .cell.hodge {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #fda4af;
+      font-weight: 700;
+    }
+    .diamond .cell.trans {
+      background: rgba(167, 139, 250, 0.12);
+      border-color: rgba(167, 139, 250, 0.4);
+      color: #ddd6fe;
+    }
+    .footer-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>The <span>Hodge Conjecture</span> — Interactive 3D Torus &amp; Cycles Explorer</h1>
+      <div class="subtitle">Visualizing topological cycles, harmonic (p, p)-forms, algebraic subvarieties, and the Kähler vs. Projective boundary</div>
+    </div>
+    <span class="badge">ClayMillenniumHodgeConjecture · Lean 4</span>
+  </header>
+
+  <main>
+    <div class="stage" id="stage">
+      <canvas id="canvas"></canvas>
+      <div class="hud-formula">
+        <div class="eq">cl<sub>p</sub> : Z<sup>p</sup>(X)<sub>ℚ</sub> &longrightarrow; H<sup>2p</sup>(X(ℂ), ℚ) &cap; H<sup>p,p</sup>(X)</div>
+        <div class="cap" id="modeCaption">
+          <strong>Projective Algebraic Mode:</strong> Rational-slope (m, n) cycles close cleanly on the complex torus and represent algebraic subvarieties in Hdg<sup>p</sup>(X).
+        </div>
+      </div>
+      <div class="hud-hint">Drag to rotate 3D torus · Scroll to zoom · Double-click to reset view</div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h2>Geometric Scenario</h2>
+        <div class="mode-grid">
+          <button class="mode-btn active" id="btnAlgebraic">Projective Rational Cycle</button>
+          <button class="mode-btn" id="btnKahler">Non-Projective Kähler (√2)</button>
+        </div>
+        <div class="slider-row" id="windingControls">
+          <label><span>Longitude winding m</span><strong id="mVal">2</strong></label>
+          <input type="range" id="sliderM" min="1" max="5" step="1" value="2" />
+          <label style="margin-top:6px;"><span>Meridian winding n</span><strong id="nVal">3</strong></label>
+          <input type="range" id="sliderN" min="1" max="5" step="1" value="3" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3D Layers &amp; Animation</h2>
+        <div class="toggle-row">
+          <span class="toggle-label"><span class="swatch" style="color:#60a5fa;background:#60a5fa"></span>Complex Torus Surface X(ℂ)</span>
+          <input type="checkbox" id="chkSurface" checked />
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label"><span class="swatch" style="color:#38bdf8;background:#38bdf8"></span>Meridian Cycle γ₁ (H₁ basis)</span>
+          <input type="checkbox" id="chkMeridian" checked />
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label"><span class="swatch" style="color:#fbbf24;background:#fbbf24"></span>Longitude Cycle γ₂ (H₁ basis)</span>
+          <input type="checkbox" id="chkLongitude" checked />
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label"><span class="swatch" style="color:#f43f5e;background:#f43f5e"></span>Cycle Class Z / Geodesic</span>
+          <input type="checkbox" id="chkCycle" checked />
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label"><span class="swatch" style="color:#a78bfa;background:#a78bfa"></span>Harmonic (p, p) Standing Wave</span>
+          <input type="checkbox" id="chkHarmonic" checked />
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label"><span class="swatch" style="color:#34d399;background:#34d399"></span>Auto-Rotate 3D Camera</span>
+          <input type="checkbox" id="chkSpin" checked />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Hodge Decomposition of H²(X, ℂ)</h2>
+        <div class="explain">
+          On a smooth complex projective variety (such as our audited Fermat quartic K3 surface
+          <em>S &subset; ℙ³<sub>ℂ</sub></em>), middle cohomology splits into three non-degenerate pieces:
+        </div>
+        <div class="diamond">
+          <div class="cell trans">H<sup>2,0</sup>(S)<br/><small>Holomorphic</small></div>
+          <div class="cell hodge">H<sup>1,1</sup>(S)<br/><small>Hodge (p,p)</small></div>
+          <div class="cell trans">H<sup>0,2</sup>(S)<br/><small>Anti-hol.</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Why This Matters (Clay Millennium Problem)</h2>
+        <div class="explain" id="explainBox">
+          A <strong>smooth complex projective variety</strong> is the solution set of polynomial
+          equations in ℂℙ<sup>N</sup>. In complex dimension 1, an elliptic curve looks topologically
+          like a <strong>torus (donut)</strong> built from two basic loops (<strong>γ₁</strong>,
+          <strong>γ₂</strong>). In higher dimensions (<em>d &ge; 4</em>), the <strong>Hodge Conjecture</strong>
+          asks whether every topological shadow satisfying the rational and (<em>p, p</em>)-harmonic
+          conditions can be assembled as a ℚ-linear combination of genuine polynomial subvarieties.
+        </div>
+      </div>
+
+      <div class="footer-note">
+        Part of the <strong>HodgeConjecture</strong> Lean 4 formalization repository
+        (Ahmet Özer, Apache-2.0). Zero external dependencies — runs locally in any modern browser.
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const stage = document.getElementById("stage");
+
+    let W = 800, H = 600, DPR = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      const r = stage.getBoundingClientRect();
+      W = Math.max(320, r.width);
+      H = Math.max(400, r.height);
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const state = {
+      rotX: 0.58,
+      rotY: -0.45,
+      zoom: 1.0,
+      autoSpin: true,
+      mode: "algebraic",
+      m: 2,
+      n: 3,
+      showSurface: true,
+      showMeridian: true,
+      showLongitude: true,
+      showCycle: true,
+      showHarmonic: true,
+      time: 0
+    };
+
+    // Controls
+    const btnAlg = document.getElementById("btnAlgebraic");
+    const btnKah = document.getElementById("btnKahler");
+    const windingControls = document.getElementById("windingControls");
+    const modeCaption = document.getElementById("modeCaption");
+    const explainBox = document.getElementById("explainBox");
+
+    function setMode(mode) {
+      state.mode = mode;
+      btnAlg.classList.toggle("active", mode === "algebraic");
+      btnKah.classList.toggle("active", mode === "kahler");
+      windingControls.style.opacity = mode === "algebraic" ? "1" : "0.45";
+      if (mode === "algebraic") {
+        modeCaption.innerHTML =
+          "<strong>Projective Rational Mode:</strong> Rational-slope (" + state.m + ", " + state.n +
+          ") cycles close cleanly on the torus, modeling algebraic subvarieties Z &subset; X with cl<sub>p</sub>([Z]) &isin; Hdg<sup>p</sup>(X).";
+        explainBox.innerHTML =
+          "A <strong>smooth complex projective variety</strong> is the zero locus of polynomials in ℂℙ<sup>N</sup>. " +
+          "In complex dimension 1, an elliptic curve is a <strong>torus (donut)</strong> spanned by loops <strong>γ₁</strong> and <strong>γ₂</strong>. " +
+          "In dimensions <em>d &ge; 4</em>, the <strong>Hodge Conjecture</strong> asks whether every rational (<em>p, p</em>)-Hodge class arises from algebraic subvarieties.";
+      } else {
+        modeCaption.innerHTML =
+          "<strong>Non-Projective Kähler Obstruction (slope √2):</strong> Irrational winding never closes into an algebraic subvariety—visually illustrating Voisin's (2002) Kähler counterexample.";
+        explainBox.innerHTML =
+          "<strong>Why Projectivity Is Essential:</strong> On a general non-projective compact Kähler complex torus, " +
+          "Hodge classes exist with <em>no</em> algebraic subvarieties (and not even coherent-sheaf Chern classes) generating them (Zucker 1977; Voisin 2002). " +
+          "That is why our Lean 4 statement strictly enforces <code>IsProjectiveOverSpecC</code>.";
+      }
+    }
+    btnAlg.onclick = () => setMode("algebraic");
+    btnKah.onclick = () => setMode("kahler");
+
+    document.getElementById("sliderM").oninput = (e) => {
+      state.m = +e.target.value;
+      document.getElementById("mVal").textContent = state.m;
+      if (state.mode === "algebraic") setMode("algebraic");
+    };
+    document.getElementById("sliderN").oninput = (e) => {
+      state.n = +e.target.value;
+      document.getElementById("nVal").textContent = state.n;
+      if (state.mode === "algebraic") setMode("algebraic");
+    };
+    document.getElementById("chkSurface").onchange = (e) => state.showSurface = e.target.checked;
+    document.getElementById("chkMeridian").onchange = (e) => state.showMeridian = e.target.checked;
+    document.getElementById("chkLongitude").onchange = (e) => state.showLongitude = e.target.checked;
+    document.getElementById("chkCycle").onchange = (e) => state.showCycle = e.target.checked;
+    document.getElementById("chkHarmonic").onchange = (e) => state.showHarmonic = e.target.checked;
+    document.getElementById("chkSpin").onchange = (e) => state.autoSpin = e.target.checked;
+
+    // Pointer interaction
+    let dragging = false, lastX = 0, lastY = 0;
+    stage.addEventListener("pointerdown", (e) => {
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      state.rotY += (e.clientX - lastX) * 0.008;
+      state.rotX += (e.clientY - lastY) * 0.008;
+      state.rotX = Math.max(-1.45, Math.min(1.45, state.rotX));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    stage.addEventListener("pointerup", () => { dragging = false; });
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      state.zoom = Math.max(0.55, Math.min(1.85, state.zoom * (e.deltaY > 0 ? 0.93 : 1.07)));
+    }, { passive: false });
+    stage.addEventListener("dblclick", () => {
+      state.rotX = 0.58; state.rotY = -0.45; state.zoom = 1.0;
+    });
+
+    // 3D Geometry helpers
+    const R = 1.65, r = 0.66;
+    function torusPoint(u, v, lift = 0) {
+      const rr = r + lift;
+      const cv = Math.cos(v), sv = Math.sin(v);
+      const cu = Math.cos(u), su = Math.sin(u);
+      return [(R + rr * cv) * cu, rr * sv, (R + rr * cv) * su];
+    }
+    function torusNormal(u, v) {
+      const cv = Math.cos(v), sv = Math.sin(v);
+      return [cv * Math.cos(u), sv, cv * Math.sin(u)];
+    }
+    function rot3(p) {
+      const cy = Math.cos(state.rotY), sy = Math.sin(state.rotY);
+      const cx = Math.cos(state.rotX), sx = Math.sin(state.rotX);
+      const x1 = p[0] * cy + p[2] * sy;
+      const z1 = -p[0] * sy + p[2] * cy;
+      const y2 = p[1] * cx - z1 * sx;
+      const z2 = p[1] * sx + z1 * cx;
+      return [x1, y2, z2];
+    }
+    function project(p) {
+      const fov = Math.min(W, H) * 0.85 * state.zoom;
+      const camZ = 6.2;
+      const scale = fov / (camZ - p[2]);
+      return [W * 0.5 + p[0] * scale, H * 0.52 - p[1] * scale, p[2], scale];
+    }
+
+    const lightDir = (() => {
+      const v = [-0.45, 0.72, 0.53];
+      const len = Math.hypot(...v);
+      return v.map(c => c / len);
+    })();
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle background glow
+      const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.52, 20, W * 0.5, H * 0.52, Math.min(W, H) * 0.55);
+      bgGrad.addColorStop(0, "rgba(56, 189, 248, 0.09)");
+      bgGrad.addColorStop(0.55, "rgba(167, 139, 250, 0.04)");
+      bgGrad.addColorStop(1, "rgba(7, 11, 20, 0)");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      const drawList = [];
+
+      // 1. Torus surface quads
+      if (state.showSurface) {
+        const NU = 54, NV = 28;
+        const du = (Math.PI * 2) / NU, dv = (Math.PI * 2) / NV;
+        for (let i = 0; i < NU; i++) {
+          const u0 = i * du, u1 = (i + 1) * du, um = u0 + du * 0.5;
+          for (let j = 0; j < NV; j++) {
+            const v0 = j * dv, v1 = (j + 1) * dv, vm = v0 + dv * 0.5;
+            const p00 = project(rot3(torusPoint(u0, v0)));
+            const p10 = project(rot3(torusPoint(u1, v0)));
+            const p11 = project(rot3(torusPoint(u1, v1)));
+            const p01 = project(rot3(torusPoint(u0, v1)));
+            const zAvg = (p00[2] + p10[2] + p11[2] + p01[2]) * 0.25;
+            const n = rot3(torusNormal(um, vm));
+            // Back-facing normal flip for translucent glass effect
+            const facing = n[2] >= 0 ? 1 : -1;
+            const nx = n[0] * facing, ny = n[1] * facing, nz = n[2] * facing;
+            const diff = Math.max(0, nx * lightDir[0] + ny * lightDir[1] + nz * lightDir[2]);
+            const spec = Math.pow(Math.max(0, (nx * lightDir[0] + ny * lightDir[1] + (nz + 1) * 0.5 * lightDir[2])), 16);
+            const rim = Math.pow(1 - Math.abs(nz), 2.4);
+
+            let hWave = 0;
+            if (state.showHarmonic) {
+              hWave = 0.5 + 0.5 * Math.sin(3 * um - 2 * vm + state.time * 2.4);
+            }
+            const baseR = 26 + diff * 48 + spec * 145 + rim * 38 + hWave * 42;
+            const baseG = 48 + diff * 86 + spec * 165 + rim * 64 + hWave * 22;
+            const baseB = 96 + diff * 135 + spec * 185 + rim * 96 + hWave * 75;
+            const alpha = facing > 0 ? (0.42 + rim * 0.34 + hWave * 0.14) : 0.14;
+
+            drawList.push({
+              z: zAvg,
+              draw: () => {
+                ctx.beginPath();
+                ctx.moveTo(p00[0], p00[1]);
+                ctx.lineTo(p10[0], p10[1]);
+                ctx.lineTo(p11[0], p11[1]);
+                ctx.lineTo(p01[0], p01[1]);
+                ctx.closePath();
+                ctx.fillStyle = `rgba(${Math.min(255, baseR | 0)},${Math.min(255, baseG | 0)},${Math.min(255, baseB | 0)},${alpha.toFixed(3)})`;
+                ctx.fill();
+                if (i % 3 === 0 || j % 2 === 0) {
+                  ctx.strokeStyle = facing > 0 ? "rgba(148, 197, 255, 0.13)" : "rgba(100, 116, 139, 0.05)";
+                  ctx.lineWidth = 0.65;
+                  ctx.stroke();
+                }
+              }
+            });
+          }
+        }
+      }
+
+      // Helper to add a 3D glowing curve broken into depth-sorted segments
+      function addCurve(pts, color, width, glowColor, pulseOffset = 0, showPulse = true) {
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = project(rot3(pts[i]));
+          const b = project(rot3(pts[i + 1]));
+          const z = (a[2] + b[2]) * 0.5;
+          const depthAlpha = Math.max(0.22, Math.min(1, 0.58 + z * 0.22));
+          drawList.push({
+            z: z + 0.06,
+            draw: () => {
+              ctx.save();
+              ctx.lineCap = "round";
+              ctx.globalAlpha = depthAlpha;
+              ctx.strokeStyle = glowColor;
+              ctx.lineWidth = width * 2.5;
+              ctx.beginPath();
+              ctx.moveTo(a[0], a[1]);
+              ctx.lineTo(b[0], b[1]);
+              ctx.stroke();
+
+              ctx.strokeStyle = color;
+              ctx.lineWidth = width;
+              ctx.beginPath();
+              ctx.moveTo(a[0], a[1]);
+              ctx.lineTo(b[0], b[1]);
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+        }
+        if (showPulse && pts.length > 2) {
+          const idx = Math.floor(((state.time * 0.18 + pulseOffset) % 1) * (pts.length - 1));
+          const p = project(rot3(pts[idx]));
+          drawList.push({
+            z: p[2] + 0.12,
+            draw: () => {
+              const rad = Math.max(3.5, 6.5 * (p[3] / 140));
+              const g = ctx.createRadialGradient(p[0], p[1], 0.5, p[0], p[1], rad * 2.8);
+              g.addColorStop(0, "#ffffff");
+              g.addColorStop(0.35, color);
+              g.addColorStop(1, "rgba(0,0,0,0)");
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(p[0], p[1], rad * 2.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+        }
+      }
+
+      // 2. Meridian cycle γ₁ (u = const)
+      if (state.showMeridian) {
+        const pts = [];
+        const steps = 96;
+        for (let i = 0; i <= steps; i++) {
+          const v = (i / steps) * Math.PI * 2;
+          pts.push(torusPoint(0.25, v, 0.025));
+        }
+        addCurve(pts, "#38bdf8", 3.0, "rgba(56, 189, 248, 0.28)", 0.1);
+      }
+
+      // 3. Longitude cycle γ₂ (v = 0 outer equator)
+      if (state.showLongitude) {
+        const pts = [];
+        const steps = 120;
+        for (let i = 0; i <= steps; i++) {
+          const u = (i / steps) * Math.PI * 2;
+          pts.push(torusPoint(u, 0.0, 0.025));
+        }
+        addCurve(pts, "#fbbf24", 3.0, "rgba(251, 191, 36, 0.26)", 0.55);
+      }
+
+      // 4. Algebraic rational (m, n) cycle OR non-projective irrational Kähler curve
+      if (state.showCycle) {
+        const pts = [];
+        if (state.mode === "algebraic") {
+          const steps = 240;
+          for (let i = 0; i <= steps; i++) {
+            const t = (i / steps) * Math.PI * 2;
+            pts.push(torusPoint(state.m * t, state.n * t, 0.04));
+          }
+          addCurve(pts, "#fb7185", 3.2, "rgba(244, 63, 94, 0.32)", 0.35);
+        } else {
+          // Irrational slope √2: dense non-closing orbit
+          const steps = 420;
+          const turns = 6.5;
+          const slope = Math.SQRT2;
+          for (let i = 0; i <= steps; i++) {
+            const t = (i / steps) * Math.PI * 2 * turns;
+            pts.push(torusPoint(t, slope * t, 0.04));
+          }
+          addCurve(pts, "#c084fc", 2.3, "rgba(192, 132, 252, 0.24)", 0.0);
+        }
+      }
+
+      // Painter's algorithm sort (back to front)
+      drawList.sort((a, b) => a.z - b.z);
+      for (const item of drawList) item.draw();
+
+      if (state.autoSpin && !dragging) {
+        state.rotY += 0.007;
+      }
+      state.time += 0.016;
+      requestAnimationFrame(drawFrame);
+    }
+
+    requestAnimationFrame(drawFrame);
+  </script>
+</body>
+</html>
