@@ -1,0 +1,1172 @@
+/-
+Copyright (c) 2026 HodgeConjecture Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: HodgeConjecture Project
+-/
+module
+
+public import HodgeConjecture
+
+/-!
+# Birim ve Tutarlılık Testleri (`Tests.SanityTests`)
+
+Bu dosya, Faz 0 ve Faz 1 kapsamında kurduğumuz Hodge yapısı, polarizasyon/yarı-basitlik,
+lineer Kähler / `𝔰𝔩₂` ve Weil tipi Abelian fourfold tanımlarının somut örnekler üzerinde
+doğru çalıştığını makine-denetimli olarak test eder.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+namespace HodgeConjecture.Tests
+
+open HodgeConjecture HodgeConjecture.ComplexGeometry HodgeConjecture.Cohomology
+open HodgeConjecture.Cycles HodgeConjecture.Statement HodgeConjecture.Research
+
+-- === TEST 1: Tate Hodge Yapısı ℚ(-p) ve Hodge Sınıfları ===
+
+/-- `ℚ(-1)` Tate Hodge yapısında `1` elemanı gerçekten bir `(1, 1)` Hodge sınıfıdır. -/
+example : tateUnit 1 ∈ (tateHodgeStructure 1).hodgeClasses :=
+  tateUnit_mem_hodgeClasses 1
+
+/-- Her `v ∈ Hdg^p(V)` sınıfı için bir Tate morfizması `ℚ(-p) → V` vardır. -/
+example {p : ℤ} (V : PureHodgeStructure (2 * p)) (v : V.carrier) (hv : v ∈ V.hodgeClasses) :
+    ∃ f : HodgeMorphism (tateHodgeStructure p) V, f.toLinearMap (tateUnit p) = v :=
+  (mem_hodgeClasses_iff_exists_tateMorphism V v).mp hv
+
+-- === TEST 2: Hodge Filtrasyonu Monotonluğu ve Kompleks Eşlenik ===
+
+/-- Hodge filtrasyonu azalandır: `p₁ ≤ p₂ → F^{p₂} ≤ F^{p₁}`. -/
+example {k : ℤ} (V : PureHodgeStructure k) :
+    V.hodgeFiltration 2 ≤ V.hodgeFiltration 1 :=
+  V.hodgeFiltration_antitone (by decide : (1 : ℤ) ≤ 2)
+
+/-- Kompleksleştirme üzerindeki eşlenik iki kez uygulandığında kimliktir. -/
+example (x : Complexification ℚ) :
+    complexificationConj ℚ (complexificationConj ℚ x) = x :=
+  complexificationConj_involutive x
+
+-- === TEST 3: ℝ² Üzerinde J(x,y) = (-y,x) ve V_ℂ = V^{1,0} ⊕ V^{0,1} Ayrışması ===
+
+/-- `ℝ × ℝ` üzerinde 90° döndürme `J(x, y) = (-y, x)` bir `AlmostComplexStructure` örneğidir. -/
+def standardR2AlmostComplex : AlmostComplexStructure (ℝ × ℝ) where
+  J :=
+    { toFun := fun p ↦ (-p.2, p.1)
+      map_add' := fun a b ↦ by
+        ext
+        · exact neg_add a.2 b.2
+        · rfl
+      map_smul' := fun r a ↦ by
+        ext <;> simp }
+  J_sq := by
+    ext <;> simp
+
+/-- `ℝ²` kompleksleştirmesi `V^{1,0} ⊕ V^{0,1}` olarak doğrudan toplama ayrılır. -/
+example : IsCompl standardR2AlmostComplex.V10 standardR2AlmostComplex.V01 :=
+  standardR2AlmostComplex.isCompl_V10_V01
+
+-- === TEST 4: Boyut n = 1 Lefschetz 𝔰𝔩₂ Üçlüsü ve Hard Lefschetz Testi ===
+
+/-- `stdDim1Lefschetz` somut örneği Mathlib'in `IsSl2Triple` yapısını sağlar. -/
+example :
+    @IsSl2Triple (Module.End ℂ Dim1Exterior) LieRing.ofAssociativeRing
+      stdDim1Lefschetz.H stdDim1Lefschetz.Λ stdDim1Lefschetz.L :=
+  stdDim1Lefschetz.isSl2Triple
+
+/-- Boyut `1`'de `x = (1, 0, 0) ∈ P^0` ilkel sınıfı için `L¹ x ≠ 0` ve `L² x = 0`. -/
+example :
+    (stdDim1Lefschetz.L ^ 1) ((1, (0, 0), 0) : Dim1Exterior) ≠ 0 := by
+  refine stdDim1Lefschetz.hardLefschetz_primitive_ne_zero (k := 0) (by decide) ?_ ?_ (by decide)
+  · refine ⟨?_, ⟨rfl, rfl⟩⟩
+    change stdDim1Lefschetz.Λ (1, (0, 0), 0) = 0
+    ext <;> simp [stdDim1Lefschetz]
+  · intro h
+    have hf := congrArg Prod.fst h
+    simp at hf
+
+example :
+    (stdDim1Lefschetz.L ^ 2) ((1, (0, 0), 0) : Dim1Exterior) = 0 := by
+  refine stdDim1Lefschetz.hardLefschetz_primitive_vanish (k := 0) (by decide) ?_
+  refine ⟨?_, ⟨rfl, rfl⟩⟩
+  change stdDim1Lefschetz.Λ (1, (0, 0), 0) = 0
+  ext <;> simp [stdDim1Lefschetz]
+
+-- === TEST 5: Polarize Hodge Yapılarında Yarı-Basitlik Testi ===
+
+/-- Her polarize Hodge yapısında her Hodge alt-yapısının Hodge-uyumlu tümleyeni vardır. -/
+example {k : ℤ} (V : PolarizedHodgeStructure k) (W : HodgeSubstructure V.toPureHodgeStructure) :
+    ∃ W' : HodgeSubstructure V.toPureHodgeStructure, IsCompl W.toSubmodule W'.toSubmodule :=
+  V.exists_hodge_complement W
+
+-- === TEST 6: Weil Tipi Abelian Fourfold ve Weil Sınıfları Bidegree (2, 2) Testi ===
+
+/-- İmza `(2, 2)` Weil tipi Abelian fourfold üzerinde tüm Weil sınıfları `H^{2,2}` içindedir. -/
+example (W : WeilTypeAbelianFourfold) :
+    W.weilPlusSpace ⊔ W.weilMinusSpace ≤ W.exteriorH22 :=
+  W.weilSpace_le_exteriorH22
+
+-- === TEST 7: Eşboyut-1 Döngüler ve Sıfır Hodge Uzayı Testi ===
+
+/-- `p = 1` eşboyutlu döngü tanımı, Mathlib'in `IsWeilDivisor` tanımıyla birebir aynıdır. -/
+example {X : AlgebraicGeometry.Scheme} (c : AlgebraicGeometry.AlgebraicCycle X ℚ) :
+    IsCodimCycle 1 c ↔ AlgebraicGeometry.AlgebraicCycle.IsWeilDivisor c :=
+  isCodimCycle_one_iff_isWeilDivisor
+
+/-- Resmi sıfır-serbest-alanlı `ClayHodgeConjecture`: `Hdg^p(X) = ⊥` olduğunda o eşboyutta
+otomatik sağlanır. -/
+example {X : AlgebraicGeometry.Scheme.{0}} (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
+    [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
+    (h : (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+      (toSpecC := toSpecC) p).hodgeClasses = ⊥) :
+    SatisfiesClayHodgeConjectureAt d toSpecC p :=
+  satisfiesClayHodgeConjectureAt_of_hodgeClasses_eq_bot d toSpecC p h
+
+-- === TEST 8: Faz 2 — Kollár Tam Sayı vs Rasyonel ve Q⁸ Modeli ===
+
+/-- `m = 3` için tam sayı Hodge başarısız, rasyonel Hodge başarılıdır. -/
+example : ¬ Function.Surjective (kollarDivisibilityWitness 3).clZ :=
+  kollarDivisibility_fails_integral (by decide)
+
+example : Function.Surjective (kollarDivisibilityWitness 3).clQ :=
+  kollarDivisibility_holds_rational (by decide)
+
+/-- Somut `Q8` modelinin boyutu 8, `J_K² = -1` ve Riemann formu dejenere değildir. -/
+example : Module.finrank ℚ Q8 = 8 := finrank_Q8
+example : q8ImagQuadOp ^ 2 = -(1 : Module.End ℚ Q8) := q8ImagQuadOp_sq
+example : q8RiemannForm.Nondegenerate := q8RiemannForm_nondegenerate
+
+-- === TEST 9: Faz 3 — K3 Basitlik, Keyfi Diskriminant Q¹² Sixfold ve Yarı-Düzenlilik ===
+
+/-- Keyfi diskriminant `d = 7` için 12-boyutlu `Q12` modeli `J_K² = -7 · id` sağlar. -/
+example : Module.finrank ℚ Q12 = 12 := finrank_Q12
+example : (q12ImagQuadOp 7) ^ 2 = (-7 : ℚ) • (1 : Module.End ℚ Q12) := q12ImagQuadOp_sq 7
+example : q12RiemannForm.Nondegenerate := q12RiemannForm_nondegenerate
+
+/-- K3 aşkın kafesi `T(S)_ℚ` basittir: hiçbir öz sıfırdan farklı Hodge alt-yapısı yoktur. -/
+example (S : K3SurfaceHodgeData) (W : HodgeSubstructure S.H2.toPureHodgeStructure)
+    (hWT : W.toSubmodule ≤ S.transcendental.toSubmodule) :
+    W.toSubmodule = ⊥ ∨ W.toSubmodule = S.transcendental.toSubmodule :=
+  S.transcendental_simple W hWT
+
+/-- Yarı-düzenlilik haritası birebir ise yatay deformasyon engeli sıfırdır. -/
+example (S : SemiRegularityPackage) (hSR : Function.Injective S.semiRegularityMap)
+    (obs : S.ObsSpace) (hH : S.semiRegularityMap obs = 0) : obs = 0 :=
+  obstruction_vanishes_of_semiRegular S hSR hH
+
+-- === TEST 10: Faz 4 — 3 Bağımsız Kol (Direkt Toplam, K3 Bölüm Cebiri, Kusur Modülü) ===
+
+/-- Direkt toplam `ℚ(-1) ⊕ ℚ(-1)` üzerinde `(1, 1)` bir Hodge sınıfıdır. -/
+example :
+    ((tateUnit 1, tateUnit 1) : ((tateHodgeStructure 1).directSum (tateHodgeStructure 1)).carrier) ∈
+      ((tateHodgeStructure 1).directSum (tateHodgeStructure 1)).hodgeClasses :=
+  (mem_hodgeClasses_directSum_iff _ _ _ _).mpr
+    ⟨tateUnit_mem_hodgeClasses 1, tateUnit_mem_hodgeClasses 1⟩
+
+/-- Basit Hodge yapısında her sıfırdan farklı Hodge endomorfizması tersinirdir. -/
+example {k : ℤ} {V : PureHodgeStructure k} (hV : PureHodgeStructure.IsSimple V)
+    (φ : HodgeEndSubalgebra V) (hφ : φ ≠ 0) :
+    ∃ ψ : HodgeEndSubalgebra V, φ * ψ = 1 ∧ ψ * φ = 1 :=
+  exists_hodgeEnd_inv_of_ne_zero hV φ hφ
+
+-- === TEST 11: Faz 5 — Rosati/Cayley CM–RM & Dört-Kare Kaldırma ===
+
+/-- Pozitif rasyonel `7/3` dört rasyonel karenin toplamıdır (Lagrange). -/
+example : ∃ r₁ r₂ r₃ r₄ : ℚ, r₁ ^ 2 + r₂ ^ 2 + r₃ ^ 2 + r₄ ^ 2 = (7 : ℚ) / 3 :=
+  rat_sum_four_squares (by norm_num)
+
+/-- Asal boyutlu basit Hodge yapısında 2-boyutlu alt-cebir tüm `End_HS(V)` cebirine çöker. -/
+example {k : ℤ} {V : PureHodgeStructure k} [Module.Finite ℚ V.carrier]
+    (hV : PureHodgeStructure.IsSimple V)
+    (hprime : Nat.Prime (Module.finrank ℚ (HodgeEndSubalgebra V)))
+    (A : Subalgebra ℚ (HodgeEndSubalgebra V)) (hge2 : 2 ≤ Module.finrank ℚ A) :
+    A = ⊤ :=
+  endSubalgebra_eq_top_of_prime_dim hV hprime A hge2
+
+-- === TEST 12: Faz 6 — Evrensel İkileme, Kuga–Satake Clifford & Voisin Köşegen Ayrışması ===
+
+/-- Herhangi bir sonlu boyutlu polarize Hodge yapısında `1 + φ† * φ` tersinirdir. -/
+example {k : ℤ} (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHodgeStructure.carrier]
+    (φ : HodgeEndSubalgebra V.toPureHodgeStructure) :
+    ∃ ψ : HodgeEndSubalgebra V.toPureHodgeStructure,
+      (1 + rosatiAdjoint V φ * φ) * ψ = 1 ∧ ψ * (1 + rosatiAdjoint V φ * φ) = 1 :=
+  rosati_one_add_mul_self_exists_inv V φ
+
+/-- Herhangi bir Hodge endomorfizması `V ⊕ V` Clifford cebiri otomorfizmasına taşınır. -/
+example {k : ℤ} (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHodgeStructure.carrier]
+    (φ : HodgeEndSubalgebra V.toPureHodgeStructure) :
+    ∃ (U : HodgeEndSubalgebra (polarizedDirectSum V V).toPureHodgeStructure)
+      (Ψ : PolarizedClifford (polarizedDirectSum V V) ≃ₐ[ℚ]
+        PolarizedClifford (polarizedDirectSum V V)),
+      IsHodgeIsometry (V := polarizedDirectSum V V) (W := polarizedDirectSum V V)
+        (hodgeEndToMorphism U) ∧
+      (1 + U) * (1 + skewDouble V φ) =
+        (2 : ℚ) • (1 : HodgeEndSubalgebra (polarizedDirectSum V V).toPureHodgeStructure) ∧
+      ∀ x : (polarizedDirectSum V V).toPureHodgeStructure.carrier,
+        Ψ (CliffordAlgebra.ι (polarizedQuadraticForm (polarizedDirectSum V V)) x) =
+          CliffordAlgebra.ι (polarizedQuadraticForm (polarizedDirectSum V V)) (U.val x) :=
+  hodgeEnd_lifts_to_doubled_clifford_aut V φ
+
+-- === TEST 13: Faz 7 — Kuga–Satake J_KS² = -1, Beşinci Derece IVHS & SO_HS det = 1 ===
+
+/-- Kuga–Satake 2-düzleminin `J_KS` bivektörü `J_KS² = -1` denklemini sağlar. -/
+example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
+    kugaSatakeBivector P * kugaSatakeBivector P = -1 :=
+  kugaSatakeBivector_sq P
+
+/-- Beşinci derece (`d = 5`) 4-katlı IVHS modelinde hiçbir sıfırdan farklı ilkel `(2,2)` sınıfı
+yatay değildir. -/
+example :
+    quinticIVHSTestbed.flatPrimitive = ⊥ ∧
+      ∀ α : quinticIVHSTestbed.P22, α ≠ 0 → quinticIVHSTestbed.hodgeLocusTangent α < ⊤ :=
+  quinticIVHSTestbed_rigid
+
+/-- Evrensel ikileme Cayley izometrisi `SO_HS(V ⊕ V)` içindedir (`det = 1`). -/
+example {k : ℤ} (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHodgeStructure.carrier]
+    (φ : HodgeEndSubalgebra V.toPureHodgeStructure) :
+    ∃ U, IsHodgeIsometry (V := polarizedDirectSum V V) (W := polarizedDirectSum V V)
+      (hodgeEndToMorphism U) ∧
+      LinearMap.det U.val = 1 ∧
+      (1 + U) * (1 + skewDouble V φ) =
+        (2 : ℚ) • (1 : HodgeEndSubalgebra (polarizedDirectSum V V).toPureHodgeStructure) :=
+  universal_doubling_special_orthogonal_lift V φ
+
+-- === TEST 14: Faz 8 — Cartan–Dieudonné Spin, Hodge Loci Eşboyutu & İkilenmiş J_+ Teoremi ===
+
+/-- Cartan–Dieudonné Clifford yansıması: `-ι(v) * ι(x) * (Q(v,v)⁻¹ • ι(v)) = ι(ρ_v(x))`. -/
+example {m : ℤ} (V : PolarizedHodgeStructure (2 * m))
+    {v : V.toPureHodgeStructure.carrier} (hv : V.polarization.form v v ≠ 0)
+    (x : V.toPureHodgeStructure.carrier) :
+    -(CliffordAlgebra.ι (polarizedQuadraticForm V) v *
+        CliffordAlgebra.ι (polarizedQuadraticForm V) x *
+        ((V.polarization.form v v)⁻¹ • CliffordAlgebra.ι (polarizedQuadraticForm V) v)) =
+      CliffordAlgebra.ι (polarizedQuadraticForm V) (householderReflection V v x) :=
+  clifford_twisted_conj_eq_reflection V hv x
+
+/-- Kübik 4-katlı Hassett bölen teoremi: `dim P^{1,3} = 1` ise her ilkel sınıf için
+`codim T_α ≤ 1`. -/
+example (I : FourfoldIVHSPackage) [Module.Finite ℂ I.P13]
+    (h13 : Module.finrank ℂ I.P13 = 1) (α : I.P22) :
+    Module.finrank ℂ (I.TDef ⧸ I.hodgeLocusTangent α) ≤ 1 :=
+  cubic_hodgeLocus_codim_le_one I h13 α
+
+/-- İkilenmiş Kuga–Satake idempotenti `P_+` ve karmaşık yapısı `J_+`:
+`P_+² = P_+` ve `J_+² = -P_+`. -/
+example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
+    doubledIdempotent P * doubledIdempotent P = doubledIdempotent P ∧
+      doubledJPlus P * doubledJPlus P = -(doubledIdempotent P) :=
+  ⟨doubledIdempotent_sq P, doubledJPlus_sq P⟩
+
+-- === TEST 15: Faz 9 — Cayley–Spin Emilimi, Gerçel RM Özdeğerleri & Kübik–Beşli Eşboyut Farkı ===
+
+/-- Doğrusal çapraz-bivektör `K = q₂ B₁ + q₁ B₂`, `J_+` ve `P_+` elemanlarını iki taraftan
+yok eder. -/
+example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
+    doubledK P * doubledJPlus P = 0 ∧
+    doubledJPlus P * doubledK P = 0 ∧
+    doubledK P * doubledIdempotent P = 0 ∧
+    doubledIdempotent P * doubledK P = 0 :=
+  doubledK_annihilates_JPlus_and_idempotent P
+
+/-- İkilenmiş Kuga–Satake toplananı `ℝ ⊗ M_+`, `J_+` altında `V^{1,0} ⊕ V^{0,1}` olarak ayrışır. -/
+example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
+    IsCompl (doubledSummandAlmostComplex P).V10 (doubledSummandAlmostComplex P).V01 :=
+  doubledSummand_isCompl_V10_V01 P
+
+/-- Kübik 4-katlıda eşboyut `≤ 1` iken beşinci derece 4-katlıda eşboyut `= 2 > 1` olan sınıf
+vardır. -/
+example :
+    Module.finrank ℂ
+      (cubicIVHSTestbed.TDef ⧸ cubicIVHSTestbed.hodgeLocusTangent (1 : ℂ)) = 1 ∧
+    Module.finrank ℂ
+      (quinticIVHSTestbed.TDef ⧸
+        quinticIVHSTestbed.hodgeLocusTangent ((1 : ℂ), (1 : ℂ))) = 2 :=
+  ⟨cubicIVHSTestbed_unit_codim_eq_one, quinticIVHSTestbed_diag_codim_eq_two⟩
+
+-- === TEST 16: Faz 10 — Kiral Kuga–Satake İkiliği, Spin Çarpanları & Kübik–Beşli Yalıtım ===
+
+/-- `Cl⁺(V ⊕ V)` kiral toplananların direkt toplamıdır: `Cl⁺(V ⊕ V) = M_+ ⊕ M_-`. -/
+example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
+    IsCompl (doubledKugaSatakeSummand P) (doubledMinusSummand P) :=
+  isCompl_doubledChiralSummands P
+
+/-- Cayley–Spin rotoru `J_+` ile değişirken `J_-` üzerinde `Σ(μ)` ile `Σ̄(μ)`'yü
+eşlenik-örgüleyerek çevirir. -/
+example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) (μ : ℚ) :
+    cayleySpinRotor P μ * doubledJPlus P = doubledJPlus P * cayleySpinRotor P μ ∧
+      cayleySpinRotor P μ * doubledJMinus P = doubledJMinus P * cayleySpinRotorConj P μ :=
+  ⟨(cayleySpinRotor_chiral_dichotomy P μ).1, (cayleySpinRotor_chiral_dichotomy P μ).2.2.2.1⟩
+
+/-- Kübik 4-katlıda hiçbir ilkel sınıf yalıtılmış değildir (`T_α ≠ ⊥`); beşlide
+`T_{(1,1)} = ⊥` olur. -/
+example (α : cubicIVHSTestbed.P22) :
+    cubicIVHSTestbed.hodgeLocusTangent α ≠ ⊥ ∧
+      quinticIVHSTestbed.hodgeLocusTangent ((1 : ℂ), (1 : ℂ)) = ⊥ :=
+  ⟨(cubicIVHSTestbed_tangent_ne_bot α).2, quinticIVHSTestbed_diag_tangent_eq_bot⟩
+
+-- === TEST 17: Faz 11 — de Rham–Dolbeault–Kähler Δ_d = 2 Δ_{∂̄}, Chow–GAGA & ℍ_- Kuaterniyon ===
+
+/-- Kähler manifold paketinde de Rham harmonik formlar ile Dolbeault harmonik formlar çakışır:
+`ker Δ_d = ker Δ_{∂̄}`. -/
+example (K : KahlerLaplacianPackage) :
+    LinearMap.ker K.laplacianDeRham = LinearMap.ker K.laplacianDbar :=
+  (kahler_harmonic_deRham_eq_dolbeault K).1
+
+/-- Eksi-kiral toplananda `(J_-, K_-, IJ_-)` üçlüsü Hamilton kuaterniyon ilişkilerini sağlar. -/
+example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
+    doubledJMinus P * doubledJMinus P = -(doubledMinusIdempotent P) ∧
+    doubledKMinus P * doubledKMinus P = -(doubledMinusIdempotent P) ∧
+    doubledJMinus P * doubledKMinus P = -(doubledKMinus P * doubledJMinus P) ∧
+    doubledIJMinus P * doubledIJMinus P = -(doubledMinusIdempotent P) :=
+  minusChirality_quaternion_relations P
+
+/-- 4-düzlem Cayley–Spin rotoru `Σ(μ)` tüm `Cl⁺(V ⊕ V)` üzerinde `Σ(μ)⁻¹` ile
+iki yönlü tersinirdir. -/
+example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) (μ : ℚ) :
+    cayleySpinRotor P μ * cayleySpinRotorInv P μ = 1 ∧
+      cayleySpinRotorInv P μ * cayleySpinRotor P μ = 1 :=
+  ⟨(cayleySpinRotor_mul_conj_and_inv P μ).2.2.1, (cayleySpinRotor_mul_conj_and_inv P μ).2.2.2⟩
+
+-- === TEST 18: Faz 12 — Weil 6-Katlı Simplektik Cayley İzometrisi, Tek Tanık GAGA & Frölicher ===
+
+/-- Keyfi diskriminant `d = 7` için bile `U_K(7)` operatörü `Q12` üzerinde tam simplektik
+Riemann izometrisidir (`E(U_K(7) u, U_K(7) v) = E(u, v)`). -/
+example (u v : Q12) :
+    q12RiemannForm (q12CayleySymplecticOp 7 u) (q12CayleySymplecticOp 7 v) =
+      q12RiemannForm u v :=
+  q12CayleySymplecticOp_preserves_riemannForm (by norm_num) u v
+
+/-- İki-dereceli Kähler harmonik paketinde her de Rham harmonik formun `(p, q)` bileşeni hem
+Dolbeault hem de Rham harmoniktir. -/
+example (B : BigradedKahlerHarmonicPackage) (p q : ℕ) {ω : B.Forms}
+    (hω : ω ∈ LinearMap.ker B.laplacianDeRham) :
+    B.bidegreeProj p q ω ∈ LinearMap.ker B.laplacianDbar ∧
+      B.bidegreeProj p q ω ∈ LinearMap.ker B.laplacianDeRham :=
+  ⟨(frolicher_harmonic_bidegree_proj_mem B p q hω).1,
+   (frolicher_harmonic_bidegree_proj_mem B p q hω).2.2⟩
+
+/-- Poincaré–Lelong akım paketinde kalibre edilmiş her `(p, p)`-akımının kohomoloji sınıfı
+Chow–GAGA üzerinden otomatik cebirseldir. -/
+example {X : SmoothProjectiveHodgePackage} {p : ℕ}
+    (P : PoincareLelongPackage X p) (T : P.Currents) :
+    P.currentClass T ∈ X.algebraicClasses p :=
+  algebraic_of_poincareLelong_current P T
+
+-- === TEST 19: Faz 13 — 4-Düzlem Cayley–Spin Rotasyonu, Eşdeğerli 4-Katlı IVHS & 6-Katlı ===
+
+/-- `Cl(V ⊕ V)` içinde 4-düzlem Cayley–Spin rotoru `Σ(μ)` ile iç konjugasyon `ι(e₁, 0)` taban
+vektörünü rasyonel Cayley rotasyonu `((1 - μ²)/(1 + μ²)) • ι(e₁, 0) + (2μ/(1 + μ²)) • ι(0, e₁)`
+görüntüsüne götürür. -/
+example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) (μ : ℚ) :
+    let W := polarizedDirectSum V V
+    let a₁ := CliffordAlgebra.ι (polarizedQuadraticForm W)
+      ((P.e₁, 0) : W.toPureHodgeStructure.carrier)
+    let b₁ := CliffordAlgebra.ι (polarizedQuadraticForm W)
+      ((0, P.e₁) : W.toPureHodgeStructure.carrier)
+    (cayleySpinRotor P μ).val * a₁ * (cayleySpinRotorInv P μ).val =
+      ((1 - μ ^ 2) / (1 + μ ^ 2)) • a₁ + ((2 * μ) / (1 + μ ^ 2)) • b₁ :=
+  (cayleySpinRotor_fourPlane_vector_rotation P μ).1
+
+/-- Beşinci derece (`d = 5`) 4-katlı `quinticIVHSTestbed` içinde köşegen sınıf `(1, 1)` tamamen
+yalıtılmışken (`T_{(1,1)} = ⊥`), yansıma-değişmez sınıf `(1, 0)` simetri-korumalı pozitif boyutlu
+Hodge lokusuna sahiptir (`T_{(1,0)} ≠ ⊥`). -/
+example :
+    quinticIVHSTestbed.hodgeLocusTangent ((1 : ℂ), (1 : ℂ)) = ⊥ ∧
+      quinticIVHSTestbed.hodgeLocusTangent ((1 : ℂ), (0 : ℂ)) ≠ ⊥ :=
+  ⟨quinticIVHSTestbed_reflection_dichotomy.1, quinticIVHSTestbed_reflection_dichotomy.2.2.2.2⟩
+
+-- === TEST 20: Faz 14 — Adım 1 & Adım 2 Mimari Temizliği (singularHomologyFunctor & degree) ===
+
+/-- Her `X : SmoothProjectiveHodgePackage` için `(X.cohomology p).carrier` tanım gereği (`rfl`)
+Mathlib'in `singularHomologyFunctor` yapısından inşa edilen
+`RationalSingularCohomology X.analyticSpace (2 * p)` uzayıdır. -/
+example (X : SmoothProjectiveHodgePackage) (p : ℕ) :
+    (X.cohomology p).carrier = RationalSingularCohomology X.analyticSpace (2 * p) :=
+  rfl
+
+/-- Derece kalibrasyonu (`AlgebraicCycle.degree X.toSpecC`) sayesinde hiçbir
+`X : SmoothProjectiveHodgePackage` için en üst eşboyut döngü sınıfı dönüşümü `0` olamaz. -/
+example (X : SmoothProjectiveHodgePackage) :
+    X.cycleClassMap X.dim ≠ 0 :=
+  X.cycleClassMap_dim_ne_zero
+
+/-- `Spec ℂ` üzerinde temel 0-döngü `1 · [pt]` Mathlib'in `AlgebraicCycle.degree (𝟙 SpecComplex)`
+dönüşümü altında `1` derecesine sahiptir ve sıfır-serbest-alanlı resmi Clay Hodge Varsayımı tüm
+eşboyutlarda koşulsuz sağlanır. -/
+example :
+    AlgebraicGeometry.AlgebraicCycle.degree
+      (CategoryTheory.CategoryStruct.id SpecComplex.{0})
+      specComplexUnitCycle.{0}.val = 1 ∧
+    SatisfiesClayHodgeConjecture (d := 0) (CategoryTheory.CategoryStruct.id SpecComplex.{0}) :=
+  ⟨specComplexUnitCycle_degree, satisfiesClayHodgeConjecture_specComplex.{0}⟩
+
+-- === TEST 21: Faz 15 — ℂ-Noktalarından Türetilmiş analyticSpace & Ara Eşboyut Kalibrasyonu ===
+
+/-- Her `X : SmoothProjectiveHodgePackage` için `(X.analyticSpace : Type 0)` serbest bir uzay değil,
+tanım gereği (`rfl`) şemanın `SpecComplex ⟶ X.scheme` kesitlerinden oluşan `ComplexPoints X.toSpecC`
+tipidir; ayrıca her `x : ComplexPoints X.toSpecC` noktasının `Spec ℂ` üzerindeki kalıntı alanı
+derecesi `1`'dir ve `q · [x.toSchemePoint]` döngüsünün `AlgebraicCycle.degree` değeri `q`'dur. -/
+example (X : SmoothProjectiveHodgePackage.{0}) (x : ComplexPoints X.toSpecC) (q : ℚ) :
+    (X.analyticSpace : Type 0) =
+      { x : Quiver.Hom SpecComplex.{0} X.scheme //
+        CategoryTheory.CategoryStruct.comp x X.toSpecC =
+          CategoryTheory.CategoryStruct.id SpecComplex.{0} } ∧
+    X.toSpecC.residueDegree x.toSchemePoint = 1 ∧
+    AlgebraicGeometry.AlgebraicCycle.degree X.toSpecC (x.pointCycle q) = q :=
+  ⟨rfl, x.residueDegree_toSchemePoint, x.degree_pointCycle q⟩
+
+/-- Adım-adım hiperdüzlem kesişimi (`hyperplaneIntersectStep`, `lefschetzStep`) ve derece
+kalibrasyonu sayesinde tüm `p ≤ X.dim` eşboyutlarında `X.cycleClassMap p ≠ 0`,
+`X.algebraicClasses p ≠ ⊥`, `(X.cohomology p).hodgeClasses ≠ ⊥` ve tüm `p < X.dim` için
+`X.hyperplaneIntersectStep p ≠ 0`, `X.lefschetzStep p ≠ 0` sağlanır. -/
+example (X : SmoothProjectiveHodgePackage.{0}) {p : ℕ} (hp : p < X.dim) :
+    X.cycleClassMap p ≠ 0 ∧
+      X.algebraicClasses p ≠ ⊥ ∧
+      (X.cohomology p).hodgeClasses ≠ ⊥ ∧
+      X.hyperplaneIntersectStep p ≠ 0 ∧
+      X.lefschetzStep p ≠ 0 :=
+  ⟨X.cycleClassMap_ne_zero_of_le_dim (Nat.le_of_lt hp),
+   X.algebraicClasses_ne_bot_of_le_dim (Nat.le_of_lt hp),
+   X.hodgeClasses_ne_bot_of_le_dim (Nat.le_of_lt hp),
+   X.hyperplaneIntersectStep_ne_zero_of_lt_dim hp,
+   X.lefschetzStep_ne_zero_of_lt_dim hp⟩
+
+-- === TEST 22: Madde 1 & Madde 2 — Gerçek Projektiflik (Proj) & Kanonik Analitik Topoloji ===
+
+/-- Her `X : SmoothProjectiveHodgePackage` için gerçek projektiflik (`IsProjectiveOverSpecC`),
+tamlık (`IsProper`), Zariski kompaktlığı, analitik kompaktlık & Hausdorffluk ve Zariski sürekliliği
+serbest yapı alanı olmaksızın otomatik türetilir. -/
+example (X : SmoothProjectiveHodgePackage.{0}) :
+    IsProjectiveOverSpecC X.toSpecC ∧
+      AlgebraicGeometry.IsProper X.toSpecC ∧
+      CompactSpace X.scheme ∧
+      CompactSpace X.analyticSpace ∧
+      T2Space X.analyticSpace ∧
+      Continuous (ComplexPoints.toSchemePoint (toSpecC := X.toSpecC)) :=
+  ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    X.continuous_toSchemePoint⟩
+
+/-- Kanonik analitik topoloji gömülme seçiminden tamamen bağımsızdır ve her projektif kapalı
+gömülme `e : X ↪ ℙ^N_ℂ` karmaşık analitik uzayda kapalı topolojik gömülme (`IsClosedEmbedding`)
+verir; ayrıca her `Spec ℂ`-morfizması otomatik analitik süreklidir. -/
+example {X Y : AlgebraicGeometry.Scheme.{0}}
+    {toSpecX : X ⟶ SpecComplex.{0}} {toSpecY : Y ⟶ SpecComplex.{0}}
+    [IsProjectiveOverSpecC toSpecX] [IsProjectiveOverSpecC toSpecY]
+    (e : ProjectiveEmbedding toSpecX)
+    (f : X ⟶ Y) (hf : CategoryTheory.CategoryStruct.comp f toSpecY = toSpecX) :
+    canonicalAnalyticTopology toSpecX = e.analyticTopology ∧
+      @Topology.IsClosedEmbedding _ _ e.analyticTopology _ e.analyticEmbedding ∧
+      Continuous (ComplexPoints.map f hf) :=
+  ⟨canonicalAnalyticTopology_eq e, e.isClosedEmbedding_analyticEmbedding,
+    continuous_map_of_isProjective f hf⟩
+
+/-- Ayrık topoloji (`⊥`) tuzağının kapatılması: `ℙ¹_ℂ` ve `ℙ²_ℂ` üzerinde kanonik analitik topoloji
+kompakt, Hausdorff, bağlantılı, `ℂℙ^N` ile homeomorfik ve kanıtlı olarak **ayrık değildir**
+(`¬ DiscreteTopology`); sınır durumu `N = 0` için ise `ℙ⁰_ℂ ≅ Spec ℂ` izomorfizması geçerlidir. -/
+example :
+    CategoryTheory.IsIso (projSpaceToSpecC.{0} 0) ∧
+      IsProjectiveOverSpecC (CategoryTheory.CategoryStruct.id SpecComplex.{0}) ∧
+      AlgebraicGeometry.IsProper (projSpaceToSpecC.{0} 1) ∧
+      CompactSpace (ComplexPoints (projSpaceToSpecC.{0} 1)) ∧
+      T2Space (ComplexPoints (projSpaceToSpecC.{0} 1)) ∧
+      ConnectedSpace (ComplexPoints (projSpaceToSpecC.{0} 1)) ∧
+      ¬ DiscreteTopology (ComplexPoints (projSpaceToSpecC.{0} 1)) ∧
+      ¬ DiscreteTopology (ComplexPoints (projSpaceToSpecC.{0} 2)) ∧
+      Nonempty (ComplexPoints (projSpaceToSpecC.{0} 1) ≃ₜ ComplexProjectiveSpace 1) :=
+  ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    not_discreteTopology_projSpaceComplex (N := 1) le_rfl,
+    not_discreteTopology_projSpaceComplex (N := 2) (by decide),
+    ⟨projSpaceCanonicalHomeomorph.{0} 1⟩⟩
+
+/-- Projektif paketler arası her `Spec ℂ`-morfizması ek süreklilik varsayımı olmaksızın tekil
+kohomoloji geri-çekimini (`pullbackCohomology`) funktoriyal olarak indükler. -/
+example (X : SmoothProjectiveHodgePackage.{0}) (p : ℕ) :
+    SmoothProjectiveHodgePackage.pullbackCohomology (X := X) (Y := X)
+      (CategoryTheory.CategoryStruct.id X.scheme)
+      (CategoryTheory.Category.id_comp X.toSpecC) p = LinearMap.id :=
+  SmoothProjectiveHodgePackage.pullbackCohomology_id X p
+
+/-- **Evrensel Ayrık-Olmama, `ℙ^N_ℂ` Pürüzsüzlüğü ve Afin Öklid `ℂ^N` Haritaları**:
+(1) Her `X : SmoothProjectiveHodgePackage` için `X.analyticSpace.str = canonicalAnalyticTopology`
+tanım gereği (`rfl`) sağlanır, `X.scheme` ve `X.analyticSpace` boştan farklıdır, ve `1 ≤ X.dim`
+olan **HER** pürüzsüz projektif çeşit paketi için `X.analyticSpace` sonsuzdur ve asla ayrık
+değildir (`¬ DiscreteTopology X.analyticSpace`).
+(2) Her `N` için `ℙ^N_ℂ` pürüzsüz (`SmoothOfRelativeDimension N`) olup her standart afin açık
+`D₊(X_i)(ℂ)` kanonik analitik topolojide Öklid `Fin N → ℂ` uzayıyla homeomorfiktir.
+(3) Kapalı alt-şemalar projektifliği korur ve kapalı analitik gömülme (`IsClosedEmbedding`)
+verir. -/
+example (X : SmoothProjectiveHodgePackage.{0}) (hdim : 1 ≤ X.dim)
+    {Z : AlgebraicGeometry.Scheme.{0}} (i : Z ⟶ X.scheme) [AlgebraicGeometry.IsClosedImmersion i] :
+    X.analyticSpace.str = canonicalAnalyticTopology X.toSpecC ∧
+      Nonempty X.scheme ∧
+      Nonempty X.analyticSpace ∧
+      Infinite X.analyticSpace ∧
+      ¬ DiscreteTopology X.analyticSpace ∧
+      AlgebraicGeometry.SmoothOfRelativeDimension 1 (projSpaceToSpecC.{0} 1) ∧
+      AlgebraicGeometry.SmoothOfRelativeDimension 2 (projSpaceToSpecC.{0} 2) ∧
+      Nonempty ({ x : ComplexPoints (projSpaceToSpecC.{0} 2) //
+        x.toSchemePoint ∈ projBasicOpen.{0} 2 (0 : Fin 3) } ≃ₜ (Fin 2 → ℂ)) ∧
+      IsProjectiveOverSpecC (CategoryTheory.CategoryStruct.comp i X.toSpecC) :=
+  ⟨X.analyticSpace_str_eq_canonical,
+   inferInstance,
+   inferInstance,
+   X.infinite_analyticSpace_of_pos_dim hdim,
+   X.not_discreteTopology_analyticSpace_of_pos_dim hdim,
+   inferInstance,
+   inferInstance,
+   ⟨projChartHomeomorph.{0} 2 (0 : Fin 3)⟩,
+   isProjectiveOverSpecC_of_isClosedImmersion i rfl⟩
+
+/-- Kapalı alt-şema gömülmesi analitik kapalı gömülme (`IsClosedEmbedding`), `Spec ℂ`-izomorfizması
+ise analitik homeomorfizma (`≃ₜ`) indükler. -/
+example {Z X : AlgebraicGeometry.Scheme.{0}}
+    {toSpecZ : Z ⟶ SpecComplex.{0}} {toSpecX : X ⟶ SpecComplex.{0}}
+    [IsProjectiveOverSpecC toSpecZ] [IsProjectiveOverSpecC toSpecX]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (hi : CategoryTheory.CategoryStruct.comp i toSpecX = toSpecZ)
+    (e : Z ≅ X) (he : CategoryTheory.CategoryStruct.comp e.hom toSpecX = toSpecZ) :
+    Topology.IsClosedEmbedding (ComplexPoints.map i hi) ∧
+      Nonempty (ComplexPoints toSpecZ ≃ₜ ComplexPoints toSpecX) :=
+  ⟨isClosedEmbedding_map_of_isClosedImmersion i hi,
+   ⟨homeomorph_of_iso_of_isProjective e he⟩⟩
+
+-- === TEST 23: Faz 16 — Alt-Faz 3A (ℙ^N_ℂ Kompleks Manifold & Fubini–Study) & Alt-Faz 4B-1 ===
+
+open scoped Manifold ContDiff in
+/-- Alt-Faz 3A: `ℙ^N_ℂ(ℂ)` ve `ℂℙ^N` üzerinde gerçek Mathlib `ChartedSpace (Fin N → ℂ)` ve
+holomorfik `IsManifold 𝓘(ℂ, Fin N → ℂ) ω` örnekleri ile global holomorfik rijitlik (Liouville). -/
+example (N : ℕ) (f : ComplexPoints (projSpaceToSpecC.{0} N) → ℂ)
+    (hf : MDifferentiable (𝓘(ℂ, Fin N → ℂ)) (𝓘(ℂ, ℂ)) f) :
+    IsManifold (𝓘(ℂ, Fin N → ℂ)) ω (ComplexPoints (projSpaceToSpecC.{0} N)) ∧
+      IsManifold (𝓘(ℂ, Fin N → ℂ)) ω (ComplexProjectiveSpace N) ∧
+      ConnectedSpace (ComplexPoints (projSpaceToSpecC.{0} N)) ∧
+      ∃ c : ℂ, ∀ x, f x = c :=
+  ⟨inferInstance, inferInstance, inferInstance, holomorphic_on_projSpace_is_const hf⟩
+
+/-- Alt-Faz 3A: Fubini–Study Hermit metriğinin ölçek/radyal değişmezliği, Hermit simetrisi,
+kesin pozitif-tanımlılığı ve Kähler `(1, 1)`-formu özellikleri. -/
+example (N : ℕ) (c a b : ℂ) (hc : c ≠ 0) (Z U V : Fin (N + 1) → ℂ)
+    (z u v : Fin N → ℂ) (hu : u ≠ 0) :
+    fubiniStudyHomogForm (c • Z) (c • U) (c • V) = fubiniStudyHomogForm Z U V ∧
+      fubiniStudyHomogForm Z (U + a • Z) (V + b • Z) = fubiniStudyHomogForm Z U V ∧
+      star (fubiniStudyForm z u v) = fubiniStudyForm z v u ∧
+      0 < (fubiniStudyForm z u u).re ∧
+      fubiniStudyKahlerForm z (Complex.I • u) (Complex.I • v) = fubiniStudyKahlerForm z u v ∧
+      0 < (fubiniStudyKahlerForm z u (Complex.I • u)).re :=
+  ⟨fubiniStudyHomogForm_smul hc Z U V,
+   fubiniStudyHomogForm_add_radial Z U V a b,
+   fubiniStudyForm_conj_symm z u v,
+   (fubiniStudyForm_pos z hu).2,
+   (fubiniStudyKahlerForm_properties z u v).2.1,
+   (fubiniStudyKahlerForm_properties z u v).2.2 hu⟩
+
+/-- Alt-Faz 4B-1: Alexander–Whitney tekil cup product, `d² = 0`, dereceli Leibniz kuralı,
+`ℚ` üzerinde Evrensel Katsayı İzomorfizması (`singularCohomologyEquivRational`), sürekli
+haritalarda cup-product funktoriyelliği (`rationalSingularCupProduct_pullback`) ve doğrudan
+`X.analyticSpace` üzerinde kanonik Lefschetz operatörü (`canonicalLefschetzOp`). -/
+example (X Y : SmoothProjectiveHodgePackage.{0})
+    (f : X.scheme ⟶ Y.scheme) (hf : CategoryTheory.CategoryStruct.comp f Y.toSpecC = X.toSpecC)
+    (p : ℕ) (α : SingularCochain X.analyticSpace p)
+    (h : RationalSingularCohomology Y.analyticSpace 2)
+    (x : RationalSingularCohomology Y.analyticSpace (2 * p)) :
+    singularCoboundary X.analyticSpace (p + 1) (singularCoboundary X.analyticSpace p α) = 0 ∧
+      Nonempty (SingularCohomologyGroup X.analyticSpace p ≃ₗ[ℚ]
+        RationalSingularCohomology X.analyticSpace p) ∧
+      rationalSingularCupProduct Y.analyticSpace (2 * p) 0 x
+        (rationalSingularCupUnit Y.analyticSpace) = x ∧
+      singularCohomologyPullback (X.analyticMap f hf) (2 * (p + 1))
+        (canonicalLefschetzOp Y.analyticSpace h p x) =
+        canonicalLefschetzOp X.analyticSpace
+          (singularCohomologyPullback (X.analyticMap f hf) 2 h) p
+          (singularCohomologyPullback (X.analyticMap f hf) (2 * p) x) :=
+  ⟨singularCoboundary_sq X.analyticSpace p α,
+   ⟨singularCohomologyEquivRational X.analyticSpace p⟩,
+   rationalSingularCupProduct_one_right Y.analyticSpace (2 * p) x,
+   canonicalLefschetzOp_pullback (X.analyticMap f hf) h p x⟩
+
+-- === TEST 24: Faz 17 — Alt-Faz 3B (Global Formlar & ω_FS) & Alt-Faz 3A-2/4B-2 (c₁(𝒪(1))) ===
+
+open scoped Manifold ContDiff in
+/-- Alt-Faz 3B: Kompleks manifoldlar üzerinde global dış türev (`d² = 0`),
+`Ω¹(M) = Ω^{1,0}(M) ⊕ Ω^{0,1}(M)` bidegree ayrışımı (`d = ∂ + ∂̄`), Cauchy–Riemann sıfırlanması
+(`∂̄ f = 0`) ve `ℙ^N_ℂ(ℂ)` üzerinde **global kapalı pozitif `(1, 1)` Fubini–Study Kähler formu**
+`fubiniStudyGlobalForm N`. -/
+example (N : ℕ) (k : ℕ)
+    (α : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) k)
+    (f : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) 0)
+    (hhol : ∀ e he w, w ∈ e.target →
+      DifferentiableAt ℂ (fun x ↦ f.inChart e he x Fin.elim0) w)
+    (i : Fin (N + 1)) (w u : Fin N → ℂ) (hu : u ≠ 0) :
+    globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) (k + 1)
+        (globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) k α) = 0 ∧
+      IsCompl (OneZeroForms N (ComplexPoints (projSpaceToSpecC.{0} N)))
+        (ZeroOneForms N (ComplexPoints (projSpaceToSpecC.{0} N))) ∧
+      globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) 0 f =
+        globalDel0 N (ComplexPoints (projSpaceToSpecC.{0} N)) f +
+          globalDbar0 N (ComplexPoints (projSpaceToSpecC.{0} N)) f ∧
+      globalDbar0 N (ComplexPoints (projSpaceToSpecC.{0} N)) f = 0 ∧
+      globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) 2
+        (fubiniStudyGlobalForm.{0} N) = 0 ∧
+      fubiniStudyGlobalForm.{0} N ∈
+        OneOneForms N (ComplexPoints (projSpaceToSpecC.{0} N)) ∧
+      0 < ((fubiniStudyGlobalForm.{0} N).inChart (projSpaceOpenChart.{0} N i)
+        ⟨i, rfl⟩ w ![u, Complex.I • u]).re :=
+  ⟨globalExtDeriv_sq α,
+   isCompl_oneZeroForms_zeroOneForms N (ComplexPoints (projSpaceToSpecC.{0} N)),
+   globalExtDeriv_zero_eq_del_add_dbar f,
+   globalDbar0_eq_zero_of_holomorphic f hhol,
+   globalExtDeriv_fubiniStudyGlobalForm N,
+   fubiniStudyGlobalForm_mem_oneOneForms N,
+   fubiniStudyGlobalForm_kahlerPos N (projSpaceOpenChart.{0} N i) ⟨i, rfl⟩ w hu⟩
+
+/-- Alt-Faz 3A-2 & 4B-2: `ℙ^N_ℂ(ℂ)` üzerinde Hopf–Chern hiperdüzlem ko-döngüsü (`d c₁ = 0`),
+`N ≥ 1` için sıfırdan farklı rasyonel tekil kohomoloji sınıfı `projHyperplaneClass N ≠ 0`,
+`Nontrivial (H²_sing(ℙ^N_ℂ(ℂ), ℚ))` ve `SmoothProjectiveHodgePackage` üzerinde 7 serbest alanı
+kaldırıp `X.lefschetzStep` / `X.lefschetzToTop` / `X.hyperplaneIntersectToTop` tanımlarını
+kanonik hale getiren yapısal doğrulama. -/
+example (X : SmoothProjectiveHodgePackage.{0}) (p : ℕ) (hp : p + 1 ≤ X.dim) :
+    singularCoboundary (CPNTop.{0} 2) 2 (hopfChernCocycle.{0} 2) = 0 ∧
+      projHyperplaneClass.{0} 1 ≠ 0 ∧
+      projHyperplaneClass.{0} 2 ≠ 0 ∧
+      Nontrivial (RationalSingularCohomology (complexPointsTop (projSpaceToSpecC.{0} 1)) 2) ∧
+      X.lefschetzStep p = canonicalLefschetzOp X.analyticSpace X.hyperplaneClass p ∧
+      X.lefschetzToTop X.dim = LinearMap.id ∧
+      (X.lefschetzToTop (p + 1)).comp (X.lefschetzStep p) = X.lefschetzToTop p ∧
+      X.hyperplaneIntersectToTop X.dim = LinearMap.id ∧
+      (X.hyperplaneIntersectToTop (p + 1)).comp (X.hyperplaneIntersectStep p) =
+        X.hyperplaneIntersectToTop p ∧
+      specComplexHodgePackage.{0}.projEmbedding = specComplexProjEmbedding.{0} :=
+  ⟨singularCoboundary_hopfChernCocycle 2,
+   projHyperplaneClass_ne_zero (N := 1) le_rfl,
+   projHyperplaneClass_ne_zero (N := 2) (by decide),
+   nontrivial_projSpace_cohomology_two (N := 1) le_rfl,
+   X.lefschetzStep_eq_canonicalLefschetzOp p,
+   X.lefschetzToTop_dim,
+   X.lefschetzToTop_step p hp,
+   X.hyperplaneIntersectToTop_dim,
+   X.hyperplaneIntersectToTop_step p hp,
+   rfl⟩
+
+-- === TEST 25: Faz 18 — Alt-Faz 3C (Wedge, Ω^{p,q}, ⋆, L², d*, Δ_d) & Alt-Faz 4A (Stokes, ∫_M) ===
+
+open scoped Manifold ContDiff in
+/-- Alt-Faz 3C-1: Global dış çarpım (`globalWedge`), dereceli Leibniz kuralı
+(`globalExtDeriv_wedge`), keyfi `(p, q)` bidegree doğrudan toplamı (`isInternal_bidegreeForms`),
+global Dolbeault özdeşlikleri (`d = ∂ + ∂̄`, `∂² = 0`, `∂̄² = 0`, `∂∂̄ + ∂̄∂ = 0`) ve
+`complexManifoldDolbeaultPackage`. -/
+example (N k p q : ℕ)
+    (α : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) p)
+    (β : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) q)
+    (γ : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) k) :
+    globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) (p + q)
+        (globalWedge N (ComplexPoints (projSpaceToSpecC.{0} N)) p q α β) =
+      SmoothDifferentialForm.castDeg (by omega : (p + 1) + q = (p + q) + 1)
+        (globalWedge N (ComplexPoints (projSpaceToSpecC.{0} N)) (p + 1) q
+          (globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) p α) β) +
+      ((-1 : ℂ) ^ p) •
+        globalWedge N (ComplexPoints (projSpaceToSpecC.{0} N)) p (q + 1) α
+          (globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) q β) ∧
+      DirectSum.IsInternal (fun r : Fin (k + 1) ↦
+        BidegreeForms N (ComplexPoints (projSpaceToSpecC.{0} N)) k r.val) ∧
+      globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) k γ =
+        globalDel N (ComplexPoints (projSpaceToSpecC.{0} N)) k γ +
+          globalDbar N (ComplexPoints (projSpaceToSpecC.{0} N)) k γ ∧
+      globalDel N (ComplexPoints (projSpaceToSpecC.{0} N)) (k + 1)
+        (globalDel N (ComplexPoints (projSpaceToSpecC.{0} N)) k γ) = 0 ∧
+      globalDbar N (ComplexPoints (projSpaceToSpecC.{0} N)) (k + 1)
+        (globalDbar N (ComplexPoints (projSpaceToSpecC.{0} N)) k γ) = 0 ∧
+      (complexManifoldDolbeaultPackage N (ComplexPoints (projSpaceToSpecC.{0} N))).Forms =
+        TotalSmoothForms N (ComplexPoints (projSpaceToSpecC.{0} N)) :=
+  ⟨globalExtDeriv_wedge α β,
+   isInternal_bidegreeForms N (ComplexPoints (projSpaceToSpecC.{0} N)) k,
+   globalExtDeriv_eq_del_add_dbar γ,
+   (globalDolbeault_identities γ).1,
+   (globalDolbeault_identities γ).2.1,
+   rfl⟩
+
+open scoped Manifold ContDiff in
+/-- Alt-Faz 4A: Kompleks yönelim determinantı (`det_restrictScalars_complex`),
+global manifold Stokes teoremi (`smoothManifoldIntegral_extDeriv_eq_zero`),
+`ℙ^N_ℂ(ℂ)` Fubini–Study hacim pozitifliği (`fubiniStudyVolumeForm_integral_pos`),
+kanonik `deRhamTraceTop` sıfırsızlığı ve üst derece de Rham kohomolojisi sıfırsızlığı. -/
+example (N : ℕ) (hN : 1 ≤ N)
+    (A : (Fin N → ℂ) →ₗ[ℂ] (Fin N → ℂ))
+    (η : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) (2 * N - 1)) :
+    LinearMap.det (A.restrictScalars ℝ) = Complex.normSq (LinearMap.det A) ∧
+      smoothManifoldIntegral N (ComplexPoints (projSpaceToSpecC.{0} N))
+        (SmoothDifferentialForm.castDeg (by omega : 2 * N - 1 + 1 = 2 * N)
+          (globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) (2 * N - 1) η)) = 0 ∧
+      0 < (smoothManifoldIntegral N (ComplexPoints (projSpaceToSpecC.{0} N))
+        (fubiniStudyVolumeForm.{0} N)).re ∧
+      deRhamTraceTop N (ComplexPoints (projSpaceToSpecC.{0} N)) ≠ 0 ∧
+      Nontrivial (DeRhamCohomology N (ComplexPoints (projSpaceToSpecC.{0} N)) (2 * N)) :=
+  ⟨det_restrictScalars_complex A,
+   smoothManifoldIntegral_extDeriv_eq_zero hN η,
+   fubiniStudyVolumeForm_integral_pos.{0} N,
+   deRhamTraceTop_projSpace_ne_zero.{0} N,
+   nontrivial_deRhamCohomology_top_projSpace.{0} N⟩
+
+open scoped Manifold ContDiff in
+/-- Alt-Faz 3C-2: Mathlib `exteriorPower.hodgeStar` ile birebir özdeş noktasal/global Hodge yıldızı
+(`altHodgeStar_eq_mathlib_exteriorPower_hodgeStar`, `⋆² = (-1)^k`), kesin pozitif-tanımlı Hermit
+`L²` iç çarpımı, Stokes'tan türetilen global eşlenik teoremleri (`d*`, `∂*`, `∂̄*`), harmonik
+temsilcilerin tekliği (`harmonicToDeRham_injective`) ve `ℙ^N_ℂ(ℂ)` üzerinde tüm çift derecelerde
+harmonik Fubini–Study sınıfları (`H^{2m}_{dR}(ℙ^N_ℂ(ℂ), ℂ)` nontrivial). -/
+example (N k m : ℕ) (hk : k ≤ 2 * N) (hm : m ≤ N) (hN : 1 ≤ N)
+    (α : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) k)
+    (β : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) (k + 1)) :
+    let g := fubiniStudyKahlerMetric.{0} N
+    SmoothDifferentialForm.castDeg (by omega : 2 * N - (2 * N - k) = k)
+        (globalHodgeStar g (2 * N - k) (globalHodgeStar g k α)) = ((-1 : ℂ) ^ k) • α ∧
+      formL2Inner g (k + 1)
+        (globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) k α) β =
+        formL2Inner g k α (globalDStar g k β) ∧
+      formL2Inner g (k + 1)
+        (globalDel N (ComplexPoints (projSpaceToSpecC.{0} N)) k α) β =
+        formL2Inner g k α (globalDelStar g k β) ∧
+      formL2Inner g (k + 1)
+        (globalDbar N (ComplexPoints (projSpaceToSpecC.{0} N)) k α) β =
+        formL2Inner g k α (globalDbarStar g k β) ∧
+      Function.Injective (harmonicToDeRham g k) ∧
+      fubiniStudyGlobalForm.{0} N ∈ HarmonicDeRhamForms g 2 ∧
+      fubiniStudyVolumeForm.{0} N ∈ HarmonicDeRhamForms g (2 * N) ∧
+      Nontrivial (DeRhamCohomology N (ComplexPoints (projSpaceToSpecC.{0} N)) (2 * m)) :=
+  ⟨globalHodgeStar_hodgeStar hk (fubiniStudyKahlerMetric.{0} N) α,
+   formL2Inner_extDeriv_left (fubiniStudyKahlerMetric.{0} N) α β,
+   formL2Inner_del_left (fubiniStudyKahlerMetric.{0} N) α β,
+   formL2Inner_dbar_left (fubiniStudyKahlerMetric.{0} N) α β,
+   harmonicToDeRham_injective (fubiniStudyKahlerMetric.{0} N),
+   fubiniStudyGlobalForm_harmonic.{0} hN,
+   fubiniStudyVolumeForm_harmonic.{0} N,
+   nontrivial_deRhamCohomology_even_projSpace.{0} hm⟩
+
+-- === TEST 26: Faz 19 (Alt-Faz 3D-1 Kähler Özdeşlikleri & Alt-Faz 3D-2 de Rham–Tekil Köprüsü) ===
+
+open scoped Manifold ContDiff in
+/-- Alt-Faz 3D-1: Kähler özdeşlikleri (`[Λ, ∂̄] = -i ∂*`, `[Λ, ∂] = i ∂̄*`), Temel Kähler Laplasyen
+Teoremi (`Δ_d = 2 Δ_{∂̄} = 2 Δ_∂`), `L`/`Λ` komütasyonu, harmonik bidegree ayrışımı
+(`ℋ^k = ⨁ ℋ^{p,q}`), Hodge eşlenik simetrisi, somut `KahlerLaplacianPackage` /
+`BigradedKahlerHarmonicPackage` (`ℙ^N` + `HolomorphicImmersion`) ve tüm `m ≤ N` için
+`ω_FS^m ∈ ℋ^{m,m}`. -/
+example (N k m : ℕ) (hm : m ≤ N)
+    (α : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) k)
+    (γ₁ : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) 1)
+    (β : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) (k + 2)) :
+    let g := fubiniStudyKahlerMetric.{0} N
+    globalDualLefschetz g 0 (globalDbar N (ComplexPoints (projSpaceToSpecC.{0} N)) 1 γ₁) =
+        (-Complex.I) • globalDelStar g 0 γ₁ ∧
+      globalDualLefschetz g (k + 1)
+          (globalDbar N (ComplexPoints (projSpaceToSpecC.{0} N)) (k + 2) β) -
+        globalDbar N (ComplexPoints (projSpaceToSpecC.{0} N)) k
+          (globalDualLefschetz g k β) =
+        (-Complex.I) • globalDelStar g (k + 1) β ∧
+      globalDualLefschetz g 0 (globalDel N (ComplexPoints (projSpaceToSpecC.{0} N)) 1 γ₁) =
+        Complex.I • globalDbarStar g 0 γ₁ ∧
+      globalDualLefschetz g (k + 1)
+          (globalDel N (ComplexPoints (projSpaceToSpecC.{0} N)) (k + 2) β) -
+        globalDel N (ComplexPoints (projSpaceToSpecC.{0} N)) k
+          (globalDualLefschetz g k β) =
+        Complex.I • globalDbarStar g (k + 1) β ∧
+      globalLaplacianDeRham g k α = (2 : ℂ) • globalLaplacianDbar g k α ∧
+      globalLefschetz g k (globalLaplacianDeRham g k α) =
+        globalLaplacianDeRham g (k + 2) (globalLefschetz g k α) ∧
+      globalDualLefschetz g k (globalLaplacianDeRham g (k + 2) β) =
+        globalLaplacianDeRham g k (globalDualLefschetz g k β) ∧
+      HarmonicDeRhamForms g k = LinearMap.ker (globalLaplacianDbar g k) ∧
+      DirectSum.IsInternal (HarmonicBidegreeSubmodule g k) ∧
+      conjForm N (ComplexPoints (projSpaceToSpecC.{0} N)) (2 * m) (fubiniStudyPower.{0} N m) ∈
+        HarmonicBidegreeForms g (2 * m) (2 * m - m) ∧
+      (kahlerManifoldLaplacianPackage g).Forms =
+        TotalSmoothForms N (ComplexPoints (projSpaceToSpecC.{0} N)) ∧
+      (projSpaceBigradedHarmonicPackage.{0} N).Forms =
+        TotalSmoothForms N (ComplexPoints (projSpaceToSpecC.{0} N)) ∧
+      ((projSpaceIdImmersion.{0} N).bigradedHarmonicPackage).Forms =
+        TotalSmoothForms N (ComplexPoints (projSpaceToSpecC.{0} N)) ∧
+      fubiniStudyPower.{0} N m ∈ HarmonicBidegreeForms g (2 * m) m :=
+  ⟨global_kahler_identity_dbar_zero (fubiniStudyKahlerMetric.{0} N) γ₁,
+   global_kahler_identity_dbar_succ (fubiniStudyKahlerMetric.{0} N) β,
+   global_kahler_identity_del_zero (fubiniStudyKahlerMetric.{0} N) γ₁,
+   global_kahler_identity_del_succ (fubiniStudyKahlerMetric.{0} N) β,
+   (globalLaplacianDeRham_eq_two_dbar (fubiniStudyKahlerMetric.{0} N) α).2.1,
+   globalLaplacianDeRham_comm_lefschetz (fubiniStudyKahlerMetric.{0} N) α,
+   globalLaplacianDeRham_comm_dualLefschetz (fubiniStudyKahlerMetric.{0} N) β,
+   (harmonicDeRham_eq_harmonicDbar_and_del (fubiniStudyKahlerMetric.{0} N)).1,
+   isInternal_harmonicBidegree (fubiniStudyKahlerMetric.{0} N) k,
+   conjForm_mem_harmonicBidegree (by omega : m ≤ 2 * m) (fubiniStudyKahlerMetric.{0} N)
+     (harmonicBidegree_fubiniStudyPower.{0} hm),
+   rfl,
+   rfl,
+   rfl,
+   harmonicBidegree_fubiniStudyPower.{0} hm⟩
+
+open scoped Manifold ContDiff Simplicial in
+/-- Alt-Faz 3D-2: Global manifold simpleks Stokes teoremi (`∫_σ dα = ∫_{∂σ} α`), holomorf geri
+çekim doğallığı, `Spec ℂ ≅ ℙ⁰_ℂ` üzerinde kanonik `HarmonicSingularComparisonIso`,
+`canonicalPureHodgeStructureOfHarmonics`, `specComplex_canonicalHodgePiece_eq_pointHodgePiece`,
+somut `DeRhamSingularTopBridge`, ve her `N ≥ 1` için `ℙ^N_ℂ(ℂ)` üzerinde kesin dönem oranı
+`∫_{σ_CP1} ω_FS = π · ⟨c₁(𝒪(1)), σ_CP1 - τ_∞⟩` (`[ω_FS] ≠ 0`, `1 ⊗ c₁(𝒪(1)) ≠ 0`)! -/
+example (N k p : ℕ) (r : ℤ) (hN : 1 ≤ N)
+    (σ : (SmoothSingularSet N (ComplexPoints (projSpaceToSpecC.{0} N))) _⦋k + 1⦌)
+    (α : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) k)
+    (xDR : DeRhamCohomology N (ComplexPoints (projSpaceToSpecC.{0} N)) k) :
+    simplexIntegral N (ComplexPoints (projSpaceToSpecC.{0} N)) (k + 1) σ
+        (globalExtDeriv N (ComplexPoints (projSpaceToSpecC.{0} N)) k α) =
+      ∑ i : Fin (k + 2), ((-1 : ℂ) ^ i.val) *
+        simplexIntegral N (ComplexPoints (projSpaceToSpecC.{0} N)) k
+          ((SmoothSingularSet N (ComplexPoints (projSpaceToSpecC.{0} N))).δ i σ) α ∧
+      deRhamToSmoothSingular N (ComplexPoints (projSpaceToSpecC.{0} N)) k
+          (deRhamCohomologyPullback (projSpaceIdImmersion.{0} N).toHolomorphicMap k xDR) =
+        smoothSingularCohomologyPullback (projSpaceIdImmersion.{0} N).toHolomorphicMap k
+          (deRhamToSmoothSingular N (ComplexPoints (projSpaceToSpecC.{0} N)) k xDR) ∧
+      HarmonicSingularComparisonIso (fubiniStudyKahlerMetric.{0} 0) k ∧
+      DirectSum.IsInternal (canonicalHodgePieceOfHarmonics
+        (fubiniStudyKahlerMetric.{0} 0) k (specComplexHarmonicSingularComparisonIso.{0} k)) ∧
+      Function.Injective (complexSingularToDeRhamOfHarmonics
+        (fubiniStudyKahlerMetric.{0} 0) k (specComplexHarmonicSingularComparisonIso.{0} k)) ∧
+      canonicalHodgePieceOfHarmonics (fubiniStudyKahlerMetric.{0} 0) (2 * p)
+          (specComplexHarmonicSingularComparisonIso.{0} (2 * p)) r =
+        (specComplexHodgePackage.{0}.hodgePiece p r).map
+          (LinearMap.baseChange ℂ (singularCohomologyPullback
+            (TopCat.ofHom ⟨fun _ : ComplexPoints (projSpaceToSpecC.{0} 0) ↦
+              (default : pointTop.{0}), continuous_const⟩) (2 * p))) ∧
+      (∀ γ : RationalSingularCohomology (complexPointsTop specComplexHodgePackage.{0}.toSpecC) 0,
+        ((specComplexHodgePackage.{0}.traceTop γ : ℚ) : ℂ) =
+          deRhamTraceTop 0 (ComplexPoints (projSpaceToSpecC.{0} 0))
+            (@DeRhamSingularTopBridge.comparison specComplexHodgePackage.{0}
+              (ComplexPoints (projSpaceToSpecC.{0} 0)) inferInstance
+              (instChartedSpaceProjSpaceComplexPoints.{0} 0)
+              (instIsManifoldProjSpaceComplexPoints.{0} 0)
+              inferInstance inferInstance specComplexDeRhamSingularTopBridge.{0}
+              (complexificationMap _ γ))) ∧
+      simplexIntegral N (ComplexPoints (projSpaceToSpecC.{0} N)) 2
+        (smoothCP1Simplex.{0} N hN) (fubiniStudyGlobalForm.{0} N) = (Real.pi : ℂ) ∧
+      smoothTwoCycleEval (smoothCP1Simplex.{0} N hN) (constInfSimplex.{0} N hN)
+          (smoothCP1Simplex_δ_eq_constInf.{0} hN)
+          (deRhamToSmoothSingular N (ComplexPoints (projSpaceToSpecC.{0} N)) 2
+            (deRhamClass (fubiniStudyGlobalForm.{0} N)
+              (globalExtDeriv_fubiniStudyGlobalForm.{0} N))) =
+        (Real.pi : ℂ) * smoothTwoCycleEval (smoothCP1Simplex.{0} N hN)
+          (constInfSimplex.{0} N hN) (smoothCP1Simplex_δ_eq_constInf.{0} hN)
+          (singularToSmoothSingular N (ComplexPoints (projSpaceToSpecC.{0} N)) 2
+            (complexificationMap _ (projHyperplaneClass.{0} N))) ∧
+      deRhamToSmoothSingular N (ComplexPoints (projSpaceToSpecC.{0} N)) 2
+        (deRhamClass (fubiniStudyGlobalForm.{0} N) (globalExtDeriv_fubiniStudyGlobalForm.{0} N)) ≠
+        0 ∧
+      singularToSmoothSingular N (ComplexPoints (projSpaceToSpecC.{0} N)) 2
+        (complexificationMap _ (projHyperplaneClass.{0} N)) ≠ 0 ∧
+      Nontrivial (SmoothSingularCohomology N (ComplexPoints (projSpaceToSpecC.{0} N)) 2) :=
+  ⟨(simplexIntegral_extDeriv σ α).symm,
+   deRhamToSmoothSingular_pullback (projSpaceIdImmersion.{0} N).toHolomorphicMap xDR,
+   specComplexHarmonicSingularComparisonIso.{0} k,
+   canonicalHodgePieceOfHarmonics_isInternal (fubiniStudyKahlerMetric.{0} 0) k
+     (specComplexHarmonicSingularComparisonIso.{0} k),
+   complexSingularToDeRhamOfHarmonics_injective (fubiniStudyKahlerMetric.{0} 0) k
+     (specComplexHarmonicSingularComparisonIso.{0} k),
+   specComplex_canonicalHodgePiece_eq_pointHodgePiece.{0} p r,
+   @DeRhamSingularTopBridge.traceTop_eq specComplexHodgePackage.{0}
+     (ComplexPoints (projSpaceToSpecC.{0} 0)) inferInstance
+     (instChartedSpaceProjSpaceComplexPoints.{0} 0)
+     (instIsManifoldProjSpaceComplexPoints.{0} 0)
+     inferInstance inferInstance specComplexDeRhamSingularTopBridge.{0},
+   simplexIntegral_smoothCP1Simplex_fubiniStudy_eq_pi.{0} hN,
+   deRhamToSmoothSingular_fubiniStudy_period_eq_pi_mul_chern.{0} hN,
+   deRhamToSmoothSingular_fubiniStudy_ne_zero.{0} hN,
+   singularToSmoothSingular_hyperplaneClass_ne_zero.{0} hN,
+   nontrivial_smoothSingularCohomology_two_projSpace.{0} hN⟩
+
+-- === TEST 27: Faz 20 — Kanonik Kompleks Manifold Atlası, Poincaré/MV & Koşulsuz ℙ^N_ℂ ===
+
+/-- Faz 20 (Alt-faz 3E-1): Her pürüzsüz projektif `X : SmoothProjectiveHodgePackage` üzerinde
+sıfır serbest alanla kanonik kompleks manifold yapısı (`X.chartedSpace`, `X.isManifold`),
+holomorf projektif gömülme (`X.holomorphicEmbedding`), Kähler metriği (`X.kahlerMetric`),
+`BigradedKahlerHarmonicPackage`, pozitif Kähler hacim integrali, sıfır olmayan `deRhamTraceTop`,
+çift dereceli de Rham kohomoloji sıfırsızlığı ve harmonik Hodge ayrışması çalışır. -/
+example (X : SmoothProjectiveHodgePackage.{0}) (m k : ℕ) (hm : m ≤ X.dim) :
+    letI := X.chartedSpace
+    letI := X.isManifold
+    Nonempty (KahlerManifoldMetric X.dim (ComplexPoints X.toSpecC)) ∧
+      Nonempty BigradedKahlerHarmonicPackage.{0} ∧
+      0 < (smoothManifoldIntegral X.dim (ComplexPoints X.toSpecC)
+        X.holomorphicEmbedding.inducedVolumeForm).re ∧
+      deRhamTraceTop X.dim (ComplexPoints X.toSpecC) ≠ 0 ∧
+      Nontrivial (DeRhamCohomology X.dim (ComplexPoints X.toSpecC) (2 * m)) ∧
+      DirectSum.IsInternal (HarmonicBidegreeSubmodule X.kahlerMetric k) :=
+  ⟨⟨X.kahlerMetric⟩, ⟨X.bigradedHarmonicPackage⟩, X.kahlerVolume_integral_pos,
+   X.deRhamTraceTop_ne_zero, X.nontrivial_deRhamCohomology_even hm,
+   X.isInternal_harmonicBidegree k⟩
+
+/-- Faz 20 (Alt-faz 3E-2): Yıldız-biçimli Poincaré Lemması, Mayer–Vietoris Beş Lemması, sonlu iyi
+örtü de Rham izomorfizması, delikli `ℝ^{N+1} \ {0}` ve **TÜM `N, k : ℕ`** için koşulsuz
+`ℙ^N_ℂ(ℂ)` `C^∞` de Rham–singüler karşılaştırması, tam Betti sayıları,
+`projSpace_harmonicSingularComparisonIso`, `projSpace_canonicalPureHodgeStructure` ve
+`projSpace_canonicalTraceTopC ≠ 0` sıfır `sorry` ile makine-denetimli çalışır! -/
+example (N k r : ℕ)
+    (U : TopologicalSpace.Opens (Fin 2 → ℝ)) (x₀ : Fin 2 → ℝ) (hstar : IsStarShaped U x₀)
+    (V : Fin r → TopologicalSpace.Opens (ComplexPoints (projSpaceToSpecC.{0} N)))
+    (hgood : letI := isManifold_real_infty N (ComplexPoints (projSpaceToSpecC.{0} N));
+      IsGoodCover (Fin N → ℂ) r V) :
+    Function.Bijective (realCInfDeRhamToSmoothSingular (Fin 2 → ℝ) U k) ∧
+      Function.Bijective (realSingularToSmoothSingular (Fin 2 → ℝ) U k) ∧
+      Function.Bijective
+        (realCInfDeRhamToSmoothSingular (Fin (N + 1) → ℝ) (puncturedRn.{0} (N + 1)) k) ∧
+      Function.Bijective
+        (realSingularToSmoothSingular (Fin (N + 1) → ℝ) (puncturedRn.{0} (N + 1)) k) ∧
+      Nonempty (CInfDeRhamCohomology N (ComplexPoints (projSpaceToSpecC.{0} N)) k ≃ₗ[ℂ]
+        Complexification
+          (RationalSingularCohomology (TopCat.of (ComplexPoints (projSpaceToSpecC.{0} N))) k)) ∧
+      Function.Bijective
+        (cinfDeRhamToSmoothSingular N (ComplexPoints (projSpaceToSpecC.{0} N)) k) ∧
+      Function.Bijective
+        (singularToSmoothSingular N (ComplexPoints (projSpaceToSpecC.{0} N)) k) ∧
+      Module.finrank ℂ
+        (SmoothSingularCohomology N (ComplexPoints (projSpaceToSpecC.{0} N)) k) =
+        (if Even k ∧ k ≤ 2 * N then 1 else 0) ∧
+      HarmonicSingularComparisonIso (fubiniStudyKahlerMetric.{0} N) k ∧
+      Module.Finite ℚ
+        (RationalSingularCohomology (TopCat.of (ComplexPoints (projSpaceToSpecC.{0} N))) k) ∧
+      Nonempty (PureHodgeStructure.{0} (k : ℤ)) ∧
+      projSpace_canonicalTraceTopC.{0} N ≠ 0 :=
+  ⟨realCInfDeRhamToSmoothSingular_starShaped_bijective hstar k,
+   realSingularToSmoothSingular_starShaped_bijective hstar k,
+   puncturedRn_cinfDeRhamToSmoothSingular_bijective.{0} N k,
+   puncturedRn_singularToSmoothSingular_bijective.{0} N k,
+   ⟨deRhamIsomorphism_of_goodCover k hgood⟩,
+   projSpace_cinfDeRhamToSmoothSingular_bijective.{0} N k,
+   projSpace_singularToSmoothSingular_bijective.{0} N k,
+   projSpace_smoothSingularCohomology_finrank.{0} N k,
+   projSpace_harmonicSingularComparisonIso.{0} N k,
+   projSpace_rationalSingularCohomology_finite.{0} N k,
+   ⟨projSpace_canonicalPureHodgeStructure.{0} N k⟩,
+   projSpace_canonicalTraceTopC_ne_zero.{0} N⟩
+
+-- === TEST 28: Faz 21 — Her Pürüzsüz Projektif X İçin İyi Örtü, Tam de Rham, Sonlu-Boyut & PD ===
+
+/-- Faz 21 (Bileşen 1 & 2): Keyfi bir pürüzsüz projektif `X : SmoothProjectiveHodgePackage` için
+sonlu dışbükey-top iyi örtüsü (`X.exists_goodCover`), tam `C^∞` de Rham izomorfizması
+(`X.deRhamIso`), evrensel sonlu-boyutluluk (`X.rationalSingularCohomology_finite`,
+`X.cinfDeRhamCohomology_finite`, `X.harmonicDeRhamForms_finite`), sıfır olmayan kanonik yönlü iz
+(`X.canonicalTraceTopC_ne_zero`) ve tüm çift derecelerde (`m ≤ X.dim`) rasyonel tekil kohomoloji
+sıfırsızlığı (`X.nontrivial_rationalSingularCohomology_even`) çalışır! -/
+example (X : SmoothProjectiveHodgePackage.{0}) (m k : ℕ) (hm : m ≤ X.dim) :
+    letI := X.chartedSpace
+    letI := X.isManifold
+    letI := isManifold_real_infty X.dim (ComplexPoints X.toSpecC)
+    (∃ (r : ℕ) (U : Fin r → TopologicalSpace.Opens (ComplexPoints X.toSpecC)),
+        IsGoodCover (Fin X.dim → ℂ) r U) ∧
+      Nonempty (CInfDeRhamCohomology X.dim (ComplexPoints X.toSpecC) k ≃ₗ[ℂ]
+        Complexification (RationalSingularCohomology X.analyticSpace k)) ∧
+      Module.Finite ℚ (RationalSingularCohomology X.analyticSpace k) ∧
+      Module.Finite ℂ (CInfDeRhamCohomology X.dim (ComplexPoints X.toSpecC) k) ∧
+      Module.Finite ℂ (HarmonicDeRhamForms X.kahlerMetric k) ∧
+      X.canonicalTraceTopC ≠ 0 ∧
+      Nontrivial (RationalSingularCohomology X.analyticSpace (2 * m)) :=
+  ⟨X.exists_goodCover, ⟨X.deRhamIso k⟩, X.rationalSingularCohomology_finite k,
+   X.cinfDeRhamCohomology_finite k, X.harmonicDeRhamForms_finite k,
+   X.canonicalTraceTopC_ne_zero, X.nontrivial_rationalSingularCohomology_even hm⟩
+
+/-- Faz 21 (Poincaré İntegrasyon Çiftlenmesi): Her pürüzsüz projektif `X` ve `k ≤ 2 * X.dim` için
+`deRhamPoincarePairing` sıfır olmayan harmonik formlarda kesin pozitif/dejenere-olmazdır ve
+`p + r ≠ X.dim` çift-derece seçim kuralını sağlar! -/
+example (X : SmoothProjectiveHodgePackage.{0}) (k p r : ℕ)
+    (hk : k ≤ 2 * X.dim) (hpr : p + r ≠ X.dim) :
+    letI := X.chartedSpace
+    letI := X.isManifold
+    (∀ {α : HarmonicDeRhamForms X.kahlerMetric k}, α ≠ 0 →
+        (∃ y : CInfDeRhamCohomology X.dim (ComplexPoints X.toSpecC) (2 * X.dim - k),
+          0 < (X.poincarePairing hk (harmonicToCInfDeRham X.kahlerMetric k α) y).re) ∧
+        X.poincarePairing hk (harmonicToCInfDeRham X.kahlerMetric k α) ≠ 0) ∧
+      (∀ {α : SmoothDifferentialForm X.dim (ComplexPoints X.toSpecC) k}
+        (hα : globalExtDeriv X.dim (ComplexPoints X.toSpecC) k α = 0),
+        α ∈ BidegreeForms X.dim (ComplexPoints X.toSpecC) k p →
+        ∀ {β : SmoothDifferentialForm X.dim (ComplexPoints X.toSpecC) (2 * X.dim - k)}
+        (hβ : globalExtDeriv X.dim (ComplexPoints X.toSpecC) (2 * X.dim - k) β = 0),
+        β ∈ BidegreeForms X.dim (ComplexPoints X.toSpecC) (2 * X.dim - k) r →
+        X.poincarePairing hk
+          (deRhamToCInfDeRham X.dim (ComplexPoints X.toSpecC) k (deRhamClass α hα))
+          (deRhamToCInfDeRham X.dim (ComplexPoints X.toSpecC) (2 * X.dim - k)
+            (deRhamClass β hβ)) = 0) :=
+  ⟨fun hα ↦ ⟨harmonic_poincarePairing_pos hk X.kahlerMetric hα,
+      harmonic_poincarePairing_nondegenerate hk X.kahlerMetric hα⟩,
+   fun {_} hα hαp {_} hβ hβr ↦ deRhamPoincarePairing_bidegree_eq_zero hk hpr hα hαp hβ hβr⟩
+
+-- === TEST 29: Faz 22 — C^∞ Kähler, Sobolev/Eliptik Düzenlilik & ∀ X Kanonik Saf ℚ-Hodge ===
+
+/-- Faz 22 (Modül 22A & 22C): Keyfi bir kompakt Kähler manifoldu `(M, g)` ve keyfi `X` pürüzsüz
+projektif varyetesi için `C^∞` Kähler özdeşliği (`Δ_d = 2 Δ_{∂̄}`), harmonik çift-derece ayrışımı
+(`ℋ^k_{C^∞} = ⨁ ℋ^{p,q}_{C^∞}`), üçlü `L²`-dik Hodge ayrışımı (`α = h + d β + d* γ`), tam
+harmonik–de Rham eşyapısı (`ℋ^k_{C^∞}(X(ℂ)) ≃ₗ[ℂ] H^k_{dR,C^∞}(X(ℂ), ℂ)`), ve **HER** pürüzsüz
+projektif `X` ile **HER** derece `k : ℕ` için koşulsuz kanonik saf `ℚ`-Hodge yapısı
+(`X.canonicalPureHodgeStructure k`, taşıyıcısı tanımsal olarak `H^k_{sing}(X(ℂ), ℚ)`) çalışır! -/
+example (X : SmoothProjectiveHodgePackage.{0}) (k : ℕ) :
+    letI := X.chartedSpace
+    letI := X.isManifold
+    (∀ α : CInfDifferentialForm X.dim (ComplexPoints X.toSpecC) k,
+        cinfLaplacianDeRham X.kahlerMetric k α =
+          (2 : ℂ) • cinfLaplacianDbar X.kahlerMetric k α) ∧
+      DirectSum.IsInternal (CInfHarmonicBidegree X.kahlerMetric k) ∧
+      (∀ α : CInfDifferentialForm X.dim (ComplexPoints X.toSpecC) k,
+        ∃ (h : CInfHarmonicForms X.kahlerMetric k)
+          (η : CInfDifferentialForm X.dim (ComplexPoints X.toSpecC) k),
+          α = h.val + cinfLaplacianDeRham X.kahlerMetric k η) ∧
+      Function.Bijective (cinfHarmonicToCInfDeRham X.kahlerMetric k) ∧
+      (X.canonicalPureHodgeStructure k).carrier =
+        RationalSingularCohomology X.analyticSpace k ∧
+      (smoothProjective_canonicalPureHodgeStructure
+        (d := X.dim) (toSpecC := X.toSpecC) k).carrier =
+        RationalSingularCohomology (TopCat.of (ComplexPoints X.toSpecC)) k :=
+  letI := X.chartedSpace
+  letI := X.isManifold
+  ⟨fun α ↦ (cinfLaplacianDeRham_eq_two_dbar X.kahlerMetric α).2.1,
+   isInternal_cinfHarmonicBidegree X.kahlerMetric k,
+   cinfHodge_laplacian_decomposition X.kahlerMetric k,
+   X.cinfHarmonicToCInfDeRham_bijective k,
+   rfl,
+   rfl⟩
+
+open MeasureTheory in
+open scoped MeasureTheory ContDiff in
+/-- Faz 22 (Modül 22B): Öklid Sobolev gömülmesi (`sobolev_embedding_contDiff`), Rellich–Kondrachov
+kompaktlığı (`rellich_kondrachov_compact`), Gårding eşitsizliği (`local_garding_inequality`) ve
+iç `C^∞` eliptik düzenlilik (`interior_elliptic_regularity_infty`) çalışır! -/
+example {m : ℕ} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    [FiniteDimensional ℂ V] {U : Set (EucSpace m)} (hU : IsOpen U)
+    (L : ScalarEllipticData m V U) {u : SobolevH m V 1 1} {f : EucSpace m → V}
+    (hf : ContDiffOn ℝ ∞ f U) (hsol : IsWeakEllipticSol L u f) :
+    ∃ g : EucSpace m → V, ContDiffOn ℝ ∞ g U ∧
+      ∀ᵐ x ∂volume, x ∈ U →
+        sobolevToL2 m V 1 (sobolevEmbed 1 0 (by omega) (lam := 1) u) x = g x :=
+  interior_elliptic_regularity_infty hU L hf hsol
+
+-- === TEST 30: Faz 23 — Eksizyon, Kompakt Destek, Kama=Kupa, Temel Sınıf & ℚ-Poincaré ===
+
+/-- Faz 23 (Modül 23A & 23B): Evrensel tekil eksizyon (`SimplexFamily.excision_bijective`),
+`C^∞` de Rham–tekil halka eşyapısı (`smoothProjective_deRhamIso_wedge_eq_cup`), küresel
+Fubini–Study/Chern orantısı (`projSpace_deRham_fubiniStudy_eq_pi_mul_chern`), Kähler metrik
+bağımsızlığı (`canonicalHodgePieceOfCInfHarmonics_eq_of_metrics`) ve koşulsuz kanonik Lefschetz
+Hodge-sınıfı koruması (`X.canonicalLefschetzStep_mem_canonicalHodgeClasses`) çalışır! -/
+example (X : SmoothProjectiveHodgePackage.{0}) (p q : ℕ) :
+    letI := X.chartedSpace
+    letI := X.isManifold
+    (∀ (M : Type) [TopologicalSpace M] (F : SimplexFamily M) (U : TopologicalSpace.Opens M)
+        {C : Set M}, IsClosed C → C ⊆ (U : Set M) → ∀ k : ℕ,
+        Function.Bijective (F.openPullbackRelative ℚ U Cᶜ k)) ∧
+      (∀ (x : CInfDeRhamCohomology X.dim (ComplexPoints X.toSpecC) p)
+        (y : CInfDeRhamCohomology X.dim (ComplexPoints X.toSpecC) q),
+        smoothProjective_deRhamIso (d := X.dim) (toSpecC := X.toSpecC) (p + q)
+            (cinfDeRhamWedge X.dim (ComplexPoints X.toSpecC) p q x y) =
+          complexSingularCupProduct (TopCat.of (ComplexPoints X.toSpecC)) p q
+            (smoothProjective_deRhamIso (d := X.dim) (toSpecC := X.toSpecC) p x)
+            (smoothProjective_deRhamIso (d := X.dim) (toSpecC := X.toSpecC) q y)) ∧
+      (∀ {α : RationalSingularCohomology X.analyticSpace (2 * p)},
+        α ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := X.dim)
+          (toSpecC := X.toSpecC) p).hodgeClasses →
+        X.projEmbedding.canonicalLefschetzStep p α ∈
+          (smoothProjective_canonicalPureHodgeStructureEven (d := X.dim)
+            (toSpecC := X.toSpecC) (p + 1)).hodgeClasses) :=
+  letI := X.chartedSpace
+  letI := X.isManifold
+  ⟨fun _ _ F U _ hC hCU k ↦ F.excision_bijective ℚ U hC hCU k,
+   smoothProjective_deRhamIso_wedge_eq_cup (d := X.dim) (toSpecC := X.toSpecC),
+   fun hα ↦ X.canonicalLefschetzStep_mem_canonicalHodgeClasses p hα⟩
+
+/-- Faz 23 (Modül 23C): Her pürüzsüz projektif `X` için kanonik rasyonel yönelim izi
+(`X.canonicalTraceTop`), sıfır-olmayan temel sınıf (`X.fundamentalClass ∈ H_{2d}(X, ℚ)`), üst
+derece yok oluşu (`H^k(X, ℚ) = 0`, `k > 2d`), tam rasyonel Poincaré dualitesi
+(`H^k(X, ℚ) ≃ₗ[ℚ] H_{2d - k}(X, ℚ)`), evrensel Betti simetrisi (`b_k(X) = b_{2d - k}(X)`),
+ve somut `Spec ℂ`, `ℙ¹_ℂ` (`∫_{ℙ¹} H = 1`), `ℙ^N_ℂ` (`∫_{ℙ^N} H^N > 0`) kalibrasyonları! -/
+example (X : SmoothProjectiveHodgePackage.{0}) (k : ℕ) (hk : k ≤ 2 * X.dim) (N : ℕ) :
+    (∀ α : RationalSingularCohomology X.analyticSpace (2 * X.dim),
+        ((X.canonicalTraceTop α : ℚ) : ℂ) = X.canonicalTraceTopC (complexificationMap _ α)) ∧
+      X.canonicalTraceTop ≠ 0 ∧
+      (∀ α : RationalSingularCohomology X.analyticSpace (2 * X.dim),
+        α X.fundamentalClass = X.canonicalTraceTop α) ∧
+      X.fundamentalClass ≠ 0 ∧
+      Module.finrank ℚ (RationalSingularCohomology X.analyticSpace k) =
+        Module.finrank ℚ (RationalSingularCohomology X.analyticSpace (2 * X.dim - k)) ∧
+      Nonempty (RationalSingularCohomology X.analyticSpace k ≃ₗ[ℚ]
+        (singularHomologyObj X.analyticSpace (2 * X.dim - k) : Type)) ∧
+      (∀ {m : ℕ}, 2 * X.dim < m →
+        Subsingleton (RationalSingularCohomology X.analyticSpace m)) ∧
+      smoothProjective_canonicalTraceTop (d := 0) (toSpecC := projSpaceToSpecC.{0} 0)
+        (rationalSingularCupUnit (TopCat.of (ComplexPoints (projSpaceToSpecC.{0} 0)))) = 1 ∧
+      smoothProjective_canonicalTraceTop (d := 1) (toSpecC := projSpaceToSpecC.{0} 1)
+        (projHyperplaneClass.{0} 1) = 1 ∧
+      0 < smoothProjective_canonicalTraceTop (d := N) (toSpecC := projSpaceToSpecC.{0} N)
+        (cohomCast (by omega : 2 * (0 + N) = 2 * N)
+          ((projSpaceIdEmbedding.{0} N).canonicalLefschetzPow 0 N
+            (rationalSingularCupUnit (TopCat.of (ComplexPoints (projSpaceToSpecC.{0} N)))))) :=
+  ⟨X.canonicalTraceTop_cast,
+   X.canonicalTraceTop_ne_zero,
+   X.eval_fundamentalClass,
+   X.fundamentalClass_ne_zero,
+   X.betti_symmetry hk,
+   ⟨X.rationalPoincareDuality hk⟩,
+   fun hm ↦ X.rationalSingularCohomology_subsingleton_of_gt hm,
+   specComplex_canonicalTraceTop_eq.{0},
+   projSpaceOne_canonicalTraceTop_hyperplaneClass.{0},
+   projSpace_canonicalTraceTop_hyperplaneClass_pow_pos.{0} N⟩
+
+-- === TEST 31: Faz 24 — Kanonik Döngü Sınıfı Haritası, Resmi Clay İfadesi, ℙ¹/ℙ² & Fermat K3 ===
+
+/-- Faz 24 (Modül 24A–24C + Resmi İfade + Somut Örnekler + Kırmızı Takım):
+Her pürüzsüz projektif `X` için kanonik döngü sınıfı haritası `X.canonicalCycleClassMap p`,
+Hodge sınıfı üyeliği, üst derece iz kalibrasyonu, tüm `ℙ^N_ℂ` için sıfır-serbest-alanlı
+Clay Hodge Varsayımı, somut `ℙ¹_ℂ`/`ℙ²_ℂ` örnekleri (`dim_ℚ H²(ℂℙ¹, ℚ) = 1`, `cl₁([pt]) ≠ 0`),
+ve Fermat kuartik K3 yüzeyi üzerinde kanonik `hodgePiece` çökmeme teoremi
+(`H^{2,0} ≠ ⊥`, `H^{1,1} ≠ ⊥`, `H^{0,2} ≠ ⊥`) birlikte doğrulanır! -/
+example (X : SmoothProjectiveHodgePackage.{0}) (p : ℕ) (N : ℕ) :
+    (∀ z : RationalCodimCycle X.scheme p,
+        X.canonicalCycleClassMap p z ∈
+          (smoothProjective_canonicalPureHodgeStructureEven (d := X.dim)
+            (toSpecC := X.toSpecC) p).hodgeClasses) ∧
+      (∀ z : RationalCodimCycle X.scheme X.dim,
+        X.canonicalTraceTop (X.canonicalCycleClassMap X.dim z) =
+          AlgebraicGeometry.AlgebraicCycle.degree X.toSpecC z.val) ∧
+      SatisfiesClayHodgeConjecture.{0} N (projSpaceToSpecC.{0} N) ∧
+      Module.finrank ℚ
+        (RationalSingularCohomology projSpace1HodgePackage.{0}.analyticSpace 2) = 1 ∧
+      projSpace1HodgePackage.{0}.cycleClassMap 1 projSpace1_pointCycle.{0} ≠ 0 ∧
+      (∃ (Y : SmoothProjectiveHodgePackage.{0}) (q : ℕ), Y.cycleClassMap q ≠ 0) ∧
+      (smoothProjective_canonicalPureHodgeStructureEven (d := 2)
+        (toSpecC := fermatQuarticToSpecC.{0}) 1).hodgePiece 2 ≠ ⊥ ∧
+      (smoothProjective_canonicalPureHodgeStructureEven (d := 2)
+        (toSpecC := fermatQuarticToSpecC.{0}) 1).hodgePiece 1 ≠ ⊥ ∧
+      (smoothProjective_canonicalPureHodgeStructureEven (d := 2)
+        (toSpecC := fermatQuarticToSpecC.{0}) 1).hodgePiece 0 ≠ ⊥ ∧
+      (∃ (S : AlgebraicGeometry.Scheme.{0}) (d : ℕ) (toSpecC : S ⟶ SpecComplex.{0})
+          (_ : AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC)
+          (_ : IsProjectiveOverSpecC toSpecC) (q : ℕ) (r : ℤ),
+          r ≠ (q : ℤ) ∧
+          (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+            (toSpecC := toSpecC) q).hodgePiece r ≠ ⊥) :=
+  ⟨fun z ↦ X.canonicalCycleClassMap_mem_canonicalHodgeClasses p z,
+   fun z ↦ X.canonicalTraceTop_canonicalCycleClassMap z,
+   satisfiesClayHodgeConjecture_projSpace.{0} N,
+   projSpace1_finrank_H2.{0},
+   projSpace1_pointCycle_cycleClassMap_ne_zero.{0},
+   exists_smoothProjective_cycleClassMap_ne_zero.{0},
+   fermatQuartic_hodgePiece_2_0_ne_bot.{0},
+   fermatQuartic_hodgePiece_1_1_ne_bot.{0},
+   fermatQuartic_hodgePiece_0_2_ne_bot.{0},
+   canonicalHodgePieceEven_not_collapsed_to_diagonal.{0}⟩
+
+-- === TEST 32: Sıfır-Serbest-Alanlı Resmi Clay İfadesine Taşınan Temel Teoremler ===
+
+/-- Resmi sıfır-serbest-alanlı `Statement/ClayHodgeConjecture.lean` üzerine taşınan `Spec ℂ`,
+engel ikiliği ve Clay Hodge kusur modülü karakterizasyonu doğrulanır. -/
+example (X : AlgebraicGeometry.Scheme.{0}) (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
+    [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC] :
+    SatisfiesClayHodgeConjecture (d := 0) (CategoryTheory.CategoryStruct.id SpecComplex.{0}) ∧
+      (SatisfiesClayHodgeConjectureAt d toSpecC p ↔
+        Subsingleton (ClayHodgeDefect d toSpecC p)) ∧
+      (SatisfiesClayHodgeConjectureAt d toSpecC p ↔
+        ∀ (𝒪 : ClayAlgebraicObstructionInvariant d toSpecC p)
+          (α : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * p)),
+          α ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+            (toSpecC := toSpecC) p).hodgeClasses →
+          𝒪.eval α = 0) :=
+  ⟨satisfiesClayHodgeConjecture_specComplex.{0},
+   satisfiesClayHodgeConjectureAt_iff_clayHodgeDefect_subsingleton d toSpecC p,
+   satisfiesClayHodgeConjectureAt_iff_all_obstructions_vanish d toSpecC p⟩
+
+end HodgeConjecture.Tests

@@ -1,0 +1,38 @@
+# Lean 4 / Lake build and cache outputs
+/.lake/
+.lake/
+/build/
+build/
+*.olean
+*.ilean
+*.trace
+*.hash
+*.ir
+
+# Logs, run outputs, and scratch / experimental artifacts
+/logs/
+logs/
+/runs/
+runs/
+/scratch/
+scratch/
+*.log
+*.tmp
+*.bak
+*.out
+
+# Agent workflow instruction files (root and all subdirectories)
+AGENTS.md
+agents.md
+RESEARCH_PLAN.md
+**/AGENTS.md
+**/agents.md
+
+# Local IDE, Python cache, and OS metadata
+.vscode/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+Desktop.ini
