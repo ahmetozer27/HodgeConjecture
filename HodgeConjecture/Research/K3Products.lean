@@ -6,7 +6,7 @@ Authors: HodgeConjecture Project
 module
 
 public import HodgeConjecture.Foundations.PolarizedHodge
-public import HodgeConjecture.Legacy.LegacyHodgePackage
+public import HodgeConjecture.Statement.ClayHodgeConjecture
 
 /-!
 # K3 Surfaces, Simplicity of Transcendental Lattices, and K3 Products `S₁ × S₂`
@@ -41,7 +41,7 @@ open scoped TensorProduct
 
 namespace HodgeConjecture.Research
 
-open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Legacy
+open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Statement
 
 universe u
 
@@ -540,23 +540,31 @@ theorem hodgeMorphism_zero_or_bijective_of_simple {k : ℤ} {V W : PureHodgeStru
 
 -- === BÖLÜM 4: K3 Çarpımı S₁ × S₂ İçin Hodge Varsayımı İndirgemesi ===
 
-/-- **K3 Product Hodge Reduction**: On `X = S₁ × S₂`, once `Hdg²(S₁ × S₂)` splits into the
-divisor/Künneth-trivial part `DivPart` (already algebraic via Lefschetz `(1, 1)`) and the
+/-- **K3 Product Hodge Reduction**: On `X = S₁ × S₂`, once canonical `Hdg²(S₁ × S₂)` splits into
+the divisor/Künneth-trivial part `DivPart` (already algebraic via Lefschetz `(1, 1)`) and the
 transcendental correspondence subspace `TransCorr` (corresponding to `Hom_HS(T(S₁), T(S₂))`),
-the Hodge Conjecture at `p = 2` holds for `S₁ × S₂` if and only if `TransCorr` is algebraic. -/
-theorem k3Product_hodge_iff_transcendental_algebraic
-    (X : SmoothProjectiveHodgePackage.{u})
-    (DivPart TransCorr : Submodule ℚ (X.cohomology 2).carrier)
-    (hDiv : DivPart ≤ X.algebraicClasses 2)
-    (hsplit : (X.cohomology 2).hodgeClasses = DivPart ⊔ TransCorr) :
-    SatisfiesHodgeConjectureAt X 2 ↔ TransCorr ≤ X.algebraicClasses 2 := by
-  rw [satisfiesHodgeConjectureAt_iff_algebraicClasses_eq]
+`SatisfiesClayHodgeConjectureAt d toSpecC 2` holds for `S₁ × S₂` if and only if `TransCorr` is
+algebraic. -/
+theorem k3Product_hodge_iff_transcendental_algebraic {X : AlgebraicGeometry.Scheme.{u}} (d : ℕ)
+    (toSpecC : X ⟶ HodgeConjecture.Cycles.SpecComplex.{u})
+    [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC]
+    [HodgeConjecture.Cycles.IsProjectiveOverSpecC toSpecC]
+    (DivPart TransCorr : Submodule ℚ
+      (HodgeConjecture.Cycles.RationalSingularCohomology
+        (TopCat.of (HodgeConjecture.Cycles.ComplexPoints toSpecC)) (2 * 2)))
+    (hDiv : DivPart ≤ HodgeConjecture.Statement.canonicalAlgebraicClasses d toSpecC 2)
+    (hsplit : (HodgeConjecture.Cohomology.smoothProjective_canonicalPureHodgeStructureEven
+      (d := d) (toSpecC := toSpecC) 2).hodgeClasses = DivPart ⊔ TransCorr) :
+    HodgeConjecture.Statement.SatisfiesClayHodgeConjectureAt d toSpecC 2 ↔
+      TransCorr ≤ HodgeConjecture.Statement.canonicalAlgebraicClasses d toSpecC 2 := by
+  rw [HodgeConjecture.Statement.satisfiesClayHodgeConjectureAt_iff_algebraicClasses_eq]
   constructor
   · intro heq
     rw [heq, hsplit]
     exact le_sup_right
   · intro hT
-    refine le_antisymm (X.algebraicClasses_le_hodgeClasses 2) ?_
+    refine le_antisymm
+      (HodgeConjecture.Statement.canonicalAlgebraicClasses_le_hodgeClasses d toSpecC 2) ?_
     rw [hsplit]
     exact sup_le hDiv hT
 

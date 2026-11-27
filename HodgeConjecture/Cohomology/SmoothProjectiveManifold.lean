@@ -18,9 +18,8 @@ dimension `d` (`[SmoothOfRelativeDimension d toSpecC]`, `[IsProjectiveOverSpecC 
 canonical complex analytic space `ComplexPoints toSpecC` (endowed with
 `canonicalAnalyticTopology toSpecC`) is canonically a **`d`-dimensional holomorphic complex
 manifold** (`IsManifold 𝓘(ℂ, Fin d → ℂ) ω`), every `Spec ℂ`-morphism between smooth projective
-schemes is holomorphic, every projective closed immersion `e : X ↪ ℙ^N_ℂ` is a
-**`HolomorphicImmersion`**, and therefore EVERY `X : SmoothProjectiveHodgePackage.{u}`
-automatically carries:
+schemes is holomorphic, and every projective closed immersion `e : X ↪ ℙ^N_ℂ` is a
+**`HolomorphicImmersion`**, yielding:
 
 1. **Holomorphic Local Implicit Graph from `SubmersivePresentation`**
    (`exists_holomorphic_local_graph`):
@@ -45,12 +44,6 @@ automatically carries:
      every `Spec ℂ`-morphism is holomorphic (`complexPoints_holomorphicMap_of_hom`), proves
      biholomorphism on `ℙ^N_ℂ` (`smoothProjectiveManifold_biholomorphic_projSpace`), and
      constructs `ProjectiveEmbedding.holomorphicImmersion`.
-4. **Canonical Kähler Metric, `BigradedKahlerHarmonicPackage`, & Nonzero `deRhamTraceTop` on EVERY
-   `SmoothProjectiveHodgePackage`**:
-   - Derives `X.chartedSpace`, `X.isManifold`, `X.holomorphicEmbedding`, `X.kahlerMetric`,
-     `X.bigradedHarmonicPackage`, `X.kahlerVolume_integral_pos`, `X.deRhamTraceTop_ne_zero`,
-     `X.nontrivial_deRhamCohomology_even`, and `X.isInternal_harmonicBidegree` with ZERO free
-     fields and ZERO extra hypotheses!
 -/
 
 @[expose] public section
@@ -2167,7 +2160,7 @@ def projectiveEmbedding_holomorphicImmersion {X : Scheme.{u}} {d : ℕ}
 
 end HodgeConjecture.Cohomology
 
--- === BÖLÜM 4: SmoothProjectiveHodgePackage Kanonik Kähler Metriği ve Harmonik Paket ===
+-- === BÖLÜM 4: ProjectiveEmbedding Holomorf Gömülme Nokta-Notasyonu ===
 
 namespace HodgeConjecture.Cycles
 
@@ -2187,105 +2180,5 @@ def ProjectiveEmbedding.holomorphicImmersion {X : Scheme.{u}} {d : ℕ}
       _ (instChartedSpaceProjSpaceComplexPoints.{u} e.ambientDim)
       (instIsManifoldProjSpaceComplexPoints.{u} e.ambientDim) :=
   projectiveEmbedding_holomorphicImmersion e
-
-namespace SmoothProjectiveHodgePackage
-
-/-- **Canonical Complex Charted Space on EVERY `SmoothProjectiveHodgePackage`** (`X.chartedSpace`),
-modelled on `Fin X.dim → ℂ` with ZERO free fields! -/
-@[instance_reducible]
-def chartedSpace (X : SmoothProjectiveHodgePackage.{u}) :
-    ChartedSpace (Fin X.dim → ℂ) (ComplexPoints X.toSpecC) :=
-  smoothProjectiveChartedSpace X.dim X.toSpecC
-
-/-- **Canonical Holomorphic Complex Manifold Structure on EVERY `SmoothProjectiveHodgePackage`**
-(`X.isManifold : IsManifold (𝓘(ℂ, Fin X.dim → ℂ)) ω (ComplexPoints X.toSpecC)`), ZERO free
-fields! -/
-theorem isManifold (X : SmoothProjectiveHodgePackage.{u}) :
-    @IsManifold ℂ _ (Fin X.dim → ℂ) _ _ (Fin X.dim → ℂ) _ (𝓘(ℂ, Fin X.dim → ℂ)) ω
-      (ComplexPoints X.toSpecC) _ X.chartedSpace :=
-  smoothProjectiveIsManifold X.dim X.toSpecC
-
-/-- **Canonical Holomorphic Projective Immersion `X(ℂ) ↪ ℙ^N_ℂ(ℂ)`** for EVERY
-`X : SmoothProjectiveHodgePackage.{u}`! -/
-def holomorphicEmbedding (X : SmoothProjectiveHodgePackage.{u}) :
-    @HolomorphicImmersion X.dim X.projEmbedding.ambientDim
-      (ComplexPoints X.toSpecC)
-      (ComplexPoints (projSpaceToSpecC.{u} X.projEmbedding.ambientDim))
-      _ X.chartedSpace X.isManifold
-      _ (instChartedSpaceProjSpaceComplexPoints.{u} X.projEmbedding.ambientDim)
-      (instIsManifoldProjSpaceComplexPoints.{u} X.projEmbedding.ambientDim) :=
-  X.projEmbedding.holomorphicImmersion
-
-/-- **Canonical Induced Fubini–Study Kähler Metric** on EVERY `X : SmoothProjectiveHodgePackage`
-(ZERO free fields, ZERO extra hypotheses)! -/
-def kahlerMetric (X : SmoothProjectiveHodgePackage.{u}) :
-    @KahlerManifoldMetric X.dim (ComplexPoints X.toSpecC) _ X.chartedSpace X.isManifold :=
-  letI := X.chartedSpace
-  letI := X.isManifold
-  X.holomorphicEmbedding.inducedKahlerMetric
-
-/-- **Canonical `BigradedKahlerHarmonicPackage`** on EVERY `X : SmoothProjectiveHodgePackage`
-(ZERO free fields, ZERO extra hypotheses)! -/
-def bigradedHarmonicPackage (X : SmoothProjectiveHodgePackage.{u}) :
-    BigradedKahlerHarmonicPackage.{u} :=
-  letI := X.chartedSpace
-  letI := X.isManifold
-  X.holomorphicEmbedding.bigradedHarmonicPackage
-
-/-- **Strict Positivity of the Canonical Kähler Volume Integral `∫_{X(ℂ)} ω^n / n! > 0`** for
-EVERY `X : SmoothProjectiveHodgePackage`! -/
-theorem kahlerVolume_integral_pos (X : SmoothProjectiveHodgePackage.{u}) :
-    letI := X.chartedSpace
-    letI := X.isManifold
-    0 < (smoothManifoldIntegral X.dim (ComplexPoints X.toSpecC)
-      X.holomorphicEmbedding.inducedVolumeForm).re := by
-  let := X.chartedSpace
-  let := X.isManifold
-  have : Nonempty (ComplexPoints X.toSpecC) := X.nonempty_analyticSpace
-  exact inducedVolumeForm_integral_pos X.holomorphicEmbedding
-
-/-- **Universal Non-Vanishing of the Canonical de Rham Top-Degree Orientation Trace**:
-For EVERY `X : SmoothProjectiveHodgePackage`,
-`deRhamTraceTop X.dim (ComplexPoints X.toSpecC) ≠ 0`! -/
-theorem deRhamTraceTop_ne_zero (X : SmoothProjectiveHodgePackage.{u}) :
-    letI := X.chartedSpace
-    letI := X.isManifold
-    deRhamTraceTop X.dim (ComplexPoints X.toSpecC) ≠ 0 := by
-  let := X.chartedSpace
-  let := X.isManifold
-  intro h0
-  have htr := LinearMap.congr_fun h0
-    (deRhamClass X.holomorphicEmbedding.inducedVolumeForm
-      X.holomorphicEmbedding.inducedVolumeForm_closed)
-  rw [deRhamTraceTop_deRhamClass, LinearMap.zero_apply] at htr
-  have hpos := X.kahlerVolume_integral_pos
-  rw [htr, Complex.zero_re] at hpos
-  exact lt_irrefl 0 hpos
-
-/-- **Universal Even-Degree de Rham Cohomology Nontriviality**:
-For EVERY `X : SmoothProjectiveHodgePackage` and EVERY `m ≤ X.dim`, `H^{2m}_{dR}(X(ℂ), ℂ)` is
-provably nontrivial (represented by the nonzero harmonic `(m, m)`-form `ω^m`)! -/
-theorem nontrivial_deRhamCohomology_even (X : SmoothProjectiveHodgePackage.{u})
-    {m : ℕ} (hm : m ≤ X.dim) :
-    letI := X.chartedSpace
-    letI := X.isManifold
-    Nontrivial (DeRhamCohomology X.dim (ComplexPoints X.toSpecC) (2 * m)) := by
-  let := X.chartedSpace
-  let := X.isManifold
-  have : Nonempty (ComplexPoints X.toSpecC) := X.nonempty_analyticSpace
-  exact HodgeConjecture.Cohomology.nontrivial_deRhamCohomology_even hm X.kahlerMetric
-
-/-- **Universal Analytic Harmonic Hodge Decomposition**:
-For EVERY `X : SmoothProjectiveHodgePackage` and EVERY degree `k : ℕ`, the harmonic `k`-forms on
-`X(ℂ)` decompose as the internal direct sum of their harmonic `(p, k - p)` bidegree pieces! -/
-theorem isInternal_harmonicBidegree (X : SmoothProjectiveHodgePackage.{u}) (k : ℕ) :
-    letI := X.chartedSpace
-    letI := X.isManifold
-    DirectSum.IsInternal (HarmonicBidegreeSubmodule X.kahlerMetric k) := by
-  let := X.chartedSpace
-  let := X.isManifold
-  exact HodgeConjecture.Cohomology.isInternal_harmonicBidegree X.kahlerMetric k
-
-end SmoothProjectiveHodgePackage
 
 end HodgeConjecture.Cycles

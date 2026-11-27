@@ -46,8 +46,7 @@ de Rham Isomorphism** for **EVERY** smooth projective variety `X / Spec ℂ`:
 4. **Unconditional Full `C^∞` de Rham Isomorphism for Every Smooth Projective `X / Spec ℂ`**:
    - Plugs `exists_goodCover_smoothProjective` into `PoincareMayerVietoris`'s good-cover machinery
      to export `smoothProjective_cinfDeRhamToSmoothSingular_bijective`,
-     `smoothProjective_singularToSmoothSingular_bijective`, `smoothProjective_deRhamIso`, and
-     `SmoothProjectiveHodgePackage.exists_goodCover` / `SmoothProjectiveHodgePackage.deRhamIso`.
+     `smoothProjective_singularToSmoothSingular_bijective`, and `smoothProjective_deRhamIso`.
 -/
 
 @[expose] public section
@@ -1089,27 +1088,3 @@ def smoothProjective_deRhamIso
     (exists_goodCover_smoothProjective (d := d) (toSpecC := toSpecC)).choose_spec.choose_spec
 
 end HodgeConjecture.Cohomology
-
-namespace HodgeConjecture.Cycles.SmoothProjectiveHodgePackage
-
-open HodgeConjecture.Cohomology
-
-/-- **Universal Finite Good Cover on EVERY `SmoothProjectiveHodgePackage`**. -/
-theorem exists_goodCover (X : SmoothProjectiveHodgePackage.{u}) :
-    letI := X.chartedSpace
-    letI := X.isManifold
-    letI := isManifold_real_infty X.dim (ComplexPoints X.toSpecC)
-    ∃ (r : ℕ) (U : Fin r → Opens (ComplexPoints X.toSpecC)),
-      IsGoodCover (Fin X.dim → ℂ) r U :=
-  exists_goodCover_smoothProjective (d := X.dim) (toSpecC := X.toSpecC)
-
-/-- **Unconditional Full `C^∞` de Rham Isomorphism on EVERY `SmoothProjectiveHodgePackage`**:
-canonical `ℂ`-linear isomorphism `H^k_{dR,C^∞}(X(ℂ), ℂ) ≃ₗ[ℂ] ℂ ⊗_ℚ H^k_{sing}(X(ℂ), ℚ)`! -/
-def deRhamIso (X : SmoothProjectiveHodgePackage.{u}) (k : ℕ) :
-    letI := X.chartedSpace
-    letI := X.isManifold
-    CInfDeRhamCohomology X.dim (ComplexPoints X.toSpecC) k ≃ₗ[ℂ]
-      Complexification (RationalSingularCohomology X.analyticSpace k) :=
-  smoothProjective_deRhamIso (d := X.dim) (toSpecC := X.toSpecC) k
-
-end HodgeConjecture.Cycles.SmoothProjectiveHodgePackage

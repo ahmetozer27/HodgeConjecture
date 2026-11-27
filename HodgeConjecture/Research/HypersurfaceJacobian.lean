@@ -39,7 +39,7 @@ noncomputable section
 
 namespace HodgeConjecture.Research
 
-open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Legacy
+open HodgeConjecture HodgeConjecture.Cycles
 
 universe u
 

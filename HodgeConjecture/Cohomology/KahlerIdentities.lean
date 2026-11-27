@@ -6,7 +6,7 @@ Authors: HodgeConjecture Project
 module
 
 public import HodgeConjecture.Cohomology.HodgeStarAndHarmonics
-public import HodgeConjecture.Cohomology.FrolicherAndCurrents
+public import HodgeConjecture.Cohomology.DolbeaultKahlerPackage
 
 /-!
 # Sub-phase 3D-1: Lefschetz Operators `L, Λ`, Holomorphic Kähler Normal Coordinates,

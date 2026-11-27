@@ -12,7 +12,7 @@ public import HodgeConjecture.Cohomology.CanonicalCycleClassMap
 
 This module is the **SOLE OFFICIAL STATEMENT** of the **Clay Mathematics Institute Millennium Prize
 Hodge Conjecture** (Deligne 2000) in this project, formulated with **ZERO free structure fields**
-and **ZERO dependency on `Legacy/LegacyHodgePackage.lean`**. It quantifies solely over an arbitrary
+and **ZERO packaged legacy wrappers**. It quantifies solely over an arbitrary
 smooth complex projective algebraic scheme `X ⟶ Spec ℂ` (`[SmoothOfRelativeDimension d toSpecC]`
 and `[IsProjectiveOverSpecC toSpecC]`):
 

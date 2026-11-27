@@ -15,7 +15,7 @@ public import HodgeConjecture.Foundations.HodgeOperations
 public import HodgeConjecture.Foundations.ComplexGeometry
 public import HodgeConjecture.Foundations.LinearKahler
 
--- 2. Cebirsel Döngüler, Projektif Analitifikasyon ve Döngü Sınıfı Dönüşümü (cl_p)
+-- 2. Cebirsel Döngüler, Projektif Analitifikasyon ve Tekil Kohomoloji Altyapısı
 public import HodgeConjecture.Cycles.AlgebraicCycles
 public import HodgeConjecture.Cycles.ProjectiveAnalytification
 public import HodgeConjecture.Cycles.SingularCohomologyBase
@@ -23,10 +23,8 @@ public import HodgeConjecture.Cycles.CycleClassMap
 
 -- 3. Kohomoloji, de Rham–Dolbeault–Kähler & Eliptik Hodge–Thom Döngü Altyapısı
 -- DİKKAT: Projenin TEK RESMİ Clay Milenyum hedefi `HodgeConjecture.Statement.ClayHodgeConjecture`
--- modülündeki sıfır serbest alanlı `ClayMillenniumHodgeConjecture` ifadesidir (Sıfır-Legacy!).
-public import HodgeConjecture.Cohomology.LefschetzOneOne
-public import HodgeConjecture.Cohomology.DeRhamDolbeaultGAGA
-public import HodgeConjecture.Cohomology.FrolicherAndCurrents
+-- modülündeki sıfır serbest alanlı `ClayMillenniumHodgeConjecture` ifadesidir.
+public import HodgeConjecture.Cohomology.DolbeaultKahlerPackage
 public import HodgeConjecture.Cohomology.ProjectiveComplexManifold
 public import HodgeConjecture.Cohomology.ManifoldDifferentialForms
 public import HodgeConjecture.Cohomology.ExteriorBidegreeDolbeault
@@ -53,12 +51,20 @@ public import HodgeConjecture.Cohomology.CompactSupportThomPairing
 public import HodgeConjecture.Cohomology.SubvarietyVolumeAndCutoff
 public import HodgeConjecture.Cohomology.CanonicalCycleClassMap
 
--- 5. TEK RESMİ CLAY MİLENYUM İFADESİ (Sıfır Serbest Alanlı Ana Teorem & Kırmızı Takım Örnekleri)
+-- 4. TEK RESMİ CLAY MİLENYUM İFADESİ (Sıfır Serbest Alanlı Ana Teorem & Kırmızı Takım Örnekleri)
 public import HodgeConjecture.Statement.ClayHodgeConjecture
 public import HodgeConjecture.Cohomology.CanonicalExamples
 public import HodgeConjecture.Cohomology.FermatQuarticNonCollapse
+public import HodgeConjecture.Cohomology.LefschetzOneOne
+public import HodgeConjecture.Cohomology.DeRhamDolbeaultGAGA
+public import HodgeConjecture.Cohomology.FrolicherAndCurrents
 
--- 5. Kol 1 (Pozitif/Motivik), Kol 2 (Engeller) ve Kol 3 (Hodge Halkası & Keşif Motoru)
+-- 5. Faz 25 — Evrensel Hard Lefschetz, Eşdüzey-1 (Coniveau) & Hayalet Hodge Sınıfı İkiliği
+public import HodgeConjecture.Cohomology.CanonicalHardLefschetz
+public import HodgeConjecture.Cohomology.ConiveauReductionEquiv
+public import HodgeConjecture.Research.ConiveauVanishingDuality
+
+-- 6. Kol 1 (Pozitif/Motivik), Kol 2 (Engeller) ve Kol 3 (Hodge Halkası & Keşif Motoru)
 public import HodgeConjecture.Research.KnownCases
 public import HodgeConjecture.Research.Obstructions
 public import HodgeConjecture.Research.AbelianFourfolds

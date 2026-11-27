@@ -52,13 +52,18 @@ open HodgeConjecture.Research.WeilTypeAbelianFourfold in
 -- === KOMPLEKS GEOMETRİ, CEBİRSEL DÖNGÜLER & HODGE VARSAYIMI ===
 #print axioms HodgeConjecture.ComplexGeometry.global_holomorphic_is_const
 #print axioms HodgeConjecture.Cycles.isCodimCycle_one_iff_isWeilDivisor
-#print axioms HodgeConjecture.Cycles.SmoothProjectiveHodgePackage.algebraicClasses_le_hodgeClasses
+#print axioms HodgeConjecture.Statement.canonicalAlgebraicClasses_le_hodgeClasses
 
 -- === FAZ 2: LEFSCHETZ (1,1), BOYUT ≤ 3, KARŞIT ÖRNEKLER VE WEİL SINIRI ===
-#print axioms HodgeConjecture.Cohomology.lefschetz_one_one_of_exponential_sequence
-#print axioms HodgeConjecture.Cohomology.hodgeConjecture_of_dim_le_three
+#print axioms HodgeConjecture.Cohomology.clay_lefschetz_one_one_algebraicClasses_eq
+#print axioms HodgeConjecture.Cohomology.clay_dim_le_three_cycleClass_surjective
+#print axioms HodgeConjecture.Research.satisfiesClayHodgeConjecture_of_forall_le_dim
+#print axioms HodgeConjecture.Research.satisfiesClayHodgeConjectureAt_of_compatible_surj
 #print axioms HodgeConjecture.Research.kollarDivisibility_fails_integral
 #print axioms HodgeConjecture.Research.kollarDivisibility_holds_rational
+#print axioms HodgeConjecture.Research.not_satisfiesKahlerHodgeAt_nonProjectiveTorus
+#print axioms HodgeConjecture.Research.not_satisfiesKahlerHodge_nonProjectiveTorus
+#print axioms HodgeConjecture.Research.canonicalCycleClassMap_ne_zero_of_irreducible
 #print axioms HodgeConjecture.Research.counterexample_must_have_dim_ge_four
 #print axioms HodgeConjecture.Research.finrank_Q8
 #print axioms HodgeConjecture.Research.q8ImagQuadOp_sq
@@ -82,7 +87,7 @@ open HodgeConjecture.Research.WeilTypeAbelianFourfold in
 open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms fourfold_weil_algebraic_of_sixfold_descent
 #print axioms HodgeConjecture.Research.obstruction_vanishes_of_semiRegular
-#print axioms HodgeConjecture.Research.not_mem_algebraicClasses_of_obstruction_ne_zero
+#print axioms HodgeConjecture.Research.not_mem_canonicalAlgebraicClasses_of_obstruction_ne_zero
 
 -- === FAZ 4: 3 BAĞIMSIZ KOL (OPERASYONLAR, K3 BÖLÜM CEBİRİ, NORMAL FONKSİYONLAR, KUSUR MODÜLÜ) ===
 #print axioms HodgeConjecture.mem_hodgeClasses_directSum_iff
@@ -91,13 +96,12 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.exists_hodgeEnd_inv_of_ne_zero
 #print axioms HodgeConjecture.Research.hodgeMorphism_factor_through_bijective
 #print axioms HodgeConjecture.Research.counterexample_via_griffiths_invariant
-#print axioms HodgeConjecture.Research.hodgeConjectureAt_of_projector_split
-#print axioms HodgeConjecture.Research.hodgeDefect_finrank_add
+#print axioms HodgeConjecture.Research.clayHodgeConjectureAt_of_projector_split
 #print axioms HodgeConjecture.Research.irreducible_summand_all_or_nothing
 #print axioms HodgeConjecture.Research.algebraic_of_single_nonzero_in_irreducible
-#print axioms HodgeConjecture.Research.finrank_le_hodgeDefect_of_disjoint
+#print axioms HodgeConjecture.Research.finrank_le_clayHodgeDefect_of_disjoint
 #print axioms HodgeConjecture.Research.hodgeRing_algebraic_of_generators
-#print axioms HodgeConjecture.Research.hodgeConjectureAt_iff_witness_per_irreducible_summand
+#print axioms HodgeConjecture.Research.clayHodgeConjectureAt_iff_witness_per_irreducible_summand
 #print axioms HodgeConjecture.Research.obstruction_amplifies_to_full_irreducible_defect
 #print axioms HodgeConjecture.Research.simple_hodgeEnd_leftIdeal_eq_top
 
@@ -133,8 +137,8 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.isHodgeIsometry_bijective
 #print axioms HodgeConjecture.Research.hodgeEnd_lifts_to_doubled_clifford_aut
 #print axioms HodgeConjecture.Research.k3_subspace_algebraic_of_kugaSatake
-#print axioms HodgeConjecture.Research.hodgeConjectureAt_of_diagonal_support
-#print axioms HodgeConjecture.Research.hodgeConjectureAt_of_diagonal_support_dim_le_three
+#print axioms HodgeConjecture.Research.clayHodgeConjectureAt_of_diagonal_support
+#print axioms HodgeConjecture.Research.clayHodgeConjectureAt_of_diagonal_support_dim_le_three
 #print axioms HodgeConjecture.Research.refutes_hodge_and_diagonal_of_unramified_obstruction
 #print axioms HodgeConjecture.Research.fourfold_hodge_iff_primitive_algebraic
 
@@ -220,6 +224,8 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Cohomology.kahler_laplacianDeRham_eq_add_and_two_dbar
 #print axioms HodgeConjecture.Cohomology.kahler_harmonic_deRham_eq_dolbeault
 #print axioms HodgeConjecture.Cohomology.algebraicClasses_eq_range_clAn_of_chowGAGA
+#print axioms HodgeConjecture.Cohomology.satisfiesClayHodgeConjectureAt_iff_analytic_surjective
+#print axioms HodgeConjecture.Cohomology.no_surjective_chowGAGA_on_nonProjectiveTorus
 #print axioms HodgeConjecture.Research.doubledB1_sq_and_B2_sq
 #print axioms HodgeConjecture.Research.doubledMinusIdempotent_eq_half_one_sub_B1_B2
 #print axioms HodgeConjecture.Research.doubledK_sq_eq_neg_four_minusIdempotent
@@ -245,6 +251,7 @@ open HodgeConjecture.Research in
 #print axioms weilSixfold_defect_ge_two_of_single_griffiths_obstruction
 #print axioms HodgeConjecture.Cohomology.frolicher_harmonic_bidegree_proj_mem
 #print axioms HodgeConjecture.Cohomology.algebraic_of_poincareLelong_current
+#print axioms HodgeConjecture.Cohomology.satisfiesClayHodgeConjectureAt_of_poincareLelong_surjective
 
 -- === FAZ 13: 4-DÜZLEM CAYLEY–SPİN ROTASYONU, EŞDEĞERLİ 4-KATLI IVHS & WEİL 6-KATLI KALDIRMA ===
 open HodgeConjecture.Research in
@@ -276,20 +283,12 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 open HodgeConjecture.Research in
 #print axioms sixfold_and_fourfold_algebraic_of_single_poincareLelong_weil_witness
 
--- === FAZ 14: ADIM 1 & ADIM 2 MİMARİ TEMİZLİĞİ (singularHomologyFunctor & degree) ===
+-- === FAZ 14 & 15: SINGULAR HOMOLOGY FUNCTOR, ℂ-NOKTALARI & DERECE KALİBRASYONU ===
 #print axioms HodgeConjecture.Cycles.singularCohomologyPullback_id
 #print axioms HodgeConjecture.Cycles.singularCohomologyPullback_comp
-#print axioms HodgeConjecture.Cycles.SmoothProjectiveHodgePackage.smooth
-#print axioms HodgeConjecture.Cycles.SmoothProjectiveHodgePackage.cycleClassMap_dim_ne_zero
-#print axioms HodgeConjecture.Cycles.SmoothProjectiveHodgePackage.algebraicClasses_dim_ne_bot
-#print axioms HodgeConjecture.Cycles.SmoothProjectiveHodgePackage.hodgeClasses_dim_ne_bot
 #print axioms HodgeConjecture.Cycles.pointHomology_subsingleton_of_ne_zero
 #print axioms HodgeConjecture.Cycles.pointCohom_subsingleton_of_ne_zero
 #print axioms HodgeConjecture.Cycles.specComplexUnitCycle_degree
-#print axioms HodgeConjecture.Cycles.specComplex_cycleClassMap_zero_ne_zero
-#print axioms HodgeConjecture.Research.smoothProjective_cycleClassMap_dim_never_zero
-
--- === FAZ 15: ℂ-NOKTALARINDAN TÜRETİLMİŞ analyticSpace & TÜM EŞBOYUTLARDA KALİBRASYON ===
 #print axioms HodgeConjecture.Cycles.ComplexPoints.toSchemePoint_map
 #print axioms HodgeConjecture.Cycles.ComplexPoints.map_id
 #print axioms HodgeConjecture.Cycles.ComplexPoints.map_comp
@@ -297,47 +296,6 @@ open HodgeConjecture.Research in
 #print axioms HodgeConjecture.Cycles.ComplexPoints.degree_pointCycle
 #print axioms HodgeConjecture.Cycles.complexPointsTopMap_id
 #print axioms HodgeConjecture.Cycles.complexPointsTopMap_comp
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms analyticSpace_coe
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms pullbackCohomology_id
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms lefschetzStep_mem_hodgeClasses
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms lefschetzStep_mem_algebraicClasses
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms cycleClassMap_hyperplaneIntersectToTop
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms lefschetzToTop_mem_hodgeClasses
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms lefschetzToTop_mem_algebraicClasses
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms hyperplaneIntersectToTop_hyperplanePowerCycle
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms exists_cycle_hyperplaneDegree_ne_zero
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms traceTop_lefschetzToTop_cycleClassMap
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms cycleClassMap_ne_zero_of_le_dim
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms cycleClassMap_intermediate_ne_zero
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms algebraicClasses_ne_bot_of_le_dim
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms hodgeClasses_ne_bot_of_le_dim
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms lefschetzToTop_ne_zero_of_le_dim
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms hyperplaneIntersectToTop_ne_zero_of_le_dim
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms hyperplaneIntersectStep_ne_zero_of_lt_dim
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms lefschetzStep_ne_zero_of_lt_dim
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms exists_zeroCycle_degree_ne_zero
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms cycleClassMap_zero_ne_zero
-#print axioms HodgeConjecture.Research.smoothProjective_cycleClassMap_never_zero_of_le_dim
 
 -- === MADDE 1 & MADDE 2: GERÇEK PROJEKTİFLİK (Proj) & KANONİK ANALİTİK TOPOLOJİ ===
 #print axioms HodgeConjecture.Cycles.instIsProperProjSpaceToSpecC
@@ -357,12 +315,6 @@ open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
 #print axioms HodgeConjecture.Cycles.continuous_toSchemePoint_of_isProjective
 #print axioms HodgeConjecture.Cycles.continuous_map_of_isProjective
 #print axioms HodgeConjecture.Cycles.not_discreteTopology_projSpaceComplex
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms continuous_toSchemePoint
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms analyticMap_comp
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms pullbackCohomology_comp
 #print axioms HodgeConjecture.Cycles.isProjectiveOverSpecC_of_isClosedImmersion
 #print axioms HodgeConjecture.Cycles.isProjectiveOverSpecC_of_iso
 #print axioms HodgeConjecture.Cycles.isClosedEmbedding_map_of_isClosedImmersion
@@ -370,14 +322,6 @@ open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
 #print axioms HodgeConjecture.Cycles.nonempty_complexPoints_of_smooth
 #print axioms HodgeConjecture.Cycles.infinite_complexPoints_of_smooth
 #print axioms HodgeConjecture.Cycles.not_discreteTopology_of_smooth_projective
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms nonempty_scheme
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms nonempty_analyticSpace
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms infinite_analyticSpace_of_pos_dim
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms not_discreteTopology_analyticSpace_of_pos_dim
 
 -- === FAZ 16: ALT-FAZ 3A (ℙ^N_ℂ KOMPLEKS MANİFOLD & FUBİNİ–STUDY) & ALT-FAZ 4B-1 (CUP PRODUCT) ===
 open HodgeConjecture.Cohomology in
@@ -524,16 +468,6 @@ open HodgeConjecture.Cycles in
 #print axioms ProjectiveEmbedding.lefschetzToTopCanonical_dim
 open HodgeConjecture.Cycles in
 #print axioms ProjectiveEmbedding.lefschetzToTopCanonical_step
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms lefschetzStep_eq_canonicalLefschetzOp
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms lefschetzToTop_dim
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms lefschetzToTop_step
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms hyperplaneIntersectToTop_dim
-open HodgeConjecture.Cycles.SmoothProjectiveHodgePackage in
-#print axioms hyperplaneIntersectToTop_step
 
 -- === FAZ 18: ALT-FAZ 3C-1 (WEDGE, BIDEGREE Ω^{p,q}, GLOBAL ∂/∂̄, PULLBACK) ===
 open HodgeConjecture.Cohomology in
@@ -610,8 +544,6 @@ open HodgeConjecture.Cohomology in
 #print axioms deRhamTraceTop_projSpace_ne_zero
 open HodgeConjecture.Cohomology in
 #print axioms nontrivial_deRhamCohomology_top_projSpace
-open HodgeConjecture.Cohomology in
-#print axioms DeRhamSingularTopBridge.traceTop_unique
 
 -- === FAZ 18: ALT-FAZ 3C-2 (HODGE YILDIZI ⋆, MATHLIB KÖPRÜSÜ, L², d*/∂*/∂̄* & HARMONİKLER) ===
 open HodgeConjecture.Cohomology in
@@ -851,10 +783,6 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms specComplexHarmonicSingularComparisonIso
 open HodgeConjecture.Cohomology in
-#print axioms specComplexDeRhamSingularTopBridge
-open HodgeConjecture.Cohomology in
-#print axioms specComplexDeRhamSingularTopBridge_comparison_eq
-open HodgeConjecture.Cohomology in
 #print axioms specComplex_canonicalHodgePiece_eq_pointHodgePiece
 open HodgeConjecture.Cohomology in
 #print axioms smoothCP1Simplex_δ_eq_constInf
@@ -906,24 +834,6 @@ open HodgeConjecture.Cohomology in
 #print axioms projectiveEmbedding_holomorphicImmersion
 open HodgeConjecture.Cycles in
 #print axioms ProjectiveEmbedding.holomorphicImmersion
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.chartedSpace
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.isManifold
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.holomorphicEmbedding
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.kahlerMetric
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.bigradedHarmonicPackage
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.kahlerVolume_integral_pos
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.deRhamTraceTop_ne_zero
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.nontrivial_deRhamCohomology_even
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.isInternal_harmonicBidegree
 
 -- === FAZ 20 (ALT-FAZ 3E-2): POINCARÉ, ALTBÖLÜM, MAYER–VIETORIS & KOŞULSUZ ℙ^N_ℂ ===
 open HodgeConjecture.Cohomology in
@@ -1086,10 +996,6 @@ open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_singularToSmoothSingular_bijective
 open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_deRhamIso
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.exists_goodCover
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.deRhamIso
 
 -- === FAZ 21 (BİLEŞEN 2): EVRENSEL SONLU-BOYUTLULUK, KANONİK İZ & POINCARÉ ÇİFTLENMESİ ===
 open HodgeConjecture.Cohomology in
@@ -1128,20 +1034,6 @@ open HodgeConjecture.Cohomology in
 #print axioms harmonic_poincarePairing_nondegenerate
 open HodgeConjecture.Cohomology in
 #print axioms deRhamPoincarePairing_bidegree_eq_zero
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.rationalSingularCohomology_finite
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.cinfDeRhamCohomology_finite
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.harmonicDeRhamForms_finite
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.canonicalTraceTopC
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.canonicalTraceTopC_ne_zero
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.nontrivial_rationalSingularCohomology_even
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.poincarePairing
 
 -- === FAZ 22 (MODÜL 22A): C^∞ KÄHLER ÖZDEŞLİKLERİ, HARMONİK AYRIŞIM & METRİK OPERATÖRÜ ===
 open HodgeConjecture.Cohomology in
@@ -1282,10 +1174,6 @@ open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_canonicalPureHodgeStructure
 open HodgeConjecture.Cohomology in
 #print axioms canonicalHodgePiece_lefschetz_compat
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.cinfHarmonicToCInfDeRham_bijective
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.canonicalPureHodgeStructure
 
 -- === FAZ 23 (MODÜL 23A): GÖRELİ EKSİZYON, KOMPAKT DESTEK & MV BEŞ-LEMMA ===
 open HodgeConjecture.Cohomology in
@@ -1398,16 +1286,6 @@ open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_rationalPoincareDualityCohom
 open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_rationalPoincareDuality
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.canonicalTraceTop
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.fundamentalClass
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.rationalPoincareDuality
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.betti_symmetry
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.canonicalLefschetzStep_mem_canonicalHodgeClasses
 
 -- === FAZ 24 (MODÜL 24A–24C): KANONİK DÖNGÜ SINIFI HARİTASI cl_p, RESMİ CLAY İFADESİ & ÖRNEKLER ===
 open HodgeConjecture.Cohomology in
@@ -1434,12 +1312,6 @@ open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_canonicalTraceTop_cycleClassMap
 open HodgeConjecture.Cohomology in
 #print axioms irreducibleCycleClass_zero_eq_cupUnit_of_connected
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.canonicalCycleClassMap
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.canonicalCycleClassMap_mem_canonicalHodgeClasses
-open HodgeConjecture.Cycles in
-#print axioms SmoothProjectiveHodgePackage.canonicalTraceTop_canonicalCycleClassMap
 open HodgeConjecture.Statement in
 #print axioms SatisfiesClayHodgeConjectureAt
 open HodgeConjecture.Statement in
@@ -1453,7 +1325,11 @@ open HodgeConjecture.Statement in
 open HodgeConjecture.Statement in
 #print axioms satisfiesClayHodgeConjecture_projSpace
 open HodgeConjecture.Cohomology in
-#print axioms projSpaceHodgePackage
+#print axioms projSpaceEvenCohomEquivRat
+open HodgeConjecture.Cohomology in
+#print axioms projSpaceHyperplaneIntersectStep
+open HodgeConjecture.Cohomology in
+#print axioms projSpace_cycleClassMap_hyperplaneIntersectStep
 open HodgeConjecture.Cohomology in
 #print axioms projSpace1_finrank_H2
 open HodgeConjecture.Cohomology in
@@ -1466,8 +1342,6 @@ open HodgeConjecture.Cohomology in
 #print axioms projSpace2_finrank_even
 open HodgeConjecture.Cohomology in
 #print axioms projSpace2_cycleClassMap_ne_zero
-open HodgeConjecture.Cohomology in
-#print axioms exists_smoothProjective_cycleClassMap_ne_zero
 open HodgeConjecture.Cohomology in
 #print axioms exists_canonicalCycleClassMap_ne_zero
 open HodgeConjecture.Cohomology in
@@ -1522,3 +1396,95 @@ open HodgeConjecture.Tests.SolutionHarness in
 #print axioms projSpace_verified_clay_positive
 open HodgeConjecture.Tests.SolutionHarness in
 #print axioms specComplex_verified_clay_positive
+
+-- === FAZ 25A: KANONİK HARD LEFSCHETZ, HODGE–RIEMANN POLARİZASYONU & YARI-BASİTLİK ===
+open HodgeConjecture.Cohomology in
+#print axioms altDualLefschetz_altLefschetz_stdKahler_add_two
+open HodgeConjecture.Cohomology in
+#print axioms cinfHarmonicLefschetzPow_bijective
+open HodgeConjecture.Cohomology in
+#print axioms cinfHarmonic_primitive_isCompl
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_hardLefschetz_bijective
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_hardLefschetz_hodgeClasses_bijective
+open HodgeConjecture.Cohomology in
+#print axioms satisfiesClayHodgeConjectureAt_of_hardLefschetz_transfer
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_rationalLefschetz_isCompl
+open HodgeConjecture.Cohomology in
+#print axioms altHodgeStar_primitive_stdKahler
+open HodgeConjecture.Cohomology in
+#print axioms cinfHodgeStar_primitive
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_cup_comm
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_cup_assoc
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_primitivePolarization
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_canonicalPolarization
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_canonicalPolarizedHodgeStructure
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_hodgeStructure_semisimple
+
+-- === FAZ 25B: GYSIN İTME, SINIR EŞBOYUTLARI & KONİVO İNDİRGEME DENKLİĞİ ===
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_pullback_cup
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_pullback_mem_hodgePiece
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_pullback_mem_hodgeClasses
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_gysinPushforward_pairing
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_gysinPushforward_projection
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_gysinPushforward_mem_hodgePiece
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_gysinPushforward_mem_hodgeClasses
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_gysinPushforward_strict_hodgeClasses
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_gysinPushforward_irreducibleCycleClass
+open HodgeConjecture.Cohomology in
+#print axioms smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses
+open HodgeConjecture.Cohomology in
+#print axioms satisfiesClayHodgeConjectureAt_dim
+open HodgeConjecture.Cohomology in
+#print axioms satisfiesClayHodgeConjectureAt_zero_of_connected
+open HodgeConjecture.Cohomology in
+#print axioms satisfiesClayHodgeConjecture_iff_primitive_le_half_dim
+open HodgeConjecture.Cohomology in
+#print axioms irreducibleCycleClass_restrict_compl_eq_zero
+open HodgeConjecture.Cohomology in
+#print axioms canonicalAlgebraicClasses_zariskiConiveauOne
+open HodgeConjecture.Cohomology in
+#print axioms clayMillennium_implies_zariskiConiveauOne
+open HodgeConjecture.Cohomology in
+#print axioms clayMillennium_of_smoothGysinConiveauOne
+open HodgeConjecture.Cohomology in
+#print axioms clayMillennium_iff_zariskiConiveauOne_and_base
+
+-- === FAZ 25C: HAYALET HODGE SINIFI İKİLİĞİ & POINCARÉ ÇİFTLENME DEJENERESİZLİĞİ ===
+open HodgeConjecture.Research in
+#print axioms smoothProjective_poincareFunctional_symm
+open HodgeConjecture.Research in
+#print axioms smoothProjective_poincareFunctional_mem_hodgePiece
+open HodgeConjecture.Research in
+#print axioms exists_hodgeClass_mem_pairing_ne_zero
+open HodgeConjecture.Research in
+#print axioms hodgeClasses_poincarePairing_nondegenerate
+open HodgeConjecture.Research in
+#print axioms mem_range_gysinPushforward_iff_ortho_ker_pullback
+open HodgeConjecture.Research in
+#print axioms exists_hodge_gysin_lift_iff_ortho_ker_hodgeClasses
+open HodgeConjecture.Research in
+#print axioms mem_finset_sum_gysin_iff_ortho_inter_ker_hodgeClasses
+open HodgeConjecture.Research in
+#print axioms primitive_mem_ker_ampleHypersurface_pullback
+open HodgeConjecture.Research in
+#print axioms smoothGysinConiveauOne_iff_no_phantom_hodgeClasses
+open HodgeConjecture.Research in
+#print axioms clayMillennium_of_no_phantom_hodgeClasses

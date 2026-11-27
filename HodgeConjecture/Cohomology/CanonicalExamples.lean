@@ -6,34 +6,22 @@ Authors: HodgeConjecture Project
 module
 
 public import HodgeConjecture.Statement.ClayHodgeConjecture
-public import HodgeConjecture.Legacy.LegacyHodgePackage
 
 /-!
-# Concrete Canonical `SmoothProjectiveHodgePackage` Instances for `ℙ^N_ℂ` (`ℙ¹_ℂ`, `ℙ²_ℂ`)
+# Concrete Zero-Free-Field Benchmarks for `ℙ^N_ℂ` (`ℙ¹_ℂ`, `ℙ²_ℂ`)
 
-This module constructs genuine, non-vacuous `SmoothProjectiveHodgePackage.{u}` instances for EVERY
-complex projective space `ℙ^N_ℂ` (`N : ℕ`) using ALL canonical Phase 18–24 definitions:
-- `hodgePiece`: `smoothProjective_canonicalPureHodgeStructureEven (d := N)` (Phase 22),
-- `cycleClassMap`: `smoothProjective_canonicalCycleClassMap (d := N)` (Phase 24),
-- `traceTop`: `smoothProjective_canonicalTraceTop (d := N)` (Phase 23),
-- `lefschetzStep`: derived canonically as `(projSpaceIdEmbedding N).canonicalLefschetzStep`
-  (Phase 18),
-- `hyperplaneIntersectStep`: explicit linear-subspace hyperplane intersection
-  `projSpaceHyperplaneIntersectStep N p` mapping cycles along the standard flag
-  `L_{N, 0} ⊃ L_{N, 1} ⊃ ... ⊃ L_{N, N}`.
-
-In particular, this module provides the concrete vacuity-exclusion benchmarks for `ℙ¹_ℂ` and
-`ℙ²_ℂ`:
-- `projSpace1HodgePackage` (`ℙ¹_ℂ`) and `projSpace2HodgePackage` (`ℙ²_ℂ`),
-- `projSpace1_finrank_H2`:
-  `Module.finrank ℚ (RationalSingularCohomology projSpace1HodgePackage.{u}.analyticSpace 2) = 1`,
-- `projSpace1_pointCycle_cycleClassMap_ne_zero`: an explicit point cycle on `ℙ¹_ℂ` has nonzero
-  image under `projSpace1HodgePackage.cycleClassMap 1` (with `traceTop = 1`),
+This module constructs genuine, non-vacuous zero-free-field canonical benchmarks for complex
+projective spaces `ℙ^N_ℂ` (`N : ℕ`) using ALL canonical Phase 18–24 definitions directly on
+`ProjSpaceComplex.{u} N` and `projSpaceToSpecC.{u} N`:
+- `projSpaceEvenCohomEquivRat`: canonical `ℚ ≃ₗ[ℚ] H^{2p}_sing(ℙ^N_ℂ(ℂ), ℚ)` for `p ≤ N`,
+- `projSpaceHyperplaneIntersectStep`: explicit linear-subspace hyperplane intersection along the
+  standard flag `L_{N, 0} ⊃ L_{N, 1} ⊃ ... ⊃ L_{N, N}`,
+- `projSpace1_finrank_H2`: `dim_ℚ H²_sing(ℙ¹_ℂ(ℂ), ℚ) = 1`,
+- `projSpace1_pointCycle_traceTop` & `projSpace1_pointCycle_cycleClassMap_ne_zero`: explicit point
+  cycle on `ℙ¹_ℂ` with `traceTop = 1` and nonzero canonical cycle class,
 - `projSpace1_anyPoint_cycleClassMap_ne_zero`: EVERY complex point `pt : ℙ¹_ℂ(ℂ)` defines a
-  codimension-1 point cycle whose image under `cycleClassMap 1` is nonzero (with `traceTop = 1`),
-- `projSpace2_finrank_even` and `projSpace2_cycleClassMap_ne_zero`,
-- `satisfiesHodgeConjecture_projSpaceHodgePackage`: unconditional full Hodge Conjecture on
-  `projSpaceHodgePackage.{u} N` for every `N : ℕ`.
+  codimension-1 point cycle with nonzero canonical cycle class,
+- `projSpace2_finrank_even` and `projSpace2_cycleClassMap_ne_zero`.
 -/
 
 @[expose] public section
@@ -43,14 +31,13 @@ noncomputable section
 namespace HodgeConjecture.Cohomology
 
 open CategoryTheory AlgebraicGeometry HodgeConjecture.Cycles HodgeConjecture.Statement
-  HodgeConjecture.Legacy
 open scoped TensorProduct
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u
 
--- === BÖLÜM 1: `ℙ^N_ℂ` Hiperdüzlem Kesişim Operatörü ve Kanonik Paket İnşası ===
+-- === BÖLÜM 1: `ℙ^N_ℂ` Hiperdüzlem Kesişim Operatörü ===
 
 /-- `ℚ`-linear embedding `q ↦ q • [η]` into `RationalCodimCycle X p` for a fixed codimension-`p`
 point `η : X`. -/
@@ -144,211 +131,42 @@ theorem projSpace_cycleClassMap_hyperplaneIntersectStep (N p : ℕ)
         (toSpecC := projSpaceToSpecC.{u} N) (by omega : 2 * N < 2 * (p + 1))
     exact Subsingleton.elim _ _
 
-/-- Helper: relating `lefschetzToTopCanonical` and `canonicalLefschetzPow`. -/
-private lemma lefschetzToTopCanonical_comp_pow {X : Scheme.{u}} {toSpecC : X ⟶ SpecComplex.{u}}
-    [IsProjectiveOverSpecC toSpecC] (e : ProjectiveEmbedding toSpecC) (d p k : ℕ)
-    (hpk : p + k ≤ d)
-    (α : RationalSingularCohomology (complexPointsTop toSpecC) (2 * p)) :
-    e.lefschetzToTopCanonical d (p + k) (e.canonicalLefschetzPow p k α) =
-      e.lefschetzToTopCanonical d p α := by
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-    change e.lefschetzToTopCanonical d (p + k + 1)
-        (e.canonicalLefschetzStep (p + k) (e.canonicalLefschetzPow p k α)) =
-      e.lefschetzToTopCanonical d p α
-    have hstep := LinearMap.congr_fun
-      (e.lefschetzToTopCanonical_step d (p + k) (by omega : p + k + 1 ≤ d))
-      (e.canonicalLefschetzPow p k α)
-    exact hstep.trans (ih (by omega))
-
-/-- Helper: `cohomCast` commute with `lefschetzToTopCanonical d d`. -/
-private lemma lefschetzToTopCanonical_zero_eq_pow {X : Scheme.{u}} {toSpecC : X ⟶ SpecComplex.{u}}
-    [IsProjectiveOverSpecC toSpecC] (e : ProjectiveEmbedding toSpecC) (d : ℕ)
-    (α : RationalSingularCohomology (complexPointsTop toSpecC) (2 * 0)) :
-    e.lefschetzToTopCanonical d 0 α =
-      cohomCast (by omega : 2 * (0 + d) = 2 * d) (e.canonicalLefschetzPow 0 d α) := by
-  have h1 := lefschetzToTopCanonical_comp_pow e d 0 d (by omega) α
-  have hcast : ∀ {a : ℕ} (ha : a = d)
-      (β : RationalSingularCohomology (complexPointsTop toSpecC) (2 * a)),
-      e.lefschetzToTopCanonical d a β = cohomCast (congrArg (2 * ·) ha) β := by
-    rintro _ rfl β
-    rw [e.lefschetzToTopCanonical_dim]
-    rfl
-  exact h1.symm.trans (hcast (by omega : 0 + d = d) (e.canonicalLefschetzPow 0 d α))
-
-/-- Helper: compatibility of iterated hyperplane intersection with `lefschetzToTopCanonical`. -/
-private lemma projSpace_cycleClassMap_hyperplaneIntersectToTop (N p : ℕ) (hp : p ≤ N)
-    (z : RationalCodimCycle (ProjSpaceComplex.{u} N) p) :
-    smoothProjective_canonicalCycleClassMap (d := N) (toSpecC := projSpaceToSpecC.{u} N) N
-        (hyperplaneIntersectToTopOf (projSpaceHyperplaneIntersectStep.{u} N) N p z) =
-      (projSpaceIdEmbedding.{u} N).lefschetzToTopCanonical N p
-        (smoothProjective_canonicalCycleClassMap (d := N) (toSpecC := projSpaceToSpecC.{u} N) p
-          z) := by
-  suffices h : ∀ (k p : ℕ) (hk : N - p = k) (hp : p ≤ N)
-      (z : RationalCodimCycle (ProjSpaceComplex.{u} N) p),
-      smoothProjective_canonicalCycleClassMap (d := N) (toSpecC := projSpaceToSpecC.{u} N) N
-          (hyperplaneIntersectToTopOf (projSpaceHyperplaneIntersectStep.{u} N) N p z) =
-        (projSpaceIdEmbedding.{u} N).lefschetzToTopCanonical N p
-          (smoothProjective_canonicalCycleClassMap (d := N) (toSpecC := projSpaceToSpecC.{u} N) p
-            z) from h (N - p) p rfl hp z
-  intro k
-  induction k with
-  | zero =>
-    intro p hk hp z
-    obtain rfl : p = N := by omega
-    rw [hyperplaneIntersectToTopOf_dim, (projSpaceIdEmbedding.{u} p).lefschetzToTopCanonical_dim]
-    rfl
-  | succ k ih =>
-    intro p hk hp z
-    have hp1 : p + 1 ≤ N := by omega
-    rw [← hyperplaneIntersectToTopOf_step (projSpaceHyperplaneIntersectStep.{u} N) N p hp1,
-      ← (projSpaceIdEmbedding.{u} N).lefschetzToTopCanonical_step N p hp1]
-    simp only [LinearMap.comp_apply]
-    rw [ih (p + 1) (by omega) hp1 (projSpaceHyperplaneIntersectStep.{u} N p z),
-      projSpace_cycleClassMap_hyperplaneIntersectStep.{u} N p z]
-
-/-- **Concrete Canonical `SmoothProjectiveHodgePackage` for Complex Projective Space `ℙ^N_ℂ`**
-(`∀ N : ℕ`), populated with ALL Phase 18–24 zero-free-field canonical definitions! -/
-def projSpaceHodgePackage (N : ℕ) : SmoothProjectiveHodgePackage.{u} where
-  scheme := ProjSpaceComplex.{u} N
-  dim := N
-  toSpecC := projSpaceToSpecC.{u} N
-  isSmoothOfDim := instSmoothOfRelativeDimensionProjSpace.{u} N
-  projEmbedding := projSpaceIdEmbedding.{u} N
-  singularCohomology_finite := fun p ↦
-    smoothProjective_rationalSingularCohomology_finite (d := N)
-      (toSpecC := projSpaceToSpecC.{u} N) (2 * p)
-  hodgePiece := fun p ↦
-    (smoothProjective_canonicalPureHodgeStructureEven (d := N)
-      (toSpecC := projSpaceToSpecC.{u} N) p).hodgePiece
-  hodge_isInternal := fun p ↦
-    (smoothProjective_canonicalPureHodgeStructureEven (d := N)
-      (toSpecC := projSpaceToSpecC.{u} N) p).isInternal
-  hodge_symmetry := fun p r x hx ↦
-    (smoothProjective_canonicalPureHodgeStructureEven (d := N)
-      (toSpecC := projSpaceToSpecC.{u} N) p).hodgeSymmetry r x hx
-  cycleClassMap :=
-    smoothProjective_canonicalCycleClassMap (d := N) (toSpecC := projSpaceToSpecC.{u} N)
-  cycleClassMap_mem_hodgeClasses' := fun p z ↦
-    smoothProjective_canonicalCycleClassMap_mem_hodgeClasses (d := N)
-      (toSpecC := projSpaceToSpecC.{u} N) p z
-  hyperplaneIntersectStep := projSpaceHyperplaneIntersectStep.{u} N
-  lefschetzStep_mem_hodgeClasses' := fun p α hα ↦
-    smoothProjective_canonicalLefschetzStep_mem_hodgeClasses (d := N)
-      (projSpaceIdEmbedding.{u} N) p hα
-  cycleClassMap_hyperplaneIntersectStep := projSpace_cycleClassMap_hyperplaneIntersectStep.{u} N
-  traceTop := smoothProjective_canonicalTraceTop (d := N) (toSpecC := projSpaceToSpecC.{u} N)
-  traceTop_cycleClassMap :=
-    smoothProjective_canonicalTraceTop_cycleClassMap (d := N) (toSpecC := projSpaceToSpecC.{u} N)
-  exists_fundamental_hyperplaneDegree_ne_zero := by
-    let η₀ := projLinearSubspacePoint.{u} N 0
-    have hη₀ : Order.coheight η₀ = (0 : ℕ∞) :=
-      projLinearSubspacePoint_coheight.{u} N 0 (Nat.zero_le N)
-    let z₀ : RationalCodimCycle (ProjSpaceComplex.{u} N) 0 := singleCodimCycle η₀ hη₀ 1
-    refine ⟨z₀, ?_⟩
-    have hdeg := smoothProjective_canonicalTraceTop_cycleClassMap (d := N)
-      (toSpecC := projSpaceToSpecC.{u} N)
-      (hyperplaneIntersectToTopOf (projSpaceHyperplaneIntersectStep.{u} N) N 0 z₀)
-    rw [← hdeg,
-      projSpace_cycleClassMap_hyperplaneIntersectToTop.{u} N 0 (Nat.zero_le N) z₀,
-      smoothProjective_canonicalCycleClassMap_single (d := N)
-        (toSpecC := projSpaceToSpecC.{u} N) η₀ hη₀ 1,
-      one_smul,
-      irreducibleCycleClass_zero_eq_cupUnit_of_connected (d := N)
-        (toSpecC := projSpaceToSpecC.{u} N) η₀ hη₀,
-      lefschetzToTopCanonical_zero_eq_pow (projSpaceIdEmbedding.{u} N) N]
-    exact ne_of_gt (projSpace_canonicalTraceTop_hyperplaneClass_pow_pos.{u} N)
-
-/-- **Compatibility Bridge (`Legacy.SmoothProjectiveHodgePackage` ↔ Official Zero-Free-Field
-`ClayHodgeConjecture`)**: whenever a legacy package `X` populates `hodgePiece p` and
-`cycleClassMap p` with the canonical Phase 22–24 definitions,
-`Legacy.SatisfiesHodgeConjectureAt X p` agrees with
-`Statement.SatisfiesClayHodgeConjectureAt X.dim X.toSpecC p`. -/
-theorem satisfiesHodgeConjectureAt_iff_clay_of_canonical (X : SmoothProjectiveHodgePackage.{u})
-    (p : ℕ)
-    (hhodge : X.hodgePiece p =
-      (smoothProjective_canonicalPureHodgeStructureEven (d := X.dim) (toSpecC := X.toSpecC)
-        p).hodgePiece)
-    (hcycle : X.cycleClassMap p =
-      smoothProjective_canonicalCycleClassMap (d := X.dim) (toSpecC := X.toSpecC) p) :
-    SatisfiesHodgeConjectureAt X p ↔ SatisfiesClayHodgeConjectureAt X.dim X.toSpecC p := by
-  have hhdg : (X.cohomology p).hodgeClasses =
-      (smoothProjective_canonicalPureHodgeStructureEven (d := X.dim) (toSpecC := X.toSpecC)
-        p).hodgeClasses := by
-    ext α
-    change complexificationMap _ α ∈ X.hodgePiece p (p : ℤ) ↔
-      complexificationMap _ α ∈
-        (smoothProjective_canonicalPureHodgeStructureEven (d := X.dim) (toSpecC := X.toSpecC)
-          p).hodgePiece (p : ℤ)
-    rw [hhodge]
-    rfl
-  constructor
-  · intro h α hα
-    rw [← hhdg] at hα
-    rcases h α hα with ⟨z, hz⟩
-    exact ⟨z, by rw [← hcycle]; exact hz⟩
-  · intro h α hα
-    rw [hhdg] at hα
-    rcases h α hα with ⟨z, hz⟩
-    exact ⟨z, by rw [hcycle]; exact hz⟩
-
-/-- Unconditional full packaged Hodge Conjecture on `projSpaceHodgePackage.{u} N` for EVERY `N`. -/
-theorem satisfiesHodgeConjecture_projSpaceHodgePackage (N : ℕ) :
-    SatisfiesHodgeConjecture (projSpaceHodgePackage.{u} N) := fun p ↦
-  (satisfiesHodgeConjectureAt_iff_clay_of_canonical (projSpaceHodgePackage.{u} N) p rfl rfl).mpr
-    (satisfiesClayHodgeConjectureAt_projSpace.{u} N p)
-
--- === BÖLÜM 2: Somut `ℙ¹_ℂ` ve `ℙ²_ℂ` Örnekleri (Boşluktan Doğruluk / Vacuity Denetimi) ===
-
-/-- Concrete `SmoothProjectiveHodgePackage` for the complex projective line `ℙ¹_ℂ`. -/
-abbrev projSpace1HodgePackage : SmoothProjectiveHodgePackage.{u} :=
-  projSpaceHodgePackage.{u} 1
-
-/-- Concrete `SmoothProjectiveHodgePackage` for the complex projective plane `ℙ²_ℂ`. -/
-abbrev projSpace2HodgePackage : SmoothProjectiveHodgePackage.{u} :=
-  projSpaceHodgePackage.{u} 2
+-- === BÖLÜM 2: Somut `ℙ¹_ℂ` ve `ℙ²_ℂ` Örnekleri (Sıfır-Serbest-Alan Boşluksuzluk Denetimi) ===
 
 /-- **Vacuity Exclusion Check 1 (`dim_ℚ H²_sing(ℂℙ¹, ℚ) = 1`)**:
-the second rational singular cohomology of `projSpace1HodgePackage` has exact dimension `1`. -/
+the second rational singular cohomology of `ℙ¹_ℂ(ℂ)` has exact dimension `1`. -/
 theorem projSpace1_finrank_H2 :
     Module.finrank ℚ
-      (RationalSingularCohomology projSpace1HodgePackage.{u}.analyticSpace 2) = 1 := by
-  change Module.finrank ℚ
-    (RationalSingularCohomology (TopCat.of (ComplexPoints (projSpaceToSpecC.{u} 1))) 2) = 1
+      (RationalSingularCohomology (TopCat.of (ComplexPoints (projSpaceToSpecC.{u} 1))) 2) = 1 := by
   rw [projSpace_rationalSingularCohomology_finrank.{u} 1 2]
   simp
 
 /-- Explicit rational point cycle `[pt] ∈ Z¹(ℙ¹_ℂ)_ℚ` given by the standard origin point
 `L_{1, 1} = [0 : 1] ∈ ℙ¹_ℂ`. -/
-def projSpace1_pointCycle : RationalCodimCycle projSpace1HodgePackage.{u}.scheme 1 :=
+def projSpace1_pointCycle : RationalCodimCycle (ProjSpaceComplex.{u} 1) 1 :=
   singleCodimCycle (projLinearSubspacePoint.{u} 1 1)
     (projLinearSubspacePoint_coheight.{u} 1 1 le_rfl) 1
 
 /-- **Vacuity Exclusion Check 2 (Trace Calibration `traceTop (cl_1([pt])) = 1`)** on `ℙ¹_ℂ`. -/
 theorem projSpace1_pointCycle_traceTop :
-    projSpace1HodgePackage.{u}.traceTop
-      (projSpace1HodgePackage.{u}.cycleClassMap 1 projSpace1_pointCycle.{u}) = 1 := by
-  change smoothProjective_canonicalTraceTop (d := 1) (toSpecC := projSpaceToSpecC.{u} 1)
+    smoothProjective_canonicalTraceTop (d := 1) (toSpecC := projSpaceToSpecC.{u} 1)
       (smoothProjective_canonicalCycleClassMap (d := 1) (toSpecC := projSpaceToSpecC.{u} 1) 1
-        (singleCodimCycle (projLinearSubspacePoint.{u} 1 1)
-          (projLinearSubspacePoint_coheight.{u} 1 1 le_rfl) 1)) = 1
+        projSpace1_pointCycle.{u}) = 1 := by
+  dsimp only [projSpace1_pointCycle]
   rw [smoothProjective_canonicalCycleClassMap_single (d := 1)
     (toSpecC := projSpaceToSpecC.{u} 1), one_smul]
   exact smoothProjective_canonicalTraceTop_irreducibleCycleClass_top (d := 1)
     (toSpecC := projSpaceToSpecC.{u} 1) _ _
 
 /-- **Vacuity Exclusion Check 3 (`cl_1([pt]) ≠ 0` on `ℙ¹_ℂ`)**:
-the image of the point cycle `projSpace1_pointCycle` under `projSpace1HodgePackage.cycleClassMap 1`
+the image of the point cycle `projSpace1_pointCycle` under `smoothProjective_canonicalCycleClassMap`
 is strictly nonzero in `H²_sing(ℂℙ¹, ℚ)`. -/
 theorem projSpace1_pointCycle_cycleClassMap_ne_zero :
-    projSpace1HodgePackage.{u}.cycleClassMap 1 projSpace1_pointCycle.{u} ≠ 0 := by
+    smoothProjective_canonicalCycleClassMap (d := 1) (toSpecC := projSpaceToSpecC.{u} 1) 1
+      projSpace1_pointCycle.{u} ≠ 0 := by
   intro h0
   have htr := projSpace1_pointCycle_traceTop.{u}
-  rw [h0] at htr
-  change smoothProjective_canonicalTraceTop (d := 1) (toSpecC := projSpaceToSpecC.{u} 1) 0 = 1
-    at htr
-  rw [map_zero] at htr
+  rw [h0, map_zero] at htr
   exact zero_ne_one htr
 
 /-- Helper: every `ℂ`-point `pt` of `ℙ¹_ℂ` has scheme point of exact coheight `1`. -/
@@ -488,13 +306,11 @@ theorem projSpace1_complexPoint_coheight (pt : ComplexPoints (projSpaceToSpecC.{
 
 /-- **Universal Non-Vanishing for ANY Point Cycle on `ℙ¹_ℂ`**:
 for EVERY complex point `pt : ℙ¹_ℂ(ℂ)`, the point cycle `1 • [pt] ∈ Z¹(ℙ¹_ℂ)_ℚ` has nonzero image
-under `projSpace1HodgePackage.cycleClassMap 1`! -/
+under `smoothProjective_canonicalCycleClassMap 1`! -/
 theorem projSpace1_anyPoint_cycleClassMap_ne_zero
     (pt : ComplexPoints (projSpaceToSpecC.{u} 1)) :
-    projSpace1HodgePackage.{u}.cycleClassMap 1
+    smoothProjective_canonicalCycleClassMap (d := 1) (toSpecC := projSpaceToSpecC.{u} 1) 1
       (singleCodimCycle pt.toSchemePoint (projSpace1_complexPoint_coheight.{u} pt) 1) ≠ 0 := by
-  change smoothProjective_canonicalCycleClassMap (d := 1) (toSpecC := projSpaceToSpecC.{u} 1) 1
-      (singleCodimCycle pt.toSchemePoint (projSpace1_complexPoint_coheight.{u} pt) 1) ≠ 0
   rw [smoothProjective_canonicalCycleClassMap_single (d := 1) (toSpecC := projSpaceToSpecC.{u} 1),
     one_smul]
   exact irreducibleCycleClass_ne_zero (d := 1) (p := 1) (toSpecC := projSpaceToSpecC.{u} 1)
@@ -504,23 +320,20 @@ theorem projSpace1_anyPoint_cycleClassMap_ne_zero
 `dim_ℚ H^{2p}_sing(ℂℙ², ℚ) = 1` for every `p ≤ 2` (`H⁰`, `H²`, `H⁴`). -/
 theorem projSpace2_finrank_even (p : ℕ) (hp : p ≤ 2) :
     Module.finrank ℚ
-      (RationalSingularCohomology projSpace2HodgePackage.{u}.analyticSpace (2 * p)) = 1 := by
-  change Module.finrank ℚ
-    (RationalSingularCohomology (TopCat.of (ComplexPoints (projSpaceToSpecC.{u} 2))) (2 * p)) = 1
+      (RationalSingularCohomology (TopCat.of (ComplexPoints (projSpaceToSpecC.{u} 2)))
+        (2 * p)) = 1 := by
   rw [projSpace_rationalSingularCohomology_finrank.{u} 2 (2 * p)]
   have h : Even (2 * p) ∧ 2 * p ≤ 2 * 2 := ⟨⟨p, by omega⟩, by omega⟩
   simp [h]
 
 /-- **Vacuity Exclusion Check 5 (`ℙ²_ℂ` Non-Vanishing Cycle Class Maps)**:
-`projSpace2HodgePackage.cycleClassMap p ≠ 0` for every codimension `p ≤ 2` (`p = 0, 1, 2`). -/
+`smoothProjective_canonicalCycleClassMap p ≠ 0` on `ℙ²_ℂ` for every codimension `p ≤ 2`. -/
 theorem projSpace2_cycleClassMap_ne_zero (p : ℕ) (hp : p ≤ 2) :
-    projSpace2HodgePackage.{u}.cycleClassMap p ≠ 0 := by
+    smoothProjective_canonicalCycleClassMap (d := 2) (toSpecC := projSpaceToSpecC.{u} 2) p ≠ 0 := by
   intro h0
   let η := projLinearSubspacePoint.{u} 2 p
   have hη : Order.coheight η = (p : ℕ∞) := projLinearSubspacePoint_coheight.{u} 2 p hp
   have hev := LinearMap.congr_fun h0 (singleCodimCycle η hη 1)
-  change smoothProjective_canonicalCycleClassMap (d := 2) (toSpecC := projSpaceToSpecC.{u} 2) p
-      (singleCodimCycle η hη 1) = 0 at hev
   rw [smoothProjective_canonicalCycleClassMap_single (d := 2) (toSpecC := projSpaceToSpecC.{u} 2),
     one_smul] at hev
   exact irreducibleCycleClass_ne_zero (d := 2) (p := p) (toSpecC := projSpaceToSpecC.{u} 2) η hη hev

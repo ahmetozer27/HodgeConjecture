@@ -7,7 +7,7 @@ module
 
 public import HodgeConjecture.Foundations.PolarizedHodge
 public import HodgeConjecture.Foundations.LinearKahler
-public import HodgeConjecture.Legacy.LegacyHodgePackage
+public import HodgeConjecture.Statement.ClayHodgeConjecture
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
@@ -42,7 +42,9 @@ open scoped TensorProduct
 
 namespace HodgeConjecture.Research
 
-open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Legacy
+open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Statement
+
+universe u
 
 -- === BÖLÜM 1: Hodge Endomorfizma Cebiri End_HS(V) ===
 
@@ -431,25 +433,34 @@ theorem weilSpace_le_exteriorH22 (W : WeilTypeAbelianFourfold) :
 -- === BÖLÜM 6: En Küçük Açık Vaka Hedefi — Weil Sınıflarının Cebirselliği ===
 
 /-- Open frontier target (**Smallest Open Case of the Hodge Conjecture**):
-Given a smooth projective fourfold package `X` whose `H⁴(X, ℚ)` contains a 2-dimensional
+Given a smooth projective fourfold `X` over `ℂ` whose canonical `H⁴(X, ℚ)` contains a 2-dimensional
 subspace of rational Weil classes `weilSubspace ≤ Hdg²(X)`, prove that every rational Weil
-class is algebraic (`weilSubspace ≤ X.algebraicClasses 2`). -/
+class is algebraic (`weilSubspace ≤ canonicalAlgebraicClasses d toSpecC 2`). -/
 def WeilClassesAlgebraicTarget
-    (X : SmoothProjectiveHodgePackage)
-    (weilSubspace : Submodule ℚ (X.cohomology 2).carrier)
-    (_hWeil : weilSubspace ≤ (X.cohomology 2).hodgeClasses) : Prop :=
-  weilSubspace ≤ X.algebraicClasses 2
+    {X : AlgebraicGeometry.Scheme.{u}} (d : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
+    [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
+    (weilSubspace : Submodule ℚ
+      (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * 2)))
+    (_hWeil : weilSubspace ≤
+      (HodgeConjecture.Cohomology.smoothProjective_canonicalPureHodgeStructureEven (d := d)
+        (toSpecC := toSpecC) 2).hodgeClasses) :
+    Prop :=
+  weilSubspace ≤ canonicalAlgebraicClasses d toSpecC 2
 
-/-- If `X` satisfies the Hodge Conjecture at codimension `2`, then in particular all rational
+/-- If `X` satisfies the Clay Hodge Conjecture at codimension `2`, then in particular all rational
 Weil classes on `X` are algebraic. -/
 theorem weilClassesAlgebraicTarget_of_hodgeConjecture
-    (X : SmoothProjectiveHodgePackage)
-    (weilSubspace : Submodule ℚ (X.cohomology 2).carrier)
-    (hWeil : weilSubspace ≤ (X.cohomology 2).hodgeClasses)
-    (hHC : SatisfiesHodgeConjectureAt X 2) :
-    WeilClassesAlgebraicTarget X weilSubspace hWeil := by
+    {X : AlgebraicGeometry.Scheme.{u}} (d : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
+    [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
+    (weilSubspace : Submodule ℚ
+      (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * 2)))
+    (hWeil : weilSubspace ≤
+      (HodgeConjecture.Cohomology.smoothProjective_canonicalPureHodgeStructureEven (d := d)
+        (toSpecC := toSpecC) 2).hodgeClasses)
+    (hHC : SatisfiesClayHodgeConjectureAt d toSpecC 2) :
+    WeilClassesAlgebraicTarget d toSpecC weilSubspace hWeil := by
   rw [WeilClassesAlgebraicTarget,
-    (satisfiesHodgeConjectureAt_iff_algebraicClasses_eq X 2).mp hHC]
+    (satisfiesClayHodgeConjectureAt_iff_algebraicClasses_eq d toSpecC 2).mp hHC]
   exact hWeil
 
 end WeilTypeAbelianFourfold

@@ -50,7 +50,7 @@ This file implements **Sub-phase 4A** of the Zero-Interface-Trap roadmap:
    - Proves **`manifoldIntegral_cinfExtDeriv_eq_zero`** and
      **`smoothManifoldIntegral_extDeriv_eq_zero`** on every compact Hausdorff complex `N`-manifold
      (`1 ≤ N`).
-5. **Canonical de Rham Cohomology, `deRhamTraceTop`, Projective Volume Positivity, & Bridge**:
+5. **Canonical de Rham Cohomology, `deRhamTraceTop`, & Projective Volume Positivity**:
    - Defines `DeRhamCohomology N M k` and the **canonical** `def deRhamTraceTop :
      DeRhamCohomology N M (2 * N) →ₗ[ℂ] ℂ` (descending `smoothManifoldIntegral` via Stokes).
    - Proves pointwise strict positivity of `(ω^n / n!)(stdRealBasis n)` for every real
@@ -59,8 +59,6 @@ This file implements **Sub-phase 4A** of the Zero-Interface-Trap roadmap:
      (`0 < (∫_M (ι^* ω_FS)^n / n!).re`), **`fubiniStudyVolumeForm_integral_pos`**,
      **`fubiniStudyVolumeClass_ne_zero`**, **`deRhamTraceTop_projSpace_ne_zero`**, and
      **`nontrivial_deRhamCohomology_top_projSpace`**.
-   - Provides `DeRhamSingularTopBridge` connecting canonical `deRhamTraceTop` to
-     `SmoothProjectiveHodgePackage.traceTop`.
 -/
 
 @[expose] public section
@@ -3141,40 +3139,5 @@ theorem nontrivial_deRhamCohomology_top_projSpace (N : ℕ) :
     Nontrivial (DeRhamCohomology N (ComplexPoints (projSpaceToSpecC.{u} N)) (2 * N)) :=
   ⟨⟨deRhamClass (fubiniStudyVolumeForm.{u} N) (globalExtDeriv_fubiniStudyVolumeForm.{u} N), 0,
     fubiniStudyVolumeClass_ne_zero.{u} N⟩⟩
-
-/-- **Sub-phase 4A Bridge to `SmoothProjectiveHodgePackage.traceTop`**:
-Given a smooth complex manifold realization of `X(ℂ)` and a top-degree complexified de Rham–Singular
-comparison map `comparison : ℂ ⊗_ℚ H^{2n}_sing(X(ℂ), ℚ) →ₗ[ℂ] H^{2n}_{dR}(M, ℂ)`, the canonical
-`deRhamTraceTop` uniquely determines `X.traceTop` (closing the interface between analytical
-integration and singular orientation trace once Sub-phase 3D constructs `comparison`). -/
-structure DeRhamSingularTopBridge (X : SmoothProjectiveHodgePackage.{u})
-    (M : Type u)
-    [TopologicalSpace M] [ChartedSpace (Fin X.dim → ℂ) M]
-    [IsManifold (𝓘(ℂ, Fin X.dim → ℂ)) ω M] [CompactSpace M] [T2Space M] where
-  /-- Top-degree de Rham–Singular comparison map
-  `ℂ ⊗_ℚ H^{2n}_sing(X(ℂ), ℚ) →ₗ[ℂ] H^{2n}_{dR}(M, ℂ)`. -/
-  comparison :
-    haveI : IsProjectiveOverSpecC X.toSpecC := ⟨⟨X.projEmbedding⟩⟩
-    Complexification (RationalSingularCohomology (complexPointsTop X.toSpecC) (2 * X.dim)) →ₗ[ℂ]
-      DeRhamCohomology X.dim M (2 * X.dim)
-  /-- Exact compatibility between `X.traceTop` and canonical `deRhamTraceTop`. -/
-  traceTop_eq :
-    haveI : IsProjectiveOverSpecC X.toSpecC := ⟨⟨X.projEmbedding⟩⟩
-    ∀ α : RationalSingularCohomology (complexPointsTop X.toSpecC) (2 * X.dim),
-      ((X.traceTop α : ℚ) : ℂ) = deRhamTraceTop X.dim M (comparison (complexificationMap _ α))
-
-/-- Uniqueness of `X.traceTop` from `DeRhamSingularTopBridge`: any rational top-degree class `α`
-has its `X.traceTop α` uniquely pinned down by the canonical manifold integral `deRhamTraceTop`! -/
-theorem DeRhamSingularTopBridge.traceTop_unique {X : SmoothProjectiveHodgePackage.{u}}
-    {M : Type u} [TopologicalSpace M] [ChartedSpace (Fin X.dim → ℂ) M]
-    [IsManifold (𝓘(ℂ, Fin X.dim → ℂ)) ω M] [CompactSpace M] [T2Space M]
-    (B : DeRhamSingularTopBridge X M)
-    (T : letI : IsProjectiveOverSpecC X.toSpecC := ⟨⟨X.projEmbedding⟩⟩
-      RationalSingularCohomology (complexPointsTop X.toSpecC) (2 * X.dim) →ₗ[ℚ] ℚ)
-    (hT : ∀ α, ((T α : ℚ) : ℂ) = deRhamTraceTop X.dim M (B.comparison (complexificationMap _ α))) :
-    T = X.traceTop := by
-  let _ : IsProjectiveOverSpecC X.toSpecC := ⟨⟨X.projEmbedding⟩⟩
-  ext α
-  exact Rat.cast_injective (α := ℂ) ((hT α).trans (B.traceTop_eq α).symm)
 
 end HodgeConjecture.Cohomology

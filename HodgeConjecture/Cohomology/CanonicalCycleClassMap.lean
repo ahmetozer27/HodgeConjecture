@@ -2118,39 +2118,3 @@ theorem irreducibleCycleClass_zero_eq_cupUnit_of_connected
 end TopCalibrationAndZeroCodimension
 
 end HodgeConjecture.Cohomology
-
--- === BÖLÜM 5: SmoothProjectiveHodgePackage Kanonik Döngü Sınıfı Sarmalayıcıları ===
-
-namespace HodgeConjecture.Cycles.SmoothProjectiveHodgePackage
-
-open HodgeConjecture.Cohomology
-
-/-- Canonical zero-free-field rational cycle class map `X.canonicalCycleClassMap p` on EVERY
-`SmoothProjectiveHodgePackage`! -/
-def canonicalCycleClassMap (X : SmoothProjectiveHodgePackage.{u}) (p : ℕ) :
-    RationalCodimCycle X.scheme p →ₗ[ℚ]
-      RationalSingularCohomology X.analyticSpace (2 * p) :=
-  smoothProjective_canonicalCycleClassMap (d := X.dim) (toSpecC := X.toSpecC) p
-
-/-- Every canonical algebraic cycle class lies in the canonical Hodge classes `Hdg^p(X)`! -/
-theorem canonicalCycleClassMap_mem_canonicalHodgeClasses (X : SmoothProjectiveHodgePackage.{u})
-    (p : ℕ) (z : RationalCodimCycle X.scheme p) :
-    X.canonicalCycleClassMap p z ∈
-      (smoothProjective_canonicalPureHodgeStructureEven (d := X.dim) (toSpecC := X.toSpecC)
-        p).hodgeClasses :=
-  smoothProjective_canonicalCycleClassMap_mem_hodgeClasses (d := X.dim) (toSpecC := X.toSpecC) p z
-
-/-- Exact top-degree calibration: `canonicalTraceTop (canonicalCycleClassMap dim z) = deg(z)`! -/
-theorem canonicalTraceTop_canonicalCycleClassMap (X : SmoothProjectiveHodgePackage.{u})
-    (z : RationalCodimCycle X.scheme X.dim) :
-    X.canonicalTraceTop (X.canonicalCycleClassMap X.dim z) =
-      AlgebraicCycle.degree X.toSpecC z.val :=
-  smoothProjective_canonicalTraceTop_cycleClassMap (d := X.dim) (toSpecC := X.toSpecC) z
-
-/-- Universal non-vanishing of every irreducible cycle class on `X`! -/
-theorem canonicalIrreducibleCycleClass_ne_zero (X : SmoothProjectiveHodgePackage.{u})
-    {p : ℕ} (η : X.scheme) (hη : Order.coheight η = (p : ℕ∞)) :
-    irreducibleCycleClass (d := X.dim) (p := p) (toSpecC := X.toSpecC) η hη ≠ 0 :=
-  irreducibleCycleClass_ne_zero (d := X.dim) (toSpecC := X.toSpecC) η hη
-
-end HodgeConjecture.Cycles.SmoothProjectiveHodgePackage

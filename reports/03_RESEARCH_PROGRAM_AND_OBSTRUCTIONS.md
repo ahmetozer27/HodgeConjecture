@@ -3,14 +3,14 @@
 **A Three-Arm Machine-Checked Synthesis Targeting the Zero-Free-Field `ClayMillenniumHodgeConjecture`**
 
 - **Author:** Ahmet Özer (Computer & Software Engineer)
-- **Research Layer Scope:** [`HodgeConjecture/Research/`](../HodgeConjecture/Research/) — 37 verified Lean 4 modules · 10,120 lines of code · `0 sorry` · `0 custom axioms`
+- **Research Layer Scope:** [`HodgeConjecture/Research/`](../HodgeConjecture/Research/) — 38 verified Lean 4 modules · 11,645 lines of code · `0 sorry` · `0 custom axioms`
 - **Official Target:** [`HodgeConjecture/Statement/ClayHodgeConjecture.lean`](../HodgeConjecture/Statement/ClayHodgeConjecture.lean) (`ClayMillenniumHodgeConjecture`)
 
 ---
 
 ## Abstract
 
-Beyond formalizing the statement and foundations of the Hodge Conjecture, the **HodgeConjecture** project maintains a 37-module machine-checked research laboratory (`HodgeConjecture/Research/`, 10,120 LOC) organized around three parallel arms: (1) positive motivic, abelian-variety, and K3×K3 / Kuga–Satake reductions; (2) classical counterexample guardrails, infinitesimal variations of Hodge structure (IVHS), Hodge locus codimension bounds, and Griffiths normal-function obstructions; and (3) Hodge defect quotients, symmetry representation theory, and algebraic/Clifford structural reductions.
+Beyond formalizing the statement and foundations of the Hodge Conjecture, the **HodgeConjecture** project maintains a 38-module zero-free-field machine-checked research laboratory (`HodgeConjecture/Research/`, 11,645 LOC) organized around three parallel arms plus the Phase 25 Coniveau / Phantom-Hodge-Class duality engine: (1) positive motivic, abelian-variety, and K3×K3 / Kuga–Satake reductions; (2) classical counterexample guardrails, infinitesimal variations of Hodge structure (IVHS), Hodge locus codimension bounds, and Griffiths normal-function obstructions; and (3) `ClayHodgeDefect` quotients, symmetry representation theory, algebraic/Clifford structural reductions, and Poincaré-dual Gysin orthogonality (`ConiveauVanishingDuality.lean`).
 
 This report catalogs the formalized results across all three arms, details the **Four-Wall Scientific Filter** that every candidate global proof must pass before formalization, distinguishes clearly between unconditional algebraic theorems, conditional transfer reductions, and the remaining open core of the Clay Millennium Problem, and outlines the active research phases operating directly on the zero-free-field `ClayMillenniumHodgeConjecture`.
 
@@ -26,7 +26,7 @@ Any valid proof of the Hodge Conjecture *must* use rational coefficients $\mathb
 
 ### Wall 2 — Failure on Non-Projective Compact Kähler Manifolds (Zucker 1977, Voisin 2002)
 Any valid proof *must* use genuine projectivity (ample line bundles / projective embeddings / Chow–GAGA), not merely the compact Kähler metric or harmonic Hodge decomposition. On generic non-projective complex tori, Hodge classes exist that cannot even be spanned by Chern classes of coherent analytic sheaves (Voisin, 2002).
-- **Formalized Witness:** Strict type-level separation between `IsProjectiveOverSpecC` and `CompactKahlerHodgePackage` (`Cycles/CycleClassMap.lean`), with explicit counterexample model `nonProjectiveTorusModel` (`Research/Obstructions.lean`) and `no_surjective_chowGAGA_on_nonProjectiveTorus` (`Cohomology/DeRhamDolbeaultGAGA.lean`).
+- **Formalized Witness:** Strict type-level separation between projective `IsProjectiveOverSpecC` varieties and local non-projective `CompactKahlerModel` (`Research/Obstructions.lean`), with explicit counterexample model `nonProjectiveTorusModel` (`not_satisfiesKahlerHodge_nonProjectiveTorus`) and `no_surjective_chowGAGA_on_nonProjectiveTorus` (`Cohomology/DeRhamDolbeaultGAGA.lean`).
 
 ### Wall 3 — Grothendieck's (1969) Generalized Hodge & Deformation Obstructions
 Any naive "sub-Hodge-structure $\Rightarrow$ geometric coniveau support" deduction is false without checking the maximal Hodge sub-level (Grothendieck, 1969). Likewise, cycle deformations are governed by semi-regularity and Griffiths normal-function / Abel–Jacobi invariants, and the minimal dimension for any smooth projective counterexample is $d \ge 4$ at intermediate codimension $2 \le p \le d - 2$.
@@ -34,16 +34,16 @@ Any naive "sub-Hodge-structure $\Rightarrow$ geometric coniveau support" deducti
   - Zero-free-field counterexample narrowing: `clay_counterexample_must_have_dim_ge_four` (`Statement/ClayHodgeConjecture.lean`).
   - Deformation and Griffiths normal-function obstructions: `DeformationObstructions.lean` (`not_satisfiesClayHodgeConjectureAt_of_obstruction`, `satisfiesClayHodgeConjectureAt_iff_all_obstructions_vanish`), `NormalFunctions.lean` (`counterexample_via_griffiths_invariant`), `VoisinSpread.lean`, and `DiagonalDecomposition.lean` (`refutes_hodge_and_diagonal_of_unramified_obstruction`).
 
-### Wall 4 — Zero-Free-Field & Zero-Legacy Discipline
-All new theorems and verification gates must target `HodgeConjecture.Statement.ClayMillenniumHodgeConjecture` directly, with zero free structure fields and zero dependency on `HodgeConjecture/Legacy/`.
+### Wall 4 — Pure Zero-Free-Field Discipline
+Every module, theorem, and verification gate targets `HodgeConjecture.Statement.ClayMillenniumHodgeConjecture` directly, with zero unconstrained structure fields across all 86 files.
 
 ---
 
 ## 2. Arm 1 — Positive Reductions, Abelian Varieties of Weil Type, and K3×K3 / Kuga–Satake Spin Algebra
 
 ### 2.1 Classical Cases and Structural Transfers
-- **Lefschetz $(1,1)$ & Dimension $\le 3$:** Formalized both in zero-free-field form (`Statement/ClayHodgeConjecture.lean`: `clay_lefschetz_one_one_of_exponential_sequence`, `clayHodgeConjecture_of_dim_le_three`) and packaged form (`Cohomology/LefschetzOneOne.lean`, `Research/KnownCases.lean`).
-- **Analytic de Rham–Dolbeault–Kähler & Chow–GAGA / Poincaré–Lelong Bridges:** `Cohomology/DeRhamDolbeaultGAGA.lean` and `Cohomology/FrolicherAndCurrents.lean` formalize the equivalence between algebraic cycle surjectivity, analytic cycle surjectivity via Chow–GAGA, and calibrated Poincaré–Lelong $(p,p)$-current witnesses.
+- **Lefschetz $(1,1)$, Boundary Cases ($p = 0, d$) & Dimension $\le 3$:** Unconditional `p = d` and connected `p = 0` (`Cohomology/ConiveauReductionEquiv.lean`), plus zero-free-field conditional Lefschetz $(1,1)$ & $\dim \le 3$ (`Statement/ClayHodgeConjecture.lean`, `Cohomology/LefschetzOneOne.lean`, `Research/KnownCases.lean`).
+- **Analytic de Rham–Dolbeault–Kähler & Chow–GAGA / Poincaré–Lelong Bridges:** `Cohomology/DolbeaultKahlerPackage.lean`, `Cohomology/DeRhamDolbeaultGAGA.lean`, and `Cohomology/FrolicherAndCurrents.lean` formalize the equivalence between algebraic cycle surjectivity, analytic cycle surjectivity via Chow–GAGA, and calibrated Poincaré–Lelong $(p,p)$-current witnesses directly on `SatisfiesClayHodgeConjectureAt`.
 
 ### 2.2 Abelian Fourfolds and Sixfolds of Weil Type (6 Modules)
 Weil classes on abelian $2m$-folds with imaginary quadratic multiplication $K = \mathbb{Q}(\sqrt{-d})$ of split signature $(m, m)$ are the canonical testbed beyond divisor-generated classes (Weil 1977; Moonen–Zarhin 1999; Markman 2025; Floccari–Fu 2025).
@@ -93,23 +93,26 @@ Because `clay_counterexample_must_have_dim_ge_four` proves that any smooth proje
 
 ---
 
-## 4. Arm 3 — Hodge Ring Invariants and Defect Synthesis (2 Modules)
+## 4. Arm 3 — Hodge Ring Invariants, Defect Synthesis & Phantom-Hodge-Class Duality (3 Modules)
 
-- **`Research/HodgeRingInvariants.lean` (261 LOC):** Defines the Hodge defect quotient $\Delta^p(X) := \mathrm{Hdg}^p(X)/\mathrm{Alg}^p(X)$ (including the **zero-free-field** version `ClayHodgeDefect` with exact additivity `clayHodgeDefect_finrank_add` and vanishing characterization `satisfiesClayHodgeConjectureAt_iff_clayHodgeDefect_subsingleton`), proves symmetry-irreducible all-or-nothing dichotomy (`irreducible_summand_all_or_nothing`), and formalizes Hodge ring generation (`hodgeRing_algebraic_of_generators`).
-- **`Research/NovelCandidates.lean` (123 LOC):** Synthesizes cross-arm single-witness criteria (`hodgeConjectureAt_iff_witness_per_irreducible_summand`), defect amplification (`obstruction_amplifies_to_full_irreducible_defect`), and simple endomorphism left-ideal collapse (`simple_hodgeEnd_leftIdeal_eq_top`).
+- **`Research/HodgeRingInvariants.lean` (235 LOC):** Defines the zero-free-field Hodge defect quotient `ClayHodgeDefect d toSpecC p` ($\Delta^p(X) = \mathrm{Hdg}^p(X)/\mathrm{Alg}^p(X)$) with exact additivity (`clayHodgeDefect_finrank_add`) and vanishing characterization (`satisfiesClayHodgeConjectureAt_iff_clayHodgeDefect_subsingleton`), proves symmetry-irreducible all-or-nothing dichotomy (`irreducible_summand_all_or_nothing`), and formalizes Hodge ring generation (`hodgeRing_algebraic_of_generators`).
+- **`Research/NovelCandidates.lean` (128 LOC):** Synthesizes cross-arm single-witness criteria (`clayHodgeConjectureAt_iff_witness_per_irreducible_summand`), defect amplification (`obstruction_amplifies_to_full_irreducible_defect`), and simple endomorphism left-ideal collapse (`simple_hodgeEnd_leftIdeal_eq_top`).
+- **`Research/ConiveauVanishingDuality.lean` (1,362 LOC — Phase 25C):** Proves non-degeneracy of the canonical rational Poincaré pairing restricted to Hodge classes $\mathrm{Hdg}^p(X) \times \mathrm{Hdg}^{d-p}(X) \to \mathbb{Q}$ (`hodgeClasses_poincarePairing_nondegenerate`), characterizes finite sums of Gysin pushforward ranges via pullback kernels (`mem_finset_sum_gysin_iff_ortho_inter_ker_hodgeClasses`), proves primitive classes lie in ample hypersurface pullback kernels (`primitive_mem_ker_ampleHypersurface_pullback`), and proves the exact duality equivalence **`smoothGysinConiveauOne_iff_no_phantom_hodgeClasses`** (`SmoothGysinConiveauOne ↔ NoClosedImmersionPhantomHodgeClasses`) together with **`clayMillennium_of_no_phantom_hodgeClasses`**.
 
 ---
 
-## 5. Active Forward Roadmap (Phase 25+)
+## 5. Completed Phase 25 & Active Forward Roadmap (Phase 26+)
 
-With the 83-file zero-free-field infrastructure baseline complete and audited, active research moves directly onto `ClayMillenniumHodgeConjecture` under a strict **zero-legacy** policy:
+All three Phase 25 targets are now **completed and verified with zero `sorry`** directly on `ClayMillenniumHodgeConjecture`:
 
-1. **Canonical Hard Lefschetz & Hodge–Riemann Polarization (`CanonicalHardLefschetz.lean`):**
-   Prove the global $C^\infty$ Lefschetz $\mathfrak{sl}_2$ commutator $[L, \Lambda] = (k - d)\mathrm{Id}$, the Weil primitive Hodge-star formula on harmonic primitive forms, Hard Lefschetz bijectivity $L^{d-k} : H^k \xrightarrow{\sim} H^{2d-k}$, and the canonical `PolarizedHodgeStructure` instance directly on `smoothProjective_canonicalPureHodgeStructure`.
-2. **Functorial Pullback $f^*$, Poincaré-Dual Gysin Pushforward $f_*$, and Global Coniveau-1 Reduction (`ConiveauReductionEquiv.lean`):**
-   Formalize $f^*$ as a `HodgeMorphism`, construct $f_*$ via `smoothProjective_rationalPoincareDualityCohom`, verify projection formula and closed-immersion cycle compatibility $\mathrm{cl}_p(i_* z) = i_*(\mathrm{cl}_{p-c}(z))$, prove unconditional `SatisfiesClayHodgeConjectureAt` at $p = 0$ and $p = d$ for *every* smooth projective $X/\mathrm{Spec}\,\mathbb{C}$, and establish the global Coniveau-1 inductive equivalence for `ClayMillenniumHodgeConjecture`.
-3. **Unconditional Geometric Frontiers:**
-   Construct the exponential sheaf sequence and Serre GAGA bridge unconditionally on `ClayMillenniumHodgeConjecture` (making Lefschetz $(1,1)$ and $\dim \le 3$ completely unconditional), and pursue novel global coniveau / logarithmic-residue / $K_0^{\mathrm{alg}}$ / normal-function hypotheses filtered strictly through Walls 1–4.
+1. **Canonical Hard Lefschetz & Hodge–Riemann Polarization (`CanonicalHardLefschetz.lean`, 7,491 LOC — COMPLETED):**
+   Global $C^\infty$ Lefschetz commutator $[L, \Lambda] = (k - d)\mathrm{Id}$, Weil primitive $\star$-formula, Hard Lefschetz bijectivity $L^{d-k} : H^k \xrightarrow{\sim} H^{2d-k}$, canonical `PolarizedHodgeStructure`, and semisimplicity directly on `smoothProjective_canonicalPureHodgeStructure`.
+2. **Functorial Pullback $f^*$, Poincaré-Dual Gysin Pushforward $f_*$, and Global Coniveau-1 Reduction (`ConiveauReductionEquiv.lean`, 4,122 LOC — COMPLETED):**
+   $f^*$ as a `HodgeMorphism`, $f_*$ via `smoothProjective_rationalPoincareDualityCohom`, projection formula, closed-immersion cycle compatibility $\mathrm{cl}_p(i_* z) = i_*(\mathrm{cl}_{p-c}(z))$, unconditional $p = d$ and connected $p = 0$, and the global Coniveau-1 equivalence for `ClayMillenniumHodgeConjecture`.
+3. **Phantom-Hodge-Class Duality (`Research/ConiveauVanishingDuality.lean`, 1,362 LOC — COMPLETED):**
+   Exact equivalence between `SmoothGysinConiveauOne` and absence of closed-immersion phantom Hodge classes (`NoClosedImmersionPhantomHodgeClasses`).
+4. **Next Frontier (Phase 26+):**
+   Construct the exponential sheaf sequence and Serre GAGA bridge unconditionally on `ClayMillenniumHodgeConjecture` (making Lefschetz $(1,1)$ and $\dim \le 3$ completely unconditional), and pursue global Phantom-Hodge-Class elimination / obstruction tests on smooth projective fourfolds filtered strictly through Walls 1–4.
 
 ---
 

@@ -13,11 +13,9 @@ public import HodgeConjecture.Cohomology.CanonicalExamples
 This module establishes the red-team non-degeneracy and non-collapse theorems for the Phase 18–24
 Hodge Conjecture formalization:
 
-1. **Non-Vanishing of `cycleClassMap`**:
-   - `exists_smoothProjective_cycleClassMap_ne_zero`:
-     `∃ (X : SmoothProjectiveHodgePackage.{u}) (p : ℕ), X.cycleClassMap p ≠ 0`.
-   - `exists_canonicalCycleClassMap_ne_zero`: zero-free-field version for
-     `smoothProjective_canonicalCycleClassMap`.
+1. **Non-Vanishing of Canonical `cl_p`**:
+   - `exists_canonicalCycleClassMap_ne_zero`: zero-free-field proof that
+     `smoothProjective_canonicalCycleClassMap ≠ 0` on `ℙ¹_ℂ`.
 2. **Concrete Smooth Complex Projective Fermat Quartic K3 Surface**:
    $$S := V(X_0^4 + X_1^4 + X_2^4 + X_3^4) \subset \mathbb{P}^3_{\mathbb{C}}$$
    constructed as `fermatQuarticScheme : Scheme.{u}` with:
@@ -56,16 +54,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u
 
--- === BÖLÜM 1: Kırmızı Takım `cycleClassMap ≠ 0` Varlık Teoremleri ===
-
-/-- **Red-Team Non-Vanishing Theorem (`SmoothProjectiveHodgePackage`)**:
-there exists a genuine `SmoothProjectiveHodgePackage` `X` and codimension `p` with
-`X.cycleClassMap p ≠ 0` (witnessed by `ℙ¹_ℂ` at `p = 1`). -/
-theorem exists_smoothProjective_cycleClassMap_ne_zero :
-    ∃ (X : SmoothProjectiveHodgePackage.{u}) (p : ℕ), X.cycleClassMap p ≠ 0 := by
-  refine ⟨projSpace1HodgePackage.{u}, 1, fun h0 ↦ ?_⟩
-  have h1 := LinearMap.congr_fun h0 projSpace1_pointCycle.{u}
-  exact projSpace1_pointCycle_cycleClassMap_ne_zero.{u} h1
+-- === BÖLÜM 1: Kırmızı Takım Kanonik `cl_p ≠ 0` Varlık Teoremi ===
 
 /-- **Red-Team Non-Vanishing Theorem (Zero-Free-Field Canonical `cl_p`)**:
 there exists a smooth complex projective variety `X / Spec ℂ` and codimension `p` such that

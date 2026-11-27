@@ -39,7 +39,7 @@ open scoped TensorProduct
 
 namespace HodgeConjecture.Research
 
-open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Legacy
+open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Statement
 
 universe u
 
@@ -267,28 +267,53 @@ theorem weilSixfoldSpace_le_exteriorH33 (W : WeilTypeAbelianSixfold) :
 
 -- === BÖLÜM 3: Açık 6-Katlı Hedefi ve Markman–Schoen İniş Prensibi ===
 
-/-- **Open Sixfold Frontier Target (2026)**: For a Weil-type abelian sixfold of arbitrary
-discriminant `d`, prove that its rational Weil subspace `W_K(A) ≤ Hdg³(A)` is algebraic. -/
-def WeilSixfoldAlgebraicTarget
-    (X : SmoothProjectiveHodgePackage.{u})
-    (weilSubspace : Submodule ℚ (X.cohomology 3).carrier)
-    (_hWeil : weilSubspace ≤ (X.cohomology 3).hodgeClasses) : Prop :=
-  weilSubspace ≤ X.algebraicClasses 3
+/-- **Open Sixfold Frontier Target (2026)**: For a smooth projective Weil-type abelian sixfold
+`X / Spec ℂ` of arbitrary discriminant `d`, prove that its rational Weil subspace
+`W_K(A) ≤ Hdg³(A)` is algebraic (`weilSubspace ≤ canonicalAlgebraicClasses d toSpecC 3`). -/
+def WeilSixfoldAlgebraicTarget {X : AlgebraicGeometry.Scheme.{u}} (d : ℕ)
+    (toSpecC : X ⟶ HodgeConjecture.Cycles.SpecComplex.{u})
+    [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC]
+    [HodgeConjecture.Cycles.IsProjectiveOverSpecC toSpecC]
+    (weilSubspace : Submodule ℚ
+      (HodgeConjecture.Cycles.RationalSingularCohomology
+        (TopCat.of (HodgeConjecture.Cycles.ComplexPoints toSpecC)) (2 * 3)))
+    (_hWeil : weilSubspace ≤
+      (HodgeConjecture.Cohomology.smoothProjective_canonicalPureHodgeStructureEven
+        (d := d) (toSpecC := toSpecC) 3).hodgeClasses) : Prop :=
+  weilSubspace ≤ HodgeConjecture.Statement.canonicalAlgebraicClasses d toSpecC 3
 
 /-- **Markman–Schoen Sixfold-to-Fourfold Descent Principle**:
 Given a degree-shifting compatible correspondence (pushforward on cycles `Z³(X₆)_ℚ → Z²(X₄)_ℚ`
 and matching `ℚ`-linear cohomology map `H⁶(X₆, ℚ) → H⁴(X₄, ℚ)` covering `W₄`), if `X₆` satisfies
-the Hodge Conjecture at codimension `3` (as proved by Markman 2025 for discriminant `-1`), then
-every class in `W₄` on the fourfold `X₄` is algebraic. -/
-theorem fourfold_weil_algebraic_of_sixfold_descent
-    {X6 X4 : SmoothProjectiveHodgePackage.{u}}
-    (W4 : Submodule ℚ (X4.cohomology 2).carrier)
-    (onCycles : RationalCodimCycle X6.scheme 3 →ₗ[ℚ] RationalCodimCycle X4.scheme 2)
-    (onCohom : (X6.cohomology 3).carrier →ₗ[ℚ] (X4.cohomology 2).carrier)
-    (hcomm : ∀ z, X4.cycleClassMap 2 (onCycles z) = onCohom (X6.cycleClassMap 3 z))
-    (hX6 : SatisfiesHodgeConjectureAt X6 3)
-    (hcover : ∀ β ∈ W4, ∃ α ∈ (X6.cohomology 3).hodgeClasses, onCohom α = β) :
-    W4 ≤ X4.algebraicClasses 2 := by
+`SatisfiesClayHodgeConjectureAt d6 toSpec6 3` (as proved by Markman 2025 for discriminant `-1`),
+then every class in `W₄` on the fourfold `X₄` is algebraic. -/
+theorem fourfold_weil_algebraic_of_sixfold_descent {X6 X4 : AlgebraicGeometry.Scheme.{u}}
+    {d6 d4 : ℕ} {toSpec6 : X6 ⟶ HodgeConjecture.Cycles.SpecComplex.{u}}
+    {toSpec4 : X4 ⟶ HodgeConjecture.Cycles.SpecComplex.{u}}
+    [AlgebraicGeometry.SmoothOfRelativeDimension d6 toSpec6]
+    [AlgebraicGeometry.SmoothOfRelativeDimension d4 toSpec4]
+    [HodgeConjecture.Cycles.IsProjectiveOverSpecC toSpec6]
+    [HodgeConjecture.Cycles.IsProjectiveOverSpecC toSpec4]
+    (W4 : Submodule ℚ
+      (HodgeConjecture.Cycles.RationalSingularCohomology
+        (TopCat.of (HodgeConjecture.Cycles.ComplexPoints toSpec4)) (2 * 2)))
+    (onCycles : HodgeConjecture.Cycles.RationalCodimCycle X6 3 →ₗ[ℚ]
+      HodgeConjecture.Cycles.RationalCodimCycle X4 2)
+    (onCohom :
+      HodgeConjecture.Cycles.RationalSingularCohomology
+        (TopCat.of (HodgeConjecture.Cycles.ComplexPoints toSpec6)) (2 * 3) →ₗ[ℚ]
+      HodgeConjecture.Cycles.RationalSingularCohomology
+        (TopCat.of (HodgeConjecture.Cycles.ComplexPoints toSpec4)) (2 * 2))
+    (hcomm : ∀ z,
+      HodgeConjecture.Cohomology.smoothProjective_canonicalCycleClassMap
+          (d := d4) (toSpecC := toSpec4) 2 (onCycles z) =
+        onCohom (HodgeConjecture.Cohomology.smoothProjective_canonicalCycleClassMap
+          (d := d6) (toSpecC := toSpec6) 3 z))
+    (hX6 : HodgeConjecture.Statement.SatisfiesClayHodgeConjectureAt d6 toSpec6 3)
+    (hcover : ∀ β ∈ W4, ∃ α ∈
+      (HodgeConjecture.Cohomology.smoothProjective_canonicalPureHodgeStructureEven
+        (d := d6) (toSpecC := toSpec6) 3).hodgeClasses, onCohom α = β) :
+    W4 ≤ HodgeConjecture.Statement.canonicalAlgebraicClasses d4 toSpec4 2 := by
   intro β hβ
   rcases hcover β hβ with ⟨α, hα, hEq⟩
   rcases hX6 α hα with ⟨z, hz⟩

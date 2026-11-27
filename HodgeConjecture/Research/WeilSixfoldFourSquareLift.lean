@@ -52,7 +52,8 @@ noncomputable section
 
 namespace HodgeConjecture.Research
 
-open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Legacy HodgeConjecture.Cohomology
+open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
+  HodgeConjecture.Cohomology HodgeConjecture.Statement
 
 universe u
 
@@ -155,58 +156,72 @@ end WeilTypeAbelianSixfold
 
 -- === BÖLÜM 3: Weil 6-Katlılarda Tek Poincaré–Lelong (3, 3)-Akım Tanığıyla Tam Çözüm ve İniş ===
 
-/-- **Weil Sixfold Single Poincaré–Lelong `(3, 3)`-Current Witness Theorem**:
-On a projective Weil-type abelian sixfold `X₆` equipped with a `PoincareLelongPackage X6 3` and an
-irreducible `K`-symmetry action on `WeilSpace ≤ Hdg³(X₆)`, exhibiting **even a SINGLE calibrated
-Poincaré–Lelong `(3, 3)`-current `T ∈ P.Currents`** whose cohomology class `[T] = P.currentClass T`
-lies in `WeilSpace \ {0}` automatically proves **`SatisfiesHodgeConjectureAt X6 3`**! -/
-theorem satisfiesHodgeConjectureAt_three_of_single_poincareLelong_weil_witness
-    {X6 : SmoothProjectiveHodgePackage.{u}} {I : Type*}
-    (A : HodgeSymmetryAction I X6 3)
-    (P : PoincareLelongPackage X6 3)
-    (Lef3 WeilSpace : Submodule ℚ (X6.cohomology 3).carrier)
-    (hLef_alg : Lef3 ≤ X6.algebraicClasses 3)
-    (hdecomp : (X6.cohomology 3).hodgeClasses = Lef3 ⊔ WeilSpace)
+/-- **Weil Sixfold Single Poincaré–Lelong `(3, 3)`-Current Witness Theorem (Zero-Free-Field)**:
+On a projective Weil-type abelian sixfold `X₆ / Spec ℂ` equipped with a `PoincareLelongPackage`
+and an irreducible `K`-symmetry action on `WeilSpace ≤ Hdg³(X₆)`, exhibiting **even a SINGLE
+calibrated Poincaré–Lelong `(3, 3)`-current `T ∈ P.Currents`** whose cohomology class lies in
+`WeilSpace \ {0}` proves **`SatisfiesClayHodgeConjectureAt d6 toSpec6 3`**! -/
+theorem satisfiesClayHodgeConjectureAt_three_of_single_poincareLelong_weil_witness
+    {X6 : Scheme.{u}} {d6 : ℕ} {toSpec6 : X6 ⟶ SpecComplex.{u}}
+    [SmoothOfRelativeDimension d6 toSpec6] [IsProjectiveOverSpecC toSpec6] {I : Type*}
+    (A : HodgeSymmetryAction I d6 toSpec6 3)
+    (P : PoincareLelongPackage d6 toSpec6 3)
+    (Lef3 WeilSpace : Submodule ℚ
+      (RationalSingularCohomology (TopCat.of (ComplexPoints toSpec6)) 6))
+    (hLef_alg : Lef3 ≤ canonicalAlgebraicClasses d6 toSpec6 3)
+    (hdecomp : (smoothProjective_canonicalPureHodgeStructureEven (d := d6)
+      (toSpecC := toSpec6) 3).hodgeClasses = Lef3 ⊔ WeilSpace)
     (hIrr : A.IsIrreducible WeilSpace)
     (T : P.Currents)
     (hT_weil : P.currentClass T ∈ WeilSpace)
     (hT_ne : P.currentClass T ≠ 0) :
-    SatisfiesHodgeConjectureAt X6 3 := by
+    SatisfiesClayHodgeConjectureAt d6 toSpec6 3 := by
   have hcl : P.clAn (P.lelongCycle T) = P.currentClass T := by
     have h := LinearMap.congr_fun P.clAn_comp_lelongCycle T
     simpa using h
-  refine satisfiesHodgeConjectureAt_three_of_single_analytic_weil_witness
+  refine satisfiesClayHodgeConjectureAt_three_of_single_analytic_weil_witness
     A P.toChowGAGAPackage Lef3 WeilSpace hLef_alg hdecomp hIrr (P.lelongCycle T) ?_ ?_
   · rwa [hcl]
   · rwa [hcl]
 
-/-- **Combined Sixfold-to-Fourfold Single Poincaré–Lelong `(3, 3)`-Current Transfer Theorem**:
-A single calibrated Poincaré–Lelong `(3, 3)`-current `T` on a Weil-type abelian sixfold `X₆`
-(of arbitrary discriminant `d > 0`) with `[T] ∈ Weil6 \ {0}` simultaneously proves:
-1. `SatisfiesHodgeConjectureAt X6 3` on the sixfold `X₆`, AND
-2. `W4 ≤ X4.algebraicClasses 2` on every Weil-type abelian fourfold `X₄` covered via
-   Markman–Schoen descent! -/
+/-- **Combined Sixfold-to-Fourfold Single Poincaré–Lelong `(3, 3)`-Current Transfer Theorem
+(Zero-Free-Field)**:
+A single calibrated Poincaré–Lelong `(3, 3)`-current `T` on `X₆` with `[T] ∈ Weil6 \ {0}`
+simultaneously proves:
+1. `SatisfiesClayHodgeConjectureAt d6 toSpec6 3` on `X₆`, AND
+2. `W4 ≤ canonicalAlgebraicClasses d4 toSpec4 2` on every covered Weil-type fourfold `X₄`! -/
 theorem sixfold_and_fourfold_algebraic_of_single_poincareLelong_weil_witness
-    {X6 X4 : SmoothProjectiveHodgePackage.{u}} {I : Type*}
-    (A : HodgeSymmetryAction I X6 3)
-    (P : PoincareLelongPackage X6 3)
-    (Lef3 Weil6 : Submodule ℚ (X6.cohomology 3).carrier)
-    (hLef_alg : Lef3 ≤ X6.algebraicClasses 3)
-    (hdecomp : (X6.cohomology 3).hodgeClasses = Lef3 ⊔ Weil6)
+    {X6 X4 : Scheme.{u}} {d6 d4 : ℕ}
+    {toSpec6 : X6 ⟶ SpecComplex.{u}} {toSpec4 : X4 ⟶ SpecComplex.{u}}
+    [SmoothOfRelativeDimension d6 toSpec6] [SmoothOfRelativeDimension d4 toSpec4]
+    [IsProjectiveOverSpecC toSpec6] [IsProjectiveOverSpecC toSpec4] {I : Type*}
+    (A : HodgeSymmetryAction I d6 toSpec6 3)
+    (P : PoincareLelongPackage d6 toSpec6 3)
+    (Lef3 Weil6 : Submodule ℚ
+      (RationalSingularCohomology (TopCat.of (ComplexPoints toSpec6)) 6))
+    (hLef_alg : Lef3 ≤ canonicalAlgebraicClasses d6 toSpec6 3)
+    (hdecomp : (smoothProjective_canonicalPureHodgeStructureEven (d := d6)
+      (toSpecC := toSpec6) 3).hodgeClasses = Lef3 ⊔ Weil6)
     (hIrr : A.IsIrreducible Weil6)
     (T : P.Currents)
     (hT_weil : P.currentClass T ∈ Weil6)
     (hT_ne : P.currentClass T ≠ 0)
-    (W4 : Submodule ℚ (X4.cohomology 2).carrier)
-    (onCycles : RationalCodimCycle X6.scheme 3 →ₗ[ℚ] RationalCodimCycle X4.scheme 2)
-    (onCohom : (X6.cohomology 3).carrier →ₗ[ℚ] (X4.cohomology 2).carrier)
-    (hcomm : ∀ c, X4.cycleClassMap 2 (onCycles c) = onCohom (X6.cycleClassMap 3 c))
-    (hcover : ∀ β ∈ W4, ∃ α ∈ (X6.cohomology 3).hodgeClasses, onCohom α = β) :
-    SatisfiesHodgeConjectureAt X6 3 ∧ W4 ≤ X4.algebraicClasses 2 := by
-  have hX6 : SatisfiesHodgeConjectureAt X6 3 :=
-    satisfiesHodgeConjectureAt_three_of_single_poincareLelong_weil_witness
+    (W4 : Submodule ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpec4)) 4))
+    (onCycles : RationalCodimCycle X6 3 →ₗ[ℚ] RationalCodimCycle X4 2)
+    (onCohom : RationalSingularCohomology (TopCat.of (ComplexPoints toSpec6)) 6 →ₗ[ℚ]
+      RationalSingularCohomology (TopCat.of (ComplexPoints toSpec4)) 4)
+    (hcomm : ∀ c,
+      smoothProjective_canonicalCycleClassMap (d := d4) (toSpecC := toSpec4) 2 (onCycles c) =
+        onCohom (smoothProjective_canonicalCycleClassMap (d := d6) (toSpecC := toSpec6) 3 c))
+    (hcover : ∀ β ∈ W4,
+      ∃ α ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := d6)
+        (toSpecC := toSpec6) 3).hodgeClasses, onCohom α = β) :
+    SatisfiesClayHodgeConjectureAt d6 toSpec6 3 ∧
+      W4 ≤ canonicalAlgebraicClasses d4 toSpec4 2 := by
+  have hX6 : SatisfiesClayHodgeConjectureAt d6 toSpec6 3 :=
+    satisfiesClayHodgeConjectureAt_three_of_single_poincareLelong_weil_witness
       A P Lef3 Weil6 hLef_alg hdecomp hIrr T hT_weil hT_ne
-  have hX4 : W4 ≤ X4.algebraicClasses 2 :=
+  have hX4 : W4 ≤ canonicalAlgebraicClasses d4 toSpec4 2 :=
     WeilTypeAbelianSixfold.fourfold_weil_algebraic_of_sixfold_descent W4 onCycles onCohom hcomm
       hX6 hcover
   exact ⟨hX6, hX4⟩

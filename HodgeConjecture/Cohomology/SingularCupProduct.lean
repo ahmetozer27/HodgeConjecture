@@ -35,7 +35,7 @@ Cohomology Ring & Lefschetz Operator directly on Mathlib's `AlgebraicTopology.Si
      and proves the canonical `ℚ`-linear equivalence
      `singularCohomologyEquivRational T p :`
      `SingularCohomologyGroup T p ≃ₗ[ℚ] RationalSingularCohomology T p`,
-     linking Alexander–Whitney singular cohomology directly to `SmoothProjectiveHodgePackage`!
+     linking Alexander–Whitney singular cohomology directly to `RationalSingularCohomology`!
 4. **Canonical Cup Product & Lefschetz Operator on `RationalSingularCohomology T`**:
    - Transfers the Alexander–Whitney cup product across `singularCohomologyEquivRational` to define
      `rationalSingularCupProduct T p q` directly on `RationalSingularCohomology T` (with unit laws
@@ -1100,7 +1100,7 @@ lemma singularCohomologyGroupCup_mk (T : TopCat.{u}) (p q : ℕ)
 
 /-- **THE CANONICAL ALEXANDER–WHITNEY CUP PRODUCT ON `RationalSingularCohomology T`**:
 `H^p_sing(T, ℚ) →ₗ[ℚ] H^q_sing(T, ℚ) →ₗ[ℚ] H^{p+q}_sing(T, ℚ)`,
-acting directly on the exact carrier of `SmoothProjectiveHodgePackage.cohomology`! -/
+acting directly on the canonical singular cohomology space! -/
 def rationalSingularCupProduct (T : TopCat.{u}) (p q : ℕ) :
     RationalSingularCohomology T p →ₗ[ℚ]
       RationalSingularCohomology T q →ₗ[ℚ] RationalSingularCohomology T (p + q) where

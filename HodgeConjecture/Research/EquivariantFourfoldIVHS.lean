@@ -52,7 +52,8 @@ noncomputable section
 
 namespace HodgeConjecture.Research
 
-open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Legacy HodgeConjecture.Cohomology
+open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
+  HodgeConjecture.Cohomology HodgeConjecture.Statement
 
 universe u
 
@@ -222,29 +223,31 @@ theorem quinticIVHSTestbed_reflection_dichotomy :
 
 -- === BÖLÜM 4: Projektif 4-Katlılarda Tek Poincaré–Lelong Akım Tanığıyla Tam Çözüm ===
 
-/-- **Fourfold Primitive Irreducible Poincaré–Lelong Single-Current Theorem**:
-Let `X` be a smooth projective fourfold (`dim X = 4`) with primitive splitting
-`F : FourfoldPrimitiveSplitting X` (`H⁴(X, ℚ) = ℚ · h² ⊕ P⁴(X)`).
-If the primitive Hodge subspace `F.primitive ⊓ (X.cohomology 2).hodgeClasses` is irreducible
-under a symmetry action `A : HodgeSymmetryAction I X 2` (e.g., `Aut(X)` or monodromy), then
-exhibiting **even ONE calibrated Poincaré–Lelong `(2, 2)`-current `T ∈ P.Currents`** whose
-cohomology class `[T] = P.currentClass T` is a nonzero primitive class proves
-**`SatisfiesHodgeConjectureAt X 2`**! -/
+/-- **Fourfold Primitive Irreducible Poincaré–Lelong Single-Current Theorem (Zero-Free-Field)**:
+Let `X / Spec ℂ` be a smooth projective fourfold with primitive splitting
+`F : FourfoldPrimitiveSplitting d toSpecC` (`H⁴(X, ℚ) = ℚ · h² ⊕ P⁴(X)`).
+If the primitive Hodge subspace `F.primitive ⊓ Hdg²(X)` is irreducible under a symmetry action
+`A : HodgeSymmetryAction I d toSpecC 2`, then exhibiting **even ONE calibrated Poincaré–Lelong
+`(2, 2)`-current `T ∈ P.Currents`** whose cohomology class `[T]` is a nonzero primitive class
+proves **`SatisfiesClayHodgeConjectureAt d toSpecC 2`**! -/
 theorem fourfold_hodge_of_primitive_poincareLelong_witness
-    {X : SmoothProjectiveHodgePackage.{u}} {I : Type*}
-    (F : FourfoldPrimitiveSplitting.{u} X)
-    (A : HodgeSymmetryAction I X 2)
-    (P : PoincareLelongPackage X 2)
-    (hIrr : A.IsIrreducible (F.primitive ⊓ (X.cohomology 2).hodgeClasses))
+    {X : Scheme.{u}} {d : ℕ} {toSpecC : X ⟶ SpecComplex.{u}}
+    [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC] {I : Type*}
+    (F : FourfoldPrimitiveSplitting d toSpecC)
+    (A : HodgeSymmetryAction I d toSpecC 2)
+    (P : PoincareLelongPackage d toSpecC 2)
+    (hIrr : A.IsIrreducible (F.primitive ⊓ (smoothProjective_canonicalPureHodgeStructureEven
+      (d := d) (toSpecC := toSpecC) 2).hodgeClasses))
     (T : P.Currents)
     (hT_prim : P.currentClass T ∈ F.primitive)
     (hT_ne : P.currentClass T ≠ 0) :
-    SatisfiesHodgeConjectureAt X 2 := by
+    SatisfiesClayHodgeConjectureAt d toSpecC 2 := by
   rw [fourfold_hodge_iff_primitive_algebraic F]
-  have hT_alg : P.currentClass T ∈ X.algebraicClasses 2 :=
+  have hT_alg : P.currentClass T ∈ canonicalAlgebraicClasses d toSpecC 2 :=
     algebraic_of_poincareLelong_current P T
-  have hT_hodge : P.currentClass T ∈ (X.cohomology 2).hodgeClasses :=
-    X.algebraicClasses_le_hodgeClasses 2 hT_alg
+  have hT_hodge : P.currentClass T ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+      (toSpecC := toSpecC) 2).hodgeClasses :=
+    canonicalAlgebraicClasses_le_hodgeClasses d toSpecC 2 hT_alg
   exact algebraic_of_single_nonzero_in_irreducible A hIrr
     ⟨P.currentClass T, ⟨hT_prim, hT_hodge⟩, hT_ne, hT_alg⟩
 

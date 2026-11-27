@@ -42,10 +42,6 @@ projective variety `X / Spec ℂ`:
    - `harmonic_poincarePairing_pos` & `harmonic_poincarePairing_nondegenerate`: strict positivity
      and non-degeneracy of the Poincaré pairing on harmonic cohomology classes (`α ∧ ⋆ conj α`).
    - `deRhamPoincarePairing_bidegree_eq_zero`: exact bidegree selection rule (`p + r ≠ n ⇒ 0`).
-4. **`SmoothProjectiveHodgePackage` Dot-Notation Wrappers**:
-   - `X.rationalSingularCohomology_finite`, `X.cinfDeRhamCohomology_finite`,
-     `X.harmonicDeRhamForms_finite`, `X.canonicalTraceTopC`, `X.canonicalTraceTopC_ne_zero`,
-     `X.nontrivial_rationalSingularCohomology_even`, and `X.poincarePairing`.
 -/
 
 @[expose] public section
@@ -943,67 +939,3 @@ theorem deRhamPoincarePairing_bidegree_eq_zero {n k p r : ℕ} (hk : k ≤ 2 * n
     rw [hαp, map_zero, LinearMap.zero_apply, map_zero, map_zero]
 
 end HodgeConjecture.Cohomology
-
--- === BÖLÜM 4: SmoothProjectiveHodgePackage Nokta-Notasyonu Sarmalayıcıları ===
-
-namespace HodgeConjecture.Cycles.SmoothProjectiveHodgePackage
-
-open HodgeConjecture.Cohomology
-
-/-- **Universal Finite-Dimensionality of `H^k_{sing}(X(ℂ), ℚ)`** on EVERY
-`SmoothProjectiveHodgePackage` (`∀ k : ℕ`). -/
-theorem rationalSingularCohomology_finite (X : SmoothProjectiveHodgePackage.{u}) (k : ℕ) :
-    Module.Finite ℚ (RationalSingularCohomology X.analyticSpace k) :=
-  smoothProjective_rationalSingularCohomology_finite (d := X.dim) (toSpecC := X.toSpecC) k
-
-/-- **Universal Finite-Dimensionality of `H^k_{dR,C^∞}(X(ℂ), ℂ)`** on EVERY
-`SmoothProjectiveHodgePackage` (`∀ k : ℕ`). -/
-theorem cinfDeRhamCohomology_finite (X : SmoothProjectiveHodgePackage.{u}) (k : ℕ) :
-    letI := X.chartedSpace
-    letI := X.isManifold
-    Module.Finite ℂ (CInfDeRhamCohomology X.dim (ComplexPoints X.toSpecC) k) :=
-  smoothProjective_cinfDeRhamCohomology_finite (d := X.dim) (toSpecC := X.toSpecC) k
-
-/-- **Universal Finite-Dimensionality of Harmonic Forms `ℋ^k(X(ℂ), g)`** on EVERY
-`SmoothProjectiveHodgePackage` (`∀ k : ℕ`). -/
-theorem harmonicDeRhamForms_finite (X : SmoothProjectiveHodgePackage.{u}) (k : ℕ) :
-    letI := X.chartedSpace
-    letI := X.isManifold
-    Module.Finite ℂ (HarmonicDeRhamForms X.kahlerMetric k) :=
-  smoothProjective_harmonicDeRhamForms_finite (d := X.dim) (toSpecC := X.toSpecC)
-    X.projEmbedding k
-
-/-- **Universal Canonical Complexified Top-Degree Orientation Trace** on EVERY
-`SmoothProjectiveHodgePackage`: `ℂ ⊗_ℚ H^{2n}_{sing}(X(ℂ), ℚ) →ₗ[ℂ] ℂ`. -/
-def canonicalTraceTopC (X : SmoothProjectiveHodgePackage.{u}) :
-    Complexification (RationalSingularCohomology X.analyticSpace (2 * X.dim)) →ₗ[ℂ] ℂ :=
-  smoothProjective_canonicalTraceTopC (d := X.dim) (toSpecC := X.toSpecC)
-
-/-- **Universal Non-Vanishing of `X.canonicalTraceTopC`** on EVERY `SmoothProjectiveHodgePackage`!
--/
-theorem canonicalTraceTopC_ne_zero (X : SmoothProjectiveHodgePackage.{u}) :
-    X.canonicalTraceTopC ≠ 0 := by
-  have : Nonempty (ComplexPoints X.toSpecC) := X.nonempty_analyticSpace
-  exact smoothProjective_canonicalTraceTopC_ne_zero (d := X.dim) (toSpecC := X.toSpecC)
-
-/-- **Universal Even-Degree Rational Singular Cohomology Nontriviality** on EVERY
-`SmoothProjectiveHodgePackage` (`∀ m ≤ X.dim`). -/
-theorem nontrivial_rationalSingularCohomology_even (X : SmoothProjectiveHodgePackage.{u})
-    {m : ℕ} (hm : m ≤ X.dim) :
-    Nontrivial (RationalSingularCohomology X.analyticSpace (2 * m)) := by
-  have : Nonempty (ComplexPoints X.toSpecC) := X.nonempty_analyticSpace
-  exact smoothProjective_nontrivial_rationalSingularCohomology_even
-    (d := X.dim) (toSpecC := X.toSpecC) hm
-
-/-- **Universal Poincaré Integration Pairing on `C^∞` de Rham Cohomology** for EVERY
-`SmoothProjectiveHodgePackage` (`k ≤ 2 * X.dim`). -/
-def poincarePairing (X : SmoothProjectiveHodgePackage.{u}) {k : ℕ} (hk : k ≤ 2 * X.dim) :
-    letI := X.chartedSpace
-    letI := X.isManifold
-    CInfDeRhamCohomology X.dim (ComplexPoints X.toSpecC) k →ₗ[ℂ]
-      CInfDeRhamCohomology X.dim (ComplexPoints X.toSpecC) (2 * X.dim - k) →ₗ[ℂ] ℂ :=
-  letI := X.chartedSpace
-  letI := X.isManifold
-  deRhamPoincarePairing X.dim (ComplexPoints X.toSpecC) hk
-
-end HodgeConjecture.Cycles.SmoothProjectiveHodgePackage

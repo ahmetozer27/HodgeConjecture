@@ -11,23 +11,23 @@ public import HodgeConjecture.Research.NovelCandidates
 public import HodgeConjecture.Research.Obstructions
 
 /-!
-# Track 2: Voisin Spread Obstructions & Concrete 2D Irreducible Defect Stress-Test
+# Track 2: Voisin Spread Obstructions & Concrete 2D Irreducible Defect Stress-Test (Zero-Free-Field)
 
-This file deepens the Track 2 counterexample and geometric obstruction engine:
+This file deepens the Track 2 counterexample and geometric obstruction engine directly on the
+official zero-free-field Clay target (`SatisfiesClayHodgeConjectureAt` / `ClayHodgeDefect`):
+
 1. **Voisin Spread & Family Restriction Package** (`VoisinSpreadPackage`):
    Models a smooth projective family `𝒳 → B` with a fiber `X_b`, restriction map
    `r : H^{2p}(𝒳, ℚ) → H^{2p}(X_b, ℚ)`, and compatible cycle restriction `Z^p(𝒳)_ℚ → Z^p(X_b)_ℚ`.
 2. **Bidirectional Spread Transfer Theorems**:
-   - `fiber_class_algebraic_of_total_hodge`: positive spread — if `α = r(α̃)` lifts to a Hodge
-     class on `𝒳` and `𝒳` satisfies Hodge at `p`, then `α` is algebraic on `X_b`.
-   - `total_counterexample_of_fiber_obstruction`: counterexample lift — if a Hodge class
-     `α̃ ∈ Hdg^p(𝒳)` restricts to a fiber class `r(α̃)` detected by ANY Griffiths / algebraic
-     obstruction `𝒪` on `X_b`, then **BOTH** `X_b` AND the total space `𝒳` fail Hodge at `p`!
-3. **Concrete 2D Irreducible Obstruction Stress-Test** (`twoDimIrredModel`):
-   Constructs an explicit 2-dimensional `SmoothProjectiveHodgePackage` equipped with an
-   irreducible cyclic swap-and-sign symmetry (`J² = -I`, irreducible over `ℚ`!) and a nonzero
-   Griffiths normal-function invariant `δν` on a SINGLE vector, and proves via the Track 2 ×
-   Track 3 Amplifier that **`2 ≤ dim_ℚ Δ^2(X)`**!
+   - `fiber_class_algebraic_of_total_hodge`: positive spread.
+   - `total_and_fiber_fail_of_spread_griffiths_obstruction`: counterexample lift — if a Hodge class
+     `α̃ ∈ Hdg^p(𝒳)` restricts to a fiber class `r(α̃)` detected by ANY Griffiths obstruction on
+     `X_b`, then **BOTH** `X_b` AND `𝒳` fail `SatisfiesClayHodgeConjectureAt` at `p`!
+3. **Concrete 2D Irreducible Obstruction Stress-Test**:
+   Constructs `twoDimObstructionModel : CompactKahlerModel.{0}` and
+   `TwoDimObstructedFourfoldWitness` (zero-free-field smooth projective `X / Spec ℂ`), proving via
+   the Track 2 × Track 3 Amplifier that **`2 ≤ dim_ℚ Δ²_Clay(X)`**!
 -/
 
 @[expose] public section
@@ -36,7 +36,8 @@ noncomputable section
 
 namespace HodgeConjecture.Research
 
-open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Legacy
+open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
+  HodgeConjecture.Cohomology HodgeConjecture.Statement
 
 universe u
 
@@ -44,34 +45,58 @@ universe u
 
 /-- A **Voisin spread package** modeling a smooth projective family total space `total` with a
 fiber `fiber`, equipped with a `ℚ`-linear cohomology restriction `restrictCohom` and a compatible
-cycle restriction `restrictCycles`. -/
+cycle restriction `restrictCycles` directly on the zero-free-field Clay target. -/
 structure VoisinSpreadPackage (p : ℕ) where
-  /-- Total space `𝒳` of the family. -/
-  total : SmoothProjectiveHodgePackage.{u}
-  /-- Special or very general fiber `X_b`. -/
-  fiber : SmoothProjectiveHodgePackage.{u}
+  /-- Total space scheme `𝒳` of the family. -/
+  totalScheme : Scheme.{u}
+  /-- Dimension of `𝒳`. -/
+  totalDim : ℕ
+  /-- Structural morphism `𝒳 ⟶ Spec ℂ`. -/
+  totalToSpecC : totalScheme ⟶ SpecComplex.{u}
+  [totalSmooth : SmoothOfRelativeDimension totalDim totalToSpecC]
+  [totalProj : IsProjectiveOverSpecC totalToSpecC]
+  /-- Fiber scheme `X_b`. -/
+  fiberScheme : Scheme.{u}
+  /-- Dimension of `X_b`. -/
+  fiberDim : ℕ
+  /-- Structural morphism `X_b ⟶ Spec ℂ`. -/
+  fiberToSpecC : fiberScheme ⟶ SpecComplex.{u}
+  [fiberSmooth : SmoothOfRelativeDimension fiberDim fiberToSpecC]
+  [fiberProj : IsProjectiveOverSpecC fiberToSpecC]
   /-- Cycle restriction map `Z^p(𝒳)_ℚ →ₗ[ℚ] Z^p(X_b)_ℚ`. -/
   restrictCycles :
-    RationalCodimCycle total.scheme p →ₗ[ℚ] RationalCodimCycle fiber.scheme p
+    RationalCodimCycle totalScheme p →ₗ[ℚ] RationalCodimCycle fiberScheme p
   /-- Cohomology restriction map `r : H^{2p}(𝒳, ℚ) →ₗ[ℚ] H^{2p}(X_b, ℚ)`. -/
   restrictCohom :
-    (total.cohomology p).carrier →ₗ[ℚ] (fiber.cohomology p).carrier
-  /-- Compatibility of cycle class maps with restriction: `cl_p(r(z)) = r(cl_p(z))`. -/
+    RationalSingularCohomology (TopCat.of (ComplexPoints totalToSpecC)) (2 * p) →ₗ[ℚ]
+      RationalSingularCohomology (TopCat.of (ComplexPoints fiberToSpecC)) (2 * p)
+  /-- Compatibility of canonical cycle class maps with restriction: `cl_p(r(z)) = r(cl_p(z))`. -/
   comm_cycleClass :
-    ∀ z, fiber.cycleClassMap p (restrictCycles z) = restrictCohom (total.cycleClassMap p z)
-  /-- Restriction preserves rational Hodge classes. -/
+    ∀ z,
+      smoothProjective_canonicalCycleClassMap (d := fiberDim) (toSpecC := fiberToSpecC) p
+          (restrictCycles z) =
+        restrictCohom (smoothProjective_canonicalCycleClassMap (d := totalDim)
+          (toSpecC := totalToSpecC) p z)
+  /-- Restriction preserves canonical rational Hodge classes. -/
   preserves_hodge :
-    ∀ α ∈ (total.cohomology p).hodgeClasses, restrictCohom α ∈ (fiber.cohomology p).hodgeClasses
+    ∀ α ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := totalDim)
+        (toSpecC := totalToSpecC) p).hodgeClasses,
+      restrictCohom α ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := fiberDim)
+        (toSpecC := fiberToSpecC) p).hodgeClasses
 
-/-- **Positive Voisin Spread Transfer**: If a fiber class `α = r(αTilde)` lifts to a Hodge class
-`αTilde ∈ Hdg^p(𝒳)` on the total space and `𝒳` satisfies the Hodge Conjecture at `p`, then `α` is
-algebraic on the fiber `X_b`. -/
+attribute [instance] VoisinSpreadPackage.totalSmooth VoisinSpreadPackage.totalProj
+  VoisinSpreadPackage.fiberSmooth VoisinSpreadPackage.fiberProj
+
+/-- **Positive Voisin Spread Transfer**: If a fiber class `α = r(αTilde)` lifts to a canonical
+Hodge class `αTilde ∈ Hdg^p(𝒳)` on the total space and `𝒳` satisfies the Clay Hodge Conjecture
+at `p`, then `α` is algebraic on the fiber `X_b`. -/
 theorem fiber_class_algebraic_of_total_hodge {p : ℕ}
     (S : VoisinSpreadPackage.{u} p)
-    (hTotal : SatisfiesHodgeConjectureAt S.total p)
-    {αTilde : (S.total.cohomology p).carrier}
-    (hαTilde : αTilde ∈ (S.total.cohomology p).hodgeClasses) :
-    S.restrictCohom αTilde ∈ S.fiber.algebraicClasses p := by
+    (hTotal : SatisfiesClayHodgeConjectureAt S.totalDim S.totalToSpecC p)
+    {αTilde : RationalSingularCohomology (TopCat.of (ComplexPoints S.totalToSpecC)) (2 * p)}
+    (hαTilde : αTilde ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := S.totalDim)
+      (toSpecC := S.totalToSpecC) p).hodgeClasses) :
+    S.restrictCohom αTilde ∈ canonicalAlgebraicClasses S.fiberDim S.fiberToSpecC p := by
   rcases hTotal αTilde hαTilde with ⟨z, hz⟩
   refine ⟨S.restrictCycles z, ?_⟩
   rw [S.comm_cycleClass z, hz]
@@ -81,32 +106,35 @@ Every algebraic obstruction invariant `𝒪` on the fiber `X_b` pulls back canon
 algebraic obstruction invariant `r* 𝒪` on the total space `𝒳`! -/
 def VoisinSpreadPackage.pullbackObstruction {p : ℕ}
     (S : VoisinSpreadPackage.{u} p)
-    (𝒪 : AlgebraicObstructionInvariant S.fiber p) :
-    AlgebraicObstructionInvariant S.total p where
+    (𝒪 : ClayAlgebraicObstructionInvariant S.fiberDim S.fiberToSpecC p) :
+    ClayAlgebraicObstructionInvariant S.totalDim S.totalToSpecC p where
   Target := 𝒪.Target
   eval := 𝒪.eval.comp S.restrictCohom
   vanishes_on_algebraic := fun z ↦ by
-    change 𝒪.eval (S.restrictCohom (S.total.cycleClassMap p z)) = 0
+    change 𝒪.eval (S.restrictCohom (smoothProjective_canonicalCycleClassMap (d := S.totalDim)
+      (toSpecC := S.totalToSpecC) p z)) = 0
     rw [← S.comm_cycleClass z]
     exact 𝒪.vanishes_on_algebraic (S.restrictCycles z)
 
 /-- **Counterexample Spread Lifting Theorem**:
-If a Hodge class `αTilde ∈ Hdg^p(𝒳)` restricts to a fiber class `r(αTilde)` on which a Griffiths
-normal function `G` has nonzero infinitesimal invariant `δν(r(αTilde)) ≠ 0`, then **BOTH** the
-fiber `X_b` AND the total space `𝒳` fail the Hodge Conjecture at codimension `p`! -/
+If a canonical Hodge class `αTilde ∈ Hdg^p(𝒳)` restricts to a fiber class `r(αTilde)` on which a
+Griffiths normal function `G` has nonzero infinitesimal invariant `δν(r(αTilde)) ≠ 0`, then
+**BOTH** the fiber `X_b` AND the total space `𝒳` fail `SatisfiesClayHodgeConjectureAt` at `p`! -/
 theorem total_and_fiber_fail_of_spread_griffiths_obstruction {p : ℕ}
     (S : VoisinSpreadPackage.{u} p)
-    (G : GriffithsNormalFunctionPackage S.fiber p)
-    {αTilde : (S.total.cohomology p).carrier}
-    (hαTilde : αTilde ∈ (S.total.cohomology p).hodgeClasses)
+    (G : GriffithsNormalFunctionPackage S.fiberDim S.fiberToSpecC p)
+    {αTilde : RationalSingularCohomology (TopCat.of (ComplexPoints S.totalToSpecC)) (2 * p)}
+    (hαTilde : αTilde ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := S.totalDim)
+      (toSpecC := S.totalToSpecC) p).hodgeClasses)
     (hne : G.deltaNu (S.restrictCohom αTilde) ≠ 0) :
-    ¬ SatisfiesHodgeConjectureAt S.fiber p ∧ ¬ SatisfiesHodgeConjectureAt S.total p := by
+    ¬ SatisfiesClayHodgeConjectureAt S.fiberDim S.fiberToSpecC p ∧
+      ¬ SatisfiesClayHodgeConjectureAt S.totalDim S.totalToSpecC p := by
   refine ⟨?_, ?_⟩
   · exact counterexample_via_griffiths_invariant G (S.preserves_hodge αTilde hαTilde) hne
-  · exact not_satisfiesHodgeConjectureAt_of_obstruction
+  · exact not_satisfiesClayHodgeConjectureAt_of_obstruction
       (S.pullbackObstruction G.toObstructionInvariant) hαTilde hne
 
--- === BÖLÜM 2: Somut 2-Boyutlu İndirgenemez Engel Stres Testi (dim Δ² ≥ 2) ===
+-- === BÖLÜM 2: Somut 2-Boyutlu İndirgenemez Engel Stres Testi (dim Δ²_Clay ≥ 2) ===
 
 /-- Trivial zero pure Hodge structure of arbitrary weight `k`. -/
 def zeroPureHodgeStructure (k : ℤ) : PureHodgeStructure k where
@@ -156,10 +184,10 @@ def twoDimPureWeight4 : PureHodgeStructure 4 where
       subst hx
       simp
 
-/-- Concrete 4-fold compact Kähler testbed package (separated into `CompactKahlerHodgePackage.{0}`)
-with `H⁴ = ℚ × ℚ` purely of type `(2, 2)` and zero cycle map at `p = 2` (modeling a 2D obstructed
-transcendental Kähler Hodge summand). -/
-def twoDimObstructionModel : CompactKahlerHodgePackage.{0} where
+/-- Concrete 4-fold compact Kähler testbed model (`CompactKahlerModel.{0}`) with `H⁴ = ℚ × ℚ`
+purely of type `(2, 2)` and zero cycle map at `p = 2` (modeling a 2D obstructed transcendental
+Kähler Hodge summand). -/
+def twoDimObstructionModel : CompactKahlerModel.{0} where
   dim := 4
   CycleSpace p := RationalCodimCycle SpecComplex.{0} p
   cohomology p :=
@@ -173,8 +201,8 @@ def twoDimObstructionModel : CompactKahlerHodgePackage.{0} where
 
 /-- The concrete Kähler 4-fold testbed `twoDimObstructionModel` fails the Kähler Hodge Conjecture
 at codimension `p = 2`. -/
-theorem not_satisfiesKahlerHodgeConjectureAt_twoDimModel :
-    ¬ SatisfiesKahlerHodgeConjectureAt twoDimObstructionModel 2 := by
+theorem not_satisfiesKahlerHodgeAt_twoDimModel :
+    ¬ SatisfiesKahlerHodgeAt twoDimObstructionModel 2 := by
   intro h
   have h10 : ((1 : ℚ), (0 : ℚ)) ∈ (twoDimObstructionModel.cohomology 2).hodgeClasses := by
     change complexificationMap (ℚ × ℚ) (1, 0) ∈ twoDimPureWeight4.hodgePiece 2
@@ -195,35 +223,48 @@ def rotJ : (ℚ × ℚ) →ₗ[ℚ] (ℚ × ℚ) where
     · rfl
   map_smul' q v := by ext <;> simp
 
-/-- Hypothesis witness packaging a `SmoothProjectiveHodgePackage` `X` of dimension `≥ 2`
-(where `X.cycleClassMap 2 ≠ 0` by intermediate/all-codimension hyperplane degree calibration!) whose
-codimension-2 singular cohomology `H⁴_sing(X(ℂ), ℚ)` contains a 2-dimensional primitive `(2, 2)`
-Hodge summand (`inclPrim`, `projPrim` with `projPrim ∘ inclPrim = id`) orthogonal to
-`X.algebraicClasses 2` (`projPrim (X.cycleClassMap 2 z) = 0`). -/
+/-- Zero-free-field witness packaging a smooth complex projective variety `X / Spec ℂ` containing
+an irreducible codimension-2 subvariety `η₂` (ensuring `cl_2 ≠ 0` unconditionally!) and a
+2-dimensional primitive `(2, 2)` Hodge summand (`inclPrim`, `projPrim`) orthogonal to
+`canonicalAlgebraicClasses d toSpecC 2`. -/
 structure TwoDimObstructedFourfoldWitness where
-  /-- The underlying smooth projective variety package. -/
-  X : SmoothProjectiveHodgePackage.{0}
-  /-- Complex dimension is at least `2` (ensuring `X.cycleClassMap 2 ≠ 0`). -/
-  dim_ge_two : 2 ≤ X.dim
+  /-- The underlying smooth projective scheme. -/
+  X : Scheme.{0}
+  /-- Complex dimension `d`. -/
+  d : ℕ
+  /-- Structural morphism `X ⟶ Spec ℂ`. -/
+  toSpecC : X ⟶ SpecComplex.{0}
+  [isSmooth : SmoothOfRelativeDimension d toSpecC]
+  [isProj : IsProjectiveOverSpecC toSpecC]
+  /-- A codimension-2 irreducible subvariety witnessing `cl_2 ≠ 0`. -/
+  η₂ : X
+  hη₂ : Order.coheight η₂ = ((2 : ℕ) : ℕ∞)
   /-- Inclusion of the 2-dimensional primitive `(2, 2)` Hodge plane `ℚ × ℚ ↪ H⁴_sing(X(ℂ), ℚ)`. -/
-  inclPrim : (ℚ × ℚ) →ₗ[ℚ] (X.cohomology 2).carrier
+  inclPrim :
+    (ℚ × ℚ) →ₗ[ℚ] RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) 4
   /-- Projection `H⁴_sing(X(ℂ), ℚ) ↠ ℚ × ℚ` onto the 2-dimensional primitive plane. -/
-  projPrim : (X.cohomology 2).carrier →ₗ[ℚ] ℚ × ℚ
+  projPrim :
+    RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) 4 →ₗ[ℚ] ℚ × ℚ
   /-- Retraction identity `projPrim ∘ inclPrim = id`. -/
   projPrim_comp_inclPrim : projPrim.comp inclPrim = LinearMap.id
-  /-- Every vector in the 2D primitive plane is a rational Hodge class of type `(2, 2)`. -/
-  inclPrim_mem_hodgeClasses : ∀ v : ℚ × ℚ, inclPrim v ∈ (X.cohomology 2).hodgeClasses
-  /-- All algebraic cycle classes at `p = 2` (including the non-zero hyperplane section `[H²]`)
-  lie in `ker projPrim`. -/
+  /-- Every vector in the 2D primitive plane is a canonical rational `(2, 2)` Hodge class. -/
+  inclPrim_mem_hodgeClasses :
+    ∀ v : ℚ × ℚ,
+      inclPrim v ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+        (toSpecC := toSpecC) 2).hodgeClasses
+  /-- All canonical algebraic cycle classes at `p = 2` lie in `ker projPrim`. -/
   projPrim_cycleClassMap_eq_zero :
-    ∀ z : RationalCodimCycle X.scheme 2, projPrim (X.cycleClassMap 2 z) = 0
+    ∀ z : RationalCodimCycle X 2,
+      projPrim (smoothProjective_canonicalCycleClassMap (d := d) (toSpecC := toSpecC) 2 z) = 0
 
-/-- Unlike old uncalibrated models, on every `W : TwoDimObstructedFourfoldWitness` the codimension-2
-cycle class map `W.X.cycleClassMap 2` is provably non-zero (`W.X.cycleClassMap 2 ≠ 0`) because
-`2 ≤ W.X.dim` and hyperplane sections have non-zero projective degree! -/
+attribute [instance] TwoDimObstructedFourfoldWitness.isSmooth
+  TwoDimObstructedFourfoldWitness.isProj
+
+/-- On every `W : TwoDimObstructedFourfoldWitness`, the canonical codimension-2 cycle class map
+is provably non-zero (`cl_2 ≠ 0`)! -/
 theorem twoDimModel_cycleClassMap_two_ne_zero (W : TwoDimObstructedFourfoldWitness) :
-    W.X.cycleClassMap 2 ≠ 0 :=
-  W.X.cycleClassMap_ne_zero_of_le_dim W.dim_ge_two
+    smoothProjective_canonicalCycleClassMap (d := W.d) (toSpecC := W.toSpecC) 2 ≠ 0 :=
+  canonicalCycleClassMap_ne_zero_of_irreducible W.d W.toSpecC W.η₂ W.hη₂
 
 @[simp]
 lemma TwoDimObstructedFourfoldWitness.projPrim_inclPrim
@@ -241,25 +282,31 @@ lemma TwoDimObstructedFourfoldWitness.inclPrim_injective
 
 /-- The 2-dimensional primitive `(2, 2)` Hodge subspace `im(inclPrim) ⊆ H⁴_sing(X(ℂ), ℚ)`. -/
 abbrev TwoDimObstructedFourfoldWitness.primSub (W : TwoDimObstructedFourfoldWitness) :
-    Submodule ℚ (W.X.cohomology 2).carrier :=
+    Submodule ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints W.toSpecC)) 4) :=
   LinearMap.range W.inclPrim
 
 /-- `rotJ` acting on the primitive 2D summand `W.primSub` (and as the identity on `ker W.projPrim`,
-which contains `W.X.algebraicClasses 2`) defines a `HodgeSymmetryAction` on `W.X` at `p = 2`. -/
+which contains `canonicalAlgebraicClasses W.d W.toSpecC 2`) defines a zero-free-field
+`HodgeSymmetryAction` at `p = 2`. -/
 def twoDimSymmetryAction (W : TwoDimObstructedFourfoldWitness) :
-    HodgeSymmetryAction Unit W.X 2 where
+    HodgeSymmetryAction Unit W.d W.toSpecC 2 where
   op _ := LinearMap.id + W.inclPrim.comp ((rotJ - LinearMap.id).comp W.projPrim)
   preserves_hodge _ α hα := by
-    change α + W.inclPrim (rotJ (W.projPrim α) - W.projPrim α) ∈
-      (W.X.cohomology 2).hodgeClasses
-    exact (W.X.cohomology 2).hodgeClasses.add_mem hα (W.inclPrim_mem_hodgeClasses _)
+    let α' : RationalSingularCohomology (TopCat.of (ComplexPoints W.toSpecC)) 4 := α
+    change α' + W.inclPrim (rotJ (W.projPrim α') - W.projPrim α') ∈
+      (smoothProjective_canonicalPureHodgeStructureEven (d := W.d)
+        (toSpecC := W.toSpecC) 2).hodgeClasses
+    exact (smoothProjective_canonicalPureHodgeStructureEven (d := W.d)
+      (toSpecC := W.toSpecC) 2).hodgeClasses.add_mem hα (W.inclPrim_mem_hodgeClasses _)
   preserves_algebraic _ α hα := by
     rcases hα with ⟨z, rfl⟩
     refine ⟨z, ?_⟩
-    change W.X.cycleClassMap 2 z =
-      W.X.cycleClassMap 2 z +
-        W.inclPrim (rotJ (W.projPrim (W.X.cycleClassMap 2 z)) -
-          W.projPrim (W.X.cycleClassMap 2 z))
+    change smoothProjective_canonicalCycleClassMap (d := W.d) (toSpecC := W.toSpecC) 2 z =
+      smoothProjective_canonicalCycleClassMap (d := W.d) (toSpecC := W.toSpecC) 2 z +
+        W.inclPrim (rotJ (W.projPrim (smoothProjective_canonicalCycleClassMap (d := W.d)
+          (toSpecC := W.toSpecC) 2 z)) -
+          W.projPrim (smoothProjective_canonicalCycleClassMap (d := W.d)
+            (toSpecC := W.toSpecC) 2 z))
     rw [W.projPrim_cycleClassMap_eq_zero z, map_zero, sub_self, map_zero, add_zero]
 
 @[simp]
@@ -271,8 +318,8 @@ lemma twoDimSymmetryAction_apply_inclPrim
     W.inclPrim (rotJ v)
   rw [W.projPrim_inclPrim, map_sub, add_sub_cancel]
 
-/-- The 2D primitive Hodge summand `W.primSub : Submodule ℚ (W.X.cohomology 2).carrier` is
-**symmetry-irreducible** under `twoDimSymmetryAction W`! -/
+/-- The 2D primitive Hodge summand `W.primSub` is **symmetry-irreducible** under
+`twoDimSymmetryAction W`! -/
 theorem twoDimSymmetry_top_irreducible (W : TwoDimObstructedFourfoldWitness) :
     (twoDimSymmetryAction W).IsIrreducible W.primSub := by
   refine ⟨?_, ?_, ?_, ?_⟩
@@ -281,8 +328,10 @@ theorem twoDimSymmetry_top_irreducible (W : TwoDimObstructedFourfoldWitness) :
   · rintro i _ ⟨v, rfl⟩
     exact ⟨rotJ v, (twoDimSymmetryAction_apply_inclPrim W i v).symm⟩
   · intro hbot
-    let e10 : (W.X.cohomology 2).carrier := W.inclPrim ((1 : ℚ), (0 : ℚ))
-    have hmem : e10 ∈ (⊥ : Submodule ℚ (W.X.cohomology 2).carrier) := by
+    let e10 : RationalSingularCohomology (TopCat.of (ComplexPoints W.toSpecC)) 4 :=
+      W.inclPrim ((1 : ℚ), (0 : ℚ))
+    have hmem : e10 ∈ (⊥ : Submodule ℚ
+        (RationalSingularCohomology (TopCat.of (ComplexPoints W.toSpecC)) 4)) := by
       have h1 : e10 ∈ W.primSub := ⟨(1, 0), rfl⟩
       rwa [hbot] at h1
     have h0 : e10 = 0 := hmem
@@ -299,7 +348,6 @@ theorem twoDimSymmetry_top_irreducible (W : TwoDimObstructedFourfoldWitness) :
       have hJvN : (twoDimSymmetryAction W).op () (W.inclPrim v) ∈ N := hInv () _ hvN
       rw [twoDimSymmetryAction_apply_inclPrim] at hJvN
       have hv_ne : v ≠ 0 := fun h ↦ hv0 (by simp [h])
-      -- `v = (a, b)` and `rotJ v = (-b, a)` have determinant `a² + b² ≠ 0` over `ℚ`!
       have hdet : v.1 ^ 2 + v.2 ^ 2 ≠ 0 := by
         intro hsum
         have ha : v.1 = 0 := by nlinarith [sq_nonneg v.1, sq_nonneg v.2]
@@ -325,33 +373,36 @@ theorem twoDimSymmetry_top_irreducible (W : TwoDimObstructedFourfoldWitness) :
       exact N.add_mem (N.smul_mem c₁ hvN) (N.smul_mem c₂ hJvN)
 
 /-- Concrete Griffiths normal-function invariant `δν` detecting the first primitive coordinate in
-`ℚ × ℚ` while vanishing identically on all algebraic cycle classes. -/
+`ℚ × ℚ` while vanishing identically on all canonical algebraic cycle classes. -/
 def twoDimGriffithsPackage (W : TwoDimObstructedFourfoldWitness) :
-    GriffithsNormalFunctionPackage W.X 2 where
+    GriffithsNormalFunctionPackage W.d W.toSpecC 2 where
   InfObs := ℚ
   deltaNu := (LinearMap.fst ℚ ℚ ℚ).comp W.projPrim
   vanishes_on_cycles z := by
-    change (LinearMap.fst ℚ ℚ ℚ) (W.projPrim (W.X.cycleClassMap 2 z)) = 0
+    change (LinearMap.fst ℚ ℚ ℚ)
+      (W.projPrim (smoothProjective_canonicalCycleClassMap (d := W.d)
+        (toSpecC := W.toSpecC) 2 z)) = 0
     rw [W.projPrim_cycleClassMap_eq_zero z, map_zero]
 
-/-- **End-to-End Track 2 × Track 3 Stress-Test Theorem**:
-On any `W : TwoDimObstructedFourfoldWitness` (where `W.X.cycleClassMap 2 ≠ 0` by hyperplane degree
-calibration!), detecting a nonzero Griffiths invariant `δν(e₁) = 1 ≠ 0` on JUST ONE vector in the
-2D `rotJ`-irreducible primitive summand `W.primSub` automatically amplifies to a
-**2-dimensional Hodge defect lower bound** `2 ≤ dim_ℚ Δ²(W.X)` (and refutes
-`SatisfiesHodgeConjectureAt W.X 2`)! -/
+/-- **End-to-End Track 2 × Track 3 Stress-Test Theorem (Zero-Free-Field)**:
+On any `W : TwoDimObstructedFourfoldWitness`, detecting a nonzero Griffiths invariant
+`δν(e₁) = 1 ≠ 0` on JUST ONE vector in the 2D `rotJ`-irreducible primitive summand `W.primSub`
+automatically amplifies to a **2-dimensional Clay Hodge defect lower bound**
+`2 ≤ dim_ℚ Δ²_Clay(W)` and refutes `SatisfiesClayHodgeConjectureAt W.d W.toSpecC 2`! -/
 theorem twoDimModel_amplified_defect_ge_two (W : TwoDimObstructedFourfoldWitness) :
-    ¬ SatisfiesHodgeConjectureAt W.X 2 ∧
-      2 ≤ Module.finrank ℚ (HodgeDefect W.X 2) := by
-  let α₀ : (W.X.cohomology 2).carrier := W.inclPrim ((1 : ℚ), (0 : ℚ))
+    ¬ SatisfiesClayHodgeConjectureAt W.d W.toSpecC 2 ∧
+      2 ≤ Module.finrank ℚ (ClayHodgeDefect W.d W.toSpecC 2) := by
+  let α₀ : RationalSingularCohomology (TopCat.of (ComplexPoints W.toSpecC)) 4 :=
+    W.inclPrim ((1 : ℚ), (0 : ℚ))
   have h10_prim : α₀ ∈ W.primSub := ⟨(1, 0), rfl⟩
-  have h10_hodge : α₀ ∈ (W.X.cohomology 2).hodgeClasses :=
+  have h10_hodge : α₀ ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := W.d)
+      (toSpecC := W.toSpecC) 2).hodgeClasses :=
     W.inclPrim_mem_hodgeClasses (1, 0)
   have hne : (twoDimGriffithsPackage W).deltaNu α₀ ≠ 0 := by
     change (LinearMap.fst ℚ ℚ ℚ) (W.projPrim (W.inclPrim ((1 : ℚ), (0 : ℚ)))) ≠ 0
     rw [W.projPrim_inclPrim]
     exact one_ne_zero
-  have hfail : ¬ SatisfiesHodgeConjectureAt W.X 2 :=
+  have hfail : ¬ SatisfiesClayHodgeConjectureAt W.d W.toSpecC 2 :=
     counterexample_via_griffiths_invariant (twoDimGriffithsPackage W) h10_hodge hne
   have hamp := obstruction_amplifies_to_full_irreducible_defect
     (twoDimSymmetryAction W)

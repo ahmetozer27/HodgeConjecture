@@ -16,7 +16,7 @@ public import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 This module constructs the genuine, non-trivial rational singular hyperplane class
 `projHyperplaneClass.{u} N ∈ H²_sing(ℙ^N_ℂ(ℂ), ℚ)` ($c_1(\mathcal{O}_{\mathbb{P}^N}(1))$)
 with **zero `sorry`**, **zero custom axioms**, and **without excision or barycentric subdivision**,
-enabling `SmoothProjectiveHodgePackage.lefschetzStep` to become a **canonical `def`**!
+enabling `ProjectiveEmbedding.canonicalLefschetzStep` to be constructed as a **canonical `def`**!
 
 ## Mathematical Architecture
 1. **Universal Compact Homotopy Step Lemma (`exists_step_of_compact_diag`)**:

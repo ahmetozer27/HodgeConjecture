@@ -10,10 +10,10 @@ public import HodgeConjecture
 /-!
 # Çözüm ve Karşıt Örnek Doğrulama Çerçevesi (`Tests.SolutionHarness`)
 
-**SIFIR-LEGACY POLİTİKASI:** Bu doğrulama çerçevesi **YALNIZCA** sıfır serbest alanlı tek resmi
-Clay Milenyum hedefine (`HodgeConjecture.Statement.ClayMillenniumHodgeConjecture`,
+**SIFIR-SERBEST-ALAN POLİTİKASI:** Bu doğrulama çerçevesi **YALNIZCA** sıfır serbest alanlı
+resmi Clay Milenyum hedefine (`HodgeConjecture.Statement.ClayMillenniumHodgeConjecture`,
 `SatisfiesClayHodgeConjecture`, `SatisfiesClayHodgeConjectureAt`) bağlıdır. Eski paketli
-(`HodgeConjecture.Legacy`) kapılar tamamen kaldırılmıştır.
+kapılar tamamen kaldırılmıştır.
 
 ## Nasıl Kullanılır?
 1. **Pozitif Çözüm Kapıları**: `verifyClayPositiveAt`, `verifyClayPositive`,

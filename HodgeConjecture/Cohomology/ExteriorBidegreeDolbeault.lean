@@ -6,7 +6,7 @@ Authors: HodgeConjecture Project
 module
 
 public import HodgeConjecture.Cohomology.ManifoldDifferentialForms
-public import HodgeConjecture.Cohomology.DeRhamDolbeaultGAGA
+public import HodgeConjecture.Cohomology.DolbeaultKahlerPackage
 public import Mathlib.LinearAlgebra.Alternating.DomCoprod
 public import Mathlib.GroupTheory.Perm.Fin
 public import Mathlib.Basic.Complex.BigOperators

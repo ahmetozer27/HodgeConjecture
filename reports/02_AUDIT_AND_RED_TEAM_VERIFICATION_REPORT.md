@@ -4,7 +4,7 @@
 
 - **Author:** Ahmet Özer (Computer & Software Engineer)
 - **Raw Evidence Compendium:** [`../AUDIT_REPORT.md`](../AUDIT_REPORT.md) (verbatim code excerpts, terminal build logs, and `#print axioms` traces)
-- **Automated Audit Gate:** [`../Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean) (825 `#print axioms` checks), [`../Tests/SolutionHarness.lean`](../Tests/SolutionHarness.lean), [`../scripts/audit_sorries.ps1`](../scripts/audit_sorries.ps1)
+- **Automated Audit Gate:** [`../Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean) (806 `#print axioms` checks), [`../Tests/SolutionHarness.lean`](../Tests/SolutionHarness.lean), [`../scripts/audit_sorries.ps1`](../scripts/audit_sorries.ps1)
 
 ---
 
@@ -12,7 +12,7 @@
 
 In large-scale formalizations of open conjectures, type-checking alone is insufficient to establish mathematical fidelity: subtle modeling bugs—such as empty or discrete topologies, unconstrained structure fields, identically zero cycle class maps, collapsed Hodge decompositions where $H^{p,p} = H^{2p}$, or hidden axioms—can make a target proposition vacuously provable or meaningless. This report defines an explicit six-class **formalization threat model** and documents the machine-checked proofs, concrete calibrations, and kernel audits that refute every failure mode in the **HodgeConjecture** Lean 4 codebase.
 
-Across the 83-file verified baseline (136,088 LOC), we verify: (i) `0 sorry`, `0 admit`, `0 custom axiom`, `0 opaque`, and `0` local patches to stock Mathlib4 (`v4.37.0-rc1`, commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`); (ii) 825 kernel `#print axioms` checks restricted exclusively to `[propext, Classical.choice, Quot.sound]`; (iii) non-vacuous calibrations on $\mathbb{P}^1_{\mathbb{C}}$ and $\mathbb{P}^2_{\mathbb{C}}$ establishing exact Betti numbers, $\operatorname{traceTop}(\mathrm{cl}_1([\mathrm{pt}])) = 1$, and $\mathrm{cl}_p \neq 0$; and (iv) a red-team construction of the smooth Fermat quartic K3 surface $S = V(X_0^4 + X_1^4 + X_2^4 + X_3^4) \subset \mathbb{P}^3_{\mathbb{C}}$ proving $H^{2,0}(S) \neq \bot$, $H^{1,1}(S) \neq \bot$, and $H^{0,2}(S) \neq \bot$ on the official zero-free-field canonical Hodge structure.
+Across the 86-file zero-free-field verified baseline (147,432 LOC), we verify: (i) `0 sorry`, `0 admit`, `0 custom axiom`, `0 opaque`, and `0` local patches to stock Mathlib4 (`v4.37.0-rc1`, commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`); (ii) 806 kernel `#print axioms` checks restricted exclusively to `[propext, Classical.choice, Quot.sound]` (plus 4 pure zero-axiom `decide` lemmas); (iii) non-vacuous calibrations on $\mathbb{P}^1_{\mathbb{C}}$ and $\mathbb{P}^2_{\mathbb{C}}$ establishing exact Betti numbers, $\operatorname{traceTop}(\mathrm{cl}_1([\mathrm{pt}])) = 1$, and $\mathrm{cl}_p \neq 0$; and (iv) a red-team construction of the smooth Fermat quartic K3 surface $S = V(X_0^4 + X_1^4 + X_2^4 + X_3^4) \subset \mathbb{P}^3_{\mathbb{C}}$ proving $H^{2,0}(S) \neq \bot$, $H^{1,1}(S) \neq \bot$, and $H^{0,2}(S) \neq \bot$ on the official zero-free-field canonical Hodge structure.
 
 ---
 
@@ -22,9 +22,9 @@ Every formalization of a Millennium Prize statement must defend against adversar
 
 | # | Threat / Formalization Trap | Failure Mode | Formal Defense & Machine-Checked Witness |
 | :-: | :--- | :--- | :--- |
-| **1** | **Hidden Axioms / `sorry` / `opaque`** | Incomplete proofs or unverified postulates disguised as definitions or opaque stubs | `scripts/audit_sorries.ps1`: **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `opaque`** across 83 files; `Tests/AxiomCheck.lean`: **825** `#print axioms` checks strictly in `[propext, Classical.choice, Quot.sound]` (+ 4 pure zero-axiom `decide` proofs). |
+| **1** | **Hidden Axioms / `sorry` / `opaque`** | Incomplete proofs or unverified postulates disguised as definitions or opaque stubs | `scripts/audit_sorries.ps1`: **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `opaque`** across 86 files; `Tests/AxiomCheck.lean`: **806** `#print axioms` checks strictly in `[propext, Classical.choice, Quot.sound]` (802 standard + 4 pure zero-axiom `decide` proofs). |
 | **2** | **Tampered Upstream Library** | Silent patches inside `.lake/packages/mathlib` altering definitions or inserting axioms | Pinned `lake-manifest.json` against stock `leanprover-community/mathlib4` `v4.37.0-rc1` (`31ce06eaadf4a200c0e1407c5f10953cf606b8f8`); verified clean `git status` and empty `git diff`. |
-| **3** | **Free Structure Fields ("Interface Trap")** | Bundling `hodgePiece`, `cycleClassMap`, `traceTop`, or `analyticSpace` as user-chosen fields | Official statement `ClayMillenniumHodgeConjecture` in `Statement/ClayHodgeConjecture.lean` has **zero free structure fields**, quantifying solely over `X : Scheme.{u}`, `d : ℕ`, `toSpecC : X ⟶ SpecComplex.{u}`, `[SmoothOfRelativeDimension d toSpecC]`, and `[IsProjectiveOverSpecC toSpecC]`. Legacy packaged interface quarantined in `Legacy/LegacyHodgePackage.lean`. |
+| **3** | **Free Structure Fields ("Interface Trap")** | Bundling `hodgePiece`, `cycleClassMap`, `traceTop`, or `analyticSpace` as user-chosen fields | Official statement `ClayMillenniumHodgeConjecture` in `Statement/ClayHodgeConjecture.lean` has **zero free structure fields**, quantifying solely over `X : Scheme.{u}`, `d : ℕ`, `toSpecC : X ⟶ SpecComplex.{u}`, `[SmoothOfRelativeDimension d toSpecC]`, and `[IsProjectiveOverSpecC toSpecC]`. All historical packaged interfaces have been completely removed from the repository. |
 | **4** | **Discrete Topology or Empty Analytic Space** | Assigning discrete topology $\bot$ to $X(\mathbb{C})$ (killing higher singular cohomology $H^{2p}$ for $p \ge 1$) | `canonicalAnalyticTopology` derived canonically from closed embeddings $X(\mathbb{C}) \hookrightarrow \mathbb{C}\mathbb{P}^N$, proved embedding-independent (`canonicalAnalyticTopology_eq`), and proved **never discrete** for $d \ge 1$ (`not_discreteTopology_of_smooth_projective`, `nonempty_complexPoints_of_smooth`, `infinite_complexPoints_of_smooth`). |
 | **5** | **Identically Zero $\mathrm{cl}_p$ or Trivial $H^{2p}$** | Defining $\mathrm{cl}_p := 0$ or collapsing cohomology to `Subsingleton` | Proved unconditionally: `irreducibleCycleClass_ne_zero` (every irreducible codimension-$p$ subvariety has $\mathrm{cl}_p([Z]) \neq 0$), `exists_canonicalCycleClassMap_ne_zero`, `smoothProjective_canonicalTraceTop_cycleClassMap` ($\operatorname{traceTop}(\mathrm{cl}_d(z)) = \deg(z)$), plus $\mathbb{P}^1_{\mathbb{C}} / \mathbb{P}^2_{\mathbb{C}}$ calibrations (`CanonicalExamples.lean`). |
 | **6** | **Collapsed Hodge Decomposition ($H^{r,s} = \bot$ for $r \neq s$)** | Defining `hodgePiece p r := if r = p then ⊤ else ⊥` (destroying transcendental cohomology) | Refuted on the smooth Fermat quartic K3 surface $S \subset \mathbb{P}^3_{\mathbb{C}}$ (`FermatQuarticNonCollapse.lean`): `fermatQuartic_hodgePiece_2_0_ne_bot`, `fermatQuartic_hodgePiece_1_1_ne_bot`, `fermatQuartic_hodgePiece_0_2_ne_bot`, and `canonicalHodgePieceEven_not_collapsed_to_diagonal`. |
@@ -38,22 +38,21 @@ Every formalization of a Millennium Prize statement must defend against adversar
 The entire project enforces strict elaboration and linting options globally:
 
 - `relaxedAutoImplicit = false` — prevents silent introduction of unintended universally quantified variables.
-- `weak.linter.mathlibStandardSet = true` — enforces Mathlib's full lint suite across all 83 files.
+- `weak.linter.mathlibStandardSet = true` — enforces Mathlib's full lint suite across all 86 files.
 - `pp.unicode.fun = true` and `maxSynthPendingDepth = 3`.
 
 ### 2.2 Lexical Source Audit and Kernel Axiom Verification
 
-1. **Source Scan (`scripts/audit_sorries.ps1`):** Strips `--` line comments and nested `/- ... -/` block comments before matching `sorry`, `admit`, `axiom`, and `opaque`. Result on the 83-file baseline:
-   - Total Lean source files scanned: **83**
+1. **Source Scan (`scripts/audit_sorries.ps1`):** Strips `--` line comments and nested `/- ... -/` block comments before matching `sorry`, `admit`, `axiom`, and `opaque`. Result on the 86-file baseline:
+   - Total Lean source files scanned: **86**
    - Custom axioms found: **0**
    - Opaque declarations found: **0**
    - Sorries / admits found: **0**
-2. **Extended Forbidden-Token Scan (`AUDIT_REPORT.md` §3.2):** A case-sensitive word-boundary scan across all 83 `.lean` files for `sorry | admit | axiom | opaque | implemented_by | unsafe | set_option` produces **zero** code-level occurrences (all 27 hits occur solely inside documentation comments describing the project's zero-sorry policy).
-3. **Kernel `#print axioms` Suite (`Tests/AxiomCheck.lean`):** Executes **825** `#print axioms` commands covering every foundational definition, elliptic Hodge theorem, de Rham–singular isomorphism, rational Poincaré duality theorem, Thom cycle class theorem, anti-vacuity benchmark, Fermat quartic K3 non-collapse theorem, research theorem, and verification gate. Every single entry reports dependencies strictly inside:
+2. **Kernel `#print axioms` Suite (`Tests/AxiomCheck.lean`):** Executes **806** `#print axioms` commands covering every foundational definition, elliptic Hodge theorem, de Rham–singular isomorphism, rational Poincaré duality theorem, Thom cycle class theorem, Hard Lefschetz & Hodge–Riemann polarization theorem, Gysin / Coniveau-1 & Phantom-Hodge-Class duality theorem, anti-vacuity benchmark, Fermat quartic K3 non-collapse theorem, research theorem, and verification gate. Every single entry reports dependencies strictly inside:
    ```text
    [propext, Classical.choice, Quot.sound]
    ```
-   (with 4 purely decidable numerical lemmas depending on zero axioms).
+   (802 standard declarations + 4 purely decidable numerical lemmas depending on zero axioms).
 
 ---
 
@@ -128,7 +127,7 @@ This definitively proves that the zero-free-field canonical Hodge decomposition 
 
 ## 5. Official Solution and Counterexample Verification Gate
 
-[`Tests/SolutionHarness.lean`](../Tests/SolutionHarness.lean) defines a strict **zero-legacy** verification gate accepting only proofs or counterexamples against `ClayMillenniumHodgeConjecture`:
+[`Tests/SolutionHarness.lean`](../Tests/SolutionHarness.lean) defines a strict zero-free-field verification gate accepting only proofs or counterexamples against `ClayMillenniumHodgeConjecture`:
 
 - **Positive Verification:**
   - `verifyClayPositiveAt` — confirms $\operatorname{im}(\mathrm{cl}_p) = \mathrm{Hdg}^p(X)$ at a single $(X, p)$.
@@ -155,10 +154,10 @@ lake exe cache get
 git -C .lake/packages/mathlib rev-parse HEAD
 git -C .lake/packages/mathlib status --short
 
-# 3. Compile the full library and test suite (RAM-friendly worker cap)
-lake build -j 4 HodgeConjecture Tests
+# 3. Compile the full library and test suite
+lake build HodgeConjecture Tests
 
-# 4. Run all 825 kernel #print axioms checks
+# 4. Run all 806 kernel #print axioms checks
 lake env lean Tests/AxiomCheck.lean
 ```
 

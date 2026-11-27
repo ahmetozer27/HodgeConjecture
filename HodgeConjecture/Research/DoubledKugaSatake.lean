@@ -51,7 +51,7 @@ noncomputable section
 
 namespace HodgeConjecture.Research
 
-open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Legacy
+open HodgeConjecture HodgeConjecture.Cycles
 
 -- === BÖLÜM 1: İkilenmiş Kuga–Satake Bivektörleri (J₁, J₂) ve Değişme Teoremi ===
 

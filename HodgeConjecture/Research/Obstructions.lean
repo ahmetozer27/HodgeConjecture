@@ -9,23 +9,28 @@ public import HodgeConjecture.Cohomology.LefschetzOneOne
 public import Mathlib.AlgebraicGeometry.Spec
 
 /-!
-# Counterexample & Obstruction Laboratory
+# Counterexample & Obstruction Laboratory (Zero-Free-Field Official Target)
 
-This file constructs **explicit, machine-checked counterexamples** to the two classical
-strengthenings of the Hodge Conjecture, and proves the **exact necessary conditions** that any
-genuine counterexample to the Clay Millennium rational projective Hodge Conjecture must satisfy:
+This module constructs **explicit, machine-checked counterexamples** to the two classical
+strengthenings of the Hodge Conjecture, and records the **exact necessary conditions** that any
+genuine counterexample to the official zero-free-field `ClayMillenniumHodgeConjecture` must satisfy:
 
 1. **Integral Hodge Conjecture Fails (Atiyah–Hirzebruch / Kollár Mechanism)**:
    `kollarDivisibilityWitness m` (`m ≥ 2`) exhibits an integer cycle class map `k ↦ m * k` on `ℤ`
    which is **not surjective over `ℤ`** (`kollarDivisibility_fails_integral`) while its
    rationalization over `ℚ` **is surjective** (`kollarDivisibility_holds_rational`).
-2. **Non-Projective Kähler Hodge Conjecture Fails (Zucker / Voisin Complex Torus Mechanism)**:
+2. **Non-Projective Compact Kähler Hodge Conjecture Fails (Zucker / Voisin Complex Torus)**:
+   Using a self-contained local `CompactKahlerModel` record (zero legacy dependencies),
    `nonProjectiveTorusModel` models a generic non-projective complex 2-torus with `Pic(T) = 0`
-   (`cycleClassMap 1 = 0`) yet non-zero rational `(1, 1)` Hodge class (`Hdg¹(T) ≅ ℚ`). We prove
-   `not_satisfiesHodgeConjecture_nonProjectiveTorus`.
-3. **Counterexample Narrowing Theorem (`counterexample_must_have_dim_ge_four`)**:
-   Any counterexample to the Clay rational projective Hodge Conjecture MUST satisfy
-   `4 ≤ X.dim` and fail at an intermediate codimension `2 ≤ p ≤ X.dim - 2`.
+   (`cycleClassMap 1 = 0`) yet non-zero rational `(1, 1)` Hodge class (`Hdg¹(T) ≅ ℚ`), proving
+   `not_satisfiesKahlerHodgeAt_nonProjectiveTorus` and
+   `not_satisfiesKahlerHodge_nonProjectiveTorus`.
+3. **Zero-Free-Field Projective Separation & Counterexample Narrowing**:
+   Unlike non-projective Kähler tori, EVERY smooth complex projective `X / Spec ℂ` has strictly
+   nonzero canonical cycle classes on EVERY codimension-`p` irreducible subvariety
+   (`canonicalCycleClassMap_ne_zero_of_irreducible`), and any counterexample to
+   `SatisfiesClayHodgeConjecture` satisfying `ClayClassicalHodgeAxioms` MUST have `4 ≤ d` and fail
+   at an intermediate codimension `2 ≤ p ≤ d - 2` (`clay_counterexample_must_have_dim_ge_four`).
 -/
 
 @[expose] public section
@@ -34,7 +39,8 @@ noncomputable section
 
 namespace HodgeConjecture.Research
 
-open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Legacy HodgeConjecture.Cohomology
+open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
+  HodgeConjecture.Cohomology HodgeConjecture.Statement
 
 universe u
 
@@ -93,15 +99,40 @@ theorem kollarDivisibility_holds_rational {m : ℕ} (hm : 2 ≤ m) :
   change (m : ℚ) * ((m : ℚ)⁻¹ * q) = q
   rw [← mul_assoc, mul_inv_cancel₀ hmQ, one_mul]
 
--- === BÖLÜM 2: Projektif Olmayan Kähler Torus Karşıt Örneği (Zucker / Voisin Mekanizması) ===
+-- === BÖLÜM 2: Projektif Olmayan Kähler Karşıt Örneği (Yerel Bağımsız CompactKahlerModel) ===
+
+/-- Local self-contained model of a **compact Kähler manifold** (not assumed projective) used
+exclusively for formalizing Zucker/Voisin non-projective Kähler counterexamples cleanly separated
+from the official zero-free-field projective `ClayMillenniumHodgeConjecture`. -/
+structure CompactKahlerModel where
+  /-- Complex dimension `n = dim_ℂ(M)`. -/
+  dim : ℕ
+  /-- Rational codimension-`p` analytic cycle space on `M`. -/
+  CycleSpace : ℕ → Type u
+  [cyclesGroup : ∀ p, AddCommGroup (CycleSpace p)]
+  [cyclesModule : ∀ p, Module ℚ (CycleSpace p)]
+  /-- Even-degree cohomology `H^{2p}(M, ℚ)` with its pure weight-`2p` Hodge structure. -/
+  cohomology : (p : ℕ) → PureHodgeStructure.{u} (2 * (p : ℤ))
+  /-- The `ℚ`-linear analytic cycle class map `cl_p : CycleSpace p →ₗ[ℚ] H^{2p}(M, ℚ)`. -/
+  cycleClassMap : (p : ℕ) → CycleSpace p →ₗ[ℚ] (cohomology p).carrier
+  /-- Every analytic cycle class is a rational Hodge class of type `(p, p)`. -/
+  cycleClassMap_mem_hodgeClasses :
+    ∀ (p : ℕ) (z : CycleSpace p), cycleClassMap p z ∈ (cohomology p).hodgeClasses
+
+attribute [instance] CompactKahlerModel.cyclesGroup CompactKahlerModel.cyclesModule
+
+/-- Kähler Hodge conjecture predicate at codimension `p` for a local `CompactKahlerModel`. -/
+def SatisfiesKahlerHodgeAt (M : CompactKahlerModel.{u}) (p : ℕ) : Prop :=
+  ∀ α ∈ (M.cohomology p).hodgeClasses, ∃ z : M.CycleSpace p, M.cycleClassMap p z = α
+
+/-- Full Kähler Hodge conjecture predicate for a local `CompactKahlerModel`. -/
+def SatisfiesKahlerHodge (M : CompactKahlerModel.{u}) : Prop :=
+  ∀ p : ℕ, SatisfiesKahlerHodgeAt M p
 
 /-- Explicit model of a **non-projective compact Kähler 2-torus** `T = ℂ² / Λ` (Zucker 1977 /
-Voisin 2002), packaged in the separated `CompactKahlerHodgePackage` structure (rather than
-`SmoothProjectiveHodgePackage`, which requires a proper scheme over $\mathrm{Spec}\,\mathbb{C}$ and
-top-degree `AlgebraicCycle.degree` calibration): `T` carries a nonzero rational `(1, 1)` Hodge
-class (`Hdg¹(T) ≅ ℚ(-1)`), yet has trivial Picard group (`Pic(T) = 0`), so the codimension-1 cycle
-class map is identically `0`. -/
-def nonProjectiveTorusModel : CompactKahlerHodgePackage.{0} where
+Voisin 2002): `T` carries a nonzero rational `(1, 1)` Hodge class (`Hdg¹(T) ≅ ℚ(-1)`), yet has
+trivial Picard group (`Pic(T) = 0`), so the codimension-1 cycle class map is identically `0`. -/
+def nonProjectiveTorusModel : CompactKahlerModel.{0} where
   dim := 2
   CycleSpace p := RationalCodimCycle SpecComplex.{0} p
   cohomology p := tateHodgeStructure (p : ℤ)
@@ -110,8 +141,8 @@ def nonProjectiveTorusModel : CompactKahlerHodgePackage.{0} where
 
 /-- **Explicit Non-Projective Kähler Counterexample Theorem**: `nonProjectiveTorusModel` fails
 the Kähler Hodge Conjecture at `p = 1`, witnessing why projectivity cannot be dropped. -/
-theorem not_satisfiesHodgeConjectureAt_nonProjectiveTorus :
-    ¬ SatisfiesKahlerHodgeConjectureAt nonProjectiveTorusModel 1 := by
+theorem not_satisfiesKahlerHodgeAt_nonProjectiveTorus :
+    ¬ SatisfiesKahlerHodgeAt nonProjectiveTorusModel 1 := by
   intro h
   have h1 : tateUnit 1 ∈ (nonProjectiveTorusModel.cohomology 1).hodgeClasses :=
     tateUnit_mem_hodgeClasses 1
@@ -120,61 +151,36 @@ theorem not_satisfiesHodgeConjectureAt_nonProjectiveTorus :
   exact zero_ne_one hz
 
 /-- Consequently, `nonProjectiveTorusModel` fails the full Kähler Hodge Conjecture. -/
-theorem not_satisfiesHodgeConjecture_nonProjectiveTorus :
-    ¬ SatisfiesKahlerHodgeConjecture nonProjectiveTorusModel :=
-  fun h ↦ not_satisfiesHodgeConjectureAt_nonProjectiveTorus (h 1)
+theorem not_satisfiesKahlerHodge_nonProjectiveTorus :
+    ¬ SatisfiesKahlerHodge nonProjectiveTorusModel :=
+  fun h ↦ not_satisfiesKahlerHodgeAt_nonProjectiveTorus (h 1)
 
-/-- **Architectural Separation Guarantee**: Unlike `nonProjectiveTorusModel` (where `cycleClassMap`
-is `0`), EVERY `X : SmoothProjectiveHodgePackage` satisfies `X.cycleClassMap X.dim ≠ 0` by
-`AlgebraicCycle.degree` calibration. -/
-theorem smoothProjective_cycleClassMap_dim_never_zero
-    (X : SmoothProjectiveHodgePackage.{u}) :
-    X.cycleClassMap X.dim ≠ 0 :=
-  X.cycleClassMap_dim_ne_zero
+-- === BÖLÜM 3: Sıfır-Serbest-Alan Projektif Ayrımı ve Karşıt Örnek Daraltma ===
 
-/-- **All-Codimension Architectural Separation Guarantee (`p ≤ X.dim`)**:
-Unlike `nonProjectiveTorusModel` (where `cycleClassMap 1 = 0` at intermediate codimension `1 < 2`),
-EVERY `X : SmoothProjectiveHodgePackage` satisfies `X.cycleClassMap p ≠ 0` across ALL codimensions
-`p ≤ X.dim` (including all intermediate codimensions `0 < p < X.dim`) via hyperplane intersection
-degree calibration. -/
-theorem smoothProjective_cycleClassMap_never_zero_of_le_dim
-    (X : SmoothProjectiveHodgePackage.{u}) {p : ℕ} (hp : p ≤ X.dim) :
-    X.cycleClassMap p ≠ 0 :=
-  X.cycleClassMap_ne_zero_of_le_dim hp
+/-- **Zero-Free-Field Projective Non-Vanishing Guarantee**:
+Unlike `nonProjectiveTorusModel` (where `cycleClassMap 1 = 0`), on EVERY smooth complex projective
+variety `toSpecC : X ⟶ Spec ℂ` and EVERY codimension-`p` irreducible subvariety `η : X`,
+the canonical cycle class map `smoothProjective_canonicalCycleClassMap p` is strictly nonzero! -/
+theorem canonicalCycleClassMap_ne_zero_of_irreducible {X : Scheme.{u}} (d : ℕ)
+    (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
+    [IsProjectiveOverSpecC toSpecC] {p : ℕ} (η : X) (hη : Order.coheight η = (p : ℕ∞)) :
+    smoothProjective_canonicalCycleClassMap (d := d) (toSpecC := toSpecC) p ≠ 0 := by
+  intro h0
+  have hev := LinearMap.congr_fun h0 (singleCodimCycle η hη 1)
+  rw [smoothProjective_canonicalCycleClassMap_single (d := d) (toSpecC := toSpecC), one_smul] at hev
+  exact irreducibleCycleClass_ne_zero (d := d) (p := p) (toSpecC := toSpecC) η hη hev
 
--- === BÖLÜM 3: Gerçek Bir Projektif Karşıt Örnek İçin Zorunlu Koşullar Teoremi ===
-
-/-- **Counterexample Narrowing Theorem**: If a smooth complex projective variety `X` satisfies
-the classical theorems (`ClassicalHodgeAxioms X`: `p = 0`, Lefschetz `(1, 1)`, Hard Lefschetz
-at `n - 1`, `p = n`, and vanishing for `p > n`) yet **fails** the Hodge Conjecture, then:
-1. Its complex dimension MUST be at least `4` (`4 ≤ X.dim`), AND
-2. There exists an intermediate codimension `2 ≤ p ≤ X.dim - 2` where the conjecture fails! -/
-theorem counterexample_must_have_dim_ge_four
-    (X : SmoothProjectiveHodgePackage.{u})
-    (C : ClassicalHodgeAxioms X)
-    (hfail : ¬ SatisfiesHodgeConjecture X) :
-    4 ≤ X.dim ∧ ∃ p : ℕ, 2 ≤ p ∧ p + 2 ≤ X.dim ∧ ¬ SatisfiesHodgeConjectureAt X p := by
-  have hdim4 : 4 ≤ X.dim := by
-    by_contra hlt
-    exact hfail (hodgeConjecture_of_dim_le_three X C (by omega))
-  refine ⟨hdim4, ?_⟩
-  have hex : ∃ p : ℕ, ¬ SatisfiesHodgeConjectureAt X p := by
-    by_contra hall
-    push Not at hall
-    exact hfail hall
-  rcases hex with ⟨p, hp⟩
-  have h1 : SatisfiesHodgeConjectureAt X 1 :=
-    lefschetz_one_one_of_exponential_sequence X C.expSeq
-  have hnm1 : SatisfiesHodgeConjectureAt X (X.dim - 1) :=
-    C.hardLefschetz_transfer_one (by omega) h1
-  have hp_le : p ≤ X.dim := by
-    by_contra hgt
-    exact hp (satisfiesHodgeConjectureAt_of_hodgeClasses_eq_bot X p
-      (C.vanish_above_dim p (Nat.lt_of_not_ge hgt)))
-  have hp_ne_0 : p ≠ 0 := fun h0 ↦ hp (h0 ▸ C.hodge_zero)
-  have hp_ne_1 : p ≠ 1 := fun h1' ↦ hp (h1' ▸ h1)
-  have hp_ne_top : p ≠ X.dim := fun ht ↦ hp (ht ▸ C.hodge_top)
-  have hp_ne_nm1 : p ≠ X.dim - 1 := fun hnm ↦ hp (hnm ▸ hnm1)
-  exact ⟨p, by omega, by omega, hp⟩
+/-- **Zero-Free-Field Counterexample Narrowing Theorem** (re-exporting
+`Statement.clay_counterexample_must_have_dim_ge_four`):
+any smooth complex projective variety `X / Spec ℂ` satisfying `ClayClassicalHodgeAxioms` yet
+failing `SatisfiesClayHodgeConjecture` MUST have `4 ≤ d` and fail at an intermediate codimension
+`2 ≤ p ≤ d - 2`. -/
+theorem counterexample_must_have_dim_ge_four {X : Scheme.{u}} (d : ℕ)
+    (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
+    [IsProjectiveOverSpecC toSpecC]
+    (C : ClayClassicalHodgeAxioms d toSpecC)
+    (hfail : ¬ SatisfiesClayHodgeConjecture d toSpecC) :
+    4 ≤ d ∧ ∃ p : ℕ, 2 ≤ p ∧ p + 2 ≤ d ∧ ¬ SatisfiesClayHodgeConjectureAt d toSpecC p :=
+  clay_counterexample_must_have_dim_ge_four d toSpecC C hfail
 
 end HodgeConjecture.Research

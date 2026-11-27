@@ -5,14 +5,13 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Legacy.LegacyHodgePackage
 public import HodgeConjecture.Statement.ClayHodgeConjecture
 
 /-!
 # Semi-Regularity Obstruction Vanishing vs. Counterexample Invariant Detection
 
 This file formalizes the **exact mathematical interface** where the two opposing frontiers of the
-Hodge Conjecture meet:
+official zero-free-field Clay Millennium Hodge Conjecture (`ClayMillenniumHodgeConjecture`) meet:
 
 1. **Positive Side — Bloch / Buchweitz–Flenner / Pridham / Markman Semi-Regularity**:
    Given a cycle/sheaf deformation obstruction space `ObsSpace`, the Hodge-locus cohomological
@@ -22,13 +21,15 @@ Hodge Conjecture meet:
    (`obstruction_vanishes_of_semiRegular`).
 2. **Counterexample Side — Algebraic-Vanishing Obstruction Invariant Detector**:
    Conversely, suppose an invariant (such as a Griffiths normal function / Abel–Jacobi residual
-   or a Bloch–Beilinson / non-semi-regular obstruction map) `𝒪 : H^{2p}(X, ℚ) →ₗ[ℚ] O` vanishes
-   on all algebraic cycle classes (`∀ z, 𝒪 (cl_p z) = 0`). If there exists `α ∈ Hdg^p(X)` with
-   `𝒪 α ≠ 0`, then **`¬ SatisfiesHodgeConjectureAt X p`**
-   (`not_satisfiesHodgeConjectureAt_of_obstruction`), producing a **verified counterexample**!
-3. **Exact Duality Theorem (`satisfiesHodgeConjectureAt_iff_all_obstructions_vanish`)**:
-   `SatisfiesHodgeConjectureAt X p` holds **if and only if** EVERY `ℚ`-linear obstruction invariant
-   vanishing on `X.algebraicClasses p` also vanishes on all of `Hdg^p(X)`.
+   or a Bloch–Beilinson / non-semi-regular obstruction map)
+   `𝒪 : H^{2p}_sing(X(ℂ), ℚ) →ₗ[ℚ] Target` vanishes on all canonical algebraic cycle classes
+   (`∀ z, 𝒪 (cl_p z) = 0`). If there exists `α ∈ Hdg^p(X)` with `𝒪 α ≠ 0`, then
+   **`¬ SatisfiesClayHodgeConjectureAt d toSpecC p`**
+   (`not_satisfiesClayHodgeConjectureAt_of_obstruction`), producing a **verified counterexample**!
+3. **Exact Duality Theorem (`satisfiesClayHodgeConjectureAt_iff_all_obstructions_vanish`)**:
+   `SatisfiesClayHodgeConjectureAt d toSpecC p` holds **if and only if** EVERY `ℚ`-linear
+   obstruction invariant vanishing on `canonicalAlgebraicClasses d toSpecC p` also vanishes on all
+   of `Hdg^p(X)`.
 -/
 
 @[expose] public section
@@ -38,7 +39,7 @@ noncomputable section
 namespace HodgeConjecture.Research
 
 open CategoryTheory AlgebraicGeometry HodgeConjecture.Cycles HodgeConjecture.Cohomology
-  HodgeConjecture.Statement HodgeConjecture.Legacy
+  HodgeConjecture.Statement
 
 universe u
 
@@ -87,84 +88,7 @@ theorem obstruction_vanishes_of_ker_eq_bot (S : SemiRegularityPackage.{u})
     obs = 0 :=
   obstruction_vanishes_of_semiRegular S (LinearMap.ker_eq_bot.mp hker) hHoriz
 
--- === BÖLÜM 2: Karşıt Örnek Kolu — Cebirsel-Sönümlü Engel Değişmezi Dedektörü ===
-
-/-- An **algebraic-vanishing obstruction invariant** at codimension `p` on `X` is a `ℚ`-linear
-map `𝒪 : H^{2p}(X, ℚ) →ₗ[ℚ] Target` that vanishes identically on the image of the cycle class map
-`cl_p : Z^p(X)_ℚ → H^{2p}(X, ℚ)` (for instance, a Griffiths Abel–Jacobi / normal function residual
-or quotient obstruction modulo algebraic classes). -/
-structure AlgebraicObstructionInvariant (X : SmoothProjectiveHodgePackage.{u}) (p : ℕ) where
-  /-- Target `ℚ`-vector space where obstruction values live. -/
-  Target : Type u
-  [targetGroup : AddCommGroup Target]
-  [targetModule : Module ℚ Target]
-  /-- The linear invariant `𝒪 : H^{2p}(X, ℚ) →ₗ[ℚ] Target`. -/
-  eval : (X.cohomology p).carrier →ₗ[ℚ] Target
-  /-- Every algebraic cycle class has zero obstruction: `𝒪(cl_p(z)) = 0`. -/
-  vanishes_on_algebraic : ∀ z : RationalCodimCycle X.scheme p, eval (X.cycleClassMap p z) = 0
-
-attribute [instance] AlgebraicObstructionInvariant.targetGroup
-attribute [instance] AlgebraicObstructionInvariant.targetModule
-
-/-- If an algebraic-vanishing obstruction invariant evaluates to nonzero on a class `α`, then
-`α` CANNOT be algebraic (`α ∉ X.algebraicClasses p`). -/
-theorem not_mem_algebraicClasses_of_obstruction_ne_zero
-    {X : SmoothProjectiveHodgePackage.{u}} {p : ℕ}
-    (𝒪 : AlgebraicObstructionInvariant X p)
-    {α : (X.cohomology p).carrier}
-    (hne : 𝒪.eval α ≠ 0) :
-    α ∉ X.algebraicClasses p := by
-  rintro ⟨z, rfl⟩
-  exact hne (𝒪.vanishes_on_algebraic z)
-
-/-- **Counterexample Detection Theorem**: If an algebraic-vanishing obstruction invariant `𝒪`
-is nonzero on some Hodge class `α ∈ Hdg^p(X)`, then the Hodge Conjecture FAILS at `(X, p)`! -/
-theorem not_satisfiesHodgeConjectureAt_of_obstruction
-    {X : SmoothProjectiveHodgePackage.{u}} {p : ℕ}
-    (𝒪 : AlgebraicObstructionInvariant X p)
-    {α : (X.cohomology p).carrier}
-    (hα : α ∈ (X.cohomology p).hodgeClasses)
-    (hne : 𝒪.eval α ≠ 0) :
-    ¬ SatisfiesHodgeConjectureAt X p := by
-  intro hHC
-  rcases hHC α hα with ⟨z, hz⟩
-  apply hne
-  rw [← hz]
-  exact 𝒪.vanishes_on_algebraic z
-
--- === BÖLÜM 3: Tam İkilik Teoremi — Hodge Varsayımı ⇔ Tüm Engellerin Sönmesi ===
-
-/-- The canonical universal obstruction invariant: the quotient map
-`H^{2p}(X, ℚ) →ₗ[ℚ] H^{2p}(X, ℚ) ⧸ X.algebraicClasses p`. -/
-def universalObstructionInvariant (X : SmoothProjectiveHodgePackage.{u}) (p : ℕ) :
-    AlgebraicObstructionInvariant X p where
-  Target := (X.cohomology p).carrier ⧸ X.algebraicClasses p
-  eval := (X.algebraicClasses p).mkQ
-  vanishes_on_algebraic z := by
-    rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
-    exact ⟨z, rfl⟩
-
-/-- **Exact Proof-vs-Counterexample Duality Theorem**:
-The Hodge Conjecture holds at `(X, p)` **if and only if** every algebraic-vanishing obstruction
-invariant `𝒪` vanishes on every Hodge class `α ∈ Hdg^p(X)`!
-Equivalently, `X` fails the Hodge Conjecture at `p` iff a nontrivial obstruction invariant detects
-a transcendental Hodge class. -/
-theorem satisfiesHodgeConjectureAt_iff_all_obstructions_vanish
-    (X : SmoothProjectiveHodgePackage.{u}) (p : ℕ) :
-    SatisfiesHodgeConjectureAt X p ↔
-      ∀ (𝒪 : AlgebraicObstructionInvariant X p) (α : (X.cohomology p).carrier),
-        α ∈ (X.cohomology p).hodgeClasses → 𝒪.eval α = 0 := by
-  constructor
-  · intro hHC 𝒪 α hα
-    rcases hHC α hα with ⟨z, rfl⟩
-    exact 𝒪.vanishes_on_algebraic z
-  · intro hall α hα
-    have hq := hall (universalObstructionInvariant X p) α hα
-    change (X.algebraicClasses p).mkQ α = 0 at hq
-    rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hq
-    exact hq
-
--- === BÖLÜM 4: Sıfır-Serbest-Alanlı Resmi Clay İfadesi İçin Engel İkiliği ===
+-- === BÖLÜM 2: Sıfır-Serbest-Alanlı Resmi Clay İfadesi İçin Engel İkiliği ===
 
 /-- **Zero-Free-Field Algebraic-Vanishing Obstruction Invariant**:
 a `ℚ`-linear map `𝒪 : H^{2p}_sing(X(ℂ), ℚ) →ₗ[ℚ] Target` vanishing identically on the image of
@@ -185,6 +109,18 @@ structure ClayAlgebraicObstructionInvariant {X : Scheme.{u}} (d : ℕ)
 
 attribute [instance] ClayAlgebraicObstructionInvariant.targetGroup
 attribute [instance] ClayAlgebraicObstructionInvariant.targetModule
+
+/-- If a `ClayAlgebraicObstructionInvariant` evaluates to nonzero on a class `α`, then `α` CANNOT
+be an algebraic cycle class (`α ∉ canonicalAlgebraicClasses d toSpecC p`). -/
+theorem not_mem_canonicalAlgebraicClasses_of_obstruction_ne_zero {X : Scheme.{u}} {d p : ℕ}
+    {toSpecC : X ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension d toSpecC]
+    [IsProjectiveOverSpecC toSpecC]
+    (𝒪 : ClayAlgebraicObstructionInvariant d toSpecC p)
+    {α : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * p)}
+    (hne : 𝒪.eval α ≠ 0) :
+    α ∉ canonicalAlgebraicClasses d toSpecC p := by
+  rintro ⟨z, rfl⟩
+  exact hne (𝒪.vanishes_on_algebraic z)
 
 /-- **Zero-Free-Field Counterexample Detection Theorem**:
 if a `ClayAlgebraicObstructionInvariant` `𝒪` is nonzero on some canonical Hodge class

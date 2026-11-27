@@ -43,7 +43,7 @@ noncomputable section
 
 namespace HodgeConjecture.Research
 
-open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Legacy
+open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Statement
 
 universe u
 
@@ -151,33 +151,60 @@ theorem hodgeEnd_lifts_to_doubled_clifford_aut {k : ℤ} (V : PolarizedHodgeStru
 (When the Kuga–Satake correspondence is algebraic, Hodge classes on `S × S` descend from
 algebraic classes on `A_KS × A_KS`!) -/
 structure KugaSatakeDescentPackage (q : ℕ) where
-  /-- Target K3 product package (`S × S`, codimension 2). -/
-  k3Product : SmoothProjectiveHodgePackage.{u}
-  /-- Auxiliary Kuga–Satake abelian product package (`A_KS × A_KS`, codimension `q`). -/
-  ksAbelianProduct : SmoothProjectiveHodgePackage.{u}
+  /-- Target K3 product scheme (`S × S`). -/
+  k3Product : AlgebraicGeometry.Scheme.{u}
+  /-- Dimension of `S × S`. -/
+  k3Dim : ℕ
+  /-- Structural morphism `S × S ⟶ Spec ℂ`. -/
+  k3ToSpecC : k3Product ⟶ HodgeConjecture.Cycles.SpecComplex.{u}
+  [k3Smooth : AlgebraicGeometry.SmoothOfRelativeDimension k3Dim k3ToSpecC]
+  [k3Proj : HodgeConjecture.Cycles.IsProjectiveOverSpecC k3ToSpecC]
+  /-- Auxiliary Kuga–Satake abelian product scheme (`A_KS × A_KS`). -/
+  ksAbelianProduct : AlgebraicGeometry.Scheme.{u}
+  /-- Dimension of `A_KS × A_KS`. -/
+  ksDim : ℕ
+  /-- Structural morphism `A_KS × A_KS ⟶ Spec ℂ`. -/
+  ksToSpecC : ksAbelianProduct ⟶ HodgeConjecture.Cycles.SpecComplex.{u}
+  [ksSmooth : AlgebraicGeometry.SmoothOfRelativeDimension ksDim ksToSpecC]
+  [ksProj : HodgeConjecture.Cycles.IsProjectiveOverSpecC ksToSpecC]
   /-- Pushforward / Kuga–Satake descent map on rational algebraic cycles. -/
   descentCycles :
-    RationalCodimCycle ksAbelianProduct.scheme q →ₗ[ℚ] RationalCodimCycle k3Product.scheme 2
+    HodgeConjecture.Cycles.RationalCodimCycle ksAbelianProduct q →ₗ[ℚ]
+      HodgeConjecture.Cycles.RationalCodimCycle k3Product 2
   /-- Matching `ℚ`-linear map on cohomology `H^{2q}(A_KS × A_KS, ℚ) → H⁴(S × S, ℚ)`. -/
   descentCohom :
-    (ksAbelianProduct.cohomology q).carrier →ₗ[ℚ] (k3Product.cohomology 2).carrier
-  /-- Compatibility with cycle class maps: `cl_2(descentCycles z) = descentCohom (cl_q z)`. -/
+    HodgeConjecture.Cycles.RationalSingularCohomology
+        (TopCat.of (HodgeConjecture.Cycles.ComplexPoints ksToSpecC)) (2 * q) →ₗ[ℚ]
+      HodgeConjecture.Cycles.RationalSingularCohomology
+        (TopCat.of (HodgeConjecture.Cycles.ComplexPoints k3ToSpecC)) (2 * 2)
+  /-- Compatibility with canonical cycle class maps:
+  `cl_2(descentCycles z) = descentCohom (cl_q z)`. -/
   comm_cycleClass :
-    ∀ z, k3Product.cycleClassMap 2 (descentCycles z) =
-      descentCohom (ksAbelianProduct.cycleClassMap q z)
+    ∀ z, HodgeConjecture.Cohomology.smoothProjective_canonicalCycleClassMap
+        (d := k3Dim) (toSpecC := k3ToSpecC) 2 (descentCycles z) =
+      descentCohom (HodgeConjecture.Cohomology.smoothProjective_canonicalCycleClassMap
+        (d := ksDim) (toSpecC := ksToSpecC) q z)
+
+attribute [instance] KugaSatakeDescentPackage.k3Smooth KugaSatakeDescentPackage.k3Proj
+  KugaSatakeDescentPackage.ksSmooth KugaSatakeDescentPackage.ksProj
 
 /-- **Kuga–Satake Algebraicity Descent Theorem**:
 If a subspace `W ≤ Hdg²(S × S)` (for example, the graph of a Real Multiplication endomorphism
 `φ ∈ End_HS(T(S))`) is covered by Hodge classes on the Kuga–Satake abelian product via
-`descentCohom`, and the Kuga–Satake abelian product satisfies `SatisfiesHodgeConjectureAt` at `q`,
-then EVERY class in `W` is algebraic on `S × S`! -/
+`descentCohom`, and the Kuga–Satake abelian product satisfies `SatisfiesClayHodgeConjectureAt` at
+`q`, then EVERY class in `W` is algebraic on `S × S`! -/
 theorem k3_subspace_algebraic_of_kugaSatake {q : ℕ}
     (KS : KugaSatakeDescentPackage.{u} q)
-    (W : Submodule ℚ (KS.k3Product.cohomology 2).carrier)
-    (hKS_hodge : SatisfiesHodgeConjectureAt KS.ksAbelianProduct q)
-    (hcover : ∀ β ∈ W, ∃ α ∈ (KS.ksAbelianProduct.cohomology q).hodgeClasses,
+    (W : Submodule ℚ
+      (HodgeConjecture.Cycles.RationalSingularCohomology
+        (TopCat.of (HodgeConjecture.Cycles.ComplexPoints KS.k3ToSpecC)) (2 * 2)))
+    (hKS_hodge :
+      HodgeConjecture.Statement.SatisfiesClayHodgeConjectureAt KS.ksDim KS.ksToSpecC q)
+    (hcover : ∀ β ∈ W, ∃ α ∈
+      (HodgeConjecture.Cohomology.smoothProjective_canonicalPureHodgeStructureEven
+        (d := KS.ksDim) (toSpecC := KS.ksToSpecC) q).hodgeClasses,
       KS.descentCohom α = β) :
-    W ≤ KS.k3Product.algebraicClasses 2 := by
+    W ≤ HodgeConjecture.Statement.canonicalAlgebraicClasses KS.k3Dim KS.k3ToSpecC 2 := by
   intro β hβ
   rcases hcover β hβ with ⟨α, hα, hEq⟩
   rcases hKS_hodge α hα with ⟨z, hz⟩

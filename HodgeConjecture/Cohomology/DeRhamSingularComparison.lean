@@ -45,7 +45,7 @@ custom axioms**:
    - Constructs `SmoothSingularCohomology n M k`, `deRhamToSmoothSingular`,
      `singularToSmoothSingular`, and `harmonicToSmoothSingular` with holomorphic naturality.
 5. **Concrete Geometric Verifications (`Spec ℂ ≅ ℙ⁰_ℂ` & `ℙ^N_ℂ(ℂ)`) and Bridges**:
-   - Proves bijectivity at `Spec ℂ ≅ ℙ⁰_ℂ` and builds `specComplexDeRhamSingularTopBridge`.
+   - Proves bijectivity at `Spec ℂ ≅ ℙ⁰_ℂ` and agreement with `pointHodgePiece`.
    - Constructs an explicit smooth `ℙ¹` 2-cycle `σ₊ - σ₋` on `ℙ^N_ℂ(ℂ)` (`N ≥ 1`), proving
      non-vanishing of both `deRhamToSmoothSingular [ω_FS]` and
      `singularToSmoothSingular (1 ⊗ c₁(𝒪(1)))`.
@@ -2767,7 +2767,7 @@ theorem fubiniStudyPower_mem_canonicalHodgePiece {N m : ℕ} (hm : m ≤ N)
   harmonicBidegree_mem_canonicalHodgePiece (by omega) (fubiniStudyKahlerMetric.{u} N) h
     (harmonicBidegree_fubiniStudyPower.{u} hm)
 
--- === BÖLÜM 5B: Spec ℂ ≅ ℙ⁰_ℂ Üzerinde Tam İzomorfizma & DeRhamSingularTopBridge ===
+-- === BÖLÜM 5B: Spec ℂ ≅ ℙ⁰_ℂ Üzerinde Tam İzomorfizma & Nokta Hodge Parçası Uyumu ===
 
 /-- `ComplexPoints (projSpaceToSpecC.{u} 0)` has a unique point (`ℙ⁰_ℂ(ℂ) ≅ {*}`). -/
 @[instance_reducible]
@@ -3340,128 +3340,15 @@ lemma pointCohom0LinearEquiv_cupUnit :
   rw [← hh0_eq]
   exact hcup_eval
 
-/-- **CONCRETE `DeRhamSingularTopBridge` FOR `Spec ℂ ≅ ℙ⁰_ℂ`**:
-`specComplexDeRhamSingularTopBridge` instantiates `DeRhamSingularTopBridge specComplexHodgePackage`
-on `ComplexPoints (projSpaceToSpecC.{u} 0)` directly from our canonical
-de Rham–smooth-singular–singular comparison span with ZERO free maps and ZERO axioms! -/
-def specComplexDeRhamSingularTopBridge :
-    @DeRhamSingularTopBridge specComplexHodgePackage.{u}
-      (ComplexPoints (projSpaceToSpecC.{u} 0))
-      inferInstance
-      (instChartedSpaceProjSpaceComplexPoints.{u} 0)
-      (instIsManifoldProjSpaceComplexPoints.{u} 0)
-      inferInstance inferInstance :=
-  letI : Unique (ComplexPoints (projSpaceToSpecC.{u} 0)) := projSpaceZeroUnique.{u}
-  let M₀ := ComplexPoints (projSpaceToSpecC.{u} 0)
-  let pToPt : TopCat.of M₀ ⟶ pointTop.{u} := TopCat.ofHom ⟨fun _ ↦ default, continuous_const⟩
-  let dREq : DeRhamCohomology 0 M₀ 0 ≃ₗ[ℂ] SmoothSingularCohomology 0 M₀ 0 :=
-    LinearEquiv.ofBijective (deRhamToSmoothSingular 0 M₀ 0)
-      (deRhamToSmoothSingular_bijective_of_unique M₀ 0)
-  let comp : Complexification (RationalSingularCohomology pointTop.{u} 0) →ₗ[ℂ]
-      DeRhamCohomology 0 M₀ 0 :=
-    dREq.symm.toLinearMap.comp
-      ((singularToSmoothSingular 0 M₀ 0).comp
-        (LinearMap.baseChange ℂ (singularCohomologyPullback pToPt 0)))
-  @DeRhamSingularTopBridge.mk specComplexHodgePackage.{u} M₀ inferInstance
-    (instChartedSpaceProjSpaceComplexPoints.{u} 0)
-    (instIsManifoldProjSpaceComplexPoints.{u} 0)
-    inferInstance inferInstance comp (fun α ↦ by
-      have : Subsingleton (SmoothDifferentialForm 0 M₀ 1) :=
-        smoothDifferentialForm_zero_subsingleton_succ M₀ 0
-      let u_pt : RationalSingularCohomology pointTop.{u} 0 := rationalSingularCupUnit pointTop.{u}
-      have hα_eq : α = (pointCohom0LinearEquiv.{u} α) • u_pt := by
-        apply pointCohom0LinearEquiv.{u}.injective
-        rw [map_smul, smul_eq_mul, pointCohom0LinearEquiv_cupUnit, mul_one]
-      have hpull_u : singularCohomologyPullback pToPt 0 u_pt =
-          rationalSingularCupUnit (TopCat.of M₀) := by
-        dsimp only [u_pt, rationalSingularCupUnit]
-        rw [← singularCohomologyEquivRational_pullback pToPt 0, singularCohomologyGroupPullback_mk]
-        congr 1
-      have hcomp_u : comp (complexificationMap _ u_pt) =
-          deRhamClass (constZeroForm0 M₀ 1) (Subsingleton.elim _ _) := by
-        apply dREq.injective
-        dsimp only [comp, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, complexificationMap]
-        rw [dREq.apply_symm_apply, TensorProduct.mk_apply, LinearMap.baseChange_tmul, hpull_u]
-        dsimp only [dREq, LinearEquiv.ofBijective_apply, rationalSingularCupUnit]
-        rw [singularToSmoothSingular_mk, one_smul, deRhamToSmoothSingular_deRhamClass]
-        congr 1
-        apply Subtype.ext
-        funext σ
-        have h0 : (0 : Fin 0 → ℝ) ∈ stdEuclideanSimplex 0 := ⟨fun j ↦ j.elim0, by simp⟩
-        have hagree : ∀ (x : Fin 0 → ℝ) (hx : x ∈ stdEuclideanSimplex 0),
-            (default : M₀) = (TopCat.toSSetObjEquiv (TopCat.of M₀) (op ⦋0⦌) (Subtype.val σ))
-              (simplexEmbedToStd 0 ⟨x, hx⟩) :=
-          fun _ _ ↦ Subsingleton.elim _ _
-        change ((singularCochainOne (TopCat.of M₀) (Subtype.val σ) : ℚ) : ℂ) =
-          simplexIntegral 0 M₀ 0 σ (constZeroForm0 M₀ 1)
-        rw [simplexIntegral_eq_of_ext σ isOpen_univ (Set.subset_univ _) continuousOn_const
-          hagree (fun _ _ ↦ contDiffOn_const)]
-        dsimp only [euclideanSimplexIntegral, singularCochainOne]
-        let e₀ := chartAt (Fin 0 → ℂ) (default : M₀)
-        rw [pullbackAlongSmoothMap_chart_indep isOpen_univ continuousOn_const
-          (fun _ _ ↦ contDiffOn_const) (constZeroForm0 M₀ 1) (chart_mem_atlas _ _)
-          (Set.mem_univ 0) (mem_chart_source _ _)]
-        simp [constZeroForm0]
-      have htr_u : deRhamTraceTop 0 M₀ (comp (complexificationMap _ u_pt)) = 1 := by
-        rw [hcomp_u, deRhamTraceTop_deRhamClass, smoothManifoldIntegral_zero_eq_eval]
-        have h0 : (0 : Fin 0 → ℂ) ∈ (chartAt (Fin 0 → ℂ) (default : M₀)).target := by
-          have hm := (chartAt (Fin 0 → ℂ) (default : M₀)).map_source (mem_chart_source _ _)
-          rwa [Subsingleton.elim (chartAt (Fin 0 → ℂ) (default : M₀) default)
-            (0 : Fin 0 → ℂ)] at hm
-        simp only [constZeroForm0, h0, ↓reduceIte, ContinuousAlternatingMap.constOfIsEmpty_apply]
-      change ((pointCohom0LinearEquiv.{u} α : ℚ) : ℂ) =
-        deRhamTraceTop 0 M₀ (comp (complexificationMap _ α))
-      conv_rhs => rw [hα_eq]
-      have hsm : complexificationMap _ ((pointCohom0LinearEquiv.{u} α) • u_pt) =
-          ((pointCohom0LinearEquiv.{u} α : ℚ) : ℂ) • complexificationMap _ u_pt := by
-        change (1 : ℂ) ⊗ₜ[ℚ] ((pointCohom0LinearEquiv.{u} α) • u_pt) =
-          ((pointCohom0LinearEquiv.{u} α : ℚ) : ℂ) • ((1 : ℂ) ⊗ₜ[ℚ] u_pt)
-        rw [TensorProduct.tmul_smul, TensorProduct.smul_tmul', TensorProduct.smul_tmul',
-          Algebra.smul_def, smul_eq_mul, mul_one, mul_one]
-        rfl
-      rw [hsm, map_smul, map_smul, htr_u, smul_eq_mul, mul_one])
-
-/-- `specComplexDeRhamSingularTopBridge.comparison` coincides identically with the canonical
-harmonic-derived comparison `complexSingularToDeRhamOfHarmonics`! -/
-theorem specComplexDeRhamSingularTopBridge_comparison_eq :
-    let M₀ := ComplexPoints (projSpaceToSpecC.{u} 0)
-    let pToPt : TopCat.of M₀ ⟶ pointTop.{u} := TopCat.ofHom ⟨fun _ ↦ default, continuous_const⟩
-    @DeRhamSingularTopBridge.comparison specComplexHodgePackage.{u} M₀ inferInstance
-        (instChartedSpaceProjSpaceComplexPoints.{u} 0)
-        (instIsManifoldProjSpaceComplexPoints.{u} 0)
-        inferInstance inferInstance specComplexDeRhamSingularTopBridge.{u} =
-      (complexSingularToDeRhamOfHarmonics (fubiniStudyKahlerMetric.{u} 0) 0
-          (specComplexHarmonicSingularComparisonIso.{u} 0)).comp
-        (LinearMap.baseChange ℂ (singularCohomologyPullback pToPt 0)) := by
-  let _ : Unique (ComplexPoints (projSpaceToSpecC.{u} 0)) := projSpaceZeroUnique.{u}
-  let M₀ := ComplexPoints (projSpaceToSpecC.{u} 0)
-  let pToPt : TopCat.of M₀ ⟶ pointTop.{u} := TopCat.ofHom ⟨fun _ ↦ default, continuous_const⟩
-  apply LinearMap.ext
-  intro x
-  have hL : deRhamToSmoothSingular 0 M₀ 0
-      (@DeRhamSingularTopBridge.comparison specComplexHodgePackage.{u} M₀ inferInstance
-        (instChartedSpaceProjSpaceComplexPoints.{u} 0)
-        (instIsManifoldProjSpaceComplexPoints.{u} 0)
-        inferInstance inferInstance specComplexDeRhamSingularTopBridge.{u} x) =
-      singularToSmoothSingular 0 M₀ 0
-        (LinearMap.baseChange ℂ (singularCohomologyPullback pToPt 0) x) :=
-    (LinearEquiv.ofBijective (deRhamToSmoothSingular 0 M₀ 0)
-      (deRhamToSmoothSingular_bijective_of_unique M₀ 0)).apply_symm_apply _
-  have hR := deRhamToSmoothSingular_complexSingularToDeRhamOfHarmonics
-    (fubiniStudyKahlerMetric.{u} 0) 0 (specComplexHarmonicSingularComparisonIso.{u} 0)
-    (LinearMap.baseChange ℂ (singularCohomologyPullback pToPt 0) x)
-  exact (deRhamToSmoothSingular_bijective_of_unique M₀ 0).1 (hL.trans hR.symm)
-
-/-- **Agreement of `canonicalHodgePieceOfHarmonics` with `specComplexHodgePackage.hodgePiece`**:
-for EVERY codimension `p : ℕ` and index `r : ℤ`, transporting `specComplexHodgePackage.hodgePiece`
-(`pointHodgePiece p r`) along `ℙ⁰_ℂ(ℂ) → Spec ℂ(ℂ)` coincides **identically** with
-`canonicalHodgePieceOfHarmonics`! -/
+/-- **Agreement of `canonicalHodgePieceOfHarmonics` with `pointHodgePiece`**:
+for EVERY codimension `p : ℕ` and index `r : ℤ`, transporting `pointHodgePiece p r` along
+`ℙ⁰_ℂ(ℂ) → Spec ℂ(ℂ)` coincides **identically** with `canonicalHodgePieceOfHarmonics`! -/
 theorem specComplex_canonicalHodgePiece_eq_pointHodgePiece (p : ℕ) (r : ℤ) :
     let M₀ := ComplexPoints (projSpaceToSpecC.{u} 0)
     let pToPt : TopCat.of M₀ ⟶ pointTop.{u} := TopCat.ofHom ⟨fun _ ↦ default, continuous_const⟩
     canonicalHodgePieceOfHarmonics (fubiniStudyKahlerMetric.{u} 0) (2 * p)
         (specComplexHarmonicSingularComparisonIso.{u} (2 * p)) r =
-      (specComplexHodgePackage.{u}.hodgePiece p r).map
+      (pointHodgePiece.{u} p r).map
         (LinearMap.baseChange ℂ (singularCohomologyPullback pToPt (2 * p))) := by
   let _ : Unique (ComplexPoints (projSpaceToSpecC.{u} 0)) := projSpaceZeroUnique.{u}
   let M₀ := ComplexPoints (projSpaceToSpecC.{u} 0)

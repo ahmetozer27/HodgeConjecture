@@ -16,7 +16,7 @@ public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 This foundational module extracts the pure singular-homology definitions from `CycleClassMap.lean`
 so that cohomology constructions (`SingularCupProduct.lean`, `ProjectiveHyperplaneClass.lean`) can
 sit strictly below `CycleClassMap.lean` in the dependency graph without cyclic imports, allowing
-`SmoothProjectiveHodgePackage.lefschetzStep` to be constructed as a **canonical `def`**!
+`ProjectiveEmbedding.canonicalLefschetzStep` to be constructed as a **canonical `def`**!
 -/
 
 @[expose] public section

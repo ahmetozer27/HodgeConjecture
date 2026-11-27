@@ -4,16 +4,16 @@
 
 - **Author:** Ahmet Özer (Computer & Software Engineer)
 - **Toolchain:** Lean 4 (`v4.37.0-rc1`) + unmodified Mathlib4 (`v4.37.0-rc1`, commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`)
-- **Verified Baseline:** 83 Lean 4 source files · 136,088 lines of code · 2,676 proved theorems and lemmas (3,984 total top-level declarations) · `0 sorry` · `0 custom axioms` · `0 opaque`
+- **Verified Baseline:** 86 Lean 4 source files · 147,432 lines of code · 2,809 proved theorems and lemmas (4,111 total top-level declarations) · `0 sorry` · `0 custom axioms` · `0 opaque`
 - **Primary Target:** [`HodgeConjecture/Statement/ClayHodgeConjecture.lean`](../HodgeConjecture/Statement/ClayHodgeConjecture.lean) (`ClayMillenniumHodgeConjecture`)
 
 ---
 
 ## Abstract
 
-Formalizing an open Millennium Prize problem requires far more than encoding an abstract sentence in dependent type theory: a naive formalization that packages cohomology groups, Hodge decompositions, or cycle class maps as unconstrained structure fields creates "interface traps" in which the formal statement can become vacuously satisfied or mathematically disconnected from the Clay problem. This report documents the mathematical architecture and software engineering methodology of the **HodgeConjecture** project—a 136,088-line Lean 4 formalization that constructs every ingredient of the official Clay Mathematics Institute statement of the Hodge Conjecture from first principles over stock Mathlib4, culminating in the **zero-free-field** proposition `ClayMillenniumHodgeConjecture`.
+Formalizing an open Millennium Prize problem requires far more than encoding an abstract sentence in dependent type theory: a naive formalization that packages cohomology groups, Hodge decompositions, or cycle class maps as unconstrained structure fields creates "interface traps" in which the formal statement can become vacuously satisfied or mathematically disconnected from the Clay problem. This report documents the mathematical architecture and software engineering methodology of the **HodgeConjecture** project—a 147,432-line Lean 4 formalization that constructs every ingredient of the official Clay Mathematics Institute statement of the Hodge Conjecture from first principles over stock Mathlib4, culminating in the **zero-free-field** proposition `ClayMillenniumHodgeConjecture` together with unconditional Hard Lefschetz, Hodge–Riemann polarization, functorial Gysin pushforwards, and global Coniveau-1 / Phantom-Hodge-Class duality.
 
-The repository is **not** a proof (nor a disproof) of the Hodge Conjecture. Rather, it establishes a fully audited, machine-checked foundation connecting Mathlib4's algebraic schemes (`Scheme`, `SmoothOfRelativeDimension`, `Proj`, `IsClosedImmersion`, `AlgebraicCycle`), complex analytic manifolds (`IsManifold`), global $C^\infty$ Kähler harmonic theory ($\Delta_d = 2\Delta_{\bar{\partial}}$), Fourier–Sobolev elliptic regularity and Fredholm Hodge decomposition, Hessian convex-ball good covers and multiplicative de Rham–singular cohomology, rational Poincaré duality, and resolution-free local-cohomology Thom cycle classes $\mathrm{cl}_p$. Every theorem in the 83-file verified baseline compiles with zero `sorry`, zero custom axioms, and strict kernel axiom dependence restricted exclusively to `[propext, Classical.choice, Quot.sound]`.
+The repository is **not** a proof (nor a disproof) of the Hodge Conjecture. Rather, it establishes a fully audited, machine-checked foundation connecting Mathlib4's algebraic schemes (`Scheme`, `SmoothOfRelativeDimension`, `Proj`, `IsClosedImmersion`, `AlgebraicCycle`), complex analytic manifolds (`IsManifold`), global $C^\infty$ Kähler harmonic theory ($\Delta_d = 2\Delta_{\bar{\partial}}$), Fourier–Sobolev elliptic regularity and Fredholm Hodge decomposition, Hessian convex-ball good covers and multiplicative de Rham–singular cohomology, rational Poincaré duality, resolution-free local-cohomology Thom cycle classes $\mathrm{cl}_p$, and unconditional Hard Lefschetz & Hodge–Riemann semisimplicity. Every theorem in the 86-file verified baseline compiles with zero `sorry`, zero custom axioms, and strict kernel axiom dependence restricted exclusively to `[propext, Classical.choice, Quot.sound]`.
 
 ---
 
@@ -29,7 +29,7 @@ Formulating this statement faithfully in a proof assistant presents five foundat
 2. **Canonical Analytic Topology and Biholomorphic Structure:** Constructing the classical Euclidean/analytic topology on $X(\mathbb{C})$ directly from closed immersions into $\mathbb{P}^N_{\mathbb{C}}$, proving embedding independence and non-discreteness (eliminating discrete-topology degeneracies).
 3. **Unconditional Elliptic Hodge Theory:** Deriving the pure $\mathbb{Q}$-Hodge structure $H^k_{\mathrm{sing}}(X(\mathbb{C}), \mathbb{C}) = \bigoplus_{r+s=k} H^{r,s}(X)$ for *every* smooth projective $X/\mathrm{Spec}\,\mathbb{C}$ via global $C^\infty$ Kähler identities, Fourier Sobolev spaces, Rellich–Kondrachov compactness, elliptic regularity, and the de Rham–singular comparison isomorphism, plus proving Kähler-metric independence.
 4. **Resolution-Free Rational Cycle Class Map $\mathrm{cl}_p$:** Constructing $\mathrm{cl}_p : Z^p(X)_{\mathbb{Q}} \to H^{2p}_{\mathrm{sing}}(X(\mathbb{C}), \mathbb{Q})$ unconditionally over $\mathbb{Q}$ without assuming Hironaka's resolution of singularities, proving $\mathrm{cl}_p(z) \in \mathrm{Hdg}^p(X)$, universal non-vanishing $\mathrm{cl}_p([Z]) \neq 0$, and exact top-degree calibration with Mathlib's `AlgebraicCycle.degree`.
-5. **Zero-Free-Field Isolation:** Removing all unconstrained structure fields from the official target and quarantining early packaged prototypes under `HodgeConjecture/Legacy/`.
+5. **Complete Zero-Free-Field Unification:** Eliminating all unconstrained structure fields and historical packaged wrappers across the entire codebase, so every library module, research reduction, and test directly targets `ClayMillenniumHodgeConjecture`.
 
 ---
 
@@ -108,7 +108,7 @@ flowchart TD
 - **`AlgebraicCycles.lean` (131 LOC):** Generalizes Mathlib's codimension-1 Weil divisors (`AlgebraicCycle.IsWeilDivisor`) to arbitrary codimension `CodimCycle X p R` (functions supported on points $\eta \in X$ of exact scheme coheight `Order.coheight η = p`) and rational cycles `RationalCodimCycle X p := CodimCycle X p ℚ`.
 - **`ProjectiveAnalytification.lean` (3,378 LOC):** Constructs $\mathbb{P}^N_{\mathbb{C}} := \mathrm{Proj}(\mathbb{C}[X_0, \dots, X_N])$ (`ProjSpaceComplex N`), proves `instIsProperProjSpaceToSpecC` and `instSmoothOfRelativeDimensionProjSpace`, and defines `ProjectiveEmbedding toSpecC` and `class IsProjectiveOverSpecC toSpecC : Prop`. Constructs the $\mathbb{C}$-points space `ComplexPoints toSpecC`, establishes the canonical closed embedding into $\mathbb{C}\mathbb{P}^N$, proves **functorial continuity** (`ProjectiveEmbedding.continuous_map`) and **embedding independence** (`ProjectiveEmbedding.analyticTopology_eq`, `canonicalAnalyticTopology_eq`), and derives universal non-emptiness, infinitude, and **non-discreteness** (`not_discreteTopology_of_smooth_projective` for $d \ge 1$).
 - **`SingularCohomologyBase.lean` (103 LOC):** Anchors rational singular homology and cohomology directly to Mathlib's `AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} ℚ) k`, defining `RationalSingularCohomology T k` as the $\mathbb{Q}$-linear dual together with contravariant functorial pullback `singularCohomologyPullback`.
-- **`CycleClassMap.lean` (1,087 LOC):** Bridges `ComplexPoints` to Mathlib's `AlgebraicCycle.degree` (`ComplexPoints.residueDegree_toSchemePoint`, `ComplexPoints.degree_pointCycle`), provides the concrete $\mathrm{Spec}\,\mathbb{C}$ model, and maintains the legacy `SmoothProjectiveHodgePackage` record for backward-compatible research modules.
+- **`CycleClassMap.lean` (297 LOC):** Bridges `ComplexPoints` to Mathlib's `AlgebraicCycle.degree` (`ComplexPoints.residueDegree_toSchemePoint`, `ComplexPoints.degree_pointCycle`) and provides the concrete $\mathrm{Spec}\,\mathbb{C}$ basepoint singular cohomology helpers (`pointHodgePiece`, `specComplexUnitCycle_degree`).
 
 ### 3.3 Layer 3 — Holomorphic Complex Manifold Atlas, $C^\infty$ Forms, and Oriented Stokes Integration
 
@@ -161,23 +161,30 @@ A major architectural decision was how to define $\mathrm{cl}_p([Z]) \in H^{2p}_
    - **Kähler Positivity & Universal Non-Vanishing (`irreducibleCycleClass_kahler_pos`, `irreducibleCycleClass_ne_zero`):** $\int_{Z_{\mathrm{reg}}} \omega_Z^{d-p} > 0$, hence $\mathrm{cl}_p([Z]) \neq 0$ for *every* irreducible subvariety $Z$ of codimension $p \le d$.
    - **Exact Top-Degree Calibration (`smoothProjective_canonicalTraceTop_cycleClassMap`):** $\operatorname{traceTop}(\mathrm{cl}_d(z)) = \mathrm{AlgebraicCycle.degree}(z)$ for all 0-cycles $z \in Z^d(X)_{\mathbb{Q}}$.
 
+### 3.7 Layer 7 — Unconditional Hard Lefschetz, Hodge–Riemann Polarization & Global Coniveau-1 / Phantom-Class Duality
+
+Built directly on Layers 1–6 with zero free fields, Phase 25 adds three major canonical modules (+12,975 LOC):
+
+- **`CanonicalHardLefschetz.lean` (7,491 LOC):** Proves the pointwise and global $C^\infty$ Lefschetz commutator $[L, \Lambda] = (k - d)\mathrm{Id}$, unconditional rational Hard Lefschetz bijectivity $L^{d-k} : H^k_{\mathrm{sing}}(X(\mathbb{C}), \mathbb{Q}) \xrightarrow{\sim} H^{2d-k}_{\mathrm{sing}}(X(\mathbb{C}), \mathbb{Q})$ (`smoothProjective_hardLefschetz_bijective`), Weil's primitive Hodge-star identity (`altHodgeStar_primitive_stdKahler`, `cinfHodgeStar_primitive`), exact cup-product commutativity/associativity, the canonical `PolarizedHodgeStructure` (`smoothProjective_canonicalPolarizedHodgeStructure`), and unconditional semisimplicity (`smoothProjective_hodgeStructure_semisimple`) on every smooth projective $X/\mathrm{Spec}\,\mathbb{C}$.
+- **`ConiveauReductionEquiv.lean` (4,122 LOC):** Establishes functorial pullback $f^*$ as a `HodgeMorphism`, Poincaré-dual Gysin pushforward $f_*$ with projection formula and strict Hodge-class lifting, closed-immersion cycle-class compatibility $\mathrm{cl}_p(i_* z) = i_*(\mathrm{cl}_{p-c}(z))$ (`smoothProjective_gysinPushforward_irreducibleCycleClass`), unconditional `SatisfiesClayHodgeConjectureAt` at $p = d$ (`satisfiesClayHodgeConjectureAt_dim`) and connected $p = 0$ (`satisfiesClayHodgeConjectureAt_zero_of_connected`), primitive half-dimension reduction, and the global Coniveau-1 inductive equivalence (`clayMillennium_implies_zariskiConiveauOne`, `clayMillennium_of_smoothGysinConiveauOne`, `clayMillennium_iff_zariskiConiveauOne_and_base`).
+- **`Research/ConiveauVanishingDuality.lean` (1,362 LOC):** Proves non-degeneracy of the Poincaré pairing restricted to Hodge classes $\mathrm{Hdg}^p(X) \times \mathrm{Hdg}^{d-p}(X) \to \mathbb{Q}$ (`hodgeClasses_poincarePairing_nondegenerate`), characterizes finite sums of Gysin images via orthogonal complements of pullback kernels, proves primitive classes lie in ample hypersurface pullback kernels (`primitive_mem_ker_ampleHypersurface_pullback`), and proves the exact duality equivalence `smoothGysinConiveauOne_iff_no_phantom_hodgeClasses` and `clayMillennium_of_no_phantom_hodgeClasses`.
+
 ---
 
 ## 4. Quantitative Codebase Telemetry
 
-Measurements below are taken over the audited 83-file baseline (`HodgeConjecture` + `Tests`, excluding `.lake/`):
+Measurements below are taken over the audited 86-file zero-free-field baseline (`HodgeConjecture` + `Tests`, excluding `.lake/`):
 
 | Layer / Directory | Files | Lines of Lean 4 | Primary Mathematical Responsibility |
 | :--- | ---: | ---: | :--- |
 | `HodgeConjecture/Foundations/` | 5 | 1,838 | Pure & polarized $\mathbb{Q}$-Hodge structures, semisimplicity, linear Kähler $\mathfrak{sl}_2$ |
-| `HodgeConjecture/Cycles/` | 4 | 4,699 | Codimension-$p$ cycles, `Proj` projectivity, canonical analytification, singular base |
-| `HodgeConjecture/Cohomology/` | 30 | 115,730 | Complex manifolds, $C^\infty$ forms, Kähler identities, Sobolev/elliptic Hodge, de Rham–singular ring, rational Poincaré duality, Thom $\mathrm{cl}_p$, $\mathbb{P}^N$ & Fermat K3 |
+| `HodgeConjecture/Cycles/` | 4 | 3,909 | Codimension-$p$ cycles, `Proj` projectivity, canonical analytification, singular base |
+| `HodgeConjecture/Cohomology/` | 33 | 126,495 | Complex manifolds, `DolbeaultKahlerPackage`, $C^\infty$ forms, Kähler identities, Sobolev/elliptic Hodge, de Rham–singular ring, rational Poincaré duality, Thom $\mathrm{cl}_p$, Hard Lefschetz & polarization, Gysin/Coniveau-1, $\mathbb{P}^N$ & Fermat K3 |
 | `HodgeConjecture/Statement/` | 1 | 635 | Sole official zero-free-field `ClayMillenniumHodgeConjecture` & unconditional $\mathrm{Spec}\,\mathbb{C}$, $\mathbb{P}^N_{\mathbb{C}}$ proofs |
-| `HodgeConjecture/Research/` | 37 | 10,120 | Known cases, obstructions, Weil 4/6-folds, K3×K3 & Kuga–Satake spin bridges, IVHS/Jacobian, defect modules |
-| `HodgeConjecture/Legacy/` | 1 | 166 | Quarantined backward-compatibility archive (not imported by root, `Statement/`, or `Tests/`) |
-| `Tests/` | 3 | 2,790 | Regression suite (`SanityTests`), official verification gate (`SolutionHarness`), 825-entry `#print axioms` audit (`AxiomCheck`) |
-| Root (`HodgeConjecture.lean`, `Tests.lean`) | 2 | 110 | Public library & test barrel entry points |
-| **Total Verified Baseline** | **83** | **136,088** | **1,052 `theorem` · 1,624 `lemma` · 1,118 `def`/`abbrev` · 91 `structure`/`class` · 98 `instance` · 1 `inductive` (3,984 decls)** |
+| `HodgeConjecture/Research/` | 38 | 11,645 | Phantom-Hodge-Class duality, known cases, obstructions, Weil 4/6-folds, K3×K3 & Kuga–Satake spin bridges, IVHS/Jacobian, `ClayHodgeDefect` |
+| `Tests/` | 3 | 2,794 | Regression suite (`SanityTests`), official verification gate (`SolutionHarness`), 806-entry `#print axioms` audit (`AxiomCheck`) |
+| Root (`HodgeConjecture.lean`, `Tests.lean`) | 2 | 116 | Public library & test barrel entry points |
+| **Total Verified Baseline** | **86** | **147,432** | **1,051 `theorem` · 1,758 `lemma` · 1,126 `def`/`abbrev` · 85 `structure`/`class` · 91 `instance` (4,111 decls)** |
 
 ### Largest Formalization Modules
 
@@ -186,15 +193,17 @@ Measurements below are taken over the audited 83-file baseline (`HodgeConjecture
 | `Cohomology/CompactSupportThomPairing.lean` | 12,316 | 783 KB | Compactly supported Thom-class integration pairing |
 | `Cohomology/PoincareMayerVietoris.lean` | 11,231 | 633 KB | Poincaré Lemma, barycentric subdivision, Mayer–Vietoris Five Lemma |
 | `Cohomology/LocalCohomologyThomClass.lean` | 10,065 | 603 KB | Submanifold Thom gluing, singular-locus excision, `irreducibleCycleClass` |
+| `Cohomology/CanonicalHardLefschetz.lean` | 7,491 | 428 KB | Unconditional Hard Lefschetz, Weil primitive $\star$, Hodge–Riemann polarization & semisimplicity |
 | `Cohomology/SubvarietyVolumeAndCutoff.lean` | 6,964 | 423 KB | Wirtinger volume finiteness & smooth tubular cutoffs around $Z_{\mathrm{sing}}$ |
 | `Cohomology/EuclideanSobolevElliptic.lean` | 6,028 | 350 KB | Fourier $H^s(\mathbb{R}^m)$, Sobolev embedding, Rellich–Kondrachov, Gårding, $C^\infty$ regularity |
 | `Cohomology/RelativeAndCompactCohomology.lean` | 5,892 | 338 KB | Universal excision & compactly supported Mayer–Vietoris sequences |
 | `Cohomology/HodgeStarAndHarmonics.lean` | 5,182 | 294 KB | Hodge star $\star$, Mathlib `exteriorPower.hodgeStar` bridge, $L^2$ adjoints |
 | `Cohomology/SubvarietySmoothLocus.lean` | 5,148 | 292 KB | Smooth-locus holomorphic submanifold charts & Jacobian-rank stratification |
-| `Cohomology/DeRhamSingularComparison.lean` | 5,085 | 276 KB | Manifold simplicial Stokes & de Rham–singular comparison span |
-| `Cohomology/RationalFundamentalClass.lean` | 5,077 | 304 KB | Rational trace, fundamental class $[X(\mathbb{C})]$, full rational Poincaré duality |
-| `Cohomology/CompactEllipticHodge.lean` | 4,999 | 291 KB | Global elliptic Hodge decomposition & canonical pure $\mathbb{Q}$-Hodge structure |
+| `Cohomology/DeRhamSingularComparison.lean` | 5,021 | 272 KB | Manifold simplicial Stokes & de Rham–singular comparison span |
+| `Cohomology/RationalFundamentalClass.lean` | 4,983 | 299 KB | Rational trace, fundamental class $[X(\mathbb{C})]$, full rational Poincaré duality |
+| `Cohomology/CompactEllipticHodge.lean` | 4,957 | 288 KB | Global elliptic Hodge decomposition & canonical pure $\mathbb{Q}$-Hodge structure |
 | `Cohomology/KahlerIdentities.lean` | 4,999 | 284 KB | Osculating Kähler normal coordinates & global $\Delta_d = 2\Delta_{\bar{\partial}}$ |
+| `Cohomology/ConiveauReductionEquiv.lean` | 4,122 | 252 KB | Functorial $f^*$, Gysin $f_*$, unconditional $p = 0, d$, global Coniveau-1 equivalence |
 
 ---
 
@@ -203,15 +212,16 @@ Measurements below are taken over the audited 83-file baseline (`HodgeConjecture
 To maintain complete scientific transparency, we summarize precisely what is proved unconditionally versus what remains open:
 
 ### Unconditionally Proved (Zero Free Fields, Zero `sorry`, Zero Custom Axioms)
-- Full canonical Hodge structure and rational cycle class map $\mathrm{cl}_p$ on every smooth projective $X/\mathrm{Spec}\,\mathbb{C}$ (`smoothProjective_canonicalPureHodgeStructure`, `smoothProjective_canonicalCycleClassMap`).
-- Multiplicative de Rham–singular ring isomorphism, Kähler-metric independence, rational fundamental class $[X(\mathbb{C})]$, and full rational Poincaré duality $H^k(X, \mathbb{Q}) \simeq H_{2d-k}(X, \mathbb{Q})$.
-- Universal non-vanishing $\mathrm{cl}_p([Z]) \neq 0$, Hodge $(p,p)$-type $\mathrm{cl}_p(z) \in \mathrm{Hdg}^p(X)$, and exact top-degree calibration $\operatorname{traceTop}(\mathrm{cl}_d(z)) = \deg(z)$.
+- Full canonical pure & **polarized** $\mathbb{Q}$-Hodge structure, semisimplicity, Hard Lefschetz bijectivity, Weil primitive $\star$-formula, and rational cycle class map $\mathrm{cl}_p$ on every smooth projective $X/\mathrm{Spec}\,\mathbb{C}$.
+- Multiplicative de Rham–singular ring isomorphism, Kähler-metric independence, rational fundamental class $[X(\mathbb{C})]$, full rational Poincaré duality $H^k(X, \mathbb{Q}) \simeq H_{2d-k}(X, \mathbb{Q})$, functorial pullback $f^*$, and Poincaré-dual Gysin pushforward $f_*$ with $\mathrm{cl}_p(i_* z) = i_*(\mathrm{cl}_{p-c}(z))$.
+- Universal non-vanishing $\mathrm{cl}_p([Z]) \neq 0$, Hodge $(p,p)$-type $\mathrm{cl}_p(z) \in \mathrm{Hdg}^p(X)$, exact top-degree calibration $\operatorname{traceTop}(\mathrm{cl}_d(z)) = \deg(z)$, and unconditional boundary cases $p = d$ and connected $p = 0$ on every smooth projective $X/\mathrm{Spec}\,\mathbb{C}$.
+- Global Coniveau-1 inductive equivalence (`clayMillennium_iff_zariskiConiveauOne_and_base`) and Phantom-Hodge-Class Poincaré duality equivalence (`smoothGysinConiveauOne_iff_no_phantom_hodgeClasses`, `clayMillennium_of_no_phantom_hodgeClasses`).
 - Full Clay Hodge Conjecture for $\mathrm{Spec}\,\mathbb{C}$ (`satisfiesClayHodgeConjecture_specComplex`) and **every complex projective space $\mathbb{P}^N_{\mathbb{C}}$** (`satisfiesClayHodgeConjecture_projSpace` for all $N \in \mathbb{N}$).
 - Non-collapse of the canonical Hodge decomposition on the Fermat quartic K3 surface $S \subset \mathbb{P}^3_{\mathbb{C}}$: $H^{2,0}(S) \neq \bot$, $H^{1,1}(S) \neq \bot$, $H^{0,2}(S) \neq \bot$.
 - Zero-free-field conditional Lefschetz $(1,1)$ (`clay_lefschetz_one_one_of_exponential_sequence`), $\dim \le 3$ (`clayHodgeConjecture_of_dim_le_three`), and counterexample narrowing ($d \ge 4$, $2 \le p \le d - 2$, `clay_counterexample_must_have_dim_ge_four`) given `ClayExponentialSequencePackage` / `ClayClassicalHodgeAxioms`.
 
 ### Active Infrastructure & Open Millennium Frontier
-- **In-progress canonical infrastructure:** Unconditional Hard Lefschetz, Weil primitive $\star$-formula, and canonical Hodge–Riemann polarization directly on `smoothProjective_canonicalPureHodgeStructure`; functorial Gysin pushforward $f_*$ and global Coniveau-1 reduction directly on `ClayMillenniumHodgeConjecture`; unconditional sheaf-cohomological exponential sequence & Serre GAGA instantiation for Lefschetz $(1,1)$ without hypotheses.
+- **In-progress canonical infrastructure:** Unconditional sheaf-cohomological exponential sequence & Serre GAGA instantiation directly on `ClayMillenniumHodgeConjecture` (making Lefschetz $(1,1)$ and $\dim \le 3$ completely unconditional), plus eliminating/testing Phantom Hodge Classes on concrete smooth projective fourfolds.
 - **Open Millennium Problem:** Proving or refuting `ClayMillenniumHodgeConjecture` in general dimensions $d \ge 4$ and intermediate codimensions $2 \le p \le d - 2$ remains completely open.
 
 ---
