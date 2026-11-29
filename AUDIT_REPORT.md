@@ -30,8 +30,8 @@ def ClayMillenniumHodgeConjecture : Prop :=
 ```
 
 > **Sıfır Serbest Alan & Sıfır Paketli Sarmalayıcı Garantisi:** Proje içinde herhangi bir serbest
-> alanlı paket yapısı veya eski sarmalayıcı modül bulunmamaktadır; tüm kütüphane (`86` dosya,
-> `147.432` satır) doğrudan `SmoothOfRelativeDimension d toSpecC` ve
+> alanlı paket yapısı veya eski sarmalayıcı modül bulunmamaktadır; tüm kütüphane (`94` dosya,
+> `186.204` satır) doğrudan `SmoothOfRelativeDimension d toSpecC` ve
 > `IsProjectiveOverSpecC toSpecC` üzerinde tanımlı kanonik nesnelerle çalışır.
 
 ## 2. Kanonik `def` Gövdeleri (`hodgePiece`, `cycleClassMap`, `traceTop`, `lefschetzStep`, Hard Lefschetz & Gysin)
@@ -172,31 +172,53 @@ def smoothProjective_canonicalTraceTop
   - `mem_finset_sum_gysin_iff_ortho_inter_ker_hodgeClasses`
   - `smoothGysinConiveauOne_iff_no_phantom_hodgeClasses` & `clayMillennium_of_no_phantom_hodgeClasses`
 
+### 2.5 Faz 26A & Faz 26B — Koşulsuz `p = 0`, Uygun Morfizma İtme, Lefschetz `(1, 1)`, Bertini & `d ≤ 3`
+
+- **Faz 26A (3 modül · 9.800 satır)**:
+  - `HodgeConjecture/Cohomology/UnconditionalCodimZero.lean` (3.242 satır):
+    `irreducible_smoothProjective_connectedSpace`, `satisfiesClayHodgeConjectureAt_zero_unconditional`
+  - `HodgeConjecture/Cohomology/ProperMorphismPushforward.lean` (5.852 satır):
+    `smoothProjective_dominant_dim_le`, `smoothProjective_gysinPushforward_irreducibleCycleClass_of_dim_drop`, `smoothProjective_gysinPushforward_irreducibleCycleClass_of_morphism`, `smoothProjective_gysinPushforward_cycleClassMap`, `smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses_of_morphism`, `smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses_of_le`, `smoothProjective_blowup_preserves_canonicalAlgebraicClasses`, `smoothProjective_projection_pushforward_mem_canonicalAlgebraicClasses`
+  - `HodgeConjecture/Research/SmoothMorphismPhantomDuality.lean` (706 satır):
+    `smoothMorphismConiveauOne_iff_no_smoothMorphism_phantom`, `clayMillennium_of_smoothMorphismConiveauOne`, `clayMillennium_of_no_smoothMorphism_phantom`
+- **Faz 26B (5 modül · 28.797 satır)**:
+  - `HodgeConjecture/Cohomology/IntegralCechDolbeaultLineBundle.lean` (5.542 satır):
+    `exists_dbar_sol_polydisc`, `exists_ddbar_potential_polydisc`, `exists_hermHolLineBundle_of_hodgeClass_one`
+  - `HodgeConjecture/Cohomology/TwistedBochnerKodairaNakano.lean` (6.483 satır):
+    `lbLaplacianDbar_sub_del_d1`, `pointwise_nakano_d1_le`, `bochner_kodaira_nakano_ineq`
+  - `HodgeConjecture/Cohomology/KodairaHormanderGlobalSection.lean` (6.505 satır):
+    `lbGlobalEllipticRegularity`, `exists_smooth_dbar_sol_of_pos_curv`, `exists_nonzero_holomorphic_section_twist`
+  - `HodgeConjecture/Cohomology/ChowHypersurfaceLefschetzOneOne.lean` (8.209 satır):
+    `satisfiesClayHodgeConjectureAt_of_irreducible`, `exists_properZariskiClosed_superset_zeroLocus`, `poincare_lelong_global_section`, `clay_lefschetz_one_one_unconditional`
+  - `HodgeConjecture/Cohomology/BertiniAndLowDimHodge.lean` (2.058 satır):
+    `rationalSingularCupUnit_eq_sum_codimZero`, `exists_smooth_hyperplane_section_bertini`, `satisfiesClayHodgeConjectureAt_pred_dim_unconditional`, `clayHodgeConjecture_of_dim_le_three_unconditional`, `clay_counterexample_must_have_dim_ge_four_unconditional`, `clayMillennium_of_no_smoothMorphism_phantom_unconditional`
+
 ## 3. Aksiyom ve Yasaklı Kelime Denetimi
 
-### 3.1 `scripts/audit_sorries.ps1` (86 Lean Dosyası)
+### 3.1 `scripts/audit_sorries.ps1` (94 Kayıtlı Milestone 1 Dosyası · Disk Taraması 95)
 
 ```text
 $ .\scripts\audit_sorries.ps1
 === Auditing Lean files for sorry / admit / custom axiom / opaque ===
-Total Lean source files scanned: 86
+Total Lean source files scanned: 95
 Custom axioms found: 0
 Opaque declarations found: 0
 Sorries/admits found: 0
 ```
+*(Not: Milestone 1 kapsamındaki kayıtlı ve içe aktarılan Lean dosyası sayısı `94` (`186.204` satır); diskteki 95. dosya henüz `HodgeConjecture.lean` içine eklenmemiş olan Faz 26C çalışma dosyasıdır ve onda da 0 `sorry`/aksiyom vardır.)*
 
-### 3.2 `.\scripts\check.ps1` ve `#print axioms` Çekirdek Doğrulaması (806 Bildirim)
+### 3.2 `.\scripts\check.ps1` ve `#print axioms` Çekirdek Doğrulaması (836 Bildirim)
 
 ```text
 $ .\scripts\check.ps1
-Build completed successfully (8691 jobs).
-Verified theorem axiom reports: 802
-(plus 4 pure zero-axiom `decide` checks = 806 total `#print axioms` in Tests/AxiomCheck.lean)
+Build completed successfully (8717 jobs).
+Verified theorem axiom reports: 832
+(plus 4 pure zero-axiom `decide` checks = 836 total `#print axioms` in Tests/AxiomCheck.lean; 0 warnings)
 === ALL TESTS & KERNEL CHECKS PASSED ===
-Log saved to: D:\Milenyum Projeleri\HodgeConjecture\logs\runs\test_20261128_024136.log
+Log saved to: D:\Milenyum Projeleri\HodgeConjecture\logs\runs\test_20261130_002902.log
 ```
 
-Ana sıfır-serbest-alanlı ve Faz 25 çekirdek `#print axioms` çıktılarından örnekler:
+Ana sıfır-serbest-alanlı, Faz 25 ve Faz 26A/26B çekirdek `#print axioms` çıktılarından örnekler:
 
 ```text
 'HodgeConjecture.Statement.SatisfiesClayHodgeConjectureAt' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -211,11 +233,25 @@ Ana sıfır-serbest-alanlı ve Faz 25 çekirdek `#print axioms` çıktılarında
 'HodgeConjecture.Cohomology.smoothProjective_hodgeStructure_semisimple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Cohomology.smoothProjective_gysinPushforward_irreducibleCycleClass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Cohomology.satisfiesClayHodgeConjectureAt_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Cohomology.satisfiesClayHodgeConjectureAt_zero_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Cohomology.clayMillennium_iff_zariskiConiveauOne_and_base' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.hodgeClasses_poincarePairing_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.smoothGysinConiveauOne_iff_no_phantom_hodgeClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.clayMillennium_of_no_phantom_hodgeClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.satisfiesClayHodgeConjectureAt_zero_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.irreducible_smoothProjective_connectedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.smoothProjective_gysinPushforward_cycleClassMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses_of_morphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.smoothMorphismConiveauOne_iff_no_smoothMorphism_phantom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.exists_hermHolLineBundle_of_hodgeClass_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.bochner_kodaira_nakano_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.exists_smooth_dbar_sol_of_pos_curv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.exists_nonzero_holomorphic_section_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.exists_properZariskiClosed_superset_zeroLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.poincare_lelong_global_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.clay_lefschetz_one_one_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.rationalSingularCupUnit_eq_sum_codimZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.exists_smooth_hyperplane_section_bertini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.satisfiesClayHodgeConjectureAt_pred_dim_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.clayHodgeConjecture_of_dim_le_three_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.clay_counterexample_must_have_dim_ge_four_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.clayMillennium_of_no_smoothMorphism_phantom_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Tests.SolutionHarness.dimLeThree_verified_clay_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Cohomology.projSpace1_finrank_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Cohomology.projSpace1_pointCycle_traceTop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Cohomology.projSpace1_pointCycle_cycleClassMap_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

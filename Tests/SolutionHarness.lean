@@ -91,4 +91,45 @@ theorem specComplex_verified_clay_positive :
     ∀ p : ℕ, Function.Surjective (canonicalCycleClassToHodge (d := 0) (𝟙 SpecComplex.{0}) p) :=
   verifyClayPositive (d := 0) (𝟙 SpecComplex.{0}) satisfiesClayHodgeConjecture_specComplex.{0}
 
+-- === 3. FAZ 26A & 26B KOŞULSUZ EVRENSEL RESMİ CLAY KAPI DOĞRULAMALARI ===
+
+/-- Koşulsuz resmi Clay pozitif kapısı: **HER** pürüzsüz projektif `X / Spec ℂ` ve **HER** boyut
+`d : ℕ` için eşboyut `p = 0` (`verifyClayPositiveAt`) sıfır serbest alanla doğrulanır! -/
+theorem codimZero_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
+    (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
+    [IsProjectiveOverSpecC toSpecC] :
+    canonicalAlgebraicClasses d toSpecC 0 =
+      (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+        (toSpecC := toSpecC) 0).hodgeClasses :=
+  verifyClayPositiveAt d toSpecC 0 (satisfiesClayHodgeConjectureAt_zero_unconditional d toSpecC)
+
+/-- Koşulsuz resmi Clay pozitif kapısı: **HER** pürüzsüz projektif `X / Spec ℂ` ve **HER** boyut
+`d : ℕ` için Lefschetz `(1, 1)` (`p = 1`) sıfır serbest alanla doğrulanır! -/
+theorem lefschetzOneOne_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
+    (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
+    [IsProjectiveOverSpecC toSpecC] :
+    canonicalAlgebraicClasses d toSpecC 1 =
+      (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+        (toSpecC := toSpecC) 1).hodgeClasses :=
+  verifyClayPositiveAt d toSpecC 1 (clay_lefschetz_one_one_unconditional d toSpecC)
+
+/-- Koşulsuz resmi Clay pozitif kapısı: **HER** pozitif boyutlu (`1 ≤ d`) pürüzsüz projektif
+`X / Spec ℂ` için eğri eşboyutu `p = d - 1` sıfır serbest alanla doğrulanır! -/
+theorem predDim_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
+    (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
+    [IsProjectiveOverSpecC toSpecC] (hd : 1 ≤ d) :
+    canonicalAlgebraicClasses d toSpecC (d - 1) =
+      (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+        (toSpecC := toSpecC) (d - 1)).hodgeClasses :=
+  verifyClayPositiveAt d toSpecC (d - 1)
+    (satisfiesClayHodgeConjectureAt_pred_dim_unconditional d toSpecC hd)
+
+/-- Koşulsuz resmi Clay pozitif kapısı: boyutu `d ≤ 3` olan **HER** pürüzsüz projektif
+`X / Spec ℂ` (nokta, eğri, yüzey, üç-katlı) tüm eşboyutlarda tam olarak doğrulanır! -/
+theorem dimLeThree_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
+    (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
+    [IsProjectiveOverSpecC toSpecC] (hd : d ≤ 3) :
+    ∀ p : ℕ, Function.Surjective (canonicalCycleClassToHodge d toSpecC p) :=
+  verifyClayPositive d toSpecC (clayHodgeConjecture_of_dim_le_three_unconditional d toSpecC hd)
+
 end HodgeConjecture.Tests.SolutionHarness

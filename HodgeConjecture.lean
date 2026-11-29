@@ -64,6 +64,16 @@ public import HodgeConjecture.Cohomology.CanonicalHardLefschetz
 public import HodgeConjecture.Cohomology.ConiveauReductionEquiv
 public import HodgeConjecture.Research.ConiveauVanishingDuality
 
+-- 5b. Faz 26A & Faz 26B — Koşulsuz p = 0, Uygun İtme, Lefschetz (1,1), Bertini & d ≤ 3
+public import HodgeConjecture.Cohomology.UnconditionalCodimZero
+public import HodgeConjecture.Cohomology.ProperMorphismPushforward
+public import HodgeConjecture.Research.SmoothMorphismPhantomDuality
+public import HodgeConjecture.Cohomology.IntegralCechDolbeaultLineBundle
+public import HodgeConjecture.Cohomology.TwistedBochnerKodairaNakano
+public import HodgeConjecture.Cohomology.KodairaHormanderGlobalSection
+public import HodgeConjecture.Cohomology.ChowHypersurfaceLefschetzOneOne
+public import HodgeConjecture.Cohomology.BertiniAndLowDimHodge
+
 -- 6. Kol 1 (Pozitif/Motivik), Kol 2 (Engeller) ve Kol 3 (Hodge Halkası & Keşif Motoru)
 public import HodgeConjecture.Research.KnownCases
 public import HodgeConjecture.Research.Obstructions

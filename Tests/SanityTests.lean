@@ -1207,4 +1207,64 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d k : ℕ) (toSpecC : X ⟶ SpecComp
    clayMillennium_implies_zariskiConiveauOne.{0},
    smoothGysinConiveauOne_iff_no_phantom_hodgeClasses.{0}⟩
 
+-- === TEST 34: Faz 26A & 26B — Koşulsuz p=0, Uygun İtme, Lefschetz (1,1), Bertini & d≤3 ===
+
+open CategoryTheory in
+/-- Faz 26A & 26B:
+(1) Tüm `X` için koşulsuz `p = 0` (`satisfiesClayHodgeConjectureAt_zero_unconditional`),
+(2) Keyfi uygun `Spec ℂ`-morfizması `f : Y ⟶ X` için Gysin itmesinin cebirsel sınıfları koruması
+    (`smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses_of_morphism`),
+(3) Sıfır serbest alanlı koşulsuz Lefschetz `(1, 1)` (`clay_lefschetz_one_one_unconditional`),
+(4) Koşulsuz `p = d - 1` (`1 ≤ d`), tüm `d ≤ 3` boyutları için tam resmi Clay Hodge Varsayımı,
+    karşıt örnek alt sınırı `d ≥ 4 ∧ 2 ≤ p ≤ d - 2` ve koşulsuz hayalet-sınıf indirgemesi! -/
+example {Y X : AlgebraicGeometry.Scheme.{0}} (d d_Y q p_X : ℕ)
+    (toSpecC : X ⟶ SpecComplex.{0}) (toSpecY : Y ⟶ SpecComplex.{0})
+    [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
+    [AlgebraicGeometry.SmoothOfRelativeDimension d_Y toSpecY] [IsProjectiveOverSpecC toSpecY]
+    (f : Y ⟶ X) (hi : f ≫ toSpecC = toSpecY)
+    (hq : q ≤ d_Y) (hpX : p_X ≤ d) (hdim : d_Y - q = d - p_X)
+    {β : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecY)) (2 * q)}
+    (hβ : β ∈ canonicalAlgebraicClasses d_Y toSpecY q) :
+    SatisfiesClayHodgeConjectureAt d toSpecC 0 ∧
+      ClayLefschetzOneOne d toSpecC ∧
+      (1 ≤ d → SatisfiesClayHodgeConjectureAt d toSpecC (d - 1)) ∧
+      (d ≤ 3 → SatisfiesClayHodgeConjecture d toSpecC) ∧
+      (¬ SatisfiesClayHodgeConjecture d toSpecC →
+        4 ≤ d ∧ ∃ p : ℕ, 2 ≤ p ∧ p + 2 ≤ d ∧ ¬ SatisfiesClayHodgeConjectureAt d toSpecC p) ∧
+      (smoothProjective_gysinPushforward (d₁ := d_Y) (d₂ := d) f hi
+          (by omega : 2 * q ≤ 2 * d_Y) (by omega : 2 * p_X ≤ 2 * d)
+          (by omega : 2 * d_Y - 2 * q = 2 * d - 2 * p_X) β ∈
+        canonicalAlgebraicClasses d toSpecC p_X) ∧
+      (SmoothMorphismConiveauOne.{0} ↔ NoSmoothMorphismPhantomHodgeClasses.{0}) ∧
+      (NoSmoothMorphismPhantomHodgeClasses.{0} → ClayMillenniumHodgeConjecture.{0}) :=
+  ⟨satisfiesClayHodgeConjectureAt_zero_unconditional d toSpecC,
+   clay_lefschetz_one_one_unconditional d toSpecC,
+   satisfiesClayHodgeConjectureAt_pred_dim_unconditional d toSpecC,
+   clayHodgeConjecture_of_dim_le_three_unconditional d toSpecC,
+   clay_counterexample_must_have_dim_ge_four_unconditional d toSpecC,
+   smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses_of_morphism
+     (d_Y := d_Y) (d_X := d) f hi hq hpX hdim hβ,
+   smoothMorphismConiveauOne_iff_no_smoothMorphism_phantom.{0},
+   clayMillennium_of_no_smoothMorphism_phantom_unconditional.{0}⟩
+
+open CategoryTheory in
+/-- Faz 26A & 26B (İndirgenemez Varyetelerde Analitik Bağlantılılık ve Bertini Kesiti):
+Her indirgenemez pürüzsüz projektif `X / Spec ℂ` analitik olarak bağlantılıdır ve `d = d' + 1`
+boyutunda her projektif gömülme için `i_*(1_Y) = e.hyperplaneClass` sağlayan düzgün projektif
+hiperdüzlem kesiti `i : Y ↪ X` vardır. -/
+example {X : AlgebraicGeometry.Scheme.{0}} (d' : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
+    [AlgebraicGeometry.SmoothOfRelativeDimension (d' + 1) toSpecC]
+    [IsProjectiveOverSpecC toSpecC] [IrreducibleSpace X] (e : ProjectiveEmbedding toSpecC) :
+    ConnectedSpace (ComplexPoints toSpecC) ∧
+      ∃ (Y : AlgebraicGeometry.Scheme.{0}) (i : Y ⟶ X) (_ : AlgebraicGeometry.IsClosedImmersion i)
+        (_ : AlgebraicGeometry.SmoothOfRelativeDimension d' (i ≫ toSpecC))
+        (_ : IsProjectiveOverSpecC (i ≫ toSpecC)),
+        smoothProjective_gysinPushforward (d₁ := d') (d₂ := d' + 1)
+            (toSpecX := i ≫ toSpecC) (toSpecY := toSpecC) i rfl
+            (Nat.zero_le (2 * d')) (by omega : 2 ≤ 2 * (d' + 1)) (by omega)
+            (rationalSingularCupUnit (TopCat.of (ComplexPoints (i ≫ toSpecC)))) =
+          e.hyperplaneClass :=
+  ⟨irreducible_smoothProjective_connectedSpace (d' + 1) toSpecC,
+   exists_smooth_hyperplane_section_bertini (d' := d') e⟩
+
 end HodgeConjecture.Tests
