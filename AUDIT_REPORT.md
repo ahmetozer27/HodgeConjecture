@@ -30,8 +30,8 @@ def ClayMillenniumHodgeConjecture : Prop :=
 ```
 
 > **Sıfır Serbest Alan & Sıfır Paketli Sarmalayıcı Garantisi:** Proje içinde herhangi bir serbest
-> alanlı paket yapısı veya eski sarmalayıcı modül bulunmamaktadır; tüm kütüphane (`94` dosya,
-> `186.204` satır) doğrudan `SmoothOfRelativeDimension d toSpecC` ve
+> alanlı paket yapısı veya eski sarmalayıcı modül bulunmamaktadır; tüm kütüphane (`97` dosya,
+> `190.243` satır) doğrudan `SmoothOfRelativeDimension d toSpecC` ve
 > `IsProjectiveOverSpecC toSpecC` üzerinde tanımlı kanonik nesnelerle çalışır.
 
 ## 2. Kanonik `def` Gövdeleri (`hodgePiece`, `cycleClassMap`, `traceTop`, `lefschetzStep`, Hard Lefschetz & Gysin)
@@ -193,32 +193,41 @@ def smoothProjective_canonicalTraceTop
   - `HodgeConjecture/Cohomology/BertiniAndLowDimHodge.lean` (2.058 satır):
     `rationalSingularCupUnit_eq_sum_codimZero`, `exists_smooth_hyperplane_section_bertini`, `satisfiesClayHodgeConjectureAt_pred_dim_unconditional`, `clayHodgeConjecture_of_dim_le_three_unconditional`, `clay_counterexample_must_have_dim_ge_four_unconditional`, `clayMillennium_of_no_smoothMorphism_phantom_unconditional`
 
+### 2.6 Faz 26C (Milestone 2) — Cebirsel Chern Karakteri, Global $\mathbb{Q}$-Faktöriyellik Kusuru, Düğümlü Teğet-Koni Engeli & Normal Fonksiyon Köprüsü
+
+- **Faz 26C (3 modül · 3.901 satır · 94 teorem/lemma)**:
+  - `HodgeConjecture/Research/AlgebraicChernCharacterEquiv.lean` (1.698 satır · 61 teorem):
+    `adamsVandermonde_det_ne_zero`, `adams_eigenvalue_projection`, `satisfiesClayHodgeConjecture_iff_chernCharacter_covers_hodge`, `satisfiesClayHodgeConjectureAt_iff_adamsEigenspace_surjective`, `satisfiesClayHodgeConjecture_iff_topologicalHodgeK_lifts_to_algebraic`, `counterexample_via_kTheory_lifting_obstruction`, `chernCharacter_factorial_denominator_phenomenon`, `clayMillennium_iff_forall_kTheory_bridge_hodgeLifting`, `dimLeThree_topologicalHodgeK_lifts_to_algebraic`, `kTheory_lifting_obstruction_forces_dim_ge_four`, `fourfold_bogomolovDiscriminant_primitive_eq_zero`
+  - `HodgeConjecture/Research/QFactorialDefectAndHypersurfaceBlindness.lean` (922 satır · 17 teorem):
+    `primitive_pullback_mem_ker_gysinPushforward`, `primitive_mem_ker_scaledAmpleHypersurface_pullback`, `primitive_pullback_pairing_pullback_eq_zero`, `primitive_pullback_mem_ker_gysinPushforward_of_finrank_H2_eq_one`, `residueDegree_pos_of_eq_dim`, `contractedDivisor_gysinPushforward_eq_zero`, `primitive_pullback_ortho_qFactorialTrivialDivisors`, `primitive_pullback_eq_zero_of_subsingleton_qFactorialDefect`, `primitive_detected_by_threefold_iff_nonContracted_surface_witness`, `fourfold_threefold_detection_forces_qFactorialDefect_and_surface`, `nodalSurfaceMap_doublePoint_and_injective`, `nodalSurfaceMap_unramified_bezout`, `nodalSurfaceMap_transverse_tangentPlanes_det`, `nodalSurfaceMap_vanishingPoly_grad_zero`
+  - `HodgeConjecture/Research/NormalFunctionSingularityBridge.lean` (1.281 satır · 16 teorem):
+    `bertini_pullback_zero_implies_primitive`, `satisfiesClayHodgeConjecture_fourfold_of_no_primitive_phantom`, `noFourfoldPrimitivePhantom_iff_surface_or_defectiveThreefold_of_finrank_H2_eq_one`, `satisfiesClayHodgeConjecture_fourfold_iff_no_surface_ortho_primitive`, `clayMillennium_of_normalFunctionSingularityDetection`, `calabiYau_sextic_isolation_threshold`, `fermatSextic_sporadic_shioda_witness`
+
 ## 3. Aksiyom ve Yasaklı Kelime Denetimi
 
-### 3.1 `scripts/audit_sorries.ps1` (94 Kayıtlı Milestone 1 Dosyası · Disk Taraması 95)
+### 3.1 `scripts/audit_sorries.ps1` (97 Kayıtlı Lean Dosyası · 190.243 Satır · 3.324 Teorem/Lemma)
 
 ```text
 $ .\scripts\audit_sorries.ps1
 === Auditing Lean files for sorry / admit / custom axiom / opaque ===
-Total Lean source files scanned: 95
+Total Lean source files scanned: 97
 Custom axioms found: 0
 Opaque declarations found: 0
 Sorries/admits found: 0
 ```
-*(Not: Milestone 1 kapsamındaki kayıtlı ve içe aktarılan Lean dosyası sayısı `94` (`186.204` satır); diskteki 95. dosya henüz `HodgeConjecture.lean` içine eklenmemiş olan Faz 26C çalışma dosyasıdır ve onda da 0 `sorry`/aksiyom vardır.)*
 
-### 3.2 `.\scripts\check.ps1` ve `#print axioms` Çekirdek Doğrulaması (836 Bildirim)
+### 3.2 `.\scripts\check.ps1` ve `#print axioms` Çekirdek Doğrulaması (868 Bildirim)
 
 ```text
 $ .\scripts\check.ps1
-Build completed successfully (8717 jobs).
-Verified theorem axiom reports: 832
-(plus 4 pure zero-axiom `decide` checks = 836 total `#print axioms` in Tests/AxiomCheck.lean; 0 warnings)
+Build completed successfully (8725 jobs).
+Verified theorem axiom reports: 864
+(plus 4 pure zero-axiom `decide` checks = 868 total `#print axioms` in Tests/AxiomCheck.lean; 0 warnings)
 === ALL TESTS & KERNEL CHECKS PASSED ===
-Log saved to: D:\Milenyum Projeleri\HodgeConjecture\logs\runs\test_20261130_002902.log
+Log saved to: D:\Milenyum Projeleri\HodgeConjecture\logs\runs\test_20261130_013709.log
 ```
 
-Ana sıfır-serbest-alanlı, Faz 25 ve Faz 26A/26B çekirdek `#print axioms` çıktılarından örnekler:
+Ana sıfır-serbest-alanlı, Faz 25 ve Faz 26A/26B/26C çekirdek `#print axioms` çıktılarından örnekler:
 
 ```text
 'HodgeConjecture.Statement.SatisfiesClayHodgeConjectureAt' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -261,6 +270,18 @@ Ana sıfır-serbest-alanlı, Faz 25 ve Faz 26A/26B çekirdek `#print axioms` ç�
 'HodgeConjecture.Cohomology.fermatQuartic_hodgePiece_1_1_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Cohomology.fermatQuartic_hodgePiece_0_2_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Cohomology.canonicalHodgePieceEven_not_collapsed_to_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.dimLeThree_topologicalHodgeK_lifts_to_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.fourfold_bogomolovDiscriminant_primitive_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.primitive_pullback_eq_zero_of_subsingleton_qFactorialDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.fourfold_threefold_detection_forces_qFactorialDefect_and_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.nodalSurfaceMap_vanishingPoly_grad_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.bertini_pullback_zero_implies_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.satisfiesClayHodgeConjecture_fourfold_of_no_primitive_phantom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.noFourfoldPrimitivePhantom_iff_surface_or_defectiveThreefold_of_finrank_H2_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.satisfiesClayHodgeConjecture_fourfold_iff_no_surface_ortho_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.clayMillennium_of_normalFunctionSingularityDetection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.calabiYau_sextic_isolation_threshold' depends on axioms: [propext, Classical.choice]
+'HodgeConjecture.Research.fermatSextic_sporadic_shioda_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ### 3.3 `.lake/packages/mathlib/` Git Hash & Status

@@ -1267,4 +1267,71 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d' : ℕ) (toSpecC : X ⟶ SpecCompl
   ⟨irreducible_smoothProjective_connectedSpace (d' + 1) toSpecC,
    exists_smooth_hyperplane_section_bertini (d' := d') e⟩
 
+-- === TEST 35: Faz 26C — K-Teorisi, ℚ-Faktöriyellik Kusuru, Bertini İlkellik & Calabi–Yau D=6 ===
+
+open CategoryTheory in
+/-- Faz 26C (Cebirsel Chern Karakteri, Global `ℚ`-Faktöriyellik Kusuru ve Normal Fonksiyon Köprüsü):
+(1) `d ≤ 3` boyutunda koşulsuz topolojik→cebirsel `K₀` kaldırması ve 4-katlılarda ilkel
+    Bogomolov diskriminantı yok oluşu,
+(2) Evrensel ölçekli-bol hiperyüzey körlüğü ve önemsiz `GlobalQFactorialDefect` körlüğü,
+(3) Düğümlü yüzey teğet-koni engelinin (`∇ g(0) = 0`) `IsClosedImmersion` ile `SmoothMorphism`
+    ayrımını doğrulaması,
+(4) 4-katlılarda Bertini ilkel-hayalet ve yüzey-dikliği denkliği, açık Milenyum sınırında
+    `NormalFunctionSingularityDetection → ClayMillenniumHodgeConjecture`, Calabi–Yau `D = 6`
+    katılık eşiği (`h^{3,1}(X_6) = dim ℳ_6 = 426`) ve Fermat `X_6` sporadik Shioda tanığı! -/
+example {Y X : AlgebraicGeometry.Scheme.{0}} (d : ℕ)
+    (toSpecX : X ⟶ SpecComplex.{0}) (toSpecY : Y ⟶ SpecComplex.{0})
+    [AlgebraicGeometry.SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
+    [IrreducibleSpace X]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 3 toSpecY] [IsProjectiveOverSpecC toSpecY]
+    (e : ProjectiveEmbedding toSpecX) (f : Y ⟶ X) (hi : f ≫ toSpecX = toSpecY)
+    {X₀ : AlgebraicGeometry.Scheme.{0}} (toSpec₀ : X₀ ⟶ SpecComplex.{0})
+    [AlgebraicGeometry.SmoothOfRelativeDimension d toSpec₀] [IsProjectiveOverSpecC toSpec₀]
+    (B : TopologicalKTheoryBridge d toSpec₀)
+    {γ : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecX)) 4}
+    (hγ_prim : γ ∈ smoothProjective_rationalPrimitiveSubspace (d := 4) e (le_rfl : 4 ≤ 4))
+    (hγ_hdg : γ ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := 4)
+      (toSpecC := toSpecX) 2).hodgeClasses)
+    (r : ℚ) (g : MvPolynomial (Fin 4) ℂ) :
+    (d ≤ 3 → TopologicalHodgeKClasses B ≤ LinearMap.range B.forget) ∧
+      (rationalSingularCupProduct (TopCat.of (ComplexPoints toSpecX)) 4 4
+          ((2 * r) • (-γ) - (r - 1) •
+            rationalSingularCupProduct (TopCat.of (ComplexPoints toSpecX)) 2 2 0 0)
+          (rationalSingularCupProduct (TopCat.of (ComplexPoints toSpecX)) 2 2
+            e.hyperplaneClass e.hyperplaneClass) = 0) ∧
+      ((∀ u v : ℂ, MvPolynomial.eval (nodalSurfaceMap u v) g = 0) →
+        ∀ j : Fin 4, MvPolynomial.eval 0 (MvPolynomial.pderiv j g) = 0) ∧
+      (NoFourfoldPrimitivePhantomHodgeClasses toSpecX →
+        SatisfiesClayHodgeConjecture 4 toSpecX) ∧
+      (SatisfiesClayHodgeConjecture 4 toSpecX ↔
+        ∀ δ : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecX)) 4,
+          δ ∈ smoothProjective_rationalPrimitiveSubspace (d := 4) e (le_rfl : 4 ≤ 4) →
+          δ ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := 4)
+            (toSpecC := toSpecX) 2).hodgeClasses →
+          (∀ (η : X) (hη : Order.coheight η = ((2 : ℕ) : ℕ∞)),
+            smoothProjective_poincareFunctional (d := 4) (toSpecC := toSpecX) (by omega : 2 ≤ 4)
+              (irreducibleCycleClass (d := 4) (p := 2) (toSpecC := toSpecX) η hη) δ = 0) →
+          δ = 0) ∧
+      (NormalFunctionSingularityDetection.{0} → ClayMillenniumHodgeConjecture.{0}) ∧
+      ((∃ k : ℚ, smoothProjective_gysinPushforward (d₁ := 3) (d₂ := 4) f hi
+          (Nat.zero_le _) (by omega : 2 ≤ 8) (by omega)
+          (rationalSingularCupUnit (TopCat.of (ComplexPoints toSpecY))) =
+          k • e.hyperplaneClass) →
+        Subsingleton (GlobalQFactorialDefect f hi) →
+        smoothProjective_pullback (d₁ := 3) (d₂ := 4) f hi 4 γ = 0) ∧
+      (fourfoldH40 6 = 1 ∧ fourfoldH31 6 = 426 ∧ fourfoldH22Prim 6 = 1751 ∧
+        fourfoldModuliDim 6 = 426 ∧ fourfoldH31 6 = fourfoldModuliDim 6) ∧
+      (IsShiodaHodgeTuple 6 fermatSexticSporadicTuple ∧
+        ¬ IsDecomposableShiodaTuple 6 fermatSexticSporadicTuple) :=
+  ⟨fun hd3 ↦ dimLeThree_topologicalHodgeK_lifts_to_algebraic d toSpec₀ hd3 B,
+   fourfold_bogomolovDiscriminant_primitive_eq_zero e r hγ_prim,
+   nodalSurfaceMap_vanishingPoly_grad_zero g,
+   satisfiesClayHodgeConjecture_fourfold_of_no_primitive_phantom toSpecX,
+   satisfiesClayHodgeConjecture_fourfold_iff_no_surface_ortho_primitive toSpecX e,
+   clayMillennium_of_normalFunctionSingularityDetection.{0},
+   fun ⟨k, hk⟩ hsub ↦
+     primitive_pullback_eq_zero_of_subsingleton_qFactorialDefect e f hi k hk hsub hγ_prim hγ_hdg,
+   calabiYau_sextic_isolation_threshold.2.2.2,
+   fermatSextic_sporadic_shioda_witness⟩
+
 end HodgeConjecture.Tests

@@ -74,6 +74,11 @@ public import HodgeConjecture.Cohomology.KodairaHormanderGlobalSection
 public import HodgeConjecture.Cohomology.ChowHypersurfaceLefschetzOneOne
 public import HodgeConjecture.Cohomology.BertiniAndLowDimHodge
 
+-- 5c. Faz 26C — Cebirsel Chern Karakteri, ℚ-Faktöriyellik Kusuru & Normal Fonksiyon Köprüsü
+public import HodgeConjecture.Research.AlgebraicChernCharacterEquiv
+public import HodgeConjecture.Research.QFactorialDefectAndHypersurfaceBlindness
+public import HodgeConjecture.Research.NormalFunctionSingularityBridge
+
 -- 6. Kol 1 (Pozitif/Motivik), Kol 2 (Engeller) ve Kol 3 (Hodge Halkası & Keşif Motoru)
 public import HodgeConjecture.Research.KnownCases
 public import HodgeConjecture.Research.Obstructions
