@@ -30,8 +30,8 @@ def ClayMillenniumHodgeConjecture : Prop :=
 ```
 
 > **Sıfır Serbest Alan & Sıfır Paketli Sarmalayıcı Garantisi:** Proje içinde herhangi bir serbest
-> alanlı paket yapısı veya eski sarmalayıcı modül bulunmamaktadır; tüm kütüphane (`97` dosya,
-> `190.243` satır) doğrudan `SmoothOfRelativeDimension d toSpecC` ve
+> alanlı paket yapısı veya eski sarmalayıcı modül bulunmamaktadır; tüm kütüphane (`103` dosya,
+> `199.073` satır) doğrudan `SmoothOfRelativeDimension d toSpecC` ve
 > `IsProjectiveOverSpecC toSpecC` üzerinde tanımlı kanonik nesnelerle çalışır.
 
 ## 2. Kanonik `def` Gövdeleri (`hodgePiece`, `cycleClassMap`, `traceTop`, `lefschetzStep`, Hard Lefschetz & Gysin)
@@ -203,28 +203,47 @@ def smoothProjective_canonicalTraceTop
   - `HodgeConjecture/Research/NormalFunctionSingularityBridge.lean` (1.281 satır · 16 teorem):
     `bertini_pullback_zero_implies_primitive`, `satisfiesClayHodgeConjecture_fourfold_of_no_primitive_phantom`, `noFourfoldPrimitivePhantom_iff_surface_or_defectiveThreefold_of_finrank_H2_eq_one`, `satisfiesClayHodgeConjecture_fourfold_iff_no_surface_ortho_primitive`, `clayMillennium_of_normalFunctionSingularityDetection`, `calabiYau_sextic_isolation_threshold`, `fermatSextic_sporadic_shioda_witness`
 
+### 2.7 Faz 27A–27D (Milestone 3A + 3B) — Genel Çözüm Otoyolu: Çift-Boyutlu Orta-Eşboyut Ana Denkliği, Segre/Fubini Yazışma Hesabı, Köşegen/İzdüşüm Teoremi, $H^{d,0}$ Duvarı & 6-Katlı Calabi–Yau Eşiği
+
+- **Faz 27A (1 modül · 1.276 satır · 21 teorem/lemma)**:
+  - `HodgeConjecture/Cohomology/PrimitiveIndexAndBertiniReduction.lean`:
+    `primitive_hodgeClasses_poincareSelfPairing_pos`, `fourfold_primitive_selfIntersection_pos`, `primitive_hodgeClasses_eq_zero_iff_selfPairing`, `primitiveMiddleHodge_isCompl_ortho`, `bertini_pullback_injective_of_lt_dim`, `bertini_lefschetzStep_mem_algebraicClasses`, `satisfiesClayHodgeConjectureAt_upperHalf_of_evenMiddle`, `satisfiesClayHodgeConjectureAt_of_gt_half_dim_of_evenMiddle`, `surfaceClasses_allDims_of_fourfold_hodge`, `fivefold_codimThree_of_fourfold_hodge`, `sixfold_codimFour_of_fourfold_hodge`, `clayMillennium_of_lowerHalf_normalFunctionSingularityDetection`
+- **Faz 27B (3 modül · 4.552 satır · 88 teorem/lemma)**:
+  - `HodgeConjecture/Cohomology/ProjectiveProductSegre.lean` (1.398 satır · 35 teorem):
+    `instSmoothOfRelativeDimension_fiberProd`, `instIsClosedImmersion_fiberProdDiag`, `instIsClosedImmersion_segreHom`, `instIsProjectiveOverSpecC_fiberProd`
+  - `HodgeConjecture/Cohomology/ProductFubiniTrace.lean` (1.938 satır · 27 teorem):
+    `complexPointsFiberProdHomeo_contDiffOn`, `altWedge_prod_stdRealBasis`, `manifoldIntegral_prod_wedge`, `smoothProjective_traceTop_prod_cup`, `smoothProjective_prodFst_gysinPushforward_cup_snd`, `smoothProjective_prodSnd_gysinPushforward_fst_cup`, `rationalSingularCupUnit_mem_canonicalAlgebraicClasses`, `projSpace_exists_unitTrace_algebraicPointClass`
+  - `HodgeConjecture/Cohomology/CorrespondenceCalculus.lean` (1.216 satır · 26 teorem):
+    `satisfiesClayHodgeConjectureAt_of_le_half_dim_of_evenMiddle`, **`clayMillennium_iff_evenDim_middleCodim`** (`ClayMillenniumHodgeConjecture ↔ EvenDimMiddleHodgeConjecture`), `codimTwo_allDims_of_evenMiddle`, `smoothProjective_pullback_comp`, `smoothProjective_gysinPushforward_comp`, `diagonalClass_mem_canonicalAlgebraicClasses`, **`diagonalClass_correspondenceAction_eq_id`**, `correspondenceAction_mem_hodgeClasses`, **`externalProdClass_correspondenceAction`**, `leftGysinCorr_action_eq_zero_of_pullback_eq_zero`, `rightGysinCorr_action_ortho_of_pullback_eq_zero`, `leftGysinCorr_baseChange_action_eq_zero`, `rightGysinCorr_baseChange_pairing_eq_zero`
+- **Faz 27C (1 modül · 1.428 satır · 30 teorem/lemma)**:
+  - `HodgeConjecture/Research/CohomologicalDiagonalHodgeTheorem.lean`:
+    `no_primitive_phantom_of_cohomologicalDiagonalDecomposition`, **`satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposition`**, `primitiveMiddleHodgeOrthoBasisData`, `canonicalPrimitiveHodgeProjector_mem_hodgeClasses`, `canonicalPrimitiveHodgeProjector_action_of_mem`, `canonicalPrimitiveHodgeProjector_action_of_ortho`, `canonicalPrimitiveHodgeProjector_idempotent`, `rightGysinCorr_externalProd_action_eq`, **`hasRightConiveauOneHodgeProjector_iff_no_fourfold_primitive_phantom`**, **`satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector`**, `smoothProjective_hodgePiece_eq_bot_of_gt_dim`, `topHolomorphic_middlePairing_conj_ne_zero`, **`not_cohomologicalDiagonalDecomposition_of_topHolomorphicForm_ne_bot`**, **`fermatQuartic_not_cohomologicalDiagonalDecomposition`**, **`canonicalPrimitiveHodgeProjector_baseChange_kills_topHolomorphic`**
+- **Faz 27D (1 modül · 1.303 satır · 16 teorem/lemma + Wave-3 Python Rüzgar Tüneli `scripts/wind_tunnel_wave3.py`)**:
+  - `HodgeConjecture/Research/HigherDimDefectAndLefschetzPencilFrontier.lean`:
+    `contractedMiddleCycle_gysinPushforward_eq_zero`, `evenDim_primitive_pullback_ortho_qFactorialTrivial`, **`evenDim_primitive_blind_of_subsingleton_defect`**, **`evenDim_primitive_detection_forces_nontrivial_defect`**, `evenDim_defect_capture_dichotomy`, `noEvenDimPrimitivePhantom_iff_lower_or_defective_of_finrank_H2_eq_one`, `evenDim_middle_of_no_primitive_phantom_of_lower_codim`, `evenDim_middle_of_cohomologicalDiagonalDecomposition_of_lower_codim`, **`calabiYau_sixfold_octic_isolation_threshold`**, **`fermatSextic_shiodaAoki_threePlusThree_splitting`**
+
 ## 3. Aksiyom ve Yasaklı Kelime Denetimi
 
-### 3.1 `scripts/audit_sorries.ps1` (97 Kayıtlı Lean Dosyası · 190.243 Satır · 3.324 Teorem/Lemma)
+### 3.1 `scripts/audit_sorries.ps1` (103 Kayıtlı Lean Dosyası · 199.073 Satır · 3.479 Teorem/Lemma)
 
 ```text
 $ .\scripts\audit_sorries.ps1
 === Auditing Lean files for sorry / admit / custom axiom / opaque ===
-Total Lean source files scanned: 97
+Total Lean source files scanned: 103
 Custom axioms found: 0
 Opaque declarations found: 0
 Sorries/admits found: 0
 ```
 
-### 3.2 `.\scripts\check.ps1` ve `#print axioms` Çekirdek Doğrulaması (868 Bildirim)
+### 3.2 `.\scripts\check.ps1` ve `#print axioms` Çekirdek Doğrulaması (937 Bildirim: 933 Aksiyom Raporu + 4 Sıfır-Aksiyom `decide`)
 
 ```text
 $ .\scripts\check.ps1
-Build completed successfully (8725 jobs).
-Verified theorem axiom reports: 864
-(plus 4 pure zero-axiom `decide` checks = 868 total `#print axioms` in Tests/AxiomCheck.lean; 0 warnings)
+Build completed successfully (8737 jobs library / 8746 jobs with Tests).
+Verified theorem axiom reports: 933
+(931 standard [propext, Classical.choice, Quot.sound] + 2 [propext, Classical.choice] + 4 pure zero-axiom `decide` = 937 total `#print axioms` in Tests/AxiomCheck.lean; 0 warnings)
 === ALL TESTS & KERNEL CHECKS PASSED ===
-Log saved to: D:\Milenyum Projeleri\HodgeConjecture\logs\runs\test_20261130_013709.log
+Log saved to: D:\Milenyum Projeleri\HodgeConjecture\logs\runs\test_20261130_094627.log
 ```
 
 Ana sıfır-serbest-alanlı, Faz 25 ve Faz 26A/26B/26C çekirdek `#print axioms` çıktılarından örnekler:
@@ -282,6 +301,25 @@ Ana sıfır-serbest-alanlı, Faz 25 ve Faz 26A/26B/26C çekirdek `#print axioms`
 'HodgeConjecture.Research.clayMillennium_of_normalFunctionSingularityDetection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Research.calabiYau_sextic_isolation_threshold' depends on axioms: [propext, Classical.choice]
 'HodgeConjecture.Research.fermatSextic_sporadic_shioda_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.primitive_hodgeClasses_poincareSelfPairing_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.surfaceClasses_allDims_of_fourfold_hodge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.instIsProjectiveOverSpecC_fiberProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.smoothProjective_traceTop_prod_cup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.clayMillennium_iff_evenDim_middleCodim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.diagonalClass_correspondenceAction_eq_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Cohomology.externalProdClass_correspondenceAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.hasRightConiveauOneHodgeProjector_iff_no_fourfold_primitive_phantom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.not_cohomologicalDiagonalDecomposition_of_topHolomorphicForm_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.fermatQuartic_not_cohomologicalDiagonalDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.canonicalPrimitiveHodgeProjector_baseChange_kills_topHolomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.evenDim_primitive_blind_of_subsingleton_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.evenDim_primitive_detection_forces_nontrivial_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.noEvenDimPrimitivePhantom_iff_lower_or_defective_of_finrank_H2_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.evenDim_middle_of_no_primitive_phantom_of_lower_codim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Research.calabiYau_sixfold_octic_isolation_threshold' depends on axioms: [propext, Classical.choice]
+'HodgeConjecture.Research.fermatSextic_shiodaAoki_threePlusThree_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ### 3.3 `.lake/packages/mathlib/` Git Hash & Status

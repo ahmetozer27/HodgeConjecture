@@ -1387,4 +1387,72 @@ example {X Y : AlgebraicGeometry.Scheme.{0}} {d₁ d₂ m : ℕ}
    diagonalClass_correspondenceAction_eq_id (d := 2 * m) (by omega) u,
    externalProdClass_correspondenceAction u v w⟩
 
+-- === TEST 36B: Faz 27C & 27D — Köşegen/İzdüşüm Teoremi, H^{d,0} Duvarı & 6-Katlı Eşik ===
+
+open CategoryTheory in
+/-- Faz 27C & 27D (Kilometre Taşı 3B — Genel Çözüm Otoyolu Araştırma Teoremleri):
+(1) Kohomolojik köşegen ayrışımına sahip her indirgenemez 4-katlıda koşulsuz tam Clay Hodge
+    Varsayımı (`satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposition`),
+(2) Kanonik ilkel Hodge izdüşümcüsü `Π_{Hdg^2_prim}(e)` için Künneth-bağımsız tam 4-katlı
+    denkliği (`HasRightConiveauOneHodgeProjector ↔ NoFourfoldPrimitivePhantomHodgeClasses`) ve
+    koşulsuz tam Clay Hodge çıkarımı,
+(3) Koşulsuz `H^{d,0} ≠ ⊥` engeli + Fermat kuartik K3 tanığı ve `Π_{Hdg^m_prim}`'in `H^{2m,0}`
+    duvarını özdeş olarak sıfırlayarak aşması,
+(4) Tüm çift boyutlarda (`m ≥ 2`) koşulsuz `GlobalQFactorialDefectAt m` körlüğü,
+(5) Calabi–Yau 6-katlı `D = 8` katılık eşiği (`h^{6,0} = 1, h^{5,1} = dim ℳ_8 = 6371,
+    h^{3,3}_prim = 398567`) ve Fermat `X_6` sporadik 3+3 Shioda–Aoki ayrışımı! -/
+example {X : AlgebraicGeometry.Scheme.{0}} (toSpecX : X ⟶ SpecComplex.{0})
+    [AlgebraicGeometry.SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
+    [IrreducibleSpace X] (eX : ProjectiveEmbedding toSpecX)
+    {Y Z : AlgebraicGeometry.Scheme.{0}} {m : ℕ} (hm : 2 ≤ m)
+    (toSpecY : Y ⟶ SpecComplex.{0}) (toSpecZ : Z ⟶ SpecComplex.{0})
+    [AlgebraicGeometry.SmoothOfRelativeDimension (2 * m - 1) toSpecY]
+    [AlgebraicGeometry.SmoothOfRelativeDimension (2 * m) toSpecZ]
+    [IsProjectiveOverSpecC toSpecY] [IsProjectiveOverSpecC toSpecZ]
+    (eZ : ProjectiveEmbedding toSpecZ) (f : Y ⟶ Z) (hi : f ≫ toSpecZ = toSpecY)
+    {γ : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecZ)) (2 * m)}
+    (hγ_prim : γ ∈ smoothProjective_rationalPrimitiveSubspace (d := 2 * m) eZ
+      (le_rfl : 2 * m ≤ 2 * m))
+    (hγ_hdg : γ ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := 2 * m)
+      (toSpecC := toSpecZ) m).hodgeClasses)
+    {xTop : Complexification (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecZ))
+      (2 * m))}
+    (hxTop : xTop ∈ (smoothProjective_canonicalPureHodgeStructure (d := 2 * m)
+      (toSpecC := toSpecZ) (2 * m)).hodgePiece ((2 * m : ℕ) : ℤ)) :
+    (HasCohomologicalDiagonalDecomposition (d := 4) toSpecX →
+        SatisfiesClayHodgeConjecture 4 toSpecX) ∧
+      (HasRightConiveauOneHodgeProjector (m := 2) eX ↔
+        NoFourfoldPrimitivePhantomHodgeClasses toSpecX) ∧
+      (HasRightConiveauOneHodgeProjector (m := 2) eX →
+        SatisfiesClayHodgeConjecture 4 toSpecX) ∧
+      (¬ HasCohomologicalDiagonalDecomposition (d := 2) fermatQuarticToSpecC.{0}) ∧
+      (LinearMap.baseChange ℂ
+        (correspondenceAction (d := 2 * m) (toSpecX := toSpecZ) (by omega : 2 * m ≤ 2 * (2 * m))
+          (canonicalPrimitiveHodgeProjector (m := m) eZ)) xTop = 0) ∧
+      ((∃ k : ℚ, smoothProjective_gysinPushforward (d₁ := 2 * m - 1) (d₂ := 2 * m) f hi
+          (Nat.zero_le _) (by omega : 2 ≤ 2 * (2 * m)) (by omega)
+          (rationalSingularCupUnit (TopCat.of (ComplexPoints toSpecY))) =
+          k • eZ.hyperplaneClass) →
+        Subsingleton (GlobalQFactorialDefectAt m f hi) →
+        smoothProjective_pullback (d₁ := 2 * m - 1) (d₂ := 2 * m) f hi (2 * m) γ = 0) ∧
+      (sixfoldH60 8 = 1 ∧ sixfoldH51 8 = 6371 ∧ sixfoldH33Prim 8 = 398567 ∧
+        sixfoldModuliDim 8 = 6371 ∧ sixfoldH51 8 = sixfoldModuliDim 8) ∧
+      (let α := fermatSexticSporadicTuple
+       let blockA : Finset (Fin 6) := {0, 1, 3}
+       let blockB : Finset (Fin 6) := {2, 4, 5}
+       Disjoint blockA blockB ∧ blockA ∪ blockB = Finset.univ ∧
+         blockA.card = 3 ∧ blockB.card = 3 ∧
+         ∀ t : ℕ, 1 ≤ t → t < 6 → Nat.Coprime t 6 →
+           ((∑ i ∈ blockA, (t * α i) % 6) % 6 = 0 ∧
+            (∑ i ∈ blockB, (t * α i) % 6) % 6 = 0)) :=
+  ⟨satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposition toSpecX,
+   hasRightConiveauOneHodgeProjector_iff_no_fourfold_primitive_phantom toSpecX eX,
+   satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector toSpecX eX,
+   fermatQuartic_not_cohomologicalDiagonalDecomposition.{0},
+   canonicalPrimitiveHodgeProjector_baseChange_kills_topHolomorphic (by omega) eZ hxTop,
+   fun ⟨k, hk⟩ hsub ↦
+     evenDim_primitive_blind_of_subsingleton_defect hm eZ f hi k hk hsub hγ_prim hγ_hdg,
+   calabiYau_sixfold_octic_isolation_threshold.2.2.2.2.2,
+   fermatSextic_shiodaAoki_threePlusThree_splitting⟩
+
 end HodgeConjecture.Tests

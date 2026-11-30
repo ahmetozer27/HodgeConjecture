@@ -435,7 +435,7 @@ private lemma fourfold_phantom_eq_zero_of_no_primitive_phantom {X : Scheme.{u}}
     bertini_pullback_zero_implies_primitive (d' := 3) (by omega) e i_b rfl hi_b_fund hγ_pb_b
   exact hNoPrim e γ hγ_prim hγ_hdg hγ_all
 
-private lemma fourfold_hodge_mem_gysinSpan_of_no_primitive_phantom {X : Scheme.{u}}
+theorem fourfold_hodge_mem_gysinSpan_of_no_primitive_phantom {X : Scheme.{u}}
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension 4 toSpecX]
     [IsProjectiveOverSpecC toSpecX] [IrreducibleSpace X]
     (hNoPrim : NoFourfoldPrimitivePhantomHodgeClasses toSpecX)

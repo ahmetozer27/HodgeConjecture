@@ -79,11 +79,13 @@ public import HodgeConjecture.Research.AlgebraicChernCharacterEquiv
 public import HodgeConjecture.Research.QFactorialDefectAndHypersurfaceBlindness
 public import HodgeConjecture.Research.NormalFunctionSingularityBridge
 
--- 5d. Faz 27A & Faz 27B — İlkel İndeks, Segre Çarpım, Fubini İzi & Yazışma Hesabı
+-- 5d. Faz 27A–27D — İlkel İndeks, Segre/Fubini, Yazışma, Köşegen/İzdüşüm & Yüksek Boyut Kusuru
 public import HodgeConjecture.Cohomology.PrimitiveIndexAndBertiniReduction
 public import HodgeConjecture.Cohomology.ProjectiveProductSegre
 public import HodgeConjecture.Cohomology.ProductFubiniTrace
 public import HodgeConjecture.Cohomology.CorrespondenceCalculus
+public import HodgeConjecture.Research.CohomologicalDiagonalHodgeTheorem
+public import HodgeConjecture.Research.HigherDimDefectAndLefschetzPencilFrontier
 
 -- 6. Kol 1 (Pozitif/Motivik), Kol 2 (Engeller) ve Kol 3 (Hodge Halkası & Keşif Motoru)
 public import HodgeConjecture.Research.KnownCases
