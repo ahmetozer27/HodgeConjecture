@@ -1334,4 +1334,57 @@ example {Y X : AlgebraicGeometry.Scheme.{0}} (d : ℕ)
    calabiYau_sextic_isolation_threshold.2.2.2,
    fermatSextic_sporadic_shioda_witness⟩
 
+-- === TEST 36A: Faz 27A & 27B — İlkel İndeks, Segre, Fubini İzi & Çift Boyutlu Ana Denklik ===
+
+open CategoryTheory in
+/-- Faz 27A & 27B (Kilometre Taşı 3A — Genel Çözüm Otoyolu Altyapısı):
+(1) `2m`-katlılarda ilkel orta Hodge sınıflarında pozitif kesin kendi-kesişimi
+    (`0 < (-1)^m ⟨γ, γ⟩_X`) ve 4-katlılarda kesin pozitiflik (`0 < ⟨γ, γ⟩_X`),
+(2) 4-katlı Hodge → tüm `d ≥ 4` boyutlarında cebirsel yüzey sınıfları (`p = d - 2`),
+(3) Otomatik projektif çarpım (`IsProjectiveOverSpecC` via şema-kuramsal Segre gömülmesi) ve
+    evrensel Fubini çarpım izi (`Tr_{X × Y}(π₁^* α ⌣ π₂^* β) = Tr_X(α) * Tr_Y(β)`),
+(4) **TAM GENEL CLAY MİLENYUM DENKLİĞİ**:
+    `ClayMillenniumHodgeConjecture ↔ EvenDimMiddleHodgeConjecture` (tüm boyutlar ve tüm
+    eşboyutlar ↔ yalnızca `2m ≥ 4` çift boyutlu orta eşboyut `p = m`),
+(5) Kanonik köşegen yazışma özdeşliği (`[Δ_X]_* = id`) ve Künneth-bağımsız 1-ranklı dış çarpım
+    eylemi (`(u ⊠ v)_*(α) = ⟨α, u⟩_X • v`)! -/
+example {X Y : AlgebraicGeometry.Scheme.{0}} {d₁ d₂ m : ℕ}
+    (toSpecX : X ⟶ SpecComplex.{0}) (toSpecY : Y ⟶ SpecComplex.{0})
+    [AlgebraicGeometry.SmoothOfRelativeDimension d₁ toSpecX] [IsProjectiveOverSpecC toSpecX]
+    [AlgebraicGeometry.SmoothOfRelativeDimension d₂ toSpecY] [IsProjectiveOverSpecC toSpecY]
+    {Z : AlgebraicGeometry.Scheme.{0}} (toSpecZ : Z ⟶ SpecComplex.{0})
+    [AlgebraicGeometry.SmoothOfRelativeDimension (2 * m) toSpecZ] [IsProjectiveOverSpecC toSpecZ]
+    (eZ : ProjectiveEmbedding toSpecZ)
+    (αX : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecX)) (2 * d₁))
+    (βY : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecY)) (2 * d₂))
+    (u v w : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecZ)) (2 * m)) :
+    (ClayMillenniumHodgeConjecture.{0} ↔ EvenDimMiddleHodgeConjecture.{0}) ∧
+      (∀ γ : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecZ)) (2 * m),
+        γ ∈ smoothProjective_rationalPrimitiveSubspace (d := 2 * m) eZ (le_rfl : 2 * m ≤ 2 * m) →
+        γ ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := 2 * m)
+          (toSpecC := toSpecZ) m).hodgeClasses →
+        γ ≠ 0 → 0 < (-1 : ℚ) ^ m * smoothProjective_middlePairing (m := m) (toSpecX := toSpecZ)
+          γ γ) ∧
+      (smoothProjective_canonicalTraceTop (d := d₁ + d₂)
+          (toSpecC := fiberProdToSpecC toSpecX toSpecY)
+          (cohomCast (by omega : 2 * d₁ + 2 * d₂ = 2 * (d₁ + d₂))
+            (rationalSingularCupProduct
+              (TopCat.of (ComplexPoints (fiberProdToSpecC toSpecX toSpecY))) (2 * d₁) (2 * d₂)
+              (smoothProjective_pullback (d₁ := d₁ + d₂) (d₂ := d₁)
+                (fiberProdFst toSpecX toSpecY) (fiberProdFst_comm toSpecX toSpecY) (2 * d₁) αX)
+              (smoothProjective_pullback (d₁ := d₁ + d₂) (d₂ := d₂)
+                (fiberProdSnd toSpecX toSpecY) (fiberProdSnd_comm toSpecX toSpecY) (2 * d₂) βY))) =
+        smoothProjective_canonicalTraceTop (d := d₁) (toSpecC := toSpecX) αX *
+          smoothProjective_canonicalTraceTop (d := d₂) (toSpecC := toSpecY) βY) ∧
+      (correspondenceAction (d := 2 * m) (toSpecX := toSpecZ) (by omega : 2 * m ≤ 2 * (2 * m))
+        (diagonalClass toSpecZ) u = u) ∧
+      (correspondenceAction (d := 2 * m) (toSpecX := toSpecZ) (by omega : 2 * m ≤ 2 * (2 * m))
+        (externalProdClass toSpecZ u v) w =
+        smoothProjective_middlePairing (m := m) (toSpecX := toSpecZ) w u • v) :=
+  ⟨clayMillennium_iff_evenDim_middleCodim.{0},
+   fun _ hprim hhdg hne ↦ primitive_hodgeClasses_poincareSelfPairing_pos eZ hprim hhdg hne,
+   smoothProjective_traceTop_prod_cup αX βY,
+   diagonalClass_correspondenceAction_eq_id (d := 2 * m) (by omega) u,
+   externalProdClass_correspondenceAction u v w⟩
+
 end HodgeConjecture.Tests
