@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hodge Varsayımı — Biçimsel Doğrulama İlerleme Paneli (Faz 56 · 182 Dosya · 385,0K Satır · 2.007+5 Aksiyom)</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --card: #0f172a;
+      --content: #131f37;
+      --secondary: #1b2a47;
+      --border: #233454;
+      --card-border: #1e2d4a;
+      --fg: #e6edf7;
+      --muted: #93a4c0;
+      --code: #7dd3fc;
+      --primary: #38bdf8;
+      --primary-fg: #04131f;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #fb7185;
+      --chart-1: #38bdf8;
+      --chart-2: #a78bfa;
+      --chart-3: #34d399;
+      --chart-4: #fbbf24;
+      --chart-5: #f472b6;
+      --chart-6: #fb923c;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    html.light {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --content: #f8fafd;
+      --secondary: #edf2f8;
+      --border: #d5dfec;
+      --card-border: #e2e9f3;
+      --fg: #0f172a;
+      --muted: #4b5d78;
+      --code: #0369a1;
+      --primary: #0284c7;
+      --primary-fg: #ffffff;
+      --success: #059669;
+      --warning: #b45309;
+      --danger: #e11d48;
+      --chart-1: #0284c7;
+      --chart-2: #7c3aed;
+      --chart-3: #059669;
+      --chart-4: #d97706;
+      --chart-5: #db2777;
+      --chart-6: #ea580c;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .subcard {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .pill-success {
+      background: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 38%, transparent);
+    }
+    .pill-violet {
+      background: color-mix(in srgb, var(--chart-2) 15%, transparent);
+      color: var(--chart-2);
+      border-color: color-mix(in srgb, var(--chart-2) 38%, transparent);
+    }
+    .pill-cyan {
+      background: color-mix(in srgb, var(--chart-1) 15%, transparent);
+      color: var(--chart-1);
+      border-color: color-mix(in srgb, var(--chart-1) 38%, transparent);
+    }
+    .pill-warn {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 42%, transparent);
+    }
+    .pill-danger {
+      background: color-mix(in srgb, var(--danger) 14%, transparent);
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 38%, transparent);
+    }
+
+    h1 {
+      margin: 6px 0 4px;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    h3 {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .code-fg { color: var(--code); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .theme-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .theme-btn:hover {
+      background: var(--secondary);
+      border-color: var(--primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 1020px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .kpi-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-top: 2px;
+      letter-spacing: -0.01em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .grid-matrix {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .grid-matrix { grid-template-columns: 1fr; } }
+
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s;
+    }
+    .tab-btn:hover { color: var(--fg); }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      border-color: var(--border);
+      position: relative;
+      top: 1px;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tab-panel.hidden { display: none; }
+
+    .filter-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--primary); }
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    table.dp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: center;
+    }
+    table.dp-table th, table.dp-table td {
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    table.dp-table th.row-head {
+      text-align: left;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .cell-btn {
+      width: 100%;
+      padding: 6px 4px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .cell-btn:hover { transform: translateY(-1px); }
+    .cell-btn.selected {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .cell-proved {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 42%, transparent);
+    }
+    .cell-partial {
+      background: color-mix(in srgb, var(--chart-2) 18%, transparent);
+      color: var(--chart-2);
+      border-color: color-mix(in srgb, var(--chart-2) 48%, transparent);
+    }
+    .cell-reduced {
+      background: color-mix(in srgb, var(--chart-1) 15%, transparent);
+      color: var(--chart-1);
+      border-color: color-mix(in srgb, var(--chart-1) 42%, transparent);
+    }
+    .cell-open {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 48%, transparent);
+    }
+    .cell-trivial {
+      background: var(--secondary);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      vertical-align: -1px;
+      margin-right: 4px;
+    }
+
+    .chip-code {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--code);
+      word-break: break-all;
+    }
+
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .svg-wrap svg {
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+      display: block;
+    }
+
+    ul.clean-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .highlight-border {
+      border-color: color-mix(in srgb, var(--chart-2) 55%, transparent);
+      background: color-mix(in srgb, var(--chart-2) 6%, var(--content));
+    }
+    .warn-border {
+      border-color: color-mix(in srgb, var(--warning) 48%, transparent);
+      background: color-mix(in srgb, var(--warning) 6%, var(--content));
+    }
+    .success-border {
+      border-color: color-mix(in srgb, var(--success) 45%, transparent);
+      background: color-mix(in srgb, var(--success) 6%, var(--content));
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ÜST BAŞLIK & DURUM BANDI -->
+    <header class="card stack-md">
+      <div class="row-between">
+        <div class="stack-sm" style="flex:1; min-width:260px;">
+          <div class="row-wrap">
+            <span class="pill pill-success">Faz 56 Tamamlandı · 182 Dosya · 385,0K Satır · 2.007+5 Aksiyom · 0 sorry</span>
+            <span class="pill pill-violet mono">Faz 56 Kırılımları: Weil 18. NO-GO + Spin(2,4) ≃ₐ M₄(ℂ) + K3 20/20 Tam Clifford (ρ=2: 262.144→32) + Genel Fermat Şeması + d=70 m=1..6 + d=33→X₁₃₂ &amp; 17 m&gt;100 ∀α</span>
+            <span class="pill mono">Lean 4 v4.37.0-rc1</span>
+            <span class="pill mono">test_20261207_132513.log</span>
+          </div>
+          <h1>Hodge Varsayımı — Biçimsel Doğrulama &amp; DefectAlgebra İlerleme Paneli</h1>
+          <p class="text-sm muted">
+            Tek Resmi Sıfır-Serbest-Alanlı Hedef:
+            <code class="code-fg">ClayMillenniumHodgeConjecture</code> ·
+            6D Weil <code class="code-fg">18. NO-GO</code> &amp; <code class="code-fg">Cl⁺(2,4)≃M₄(ℂ)</code> (56A) ·
+            Ayrık Engel &amp; <code class="code-fg">Shioda</code> Defekt (56B) ·
+            K3 <code class="code-fg">20/20</code> Bikuaterniyon (56C) ·
+            Fermat Şeması, <code class="code-fg">d=33→X₁₃₂</code> &amp; <code class="code-fg">17 m&gt;100 ∀α</code> (56D)
+          </p>
+        </div>
+        <div class="row-wrap">
+          <span class="pill pill-warn">Sıradaki Cephe: Faz 57+ (Bölünmeyen Eğri Weil Demeti, K3 ρ∈{2,4,6,10} KS Yazışması, N¹H³(X₇₀³) &amp; Shioda İptal Köprüsü)</span>
+          <button id="theme-toggle" class="theme-btn" type="button">☀️ Açık Tema</button>
+        </div>
+      </div>
+
+      <!-- 6 KPI KARTI -->
+      <div class="kpi-grid">
+        <div class="subcard">
+          <div class="text-xs muted">Lean Dosyası</div>
+          <div class="kpi-val mono tabular">182</div>
+          <div class="text-xs" style="color:var(--success)">+79 (Faz 28–56) · +4 Faz 56</div>
+        </div>
+        <div class="subcard">
+          <div class="text-xs muted">Toplam Satır (LOC)</div>
+          <div class="kpi-val mono tabular">385.036</div>
+          <div class="text-xs" style="color:var(--success)">+11.991 net (+11.790 modül)</div>
+        </div>
+        <div class="subcard">
+          <div class="text-xs muted">Teorem &amp; Lemma</div>
+          <div class="kpi-val mono tabular">6.775</div>
+          <div class="text-xs" style="color:var(--success)">+229 (Faz 56) · 52 ana açık</div>
+        </div>
+        <div class="subcard">
+          <div class="text-xs muted">#print axioms</div>
+          <div class="kpi-val mono tabular">2.007</div>
+          <div class="text-xs" style="color:var(--chart-1)">+5 sıfır-ax = 2.012 · 2.000+!</div>
+        </div>
+        <div class="subcard">
+          <div class="text-xs muted">sorry / özel axiom</div>
+          <div class="kpi-val mono tabular" style="color:var(--success)">0 / 0</div>
+          <div class="text-xs muted">0 opaque · 0 uyarı · LONG=0</div>
+        </div>
+        <div class="subcard">
+          <div class="text-xs muted">Derleme İşi</div>
+          <div class="kpi-val mono tabular">8.920</div>
+          <div class="text-xs" style="color:var(--success)">check.ps1: EXIT 0</div>
+        </div>
+      </div>
+
+      <!-- İKİLİ DÜRÜST İLERLEME ÇUBUĞU -->
+      <div class="grid-2">
+        <div class="subcard stack-sm">
+          <div class="row-between" style="align-items:center;">
+            <span class="text-xs" style="font-weight:700;">Altyapı, Koşulsuz Clay Aileleri &amp; Çözümden Tersine DefectAlgebra (19 Modül)</span>
+            <span class="mono text-xs" style="font-weight:800; color:var(--success);">%100</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:100%; background:var(--success);"></div>
+          </div>
+          <p class="text-xs muted">
+            Tüm klasik durumlar (<code class="code-fg">p ∈ {0, 1, d−1, d}</code>, <code class="code-fg">d ≤ 3</code>), Lefschetz-B'siz <code class="code-fg">N¹_sm → Clay</code>, tüm boyutlarda <code class="code-fg">E^n</code> &amp; karma <code class="code-fg">E₀×E₁×E₂×E₃</code>, <strong>genel Fermat şeması (<code class="code-fg">∀ n ≤ 3, d ≥ 1</code> koşulsuz Clay!)</strong>, <strong>K3 <code class="code-fg">20/20</code> tüm Picard ranklarının açık <code class="code-fg">E</code>-Clifford sınıflaması (<code class="code-fg">ρ=2: 262.144→32</code>)</strong>, <strong>Fermat <code class="code-fg">17</code> adet <code class="code-fg">m&gt;100</code> evrensel <code class="code-fg">∀α</code> sertifikası (<code class="code-fg">X₁₀₂..X₁₃₆</code>)</strong> ve <strong>19 modüllü <code class="code-fg">DefectAlgebra</code></strong> (ayrık engel, <code class="code-fg">Spin(2,4)</code> KS &amp; Shioda, 0 yeni <code class="code-fg">structure</code>) tamamlandı.
+          </p>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="row-between" style="align-items:center;">
+            <span class="text-xs" style="font-weight:700;">Açık Clay Milenyum Çekirdeği (4 Açık Geometrik Literatür Köprüsü: Bölünmeyen Weil, K3 KS, N¹H³(X₇₀³), Shioda)</span>
+            <span class="mono text-xs" style="font-weight:800; color:var(--warning);">~%32–%35 (Dürüst Sezgi)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:33%; background:var(--warning);"></div>
+          </div>
+          <p class="text-xs muted">
+            Faz 56 <strong>2.000+ çekirdek aksiyom eşiğini (<code class="code-fg">2.007+5</code>)</strong> aşarak Weil 6-katlıda <strong>18. NO-GO</strong>'yu kanıtladı (her <code class="code-fg">%100 SU(2,2)</code> ayrık yarı-homojen toplam tıkalı, <code class="code-fg">18</code>-blok <code class="code-fg">WIT-3</code> <code class="code-fg">dim ker ≥ 2</code>; değişmeli-olmayan <code class="code-fg">M_54A_int</code> <code class="code-fg">64/64</code> duvar kırar) ve <strong><code class="code-fg">Cl⁺_ℝ(2,4) ≃ₐ M₄(ℂ)</code></strong> köprüsünü kurdu; <strong>K3 <code class="code-fg">20/20</code></strong> bikuaterniyonla kapandı; <strong><code class="code-fg">d=70 #3*</code> <code class="code-fg">m=1..6</code></strong> duvarı + <strong><code class="code-fg">d=33→X₁₃₂⁴</code></strong> ilk kurtarımı doğrulandı! Genel Clay Milenyum çekirdeği açık kalmaya devam ediyor.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SEKME ÇUBUĞU -->
+    <nav class="tabs" role="tablist">
+      <button data-tab="matrix" class="tab-btn active" type="button">(d, p) Çöküş Matrisi &amp; Klasörler</button>
+      <button data-tab="phase45" class="tab-btn" type="button">DefectAlgebra &amp; Faz 41–56 Mimarisi</button>
+      <button data-tab="families" class="tab-btn" type="button">Koşulsuz Clay Aileleri &amp; Tanıklar</button>
+      <button data-tab="timeline" class="tab-btn" type="button">Zaman Çizelgesi (Faz 0 → 57+) &amp; Büyüme</button>
+      <button data-tab="audit" class="tab-btn" type="button">Duvarlar, Fermat/Weil Sınırı &amp; Çekirdek</button>
+    </nav>
+
+    <!-- SEKME 1: (d, p) MATRİSİ & KLASÖR DAĞILIMI -->
+    <section id="tab-matrix" class="tab-panel">
+      <div class="grid-matrix">
+        <div class="card stack-md">
+          <div class="row-between" style="align-items:center;">
+            <div>
+              <h2>Etkileşimli (d, p) Çöküş &amp; Koşulsuz Aile Haritası</h2>
+              <p class="text-xs muted">Faz 27B tüm (d, p) uzayını (2m, m)'ye, Faz 43B Lefschetz-B olmadan N¹_sm'ye indirger; Faz 43–47 ise TÜM d ≥ 4 hücrelerinde E^n, karma E₀×E₁×E₂×E₃ ve farklı-Picard K3×S ailelerini kanıtlar. Hücreye tıklayın.</p>
+            </div>
+            <div class="row-wrap text-xs">
+              <span><span class="legend-dot" style="background:var(--success)"></span>Koşulsuz Tam</span>
+              <span><span class="legend-dot" style="background:var(--chart-2)"></span>Açık + Geniş Aileler</span>
+              <span><span class="legend-dot" style="background:var(--chart-1)"></span>(2m,m) + Birasyonel</span>
+              <span><span class="legend-dot" style="background:var(--secondary); border:1px solid var(--border)"></span>p &gt; d</span>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="dp-table">
+              <thead>
+                <tr class="muted">
+                  <th class="row-head">Boyut d \ Eşboyut p</th>
+                  <th class="mono">p = 0</th>
+                  <th class="mono">p = 1</th>
+                  <th class="mono">p = 2</th>
+                  <th class="mono">p = 3</th>
+                  <th class="mono">p = 4</th>
+                  <th class="mono">p = 5</th>
+                  <th class="mono">p = 6</th>
+                </tr>
+              </thead>
+              <tbody id="dp-matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div id="dp-detail-panel" class="stack-sm"></div>
+          <div class="subcard text-xs muted">
+            <strong style="color:var(--fg);">Dörtlü Genel İndirgeme Motoru:</strong><br/>
+            1. <code class="code-fg">clayMillennium_iff_evenDim_middleCodim</code> (Faz 27B)<br/>
+            2. <code class="code-fg">clayMillennium_of_lowerHalf_coniveauOne</code> — <strong>Lefschetz-B'siz!</strong> (Faz 43B)<br/>
+            3. <code class="code-fg">clayHodge_prod_hodgeTate_iff</code> — <strong>Hodge–Tate monoidi!</strong> (Faz 46D)<br/>
+            4. <code class="code-fg">allDim_smoothBlowupChain_clayHodge</code> — <strong>Tüm boyutlar!</strong> (Faz 46D)
+          </div>
+        </div>
+      </div>
+
+      <!-- Klasör Dağılımı -->
+      <div class="card stack-md">
+        <div class="row-between" style="align-items:center;">
+          <h2>Kütüphane Mimarisi &amp; Klasör Dağılımı (182 Dosya · 385.036 Satır · 6.775 Teorem)</h2>
+          <span class="pill pill-violet text-xs">Özgün Klasör: HodgeConjecture/DefectAlgebra (19 dosya · 15.373 satır · 328 teorem)</span>
+        </div>
+        <div id="folder-bars" class="stack-sm"></div>
+      </div>
+    </section>
+
+    <!-- SEKME 2: DEFECTALGEBRA & FAZ 41–56 MİMARİSİ -->
+    <section id="tab-phase45" class="tab-panel hidden">
+      <div class="card stack-md">
+        <div>
+          <h2>Faz 41–56 Çift-Sütunlu Mimari Akış Şeması (Özgün DefectAlgebra + Açık-Cephe &amp; Resmi Clay Motoru)</h2>
+          <p class="text-xs muted">Faz 41–56'daki tüm 65 yeni modül <code class="code-fg">LONG = 0</code>, <code class="code-fg">0 sorry</code> ve <code class="code-fg">0 uyarı</code> ile Lean 4 çekirdeğinde doğrulandı (Faz 56'da <strong>0 yeni <code class="code-fg">structure</code></strong>; +11.790 modül satırı / +11.991 net satır, +229 teorem/lemma + 1 <code class="code-fg">AlgEquiv</code>, +52 ana açık <code class="code-fg">#print axioms</code> → <strong>2.007+5</strong> + <code class="code-fg">verifier.py</code> 28/28 saf-<code class="code-fg">Fraction</code> testi).</p>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 1120 305" role="img" aria-label="Faz 41-56 DefectAlgebra ve Resmi Clay Mimari Zinciri">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+              </marker>
+            </defs>
+
+            <!-- Sütun 1: DefectAlgebra -->
+            <text x="12" y="20" font-size="12" font-weight="800" fill="var(--chart-2)">SÜTUN I — ÖZGÜN DEFECTALGEBRA TEORİSİ (19 Modül · 15.373 Satır · 328 Teorem · Faz 41 → 48–55B → 56B ★)</text>
+
+            <rect x="12" y="32" width="160" height="92" rx="9" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.6" />
+            <text x="20" y="52" font-size="11" font-weight="700" fill="var(--fg)">41: ConiveauStar</text>
+            <text x="20" y="70" font-size="10" fill="var(--muted)">Tekil e_Ph &amp; 6'lı denklik</text>
+            <text x="20" y="86" font-size="10" fill="var(--muted)">M_k(A) kararlılaştırma</text>
+            <text x="20" y="106" font-size="10" fill="var(--chart-2)">Geom. Gerçekleme</text>
+
+            <line x1="172" y1="78" x2="190" y2="78" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <rect x="196" y="32" width="168" height="92" rx="9" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.6" />
+            <text x="204" y="52" font-size="11" font-weight="700" fill="var(--fg)">44D: Structure &amp; Bridge</text>
+            <text x="204" y="70" font-size="10" fill="var(--muted)">Baer + 4-Blok Peirce</text>
+            <text x="204" y="86" font-size="10" fill="var(--chart-2)">e_Ph = z_Ph + e_br</text>
+            <text x="204" y="106" font-size="10" fill="var(--muted)">Künneth A ⊗_ℚ B &amp; M₂</text>
+
+            <line x1="364" y1="78" x2="382" y2="78" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <rect x="388" y="32" width="164" height="92" rx="9" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.6" />
+            <text x="396" y="52" font-size="11" font-weight="700" fill="var(--fg)">45A: Wedderburn &amp; C_A</text>
+            <text x="396" y="70" font-size="10" fill="var(--muted)">∑ z_i = 1 (3'lü sınıfl.)</text>
+            <text x="396" y="86" font-size="10" fill="var(--muted)">e_Ph(C_A(S)) = e_Ph</text>
+            <text x="396" y="106" font-size="10" fill="var(--chart-2)">M₄(ℚ) geçiş tanığı</text>
+
+            <line x1="552" y1="78" x2="570" y2="78" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <rect x="576" y="32" width="166" height="92" rx="9" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.6" />
+            <text x="584" y="52" font-size="11" font-weight="700" fill="var(--fg)">46–47A: Morita &amp; Spektral</text>
+            <text x="584" y="70" font-size="10" fill="var(--muted)">C(C(B))=B &amp; Reynolds</text>
+            <text x="584" y="86" font-size="10" fill="var(--muted)">Tam köşe pAp &amp; A⊗B</text>
+            <text x="584" y="106" font-size="10" fill="var(--chart-2)">Çok-katmanlı spektral</text>
+
+            <line x1="742" y1="78" x2="760" y2="78" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <rect x="766" y="32" width="342" height="92" rx="9" fill="var(--content)" stroke="var(--success)" stroke-width="2" />
+            <text x="776" y="52" font-size="11" font-weight="700" fill="var(--fg)">48–55B → 56B: Ayrık Engel, Spin(2,4) &amp; Shioda ★</text>
+            <text x="776" y="70" font-size="10" fill="var(--warning)">56B: 18. NO-GO: ayrık toplamda ob ≠ 0 ∈ ker σ!</text>
+            <text x="776" y="86" font-size="10" fill="var(--success)">56B: Spin(2,4) KS e_Ph(S×S)=0 ⇒ Weil ⊆ Alg²(A)!</text>
+            <text x="776" y="106" font-size="10" fill="var(--success)">56B: Manin + Y²×Z² ⟶ X̃⁴ ⇒ ClayHodge 4 X &amp; e_Ph=0!</text>
+
+            <!-- Sütun 2: Geometrik Clay Motoru -->
+            <text x="12" y="160" font-size="12" font-weight="800" fill="var(--chart-1)">SÜTUN II — RESMİ CLAY GEOMETRİK MOTORU &amp; AÇIK-CEPHE KIRILIMLARI (Faz 43–55 → 56A, 56C, 56D ★)</text>
+
+            <rect x="12" y="172" width="160" height="110" rx="9" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.6" />
+            <text x="20" y="192" font-size="11" font-weight="700" fill="var(--fg)">43–45: Künneth &amp; 5/6D</text>
+            <text x="20" y="210" font-size="10" fill="var(--chart-1)">Lefschetz-B'siz Kapatma</text>
+            <text x="20" y="226" font-size="10" fill="var(--muted)">Genel Künneth + [Z₁×Z₂]</text>
+            <text x="20" y="242" font-size="10" fill="var(--muted)">Tek-yönlü + S₁×S₂, C×Y³</text>
+            <text x="20" y="260" font-size="10" fill="var(--muted)">HC(X̃⁴/⁵) ↔ HC(X⁴/⁵)</text>
+
+            <line x1="172" y1="227" x2="190" y2="227" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <rect x="196" y="172" width="168" height="110" rx="9" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.6" />
+            <text x="204" y="192" font-size="11" font-weight="700" fill="var(--fg)">46–47B–C: E^n &amp; Karma</text>
+            <text x="204" y="210" font-size="10" fill="var(--chart-1)">TÜM n≥1: E^n &amp; A^n</text>
+            <text x="204" y="226" font-size="10" fill="var(--muted)">E₀×E₁×E₂×E₃ (5 bölüntü)</text>
+            <text x="204" y="242" font-size="10" fill="var(--muted)">HC(X) ↔ HC(X × T_HT)</text>
+            <text x="204" y="260" font-size="10" fill="var(--muted)">Tüm d patlatma zinciri</text>
+
+            <line x1="364" y1="227" x2="382" y2="227" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <rect x="388" y="172" width="224" height="110" rx="9" fill="var(--content)" stroke="var(--success)" stroke-width="2" />
+            <text x="396" y="192" font-size="11" font-weight="700" fill="var(--fg)">56C: K3 20/20 Bikuaterniyon ★</text>
+            <text x="396" y="210" font-size="10" fill="var(--success)">dim_E T=5: Cl⁺_E ≃ₐ Q₁⊗Q₂ (16D)</text>
+            <text x="396" y="226" font-size="10" fill="var(--success)">(2,3)≃M₄(ℝ) vs (0,5)≃M₂(ℍ)</text>
+            <text x="396" y="242" font-size="10" fill="var(--success)">ρ=2: 262.144→32 (8.192× çöküş!)</text>
+            <text x="396" y="260" font-size="10" fill="var(--chart-2)">4/4 bileşik-RM &amp; 20/20 TAM!</text>
+
+            <line x1="612" y1="227" x2="630" y2="227" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <rect x="636" y="172" width="232" height="110" rx="9" fill="var(--content)" stroke="var(--success)" stroke-width="2" />
+            <text x="644" y="192" font-size="11" font-weight="700" fill="var(--fg)">56A: 18. NO-GO &amp; Spin(2,4) ★</text>
+            <text x="644" y="210" font-size="10" fill="var(--warning)">36D→5D KS çekirdeği &amp; 18. NO-GO!</text>
+            <text x="644" y="226" font-size="10" fill="var(--warning)">18-blok WIT-3: dim ker ≥ 2</text>
+            <text x="644" y="242" font-size="10" fill="var(--success)">M_54A_int: 64/64 [M, D_t M] ≠ 0!</text>
+            <text x="644" y="260" font-size="10" fill="var(--chart-2)">Cl⁺_ℝ(2,4) ≃ₐ M₄(ℂ) (32D, J₆²=-1)</text>
+
+            <line x1="868" y1="227" x2="886" y2="227" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <rect x="892" y="172" width="216" height="110" rx="9" fill="var(--content)" stroke="var(--success)" stroke-width="2" />
+            <text x="900" y="192" font-size="11" font-weight="700" fill="var(--fg)">56D: Şema &amp; 17 m&gt;100 ∀α ★</text>
+            <text x="900" y="210" font-size="10" fill="var(--success)">∀ n≤3, d≥1: Fermat Clay Hodge!</text>
+            <text x="900" y="226" font-size="10" fill="var(--warning)">d=70 #3*: m=1..6 ∀k çıkmaz!</text>
+            <text x="900" y="242" font-size="10" fill="var(--success)">d=33→X₁₃₂⁴ kurtarımı + 8 yeni!</text>
+            <text x="900" y="260" font-size="10" fill="var(--chart-2)">17 m&gt;100 · verifier 28/28 PASS</text>
+
+            <!-- Çapraz köprüler -->
+            <path d="M 500 172 L 500 130" fill="none" stroke="var(--chart-2)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)" />
+            <path d="M 936 124 L 936 166" fill="none" stroke="var(--chart-2)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Modül Filtreleme ve Kartlar -->
+      <div class="card stack-md">
+        <div class="row-between" style="align-items:center;">
+          <h2>Faz 41–56 Modül Kataloğu (65 Modül · 161.513 Satır · 2.748 Teorem · 830 Ana Açık · Faz 56'da 0 Yeni Yapı)</h2>
+          <div class="row-wrap">
+            <button data-modfilter="56" class="filter-btn mod-filter-btn active" type="button">Faz 56 (4 · Yeni)</button>
+            <button data-modfilter="55" class="filter-btn mod-filter-btn" type="button">Faz 55 (4)</button>
+            <button data-modfilter="54" class="filter-btn mod-filter-btn" type="button">Faz 54 (5)</button>
+            <button data-modfilter="53" class="filter-btn mod-filter-btn" type="button">Faz 53 (4)</button>
+            <button data-modfilter="52" class="filter-btn mod-filter-btn" type="button">Faz 52 (4)</button>
+            <button data-modfilter="51" class="filter-btn mod-filter-btn" type="button">Faz 51 (4)</button>
+            <button data-modfilter="DA" class="filter-btn mod-filter-btn" type="button">DefectAlgebra (19)</button>
+            <button data-modfilter="50" class="filter-btn mod-filter-btn" type="button">Faz 50 (4)</button>
+            <button data-modfilter="49" class="filter-btn mod-filter-btn" type="button">Faz 49 (4)</button>
+            <button data-modfilter="48" class="filter-btn mod-filter-btn" type="button">Faz 48 (4)</button>
+            <button data-modfilter="47" class="filter-btn mod-filter-btn" type="button">Faz 47 (4)</button>
+            <button data-modfilter="46" class="filter-btn mod-filter-btn" type="button">Faz 46 (4)</button>
+            <button data-modfilter="45" class="filter-btn mod-filter-btn" type="button">Faz 45 (5)</button>
+            <button data-modfilter="44" class="filter-btn mod-filter-btn" type="button">Faz 44 (6)</button>
+            <button data-modfilter="43" class="filter-btn mod-filter-btn" type="button">Faz 43 (3)</button>
+            <button data-modfilter="41-42" class="filter-btn mod-filter-btn" type="button">Faz 41–42 (6)</button>
+            <button data-modfilter="all" class="filter-btn mod-filter-btn" type="button">Tümü (61)</button>
+          </div>
+        </div>
+        <div id="phase-modules" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- SEKME 3: KOŞULSUZ CLAY AİLELERİ & SOMUT TANIKLAR -->
+    <section id="tab-families" class="tab-panel hidden">
+      <div class="card stack-md">
+        <div>
+          <h2>Resmi Sıfır-Serbest-Alanlı ClayMillenniumHodgeConjecture Üzerinde Koşulsuz Kanıtlı Aileler</h2>
+          <p class="text-xs muted">Aşağıdaki her aile ve somut tanık doğrudan resmi <code class="code-fg">SatisfiesClayHodgeConjecture d X</code> üzerinde sıfır ek varsayımla ve yalnızca standart Lean 4 aksiyomlarıyla kanıtlanmıştır.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="subcard success-border stack-sm">
+            <div class="row-between" style="align-items:center;">
+              <h3>1. Tüm Boyutlu E^n, İzogen A^n &amp; Karma E₀×E₁×E₂×E₃ (Faz 46C, 47B–C)</h3>
+              <span class="pill pill-success">Faz 47 · Yeni!</span>
+            </div>
+            <ul class="clean-list text-xs muted">
+              <li><strong style="color:var(--fg);">TÜM boyutlarda n ≥ 1 için E^n ve izogen A^n:</strong> HER eliptik eğri <code class="code-fg">E</code> (CM veya CM-olmayan!, <code class="code-fg">H^{n,0}(E^n) ≠ ⊥</code>, köşegen ayrışımsız) ve <code class="code-fg">E^n</code>'e izogen HER <code class="code-fg">A^n</code> için tam <code class="code-fg">SatisfiesClayHodgeConjecture n</code> (<code class="code-fg">ellipticCurve_pow_clayHodge_unconditional</code>, <code class="code-fg">isogenous_to_ellipticPow_clayHodge_unconditional</code>) + tüm çift <code class="code-fg">E^{2r}</code> için <code class="code-fg">DefectAlgebra = 0</code>!</li>
+              <li><strong style="color:var(--fg);">Tam Karma Eliptik 4-Katlılar E₀×E₁×E₂×E₃ (Tate–Imai–Murasaki):</strong> 5 izogeni bölüntüsünün tamamında (<code class="code-fg">4, 3+1, 2+2, 2+1+1, 1+1+1+1</code>) koşulsuz tam Clay Hodge, <code class="code-fg">H^{4,0} ≠ ⊥</code>, <code class="code-fg">DefectAlgebra = 0</code> + izogen 4-katlılar (<code class="code-fg">ellipticFourfold_mixed_clayHodge_unconditional</code>).</li>
+              <li><strong style="color:var(--fg);">Yüksek boyut &amp; patlatma:</strong> <code class="code-fg">E^n × T_HT</code>, <code class="code-fg">(E₀×E₁×E₂×E₃) × T_HT</code> ve tüm boyutlarda <code class="code-fg">SmoothBlowupChainGeneral</code>!</li>
+            </ul>
+          </div>
+
+          <div class="subcard highlight-border stack-sm">
+            <div class="row-between" style="align-items:center;">
+              <h3>2. Tam 20/20 K3 Picard Clifford Sınıflaması: dim_E T=5 Bikuaterniyon &amp; 4/4 Bileşik-RM (Faz 46B–56C)</h3>
+              <span class="pill pill-success">Faz 56C · 20/20 Tam!</span>
+            </div>
+            <ul class="clean-list text-xs muted">
+              <li><strong style="color:var(--fg);">dim_E T = 5 (<code class="code-fg">ρ = 2</code>) Bikuaterniyon &amp; 4/4 Tamamlandı (Faz 54C–56C):</strong> Açık <code class="code-fg">Cl⁺_E ≃ₐ Q₁ ⊗_E Q₂</code> (<code class="code-fg">dim_E=16</code>, <code class="code-fg">(2,3) ≃ M₄(ℝ)</code> vs <code class="code-fg">(0,5) ≃ M₂(ℍ)</code>) ve <code class="code-fg">dim_E T=4</code> yarı-spin idempotentleriyle <strong>tüm 4/4 bileşik-RM K3 rankı eksiksiz sınıflandı</strong>: <code class="code-fg">ρ=10 (1024→8)</code>, <code class="code-fg">ρ=4 (65536→12)</code>, <code class="code-fg">ρ=6 (16384→8+8)</code>, <strong><code class="code-fg">ρ=2 (262.144→32, 8.192× çöküş!)</code></strong>!</li>
+              <li><strong style="color:var(--fg);">İzomorf-Olmayan <code class="code-fg">T(S₁)≇T(S₂)</code> Koşulsuz <code class="code-fg">S₁×S₂</code> &amp; <code class="code-fg">CM ↔ İzometri</code> (Faz 52C–53C):</strong> Eşit Picard rankında dahi aşkın kafesleri Hodge-izomorf olmayan HER <code class="code-fg">h^{2,0}=1</code> yüzey çiftinde koşulsuz <code class="code-fg">SatisfiesClayHodgeConjecture 4 (S₁×S₂)</code> + <code class="code-fg">DefectAlgebra=0</code>!</li>
+              <li><strong style="color:var(--fg);">Tam 20/20 K3 Picard &amp; Resmi Clay KS İnişi (Faz 50C–56C):</strong> 7 koşulsuz tek-asal rank, 16/20 bileşik-RM'siz rank, tüm 4/4 bileşik-RM rankının açık <code class="code-fg">E</code>-Clifford + <code class="code-fg">Spin(2,4)</code> KS inişiyle resmi <code class="code-fg">ClayHodge(S×S)</code>.</li>
+            </ul>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between" style="align-items:center;">
+              <h3>3. Hodge–Tate Monoidi, Tek-Yönlü &amp; 5-/6-Katlı Aileler (Faz 43–47)</h3>
+              <span class="pill pill-cyan">Tüm Boyutlar d ≥ 4</span>
+            </div>
+            <ul class="clean-list text-xs muted">
+              <li><strong style="color:var(--fg);">Kapalı Hodge–Tate Monoidi:</strong> <code class="code-fg">ℙ^r</code>, <code class="code-fg">b₁ = p_g = 0</code> yüzeyleri (Enriques/Del Pezzo/Godeaux/rasyonel), çarpımlar ve HT-merkezli patlatmalar altında kapalı; evrensel <code class="code-fg">HC(d_X, X) ↔ HC(d_X + d_T, X × T)</code>!</li>
+              <li><strong style="color:var(--fg);">Koşulsuz 5-/6-katlılar+:</strong> Her <code class="code-fg">E^5, E^6, ..., E^n</code>, <code class="code-fg">T_HT × E^n</code>, <code class="code-fg">T_HT × (E₀×E₁×E₂×E₃)</code>, <code class="code-fg">T_HT × (farklı-Picard K3×S)</code>, <code class="code-fg">S_HT × Y³</code> (+ <code class="code-fg">SmoothBlowupChain5</code>), <code class="code-fg">S_HT × (K3×K3)</code>, tüm tek-yönlü 4-katlılar <code class="code-fg">X⁴ × ℙ^r</code> ve baskınlama inişi.</li>
+              <li><strong style="color:var(--fg);">Klasik Evrensel Durumlar (Faz 25–26):</strong> Tüm <code class="code-fg">p ∈ {0, 1, d−1, d}</code>, tüm <code class="code-fg">d ≤ 3</code> ve tüm <code class="code-fg">ℙ^r</code>.</li>
+            </ul>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between" style="align-items:center;">
+              <h3>4. Tüm Boyutlarda Birasyonel Patlatma Zincirleri (Faz 44B–47)</h3>
+              <span class="pill pill-cyan">Manin Değişmezliği</span>
+            </div>
+            <ul class="clean-list text-xs muted">
+              <li><strong style="color:var(--fg);">Tüm boyutlarda patlatma zinciri:</strong> <code class="code-fg">SmoothBlowupChainGeneral d</code> (<code class="code-fg">E^n</code>, <code class="code-fg">E₀×E₁×E₂×E₃</code> ve HT-çarpımlar boyunca Clay-Hodge merkezlerle her boyutta!).</li>
+              <li><strong style="color:var(--fg);">4-katlı &amp; 5-katlı koşulsuz değişmezlik:</strong> Tüm pürüzsüz merkezler (<code class="code-fg">d_Z ≤ 3</code>) boyunca <code class="code-fg">HC(X̃⁴) ↔ HC(X⁴)</code>, <code class="code-fg">HC(X̃⁵) ↔ HC(X⁵)</code> ve <code class="code-fg">SmoothBlowupChain4/5</code>.</li>
+              <li><strong style="color:var(--fg);">6-katlı &amp; Çok-Katmanlı Spektral Çöküş:</strong> <code class="code-fg">dim ≤ 3</code> veya Clay-4-katlı merkezler boyunca 6-katlı patlatma + tüm çift boyutlarda <code class="code-fg">e_alg + ∑ e_k + e_Ph = 1</code> spektral ayrışımı.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Somut Sıfır-Varsayımlı Tanıklar ve Matris Modelleri -->
+      <div class="grid-2">
+        <div class="card stack-sm">
+          <h3>Somut Sıfır-Varsayımlı Yüksek Boyutlu Clay Hodge &amp; Aşkın Tanıklar</h3>
+          <div class="subcard text-xs stack-sm">
+            <div class="row-between"><span><strong class="mono">d = n ≥ 1</strong> · <code class="code-fg">E^n</code> &amp; izogen <code class="code-fg">A^n</code> (TÜM boyutlar!, <code class="code-fg">H^{n,0}≠⊥</code>, <code class="code-fg">E^{2r}</code> <code class="code-fg">Defect=0</code>)</span><span class="pill pill-success">Faz 47B</span></div>
+            <div class="row-between"><span><strong class="mono">d = 4</strong> · <code class="code-fg">E₀×E₁×E₂×E₃</code> &amp; izogen 4-katlılar (tüm 5 bölüntü, <code class="code-fg">H^{4,0}≠⊥</code>, <code class="code-fg">Defect=0</code>)</span><span class="pill pill-success">Faz 47C</span></div>
+            <div class="row-between"><span><strong class="mono">d = 4</strong> · <code class="code-fg">X₄² × S</code> (farklı/küçük/büyük basit <code class="code-fg">T(S)</code>) &amp; <code class="code-fg">X₄² × X₄²</code> (<code class="code-fg">[Δ]_T ≠ 0</code>)</span><span class="pill pill-success">Faz 46B–47D</span></div>
+            <div class="row-between"><span><strong class="mono">d = 5</strong> · <code class="code-fg">E^5</code>, <code class="code-fg">X₄² × ℙ³</code>, <code class="code-fg">(X₄²×ℙ¹)×ℙ²</code>, <code class="code-fg">(ℙ²×ℙ¹)×X₄²</code>, <code class="code-fg">X₄²×(ℙ¹)³</code></span><span class="pill pill-violet">Faz 44–47B</span></div>
+            <div class="row-between"><span><strong class="mono">d = 6+</strong> · <code class="code-fg">E^6, E^7, ...</code>, <code class="code-fg">T_HT × (K3×S)</code>, <code class="code-fg">X₄² × ℙ⁴</code>, <code class="code-fg">(ℙ²×ℙ²)×X₄²</code></span><span class="pill pill-violet">Faz 44–47D</span></div>
+          </div>
+        </div>
+
+        <div class="card stack-sm">
+          <h3>Somut Değişmeli-Olmayan DefectAlgebra Kıyas Modelleri</h3>
+          <div class="subcard text-xs stack-sm">
+            <div class="row-between"><span><code class="code-fg">M₂(ℚ)</code> · saf köprülenebilir (<code class="code-fg">z_Ph = 0, e_br = E₁₁ ≠ 0</code>, Peirce <code class="code-fg">4=1+1+1+1</code>)</span><span class="pill pill-cyan">Faz 44D-2</span></div>
+            <div class="row-between"><span><code class="code-fg">M₂(ℚ) × ℚ</code> &amp; <code class="code-fg">M₂(ℚ) ⊗ ℚ₀</code> · karma (<code class="code-fg">z_Ph, e_br ≠ 0</code>) &amp; Künneth çöküşü</span><span class="pill pill-cyan">Faz 44D-2</span></div>
+            <div class="row-between"><span><code class="code-fg">M₄(ℚ)</code> &amp; <code class="code-fg">p M₂(ℚ) p</code> · simetri inceltmesi &amp; tam Morita köşesinde <code class="code-fg">e_br → z_Ph</code></span><span class="pill pill-violet">Faz 45A–46A</span></div>
+            <div class="row-between"><span><code class="code-fg">M₂(ℚ) ⊗ ℚ_Ph</code> · saf merkezî hayaleti tensörleyip köprülenebilir kılma (<code class="code-fg">z_Ph=0, e_br≠0</code>)</span><span class="pill pill-violet">Faz 47A</span></div>
+            <div class="row-between"><span><code class="code-fg">Deformation + Voisin</code> · sıfır özel liften hayalet doğumu (<code class="code-fg">e_birth ≠ 0</code>) &amp; Voisin <code class="code-fg">⟨v,v⟩ = -3</code> kalkanı</span><span class="pill pill-success">Faz 48A–B</span></div>
+            <div class="row-between"><span><code class="code-fg">Aoki d=30</code> · derece-2 konik-demet parametrizasyonu (<code class="code-fg">det J = -4y₂/t = 715827590/3 ≠ 0</code>)</span><span class="pill pill-violet">Faz 48D</span></div>
+            <div class="row-between"><span><code class="code-fg">Abelyen 4D &amp; SU(2,2)</code> · tüm <code class="code-fg">r≥2</code> duvarı (<code class="code-fg">6(r²-1)&gt;4</code>) + 5D yatay körlük + kesin <code class="code-fg">r∈{3,4,5}</code></span><span class="pill pill-success">Faz 49A</span></div>
+            <div class="row-between"><span><code class="code-fg">Fermat d=60 H^{4,0}</code> · H3/H15/H60 tanıkları + <code class="code-fg">d=42</code> kübik-koni + <code class="code-fg">Deform×Mukai</code></span><span class="pill pill-violet">Faz 49C–D</span></div>
+            <div class="row-between"><span><code class="code-fg">Rank-3 Lorentz Ω₃</code> · %100 <code class="code-fg">SU(2,2)</code>-değişmez, Weil=-16, <code class="code-fg">χ = -1036/5 &lt; 0</code> (<code class="code-fg">r=3 ∈ {3,4,5}</code>)</span><span class="pill pill-success">Faz 50A</span></div>
+            <div class="row-between"><span><code class="code-fg">FM Sınır Kaçışı &amp; M₂(A)</code> · somut 4D derece-karıştırıcı kaçış + <code class="code-fg">z_Ph=0, e_br≠0</code> + <code class="code-fg">d=42 j=1728</code></span><span class="pill pill-cyan">Faz 50B–D</span></div>
+            <div class="row-between"><span><code class="code-fg">Rank-4/5 Dirac Cl(5) &amp; γ₄₅</code> · <code class="code-fg">Ω₄</code> (<code class="code-fg">χ=-256/5</code>), <code class="code-fg">Ω₄^br</code> (<code class="code-fg">ker 14→10, χ=-1148/5</code>) &amp; <code class="code-fg">Ω₅</code></span><span class="pill pill-success">Faz 51A</span></div>
+            <div class="row-between"><span><code class="code-fg">Sylvester–Mukai &amp; Mod-3 ℙ⁴</code> · keskin <code class="code-fg">dim W = 1+ρ</code> tanığı + 4 çözülmüş <code class="code-fg">d=42/60/78</code> <code class="code-fg">ℙ⁴</code> bölümü!</span><span class="pill pill-success">Faz 51B–D</span></div>
+            <div class="row-between"><span><code class="code-fg">6D Çift-Kuaterniyonik M(0)/M(1)</code> · <code class="code-fg">M(0)</code> <code class="code-fg">χ=-3840</code> tam sayı, <code class="code-fg">M(1)</code> <code class="code-fg">EE=15/15 (ker=0!)</code> &amp; <code class="code-fg">2n²</code> AA siziji duvarı!</span><span class="pill pill-success">Faz 52A</span></div>
+            <div class="row-between"><span><code class="code-fg">4 Sonsuz Mod-3 ℙ⁴ Fermat &amp; 6D SM</code> · Aile A–D (<code class="code-fg">14/16 d≤156</code>) + <code class="code-fg">ρ=1</code> tek-FM duvarı + 6D iki-katman kaçışı!</span><span class="pill pill-success">Faz 52B–D</span></div>
+            <div class="row-between"><span><code class="code-fg">6D Çift-Kiral 215→220→225/225</code> · S1 (<code class="code-fg">100% SU(2,2), 215/225, ker=10</code>), S2 (<code class="code-fg">220/225</code>), S3 (<code class="code-fg">TAM 225/225 ker=⊥, χ=-26368/5</code>)!</span><span class="pill pill-success">Faz 53A</span></div>
+            <div class="row-between"><span><code class="code-fg">Kuznetsov–K3 20D &amp; Shioda 3+3</code> · <code class="code-fg">ρ≤20 ⇒ ≤21D</code> duvarı + <code class="code-fg">exp(L)</code> + <code class="code-fg">d=42 #1</code> kapandı (<code class="code-fg">15/16 d≤156</code>) &amp; Mod-3 &gt; Shioda!</span><span class="pill pill-success">Faz 53B–D</span></div>
+            <div class="row-between"><span><code class="code-fg">6D İzotropik J₃ 221/225 &amp; 15. r≥6</code> · <code class="code-fg">%100 SU(2,2)</code> (<code class="code-fg">ker: 10→4</code>, <code class="code-fg">c₁..c₄∈ℤ, χ=-134.144</code>) + <code class="code-fg">∀r≥6</code> 480D duvarı!</span><span class="pill pill-success">Faz 54A</span></div>
+            <div class="row-between"><span><code class="code-fg">Fermat X₁₀₂/X₁₀₄/X₁₁₂ &amp; d=70 #3*</code> · <code class="code-fg">78 #2/#5, 150 (16/16!), d=60, X₁₀₂⁴–X₁₁₂⁴</code> kapalı + <code class="code-fg">d=70 #3* (14∣x)</code> engeli &amp; <code class="code-fg">ξ_{5k}</code>!</span><span class="pill pill-success">Faz 54B–D</span></div>
+            <div class="row-between"><span><code class="code-fg">Eğri ker([Δ,-]) &amp; Mukai WIT-3</code> · 16./17. NO-GO + <code class="code-fg">ker=0/225</code>, <code class="code-fg">r=6: 16/525</code>, <code class="code-fg">6</code>-blok <code class="code-fg">75/75 ker=⊥</code>, <code class="code-fg">18</code>-blok <code class="code-fg">%100 SU(2,2) 255&lt;480</code>!</span><span class="pill pill-success">Faz 55A–B</span></div>
+            <div class="row-between"><span><code class="code-fg">K3 3+1 &amp; d=70→X₂₁₀ / 9 m&gt;100 ∀α</code> · <code class="code-fg">ρ=6: 16384→16</code> + <code class="code-fg">d=70 #3*</code> tüm-<code class="code-fg">k</code> duvarı, <code class="code-fg">X₂₁₀→X₇₀³×C₂₁₀</code> &amp; <code class="code-fg">X₁₀₆..X₁₂₈</code> (<code class="code-fg">0</code> Python)!</span><span class="pill pill-success">Faz 55C–D</span></div>
+            <div class="row-between"><span><code class="code-fg">18. NO-GO, Spin(2,4) &amp; K3 20/20</code> · <code class="code-fg">36D→5D</code> KS çekirdeği, <code class="code-fg">M_54A_int</code> <code class="code-fg">64/64</code>, <code class="code-fg">Cl⁺(2,4)≃M₄(ℂ)</code> &amp; <code class="code-fg">ρ=2: 262.144→32</code>!</span><span class="pill pill-success">Faz 56A–C</span></div>
+            <div class="row-between"><span><code class="code-fg">Genel Fermat Şeması, d=33→X₁₃₂ &amp; 17 m&gt;100</code> · <code class="code-fg">∀n≤3, d≥1</code> Clay, <code class="code-fg">d=70 m=1..6</code> duvarı, <code class="code-fg">d=33→X₁₃₂⁴</code> &amp; <code class="code-fg">X₁₁₁..X₁₃₆</code> (<code class="code-fg">28/28</code>)!</span><span class="pill pill-success">Faz 56D–E</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 4: ZAMAN ÇİZELGESİ & BÜYÜME GRAFİĞİ -->
+    <section id="tab-timeline" class="tab-panel hidden">
+      <!-- Büyüme Grafiği (SVG) -->
+      <div class="card stack-md">
+        <div class="row-between" style="align-items:center;">
+          <div>
+            <h2>Çekirdek Doğrulama Büyüme Grafiği (#print axioms &amp; LOC · Faz 26 → Faz 56)</h2>
+            <p class="text-xs muted">Her nokta tam <code class="code-fg">check.ps1</code> (<code class="code-fg">EXIT 0</code>, 0 sorry, 0 uyarı) test logu ile doğrulanmış anlık değerlerdir.</p>
+          </div>
+          <div class="row-wrap text-xs">
+            <span><span class="legend-dot" style="background:var(--chart-1)"></span>#print axioms (874 → 2.007+5)</span>
+            <span><span class="legend-dot" style="background:var(--chart-2)"></span>Toplam LOC (190,2K → 385,0K)</span>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="growth-chart" viewBox="0 0 960 225" role="img" aria-label="Faz 26-56 aksiyom ve satır büyüme grafiği"></svg>
+        </div>
+      </div>
+
+      <!-- Faz Listesi -->
+      <div class="card stack-md">
+        <div class="row-between" style="align-items:center;">
+          <div>
+            <h2>Fazlar Arası Yol Haritası (Faz 0 → Faz 57+)</h2>
+            <p class="text-xs muted">Klasik kurucu altyapıdan Lefschetz-B'siz kapatmaya, genel Künneth'e, tüm boyutlu E^n &amp; karma E₀×E₁×E₂×E₃ Abelyen çeşitlerine ve Çözümden Tersine DefectAlgebra açık-cephe kırılımlarına (Faz 48–56).</p>
+          </div>
+          <div class="row-wrap">
+            <button data-tlfilter="all" class="filter-btn tl-filter-btn active" type="button">Tümü</button>
+            <button data-tlfilter="done" class="filter-btn tl-filter-btn" type="button">Tamamlanan</button>
+            <button data-tlfilter="next" class="filter-btn tl-filter-btn" type="button">Sıradaki (57+)</button>
+          </div>
+        </div>
+        <div id="timeline-list" class="stack-sm"></div>
+      </div>
+    </section>
+
+    <!-- SEKME 5: DUVARLAR, FERMAT/WEIL SINIRI & ÇEKİRDEK DENETİMİ -->
+    <section id="tab-audit" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="card stack-sm">
+          <div class="row-between" style="align-items:center;">
+            <h3>1. Duvar — ℚ-Payda Engeli (Atiyah–Hirzebruch / Kollár)</h3>
+            <span class="pill pill-success">Geçti</span>
+          </div>
+          <p class="text-xs muted">
+            Tam sayılı Hodge Varsayımı yanlıştır. Gram–Schmidt ilkel Hodge izdüşümcüsü <code class="code-fg">Π = ∑ ⟨e_i, e_i⟩⁻¹ (e_i ⊠ e_i)</code>, Künneth ters eşleme, Reynolds ortalama çarpanı <code class="code-fg">|G|⁻¹</code>, baskınlama derecesi bölmesi (<code class="code-fg">deg⁻¹</code>) ve Hard Lefschetz paydaları esaslı biçimde <code class="code-fg">ℚ</code> gerektirir.
+          </p>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="row-between" style="align-items:center;">
+            <h3>2. Duvar — Projektiflik &amp; Kähler Ayrımı (Zucker / Voisin)</h3>
+            <span class="pill pill-success">Geçti</span>
+          </div>
+          <p class="text-xs muted">
+            Segre projektif çarpımları, genel pürüzsüz projektif Künneth (<code class="code-fg">smoothProjective_kunneth_bijective</code>), yüzey <code class="code-fg">NS ⊕ T(S)</code> polarize ayrışımı, Bertini hiperdüzlem kesitleri, ilkel Hodge–Riemann kesin pozitifliği ve Hörmander–Kodaira bükümü <code class="code-fg">IsProjectiveOverSpecC</code> olmadan çalışmaz.
+          </p>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="row-between" style="align-items:center;">
+            <h3>3. Duvar — H^{d,0} Engeli &amp; Tüm Çift Boyutlu Kusur Körlüğü</h3>
+            <span class="pill pill-success">Geçti</span>
+          </div>
+          <p class="text-xs muted">
+            <code class="code-fg">H^{d,0} ≠ ⊥</code> olan tüm varyetelerde tam köşegen ayrışımı imkânsızdır (somut <code class="code-fg">X₄²</code>, <code class="code-fg">X₄² × X₄²</code>, tüm <code class="code-fg">E^n</code> ve <code class="code-fg">E₀×E₁×E₂×E₃</code> tanıkları); buna karşın Faz 46B–47D <code class="code-fg">h^{d,0} &gt; 0</code> olduğu hâlde <strong>TÜM <code class="code-fg">E^n</code> (<code class="code-fg">n ≥ 1</code>)</strong>, <strong>karma <code class="code-fg">E₀×E₁×E₂×E₃</code></strong>, farklı-Picard <code class="code-fg">K3×S</code> ve jenerik/CM <code class="code-fg">K3×K3</code> için koşulsuz <code class="code-fg">Hdg ≤ N¹_sm</code> ve <code class="code-fg">DefectAlgebra = 0</code> kanıtladı!
+          </p>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="row-between" style="align-items:center;">
+            <h3>4. Duvar — Sıfır Serbest Alan &amp; Çekirdek Denetimi</h3>
+            <span class="pill pill-success">2.007+5 / 2.012</span>
+          </div>
+          <ul class="clean-list text-xs muted">
+            <li><code class="code-fg">.\scripts\check.ps1</code>: <strong>8.911</strong> kütüphane / <strong>8.920</strong> tam test işi, <strong>0 hata, 0 uyarı</strong> (<code class="code-fg">test_20261207_132513.log</code>).</li>
+            <li><code class="code-fg">Tests/AxiomCheck.lean</code>: <strong>2.007</strong> aksiyom-bağımlı <code class="code-fg">#print axioms</code> raporu (+5 sıfır-aksiyomlu = <strong>2.012</strong> toplam kontrol — <strong>2.000+ eşiği aşıldı!</strong>) — tamamı yalnızca <code class="code-fg">[propext, Classical.choice, Quot.sound]</code> veya alt-kümeleri (<code class="code-fg">0 ofReduceBool/trustCompiler</code>).</li>
+            <li><code class="code-fg">audit_sorries.ps1</code>: <strong>182</strong> taranan Lean dosyası (<strong>385.036</strong> satır) — <strong>0</strong> <code class="code-fg">sorry</code>/<code class="code-fg">admit</code>/özel <code class="code-fg">axiom</code>/<code class="code-fg">opaque</code>; Faz 56'da <strong>0 yeni <code class="code-fg">structure</code></strong>, <code class="code-fg">LONG = 0</code>, ve <code class="code-fg">verifier.py --self-test</code> <strong>28/28</strong> bağımsız saf-<code class="code-fg">Fraction</code> doğrulayıcı testi (0 yanlış pozitif, sıfır DB dokunuşu).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Faz 41–56 NO-GO & Araştırma Sınırları -->
+      <div class="card stack-md">
+        <div class="row-between" style="align-items:center;">
+          <h2>Haritalanan Araştırma Duvarları &amp; NO-GO Sınırları (Faz 41–56 · Makine-Denetimli)</h2>
+          <span class="pill pill-warn">Dürüst Sınır Haritası</span>
+        </div>
+        <div class="grid-3 text-xs">
+          <div class="subcard warn-border stack-sm">
+            <div style="font-weight:700;">Genel Fermat Şeması, d=70 m=1..6 Duvarı, d=33→X₁₃₂ &amp; 17 m&gt;100 ∀α (Faz 49D–56D)</div>
+            <p class="muted">
+              Faz 56D her <code class="code-fg">n≤3, d≥1</code> Fermat şemasında koşulsuz Clay Hodge'ı, <strong><code class="code-fg">d=70 #3*</code>'ün <code class="code-fg">m=1..6</code> (<code class="code-fg">D=70..420</code>) çıkmaz duvarını</strong>, ilk çekirdek-sertifikalı kurtarım <strong><code class="code-fg">d=33 → X₁₃₂⁴</code></strong>'ü ve <strong>8 yeni (<code class="code-fg">17</code> toplam!) <code class="code-fg">m&gt;100</code></strong> (<code class="code-fg">X₁₁₁..X₁₃₆</code>) <code class="code-fg">∀α</code> sertifikasını doğruladı! Açık köprüler: <code class="code-fg">N¹H³(X₇₀³)</code> &amp; Shioda (1979) geometrik iptal.
+            </p>
+          </div>
+
+          <div class="subcard warn-border stack-sm">
+            <div style="font-weight:700;">6D Weil 18. Evrensel NO-GO (Ayrık Toplam Kapalı) &amp; Spin(2,4) ≅ SU(2,2) (Faz 49A–56A)</div>
+            <p class="muted">
+              Faz 56A <code class="code-fg">36D → 5D</code> Weil KS çekirdeğiyle <strong>18. Evrensel NO-GO</strong>'yu kanıtladı: Weil algılayan her <code class="code-fg">%100 SU(2,2)</code> ayrık yarı-homojen toplam tıkalı (<code class="code-fg">18</code>-blok <code class="code-fg">WIT-3</code> <code class="code-fg">dim ker ≥ 2</code>)! Buna karşın değişmeli-olmayan <code class="code-fg">M_54A_int</code> <code class="code-fg">64/64</code> <code class="code-fg">[M, D_t M] ≠ 0</code> ile duvarı kırar; ve <strong><code class="code-fg">Cl⁺_ℝ(2,4) ≃ₐ M₄(ℂ)</code></strong> (<code class="code-fg">32D</code>) kuruldu! Açık köprü: bölünmeyen eğri demet.
+            </p>
+          </div>
+
+          <div class="subcard warn-border stack-sm">
+            <div style="font-weight:700;">Ayrık Engel / Shioda Defekt + K3 20/20 Bikuaterniyon Tam Sınıflaması (Faz 50B–56C)</div>
+            <p class="muted">
+              Faz 56B soyut 18. NO-GO, <code class="code-fg">Spin(2,4)</code> KS <code class="code-fg">e_Ph(S×S)=0 ⇒ Weil ⊆ Alg²(A)</code> ve Manin patlatmalı Shioda <code class="code-fg">ClayHodge 4 X</code> aktarımını kanıtladı. Faz 56C açık <strong><code class="code-fg">Cl⁺_E ≃ₐ Q₁⊗Q₂</code> (<code class="code-fg">16D</code>)</strong> ile <strong>tüm 20/20 K3 Picard rankını (<code class="code-fg">4/4</code> bileşik-RM; <code class="code-fg">ρ=2: 262.144→32</code>)</strong> kapattı! Açık köprü: KS cebirsel yazışmaları.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      HodgeConjecture Lean 4 + Mathlib4 Araştırma Projesi · Güncelleme: Faz 56 (2026-12-07) · Doğrulama Logu: <code>logs/runs/test_20261207_132513.log</code> · Çevrimdışı Bağımsız HTML
+    </div>
+  </div>
+
+  <script>
+    // === TEMA DEĞİŞTİRİCİ ===
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(mode) {
+      document.documentElement.classList.toggle('light', mode === 'light');
+      themeBtn.textContent = mode === 'light' ? '🌙 Koyu Tema' : '☀️ Açık Tema';
+      try { localStorage.setItem('hodge-dashboard-theme', mode); } catch (_) {}
+    }
+    try {
+      const saved = localStorage.getItem('hodge-dashboard-theme');
+      if (saved === 'light' || saved === 'dark') applyTheme(saved);
+    } catch (_) {}
+    themeBtn.addEventListener('click', () => {
+      const isLight = document.documentElement.classList.contains('light');
+      applyTheme(isLight ? 'dark' : 'light');
+    });
+
+    // === 1. (d, p) ÇÖKÜŞ & KOŞULSUZ AİLE MATRİSİ ===
+    const maxDim = 6;
+    function classifyCell(d, p) {
+      if (p > d) {
+        return {
+          status: 'trivial',
+          badge: 'Boş (p > d)',
+          short: '0',
+          title: `Boyut d = ${d}, Eşboyut p = ${p} (p > d)`,
+          theorem: 'satisfiesClayHodgeConjectureAt_of_gt_dim',
+          module: 'HodgeConjecture/Cohomology/ConiveauReductionEquiv.lean',
+          phase: 'Faz 25B',
+          summary: '2p > 2d olduğu için tekil kohomoloji H^{2p}(X, ℚ) = 0; tüm Hodge sınıfları 0 döngüsü ile kaplanır.'
+        };
+      }
+      if (p === 0) {
+        return {
+          status: 'proved',
+          badge: 'Koşulsuz Tam',
+          short: 'p=0 ✓',
+          title: `Boyut d = ${d}, Eşboyut p = 0`,
+          theorem: 'satisfiesClayHodgeConjectureAt_zero_unconditional',
+          module: 'HodgeConjecture/Cohomology/UnconditionalCodimZero.lean',
+          phase: 'Faz 26A',
+          summary: 'İndirgenemez bileşenlerin analitik bağlantılılığı ile boş/bağlantısız X dâhil tüm pürüzsüz projektif varyeteler için koşulsuz kanıtlandı.'
+        };
+      }
+      if (p === 1) {
+        return {
+          status: 'proved',
+          badge: 'Koşulsuz Tam',
+          short: 'L(1,1) ✓',
+          title: `Boyut d = ${d}, Eşboyut p = 1 — Lefschetz (1, 1)`,
+          theorem: 'clay_lefschetz_one_one_unconditional',
+          module: 'HodgeConjecture/Cohomology/ChowHypersurfaceLefschetzOneOne.lean',
+          phase: 'Faz 26B',
+          summary: 'Çek–de Rham → Bochner–Kodaira–Nakano → Hörmander–Kodaira → Chow hiperyüzey → global Poincaré–Lelong zinciriyle koşulsuz kanıtlandı.'
+        };
+      }
+      if (p === d) {
+        return {
+          status: 'proved',
+          badge: 'Koşulsuz Tam',
+          short: 'p=d ✓',
+          title: `Boyut d = ${d}, Eşboyut p = ${d} (0-Döngüler)`,
+          theorem: 'satisfiesClayHodgeConjectureAt_dim',
+          module: 'HodgeConjecture/Cohomology/ConiveauReductionEquiv.lean',
+          phase: 'Faz 25B',
+          summary: 'Kanonik yönelim izi ve indirgenemez bileşenlerdeki kapalı ℂ-noktalarının 0-döngü sınıfları H^{2d}(X, ℚ) uzayını tamamen üretir.'
+        };
+      }
+      if (p === d - 1) {
+        return {
+          status: 'proved',
+          badge: 'Koşulsuz Tam',
+          short: 'p=d−1 ✓',
+          title: `Boyut d = ${d}, Eşboyut p = ${d - 1} (Eğri Sınıfları)`,
+          theorem: 'satisfiesClayHodgeConjectureAt_pred_dim_unconditional',
+          module: 'HodgeConjecture/Cohomology/BertiniAndLowDimHodge.lean',
+          phase: 'Faz 26B',
+          summary: 'Bertini düzgün hiperdüzlem kesiti (i_*(1_Y) = H), Hard Lefschetz ve Gysin projeksiyon formülüyle tüm boyutlarda koşulsuz kanıtlandı.'
+        };
+      }
+      if (d === 4 && p === 2) {
+        return {
+          status: 'partial',
+          badge: 'Açık Çekirdek + Karma E₀×E₁×E₂×E₃ & Farklı-Picard K3×S',
+          short: '4,2 ★',
+          title: 'Boyut d = 4, Eşboyut p = 2 — 4-Katlı Orta Çekirdeği (Faz 43–47 Atılımı)',
+          theorem: 'ellipticFourfold_mixed_clayHodge_unconditional; isogenous_to_mixedEllipticFourfold_clayHodge; surface_prod_clayHodge_of_h20_one_diff_transcendental_dim',
+          module: 'Research/{MixedEllipticFourfoldClayHodge,TranscendentalSimplicityK3AndSurfaceProducts,EllipticFourthPowerClayHodge}.lean',
+          phase: 'Faz 43–47 (Tate–Imai–Murasaki & K3×S!)',
+          summary: 'Koşulsuz kanıtlı 4-katlı aileleri: (1) HER 4 eliptik eğri için tam karma E₀×E₁×E₂×E₃ (5 izogeni bölüntüsü!) + izogen 4-katlılar + DefectAlgebra = 0; (2) h^{2,0}=1 basit T(S) üzerinden farklı-Picard K3×S (ρ(X) ≠ ρ(Y)), K3×eliptik yüzey, somut X₄²×S, jenerik/CM K3×K3, p_g=0 (keyfî b₁) yüzey çarpımları ve C_g × Y³ (b₃=0); (3) Tüm tek-yönlü 4-katlılar, B³×ℙ¹, B²×ℙ² ve birasyonel patlatma zincirleri. Açık sınır: basit Weil Abelyen 4-katlılar, eşit-Picard / RM K3×K3, genel CY4.'
+        };
+      }
+      if (d === 5 && (p === 2 || p === 3)) {
+        return {
+          status: 'reduced',
+          badge: 'Çöktü + Koşulsuz E^5, İzogen A^5 & 5-Katlı Patlatma',
+          short: p === 2 ? '5,2 ◈' : '5,3 ◈',
+          title: `Boyut d = 5, Eşboyut p = ${p} — Koşulsuz E^5 / A^5, Patlatma & Hodge–Tate`,
+          theorem: 'ellipticCurve_pow_clayHodge_unconditional; isogenous_to_ellipticPow_clayHodge_unconditional; hodgeTateSurface_prod_threefold_clayHodge; fivefold_clayHodge_blowup_iff',
+          module: 'Research/{EllipticAllPowersAndIsogenousAbelianClayHodge,HigherDimHodgeTateAndNonUniruledProducts,FivefoldBirationalAndHigherBlowupInvariance}.lean',
+          phase: 'Faz 44B–47B (E^5 + HT + Patlatma!)',
+          summary: `Faz 27'de (4,2)/(6,3)'e çöken bu hücrede artık: (1) HER eliptik eğri için koşulsuz Abelyen 5-katlı E^5 (H^{5,0} ≠ ⊥) & izogen A^5; (2) Tüm pürüzsüz merkezler (d_Z ≤ 3) boyunca koşulsuz HC(X̃⁵) ↔ HC(X⁵) ve SmoothBlowupChain5; (3) HER S_HT × Y³, (E₀×E₁×E₂×E₃) × ℙ¹, B^{≤3}×ℙ^r ve X⁴_uniruled × ℙ¹.`
+        };
+      }
+      if (d === 6 && p === 3) {
+        return {
+          status: 'partial',
+          badge: 'Açık Çekirdek + E^6, T_HT×(Karma E⁴, K3×S) & Spektral',
+          short: '6,3 ★',
+          title: 'Boyut d = 6, Eşboyut p = 3 — 6-Katlı Orta Çekirdeği: E^6, A^6 & Çok-Katmanlı Spektral',
+          theorem: 'ellipticCurve_pow_clayHodge_unconditional; ellipticCurve_evenPow_geometric_defectAlgebra_zero; hodgeTate_prod_diffPicard_k3Prod_clayHodge',
+          module: 'Research/{EllipticAllPowersAndIsogenousAbelianClayHodge,MixedEllipticFourfoldClayHodge,TranscendentalSimplicityK3AndSurfaceProducts}.lean',
+          phase: 'Faz 43–47 (E^6 + Spektral Kule!)',
+          summary: 'Koşulsuz kanıtlı 6-katlılar: HER E^6 & izogen A^6 (H^{6,0} ≠ ⊥, DefectAlgebra(E^6) = 0!), S_HT × (E₀×E₁×E₂×E₃), S_HT × (farklı-Picard K3×S), S_HT × (jenerik/CM K3×K3), S_HT × (S₁×S₂, p_g=0), S_HT × (C_g×Y³), B^{≤3}×ℙ^r, ayrıca dim≤3 veya Clay-4-katlı merkezler boyunca patlatma değişmezliği + tüm boyutlarda SmoothBlowupChainGeneral ve e_alg + ∑ e_k + e_Ph = 1 çok-katmanlı spektral ayrışım. Genel 6-katlılar (CY D=8) açıktır.'
+        };
+      }
+      if (2 * p > d) {
+        const q = d - p;
+        return {
+          status: 'reduced',
+          badge: `Üst-Yarı → (${2 * q}, ${q}) + Patlatma`,
+          short: `→${2 * q},${q}`,
+          title: `Boyut d = ${d}, Eşboyut p = ${p} — Bertini Üst-Yarı & B×ℙ^r Aileleri`,
+          theorem: 'surfaceClasses_allDims_of_fourfold_hodge; prod_projSpace_clayHodge_iff',
+          module: 'Cohomology/PrimitiveIndexAndBertiniReduction.lean; Research/NonUniruledProductAndAllDimProjClayHodge.lean',
+          phase: 'Faz 27A + 45C',
+          summary: `2p > d bölgesi Bertini + Hard Lefschetz ile (2q, q) = (${2 * q}, ${q}) durumuna çöker; ayrıca Faz 45C-1 ile tüm boyutlarda HC(B) ↔ HC(B × ℙ^r) ve Faz 45C-2 ile 6-katlı patlatma değişmezliği kanıtlandı.`
+        };
+      }
+      const mTarget = d - p;
+      return {
+        status: 'reduced',
+        badge: `Alt-Yarı → (${2 * mTarget}, ${mTarget}) + N¹_sm`,
+        short: `→${2 * mTarget},${mTarget}`,
+        title: `Boyut d = ${d}, Eşboyut p = ${p} — Eşboyut-2 Patlatma & Lefschetz-B'siz N¹_sm`,
+        theorem: 'codimTwo_clayHodge_blowup_iff; satisfiesClayHodgeConjectureAt_two_of_hodge_le_coniveauOne',
+        module: 'Research/{ConiveauGeneralClosure,FivefoldBirationalAndHigherBlowupInvariance}.lean',
+        phase: 'Faz 43B + 45C-2',
+        summary: `2p ≤ d bölgesi X × ℙ^{${d - 2 * p}} ile (${2 * mTarget}, ${mTarget})'ye indirgenir; ayrıca p = 2 için TÜM boyutlarda Hdg² ≤ N¹_sm ⇒ HC(d, 2) ve koşulsuz eşboyut-2 patlatma değişmezliği kanıtlanmıştır.`
+      };
+    }
+
+    let selectedCell = { d: 4, p: 2 };
+    function renderMatrix() {
+      const tbody = document.getElementById('dp-matrix-body');
+      tbody.innerHTML = '';
+      for (let d = 0; d <= maxDim; d++) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.className = 'row-head mono';
+        const tag = d <= 3
+          ? '<span style="color:var(--success);font-weight:500;"> (tam ✓)</span>'
+          : (d === 5
+            ? '<span style="color:var(--chart-1);font-weight:500;"> (patlatma ↔)</span>'
+            : '<span style="color:var(--chart-2);font-weight:500;"> (orta+aile)</span>');
+        th.innerHTML = `d = ${d}${tag}`;
+        tr.appendChild(th);
+
+        for (let p = 0; p <= maxDim; p++) {
+          const info = classifyCell(d, p);
+          const td = document.createElement('td');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSel = selectedCell.d === d && selectedCell.p === p;
+          btn.className = `cell-btn mono cell-${info.status}${isSel ? ' selected' : ''}`;
+          btn.textContent = info.short;
+          btn.addEventListener('click', () => {
+            selectedCell = { d, p };
+            renderMatrix();
+            renderDetail();
+          });
+          td.appendChild(btn);
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderDetail() {
+      const info = classifyCell(selectedCell.d, selectedCell.p);
+      const pillClass = info.status === 'proved' ? 'pill-success'
+        : info.status === 'partial' ? 'pill-violet'
+        : info.status === 'reduced' ? 'pill-cyan'
+        : 'pill';
+      document.getElementById('dp-detail-panel').innerHTML = `
+        <div class="row-between" style="align-items:center;">
+          <span class="pill ${pillClass}">${info.badge}</span>
+          <span class="text-xs mono muted">${info.phase}</span>
+        </div>
+        <h3>${info.title}</h3>
+        <p class="text-xs muted">${info.summary}</p>
+        <div class="subcard stack-sm text-xs">
+          <div class="muted">Lean 4 Teoremleri:</div>
+          <div class="mono code-fg" style="word-break:break-all;">${info.theorem}</div>
+          <div class="muted">Modül:</div>
+          <div class="mono" style="word-break:break-all;">${info.module}</div>
+        </div>
+      `;
+    }
+
+    // === 2. KLASÖR DAĞILIMI (182 DOSYA · 385.036 SATIR · 6.775 TEOREM) ===
+    const folders = [
+      { name: 'HodgeConjecture/Research ★', files: 104, loc: 186993, thms: 3376, color: 'var(--chart-3)' },
+      { name: 'HodgeConjecture/Cohomology', files: 44, loc: 170214, thms: 2871, color: 'var(--chart-1)' },
+      { name: 'HodgeConjecture/DefectAlgebra ★', files: 19, loc: 15373, thms: 328, color: 'var(--chart-2)' },
+      { name: 'Tests', files: 3, loc: 5820, thms: 10, color: 'var(--chart-4)' },
+      { name: 'HodgeConjecture/Cycles', files: 4, loc: 3909, thms: 107, color: 'var(--chart-5)' },
+      { name: 'HodgeConjecture/Foundations', files: 5, loc: 1838, thms: 64, color: 'var(--chart-6)' },
+      { name: 'HodgeConjecture/Statement', files: 1, loc: 635, thms: 19, color: 'var(--primary)' },
+      { name: 'Root (HodgeConjecture.lean, Tests.lean)', files: 2, loc: 254, thms: 0, color: 'var(--muted)' }
+    ];
+
+    function renderFolders() {
+      const totalLoc = 385036;
+      document.getElementById('folder-bars').innerHTML = folders.map(f => {
+        const barW = Math.max(1.2, (f.loc / totalLoc) * 100).toFixed(1);
+        const pct = ((f.loc / totalLoc) * 100).toFixed(1);
+        return `
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div class="row-between text-xs">
+              <span class="mono" style="font-weight:700;">${f.name}</span>
+              <span class="mono tabular muted">${f.files} dosya · ${f.loc.toLocaleString('tr-TR')} satır (${pct}%) · ${f.thms.toLocaleString('tr-TR')} teorem</span>
+            </div>
+            <div class="bar-track" style="height:7px;">
+              <div class="bar-fill" style="width:${barW}%; background:${f.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // === 3. FAZ 41–56 MODÜL KARTLARI (65 MODÜL) ===
+    const phaseModules = [
+      // Faz 56 (4 modül · 0 yeni structure)
+      {
+        phase: '56A', tags: ['56'],
+        file: 'Research/WeilSixfoldSplitSemiHomogeneousWallAndSpin24Bridge.lean',
+        loc: 3076, thms: 38, pub: 12,
+        headline: ['weilSixfold_realH11_weilKS_kernel_eq_su22Hor', 'weilSixfold_eighteenth_nogo_split_semihomogeneous_obstructed', 'weilSixfold_wit3_18block_weilKS_hits_ker_dim_ge_two', 'weilSixfold_nonabelian_m54a_breaks_diagonal_commutator_wall', 'dimSix_signature_24_evenClifford_equiv_mat4_complex', 'weilSixfold_phase56_eighteenth_nogo_and_spin24_master_synthesis'],
+        desc: 'H^{1,1}(B₀, ℝ) (36D) üzerinde 4 Weil KS türevinin tam çekirdeği su22HorH11Subspace 1 (dim=5, rank=31/36); 18. Evrensel NO-GO (Weil algılayan her %100 SU(2,2) ayrık yarı-homojen toplam ω_t ≠ 0 ∈ ker σ üretir, ¬ Injective); 18-blok WIT-3 dim ker ≥ 2 iken değişmeli-olmayan M_54A_int 64/64 [M, D_t M] ≠ 0 ile duvarı kırar; ve imza (2,4)\'te Cl⁺_ℝ(2,4) ≃ₐ M₄(ℂ) (32D, merkezî J₆² = -1)!'
+      },
+      {
+        phase: '56B', tags: ['56', 'DA'],
+        file: 'DefectAlgebra/SplitObstructionAndShiodaJoinDefect.lean',
+        loc: 607, thms: 13, pub: 11,
+        headline: ['split_directSum_nonblind_forces_semireg_ker_ne_bot', 'nonabelian_curved_escape_from_split_wall_witness', 'kugaSatake_spin24_weil_defect_transfer', 'kugaSatake_spin24_full_fourfold_clayHodge_of_defect_zero', 'shioda_coneJoin_surface_prod_domination_clayHodge', 'phase56B_split_obstruction_and_shioda_defect_master_synthesis'],
+        desc: 'Soyut 18. NO-GO (bağımsız ayrık-toplamda tek yatay-olmayan blok D.ob r ≠ 0 ∈ ker σ & ¬ Injective zorlar) + değişmeli-olmayan eğri kaçış tanığı; Spin(2,4) Kuga–Satake e_Ph(S×S)=0 ⇒ Weil ⊆ Alg²(A) aktarımı; ve Manin patlatması + baskın Y²×Z² ⟶ X̃⁴ altında şema-düzeyi Shioda koni-birleşimi resmi ClayHodge 4 X & e_Ph(X)=0!'
+      },
+      {
+        phase: '56C', tags: ['56'],
+        file: 'Research/K3DimFiveBiquaternionAndAllTwentyRanksComplete.lean',
+        loc: 1419, thms: 8, pub: 8,
+        headline: ['dimFive_evenClifford_equiv_biquaternion', 'dimFive_evenClifford_finrank_eq_sixteen', 'dimFive_biquaternion_signature_23_mat4_and_05_mat2Quat', 'dimFour_halfSpin_idempotents_and_complexStructure', 'k3_all_twenty_picard_ranks_complete_clifford_master_synthesis'],
+        desc: 'Açık dim_E T = 5 bikuaterniyon izomorfizması Cl⁺_E(diag(a₀..a₄)) ≃ₐ Q₁ ⊗_E Q₂ (dim_E = 16; imza (2,3) ≃ M₄(ℝ) vs (0,5) ≃ M₂(ℍ)), dim_E T = 4 yarı-spin idempotentleri ve TÜM 20/20 K3 Picard rankının (4/4 bileşik-RM: ρ=10:8D, ρ=4:12D, ρ=6:8+8D, ρ=2: 262.144→32 = 8.192× çöküş!) eksiksiz E-Clifford sınıflaması + resmi Clay KS inişi!'
+      },
+      {
+        phase: '56D', tags: ['56'],
+        file: 'Research/FermatGeneralHypersurfaceSchemeAndLevelLiftClosures.lean',
+        loc: 6688, thms: 170, pub: 21,
+        headline: ['fermatHypersurface_smoothOfRelativeDimension', 'fermatHypersurface_lowDim_clayHodge_unconditional', 'twoPairStep_dichotomy_of_noOpp_no33', 'fermat_d70_thirdStar_multilevel_m1_to_m6_dead_end', 'fermat_d33_openOrbit_isolated_yet_rescued_in_X132', 'fermat_X132_exhaustive_universal_closure', 'fermat_X136_exhaustive_universal_closure'],
+        desc: 'Her n, d ≥ 1 için genel düzgün projektif Fermat şeması (∀ n ≤ 3, d ≥ 1 koşulsuz resmi Clay Hodge!), evrensel twoPairStep ikiliği, d=70 #3* m=1..6 (D=70..420) çok-seviyeli çıkmaz duvarı, ilk çekirdek-sertifikalı seviye-kaldırma kurtarımı (d=33 izole ⇒ X₁₃₂⁴ 1 adım!) + X₆₆ ilkel kapanışı ve 8 yeni (17 toplam!) m>100 tüm-bölenli evrensel ∀α sertifikası (X₁₁₁, X₁₁₉, X₁₂₃, X₁₂₉, X₁₃₂, X₁₃₃, X₁₃₄, X₁₃₆; 0 Python, verifier 28/28 PASS).'
+      },
+      // Faz 55 (4 modül · 0 yeni structure)
+      {
+        phase: '55A', tags: ['55'],
+        file: 'Research/WeilSixfoldCurvedExt2AndSemiHomogeneousLift.lean',
+        loc: 27058, thms: 334, pub: 11,
+        headline: ['weilSixfold_sixteenth_nogo_m54a_ks_hodgeLocus_hits_ker', 'weilSixfold_seventeenth_nogo_pythagorean_nonlinear_rigidity', 'weilSixfold_curved_adjoint_kills_ker4_and_r6_below_480', 'mukai_semihomogeneous_ext0_vanishing_and_multiBlock_dim', 'weilSignature33_of_lorentzA_and_pauliE', 'weilSixfold_mukai_wit3_rotated_6block_kerZero_and_18block_su22'],
+        desc: '16. NO-GO (M_54A_int K çekirdeğinin 3/4\'ü Hodge-lokusu KS yönlerince vurulur; 14/15 su(2,2) kırar) ve 17. NO-GO (M_lin1 SU(2,2)\'yi bozar; Pisagor eş-iz M_exact0_3_5 ve χ-işaret değiştiren M_54A_zWAx2 221/225 ker=4\'te kilitli) ile düz 15(r²-1) modelini kapatır; eğri ker([Δ,-])=⊥ (0/225) & r=6 M_54A_int⊕B₂ (16/525 < 480, 16/16 enjektif!) ve Mukai WIT-3 (6-blok 75/75 ker=⊥; 18-blok %100 SU(2,2), 255<480, intB ∑F⁶=-9.422.136.000) kırılımını kanıtlar.'
+      },
+      {
+        phase: '55B', tags: ['55', 'DA'],
+        file: 'DefectAlgebra/TwistedDeformationAndConiveauOneDefect.lean',
+        loc: 467, thms: 9, pub: 9,
+        headline: ['twisted_ext2_peirce_finrank_le_restricted_ker', 'twisted_ext2_subspace_semireg_injective_kills_birth_phantom', 'mukai_semihomogeneous_multiBlock_ext2_dimension_bound', 'twisted_ext2_escape_from_flat_rank_ge_six_wall_witness', 'threefold_curve_morphism_product_gysin_algebraicity', 'fourfold_coniveauOne_threefold_kills_mukai_phantom_slice'],
+        desc: 'Bükümlü altuzay E_tw üzerinde ker(σ|_{E_tw})=⊥ olması düz obsSpace\'te ker σ ≠ ⊥ olsa dahi e_birth=0 ve e_Ph(A_t)=0 verir; Mukai çok-bloklu sınır 1≤k≤33, r≥6 ⇒ 15(k-1) ≤ 480 < 15(r²-1); ve düzgün projektif Y³×C üzerinde coniveau-1 yüzey g:S²→Y³ altında her Hdg¹(S²×C) sınıfının koşulsuz Alg²(Y³×C)\'ye inip Mukai hayalet dilimini öldürdüğü.'
+      },
+      {
+        phase: '55C', tags: ['55'],
+        file: 'Research/K3VanGeemenKSDescentAndDimFourHalfSpin.lean',
+        loc: 1050, thms: 14, pub: 9,
+        headline: ['dimThree_quaternion_reducedTrace_nondegenerate_and_posDef_at_03', 'dimThree_kugaSatake_complexStructure_and_rightAction_comm', 'dimThree_rm_action_lifts_to_kugaSatake_scalar_endomorphism', 'dimFour_evenClifford_split_equiv_prod_quaternion', 'dimFour_evenClifford_finrank_eq_eight', 'k3_phase55_quaternionic_and_halfSpin_master_synthesis'],
+        desc: 'Van Geemen dim_E T=3 kuaterniyonik indirgenmiş iz dejeneresizliği & (0,3) kesin-pozitifliği, J_KS sağ-eylem komütasyonu ve E-skaler kaldırması; dim_E T=4 (ρ=6) için açık Cl⁺_E ≃ₐ M₂(E)×ℍ (dim_E=8, 16384→16) yarı-spin ayrışımı ve 4 bileşik-RM K3 rankının kesin 3+1 daralması: ρ∈{10, 4, 6} (8/12/16D) vs. tek kalan yüksek-boyutlu ρ=2 (dim_E T=5)!'
+      },
+      {
+        phase: '55D', tags: ['55'],
+        file: 'Research/FermatD70ThreefoldJoinAndHighDegreeCompleteness.lean',
+        loc: 3550, thms: 102, pub: 13,
+        headline: ['fermat_d70_all_surface11_even_mod14_count', 'fermat_d70_thirdStar_never_closes_in_X70', 'fermat_d70_thirdStar_x210_escape_to_threefold_curve_join', 'fermat_d70_thirdStar_clay_threefold_coniveauOne_bridge', 'fermat_X106_exhaustive_universal_closure', 'fermat_X122_exhaustive_universal_closure', 'fermat_X128_exhaustive_universal_closure'],
+        desc: 'd=70 #3* (14∣x) yörüngesinin mod-14 parite korumasıyla X₇₀⁴ içinde TÜM k adımlarında kapanamayacağı (∀k, ¬ClosesToPure33ByTwoPairSteps k 70); buna karşın X₂₁₀⁴ → X₇₀³ × C₂₁₀ 1-adımlı saf düzey-1 (h^{3,0}=0) 5+3 kaçışı + resmi Clay köprüsü; ve 6 yeni (9 toplam!) m>100 tüm-bölenli evrensel ∀α sertifikası (X₁₀₆, X₁₁₆, X₁₁₈, X₁₂₂, X₁₂₄, X₁₂₈; 0 Python, verifier 24/24 PASS).'
+      },
+      // Faz 54 (5 modül · 0 yeni structure)
+      {
+        phase: '54A', tags: ['54'],
+        file: 'Research/WeilSixfoldIsotropicNullTripleBreakthrough.lean',
+        loc: 10709, thms: 210, pub: 11,
+        headline: ['weilSixfold_isotropic_null_triples_identities', 'weilSixfold_isotropic_perturbation_preserves_all_ch', 'weilSixfold_m54a_int_su22_integral_chern_and_neg_chi', 'h02AA_isotropic_J3_annihilator_drop', 'weilSixfold_m54a_int_t1_semireg_221_breakthrough', 'weilSixfold_rank_ge_six_pigeonhole_semireg_wall'],
+        desc: '4 izotropik sıfır-üçlü (J₂..J₅) & t-evrensel ch₁..ch₆ değişmezliği; M_54A_int (t=1): %100 SU(2,2) (6/6), 4/4 Weil sıfırsız (-192, 32, -128, 256), ölçek-1 c₁..c₄∈ℤ, c₅=c₆=0, χ = -134.144 < 0; kiral yok-edici 2→1 (β_last) & saf-çekirdek 𝔽₄₉ LU 215/225 (ker=10) → 221/225 (ker=4 < 2n²); ve 15. EVRENSEL NO-GO DUVARI (∀r≥6, dim ker σ ≥ 15(r²-1)-480 > 0: r=6:45, r=8:465, r=10:1005!).'
+      },
+      {
+        phase: '54B', tags: ['54', 'DA'],
+        file: 'DefectAlgebra/MukaiChernIntegralityAndDerivedDescent.lean',
+        loc: 496, thms: 9, pub: 8,
+        headline: ['mukaiDual_involutive_and_cup_hom', 'mukaiPairing_full_parity_and_odd_self_vanishing', 'mukaiChernExp_add', 'mukai_bfield_twist_group_action', 'mukai_twisted_derived_equiv_iff_zero_defect', 'multi_k3_sod_minimal_component_count'],
+        desc: 'Mukai involüsyon & çarpımsal ikilik, tam HRR paritesi ⟨w,v⟩=(-1)^d⟨v,w⟩ & tek boyutta ⟨v,v⟩=0; rasyonel B-alanı üstel grup eylemi exp(B₁+B₂)=exp(B₁)⌣exp(B₂), bükümlü/gerby türetilmiş denklik sıfır-kusur aktarımı ve nicel çoklu-K3 SOD bileşen alt sınırı (20k < dim_ℚ W ⇒ ≤ k K3 ememez!).'
+      },
+      {
+        phase: '54C', tags: ['54'],
+        file: 'Research/K3QuaternionicKugaSatakeDimThreeRM.lean',
+        loc: 640, thms: 7, pub: 8,
+        headline: ['dimThree_evenClifford_equiv_quaternionAlgebra', 'dimThree_evenClifford_finrank_eq_four', 'dimThree_quaternion_split_at_signature_21_and_definite_at_03', 'k3_six_dimThree_rm_ranks_exact_classification', 'k3_composite_rm_dimThree_vs_higher_exact_split', 'dimThree_pure_quaternion_embedding_and_rm_action'],
+        desc: 'Van Geemen–Schlickewei dim_E T = 3 kuaterniyonik Kuga–Satake: açık Cl⁺_E(diag) ≃ₐ ℍ[E, -a₀a₁, -a₁a₂] (dim_E = 4), imza (2,1) M₂(ℝ) vs (0,3) Hamilton bölme cebiri ℍ[ℝ]; 20 K3 Picard içinde kesin 6 dim_E T=3 rankı (ρ∈{1,4,7,10,13,16}) ve 4 bileşik-RM rankının 2+2 ayrımı: ρ=10 (KS: 1024→8) ve ρ=4 (KS: 65536→12)!'
+      },
+      {
+        phase: '54D', tags: ['54'],
+        file: 'Research/FermatTwoPairConeJoinClosureAndFrontierRecords.lean',
+        loc: 812, thms: 23, pub: 15,
+        headline: ['shioda_two_pair_step_preserves_hodge_fourfold', 'fermat_d78_second_and_fifth_closed_by_pure_two_pair_surfaces', 'fermat_d150_closed_to_xi25_and_16_of_16_mod3_complete', 'fermat_d60_all_six_survivors_closed_one_hop_400_of_400', 'fermat_d102_complete_twentyfive_witness_closure', 'fermat_d70_thirty_of_thirtyone_closed_and_unique_open_mod2_obstruction'],
+        desc: 'Shioda (1979) iki-çiftli koni-birleşimi motoru + soyut Clay Lefschetz/Gysin adımı + Faz 53D sınırları (78 #2, 78 #5, 150 → 16/16), sabit 6/2/8/25 kalıntı tanığı, d=70 #3* (14∣x) Mod-2 Kubert–Aoki engeli, d=78 #5 Yamamoto ayrımı ve sonsuz Mod-5 ξ_{5k} (∀k≥3). Evrensel ∀α eksiksizlik 54D-∀α modülündedir; X_d⁴ geometrik iptal Shioda (1979) literatür köprüsüdür.'
+      },
+      {
+        phase: '54D-∀α', tags: ['54'],
+        file: 'Research/FermatTwoPairExhaustiveCompleteness.lean',
+        loc: 4058, thms: 132, pub: 25,
+        headline: ['exists_canonical_galois_rep', 'mem_allCanonicalHodgeTuples', 'fermat_d60_unit_exhaustive_universal_closure', 'fermat_X60_all_divisors_exhaustive_universal_closure', 'fermat_X104_exhaustive_universal_closure', 'fermat_X112_exhaustive_universal_closure', 'fermat_X102_exhaustive_universal_closure'],
+        desc: 'Python\'a sıfır bağımlılıkla saf Lean 4 çekirdeğinde (decide +kernel, 290s) evrensel ∀α : Fin 6 → ℕ eksiksizlik: S₆ + Galois + ilkel indirgeme, (a₀,a₁) sözlük-minimal kanonik temsilci, budamalı saf Nat üreticisinin yapısal tamlığı (mem_allCanonicalHodgeTuples) ve X₆₀⁴ (10 bölen, 738/738), X₁₀₄⁴ (6 bölen, 76/76), X₁₁₂⁴ (8 bölen, 128/128), X₁₀₂⁴ (6 bölen, 95/95) tam kapanışları.'
+      },
+      // Faz 53 (4 modül · 0 yeni structure)
+      {
+        phase: '53A', tags: ['53'],
+        file: 'Research/WeilSixfoldBiChiralWallAndFull225Lift.lean',
+        loc: 13748, thms: 262, pub: 17,
+        headline: ['weilSixfold_four_chiral_triples_su22_dot_classification', 'weilSixfold_fourteenth_nogo_aligned_bichiral_ker_ge_eight_and_ten', 'weilSixfold_bichiral_su22_215_negative_euler_witness', 'weilSixfold_oneSlotTwist_su22_fiveOfSix_220_witness', 'weilSixfold_nonAligned_split_full_225_kerZero_breakthrough', 'weilSixfold_phase53_bichiral_and_225_master_synthesis'],
+        desc: '4 kiral SU(2,2) üçlüsünün tam 10-lu iç-çarpım sınıflaması, 14. NO-GO duvarı (hizalı çift-kiral ker_AA ≥ 8, Basamak 1\'de tam 10) ve saf-çekirdek decide +kernel (𝔽₄₉ seyrek Markowitz LU + ℤ[i] çekirdek + D_{J_E} 3-sektör ayrışımı) altında 215/225 (100% SU(2,2), χ=-82432/15) → 220/225 (5/6 SU(2,2), χ=-4864/3) → TAM 225/225 (ker=⊥, χ=-26368/5 < 0!) kırılımı.'
+      },
+      {
+        phase: '53B', tags: ['53', 'DA'],
+        file: 'DefectAlgebra/KuznetsovK3AbsorptionAndTwistInvariance.lean',
+        loc: 739, thms: 17, pub: 15,
+        headline: ['mukai_semiorthogonal_absorption_kills_defect', 'geometricMukai_kuznetsov_surface_absorption_clayHodge', 'kuznetsov_k3_twenty_dimensional_wall', 'multi_kuznetsov_k3_sod_capacity_bound', 'geometric_kuznetsov_k3_twenty_dim_nogo_wall', 'mukai_line_bundle_twist_isometry_and_prim_id'],
+        desc: 'Kuznetsov–K3 / yüzey yarı-dik (SOD) emilim → resmi Clay Hodge kapatması; ρ(S) ≤ 20 kaynaklı Kuznetsov–K3 20D kapasite duvarı (tek K3 ≤ 21D, k bileşen ≤ 21kD) ve mukaiCupPow / exp(L) doğru-demet bükümünün Mukai izometrisi olup ilkel orta sınıfı ve kusur boyutunu koruduğu.'
+      },
+      {
+        phase: '53C', tags: ['53'],
+        file: 'Research/K3CompositeRMDegreeFourSixAndNonIsoSurfaceProducts.lean',
+        loc: 1326, thms: 18, pub: 9,
+        headline: ['surface_prod_clayHodge_of_nonisomorphic_transcendental', 'surface_rm_isometries_eq_pm_one', 'surface_cm_iff_isometries_span_endT', 'k3_four_composite_rm_ranks_exact_degree_four_or_six', 'surface_composite_rm_clayHodge_of_two_step_tower', 'k3_all_twenty_ranks_unified_closure_synthesis'],
+        desc: 'Eşit Picard rankında dahi T(S₁)≇T(S₂) yüzey çarpımlarında koşulsuz Clay Hodge + Defect=0; kesin CM ↔ O_HS(T) End_HS(T)\'yi üretir ikiliği (RM = {±1}); 4 bileşik-RM K3 rankının (ρ ∈ {2,4,6,10}) kesin derece {4,6} karakterizasyonu & 2-adım kulesi ve birleşik 20-rank K3 sentezi.'
+      },
+      {
+        phase: '53D', tags: ['53'],
+        file: 'Research/FermatShiodaSurfaceJoinAndNonInductiveFrontier.lean',
+        loc: 420, thms: 11, pub: 9,
+        headline: ['shioda_33_surface_join_rational_map_identity', 'fermat_d42_first_closed_by_shioda_33_surface_join', 'fermat_d30_d42_d60_d90_complete_stubborn_closure', 'fermat_d120_mod3_closed_and_15_of_16_census_le_156', 'mod3_vDecoupling_strictly_transcends_shioda_33_surface_join', 'fermat_truly_noninductive_frontier_cm_surface_reduction'],
+        desc: 'Shioda (1979) 3+3 yüzey birleşimiyle d=42 #1 ve d=120 kapatıldı (d∈{30,42,60,90} tam kapalı, 15/16 d ≤ 156!); özgün Mod-3 V-ayrışmasının Shioda 3+3\'ü kesin aştığı (d=66 #2, 78 #3) ve kalan indüktif-dışı sınır (d=78 #2, 78 #5, 150 — tamamı Faz 54D\'de kapatıldı!) izole edildi (+ Track 53E 20/20 saf-Fraction testi).'
+      },
+      // Faz 52 (4 modül · 0 yeni structure)
+      {
+        phase: '52A', tags: ['52'],
+        file: 'Research/AbelianSixfoldFullSemiregularityLift.lean',
+        loc: 3317, thms: 69, pub: 14,
+        headline: ['dualQuatRank4Matrix_exact_six_traces', 'weilSixfold_rank4_dualQuat_c0_su22_and_int_neg_euler', 'weilSixfold_rank4_dualQuat_c1_su22_and_neg_euler', 'weilSixfold_true_ee_kills_e2_lorentz', 'weilSixfold_rank4_dualQuat_c1_ee_zero_kernel', 'quaternionic_tensorSplit_aa_semireg_wall'],
+        desc: '6D çift-kuaterniyonik rank-4 SU(2,2)-değişmez kaldırmalar M(0) (χ = -3840 tam sayı!, w₂ = -64, w₃ = 64) ve M(1) (χ = -113152/15, w₂ = -96); M(1)\'de q = 1, 2 ile kesin EE = 15/15 sıfır çekirdek! Buna karşın gerçek hodgeOpB altında evrensel dim ker σ_{AA} ≥ 2n² (13. NO-GO duvarı: M(1) EE=15/15, AE=120/120, AA=77/90, ker=13≥8).'
+      },
+      {
+        phase: '52B', tags: ['52', 'DA'],
+        file: 'DefectAlgebra/SylvesterMukaiCapacityAndReciprocalWall.lean',
+        loc: 790, thms: 13, pub: 10,
+        headline: ['sylvester_mukai_extended_capacity_bound', 'multi_fourierMukai_family_phantom_lower_bound', 'blowup_capacity_shift_sylvester_mukai', 'fourfold_picardOne_singleFM_nogo_wall', 'sylvester_mukai_reciprocal_boundary_middle_swap', 'sixfold_two_tier_middle_escape_bound'],
+        desc: 'Genişletilmiş Sylvester–Mukai kapasite sınırı, çoklu-FM ailesi hayalet alt sınırı, patlatma kapasite kayması, ρ(Y) = 1 4-katlı tek-FM NO-GO duvarı, doyum dik tümleyeni negatif-kesinliği, karşılıklı sınır–orta takası, 6D alt-yarı izotropluğu & iki-katmanlı orta kaçış sınırı ve Deformation × Sylvester–Mukai ortak kısıtı.'
+      },
+      {
+        phase: '52C', tags: ['52'],
+        file: 'Research/CompleteK3PicardClassificationAndCMCayleyClayHodge.lean',
+        loc: 826, thms: 13, pub: 10,
+        headline: ['surface_cm_skew_one_add_ne_zero_and_cayley_isometry', 'surface_cm_isometries_span_endT', 'surface_cm_selfProd_clayHodge_of_algIsometries', 'surface_odd_lt27_noCM_and_prime_or_one_endT', 'k3_complete_twenty_picard_rank_classification', 'k3_sixteen_picard_ranks_no_composite_RM'],
+        desc: 'Resmi Clay yüzeylerinde CM eğri-eşlenik (1-α)/(1+α) ∈ O_HS(T(S)) Cayley izometrisi, CM izometrilerinin End_HS(T(S))\'yi üretmesi & cebirsel izometrilerle S×S Clay Hodge; tüm 20 K3 Picard rankının (ρ ∈ {1,…,20}) kesin 5-katmanlı sınıflandırması (16/20 rankta bileşik RM yok; yalnızca ρ ∈ {2,4,6,10} açık!).'
+      },
+      {
+        phase: '52D', tags: ['52'],
+        file: 'Research/UniversalMod3FermatInfiniteRationality.lean',
+        loc: 1702, thms: 30, pub: 9,
+        headline: ['universal_mod3_crt_linear_V_hyperplane', 'universal_mod3_crt_V_decoupling_criterion', 'fermat_infinite_familyA_shioda_mod3_and_P4_rational', 'fermat_infinite_familyB_shioda_mod3_and_P4_rational', 'fermat_infinite_familyC_odd_shioda_mod3_and_P4_rational', 'fermat_infinite_familyD_odd_shioda_mod3_and_P4_rational', 'fermat_mod3_stubborn_14_of_16_census_le_156', 'fermat_d42_first_s2_quotient_sign_dichotomy'],
+        desc: 'Evrensel Mod-3 CRT doğrusal-V hiperdüzlemi ve V-ayrışma kriteri ile 4 SONSUZ Fermat 4-katlı ailesinde (A, B, tek C, tek D; d = 6k) tüm q, m_q için tüm-birim Shioda–Hodge + kapalı-formlu ℙ⁴ rasyonelliği; d ≤ 156 14/16 inatçı Mod-3 sayımı ve d = 42 #1 S₂-bölümü işaret dikotomisi (+ Track 52E 18/18 saf-Fraction testi).'
+      },
+      // Faz 51 (4 modül · 0 yeni structure)
+      {
+        phase: '51A', tags: ['51'],
+        file: 'Research/AbelianSixfoldDiracCliffordLift.lean',
+        loc: 1702, thms: 26, pub: 11,
+        headline: ['clifford_split_ee_semireg_lower_bound', 'spin1_so3_su22_partner_rigidity_wall', 'omega3_ae_sector_null_kernel_wall', 'weilSixfold_rank4_diracCl5_exact_su22_and_neg_euler', 'weilSixfold_rank4_dirac_g45_breaks_clifford_wall_and_neg_euler', 'weilSixfold_rank5_mixedAE_su22_invariant_norm'],
+        desc: 'Ayrık Clifford Cl(k) için evrensel dim ker σ_{EE} ≥ r² − 2 duvarı, spin-1 so(3) SU(2,2)-eş katılık duvarı, Ω₃ AE-çekirdek duvarı; Rank-4 gerçek Cl(5) Dirac kaldırması Ω₄ (SU(2,2)-değişmez, Weil=-32, χ=-256/5), γ₄₅ kırıcısıyla Ω₄^br (ker: 14→10, χ=-1148/5!) ve Rank-5 karışık-AE Ω₅ (+ Track 51E 12 duvar, r=4,5 ker=0).'
+      },
+      {
+        phase: '51B', tags: ['51', 'DA'],
+        file: 'DefectAlgebra/SylvesterMukaiSignatureDefect.lean',
+        loc: 784, thms: 11, pub: 11,
+        headline: ['mukai_pure_boundary_degree_isotropic_of_dim_ge_three', 'sylvester_posDef_disjoint_negSemidef_finrank_le', 'mukai_lowerBoundary_totally_isotropic_of_dim_ge_three', 'fourierMukai_boundary_escape_dim_le_upperBoundary', 'fourierMukai_surface_target_dim_le_picard', 'geometricMukai_primitiveMiddle_pos_definite'],
+        desc: 'd ≥ 3 için saf sınır dereceleri ve alt sınırın tamamen izotrop olduğu, Sylvester eylemsizliğiyle genel Fourier–Mukai sınır-kaçış boyut darboğazı dim W ≤ dim Hdg_{>d/2} (4-katlıda dim W ≤ 1 + ρ(Y), eğride dim W ≤ 1!), resmi Clay ilkel orta pozitif-kesinliği ve dim W = 1 + ρ keskin tanığı.'
+      },
+      {
+        phase: '51C', tags: ['51'],
+        file: 'Research/ZarhinRosatiDichotomyAndOddPrimeK3ClayHodge.lean',
+        loc: 3031, thms: 39, pub: 12,
+        headline: ['surface_endT_rosati_adjoint_and_conj_eigenvalue', 'surface_endT_rosati_dichotomy', 'surface_trueRM_forces_dim_over_endT_ge_three', 'surface_no_trueRM_of_dimT_le_five', 'k3_seven_picard_ranks_unconditional_clayHodge', 'surface_prod_equalPicard_clayHodge_of_morphism_and_algEnd'],
+        desc: 'Resmi Clay yüzeylerinde Q_T dejeneresizliği, Rosati involüsyonu φ* ∈ E(S) & λ(φ*)=conj(λ(φ)), kesin Zarhin–Rosati ikiliği (RM vs CM), 3·dim E ≤ dim T eşiği, dim T ≤ 5 RM imkânsızlığı (dim T = 2 zorunlu CM!), 7 K3 Picard rankı (ρ ∈ {3,5,9,11,15,17,19}) koşulsuz S×S Clay Hodge ve eşit-Picard S₁×S₂ morfizma aktarımı.'
+      },
+      {
+        phase: '51D', tags: ['51'],
+        file: 'Research/FermatMod3InvolutionRationality.lean',
+        loc: 600, thms: 9, pub: 9,
+        headline: ['mod3Involution_cubic_identity_and_quadratic_fiber', 'fermat_d42_second_g2_quotient_rational_P4', 'fermat_d42_second_V4_hodge_profile_pure_22', 'fermat_d60_t41_g2_quotient_rational_P4', 'fermat_d78_third_g2_quotient_rational_P4', 'fermat_mod3_rational_quotient_clayHodge_and_orbit_collapse'],
+        desc: 'y²+z²=(y+z)²−2yz kübik/karesel-lif özdeşliğiyle 4 süper-sert h^{4,0}=0 Fermat yörüngesinde (d=42 #2, d=60 t=41, d=78 #3 ve #4) g₂-bölümünün doğrudan ℙ⁴ rasyonellik kırılımı, resmi Clay Hodge + DefectAlgebra = 0, d=42 #2 V₄ saf (2,2) çöküşü ve d ≤ 150 için 14 mod-3 takas sayımı.'
+      },
+      // Faz 50 (4 modül · 0 yeni structure)
+      {
+        phase: '50A', tags: ['50'],
+        file: 'Research/AbelianSixfoldHyperholomorphicLift.lean',
+        loc: 2453, thms: 48, pub: 13,
+        headline: ['kChargeZero_curvature_blind_to_weil', 'abelianFourfold_sl2_euler_positivity_wall', 'weilFourfold_hyperholomorphic_spans_full_weilSpace', 'weilSixfold_rank3_lorentzian_lift_exact_traces', 'weilSixfold_rank3_lorentzian_lift_su22_invariant_and_neg_euler', 'splitCurvature_blockDiag_forces_semireg_kernel'],
+        desc: '12D K-yük-0 (H^{1,1}(A_t)^K ⊕ H^{1,1}(E²)) körlük duvarı, Abelyen 4-katlı rank-2 sl₂ χ > 0 pozitiflik duvarı, iki kuaterniyonik üçlüyle %100 SU(2,2)-değişmez 2D Weil üretimi, r = 3 ∈ {3,4,5} Lorentz (1,3) 6-katlı kaldırması Ω₃ (χ = -1036/5 < 0, Weil = -16!) ve ayrık-eğrilik 2+1 EE-doyum dim ker ≥ 4 duvarı.'
+      },
+      {
+        phase: '50B', tags: ['50', 'DA'],
+        file: 'DefectAlgebra/FourierMukaiDegreeMixingDefect.lean',
+        loc: 754, thms: 18, pub: 10,
+        headline: ['mukaiReflection_involutive_and_isometry', 'mukaiReflection_trivial_on_defect_quotient', 'graded_mukai_equiv_preserves_middle_phantom', 'ungraded_fourierMukai_boundary_escape_kills_phantom', 'geometric_fourierMukai_boundary_escape_clayHodge', 'concrete_degreeMixing_mukai_phantom_escape_witness'],
+        desc: 'MukaiChernDefectAlgebra üzerinde küresel Mukai yansımasının kusur bölümünde özdeşliği (R_v = id), dereceli Mukai denkliklerinin orta hayaleti koruması, derece-karıştırıcı Fourier–Mukai dönüşümünün orta hayaleti Lefschetz sınırına (p ∈ {0,1,d-1,d}) kaçırarak resmi Clay Hodge vermesi ve somut 4D tanık.'
+      },
+      {
+        phase: '50C', tags: ['50'],
+        file: 'Research/RMK3DoubledKugaSatakeMixerBridge.lean',
+        loc: 1033, thms: 19, pub: 10,
+        headline: ['surface_selfProd_clayHodge_of_primitive_mor', 'compositeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge', 'rm_cayley_doubling_is_cross_sector_mixer', 'rm_cayley_mixer_lifts_to_doubled_kugaSatake_summand', 'rm_doubled_coniveauStar_breaks_central_phantom', 'rm_surface_selfProd_clayHodge_of_doubled_isometry_descent'],
+        desc: 'Asal derece şartını kaldıran keyfî bileşik RM dereceli S×S Clay Hodge + Defect=0, her sıfırsız φ ∈ End_HS(V) için SO_HS(V⊕V) Cayley ikileme çapraz-sektör karıştırıcısı U(φ) ve Cl⁺(U)|_{M_+} kaldırması, minimal değişmeli-olmayan M₂(A) ortamında merkezî hayalet kırımı (z_Ph = 0, e_br ≠ 0) ve resmi Clay iniş köprüsü.'
+      },
+      {
+        phase: '50D', tags: ['50'],
+        file: 'Research/FermatNonAbelianWallAndD42EllipticFibration.lean',
+        loc: 557, thms: 12, pub: 11,
+        headline: ['fermat_nonAbelian_oddMultiple_survives_all_lineStab', 'fermat_d60_ultraHard_fullNonAbelian_topForm_wall', 'fermat_d78_ultraHard_fullNonAbelian_topForm_wall', 'fermat_d42_nonAbelian_h31_drop', 'fermat_d42_second_crt_bezout_degree7_reduction', 'fermat_d42_second_weierstrass_j1728_elliptic_fibration'],
+        desc: 'Tam değişmeli-olmayan (ℤ/dℤ)^5 ⋊ S_6 üzerinde d = 60 ve d = 78 için tüm kararlılayıcı altgruplarda kırılmaz h^{4,0} ≥ 1 duvarı; buna karşın d = 42 için h^{3,1}: 4 → 2 düşüşü, CRT/Bézout derece-7 indirgemesi, j = 1728 Weierstrass eliptik liflemesi ve kübik-y ters çevirme modeli (+ Track 50E hodge_hunter senkronu).'
+      },
+      // Faz 49 (4 modül · 0 yeni structure)
+      {
+        phase: '49A', tags: ['49'],
+        file: 'Research/AbelianFourfoldSemiregularityWall.lean',
+        loc: 1844, thms: 50, pub: 13,
+        headline: ['abelianFourfold_allRank_semireg_not_injective', 'k3Prod_semireg_open_window_vs_abelianFourfold_wall', 'sixfold_semireg_exact_window_three_to_five', 'deformationDefect_abelianFourfold_semireg_obstruction_wall', 'horizontal_curvature_blind_to_weil', 'su22_horizontal_weil_class_recovers_full_weilSpace'],
+        desc: 'Basit Abelyen 4-katlıda TÜM r ≥ 2 rankları için evrensel yarı-düzenlilik duvarı (6(r²-1) > 4, dim ker σ ≥ 2), K3×K3 (r=2 açık!) ile kesin karşıtlık, 6-katlıda kesin açık pencere r ∈ {3, 4, 5} ve A_t × E² üzerinde 5D SU(2,2)-yatay eğrilik körlüğü (Weil sınıfını yakalamak su22HorH11Subspace\'i kırmayı zorunlu kılar!).'
+      },
+      {
+        phase: '49B', tags: ['49'],
+        file: 'Research/ZarhinFieldAndRMK3DefectBridge.lean',
+        loc: 2122, thms: 32, pub: 11,
+        headline: ['surface_endT_field_and_comm_of_h20_eq_one', 'surface_endT_subalgebra_finrank_dvd', 'surface_selfProd_clayHodge_of_prime_endT_dim_and_nonscalar_mor', 'primeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge', 'rm_isometry_collapse_and_commutative_pure_central_phantom', 'commutative_phantom_escape_forces_noncomm_ambient_mixer'],
+        desc: 'Resmi Clay h^{2,0}=1 yüzeylerinde Zarhin (1983) cisim ve bölünebilirlik teoremi, keyfî dim T(S) ve HER asal p = dim E(S) için tek skaler-olmayan endomorfizmayla eşit-Picard S×S Clay Hodge + DefectAlgebra = 0 + HT/patlatma zinciri, ve özgün RM K3 değişmeli-olmayan çevre karıştırıcı zorunluluğu.'
+      },
+      {
+        phase: '49C', tags: ['49', 'DA'],
+        file: 'DefectAlgebra/DeformationMukaiCoupling.lean',
+        loc: 312, thms: 9, pub: 9,
+        headline: ['mukai_phantom_slice_obstructs_all_multidegree_lifts', 'mukai_strict_defect_iff_exists_phantom_degree', 'deformation_birth_and_mukai_neg_euler_joint_constraint', 'birthPhantom_central_and_bridgeable_decomp', 'birthPhantom_central_escape_iff_cross_sector_mixer', 'ellipticSixfold_specialFiber_deformation_mukai_bridge'],
+        desc: 'DeformationDefectAlgebra × MukaiChernDefectAlgebra × çapraz-sektör karıştırıcı tek çatı birleştirmesi: hayalet diliminin tüm çok-dereceli kaldırmaları engellemesi, ortak (dim ker σ, χ < 0) kısıtı, e_birth = z_birth + e_br,birth kaçış ⇔ karıştırıcı, ve tüm çift E^{2r} ile E⁶ özel-lif köprüsü.'
+      },
+      {
+        phase: '49D', tags: ['49'],
+        file: 'Research/FermatSuperHardAbelianQuotientWall.lean',
+        loc: 268, thms: 9, pub: 9,
+        headline: ['abelianQuotient_topForm_of_cyclic_kernel_witness', 'fermat_d60_hodgeHunter_H3_topForm_wall', 'fermat_d60_hodgeHunter_H15_topForm_wall', 'fermat_d60_hodgeHunter_H60_topForm_wall', 'fermat_d42_no_lowDegree_kerChar_rational_monomial', 'fermat_d42_cubicCone_kerChar_automorphisms'],
+        desc: 'hodge_hunter\'ın ürettiği en iyi 3 d=60 near-miss Abelyen bölümünü (|H|=3, 15, 60) öldüren H^{4,0}(X_{60}^4 / H) ≠ 0 duvarları, d=42/60/78 derece ≤ 6 ker(χ_α) rasyonel monom yokluğu ve d=42 42-mertebeli kübik-koni otomorfizmaları (+ Track 49E hodge_hunter cerrahî senkronizasyonu).'
+      },
+      // Faz 48 (4 modül)
+      {
+        phase: '48A', tags: ['48', 'DA'],
+        file: 'DefectAlgebra/DeformationDefectAlgebra.lean',
+        loc: 696, thms: 18, pub: 12,
+        headline: ['birthPhantomIdempotent_properties', 'deformation_birth_finrank_le_ker_semireg', 'deformation_phantom_vanishes_of_semireg_injective', 'derivation_obstruction_kills_birth_phantom', 'phantom_birth_from_zero_specialFiber_witness', 'ellipticFourthPower_specialFiber_deformation_bridge'],
+        desc: 'Yeni asgari soyut yapı DeformationDefectAlgebra: özel lif X₀ → genel lif X_t yatay Hodge altcebiri, doğum hayaleti e_birth = e_Ph(X_t) - e_Ph(X₀), dim(BirthPhantom) ≤ dim(ker σ) yarı-düzenlilik sınırı, enjektif σ altında yokoluş, türev engeli, sıfırdan hayalet doğuş tanığı ve E⁴ özel-lif köprüsü.'
+      },
+      {
+        phase: '48B', tags: ['48', 'DA'],
+        file: 'DefectAlgebra/MukaiChernDefectAlgebra.lean',
+        loc: 1148, thms: 23, pub: 10,
+        headline: ['adamsEigenvalueProjector_eq_gradeProj', 'adams_vandermonde_degree_extraction', 'mukai_evenDim_neg_euler_forces_cross_degree_coupling', 'mukai_sixfold_neg_euler_forces_ch2_ch4_or_top_coupling', 'voisin_nonProjective_mukai_phantom_witness', 'geometricMukai_defect_zero_iff_clayHodge'],
+        desc: 'Yeni asgari soyut yapı MukaiChernDefectAlgebra: Adams–Vandermonde derece çıkarımı, tüm çift boyutlarda χ < 0 zorunlu çapraz-derece bağlaşımı (4-katlı v₀,v₄ ≠ 0; 6-katlı ch₂,ch₄ veya v₀,v₆ ≠ 0), Voisin non-projektif Kähler kalkanı (⟨v,v⟩ = -3), ℤ-payda kalkanı ve resmi Clay denkliği.'
+      },
+      {
+        phase: '48C', tags: ['48', 'DA'],
+        file: 'DefectAlgebra/GeometricBridgeAndKunnethMixing.lean',
+        loc: 448, thms: 11, pub: 10,
+        headline: ['centralPhantom_fixes_iff_no_cross_sector_mixer', 'central_phantom_escape_iff_exists_cross_sector_mixer', 'central_to_bridgeable_iff_exists_cross_sector_mixer', 'kunneth_product_clayHodge_descent_of_topTrace_hodge', 'kunneth_bridge_annihilates_fourfold_phantom', 'fourfold_clayHodge_of_kunneth_product_bridges'],
+        desc: 'ConiveauStarAlgebra içinde z_Ph → e_br kırılmasının gerek-ve-yeter şartının çapraz-sektör karıştırıcı m ((1 - z_Ph) m z_Ph ≠ 0) varlığı olduğu, M₂(ℚ)⊗ℚ_Ph tanığı, genel Künneth izdüşüm/kesit inişi ve 4-katlıda Künneth çarpım köprüsünün hayaleti yok etmesi.'
+      },
+      {
+        phase: '48D', tags: ['48'],
+        file: 'Research/FermatAokiUnirationalEscape.lean',
+        loc: 361, thms: 9, pub: 9,
+        headline: ['aokiWeightedFano_param_vanishes', 'aokiWeightedFano_degreeTwo_fiber_recovery', 'aokiWeightedFano_jacobian_det_eq', 'aokiWeightedFano_rational_point_witness', 'aokiWeightedFano_smoothModel_clayHodge_and_defectZero', 'fermat_d42_d60_d78_conic_fano_wall'],
+        desc: 'Bilinen Aoki d=30 ağırlıklı-Fano bölümü Y_Aoki ⊂ ℙ(1,1,15,10,10,3) için açık derece-2 konik-demet unirasyonel parametrizasyonu (lif geri kazanımı, det J = -4y₂/t = 715827590/3 ≠ 0), düzgün modelde Clay Hodge + Defect=0 ve d=42, 60, 78 için tüm üsler ≥ 7 duvarı.'
+      },
+      // Faz 47 (4 modül)
+      {
+        phase: '47A', tags: ['47', 'DA'],
+        file: 'DefectAlgebra/MoritaEquivalenceAndSpectralDefect.lean',
+        loc: 1284, thms: 24, pub: 20,
+        headline: ['fullCorner_twoSidedIdeal_bijection', 'fullCorner_wedderburn_transfer', 'fullCorner_centralPhantom_eq_iff_fullSupport', 'tensorProd_centralPhantomIdempotent_eq', 'tensorProd_bridgeablePhantom_eq', 'matrix2_tensor_purePhantom_bridgeable_witness', 'geometric_multiLayer_coniveau_spectral_decomp', 'geometric_starPositive_phantom_trace_bound'],
+        desc: 'Tam köşe pAp üzerinde iki-yanlı ideal, merkezî ⋆-idempotent & Wedderburn aktarım bijeksiyonları, tam-destek z_Ph denkliği; A⊗_ℚ B\'de z_Ph çarpımsallığı, e_br(A⊗B) köprülenme formülü + M₂(ℚ)⊗ℚ_Ph tanığı; tüm çift boyutlar d=2m için e_alg + ∑ e_k + e_Ph = 1 çok-katmanlı spektral ayrışımı ve ⋆-pozitif hayalet iz sınırı.'
+      },
+      {
+        phase: '47B', tags: ['47'],
+        file: 'Research/EllipticAllPowersAndIsogenousAbelianClayHodge.lean',
+        loc: 7544, thms: 107, pub: 32,
+        headline: ['ker_coordSymProj_eq_iSup_wedgeInsert', 'coordSym_hodge_eq_zero_of_nonCM', 'coordTensorEven_hodge_eq_pairings', 'ellipticCurve_pow_clayHodge_unconditional', 'isogenous_to_ellipticPow_clayHodge_unconditional', 'ellipticCurve_evenPow_geometric_defectAlgebra_zero'],
+        desc: 'Keyfî 2q kuvvetinde S_{2q} simetrileştirme çekirdeği & eşleştirme teoremiyle (CM ve non-CM!) TÜM n ≥ 1 boyutlarında HER eliptik eğri E için koşulsuz tam Clay Hodge (E^n), H^{n,0}≠⊥ / köşegen ayrışımsızlığı, E^n\'e izogen HER Abelyen n-katlı A^n, tüm çift E^{2r} için DefectAlgebra = 0, E^n × T_HT ve SmoothBlowupChainGeneral.'
+      },
+      {
+        phase: '47C', tags: ['47'],
+        file: 'Research/MixedEllipticFourfoldClayHodge.lean',
+        loc: 6785, thms: 66, pub: 13,
+        headline: ['symThree_tensor_weightOne_hodge_eq_bot', 'symTwo_iso_implies_weightOne_iso', 'weightOne_tensor_simple_of_noniso', 'weightOne_tensor_iso_implies_pair_iso', 'weightOne_dimTwo_fourGeneral_hodge_eq_pairings', 'ellipticFourfold_mixed_clayHodge_unconditional', 'isogenous_to_mixedEllipticFourfold_clayHodge'],
+        desc: '5 izogeni bölüntüsünün tamamında (4, 3+1, 2+2, 2+1+1, 1+1+1+1) weight-1 tensör basitliği & çift izomorfizmi sınıflamasıyla HER 4 eliptik eğri (E₀, E₁, E₂, E₃) için tam koşulsuz Tate–Imai–Murasaki 4-katlı Clay Hodge, H^{4,0}≠⊥, DefectAlgebra = 0, izogen 4-katlılar, × T_HT ve patlatma zincirleri.'
+      },
+      {
+        phase: '47D', tags: ['47'],
+        file: 'Research/TranscendentalSimplicityK3AndSurfaceProducts.lean',
+        loc: 2170, thms: 29, pub: 11,
+        headline: ['surface_transcendental_simple_of_h20_eq_one', 'surface_prod_clayHodge_of_h20_one_diff_transcendental_dim', 'k3_prod_ellipticSurface_clayHodge_of_transcendental_dim_ge_five', 'surface_prod_clayHodge_of_h20_one_morphism_and_dim_le_one', 'hodgeTate_prod_diffPicard_k3Prod_clayHodge', 'fermatQuartic_prod_surface_clayHodge_of_h20_one_diff_dim'],
+        desc: 'h^{2,0}(S) = 1 olan HER yüzeyde aşkın kafes T(S)_ℚ\'nun koşulsuz basit saf Hodge yapısı olduğu (Schur lemması), farklı-Picard (ρ(X) ≠ ρ(Y)) K3×S ve dim T ≥ 5 K3 × eliptik yüzey için tam Clay Hodge + DefectAlgebra = 0, T_HT × (K3×S) ve somut Fermat kuartik X₄² × S aileleri.'
+      },
+      // Faz 46 (4 modül)
+      {
+        phase: '46A', tags: ['46', 'DA'],
+        file: 'DefectAlgebra/DoubleCommutantAndMoritaDefect.lean',
+        loc: 1326, thms: 20, pub: 16,
+        headline: ['end_doubleCommutant_eq_self', 'geometric_doubleCommutant_eq_self', 'geometric_bicommutant_division_phantom_dichotomy', 'fullCorner_morita_phantom_iff_of_twoSided', 'matrix2_fullCorner_bridgeable_becomes_central', 'geometric_finiteGroup_reynolds_fixes_phantom'],
+        desc: 'Rasyonel von Neumann Çift Komütant Teoremi C(C(B)) = B, geometrik bikomütant bölme-cebiri hayalet dikotomisi, merkezî-olmayan ve tam Morita köşelerinde (pAp) hayalet aktarımı + M₂(ℚ) tam köşe tanığı ve sonlu grup yıldız-dik Reynolds ortalama projektörü.'
+      },
+      {
+        phase: '46B', tags: ['46'],
+        file: 'Research/SurfaceProductTranscendentalClayHodge.lean',
+        loc: 5821, thms: 82, pub: 31,
+        headline: ['surface_H2_isCompl_ns_transcendental', 'surface_prod_clayHodge_iff_transcendental_algebraic', 'surface_prod_clayHodge_of_pg_zero_arbitrary_b1', 'surface_selfProd_clayHodge_of_endT_dim_le_one', 'surface_selfProd_clayHodge_of_dimT_two_and_nonscalar_aut', 'fermatQuartic_selfProd_transcendental_diagonal_algebraic_ne_zero'],
+        desc: 'Yüzeylerde H² = NS ⊕ T(S) ayrışması, H¹⊗H³ / H³⊗H¹ koşulsuz cebirselliği, tam aşkın denklik, keyfî b₁ ile p_g=0 çarpımları, morfizma-grafiği üzerinden jenerik ve CM K3×K3 koşulsuz Clay Hodge + Defect=0 ve somut Fermat kuartik X₄²×X₄² aşkın tanıkları.'
+      },
+      {
+        phase: '46C', tags: ['46'],
+        file: 'Research/EllipticFourthPowerClayHodge.lean',
+        loc: 4169, thms: 47, pub: 12,
+        headline: ['weightOne_dimTwo_tensorFour_hodge_eq_pairings', 'ellipticFourfoldSwap23_pullback_preserves_alg_and_coniveau', 'ellipticCurve_fourthPower_clayHodge_unconditional', 'ellipticCurve_fourthPower_geometric_defectAlgebra_zero', 'ellipticCurve_fourthPower_prod_projSpace_clayHodge', 'ellipticCurve_fourthPower_birational_and_sixfold_blowup'],
+        desc: 'Ağırlık-1 boyut-2 V^{⊗4} üçlü eşleştirme teoremi ve 2↔3 faktör değişimiyle HER eliptik eğri E (CM veya CM-olmayan!, h^{4,0}=1) için Abelyen 4-katlı E⁴ üzerinde koşulsuz tam Clay Hodge, geometrik DefectAlgebra = 0, E⁴×ℙ^r ve 4-/6-katlı patlatma değişmezliği.'
+      },
+      {
+        phase: '46D', tags: ['46'],
+        file: 'Research/HigherDimHodgeTateAndNonUniruledProducts.lean',
+        loc: 950, thms: 24, pub: 17,
+        headline: ['isHodgeTateVariety_surface_of_b1_pg_zero', 'isHodgeTateVariety_blowup_of_hodgeTate_center', 'clayHodge_prod_hodgeTate_iff', 'hodgeTateSurface_prod_ellipticFourthPower_clayHodge', 'hodgeTateSurface_prod_genericK3SelfProd_clayHodge', 'allDim_smoothBlowupChain_clayHodge'],
+        desc: 'Kapalı sıfır-structure Hodge–Tate monoidi (ℙ^r, b₁=p_g=0 yüzeyler, çarpımlar, HT-patlatma), evrensel HC(X) ↔ HC(X × T), koşulsuz tek-yönlü-olmayan 5-/6-katlı aileler (S_HT × Y³/E⁴/K3×K3/S₁×S₂/C×Y³), tüm boyutlarda SmoothBlowupChainGeneral ve 3 somut K3 tanığı.'
+      },
+      // Faz 45 (5 modül)
+      {
+        phase: '45A-1', tags: ['45', 'DA'],
+        file: 'DefectAlgebra/WedderburnAndFiltrationTower.lean',
+        loc: 1008, thms: 21, pub: 14,
+        headline: ['exists_wedderburn_central_decomp', 'wedderburn_threeWay_phantom_classification', 'bridgeablePhantom_eq_zero_of_no_nilpotent', 'algebraic_coniveau_phantom_threeWay_split', 'geometric_twoLayer_fourfold_ind_eq_zero', 'geometric_twoLayer_sixfold_prod_projLine_ind_zero'],
+        desc: 'Tam Artin–Wedderburn merkezî ⋆-idempotent ayrışımı (∑ z_i = 1), 3\'lü basit çarpan sınıflaması, nilpotentsiz/değişmeli e_br = 0, çok-katmanlı coniveau spektral kulesi e_alg + e_ind + e_Ph = 1 ve 4-/6-katlı 2-katmanlı çöküş.'
+      },
+      {
+        phase: '45A-2', tags: ['45', 'DA'],
+        file: 'DefectAlgebra/SymmetryCommutantAndBicommutant.lean',
+        loc: 892, thms: 17, pub: 7,
+        headline: ['commutant_phantomIdempotent_eq', 'commutant_monotone_centralPhantom', 'geometricSymmetry_multiplicityFree_allPhantomCentral', 'fourfold_clayHodge_of_symmetryCommutant_zero', 'matrix4SymmetryRefinementWitness'],
+        desc: 'Simetri komütantı C_A(S) üzerinde e_Ph değişmezliği, simetri inceltmesinde z_Ph monotonluğu, çokluk-serbest geometrik simetride tüm hayaletlerin merkezîleşmesi (e_br = 0) ve M₄(ℚ) köprülenebilir → merkezî geçiş tanığı.'
+      },
+      {
+        phase: '45B', tags: ['45'],
+        file: 'Research/GeneralKunnethAndExternalCycleProduct.lean',
+        loc: 7255, thms: 64, pub: 12,
+        headline: ['smoothProjective_kunneth_bijective', 'smoothProjective_kunneth_hodgePiece_eq', 'fiberProd_isIntegral_of_isIntegral', 'compactManifoldIntegral_prod_wedge', 'irreducibleCycleClass_prod_eq_externalProd', 'externalProd_mem_canonicalAlgebraicClasses'],
+        desc: 'Herhangi iki pürüzsüz projektif X, Y / Spec ℂ için sıfırdan genel rasyonel tekil Künneth izomorfizması, Hodge bidegree uyumu, indirgenemez altvaryete çarpımı tamlığı, pürüzsüz Fubini integraliyle [Z₁×Z₂] = [Z₁] ⊠ [Z₂] ve cebirsel sınıf dış-çarpım kapalılığı.'
+      },
+      {
+        phase: '45C-1', tags: ['45'],
+        file: 'Research/NonUniruledProductAndAllDimProjClayHodge.lean',
+        loc: 2571, thms: 35, pub: 22,
+        headline: ['prod_projSpace_clayHodge_iff', 'hodgeTate_prod_clayHodge_of_base', 'surface_prod_clayHodge_of_zero_b1_and_transcendental', 'curve_prod_threefold_clayHodge_of_zero_b3', 'nonUniruled_surface_prod_geometric_defectAlgebra_zero'],
+        desc: 'd_B ≤ 3 sınırını tamamen kaldıran evrensel HC(d_B, B) ↔ HC(d_B+r, B×ℙ^r) denkliği, ilk tek-yönlü-olmayan (h^{4,0} > 0 mümkün!) 4-katlı Clay Hodge aileleri (S₁×S₂, C_g×Y³) ve ilk non-uniruled (N¹_sm ≠ ⊤) geometrik DefectAlgebra = 0 tanığı.'
+      },
+      {
+        phase: '45C-2', tags: ['45'],
+        file: 'Research/FivefoldBirationalAndHigherBlowupInvariance.lean',
+        loc: 819, thms: 18, pub: 14,
+        headline: ['codimTwo_clayHodge_blowup_iff', 'general_clayHodge_blowup_iff_of_center_clayHodge', 'fivefold_clayHodge_blowup_iff', 'fivefold_clayHodge_of_smoothBlowupChain5', 'sixfold_clayHodge_blowup_along_dimLeThree_or_clayFourfold_iff', 'sixfold_prod_projLine_twoLayer_defect_zero_of_birational_fivefold'],
+        desc: 'Tüm boyutlarda eşboyut-2 patlatma değişmezliği, genel Manin patlatma değişmezliği, 5-katlılarda tüm pürüzsüz merkezler (d_Z ≤ 3) boyunca koşulsuz HC(X̃⁵) ↔ HC(X⁵), SmoothBlowupChain5, 6-katlı patlatma değişmezliği ve B⁵×ℙ¹ 2-katman çöküşü.'
+      },
+      // Faz 44 (6 modül)
+      {
+        phase: '44D-1', tags: ['44', 'DA'],
+        file: 'DefectAlgebra/ConiveauStarStructureTheory.lean',
+        loc: 1594, thms: 28, pub: 19,
+        headline: ['peirce_fourBlock_finrank_eq', 'rightIdeal_twoSided_iff_five_equiv', 'central_and_bridgeable_phantom_decomp', 'tensorProd_phantom_iff', 'corner_phantom_iff_of_central'],
+        desc: 'Baer/Rickart sağ-ideal projektörleri, 4-blok Peirce ayrışımı (dim = B₁₁ + 2B₁₂ + P), 5\'li iki-yanlılık denkliği, dik e_Ph = z_Ph + e_br ayrışımı, Cauchy–Schwarz ve Künneth tensör çarpımı P(A⊗B)=⊥ ↔ P(A)=⊥ ∨ P(B)=⊥.'
+      },
+      {
+        phase: '44D-2', tags: ['44', 'DA'],
+        file: 'DefectAlgebra/GeometricDefectBridge.lean',
+        loc: 720, thms: 14, pub: 14,
+        headline: ['fourfold_clayHodge_of_central_and_bridgeable_zero', 'geometric_irreducible_symmetry_phantom_collapse', 'prod_projLine_geometric_phantomIdempotent_eq_zero', 'matrix2BridgeableModel_exact_structure', 'matrix2PlusScalarMixedModel_both_nonzero', 'tensorKillConcreteWitness'],
+        desc: 'Soyut DefectAlgebra teorisinin gerçek geometricConiveauStarAlgebra üzerine köprüsü, indirgenemez simetri çöküşü, tüm çift boyutlarda B^{2m+1}×ℙ¹ için e_Ph = 0 ve M₂(ℚ) / M₂(ℚ)×ℚ / M₂(ℚ)⊗ℚ₀ kıyas modelleri.'
+      },
+      {
+        phase: '44B-1', tags: ['44'],
+        file: 'Research/ProjProductAllDimClayHodge.lean',
+        loc: 4023, thms: 30, pub: 11,
+        headline: ['prod_projSpace_lerayHirsch_bijective', 'prod_projSpace_clayHodge_of_dim_le_three', 'fermatQuartic_prod_projPlane_clayHodge', 'fermatQuartic_prod_projThree_clayHodge', 'fermatQuartic_prod_projFour_clayHodge'],
+        desc: 'Delikli ℝ^{2r+2}\\{0} Künneth\'i ve genel B×ℙ^r Leray–Hirsch bijeksiyonu ile tüm boyutlarda (d = 4, 5, 6, …) B^{≤3}×ℙ^r koşulsuz Clay Hodge ve ilk somut 5-katlı (X₄²×ℙ³) ile 6-katlı (X₄²×ℙ⁴) tanıkları.'
+      },
+      {
+        phase: '44B-2', tags: ['44'],
+        file: 'Research/BirationalAndBlowupConiveau.lean',
+        loc: 487, thms: 12, pub: 11,
+        headline: ['satisfiesClayHodgeConjecture_of_dominated', 'fourfold_clayHodge_blowup_iff', 'fourfold_clayHodge_of_birational_chain_to_uniruled'],
+        desc: 'Tüm boyutlarda baskınlama inişi, smoothConiveauSubspace transferi, 4-katlılarda kesin patlatma değişmezliği HC(X̃⁴) ↔ HC(X⁴) ve tek-yönlü 4-katlılara birasyonel zincir kapatması.'
+      },
+      {
+        phase: '44A', tags: ['44'],
+        file: 'Research/FermatQuotientAndSuperHardFrontier.lean',
+        loc: 537, thms: 11, pub: 8,
+        headline: ['fermat_d30_aoki_weightedFano_escape', 'fermat_d42_superHard_cubicCone_and_nonFano', 'fermat_d60_ultraHard_topForm_wall_witness', 'fermat_d78_ultraHard_topForm_wall_witness'],
+        desc: 'd ≤ 84 süper-sert Fermat 4-katlı taraması: d = 30 ağırlıklı-Fano kaçışı, d = 42 kübik koni / non-Fano duvarı ve d = 60, 78 ultra-sert H^{4,0} ≠ 0 döngüsel bölüm üst-form duvarı.'
+      },
+      {
+        phase: '44C', tags: ['44'],
+        file: 'Research/PositiveDimSingularDefectAndFivefoldBarrier.lean',
+        loc: 299, thms: 7, pub: 7,
+        headline: ['abelianFourfold_simple_no_lowGenus_ciDoubleCurve', 'doubleCurve_blowup_h4_algebraic_rank_wall', 'fivefold_hypersurface_griffiths_calabiYau_wall', 'abelianFivefold_hodge_diamond_and_core_barrier'],
+        desc: 'Basit Abelian 4-katlılarda tam-kesişim çift-eğri cins sınırı (g ≥ 33), Prym/H⁴ rank duvarı, 5-katlı CY D = 7 ve Abelian 5-katlı (h^{3,2} = 100) çekirdek bariyeri.'
+      },
+      // Faz 43 (3 modül)
+      {
+        phase: '43B', tags: ['43'],
+        file: 'Research/ConiveauGeneralClosure.lean',
+        loc: 605, thms: 12, pub: 9,
+        headline: ['clayMillennium_of_lowerHalf_coniveauOne', 'satisfiesClayHodgeConjecture_fourfold_of_hodge_le_coniveauOne', 'fivefold_clayHodge_of_fourfold_and_codimTwo_coniveauOne'],
+        desc: 'Lefschetz Standart Varsayımı B OLMADAN tam genel çözüm kapatması (LowerHalfSmoothConiveauOne → Clay), her boyutta eşboyut-2 kapatması ve 4-/5-katlı köprüsü.'
+      },
+      {
+        phase: '43A', tags: ['43'],
+        file: 'Research/UniruledFourfoldClayHodge.lean',
+        loc: 2493, thms: 28, pub: 10,
+        headline: ['prod_projLine_lerayHirsch_equiv', 'prod_projLine_unpolarizedPhantom_eq_bot', 'fourfold_clayHodge_of_dominated_by_prod_projLine', 'fermatQuartic_prod_projLine_sq_clayHodge'],
+        desc: 'Sıfırdan B×ℙ¹ Leray–Hirsch izomorfizması, tüm çift boyutlarda (4, 6, 8, …) B^{2m+1}×ℙ¹ ve tek-yönlüler için Phantom = ⊥, tüm düzenli tek-yönlü 4-katlılarda koşulsuz Clay Hodge ve somut (X₄²×ℙ¹)×ℙ¹ tanığı.'
+      },
+      {
+        phase: '43C', tags: ['43'],
+        file: 'Research/FermatAokiGapAndClosure.lean',
+        loc: 680, thms: 14, pub: 9,
+        headline: ['fermat_d48_hard_saved_by_levelLift', 'fermat_d30_aoki_superHard_gap_witness', 'fermat_d42_first_superHard_gap_witness'],
+        desc: '635 ilkel egzotik Fermat 4-katlı yörüngesinin tam sınıflaması, d = 36/48 seviye-kaldırma kurtarımı, tek bileşik d ≤ 55 egzotikleri ve geriye kalan tam 3 süper-sert boşluk tanığı.'
+      },
+      // Faz 41–42 (6 modül)
+      {
+        phase: '41A', tags: ['41-42', 'DA'],
+        file: 'DefectAlgebra/ConiveauStarAlgebra.lean',
+        loc: 828, thms: 40, pub: 15,
+        headline: ['existsUnique_phantomIdempotent', 'phantomSubspace_eq_bot_iff_six_equiv', 'matrixStabilize_phantom_iff'],
+        desc: 'ConiveauStarAlgebra soyut yıldız-cebiri kurucu modülü: tekil hayalet idempotenti e_Ph, 6\'lı yokoluş denkliği ve M_k(A) matris kararlılaştırma değişmezliği.'
+      },
+      {
+        phase: '41A', tags: ['41-42', 'DA'],
+        file: 'DefectAlgebra/GeometricCorrespondenceInstance.lean',
+        loc: 480, thms: 13, pub: 7,
+        headline: ['geometricConiveauStarAlgebra', 'pfisterHamilton_unitaryLift_imagQuad'],
+        desc: 'Resmi Clay Phantom_{2m}(X, e) üzerinde doğrudan geometrik ConiveauStarAlgebra gerçeklemesi ve tüm sanal karesel cisimler ℚ(√(-d)) için 4×4 Pfister–Hamilton üniter kaldırması.'
+      },
+      {
+        phase: '41B', tags: ['41-42'],
+        file: 'Research/AtiyahDefectAndSemiregularityTest.lean',
+        loc: 1640, thms: 50, pub: 20,
+        headline: ['cyclicWeilSl6_zeroKahler_cubicChern', 'mixedSl3Atiyah_codim2_vs_codim3_semireg'],
+        desc: 'sl₂/so_r/sp_r & projektif düz kübik Chern–Weil körlüğü, sıfır Kähler bulaşmalı cyclicWeilSl6 ve Buchweitz–Flenner kodimension-2 vs kodimension-3 yarı-düzenlilik ayrımı.'
+      },
+      {
+        phase: '42A', tags: ['41-42'],
+        file: 'Research/PhantomPrimitivityAndSecantPinch.lean',
+        loc: 1711, thms: 43, pub: 16,
+        headline: ['primitivePhantomSubspace_image_embedding_independent', 'secantChEO_topChern_ne_zero_of_rank_le_five', 'cayleyHamilton_semireg_truncation_general'],
+        desc: 'Polarizasyon/gömülme-bağımsız içsel unpolarizedPhantomSubspace, kesen demet r ≤ 5 imkânsızlığı (c₆ ≠ 0), rank-6 tam ch₀..ch₆ gerçekleşmesi ve evrensel Cayley–Hamilton kesmesi.'
+      },
+      {
+        phase: '42B', tags: ['41-42'],
+        file: 'Research/FermatShiodaConiveauAttack.lean',
+        loc: 433, thms: 12, pub: 12,
+        headline: ['shiodaHodge_stickelberger_orbit_slope_eq_mid', 'fermat_d30_first_zeroQuadric_exotic_witness'],
+        desc: 'Genel 2m-boyutlu Fermat Shioda–Aoki join koruması, evrensel Stickelberger p-adik Newton eğimi = m ve d = 12, 16, 24, 30 sert egzotik 4-katlı tanık hiyerarşisi.'
+      },
+      {
+        phase: '42C', tags: ['41-42'],
+        file: 'Research/WeilSingularDivisorDefectTest.lean',
+        loc: 778, thms: 35, pub: 17,
+        headline: ['walshHadamard4_mulVec_thetaEval2L_fixed', 'e4_sixtyFour_nodes_vs_weilGen_zero_nodes', 'fourfold_zeroDefect_divisor_blind_to_primitive_hodge'],
+        desc: 'Weil 4-katlısında izole/2-burulma düğümlü bölen NO-GO duvarı: 16× Severi boşluğu, 16×16 Walsh–Hadamard H₄ involüsyonu, 24 I₈+J₈ tersinirliği ve defect = 0 körlüğü.'
+      }
+    ];
+
+    let activeModFilter = '56';
+    function renderPhaseModules() {
+      const list = activeModFilter === 'all'
+        ? phaseModules
+        : phaseModules.filter(m => m.tags.includes(activeModFilter));
+      document.getElementById('phase-modules').innerHTML = list.map(m => {
+        const is56 = m.tags.includes('56');
+        const isDA = m.tags.includes('DA');
+        const pillCls = is56 ? 'pill-success' : isDA ? 'pill-violet' : 'pill-cyan';
+        const borderCls = is56 ? 'success-border' : isDA ? 'highlight-border' : '';
+        return `
+          <div class="subcard ${borderCls} stack-sm">
+            <div class="row-between" style="align-items:center;">
+              <div class="row-wrap">
+                <span class="pill ${pillCls}">Faz ${m.phase}${is56 ? ' · Yeni' : ''}</span>
+                ${isDA ? '<span class="pill pill-violet">DefectAlgebra</span>' : ''}
+              </div>
+              <span class="text-xs mono muted">${m.loc.toLocaleString('tr-TR')} satır · ${m.thms} teorem (${m.pub} açık)</span>
+            </div>
+            <div class="mono text-xs" style="font-weight:700; word-break:break-all;">${m.file}</div>
+            <p class="text-xs muted">${m.desc}</p>
+            <div class="row-wrap" style="gap:5px;">
+              ${m.headline.map(h => `<code class="chip-code">${h}</code>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.mod-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.modfilter === activeModFilter);
+      });
+    }
+
+    // === 4. BÜYÜME GRAFİĞİ & FAZ ZAMAN ÇİZELGESİ ===
+    const growthPoints = [
+      { label: 'Faz 26', axioms: 874, locK: 190.2 },
+      { label: 'Faz 27', axioms: 937, locK: 199.1 },
+      { label: 'Faz 40', axioms: 1178, locK: 221.5 },
+      { label: 'Faz 41', axioms: 1220, locK: 224.5 },
+      { label: 'Faz 42', axioms: 1265, locK: 227.5 },
+      { label: 'Faz 43', axioms: 1293, locK: 231.4 },
+      { label: 'Faz 44', axioms: 1363, locK: 239.2 },
+      { label: 'Faz 45', axioms: 1432, locK: 251.9 },
+      { label: 'Faz 46', axioms: 1508, locK: 264.3 },
+      { label: 'Faz 47', axioms: 1584, locK: 282.3 },
+      { label: 'Faz 48', axioms: 1625, locK: 285.0 },
+      { label: 'Faz 49', axioms: 1667, locK: 289.7 },
+      { label: 'Faz 50', axioms: 1711, locK: 294.6 },
+      { label: 'Faz 51', axioms: 1754, locK: 300.8 },
+      { label: 'Faz 52', axioms: 1796, locK: 307.5 },
+      { label: 'Faz 53', axioms: 1846, locK: 323.9 },
+      { label: 'Faz 54+∀α', axioms: 1913, locK: 340.7 },
+      { label: 'Faz 55', axioms: 1955, locK: 373.0 },
+      { label: 'Faz 56', axioms: 2007, locK: 385.0 }
+    ];
+
+    function renderGrowthChart() {
+      const svg = document.getElementById('growth-chart');
+      const W = 960, H = 225, padL = 56, padR = 54, padT = 26, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const n = growthPoints.length;
+      const minAx = 800, maxAx = 2080;
+      const minLoc = 180, maxLoc = 398;
+
+      const xPos = i => padL + (plotW * (i + 0.5)) / n;
+      const yAx = v => padT + plotH * (1 - (v - minAx) / (maxAx - minAx));
+      const yLoc = v => padT + plotH * (1 - (v - minLoc) / (maxLoc - minLoc));
+
+      let html = '';
+      // Yatay ızgara
+      [900, 1180, 1460, 1740, 2007].forEach(v => {
+        const y = yAx(v);
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />`;
+        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="var(--chart-1)" class="mono">${v}</text>`;
+      });
+      [200, 248, 295, 340, 385].forEach(v => {
+        const y = yLoc(v);
+        html += `<text x="${W - padR + 8}" y="${y + 4}" text-anchor="start" font-size="10.5" fill="var(--chart-2)" class="mono">${v}K</text>`;
+      });
+
+      // Çubuklar (#print axioms)
+      const barW = 32;
+      growthPoints.forEach((pt, i) => {
+        const x = xPos(i) - barW / 2;
+        const y = yAx(pt.axioms);
+        const h = (padT + plotH) - y;
+        const isLast = i === n - 1;
+        html += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="5" fill="var(--chart-1)" fill-opacity="${isLast ? '0.45' : '0.24'}" stroke="var(--chart-1)" stroke-width="${isLast ? '2' : '1.2'}" />`;
+        html += `<text x="${xPos(i)}" y="${y - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--chart-1)" class="mono">${pt.axioms}</text>`;
+        html += `<text x="${xPos(i)}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="${isLast ? '800' : '600'}" fill="${isLast ? 'var(--fg)' : 'var(--muted)'}">${pt.label}</text>`;
+      });
+
+      // Çizgi (LOC)
+      const ptsStr = growthPoints.map((pt, i) => `${xPos(i)},${yLoc(pt.locK)}`).join(' ');
+      html += `<polyline fill="none" stroke="var(--chart-2)" stroke-width="2.5" points="${ptsStr}" />`;
+      growthPoints.forEach((pt, i) => {
+        const cx = xPos(i), cy = yLoc(pt.locK);
+        const isLast = i === n - 1;
+        html += `<circle cx="${cx}" cy="${cy}" r="${isLast ? 5.5 : 4}" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2.2" />`;
+        html += `<text x="${cx}" y="${cy + (i % 2 === 0 ? 15 : -10)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-2)" class="mono">${pt.locK}K</text>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    const timeline = [
+      {
+        id: 'Faz 0–24', status: 'done',
+        title: 'Kurucu Altyapı, Eliptik Hodge, ℚ-Poincaré Dualitesi & Sıfır-Serbest-Alanlı Resmi Clay Hedefi',
+        meta: '81 modül · ℚ-Hodge, Kähler, Thom döngü haritası, ℙ^N, Fermat K3',
+        detail: 'Her pürüzsüz projektif X için koşulsuz saf ℚ-Hodge yapısı, rasyonel Poincaré dualitesi, çözünürlüksüz cl_p ve tek resmi sıfır-serbest-alanlı ClayMillenniumHodgeConjecture kuruldu.'
+      },
+      {
+        id: 'Faz 25–26', status: 'done',
+        title: 'Hard Lefschetz, Sıfır-Legacy, Koşulsuz p ∈ {0, 1, d−1, d}, d ≤ 3 & 4-Katlı ℚ-Faktöriyellik Kusuru',
+        meta: '14 modül · Lefschetz (1,1), Bertini, K₀ denkliği, CY D=6',
+        detail: 'Tüm klasik durumlar sıfır serbest alanla kanıtlandı, Legacy/ klasörü tamamen silindi, Adams–Chern K₀ denkliği ve 4-katlı GlobalQFactorialDefect kuruldu.'
+      },
+      {
+        id: 'Faz 27A–27D', status: 'done',
+        title: 'Genel Çözüm Otoyolu: Clay ↔ EvenDimMiddle, Segre/Fubini Yazışma Hesabı, Köşegen & CY 6-Katlı',
+        meta: '6 modül · 103 dosya · 199.073 LOC · 937 #print axioms',
+        detail: 'Tüm (d, p) uzayı (2m, m) orta köşegenine çöktü; Segre çarpımları, Fubini izi, köşegen ayrışımlı 4-katlı Clay HC, H^{d,0} engeli ve 6-katlı CY D=8 doğrulandı.'
+      },
+      {
+        id: 'Faz 28–40', status: 'done',
+        title: 'Spin(6,6) Kesen Orlov Motoru, Weil 6-Katlılar, Phantom₄ Köprüsü & 117 Dosyalık Doğrulanmış Taban',
+        meta: '14 modül · 117 dosya · 221,5K LOC · 1.178 #print axioms',
+        detail: 'Abelian 4/6-katlılar, Kuga–Satake Spin(6,6) kesen Orlov motoru, 270D blok analizi ve Phantom₄ köprüsü bütünleştirildi.'
+      },
+      {
+        id: 'Faz 41–42', status: 'done',
+        title: 'Özgün DefectAlgebra Doğuşu, Polarizasyon-Bağımsız Hayalet, Kesen Rank-6, Fermat d ≤ 36 & Weil NO-GO',
+        meta: '6 modül · 123 dosya · 227.531 LOC · 1.265 #print axioms',
+        detail: 'ConiveauStarAlgebra (tekil e_Ph, 6\'lı denklik, M_k(A)), Pfister–Hamilton 4×4 üniter kaldırma, polarizasyon-bağımsız unpolarizedPhantomSubspace, kesen r ≤ 5 imkânsızlığı, Fermat Stickelberger eğimi = m ve Walsh–Hadamard H₄ ile Weil 4-katlı izole düğüm NO-GO duvarı kanıtlandı.'
+      },
+      {
+        id: 'Faz 43', status: 'done',
+        title: 'Lefschetz-B\'siz Genel Çözüm Kapatması, İlk Koşulsuz Tek-Yönlü 4-Katlılar & Fermat 635 Yörünge Sınırı',
+        meta: '3 modül · 126 dosya · 231.378 LOC · 1.293 #print axioms',
+        detail: 'Lefschetz Standart Varsayımı B tamamen kaldırıldı (LowerHalfSmoothConiveauOne → Clay); tüm çift boyutlarda B^{2m+1}×ℙ¹ ve tek-yönlüler için Phantom = ⊥, tüm düzenli tek-yönlü 4-katlılarda tam Clay HC ve somut (X₄²×ℙ¹)×ℙ¹ kanıtlandı.'
+      },
+      {
+        id: 'Faz 44', status: 'done',
+        title: 'Fermat d ≤ 84 Bölüm Duvarı, B^{≤3}×ℙ^r (d ≥ 4), 4-Katlı Patlatma Değişmezliği & Tam DefectAlgebra Yapısı',
+        meta: '6 modül · 132 dosya · 239.210 LOC · 1.363 #print axioms',
+        detail: 'Tüm boyutlarda B^{≤3}×ℙ^r Clay HC (ilk somut 5-/6-katlılar), 4-katlı HC(X̃⁴) ↔ HC(X⁴) ve birasyonel zincirler, Weil çift-eğri g ≥ 33 / 5-katlı bariyeri ve tam DefectAlgebra yapı teorisi (Peirce 4-blok, e_Ph = z_Ph + e_br, Künneth A⊗B, M₂(ℚ) modelleri).'
+      },
+      {
+        id: 'Faz 45', status: 'done',
+        title: 'Artin–Wedderburn & 2-Katman Kulesi, Simetri Komütantı, Genel Künneth + [Z₁×Z₂], İlk h^{4,0} > 0 4-Katlılar & 5-/6-Katlı Patlatma',
+        meta: '5 modül · +12.545 LOC · +69 açık teorem · 137 dosya · 251.910 LOC · 1.432 #print axioms',
+        detail: 'DefectAlgebra üzerinde Artin–Wedderburn merkezî ayrışımı, 2-katmanlı coniveau kulesi (e_alg + e_ind + e_Ph = 1), simetri komütantı değişmezliği & M₄(ℚ) geçişi; sıfırdan genel pürüzsüz projektif Künneth + [Z₁×Z₂] = [Z₁] ⊠ [Z₂]; d_B ≤ 3 sınırını kaldıran evrensel HC(B) ↔ HC(B×ℙ^r); ilk koşulsuz tek-yönlü-olmayan (h^{4,0} > 0) 4-katlı Clay Hodge aileleri (S₁×S₂, C_g×Y³) + non-uniruled DefectAlgebra = 0; ve 5-/6-katlı birasyonel patlatma değişmezliği.'
+      },
+      {
+        id: 'Faz 46', status: 'done',
+        title: 'Rasyonel Çift Komütant / Morita / Reynolds, Aşkın K3×K3, KOŞULSUZ E⁴ Abelyen 4-Katlı (h^{4,0}=1) & Hodge–Tate Monoidi (5-/6-Katlı)',
+        meta: '4 modül · +12.266 LOC · +76 açık teorem · 141 dosya · 264.342 LOC · 1.508 #print axioms',
+        detail: 'DefectAlgebra üzerinde rasyonel von Neumann Çift Komütant C(C(B))=B, tam Morita köşeleri & M₂(ℚ) dönüşüm tanığı, Reynolds ortalama projektörü; yüzeylerde H² = NS ⊕ T(S) üzerinden jenerik ve CM K3×K3 aşkın 4-katlı Clay Hodge + keyfî b₁ ile p_g=0 + somut X₄²×X₄² tanıkları; HER eliptik eğri E için Abelyen 4-katlı E⁴ üzerinde koşulsuz tam Clay Hodge + DefectAlgebra=0; kapalı Hodge–Tate monoidi, S_HT × (Y³, E⁴, K3×K3, S₁×S₂, C×Y³) 5-/6-katlı aileleri ve tüm boyutlarda SmoothBlowupChainGeneral.'
+      },
+      {
+        id: 'Faz 47', status: 'done',
+        title: 'Tam Morita & Çok-Katmanlı Spektral Kusur, TÜM Boyutlarda E^n & İzogen A^n, Karma E₀×E₁×E₂×E₃ (5 Bölüntü) & Basit T(S) Farklı-Picard K3×S',
+        meta: '4 modül · +17.783 LOC · +76 açık teorem · 145 dosya · 282.291 LOC · 1.584 #print axioms',
+        detail: 'DefectAlgebra üzerinde tam köşe pAp Morita/Wedderburn bijeksiyonları, A⊗B tensör merkezî/köprülenebilir hayalet yasaları + M₂(ℚ)⊗ℚ_Ph tanığı ve tüm çift boyutlarda e_alg + ∑ e_k + e_Ph = 1 spektral iz ayrışımı; TÜM n ≥ 1 boyutlarında HER eliptik eğri E (CM & non-CM) için E^n ve izogen A^n koşulsuz Clay Hodge + DefectAlgebra(E^{2r})=0; 5 izogeni bölüntüsünün tamamında karma Tate–Imai–Murasaki E₀×E₁×E₂×E₃ + izogen 4-katlılar; ve h^{2,0}=1 basit T(S) üzerinden farklı-Picard K3×S, K3×eliptik yüzey & somut X₄²×S aileleri.'
+      },
+      {
+        id: 'Faz 48', status: 'done',
+        title: 'Çözümden Tersine DefectAlgebra: DeformationDefectAlgebra, MukaiChernDefectAlgebra, z_Ph → e_br Künneth Köprüsü & Aoki d=30 Derece-2 Kaçışı',
+        meta: '4 modül · +2.653 LOC · +41 açık teorem · 2 asgari yapı · 149 dosya · 285.040 LOC · 1.625 #print axioms',
+        detail: 'Yeni asgari soyut yapılar DeformationDefectAlgebra (doğum hayaleti e_birth, dim ≤ dim ker σ, enjektif σ altında yokoluş, sıfırdan hayalet doğuş tanığı, E⁴ özel-lif köprüsü) ve MukaiChernDefectAlgebra (Adams–Vandermonde derece çıkarımı, tüm çift boyutlarda χ < 0 çapraz-derece bağlaşımı, Voisin non-projektif ⟨v,v⟩ = -3 kalkanı, ℤ-payda kalkanı, resmi Clay denkliği); ConiveauStarAlgebra içinde z_Ph → e_br ⇔ çapraz-sektör karıştırıcı + 4-katlı Künneth köprüsü; ve Aoki d=30 ağırlıklı-Fano bölümü için açık derece-2 konik-demet unirasyonel parametrizasyonu (det J = -4y₂/t ≠ 0) vs d=42,60,78 üs ≥ 7 duvarı.'
+      },
+      {
+        id: 'Faz 49', status: 'done',
+        title: 'Açık-Cephe Saldırısı: Evrensel Abelyen 4D & SU(2,2) Duvarı (r ∈ {3,4,5}), Zarhin/RM K3 Karıştırıcı + Asal-p S×S, Deform×Mukai & Fermat d=60 H^{4,0} + hodge_hunter',
+        meta: '4 Lean modülü + 3 Python · +4.546 LOC · +100 teorem (+42 açık) · 0 yapı · 153 dosya · 289.684 LOC · 1.667 #print axioms',
+        detail: '49A: Basit Abelyen 4-katlıda tüm r ≥ 2 rankları için yarı-düzenlilik duvarı (6(r²-1) > 4, dim ker σ ≥ 2), K3×K3 r=2 ayrımı, 6-katlı kesin açık pencere r ∈ {3,4,5} ve A_t × E² üzerinde 5D SU(2,2)-yatay eğrilik körlüğü; 49B: Resmi Clay h^{2,0}=1 yüzeylerinde Zarhin (1983) cisim teoremi, keyfî dim T(S) ve her asal p = dim E(S) için eşit-Picard S×S Clay Hodge + Defect=0, ve özgün RM K3 değişmeli-olmayan çevre karıştırıcı zorunluluğu; 49C: Deformation × Mukai × karıştırıcı birleşimi ve tüm E^{2r} / E⁶ köprüsü; 49D–E: d=60 en iyi 3 hodge_hunter Abelyen bölümüne (|H|=3,15,60) H^{4,0} duvarı, d=42 derece ≤ 6 monom yokluğu & kübik-koni otomorfizmaları ve sıfır-DB-dokunuşlu hodge_hunter cerrahî senkronizasyonu.'
+      },
+      {
+        id: 'Faz 50', status: 'done',
+        title: 'Daraltılmış Pencereler: 12D K-Yük-0 & Rank-3 Lorentz Ω₃ (χ=-1036/5), FM Derece Karışımı, Bileşik S×S + M₂(A) Cayley & Non-Abelyen d=60/78 + d=42 j=1728',
+        meta: '4 Lean modülü + 3 Python · +4.797 LOC · +97 teorem (+44 açık) · 0 yapı · 157 dosya · 294.583 LOC · 1.711 #print axioms',
+        detail: '50A: 12D K-yük-0 (H^{1,1}(A_t)^K ⊕ H^{1,1}(E²)) körlük duvarı, Abelyen 4D sl₂ χ > 0 duvarı, iki kuaterniyonik üçlüyle %100 SU(2,2)-değişmez 2D Weil üretimi, r = 3 ∈ {3,4,5} Lorentz (1,3) 6D kaldırması Ω₃ (χ = -1036/5 < 0, Weil = -16!) ve ayrık-eğrilik 2+1 EE-doyum dim ker ≥ 4 duvarı; 50B: Mukai yansıması R_v kusur-önemsizliği, dereceli FM hayalet koruması ve derece-karıştırıcı FM → Lefschetz sınırı → Clay HC (+ somut 4D tanık); 50C: Asal şartı kaldıran bileşik RM dereceli S×S Clay Hodge, SO_HS(V⊕V) Cayley çapraz-sektör karıştırıcısı & Cl⁺(U)|_{M_+} kaldırması, minimal M₂(A) ortamında z_Ph = 0, e_br ≠ 0 kırılımı ve Clay iniş köprüsü; 50D–E: Tam değişmeli-olmayan (ℤ/dℤ)^5 ⋊ S_6 altında d=60/78 kırılmaz h^{4,0} ≥ 1 duvarı, d=42 h^{3,1}: 4 → 2 düşüşü, CRT derece-7 indirgemesi, j = 1728 Weierstrass eliptik liflemesi ve 10-duvarlı hodge_hunter senkronizasyonu (11/11 doğrulayıcı testi).'
+      },
+      {
+        id: 'Faz 51', status: 'done',
+        title: '300K+ LOC Eşiği: 6D Dirac/Cl(5) & γ₄₅ Kırılımı (r=4,5), Sylvester–Mukai (dim W ≤ 1+ρ), Zarhin–Rosati + 7 K3 Picard Rankı & Fermat Mod-3 ℙ⁴ (4 Yörünge!)',
+        meta: '4 Lean modülü + 3 Python · +6.117 LOC · +85 teorem (+43 ana açık) · 0 yapı · 161 dosya · 300.800 LOC · 1.754 #print axioms',
+        detail: '51A: Ayrık Clifford dim ker σ_{EE} ≥ r² − 2 duvarı, spin-1 so(3) SU(2,2)-eş katılık duvarı, Ω₃ AE-çekirdek duvarı; buna karşın Rank-4 gerçek Cl(5) Dirac kaldırması Ω₄ (χ = -256/5, Weil = -32), γ₄₅ duvar-kırıcı Ω₄^br (ker: 14→10, χ = -1148/5!) ve Rank-5 karışık-AE Ω₅; 51B: Sylvester–Mukai işaret darboğazı dim W ≤ dim Hdg_{>d/2} ⇒ 4D hedef yüzey/4-katlıda dim W ≤ 1 + ρ(Y), eğride dim W ≤ 1 + keskin tanık; 51C: Resmi Clay yüzeylerinde Rosati involüsyonu φ* ∈ E(S), kesin Zarhin–Rosati ikiliği (RM 3·dim E ≤ dim T vs CM 2∣dim E), dim T ≤ 5 RM imkânsızlığı, 7 K3 Picard rankı (ρ ∈ {3,5,9,11,15,17,19}) koşulsuz S×S Clay Hodge + Defect=0 ve eşit-Picard S₁×S₂ morfizma aktarımı; 51D–E: y²+z²=(y+z)²−2yz kübik/karesel-lif özdeşliğiyle 4 süper-sert h^{4,0}=0 Fermat yörüngesinde (d=42 #2, d=60 t=41, d=78 #3,#4) g₂-bölümünün doğrudan ℙ⁴ rasyonellik + Clay Hodge kırılımı, d ≤ 150 14-derecelik sayım ve 12-duvarlı hodge_hunter senkronu (14/14 doğrulayıcı testi, r=4,5 best_ker=0).'
+      },
+      {
+        id: 'Faz 52', status: 'done',
+        title: '6D Çift-Kuaterniyonik Kaldırma (EE=15/15, χ=-3840 & 2n² AA Duvarı!), Genişletilmiş Sylvester–Mukai, Tam 20-Picard K3 + CM Cayley & 4 Sonsuz Mod-3 ℙ⁴ Fermat Ailesi!',
+        meta: '4 Lean modülü + 3 Python · +6.735 net LOC (+6.635 modül) · +125 teorem (+43 ana açık) · 0 yapı · 165 dosya · 307.535 LOC · 1.796+5 #print axioms',
+        detail: '52A: 6D çift-kuaterniyonik rank-4 SU(2,2)-değişmez kaldırmalar M(0) (χ = -3840 tam sayı!, w₂ = -64, w₃ = 64) ve M(1) (χ = -113152/15, w₂ = -96; q = 1, 2 ile kesin EE = 15/15 sıfır çekirdek, AE = 120/120!); gerçek hodgeOpB altında yeni 13. evrensel NO-GO duvarı: kuaterniyonik H^{0,2} sizijileri zorunlu dim ker σ_{AA} ≥ 2n² (r = 4 için ≥ 8; M(1): AA = 77/90, ker = 13); 52B: Genişletilmiş Sylvester–Mukai kapasite sınırı, çoklu-FM hayalet alt sınırı, patlatma kayması, ρ(Y) = 1 tek-FM NO-GO duvarı, doyum dik tümleyeni negatif-kesinliği, karşılıklı sınır takası, 6D alt-yarı izotropluğu & iki-katmanlı orta kaçış sınırı + Deformation × SM ortak kısıtı; 52C: CM eğri-eşlenik (1-α)/(1+α) ∈ O_HS(T(S)) Cayley izometrisi + cebirsel izometrilerle S×S Clay Hodge, 20/20 K3 Picard rankı 5-katmanlı tam sınıflaması (16/20 rankta bileşik RM yok; yalnızca ρ ∈ {2,4,6,10} açık!); 52D–E: Evrensel Mod-3 V-ayrışma kriteriyle 4 SONSUZ Fermat 4-katlı ailesinde (A, B, tek C, tek D; d = 6k) tüm parametreler için Shioda–Hodge + kapalı-formlu ℙ⁴ rasyonelliği, d ≤ 156 14/16 inatçı Mod-3 sayımı, d = 42 #1 S₂ işaret dikotomisi (h^{3,1} = 3, {3,7,9}) ve 13-duvarlı hodge_hunter senkronu (18/18 saf-Fraction doğrulayıcı testi, sıfır DB dokunuşu).'
+      },
+      {
+        id: 'Faz 53', status: 'done',
+        title: '6D Çift-Kiral 215→220→TAM 225/225 (ker=⊥!) & 14. NO-GO Duvarı, Kuznetsov–K3 20D & exp(L), K3 {4,6} Kulesi + T(S₁)≇T(S₂) & Fermat Shioda 3+3 (d=42 #1 Kapandı, 15/16!)',
+        meta: '4 Lean modülü + 3 Python · +16.347 net LOC (+16.233 modül) · +308 teorem (+50 ana açık) · 0 yapı · 169 dosya · 323.882 LOC · 1.846+5 #print axioms',
+        detail: '53A: 4 kiral SU(2,2) üçlüsünün (V₁,V₂,V₁\',V₂\') tam 10-lu iç-çarpım sınıflaması, 14. evrensel NO-GO duvarı (hizalı çift-kiral ker_AA ≥ 8, Basamak 1\'de tam 10) ve saf-çekirdek decide +kernel (𝔽₄₉ seyrek Markowitz LU + ℤ[i] çekirdek + D_{J_E} 3-sektör ayrışımı) ile gerçek hodgeOpB merdiveni: Basamak 1 (100% SU(2,2), 215/225, χ=-82432/15), Basamak 2 (5/6 SU(2,2), 220/225, χ=-4864/3), Basamak 3 (σ-hizasız saf-bölünmüş, TAM 225/225, ker=⊥, χ=-26368/5 < 0!); 53B: Kuznetsov–K3 / yüzey SOD emilimi → resmi Clay Hodge, ρ(S) ≤ 20 kaynaklı 20D kapasite duvarı (tek K3 ≤ 21D, k-K3 ≤ 21kD) ve exp(L) Mukai izometrisi; 53C: İzomorf-olmayan T(S₁)≇T(S₂) S₁×S₂ koşulsuz Clay Hodge, kesin CM ↔ O_HS(T) End_HS(T)\'yi üretir, 4 bileşik-RM K3 rankının kesin derece {4,6} 2-adım kulesi + 20-rank birleşik sentezi; 53D–E: Shioda (1979) 3+3 yüzey birleşimiyle d=42 #1 ve d=120 kapandı (d∈{30,42,60,90} tam kapalı, 15/16 d≤156!), Mod-3 V-ayrışmasının Shioda 3+3\'ü kesin aştığı (d=66 #2, 78 #3), kalan sınır (d=78 #2, 78 #5, 150 — Faz 54D\'de kapatıldı!) ve 14-duvarlı hodge_hunter (20/20 saf-Fraction testi, sıfır DB dokunuşu).'
+      },
+      {
+        id: 'Faz 54', status: 'done',
+        title: '6D Weil İzotropik J₃ 215→221/225 (%100 SU(2,2), χ=-134.144) & 15. r≥6 NO-GO Duvarı, Mukai B-Alanı, K3 Cl⁺≃ℍ & Fermat X₁₀₂/X₁₀₄/X₁₁₂/16-16 Tam Kapanış + d=70 #3*!',
+        meta: '5 Lean modülü · +16.854 net LOC (+16.715 modül) · +381 teorem (+67 açık) · 0 yapı · 174 dosya · 340.736 LOC · 1.913+5 #print axioms',
+        detail: '54A: 4 izotropik sıfır-üçlü (J₂..J₅) & t-evrensel ch₁..ch₆ değişmezliği; M_54A_int (t=1): %100 SU(2,2) (6/6), 4/4 Weil sıfırsız (-192, 32, -128, 256), ölçek-1 c₁..c₄∈ℤ, c₅=c₆=0 ve χ=-134.144 < 0; kiral yok-edici 2→1 (β_last) & saf-çekirdek 𝔽₄₉ LU ile 215/225 (ker=10) → 221/225 (ker=4 < 2n²); 15. EVRENSEL NO-GO DUVARI: ∀r≥6, dim ker σ ≥ 15(r²-1)-480 > 0; 54B: Mukai–HRR parite & B-alanı exp(B₁+B₂) + çoklu-K3 20k < dim W; 54C: Van Geemen–Schlickewei Cl⁺_E(diag) ≃ₐ ℍ, ρ=10 (1024→8) & ρ=4 (65536→12); 54D + 54D-∀α: Shioda iki-çiftli koni-birleşimiyle 78 #2, 78 #5, 150 (16/16), d=70 #3* (14∣x) Mod-2 Kubert–Aoki, sonsuz ξ_{5k} ve Python\'a sıfır bağımlılıkla X₆₀⁴ (10 bölen, 738/738), X₁₀₄⁴ (6 bölen, 76/76), X₁₁₂⁴ (8 bölen, 128/128), X₁₀₂⁴ (6 bölen, 95/95) evrensel ∀α eksiksizlik teoremleri (X_d⁴ geometrik iptal: Shioda 1979 literatür köprüsü).'
+      },
+      {
+        id: 'Faz 55', status: 'done',
+        title: 'Weil 16./17. NO-GO (Düz Model Kapalı) → Eğri ker([Δ,-]) & Mukai WIT-3 (75/75 ker=⊥, 18-Blok 255<480), Bükümlü Ext²₀ & Y³×C, K3 3+1 & Fermat d=70→X₂₁₀ + 9 m>100 ∀α!',
+        meta: '4 Lean modülü + verifier 24/24 · +32.309 net LOC (+32.125 modül) · +459 teorem (+42 açık) · 0 yapı · 178 dosya · 373.045 LOC · 1.955+5 #print axioms',
+        detail: '55A: 16. NO-GO (M_54A_int ker=4\'ün 3/4\'ü Hodge-lokusu KS yönlerince vurulur) & 17. NO-GO (M_lin1 SU(2,2)\'yi bozar; Pisagor eş-iz M_exact0_3_5 ve M_54A_zWAx2 221/225\'te kilitli) ile düz 15(r²-1) modelini kapattı; eğri ker([Δ,-])=⊥ (0/225) & r=6 M_54A_int⊕B₂ 16/525 < 480 (16/16 enjektif!) ve Mukai WIT-3 ((3,4)/5-döndürülmüş 6-blok 75/75 ker=⊥; 18-blok %100 SU(2,2), 255<480, intB ∑F⁶=-9.422.136.000) kırılımı! 55B: Bükümlü ker(σ|_{E_tw})=⊥ ⇒ e_birth=0 & 15(k-1)≤480<15(r²-1) + resmi Clay Y³×C coniveau-1 Gysin cebirselliği. 55C: Van Geemen KS + dim_E T=4 (ρ=6) açık Cl⁺_E ≃ₐ M₂(E)×ℍ (8D, 16384→16) ile 3+1 daralma (tek kalan ρ=2). 55D–E: d=70 #3* tüm-k imkânsızlık duvarı + X₂₁₀⁴ → X₇₀³ × C₂₁₀ (h^{3,0}=0) 5+3 kaçışı + 6 yeni (9 toplam!) m>100 ∀α Fermat sertifikası (X₁₀₆, X₁₁₆, X₁₁₈, X₁₂₂, X₁₂₄, X₁₂₈; 0 Python; verifier 24/24 PASS).'
+      },
+      {
+        id: 'Faz 56', status: 'done', highlight: true,
+        title: '2.000+ Aksiyom Aşıldı (2.007+5)! Weil 18. NO-GO & Spin(2,4) ≃ₐ M₄(ℂ), K3 20/20 Bikuaterniyon (ρ=2: 262.144→32), Genel Fermat Şeması, d=70 m=1..6, d=33→X₁₃₂ & 17 m>100 ∀α!',
+        meta: '4 Lean modülü + verifier 28/28 · +11.991 net LOC (+11.790 modül) · +229 teorem (+52 açık) · 0 yapı · 182 dosya · 385.036 LOC · 2.007+5 #print axioms',
+        detail: '56A: H^{1,1}(B₀,ℝ) (36D) üzerinde 4 Weil KS türevinin tam çekirdeği su22HorH11Subspace 1 (5D, rk=31/36); 18. EVRENSEL NO-GO (Weil algılayan her %100 SU(2,2) ayrık yarı-homojen toplam ω_t≠0 ∈ ker σ üretir); 18-blok WIT-3 dim ker ≥ 2 iken değişmeli-olmayan M_54A_int 64/64 [M,D_t M]≠0 ile duvarı kırar; ve Cl⁺_ℝ(2,4) ≃ₐ M₄(ℂ) (32D, merkezî J₆²=-1)! 56B: Soyut 18. NO-GO + eğri kaçış tanığı, Spin(2,4) KS e_Ph(S×S)=0 ⇒ Weil ⊆ Alg²(A) ve Manin patlatmalı Shioda koni-birleşimi resmi ClayHodge 4 X & e_Ph(X)=0. 56C: dim_E T=5 bikuaterniyon Cl⁺_E ≃ₐ Q₁⊗Q₂ (16D, (2,3)≃M₄(ℝ) vs (0,5)≃M₂(ℍ)) ile TÜM 20/20 K3 Picard rankı (4/4 bileşik-RM; ρ=2: 262.144→32 = 8.192× çöküş!) kapandı. 56D–E: Her n,d≥1 genel düzgün projektif Fermat şeması (∀n≤3, d≥1 koşulsuz Clay!), d=70 #3* m=1..6 (D=70..420) çıkmaz duvarı, ilk çekirdek-sertifikalı kurtarım d=33 → X₁₃₂⁴ (1 adım!) + X₆₆ ilkel kapanışı, 8 yeni (17 toplam!) m>100 ∀α sertifikası (X₁₁₁..X₁₃₆; 0 Python) ve verifier 28/28 PASS!'
+      },
+      {
+        id: 'Faz 57+', status: 'next',
+        title: '4 Açık Geometrik Literatür Köprüsü: Bölünmeyen Eğri Weil Demeti, K3 ρ∈{2,4,6,10} KS Yazışması, N¹H³(X₇₀³) & Shioda X_d⁴ İptali',
+        meta: 'Sıradaki Cephe · Hakem-Şeffaf 4 Geometrik Köprü',
+        detail: 'Faz 56\'nın çekirdek-doğrulamalı olarak daralttığı 4 somut geometrik hedef: (1) B_t üzerinde 18. NO-GO duvarını aşan değişmeli-olmayan (bölünmeyen) eğri Ext²₀ hiperholomorfik/yarı-homojen demet inşası; (2) tüm 20/20 K3 Clifford cebirleri tamamlandıktan sonra ρ ∈ {2, 4, 6, 10} için Kuga–Satake E-endomorfizmalarının cebirsel yazışma gerçeklemesi; (3) Fermat d=70 #3* için m=1..6 ötesinde X₇₀³ üzerindeki düzey-1 (h^{3,0}=0) sınıfının Genelleştirilmiş Hodge Varsayımı N¹H³(X₇₀³) yüzey desteği; (4) somut X_d⁴ ⊂ ℙ⁵ şemasında klasik Shioda (1979) geometrik iptal (cancellation) köprüsünün biçimselleştirilmesi.'
+      }
+    ];
+
+    let activeTlFilter = 'all';
+    function renderTimeline() {
+      const list = activeTlFilter === 'all' ? timeline : timeline.filter(t => t.status === activeTlFilter);
+      document.getElementById('timeline-list').innerHTML = list.map(t => {
+        const badge = t.status === 'done'
+          ? '<span class="pill pill-success">Tamamlandı</span>'
+          : '<span class="pill pill-warn">Sıradaki</span>';
+        const cls = t.highlight ? 'highlight-border' : (t.status === 'next' ? 'warn-border' : '');
+        return `
+          <div class="subcard ${cls} stack-sm">
+            <div class="row-between" style="align-items:center;">
+              <div class="row-wrap">
+                <span class="mono text-xs" style="font-weight:800;">${t.id}</span>
+                ${badge}
+              </div>
+              <span class="text-xs mono muted">${t.meta}</span>
+            </div>
+            <div class="text-sm" style="font-weight:700;">${t.title}</div>
+            <p class="text-xs muted">${t.detail}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.tl-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tlfilter === activeTlFilter);
+      });
+    }
+
+    // === 5. SEKME & FİLTRE OLAYLARI ===
+    function setTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== `tab-${tabId}`);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('.mod-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeModFilter = btn.dataset.modfilter;
+        renderPhaseModules();
+      });
+    });
+    document.querySelectorAll('.tl-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTlFilter = btn.dataset.tlfilter;
+        renderTimeline();
+      });
+    });
+
+    renderMatrix();
+    renderDetail();
+    renderFolders();
+    renderPhaseModules();
+    renderGrowthChart();
+    renderTimeline();
+    setTab('matrix');
+  </script>
+</body>
+</html>

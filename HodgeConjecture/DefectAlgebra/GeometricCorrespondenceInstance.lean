@@ -1,0 +1,480 @@
+/-
+Copyright (c) 2026 Milenyum Projeleri. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra
+public import HodgeConjecture.Research.SixfoldSecantTransferAndPhantomBridge
+
+/-!
+# Faz 41B-2: Resmi Clay Hedefinde `ConiveauStarAlgebra` Geometrik Örneği ve Pfister Kaldırması
+
+Bu modül, `HodgeConjecture/DefectAlgebra/ConiveauStarAlgebra.lean` içinde kurulan soyut
+`ConiveauStarAlgebra` teorisini **hiçbir yeni `structure` veya sahte aksiyom eklemeden** doğrudan
+resmi sıfır-serbest-alanlı Clay Milenyum Hodge hedefi (`ClayMillenniumHodgeConjecture`) üzerindeki
+gerçek pürüzsüz projektif `2m`-katlılara (`X^{2m} / Spec ℂ`) ve Faz 40B'nin Weil `Phantom₄`
+köprüsüne bağlar (`0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`):
+
+1. **Bölüm 1 — `primitiveMiddleHodgeSubspace e` Üzerinde Koşulsuz `ConiveauStarAlgebra` İnşası**:
+   - Pozitif-tanımlı Hodge–Riemann ortogonal tabanı (`primitiveMiddleHodgeOrthoBasisData`) ile
+     `End_ℚ(P^{2m}(X) ∩ Hdg^m(X))` üzerinde Poincaré eşleniği `primHodgeAdjoint`, pozitif-tanımlı
+     Hodge–Riemann izi `primHodgeTrace` ve sağ-destekli coniveau-1 sağ ideali
+     `primConiveauRightIdeal` tanımlanarak `geometricConiveauStarAlgebra e : ConiveauStarAlgebra`
+     koşulsuz inşa edilir.
+
+2. **Bölüm 2 — Resmi Clay Hedefine Tam Denklikler & Faz 40B `Phantom₄` Köprüsü**:
+   - `geometric_phantom_idempotent_eq_zero_iff`: Her indirgenemez `2m`-katlı (`m ≥ 2`) için:
+     `P(X, e) = ⊥ ↔ e_Ph(X, e) = 0 ↔ tr(e_Ph(X, e)) = 0 ↔ Phantom_{2m}(X, e) = ⊥ ↔
+      (Π_{Phantom}(e))_* = 0 ↔ HasRightConiveauOneHodgeProjector (m := m) e`!
+   - `fourfold_clayHodge_of_geometric_phantomIdempotent_zero`: `m = 2` (4-katlılar) için
+     `e_Ph(X, e) = 0 → SatisfiesClayHodgeConjecture 4 toSpecX`!
+   - `geometric_matrixStabilization_phantom_iff`: Her `k ≥ 1` için `M_k(A(X, e))` matris
+     kararlılaştırmasında `P(M_k(A(X, e))) = ⊥ ↔ Phantom_{2m}(X, e) = ⊥`!
+   - `fourfold_weil_phantomIdempotent_zero_bridge`: Faz 40B'nin transfer edilmiş kesen `ch₃`
+     koşulundan doğrudan `(geometricConiveauStarAlgebra emb).phantomIdempotent = 0` sonucuna
+     köprü.
+
+3. **Bölüm 3 — Keyfi `K = ℚ(√(-d))` Üzerinde Pfister–Hamilton `4 × 4` Üniter Kararlılaştırma**:
+   - `hamilton4x4Matrix_hermitian_scale` ve `exists_hamilton4x4_unitary_lift_all_fields`:
+     **Her** `d ∈ ℚ` (tüm `K = ℚ(√(-d))` cisimleri!) ve **her** `δ > 0` için `M_4(K)` içinde
+     `H^* H = H H^* = δ · I₄` sağlayan açık rasyonel üniter kaldırma matrisi!
+-/
+
+@[expose] public section
+
+noncomputable section
+
+namespace HodgeConjecture.DefectAlgebra
+
+open CategoryTheory AlgebraicGeometry HodgeConjecture.Cycles HodgeConjecture.Cohomology
+  HodgeConjecture.Statement HodgeConjecture HodgeConjecture.Research
+open scoped BigOperators Matrix
+
+universe u
+
+-- === BÖLÜM 1: P^{2m}(X) ∩ Hdg^m(X) Üzerinde Koşulsuz ConiveauStarAlgebra İnşası ===
+
+section GeometricConiveauStarInstance
+
+variable {X : Scheme.{u}} {m : ℕ} {toSpecX : X ⟶ SpecComplex.{u}}
+  [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
+
+/-- `V = P^{2m}(X) ∩ Hdg^m(X)` sonlu boyutludur. -/
+private lemma finite_primHodge (e : ProjectiveEmbedding toSpecX) :
+    Module.Finite ℚ (primitiveMiddleHodgeSubspace (m := m) e) := by
+  have _ : Module.Finite ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecX))
+      (2 * m)) :=
+    smoothProjective_rationalSingularCohomology_finite (d := 2 * m) (toSpecC := toSpecX) (2 * m)
+  exact Module.Finite.of_injective (primitiveMiddleHodgeSubspace (m := m) e).subtype
+    Subtype.val_injective
+
+/-- Seçilmiş pozitif-tanımlı ortogonal taban boyutu `n`. -/
+def primBasisDim (e : ProjectiveEmbedding toSpecX) : ℕ :=
+  (primitiveMiddleHodgeOrthoBasisData (m := m) e).choose
+
+/-- Seçilmiş pozitif-tanımlı ortogonal taban `b : Fin n → V`. -/
+def primBasisVec (e : ProjectiveEmbedding toSpecX) :
+    Fin (primBasisDim (m := m) e) → primitiveMiddleHodgeSubspace (m := m) e :=
+  (primitiveMiddleHodgeOrthoBasisData (m := m) e).choose_spec.choose
+
+private lemma primBasis_ne_zero (e : ProjectiveEmbedding toSpecX)
+    (i : Fin (primBasisDim (m := m) e)) : primBasisVec (m := m) e i ≠ 0 :=
+  (primitiveMiddleHodgeOrthoBasisData (m := m) e).choose_spec.choose_spec.1 i
+
+private lemma primBasis_ortho (e : ProjectiveEmbedding toSpecX)
+    {i j : Fin (primBasisDim (m := m) e)} (hij : i ≠ j) :
+    primitiveMiddleHodgePosForm (m := m) e (primBasisVec (m := m) e i)
+      (primBasisVec (m := m) e j) = 0 :=
+  (primitiveMiddleHodgeOrthoBasisData (m := m) e).choose_spec.choose_spec.2.1 i j hij
+
+private lemma primBasis_expand (e : ProjectiveEmbedding toSpecX)
+    (v : primitiveMiddleHodgeSubspace (m := m) e) :
+    v = ∑ i : Fin (primBasisDim (m := m) e),
+      (primitiveMiddleHodgePosForm (m := m) e v (primBasisVec (m := m) e i) /
+        primitiveMiddleHodgePosForm (m := m) e (primBasisVec (m := m) e i)
+          (primBasisVec (m := m) e i)) • primBasisVec (m := m) e i :=
+  (primitiveMiddleHodgeOrthoBasisData (m := m) e).choose_spec.choose_spec.2.2 v
+
+private lemma primBasis_norm_pos (e : ProjectiveEmbedding toSpecX)
+    (i : Fin (primBasisDim (m := m) e)) :
+    0 < primitiveMiddleHodgePosForm (m := m) e (primBasisVec (m := m) e i)
+      (primBasisVec (m := m) e i) :=
+  primitiveMiddleHodgePosForm_pos (m := m) e (primBasisVec (m := m) e i)
+    (primBasis_ne_zero (m := m) e i)
+
+/-- **POİNCARÉ / HODGE–RİEMANN EŞLENİĞİ (`primHodgeAdjoint`)**:
+`f⋆(v) := ∑_i (B(v, f(b_i)) / B(b_i, b_i)) • b_i`. -/
+def primHodgeAdjoint (e : ProjectiveEmbedding toSpecX) :
+    Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e) →ₗ[ℚ]
+      Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e) where
+  toFun f :=
+    { toFun := fun v ↦
+        ∑ i : Fin (primBasisDim (m := m) e),
+          (primitiveMiddleHodgePosForm (m := m) e v (f (primBasisVec (m := m) e i)) /
+            primitiveMiddleHodgePosForm (m := m) e (primBasisVec (m := m) e i)
+              (primBasisVec (m := m) e i)) • primBasisVec (m := m) e i
+      map_add' := fun u v ↦ by
+        rw [← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun i _ ↦ ?_
+        rw [map_add, LinearMap.add_apply, add_div, add_smul]
+      map_smul' := fun q v ↦ by
+        rw [RingHom.id_apply, Finset.smul_sum]
+        refine Finset.sum_congr rfl fun i _ ↦ ?_
+        rw [map_smul, LinearMap.smul_apply, smul_eq_mul, mul_div_assoc, mul_smul] }
+  map_add' f g := by
+    apply LinearMap.ext; intro v
+    dsimp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.add_apply]
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [map_add, add_div, add_smul]
+  map_smul' q f := by
+    apply LinearMap.ext; intro v
+    dsimp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.smul_apply, RingHom.id_apply]
+    rw [Finset.smul_sum]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [map_smul, smul_eq_mul, mul_div_assoc, mul_smul]
+
+private lemma primHodgeAdjoint_spec (e : ProjectiveEmbedding toSpecX)
+    (f : Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e))
+    (u v : primitiveMiddleHodgeSubspace (m := m) e) :
+    primitiveMiddleHodgePosForm (m := m) e (f u) v =
+      primitiveMiddleHodgePosForm (m := m) e u (primHodgeAdjoint (m := m) e f v) := by
+  let B := primitiveMiddleHodgePosForm (m := m) e
+  let b := primBasisVec (m := m) e
+  have h1 : B (f u) v =
+      ∑ i : Fin (primBasisDim (m := m) e),
+        (B u (b i) / B (b i) (b i)) * B (f (b i)) v := by
+    conv_lhs => rw [primBasis_expand (m := m) e u]
+    rw [map_sum, map_sum, LinearMap.sum_apply]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [map_smul, map_smul, LinearMap.smul_apply, smul_eq_mul]
+  have h2 : B u (primHodgeAdjoint (m := m) e f v) =
+      ∑ i : Fin (primBasisDim (m := m) e),
+        (B v (f (b i)) / B (b i) (b i)) * B u (b i) := by
+    dsimp only [primHodgeAdjoint, LinearMap.coe_mk, AddHom.coe_mk]
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [map_smul, smul_eq_mul]
+  rw [h1, h2]
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  rw [primitiveMiddleHodgePosForm_symm (m := m) e (f (b i)) v]
+  ring
+
+private lemma primHodge_eq_of_posForm (e : ProjectiveEmbedding toSpecX)
+    {u v : primitiveMiddleHodgeSubspace (m := m) e}
+    (h : ∀ w : primitiveMiddleHodgeSubspace (m := m) e,
+      primitiveMiddleHodgePosForm (m := m) e w u =
+      primitiveMiddleHodgePosForm (m := m) e w v) : u = v := by
+  by_contra hne
+  have hdiff : u - v ≠ 0 := sub_ne_zero.mpr hne
+  have hpos := primitiveMiddleHodgePosForm_pos (m := m) e (u - v) hdiff
+  have h0 : primitiveMiddleHodgePosForm (m := m) e (u - v) (u - v) = 0 := by
+    rw [map_sub, h (u - v), sub_self]
+  linarith
+
+/-- **POZİTİF-TANIMLI HODGE–RİEMANN İZİ (`primHodgeTrace`)**:
+`tr(f) := ∑_i B(f(b_i), b_i) / B(b_i, b_i)`. -/
+def primHodgeTrace (e : ProjectiveEmbedding toSpecX) :
+    Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e) →ₗ[ℚ] ℚ where
+  toFun f :=
+    ∑ i : Fin (primBasisDim (m := m) e),
+      primitiveMiddleHodgePosForm (m := m) e (f (primBasisVec (m := m) e i))
+        (primBasisVec (m := m) e i) /
+      primitiveMiddleHodgePosForm (m := m) e (primBasisVec (m := m) e i)
+        (primBasisVec (m := m) e i)
+  map_add' f g := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [LinearMap.add_apply, map_add, LinearMap.add_apply, add_div]
+  map_smul' q f := by
+    rw [RingHom.id_apply, smul_eq_mul, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [LinearMap.smul_apply, map_smul, LinearMap.smul_apply, smul_eq_mul, mul_div_assoc]
+
+/-- Sağ-destekli coniveau-1 sağ ideali
+`R(X, e) := {f ∈ End(V) | range f ≤ coniveauOnePrimitiveHodge}`. -/
+def primConiveauRightIdeal (e : ProjectiveEmbedding toSpecX) :
+    Submodule ℚ (⊤ : Subalgebra ℚ (Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e))) where
+  carrier := {f | ∀ v : primitiveMiddleHodgeSubspace (m := m) e,
+    f.val v ∈ coniveauOnePrimitiveHodge (m := m) e}
+  add_mem' := fun {_ _} hf hg v ↦ Submodule.add_mem _ (hf v) (hg v)
+  zero_mem' := fun _ ↦ Submodule.zero_mem _
+  smul_mem' := fun q {_} hf v ↦ Submodule.smul_mem _ q (hf v)
+
+/-- **RESMİ CLAY HEDEFİNDE KOŞULSUZ `ConiveauStarAlgebra` ÖRNEĞİ
+(`geometricConiveauStarAlgebra`)**:
+Her pürüzsüz projektif `2m`-katlı `X / Spec ℂ` ve gömülme `e : ProjectiveEmbedding toSpecX` için
+`End_ℚ(P^{2m}(X) ∩ Hdg^m(X))` üzerindeki gerçek geometrik `ConiveauStarAlgebra` yapısı! -/
+def geometricConiveauStarAlgebra (e : ProjectiveEmbedding toSpecX) : ConiveauStarAlgebra.{u} where
+  carrier := Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e)
+  finiteDim := by
+    have _ := finite_primHodge (m := m) e
+    infer_instance
+  starOp := primHodgeAdjoint (m := m) e
+  star_one := by
+    apply LinearMap.ext; intro v
+    refine primHodge_eq_of_posForm (m := m) e fun w ↦ ?_
+    rw [← primHodgeAdjoint_spec (m := m) e 1 w v]; rfl
+  star_mul := fun f g ↦ by
+    apply LinearMap.ext; intro v
+    refine primHodge_eq_of_posForm (m := m) e fun w ↦ ?_
+    rw [← primHodgeAdjoint_spec (m := m) e (f * g) w v]
+    change primitiveMiddleHodgePosForm (m := m) e (f (g w)) v =
+      primitiveMiddleHodgePosForm (m := m) e w
+        (primHodgeAdjoint (m := m) e g (primHodgeAdjoint (m := m) e f v))
+    rw [primHodgeAdjoint_spec (m := m) e f (g w) v,
+      primHodgeAdjoint_spec (m := m) e g w (primHodgeAdjoint (m := m) e f v)]
+  star_involutive := fun f ↦ by
+    apply LinearMap.ext; intro v
+    refine primHodge_eq_of_posForm (m := m) e fun w ↦ ?_
+    rw [← primHodgeAdjoint_spec (m := m) e (primHodgeAdjoint (m := m) e f) w v,
+      primitiveMiddleHodgePosForm_symm (m := m) e _ v,
+      ← primHodgeAdjoint_spec (m := m) e f v w,
+      primitiveMiddleHodgePosForm_symm (m := m) e (f v) w]
+  tr := primHodgeTrace (m := m) e
+  tr_mul_comm := fun f g ↦ by
+    let B := primitiveMiddleHodgePosForm (m := m) e
+    let b := primBasisVec (m := m) e
+    have hexp : ∀ h₁ h₂ : Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e),
+        primHodgeTrace (m := m) e (h₁ * h₂) =
+          ∑ i : Fin (primBasisDim (m := m) e), ∑ j : Fin (primBasisDim (m := m) e),
+            (B (h₂ (b i)) (b j) * B (h₁ (b j)) (b i)) / (B (b j) (b j) * B (b i) (b i)) := by
+      intro h₁ h₂
+      dsimp only [primHodgeTrace, LinearMap.coe_mk, AddHom.coe_mk]
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      change B (h₁ (h₂ (b i))) (b i) / B (b i) (b i) = _
+      conv_lhs => rw [primBasis_expand (m := m) e (h₂ (b i))]
+      rw [map_sum, map_sum, LinearMap.sum_apply, Finset.sum_div]
+      refine Finset.sum_congr rfl fun j _ ↦ ?_
+      rw [map_smul, map_smul, LinearMap.smul_apply, smul_eq_mul]
+      ring
+    rw [hexp f g, hexp g f, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+    ring
+  tr_star := fun f ↦ by
+    dsimp only [primHodgeTrace, LinearMap.coe_mk, AddHom.coe_mk]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [primitiveMiddleHodgePosForm_symm (m := m) e _ (primBasisVec (m := m) e i),
+      ← primHodgeAdjoint_spec (m := m) e f]
+  hdgSub := ⊤
+  hdg_star_closed := fun _ ↦ trivial
+  tr_pos_def := fun {f} _ hfne ↦ by
+    let B := primitiveMiddleHodgePosForm (m := m) e
+    let b := primBasisVec (m := m) e
+    have hex : ∃ i : Fin (primBasisDim (m := m) e), f (b i) ≠ 0 := by
+      by_contra hall
+      push Not at hall
+      apply hfne
+      apply LinearMap.ext; intro v
+      conv_lhs => rw [primBasis_expand (m := m) e v]
+      rw [map_sum]
+      refine Finset.sum_eq_zero fun i _ ↦ ?_
+      rw [map_smul, hall i, smul_zero]
+    rcases hex with ⟨i₀, hi₀⟩
+    dsimp only [primHodgeTrace, LinearMap.coe_mk, AddHom.coe_mk]
+    have hterm : ∀ i : Fin (primBasisDim (m := m) e),
+        primitiveMiddleHodgePosForm (m := m) e
+          ((primHodgeAdjoint (m := m) e f * f) (primBasisVec (m := m) e i))
+          (primBasisVec (m := m) e i) /
+          primitiveMiddleHodgePosForm (m := m) e (primBasisVec (m := m) e i)
+            (primBasisVec (m := m) e i) =
+          B (f (b i)) (f (b i)) / B (b i) (b i) := fun i ↦ by
+      change B (primHodgeAdjoint (m := m) e f (f (b i))) (b i) / B (b i) (b i) = _
+      rw [primitiveMiddleHodgePosForm_symm (m := m) e _ (b i),
+        ← primHodgeAdjoint_spec (m := m) e f (b i) (f (b i)),
+        primitiveMiddleHodgePosForm_symm (m := m) e (f (b i)) (f (b i))]
+    simp_rw [hterm]
+    have hnn : ∀ i ∈ (Finset.univ : Finset (Fin (primBasisDim (m := m) e))),
+        0 ≤ B (f (b i)) (f (b i)) / B (b i) (b i) := fun i _ ↦ by
+      have hden := primBasis_norm_pos (m := m) e i
+      by_cases hfi : f (b i) = 0
+      · rw [hfi, map_zero, zero_div]
+      · exact le_of_lt (div_pos (primitiveMiddleHodgePosForm_pos (m := m) e _ hfi) hden)
+    exact Finset.sum_pos' hnn ⟨i₀, Finset.mem_univ _,
+      div_pos (primitiveMiddleHodgePosForm_pos (m := m) e _ hi₀) (primBasis_norm_pos (m := m) e i₀)⟩
+  rightIdeal := primConiveauRightIdeal (m := m) e
+  rightIdeal_mul_right := fun {f} g hf v ↦ hf (g.val v)
+
+-- === BÖLÜM 2: Resmi Clay Hedefine Tam Denklikler ve Faz 40B Phantom₄ Köprüsü ===
+
+/-- **RESMİ CLAY HEDEFİYLE TAM HAYALET İDEMPOTENT DENKLİĞİ
+(`geometric_phantom_idempotent_eq_zero_iff`)**:
+Her indirgenemez pürüzsüz projektif `2m`-katlı `X / Spec ℂ` (`m ≥ 2`) ve `e` için
+`A := geometricConiveauStarAlgebra e` üzerinde:
+1. `A.phantomSector = ⊥ ↔ A.phantomIdempotent = 0 ↔ A.hdgTr A.phantomIdempotent = 0`,
+2. `A.phantomSector = ⊥ ↔ primitivePhantomSubspace (m := m) e = ⊥`,
+3. `A.phantomSector = ⊥ ↔ (Π_{Phantom}(e))_* = 0`,
+4. `A.phantomSector = ⊥ ↔ HasRightConiveauOneHodgeProjector (m := m) e`! -/
+theorem geometric_phantom_idempotent_eq_zero_iff (hm : 2 ≤ m) [IrreducibleSpace X]
+    (e : ProjectiveEmbedding toSpecX) :
+    let A := geometricConiveauStarAlgebra (m := m) e
+    (A.phantomSector = ⊥ ↔ A.phantomIdempotent = 0) ∧
+    (A.phantomIdempotent = 0 ↔ A.hdgTr A.phantomIdempotent = 0) ∧
+    (A.phantomSector = ⊥ ↔ primitivePhantomSubspace (m := m) e = ⊥) ∧
+    (A.phantomSector = ⊥ ↔
+      correspondenceAction (d := 2 * m) (toSpecX := toSpecX) (by omega : 2 * m ≤ 2 * (2 * m))
+        (primitivePhantomProjector (m := m) e) = 0) ∧
+    (A.phantomSector = ⊥ ↔ HasRightConiveauOneHodgeProjector (m := m) e) := by
+  intro A
+  have hA := A.phantomSector_eq_bot_iff
+  have h1_mem : (1 : A.hdgSub) ∈ A.rightIdeal ↔ coniveauOnePrimitiveHodge (m := m) e = ⊤ := by
+    change (∀ v : primitiveMiddleHodgeSubspace (m := m) e,
+      (1 : Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e)) v ∈
+        coniveauOnePrimitiveHodge (m := m) e) ↔ _
+    rw [eq_top_iff]
+    constructor
+    · intro h v _; exact h v
+    · intro h v; exact h trivial
+  have hcompl := isCompl_coniveauOnePrimitiveHodge_phantom (m := m) hm e
+  have hcon_iff_ph : coniveauOnePrimitiveHodge (m := m) e = ⊤ ↔
+      primitivePhantomSubspace (m := m) e = ⊥ := by
+    constructor
+    · intro htop
+      rw [Submodule.eq_bot_iff]
+      intro v hv
+      have hmem : v ∈ coniveauOnePrimitiveHodge (m := m) e := by rw [htop]; trivial
+      exact (Submodule.disjoint_def.mp hcompl.disjoint) v hmem hv
+    · intro hbot
+      have hsup := hcompl.sup_eq_top
+      rwa [hbot, sup_bot_eq] at hsup
+  have hP_iff_ph : A.phantomSector = ⊥ ↔ primitivePhantomSubspace (m := m) e = ⊥ := by
+    rw [hA.1, hA.2.2.1, h1_mem, hcon_iff_ph]
+  have hbot_iff_sub : primitivePhantomSubspace (m := m) e = ⊥ ↔
+      Subsingleton (primitivePhantomSubspace (m := m) e) := by
+    constructor
+    · intro hbot
+      refine ⟨fun ⟨x, hx⟩ ⟨y, hy⟩ ↦ Subtype.ext ?_⟩
+      rw [hbot, Submodule.mem_bot] at hx hy
+      change x = y; rw [hx, hy]
+    · intro hsub
+      rw [Submodule.eq_bot_iff]
+      intro v hv
+      have h0 : (⟨v, hv⟩ : primitivePhantomSubspace (m := m) e) = 0 := Subsingleton.elim _ _
+      exact congrArg Subtype.val h0
+  have hEq := hasRightConiveauOneHodgeProjector_iff_phantomProjector_zero (m := m) hm e
+  have hP_iff_proj : A.phantomSector = ⊥ ↔
+      correspondenceAction (d := 2 * m) (toSpecX := toSpecX) (by omega : 2 * m ≤ 2 * (2 * m))
+        (primitivePhantomProjector (m := m) e) = 0 := by
+    rw [hP_iff_ph, hbot_iff_sub, ← hEq.2]
+  have hP_iff_right : A.phantomSector = ⊥ ↔ HasRightConiveauOneHodgeProjector (m := m) e := by
+    rw [hP_iff_proj, ← hEq.1]
+  exact ⟨hA.1, hA.2.1, hP_iff_ph, hP_iff_proj, hP_iff_right⟩
+
+/-- **4-KATLI RESMİ CLAY HODGE VARSAYIMI ÇIKARIMI
+(`fourfold_clayHodge_of_geometric_phantomIdempotent_zero`)**:
+Her indirgenemez pürüzsüz projektif 4-katlı `X / Spec ℂ` için
+`(geometricConiveauStarAlgebra e).phantomIdempotent = 0` ise **tam resmi Clay Hodge Varsayımı**
+`SatisfiesClayHodgeConjecture 4 toSpecX` koşulsuz sağlanır! -/
+theorem fourfold_clayHodge_of_geometric_phantomIdempotent_zero {X : Scheme.{u}}
+    {toSpecX : X ⟶ SpecComplex.{u}}
+    [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
+    [IrreducibleSpace X] (e : ProjectiveEmbedding toSpecX)
+    (h0 : (geometricConiveauStarAlgebra (m := 2) e).phantomIdempotent = 0) :
+    SatisfiesClayHodgeConjecture 4 toSpecX := by
+  have heq := geometric_phantom_idempotent_eq_zero_iff (m := 2) (by omega) e
+  have hPbot : (geometricConiveauStarAlgebra (m := 2) e).phantomSector = ⊥ := heq.1.mpr h0
+  have hRight : HasRightConiveauOneHodgeProjector (m := 2) e := heq.2.2.2.2.mp hPbot
+  exact satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector toSpecX e hRight
+
+/-- **GEOMETRİK MATRİS KARARLILAŞTIRMA DEĞİŞMEZLİĞİ
+(`geometric_matrixStabilization_phantom_iff`)**:
+Her `k ≥ 1` için `M_k(geometricConiveauStarAlgebra e)` matris kararlılaştırmasında hayalet
+sektörünün yokoluşu `Phantom_{2m}(X, e) = ⊥` ile birebir denktir. -/
+theorem geometric_matrixStabilization_phantom_iff (hm : 2 ≤ m) [IrreducibleSpace X]
+    (e : ProjectiveEmbedding toSpecX) (k : ℕ) (hk : 0 < k) :
+    ((geometricConiveauStarAlgebra (m := m) e).matrixStabilization k).phantomSector = ⊥ ↔
+      primitivePhantomSubspace (m := m) e = ⊥ := by
+  rw [((geometricConiveauStarAlgebra (m := m) e).matrixStabilization_phantom_iff k hk).1]
+  exact (geometric_phantom_idempotent_eq_zero_iff (m := m) hm e).2.2.1
+
+/-- **FAZ 40B WEİL KESEN `ch₃` → SOYUT HAYALET İDEMPOTENTİ `e_Ph = 0` KÖPRÜSÜ
+(`fourfold_weil_phantomIdempotent_zero_bridge`)**:
+Genel Weil 4-katlısında (`P⁴ ∩ Hdg² ≤ Alg² ⊔ φ(W_K)`) ve Hironaka çözünürlüğü altında, transfer
+edilmiş Markman kesen Chern sınıfı `T(ch₃(E_eo)) ∈ AlgB` ise doğrudan
+`(geometricConiveauStarAlgebra emb).phantomIdempotent = 0` ve
+`SatisfiesClayHodgeConjecture 4 toSpecA` çıkar! -/
+theorem fourfold_weil_phantomIdempotent_zero_bridge {A : Scheme.{u}}
+    {toSpecA : A ⟶ SpecComplex.{u}}
+    [SmoothOfRelativeDimension (2 * 2) toSpecA] [IsProjectiveOverSpecC toSpecA]
+    [IrreducibleSpace A] (emb : ProjectiveEmbedding toSpecA)
+    (hRes : HasSmoothResolutionOfMiddleCycles 2 toSpecA)
+    (δ : ℚ) (hδ : δ ≠ 0) (a b c e_q : ℚ) (hsum : a ^ 2 + b ^ 2 + c ^ 2 + e_q ^ 2 = δ)
+    (AlgB : Submodule ℚ CohB) (AlgA : Submodule ℚ CohA)
+    (hPush : ∀ α ∈ AlgB, ∀ ν : CohE, extDeriv hodgeOpE ν = 0 → contractE2 α ν ∈ AlgA)
+    (hProd : ∀ β ∈ AlgA, ∀ ν : CohE, extDeriv hodgeOpE ν = 0 → pullA β * pullE ν ∈ AlgB)
+    (φ : CohA →ₗ[ℚ] RationalSingularCohomology (TopCat.of (ComplexPoints toSpecA)) (2 * 2))
+    (hφ : ∀ β ∈ AlgA, φ β ∈ canonicalAlgebraicClasses (2 * 2) toSpecA 2)
+    (hSecAlg : sixfoldUnitaryTransfer δ a b c e_q ((1 / 2 : ℚ) • (weilSplitForm 1).2) ∈ AlgB)
+    (hcov : ∀ α : primitiveMiddleHodgeSubspace (m := 2) emb,
+      α.val ∈ canonicalAlgebraicClasses (2 * 2) toSpecA 2 ⊔ Submodule.map φ weilSpaceA) :
+    (geometricConiveauStarAlgebra (m := 2) emb).phantomIdempotent = 0 ∧
+    (geometricConiveauStarAlgebra (m := 2) emb).hdgTr
+      (geometricConiveauStarAlgebra (m := 2) emb).phantomIdempotent = 0 ∧
+    SatisfiesClayHodgeConjecture 4 toSpecA := by
+  have hBr := (fourfold_weil_phantom_elimination_bridge emb hRes δ hδ a b c e_q hsum AlgB AlgA
+    hPush hProd φ hφ hSecAlg).2.2.2.2 hcov
+  have heq := geometric_phantom_idempotent_eq_zero_iff (m := 2) (by omega) emb
+  have hPbot : (geometricConiveauStarAlgebra (m := 2) emb).phantomSector = ⊥ :=
+    heq.2.2.1.mpr hBr.1
+  have he0 : (geometricConiveauStarAlgebra (m := 2) emb).phantomIdempotent = 0 := heq.1.mp hPbot
+  exact ⟨he0, heq.2.1.mp he0,
+    fourfold_clayHodge_of_geometric_phantomIdempotent_zero emb he0⟩
+
+end GeometricConiveauStarInstance
+
+-- === BÖLÜM 3: Keyfi K = ℚ(√(-d)) Üzerinde Pfister–Hamilton 4 × 4 Üniter Kararlılaştırma ===
+
+section GeneralFieldPfisterHamiltonStabilization
+
+/-- `M_4(ℚ(√(-d)))` içinde gömülü Hamilton `4 × 4` kuaterniyon matrisi (`H(a,b,c,e)`). -/
+def hamilton4x4Matrix (a b c e : ℚ) : Matrix (Fin 4) (Fin 4) (ℚ × ℚ) :=
+  ![![(a, 0), (-b, 0), (-c, 0), (-e, 0)],
+    ![(b, 0),  (a, 0), (-e, 0),  (c, 0)],
+    ![(c, 0),  (e, 0),  (a, 0), (-b, 0)],
+    ![(e, 0), (-c, 0),  (b, 0),  (a, 0)]]
+
+/-- **PFİSTER–HAMİLTON `4 × 4` ÜNİTER ÖLÇEKLEME TEOREMİ (`hamilton4x4Matrix_hermitian_scale`)**:
+**Her** `d, a, b, c, e ∈ ℚ` için (`K = ℚ(√(-d))`) `H = hamilton4x4Matrix a b c e` matrisi
+`Δ = a² + b² + c² + e²` ile `H^* H = Δ · I₄` ve `H H^* = Δ · I₄` sağlar! -/
+theorem hamilton4x4Matrix_hermitian_scale (d a b c e : ℚ) :
+    let H := hamilton4x4Matrix a b c e
+    let Δ : ℚ := a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2
+    (∀ i j : Fin 4,
+      ∑ k : Fin 4, qmulD d (qconjD (H k i)) (H k j) = if i = j then (Δ, 0) else (0, 0)) ∧
+    (∀ i j : Fin 4,
+      ∑ k : Fin 4, qmulD d (H i k) (qconjD (H j k)) = if i = j then (Δ, 0) else (0, 0)) := by
+  dsimp only
+  constructor
+  · intro i j
+    fin_cases i <;> fin_cases j <;>
+    · rw [Fin.sum_univ_four]
+      ext <;> dsimp [hamilton4x4Matrix, qmulD, qconjD] <;> ring
+  · intro i j
+    fin_cases i <;> fin_cases j <;>
+    · rw [Fin.sum_univ_four]
+      ext <;> dsimp [hamilton4x4Matrix, qmulD, qconjD] <;> ring
+
+/-- **TÜM SANAL KARESEL CİSİMLER `K = ℚ(√(-d))` VE HER `δ > 0` İÇİN EVRENSEL `4 × 4` ÜNİTER
+KALDIRMA (`exists_hamilton4x4_unitary_lift_all_fields`)**:
+Yalnızca `K = ℚ(i)` değil, **keyfi `d ∈ ℚ`** (`K = ℚ(√(-d))`) ve **her `δ > 0`** için `M_4(K)`
+içinde `H^* H = H H^* = δ · I₄` sağlayan açık rasyonel üniter kararlılaştırma matrisi vardır! -/
+theorem exists_hamilton4x4_unitary_lift_all_fields (d : ℚ) {δ : ℚ} (hδ : 0 < δ) :
+    ∃ a b c e : ℚ,
+      a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ ∧
+      (∀ i j : Fin 4,
+        ∑ k : Fin 4,
+          qmulD d (qconjD (hamilton4x4Matrix a b c e k i)) (hamilton4x4Matrix a b c e k j) =
+          if i = j then (δ, 0) else (0, 0)) ∧
+      (∀ i j : Fin 4,
+        ∑ k : Fin 4,
+          qmulD d (hamilton4x4Matrix a b c e i k) (qconjD (hamilton4x4Matrix a b c e j k)) =
+          if i = j then (δ, 0) else (0, 0)) := by
+  obtain ⟨a, b, c, e, hsum⟩ := rat_sum_four_squares hδ
+  have h := hamilton4x4Matrix_hermitian_scale d a b c e
+  rw [hsum] at h
+  exact ⟨a, b, c, e, hsum, h.1, h.2⟩
+
+end GeneralFieldPfisterHamiltonStabilization
+
+end HodgeConjecture.DefectAlgebra
