@@ -1848,4 +1848,64 @@ example :
       Module.finrank ℚ (LinearMap.range (shimadaTowerSyzygyMapQ 1 5 (by decide))) = 628) :=
   beyondShimada_phase69B_master_synthesis
 
+-- === TEST 47: Faz 71-A & 71-C — 4 Bölünmemiş Weil 6-Katlısı & Siklotomik Galois CY4 ===
+
+/-- Faz 71-A & 71-C: Dört bölünmemiş Weil 6-katlısı (`C₂₀ ⋊ C₄`, `2.S₅⁻`, `G₉₆`, `G₇₂₀`)
+norm-dışılığı + `su(3,3)_NS` `35/35`, evrensel siklotomik Galois sıfırlanma, `X_{(3,4)}^{S₈}`
+tekil polarizasyon `Q` (`det = 7142567040000000`, imza `(5, 2)`) ve 3 yeni pozitif-kareli yüzey
+kafesi (`+256`, `+912`, `+864`)! -/
+example :
+    (∀ a b : ℚ, a ^ 2 + 5 * b ^ 2 ≠ (2 ^ 39 * 5 ^ 11 : ℚ)) ∧
+    (∀ a b : ℚ, a ^ 2 + 2 * b ^ 2 ≠ (520083158203125 / 16384 : ℚ)) ∧
+    (∀ a b : ℚ, a ^ 2 + 6 * b ^ 2 ≠ (12490596679680 : ℚ)) ∧
+    (∀ a b : ℚ, a ^ 2 + 15 * b ^ 2 ≠ (101250000 : ℚ)) ∧
+    Module.finrank ℚ
+      (LinearMap.range
+        ((matOfPacked 35 kronBase c20Su33Packed).map (Int.castRingHom ℚ)).mulVecLin) = 35 ∧
+    Module.finrank ℚ
+      (LinearMap.range
+        ((matOfPacked 35 kronBase s5mSu33Packed).map (Int.castRingHom ℚ)).mulVecLin) = 35 ∧
+    Module.finrank ℚ
+      (LinearMap.range
+        ((matOfPacked 35 kronBase g96Su33Packed).map (Int.castRingHom ℚ)).mulVecLin) = 35 ∧
+    Module.finrank ℚ
+      (LinearMap.range
+        ((matOfPacked 35 kronBase g720Su33Packed).map (Int.castRingHom ℚ)).mulVecLin) = 35 ∧
+    (x34S8PolQ.map (Int.castRingHom ℚ)).det = (7142567040000000 : ℚ) ∧
+    (Finset.univ.filter fun i : Fin 7 ↦ 0 < x34S8PolD i).card = 5 ∧
+    (Finset.univ.filter fun i : Fin 7 ↦ x34S8PolD i < 0).card = 2 ∧
+    (∑ i : Fin 8, ∑ j : Fin 8, wh8Mat i 7 * x25PlanesInter i j * wh8Mat j 7) = 256 ∧
+    (∑ i : Fin 16, ∑ j : Fin 16, x224WH16 i 15 * x233CubicsInter i j * x224WH16 j 15) = 912 ∧
+    (∑ i : Fin 16, ∑ j : Fin 16, x224WH16 i 15 * x2223CubicsInter i j * x224WH16 j 15) = 864 :=
+  phase71_nonsplit_weil_sixfolds_and_cyclotomic_cy4_master_synthesis
+
+-- === TEST 48: Faz 73-C (Rapor 14) — Bükümlü 5+5 BDPP, ∀ d ≤ 64 Tüm Boyutlar & X₇₀^{2p} ===
+
+/-- Faz 73-C: Bükümlü `5 + 5` çift-tek-kurallı 3-katlı BDPP (`d = 52`, `D = 102`),
+`d ∈ {44, 51, 52, 70, 102}` (artı 11 bileşik derece `66..100`) kesin burulmasız `ℤ` Aoki
+doğrudan-toplanan kapanışları (`∀ d ≤ 64, ∀ 2p ≥ 2` `%100` kapalı!) ve `X₇₇⁶` ilk açık
+6-katlı sınır tanığı! -/
+example :
+    HasTwisted55ThreefoldJoinSixfold 52 ![1, 4, 17, 21, 29, 41, 45, 50] 13
+      ![1, 21, 39, 45, 50] ![4, 13, 17, 29, 41] ∧
+    HasTwisted55ThreefoldJoinSixfold 102 ![1, 7, 13, 51, 68, 81, 91, 96] 55
+      ![1, 7, 47, 68, 81] ![13, 51, 55, 91, 96] ∧
+    (∀ v : Fin 43 → ℤ, InAokiHodgeModule 44 v →
+      ∃ c : Fin aokiGens44.length → ℤ, ∀ a : Fin 43,
+        v a = ∑ j : Fin aokiGens44.length, c j * tupleVec 44 (aokiGens44[j.val]) a) ∧
+    (∀ v : Fin 50 → ℤ, InAokiHodgeModule 51 v →
+      ∃ c : Fin aokiGens51.length → ℤ, ∀ a : Fin 50,
+        v a = ∑ j : Fin aokiGens51.length, c j * tupleVec 51 (aokiGens51[j.val]) a) ∧
+    (∀ v : Fin 51 → ℤ, InAokiHodgeModule 52 v →
+      ∃ c : Fin aokiGens52.length → ℤ, ∀ a : Fin 51,
+        v a = ∑ j : Fin aokiGens52.length, c j * tupleVec 52 (aokiGens52[j.val]) a) ∧
+    (∀ v : Fin 69 → ℤ, InAokiHodgeModule 70 v →
+      ∃ c : Fin aokiGens70.length → ℤ, ∀ a : Fin 69,
+        v a = ∑ j : Fin aokiGens70.length, c j * tupleVec 70 (aokiGens70[j.val]) a) ∧
+    (∀ v : Fin 101 → ℤ, InAokiHodgeModule 102 v →
+      ∃ c : Fin aokiGens102.length → ℤ, ∀ a : Fin 101,
+        v a = ∑ j : Fin aokiGens102.length, c j * tupleVec 102 (aokiGens102[j.val]) a) ∧
+    IsShiodaHodgeSixfold 77 ![1, 12, 23, 34, 45, 56, 67, 70] :=
+  fermat_phase73C_twisted55_allDims_master_synthesis
+
 end HodgeConjecture.Tests

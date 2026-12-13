@@ -4266,3 +4266,47 @@ open HodgeConjecture.Research in
 #print axioms beyondShimada_all_nine_exact_Q_syzygy_rank_and_codim_closure
 open HodgeConjecture.Research in
 #print axioms beyondShimada_phase69B_master_synthesis
+
+-- === Faz 71-A & 71-C: 4 Bölünmemiş Weil 6-Katlısı & Siklotomik Galois CY4 Kapanışı (10) ===
+open HodgeConjecture.Research in
+#print axioms nonsplit_weil_sixfold_four_fields_not_quadNorm
+open HodgeConjecture.Research in
+#print axioms det_ne_zero_of_kronecker
+open HodgeConjecture.Research in
+#print axioms c20_c4_d5_schmid_corner_and_zero_aux_c20_closure
+open HodgeConjecture.Research in
+#print axioms s5m_d2_schmid_corner_and_etale_h40_closure
+open HodgeConjecture.Research in
+#print axioms g96_d6_and_g720_d15_sixfold_su33_and_carlson_rank_two_closure
+open HodgeConjecture.Research in
+#print axioms cyclotomic_galois_vanishing_hodge_eq_bot
+open HodgeConjecture.Research in
+#print axioms phase71C_four_strictly_smooth_every_fiber_cy4_families
+open HodgeConjecture.Research in
+#print axioms x34_s8_unique_polarization_Q_ldlt_det_and_signature_5_2
+open HodgeConjecture.Research in
+#print axioms phase71C_three_new_positive_square_surface_lattices
+open HodgeConjecture.Research in
+#print axioms phase71_nonsplit_weil_sixfolds_and_cyclotomic_cy4_master_synthesis
+
+-- === Faz 73-C (Rapor 14): Bükümlü 5+5 BDPP, ∀ d ≤ 64 Tüm Boyutlar & 13 Bileşik Derece (10) ===
+open HodgeConjecture.Research in
+#print axioms sixfold_clay_algebraicity_of_twisted55_double_uniruled_gysin
+open HodgeConjecture.Research in
+#print axioms tupleVec_mem_aokiHodgeModule
+open HodgeConjecture.Research in
+#print axioms aokiHodgeModule_mem_span_of_checkCert
+open HodgeConjecture.Research in
+#print axioms fermat_d52_xi52_twisted55_homogBDPP_and_allDims_closure
+open HodgeConjecture.Research in
+#print axioms fermat_d51_and_d102_levelLift_twisted55_homogBDPP_and_allDims_closure
+open HodgeConjecture.Research in
+#print axioms fermat_d44_allDims_closure_via_report06_xi44
+open HodgeConjecture.Research in
+#print axioms fermat_d70_allDims_zero_mod_F4_closure
+open HodgeConjecture.Research in
+#print axioms fermat_eleven_composite_degrees_allDims_zero_mod_F4_closures
+open HodgeConjecture.Research in
+#print axioms fermat_d77_first_open_sixfold_h60_witness
+open HodgeConjecture.Research in
+#print axioms fermat_phase73C_twisted55_allDims_master_synthesis

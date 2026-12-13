@@ -264,3 +264,9 @@ public import HodgeConjecture.Research.CICY4AllSevenTypesFanoAndSaturationClosur
 
 -- 32. Faz 69-B — Shimada (2004) Ötesi (n = 21, 22) Tüm 9/9 Yeni Yüksek-Konivolu GHC Kapanışı
 public import HodgeConjecture.Research.BeyondShimadaHighConiveauGHCClosure
+
+-- 33. Faz 71-A & 71-C — 4 Bölünmemiş Weil 6-Katlısı (D∈{5,2,6,15}) & Siklotomik Galois CY4
+public import HodgeConjecture.Research.NonSplitWeilSixfoldsAndCyclotomicCY4Closure
+
+-- 34. Faz 73-C (Rapor 14) — Bükümlü 5+5 BDPP, ∀ d ≤ 64 Tüm Boyutlar & 13 Bileşik Derece (d ≤ 102)
+public import HodgeConjecture.Research.FermatTwistedFivePlusFiveAllDimsClosure
