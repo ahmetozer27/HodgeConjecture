@@ -4310,3 +4310,545 @@ open HodgeConjecture.Research in
 #print axioms fermat_d77_first_open_sixfold_h60_witness
 open HodgeConjecture.Research in
 #print axioms fermat_phase73C_twisted55_allDims_master_synthesis
+
+-- === Faz 73-B (Rapor 15): 11-Cisim Sıfır-Demet Weil 6-Katlısı & Evrensel e = 4 TSR (7) ===
+open HodgeConjecture.Research in
+#print axioms tsr_e4_five_involution_dimension_law
+open HodgeConjecture.Research in
+#print axioms tsr_e4_algebra_realizations_d10_d14_d21
+open HodgeConjecture.Research in
+#print axioms psl211_d11_sixfold_hpar_schmid_su33_and_etale_c11_closure
+open HodgeConjecture.Research in
+#print axioms gd10_d10_ninth_field_sixfold_hpar_schmid_su33_and_c40_closure
+open HodgeConjecture.Research in
+#print axioms gd14_d14_tenth_field_sixfold_hpar_schmid_su33_and_c56_closure
+open HodgeConjecture.Research in
+#print axioms gd21_d21_eleventh_field_sixfold_hpar_schmid_su33_and_c84_closure
+open HodgeConjecture.Research in
+#print axioms weil_sixfold_eleven_fields_phase73B_master_synthesis
+
+-- === Faz 73-A (Rapor 16): Çarpım CY4 F¹-Doygunluk, X₆ Aut≤270, BKU & HM (11) ===
+open HodgeConjecture.Research in
+#print axioms galois_coupled_first_order_ivhs_hodge_eq_bot
+open HodgeConjecture.Research in
+#print axioms dual_annihilator_quotient_ivhs_injective
+open HodgeConjecture.Research in
+#print axioms x34_p2p3_mds_smoothness_and_exact_char0_ivhs_closure
+open HodgeConjecture.Research in
+#print axioms p1p5_13_13_exact_resultant_smoothness_and_cayley_ivhs_closure
+open HodgeConjecture.Research in
+#print axioms x224_p1p1p3_exact_char0_dual_annihilator_ivhs_closure
+open HodgeConjecture.Research in
+#print axioms remaining_four_product_cy4_families_char0_kronecker_ivhs_closure
+open HodgeConjecture.Research in
+#print axioms sextic_aut_locus_universal_bound_270
+open HodgeConjecture.Research in
+#print axioms sextic_bku_sharp_atypicality_threshold_and_min_mt_codim
+open HodgeConjecture.Research in
+#print axioms sextic_skew_planes_universal_gram_posdef_and_thresholds
+open HodgeConjecture.Research in
+#print axioms horrocks_mumford_monad_exact_complex_over_Z_and_sextic_24_surfaces
+open HodgeConjecture.Research in
+#print axioms product_cy4_f1_saturation_and_sextic_nl_phase73A_master_synthesis
+
+-- === Faz 78-W (Rapor 17): 15-Cisim Weil 6-Katlısı (D∈{19,13,39,35}) & Tensör TSR (7) ===
+open HodgeConjecture.Research in
+#print axioms psl2_p_and_e2_tensor_tsr_dimension_laws
+open HodgeConjecture.Research in
+#print axioms tsr_e2_algebra_realizations_d13_d39_d35
+open HodgeConjecture.Research in
+#print axioms psl219_d19_twelfth_field_sixfold_triple_schmid_su33_and_c19_closure
+open HodgeConjecture.Research in
+#print axioms psl213_z4_d13_thirteenth_field_sixfold_hpar_schmid_su33_and_c13_closure
+open HodgeConjecture.Research in
+#print axioms psl213_z6_d39_fourteenth_field_sixfold_hpar_schmid_su33_and_c39_closure
+open HodgeConjecture.Research in
+#print axioms wh3_g24_d35_fifteenth_field_sixfold_hpar_schmid_su33_and_c35_closure
+open HodgeConjecture.Research in
+#print axioms weil_sixfold_fifteen_fields_phase78W_master_synthesis
+
+-- === Faz 79-C / 80 (Rapor 18): Non-CM CY4 X_{3,4} (D=3) 2-Döngü & PF (7) ===
+open HodgeConjecture.Research in
+#print axioms x34_d3_explicit_surface_Splus_on_X34_over_ring
+open HodgeConjecture.Research in
+#print axioms x34_d3_four_isogeny_C0_to_EHesse_and_jacobian_norm
+open HodgeConjecture.Research in
+#print axioms k4_quartic_s4_equivariant_griffiths_dwork_exact_identity
+open HodgeConjecture.Research in
+#print axioms x34_d3_elliptic_griffiths_dwork_and_exact_taylor_GW_match
+open HodgeConjecture.Research in
+#print axioms x34_d3_tensor_PF_Lten_nonvanishing_and_wronskian_closure
+open HodgeConjecture.Research in
+#print axioms x34_d3_deligne_zucker_puncture_exponents_IH1_dim5_and_delta_jump
+open HodgeConjecture.Research in
+#print axioms x34_d3_noncm_cy4_explicit_two_cycle_phase80_master_synthesis
+
+-- === Faz 80-R / 81 (Rapor 19): Non-CM CY4 X_{3,4} (D=43) Kübik e₃=0 & Coboundary (7) ===
+open HodgeConjecture.Research in
+#print axioms x34_d43_quartic_C43_invariants_and_zero_twist_iso_over_ring
+open HodgeConjecture.Research in
+#print axioms x34_d43_cayley_syzygy_and_dual_three_isogeny_degree6_morphism
+open HodgeConjecture.Research in
+#print axioms x34_d43_vandermonde_jacobian_and_cubic_surface_GD_pullback
+open HodgeConjecture.Research in
+#print axioms x34_d43_fivefold_pole_cancellation_and_exact_GW_value_at_x1
+open HodgeConjecture.Research in
+#print axioms x34_d43_tensor_PF_Lten_nonvanishing_and_wronskian_closure
+open HodgeConjecture.Research in
+#print axioms x34_d43_and_d3_zero_rational_coboundary_and_deligne_zucker_IH1
+open HodgeConjecture.Research in
+#print axioms x34_d43_noncm_cy4_cubic_two_cycle_phase81_master_synthesis
+
+-- === Faz 88–93 (Rapor 20): Evrensel Bölüm-2 de Rham Φ₁ & Kalıntı-Transfer (12) ===
+open HodgeConjecture.Research in
+#print axioms koszul_invariance_and_step3_exact_cancellation
+open HodgeConjecture.Research in
+#print axioms canonical_F2_gauge_shift_law
+open HodgeConjecture.Research in
+#print axioms s_module_bilinearity_and_scaling_law
+open HodgeConjecture.Research in
+#print axioms symmetric_residue_transfer_master_identity
+open HodgeConjecture.Research in
+#print axioms isotropic_subspace_rank_bound_and_zero_contamination
+open HodgeConjecture.Research in
+#print axioms x6_s27_split_hyperbolic_phi1_over_ring
+open HodgeConjecture.Research in
+#print axioms veronese_and_twoPlanes_double_cover_splitting
+open HodgeConjecture.Research in
+#print axioms determinantal_k3_pair_incidence_inclusion
+open HodgeConjecture.Research in
+#print axioms crystalline_mazur_lift_uniqueness
+open HodgeConjecture.Research in
+#print axioms universal_derham_coniveau_one_clay_bridge
+open HodgeConjecture.Research in
+#print axioms symfree_X4_X5_V4_and_K3_kernel_certificates
+open HodgeConjecture.Research in
+#print axioms universal_derham_quadratic_transfer_phase93_master_synthesis
+
+-- === Faz 94 (Rapor 21): Non-CM CY4 X_{2,2,2,3}(-1/64) (D=7) 3. Açık 2-Döngü & Coboundary (7) ===
+open HodgeConjecture.Research in
+#print axioms x2223_d7_ambient_torus_2cycle_and_two_isogeny_over_ring
+open HodgeConjecture.Research in
+#print axioms x2223_d7_dual_three_isogeny_torus_bridge_and_e22_gd
+open HodgeConjecture.Research in
+#print axioms k23_s2xs3_equivariant_griffiths_dwork_and_global_antideriv
+open HodgeConjecture.Research in
+#print axioms x2223_d7_pole_cancellation_and_exact_GW_value_at_x1
+open HodgeConjecture.Research in
+#print axioms x2223_d7_tensor_PF_Lten_nonvanishing_and_wronskian_closure
+open HodgeConjecture.Research in
+#print axioms x2223_d7_zero_rational_coboundary_and_deligne_zucker_IH1
+open HodgeConjecture.Research in
+#print axioms x2223_d7_noncm_cy4_explicit_two_cycle_phase94_master_synthesis
+
+-- === Faz 94 (Rapor 22): İlk h_K = 3 Weil 4/6-Katlıları & D = 2 3. Bölünmemiş 4D (12) ===
+open HodgeConjecture.Research in
+#print axioms not_isQuadNorm_d2_of_v5_odd
+open HodgeConjecture.Research in
+#print axioms weil_h3_nonsplit_d2_dimension_and_tsr_laws
+open HodgeConjecture.Research in
+#print axioms d2_2s5m_third_nonsplit_fourfold_surface_hyperbolic_and_su22_closure
+open HodgeConjecture.Research in
+#print axioms d19_psl219_ninth_field_fourfold_schmid_su22_and_c19_closure
+open HodgeConjecture.Research in
+#print axioms d23_h3_first_odd_class_number_fourfold_schmid_su22_and_c23_closure
+open HodgeConjecture.Research in
+#print axioms d23_h3_first_odd_class_number_sixfold_schmid_su33_and_c23_closure
+open HodgeConjecture.Research in
+#print axioms d31_h3_second_odd_class_number_sixfold_schmid_su33_and_c31_closure
+open HodgeConjecture.Research in
+#print axioms d17_h4_fourfold_1d_curve_schmid_su22_and_c68_closure
+open HodgeConjecture.Research in
+#print axioms d31_h3_fourfold_1d_curve_schmid_su22_and_c31_closure
+open HodgeConjecture.Research in
+#print axioms d43_fourfold_1d_curve_schmid_su22_and_c43_closure
+open HodgeConjecture.Research in
+#print axioms d17_h4_sixfold_1d_curve_schmid_su33_and_c68_closure
+open HodgeConjecture.Research in
+#print axioms weil_h3_and_nonsplit_d2_phase94_master_synthesis
+
+-- === Faz 95–98 (Rapor 23): Piola, Λ³+pgl_n, Yayılım, Parite & Eulerian (14) ===
+open HodgeConjecture.Research in
+#print axioms piola_canonical_gauge_fourfold_over_ring
+open HodgeConjecture.Research in
+#print axioms piola_canonical_gauge_k3_over_ring
+open HodgeConjecture.Research in
+#print axioms lambda3_skew_triple_gauge_syzygy_over_ring
+open HodgeConjecture.Research in
+#print axioms euler_pgl_gauge_syzygy_over_ring
+open HodgeConjecture.Research in
+#print axioms higher_pole_pow_reduction_over_ring
+open HodgeConjecture.Research in
+#print axioms nonodp_multiplicative_ideal_propagation_over_ring
+open HodgeConjecture.Research in
+#print axioms bipole_product_witness_closure_over_ring
+open HodgeConjecture.Research in
+#print axioms even_dim_hypersurface_prim_betti_div_and_parity
+open HodgeConjecture.Research in
+#print axioms concrete_prim_betti_hypersurfaces_values
+open HodgeConjecture.Research in
+#print axioms eulerian_eq_zero_of_ge
+open HodgeConjecture.Research in
+#print axioms eulerian_row_sum_eq_factorial
+open HodgeConjecture.Research in
+#print axioms eulerian_palindromic_symm
+open HodgeConjecture.Research in
+#print axioms universal_eulerian_criticality_laws
+open HodgeConjecture.Research in
+#print axioms universal_piola_gauge_ideal_propagation_parity_eulerian_phase98_master_synthesis
+
+-- === Faz 98–99 (Rapor 24): Cramer, CI Liaison, K3 2·m_RR & K3×K3 12B+9 (11) ===
+open HodgeConjecture.Research in
+#print axioms differentiated_cramer_three_step_witness_over_ring
+open HodgeConjecture.Research in
+#print axioms cubic_fourfold_conic_bundle_cramer_base_over_ring
+open HodgeConjecture.Research in
+#print axioms cubic_fourfold_conic_bundle_perturbed_three_step_witness
+open HodgeConjecture.Research in
+#print axioms ci_surface_self_intersection_and_noether_over_ring
+open HodgeConjecture.Research in
+#print axioms ci_surface_prim_self_intersection_liaison_invariance
+open HodgeConjecture.Research in
+#print axioms k3_rr_sharp_threshold
+open HodgeConjecture.Research in
+#print axioms k3_rank_two_coniveau_exact_two_mul_rr
+open HodgeConjecture.Research in
+#print axioms macaulay_gorenstein_half_socle_compression
+open HodgeConjecture.Research in
+#print axioms k3xk3_all_polarizations_j2_eq_twelve_dim_add_nine
+open HodgeConjecture.Research in
+#print axioms line_projection_discriminant_and_genus_unique_cubic
+open HodgeConjecture.Research in
+#print axioms universal_cramer_cubic_liaison_k3_phase99_master_synthesis
+
+-- === Faz 99-CoreB (Rapor 25): Kuadrik GIT, Plücker, K3×K3 25/56 & X₆^Fer (7) ===
+open HodgeConjecture.Research in
+#print axioms quadric_git_symmetric_spectrum_and_block_pos
+open HodgeConjecture.Research in
+#print axioms plucker_amgm_sp22_bound_and_ei4_threshold
+open HodgeConjecture.Research in
+#print axioms k3xk3_gram_det_and_meff_25_56
+open HodgeConjecture.Research in
+#print axioms x4_planes_veronese_gram_posdef_and_rank1_norm
+open HodgeConjecture.Research in
+#print axioms fermat_sextic_s27_cubic_phi1_sum_sq_over_ring
+open HodgeConjecture.Research in
+#print axioms fermat_sextic_1001_750_and_steenbrink_totals
+open HodgeConjecture.Research in
+#print axioms quadric_git_plucker_cone_fermat_sextic_phase99_master_synthesis
+
+-- === Faz 100 (Rapor 26): Galois-Norm, CY4 Şişirme, Yüzey Ağı, Q₄ & MUM (8) ===
+open HodgeConjecture.Research in
+#print axioms galois_twisted_deRham_coniveau_descent_over_ring
+open HodgeConjecture.Research in
+#print axioms bl_pt_sextic_blowup_j2_excess_exact
+open HodgeConjecture.Research in
+#print axioms k3xk3_diag_blowup_excess_strict_pos
+open HodgeConjecture.Research in
+#print axioms surface_net_porteous_plucker_and_pg_exceeds_gr3
+open HodgeConjecture.Research in
+#print axioms fermat_q4_hasse_witness_and_tropical_wall_cycle
+open HodgeConjecture.Research in
+#print axioms universal_spreading_out_eulerian_amplification
+open HodgeConjecture.Research in
+#print axioms mum_steenbrink_jordan_and_hypersurface_chern_totals
+open HodgeConjecture.Research in
+#print axioms phase100_universal_galois_blowup_net_mum_master_synthesis
+
+-- === Faz 101 (Rapor 27): 4×4 MF, DT₄, RM K3×K3 SL₂, Dwork Monodromi & O(2k+1) (7) ===
+open HodgeConjecture.Research in
+#print axioms x6_cubic_matrix_factorization_4x4_over_ring
+open HodgeConjecture.Research in
+#print axioms x6_universal_chi_EE_parity_and_rank2_rank3_ceilings
+open HodgeConjecture.Research in
+#print axioms k3xk3_rank2_mod8_and_unimodular_rm_sl2_family
+open HodgeConjecture.Research in
+#print axioms cy4_serre_quadratic_wobs_radical_bound
+open HodgeConjecture.Research in
+#print axioms dwork_sextic_gamma_hat_todd_and_integer_monodromy
+open HodgeConjecture.Research in
+#print axioms odd_orthogonal_fixed_eigenvalue_and_x6_mirror_identities
+open HodgeConjecture.Research in
+#print axioms phase101_dt4_rm_k3_and_dwork_mirror_master_synthesis
+
+-- === Faz 102 (Rapor 28): Ana Yarı-Düzenlilik, Onarılmış RM K3×K3 & X₆ Rank-4 (7) ===
+open HodgeConjecture.Research in
+#print axioms cy4_master_semiregularity_exact_equality
+open HodgeConjecture.Research in
+#print axioms k3xk3_rank2_mod4_and_repaired_rm_windows
+open HodgeConjecture.Research in
+#print axioms k3xk3_caseB_odd_parity_and_brauer_twisted_identity
+open HodgeConjecture.Research in
+#print axioms x6_general_rank_mod2r_and_rank4_steiner
+open HodgeConjecture.Research in
+#print axioms abelian_surface_serre_rank_ge3_mu_instability
+open HodgeConjecture.Research in
+#print axioms verbitsky_fujiki_double_point_and_r8_kahler_spin7_identities
+open HodgeConjecture.Research in
+#print axioms phase102_semiregularity_rm_k3_repaired_and_x6_rank4_master_synthesis
+
+-- === Faz 104–105 (Rapor 29): n∤d Dihedral 5B RM K3, 4B Kübik K3 & İlk Düzgün CY4 RM (7) ===
+open HodgeConjecture.Research in
+#print axioms dihedral_cyclotomic_rm_minimal_polynomials_and_dickson_identities
+open HodgeConjecture.Research in
+#print axioms rm_k3_sqrt2_5D_ivhs_rank5_and_griffiths_dwork_second_fundamental_form_full_rank
+open HodgeConjecture.Research in
+#print axioms rm_k3_cubic_cos2pi7_4D_maximal_ivhs_full_rank_and_euler_closure
+open HodgeConjecture.Research in
+#print axioms smooth_sextic_x6_p5_qsqrt5_rm_smoothness_and_hodge_splitting_closure
+open HodgeConjecture.Research in
+#print axioms smooth_ci_x25_p6_maximal_200D_qsqrt5_rm_closure
+open HodgeConjecture.Research in
+#print axioms smooth_weighted_cy4_x10_cubic9_and_crepant_x9_sqrt2_rm_closure
+open HodgeConjecture.Research in
+#print axioms phase104_105_dihedral_nondivisible_rm_k3_and_smooth_cy4_master_synthesis
+
+-- === Faz 108–109 (Rapor 30): Maksimal 8B ℚ(√5) RM K3, 5B Kuartik ℚ(√2) & Clay S×S (7) ===
+open HodgeConjecture.Research in
+#print axioms rm_k3_quadratic_clay_hodge_and_shimura_sandwich
+open HodgeConjecture.Research in
+#print axioms maximal_8D_qsqrt5_rm_k3_identities_and_unimodular_ns_closure
+open HodgeConjecture.Research in
+#print axioms maximal_8D_qsqrt5_rm_k3_ks_rank8_and_tritangent_certificate
+open HodgeConjecture.Research in
+#print axioms smooth_quartic_5D_qsqrt2_rm_k3_identities_and_dp2_closure
+open HodgeConjecture.Research in
+#print axioms smooth_quartic_5D_qsqrt2_ks_rank5_and_smoothness_certificate
+open HodgeConjecture.Research in
+#print axioms maximal_6D_rho6_qsqrt5_and_180_weighted_k3_dihedral_ceilings
+open HodgeConjecture.Research in
+#print axioms phase108_109_maximal_8D_rm_k3_and_smooth_quartic_master_synthesis
+
+-- === Faz 114 (Rapor 31): İlk Bölünmemiş Weil 8-Katlıları (5 Cisim) & Düzgün X₅/X₆/X₇ (11) ===
+open HodgeConjecture.Research in
+#print axioms su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy
+open HodgeConjecture.Research in
+#print axioms hermitian_congruence_sig44_and_nonsplit_of_int
+open HodgeConjecture.Research in
+#print axioms g96_d6_first_nonsplit_weil_eightfold_closure
+open HodgeConjecture.Research in
+#print axioms c20c4_d5_nonsplit_weil_eightfold_3of3_schmid_closure
+open HodgeConjecture.Research in
+#print axioms s5m_d2_etale_c8_nonsplit_weil_eightfold_closure
+open HodgeConjecture.Research in
+#print axioms g720_d15_nonsplit_weil_eightfold_closure
+open HodgeConjecture.Research in
+#print axioms g32_d3_10D_delta5_nonsplit_weil_eightfold_closure
+open HodgeConjecture.Research in
+#print axioms smooth_quintic_x5_d10_and_septic_x7_d14_universal_closure
+open HodgeConjecture.Research in
+#print axioms smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure
+open HodgeConjecture.Research in
+#print axioms smooth_sextic_x6_d24_maximal_96D_qsqrt3_char5_smoothness_closure
+open HodgeConjecture.Research in
+#print axioms phase114_first_nonsplit_weil_eightfolds_and_smooth_Xd_rm_master_synthesis
+
+-- === Faz 121 (Rapor 32): Markman n = 4 Secant/HYM/Bridgeland & Bölünmeyen n = 3 Brauer (9) ===
+open HodgeConjecture.Research in
+#print axioms markman_n4_serre_semiregularity_dichotomy_and_euler_sign
+open HodgeConjecture.Research in
+#print axioms cliffordPairBlock_rank2_ker2
+open HodgeConjecture.Research in
+#print axioms markman_n4_clifford_hochschild_rank12_kernel16_universal
+open HodgeConjecture.Research in
+#print axioms markman_orlov_weil_nonzero_all_signatures
+open HodgeConjecture.Research in
+#print axioms bando_siu_hym_signature31_nogo_universal
+open HodgeConjecture.Research in
+#print axioms bridgeland_phase_parity_wall_n4_torsion_extensions
+open HodgeConjecture.Research in
+#print axioms nonsplit_weil_hasse_witt_quaternion_brauer_obstruction
+open HodgeConjecture.Research in
+#print axioms markman_n5_odd_open_gate_and_hankel_criterion
+open HodgeConjecture.Research in
+#print axioms phase121_markman_secant_eightfold_and_nonsplit_brauer_master_synthesis
+
+-- === Faz 122–123 (Rapor 33): Cartan Reel-Rank, Q-Spinör, n = 5 & Deligne CY4 (6) ===
+open HodgeConjecture.Research in
+#print axioms cartan_real_rank_su_nn_to_so_2m_nogo_universal
+open HodgeConjecture.Research in
+#print axioms nonsplit_n3_q_spinor_isometry_and_sec2_rank12_collapse
+open HodgeConjecture.Research in
+#print axioms n5_smooth_threefold_kt_miyaoka_window_and_liaison_real_exp_closure
+open HodgeConjecture.Research in
+#print axioms phase123_q5a_secret_conic_bundle_and_q5c_shioda_join_closure
+open HodgeConjecture.Research in
+#print axioms universal_cy4_deligne_derham_period_and_alpha1_criterion
+open HodgeConjecture.Research in
+#print axioms phase122_123_positive_and_negative_core_master_synthesis
+
+-- === Faz 124 (Rapor 34): su(2) Duvarı (n ≥ 5), Kanonik D < 0 Sec₂ & K_{2,2,2} (6) ===
+open HodgeConjecture.Research in
+#print axioms su2_rank_k_positive_c2_curvature_nogo_universal_and_sharp_witnesses
+open HodgeConjecture.Research in
+#print axioms n5_canonical_w3_normal_and_tautological_sec2_neg_disc_breakthrough
+open HodgeConjecture.Research in
+#print axioms prym_a5_v2_fulton_pragacz_invariants_and_codim3_sec2_exclusion
+open HodgeConjecture.Research in
+#print axioms unified_k222_fibration_dwork_sextic_x224_and_hadamard_identities
+open HodgeConjecture.Research in
+#print axioms x22222_p9_five_quadric_diagonalization_f2f3_twist_and_thin1_x46_discriminants
+open HodgeConjecture.Research in
+#print axioms phase124_su2_curvature_wall_canonical_n5_secant_and_unified_cy4_master_synthesis
+
+-- === Faz 125 (Rapor 35): n = 5 Torelli Koni Engeli & HPD K_{2,2,2} / THIN-1 (6) ===
+open HodgeConjecture.Research in
+#print axioms torelli_wall_codim2_cone_pure_tensor_obstruction_universal
+open HodgeConjecture.Research in
+#print axioms w3_c5_super_lambda3_generic_n_vanishing_and_sym2_tautological_closure
+open HodgeConjecture.Research in
+#print axioms x22222_hpd_10x10_determinant_factorization_and_y_sign_fibration
+open HodgeConjecture.Research in
+#print axioms k222_universal_two_isogeny_algebraic_two_cycle_and_ih1_dimensions
+open HodgeConjecture.Research in
+#print axioms x46_k4_e1656_and_thin1_octic_cy3_double_cover_hadamard_identities
+open HodgeConjecture.Research in
+#print axioms phase125_torelli_cone_obstruction_hpd_k222_and_octic_thin1_master_synthesis
+
+-- === Faz 126 (Rapor 36): X_{2,2,2,2,2}(-1/4) (D = 5) Açık 2-Döngü & THIN-1 Dektik (6) ===
+open HodgeConjecture.Research in
+#print axioms x22222_d5_explicit_rational_ruled_two_cycle_and_uniqueness
+open HodgeConjecture.Research in
+#print axioms k222_four_term_griffiths_dwork_and_e_leg_gauss_manin_exact
+open HodgeConjecture.Research in
+#print axioms x22222_d5_exact_griffiths_walcher_closed_form_and_pole_cancellation
+open HodgeConjecture.Research in
+#print axioms x22222_d5_global_fuchsian_and_dual_fredholm_zero_coboundary
+open HodgeConjecture.Research in
+#print axioms thin1_dectic_p4_double_cover_k4_c2_and_x24_fibrations
+open HodgeConjecture.Research in
+#print axioms phase126_x22222_d5_explicit_two_cycle_and_thin1_dectic_master_synthesis
+
+-- === Faz 127 (Rapor 37): THIN-1 Richelot İzojenisi, Shioda–Inose & Schubert Engeli (6) ===
+open HodgeConjecture.Research in
+#print axioms thin1_rational_richelot_isogeny_seven_elimination_and_k4_threefold_fibration
+open HodgeConjecture.Research in
+#print axioms k222_and_k4_root_free_rational_shioda_inose_e8_e8_fibrations
+open HodgeConjecture.Research in
+#print axioms ychain_schubert_classification_d5_uniqueness_and_thin1_no_line_ruled_obstruction
+open HodgeConjecture.Research in
+#print axioms x224_k222_e1434_velu_two_isogeny_isotrivial_pencil_and_a3_twist_involution
+open HodgeConjecture.Research in
+#print axioms x22222_x46_x224_x62_thin1_phase127_landscape_closure
+open HodgeConjecture.Research in
+#print axioms phase127_thin1_richelot_inose_k3_and_schubert_wall_master_synthesis
+
+-- === Faz 128 (Rapor 38): Çekirdek Saldırı 1–3: Bochner, Kalibre T⁴ & CY4 (3, 2) (8) ===
+open HodgeConjecture.Research in
+#print axioms phase128_three_four_term_vandermonde_rank_obstruction
+open HodgeConjecture.Research in
+#print axioms phase128_five_term_lagrange_monad_nogo
+open HodgeConjecture.Research in
+#print axioms phase128_markman_non_theta_bfield_positivity_and_hodge_riemann_threshold
+open HodgeConjecture.Research in
+#print axioms phase128_clifford_exterior_square_commutator_bound
+open HodgeConjecture.Research in
+#print axioms phase128_clifford_bochner_cubic_trace_collapse
+open HodgeConjecture.Research in
+#print axioms phase128_rm_nonproj_fourtorus_calibration_obstruction
+open HodgeConjecture.Research in
+#print axioms phase128_cy4_hypergeometric_euler_signature_and_absolute_hodge_criterion
+open HodgeConjecture.Research in
+#print axioms phase128_core_attacks_bochner_clifford_and_calibration_master_synthesis
+
+-- === Faz 129 (Rapor 39): Kalan 2 Çekirdek Çatlağı: Tüm-M, Rank-3, BPST & Non-Shimura X₅ (6) ===
+open HodgeConjecture.Research in
+#print axioms phase129_all_M_sign_change_complex_nogo
+open HodgeConjecture.Research in
+#print axioms phase129_p5_rk12_bundle_ext2_and_s0_rank_obstruction
+open HodgeConjecture.Research in
+#print axioms phase129_rank2_rank3_rank4_chern_classification_and_rank3_topological_nogo
+open HodgeConjecture.Research in
+#print axioms phase129_bpst_bochner_weitzenbock_sign_calibration
+open HodgeConjecture.Research in
+#print axioms phase129_x5_nonshimura_intersection_conjugation_and_golden_pairing
+open HodgeConjecture.Research in
+#print axioms phase129_core_cracks_rank3_chern_sign_change_and_nonshimura_x5_master_synthesis
+
+-- === Faz 130 (Rapor 40): Clifford-Dışı Bochner, BPST Kaçışı, Projektif Monad & Non-Shimura (6) ===
+open HodgeConjecture.Research in
+#print axioms phase130_universal_nonclifford_bochner_sum_zero
+open HodgeConjecture.Research in
+#print axioms phase130_exact_bpst_product_5chern_bochner_escape_at_n5
+open HodgeConjecture.Research in
+#print axioms phase130_universal_semihom_monad_projective_obstruction_and_bf_kernel
+open HodgeConjecture.Research in
+#print axioms phase130_x5_exact_conifold_locus_and_frobenius_character_vanishing
+open HodgeConjecture.Research in
+#print axioms phase130_x4_3param_conic_bundle_collapse_and_nonconic_031030_reduction
+open HodgeConjecture.Research in
+#print axioms phase130_nonclifford_bochner_projective_monad_and_nonshimura_master_synthesis
+
+-- === Faz 131 (Rapor 41): 1. Kapı FM `6 ∣ r_F`, Kübik Weitzenböck, Simpleks Katılığı & `ℙ⁵` (6) ===
+open HodgeConjecture.Research in
+#print axioms phase131_fm_divisor_bogomolov_rank23_nogo_and_mod6_divisibility
+open HodgeConjecture.Research in
+#print axioms phase131_palindromic_theta_rank6_omega2_sixty_point_gap_and_p4_obstruction
+open HodgeConjecture.Research in
+#print axioms phase131_cubic_weitzenbock_bpst_so3_and_exact_n5_simultaneous_escape
+open HodgeConjecture.Research in
+#print axioms phase131_simplex_clifford_zero_hkr_rigidity_and_su4_dirac_cubic_vanishing
+open HodgeConjecture.Research in
+#print axioms phase131_p5_rk6_beilinson_monad_chern_and_hom_overdetermination
+open HodgeConjecture.Research in
+#print axioms phase131_markman_hkr_cubic_weitzenbock_theta_divisor_and_simplex_rigidity_master
+
+-- === Faz 132 (Rapor 42): Küresel Stokes–HKR, `A₅` DAG, `Sym³(C̃₆)`, Weil 4 & Rank-7 `X₄/G` (7) ===
+open HodgeConjecture.Research in
+#print axioms phase132_universal_global_stokes_hkr_s0_collapse_all_ranks
+open HodgeConjecture.Research in
+#print axioms phase132_a5_oneway_extension_rigidity_prym_v2_cosine_and_pell
+open HodgeConjecture.Research in
+#print axioms phase132_prym_sym3_macdonald_grr_and_divisor_2b_theta_exact_locus
+open HodgeConjecture.Research in
+#print axioms phase132_e3_bms_boundary_e4_e5_polystable_cosines_and_kuranishi
+open HodgeConjecture.Research in
+#print axioms phase132_weil4_spin7_cayley_norm_obstruction_and_even_dihedral_parity
+open HodgeConjecture.Research in
+#print axioms phase132_rank5_griffiths_nogo_and_rank7_x4_nonshimura_conifold_and_plane
+open HodgeConjecture.Research in
+#print axioms phase132_global_stokes_hkr_a5_dag_rigidity_prym_sym3_nonsplit_weil4_and_rank7_master
+
+-- === Faz 133 (Rapor 43): Çift-Yönlü `Ext¹`, Kähler–Bianchi, `B₁(n)`, `δ=3` Weil & `X_{3,3}` (7) ===
+open HodgeConjecture.Research in
+#print axioms phase133_a5_bidirectional_ext1_codimension_ge4_and_elem_mod_nogo
+open HodgeConjecture.Research in
+#print axioms phase133_exact_dimension_independent_lefschetz_hr_identity
+open HodgeConjecture.Research in
+#print axioms phase133_exact_flat_torus_kahler_bianchi_identity_all_n_r
+open HodgeConjecture.Research in
+#print axioms phase133_closed_box_b1_cosines_case_c2_invertibility_and_m2_a4
+open HodgeConjecture.Research in
+#print axioms phase133_nonsplit_delta3_weil4_rank2_sphere_exotic_class_theorem
+open HodgeConjecture.Research in
+#print axioms phase133_cicy4_x222_lefschetz_reduction_and_x33_no_rank67_theorem
+open HodgeConjecture.Research in
+#print axioms phase133_bidirectional_ext1_kahler_bianchi_hr_closedbox_delta3_weil_and_cicy4_master
+
+-- === Faz 134 (Rapor 44): `A₄` 3-Eşleşmeli `J₂` Kuartik-Sıfır, `Q(V)` & Bölünmemiş Weil-6 (6) ===
+open HodgeConjecture.Research in
+#print axioms phase134_a4_closed_form_3matching_j2_covariant_o2_hym_and_quartic_renorm
+open HodgeConjecture.Research in
+#print axioms phase134_exact_conj_plane_and_cartesian_fiber_conservation
+open HodgeConjecture.Research in
+#print axioms phase134_closed_cartesian_quiver_zero_case_c2_theorem
+open HodgeConjecture.Research in
+#print axioms phase134_nonsplit_delta2_weil4_det4_u72_certificate
+open HodgeConjecture.Research in
+#print axioms phase134_nonsplit_weil6_primitivity_and_exact_all_degree_certificates
+open HodgeConjecture.Research in
+#print axioms phase134_miracle_a4_quartic_zero_closed_cartesian_delta3_and_nonsplit_weil6_master
+
+-- === Faz 135 (Rapor 45): `Q(V₁₆)`/`U=112`, Plücker, Tüm-Rank Budama & `A₄` FM (6) ===
+open HodgeConjecture.Research in
+#print axioms phase135_real_symmetric_plucker_and_phi_conjugation_obstruction
+open HodgeConjecture.Research in
+#print axioms phase135_universal_allrank_row_projection_pruning_theorem
+open HodgeConjecture.Research in
+#print axioms phase135_universal_delta_q16_and_u112_weil4_certificates
+open HodgeConjecture.Research in
+#print axioms phase135_a4_xexact_fourier_mukai_ten_block_surface_theorem
+open HodgeConjecture.Research in
+#print axioms phase135_rank2_edge_intersection_curve_duality_theorem
+open HodgeConjecture.Research in
+#print axioms phase135_weil4_universal_q16_real_plucker_allrank_pruning_and_a4_fm_surface_master

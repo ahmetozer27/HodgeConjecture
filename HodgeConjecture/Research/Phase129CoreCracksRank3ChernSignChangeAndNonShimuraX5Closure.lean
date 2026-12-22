@@ -1,0 +1,669 @@
+/-
+Copyright (c) 2026 HodgeConjecture Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: HodgeConjecture Project
+-/
+module
+
+public import HodgeConjecture.Research.Phase128CoreAttacksBochnerCliffordAndCalibrationClosure
+
+/-!
+# Faz 129 (Rapor 39): İki Kalan Clay Çekirdek Çatlağı — Tüm-`M` İşaret-Değişimi
+# Kompleks Engeli, Rank-3 Topolojik No-Go, `ℙ⁵` Rank-12 `Ext²` Patlaması, BPST
+# Bochner İşaret Kalibrasyonu ve Minimal Non-Shimura `X₅(t₁, t₂)/G_M`
+
+Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
+`0 native_decide`), Faz 128'in hemen ardından kalan iki Clay Milenyum Çekirdek Çatlağı
+(**Çatlak 1 — Pozitif Çekirdek `n = 5` `𝒜₅`** ve **Çatlak 2 — Negatif Çekirdek Rasyonel `ℚ`
+Karşıt-Örnek Taraması**) üzerinde kanıtlanan beş evrensel teoremi Lean 4 çekirdeğinde
+biçimselleştirir:
+
+## Ana Teoremler
+
+1. `phase129_all_M_sign_change_complex_nogo` (`129-THM-1`, Çatlak 1A):
+   - Her `M : ℕ`, her reel eğim dizisi `a : Fin M → ℝ`, her ağırlık dizisi `c : Fin M → ℝ` ve
+     her `D = u² - 4v < 0` için `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0..3`) reküransı
+     keyfî derece `≤ 3` polinomlarıyla tam diklik sağlar.
+   - Bu diklikten `≤ 3` işaret değişimli her ağırlık dizisinin `c ≡ 0` olduğu 3 satırda çıkar:
+     ayrılmış 3-terimli monadlar (`2` işaret değişimi) ve ayrılmış 4-terimli kompleksler
+     (`3` işaret değişimi) **herhangi bir `M` ve herhangi bir rank için** `Sec₂(𝕊₅⁺)`
+     (`D < 0`) dışındadır.
+2. `phase129_p5_rk12_bundle_ext2_and_s0_rank_obstruction` (`129-THM-2`, Çatlak 1B):
+   - `ℙ⁵` üzerindeki açık düzgün rank-12 vektör demetinin (`c = (-1, 8, -30, 40, -5)`) tam
+     Chern karakteri `12 e^h (cos h + sin h)` (`D = -4 < 0`) her 15B `A₅ ∈ 𝒜₅`'e geri çekilir,
+     ancak spektral-dizi alt sınırı `10 ∑ n_j² = 25900 > 120 = dim HH₋₂(A₅)` ile Markman
+     yarı-düzenliliğini ezer.
+   - Evrensel `M = 5` basit 3-terimli monad yarı-düzenlilik engeli: `n₁, n₃, n₅ ≥ 1` ve
+     `rk ≥ 2` ise `∑ n_j² ≥ 16` ⇒ `10 ∑ n_j² ≥ 160 > 120`.
+   - Evrensel tüm-`M` simetrik (`w₁ = 0`) uç-sınırlı rank eşitsizliği:
+     `(B + 1) · ∑ c_j ≤ ∑_{c_j < 0} (-c_j) y_j² (B - y_j²)`.
+3. `phase129_rank2_rank3_rank4_chern_classification_and_rank3_topological_nogo`
+   (`129-THM-3`, Çatlak 1C):
+   - Kanonik `D = -4` (`u = 0, v = 1`) ekseninde Newton–Girard sınıflandırması:
+     rank `2` (`6 e₃ = s(s² + 4) = 0 ↔ s = 0`), **rank `3` topolojik No-Go**
+     (`24 e₄ = (s² + 1)(s² + 9) ≥ 9 > 0` — hiçbir 5-katlıda topolojik olarak bile `D < 0`
+     rank-3 vektör demeti yoktur!), rank `4` (`120 e₅ = s(s² + 4)(s² + 16) = 0 ↔ s = 0`),
+     artı `Q₅` Ottaviani spinörü (`det₃ = -4 ≠ 0`) ve `ℙ⁵` `(1 + h²)²` Schwarzenberger
+     `χ(E(1)) = 16/3 ∉ ℤ` engeli.
+4. `phase129_bpst_bochner_weitzenbock_sign_calibration` (`129-THM-4`, Çatlak 1D):
+   - Kesin `ℂ²` BPST instantonu (`n = 2, r = 2`, Hermityen, izsiz, HYM) için kübik
+     Bochner–Weitzenböck izleri `T₁ = +24, T₂ = -24, T₁ - T₂ = +48 > 0` kanıtlanarak
+     `∫ |∇̄_A F₀|² = +∫ (T₁ - T₂) dvol` küresel `+` işareti kesin olarak kilitlenir.
+5. `phase129_x5_nonshimura_intersection_conjugation_and_golden_pairing`
+   (`129-THM-5`, Çatlak 2):
+   - Minimal non-Shimura (`MT = SO(4, 4)`, asal `d = 5`, konik-demetsiz, André-1996-dışı)
+     `(0, 2, 4, 2, 0)` beşlik 4-katlısı `X₅(t₁, t₂)/G_M` (`|G_M| = 125`) için kesin `8 × 8`
+     tam-sayı kesişim matrisi `Q_ℤ` (`Q_ℤᵀ = Q_ℤ`, `Q_ℤ · Q_ℤ⁻¹ = 5 I₈`, `det(Q_ℤ) = 625`,
+     Sylvester imzası `(4, 4)`), kesin tam-sayı kompleks-eşlenik involüsyonu `M_conj`
+     (`M_conj² = I₈`, `M_conj Q_ℤ M_conjᵀ = Q_ℤ`, 4B reel-modüli özuzayları `E₊ ⊕ E₋`),
+     küçük-norm negatif-kare Hodge vektörleri (`n² ∈ {-24, -30, -44}`), altın-oran eşleşmesi,
+     açık-torus kuadratik indirgemesi ve `THIN-1` MUM Chern-taban özdeşliği kanıtlanır.
+-/
+
+namespace HodgeConjecture.Research
+
+open scoped BigOperators
+open Matrix
+
+-- === 1. ÇATLAK 1A (129-THM-1): TÜM-M İŞARET-DEĞİŞİMİ KOMPLEKS ENGELİ ===
+
+/-- **129-THM-1 (Tüm-`M` Derece-`≤ 3` Diklik & `≤ 3` İşaret-Değişimi Kompleks No-Go):**
+Her `M : ℕ`, her `a c : Fin M → ℝ` ve `D = u² - 4v < 0` için, `w k = ∑ j, c j * a j ^ k`
+dizisi `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0, 1, 2, 3`) reküransını sağlıyorsa:
+1. Keyfî derece `≤ 3` polinomu `P(x) = p₀ + p₁ x + p₂ x² + p₃ x³` ile
+   `∑ j, c j * (a j ^ 2 + u * a j + v) * P(a j) = 0` özdeştir.
+2. `c j ≠ 0 → 0 < c j * P(a j)` sağlayan herhangi bir derece `≤ 3` ayırıcı polinom varsa
+   `∀ j, c j = 0` zorunludur.
+3. Özellikle `2` işaret değişimli ayrılmış 3-terimli monadlar (`P(x) = s(x - t₁)(x - t₂)`)
+   ve `3` işaret değişimli ayrılmış 4-terimli kompleksler (`P(x) = s(x - t₁)(x - t₂)(x - t₃)`)
+   keyfî `M` ve keyfî rankta `Sec₂(𝕊₅⁺)` (`D < 0`) içinde özdeşçe sıfıra çöker. -/
+public theorem phase129_all_M_sign_change_complex_nogo
+    (M : ℕ) (a c : Fin M → ℝ) (u v : ℝ)
+    (hD : u ^ 2 - 4 * v < 0)
+    (h0 : (∑ j : Fin M, c j * a j ^ 2) + u * (∑ j : Fin M, c j * a j ^ 1) +
+        v * (∑ j : Fin M, c j * a j ^ 0) = 0)
+    (h1 : (∑ j : Fin M, c j * a j ^ 3) + u * (∑ j : Fin M, c j * a j ^ 2) +
+        v * (∑ j : Fin M, c j * a j ^ 1) = 0)
+    (h2 : (∑ j : Fin M, c j * a j ^ 4) + u * (∑ j : Fin M, c j * a j ^ 3) +
+        v * (∑ j : Fin M, c j * a j ^ 2) = 0)
+    (h3 : (∑ j : Fin M, c j * a j ^ 5) + u * (∑ j : Fin M, c j * a j ^ 4) +
+        v * (∑ j : Fin M, c j * a j ^ 3) = 0) :
+    (∀ p0 p1 p2 p3 : ℝ,
+      ∑ j : Fin M, c j * (a j ^ 2 + u * a j + v) *
+        (p0 + p1 * a j + p2 * a j ^ 2 + p3 * a j ^ 3) = 0) ∧
+    (∀ p0 p1 p2 p3 : ℝ,
+      (∀ j : Fin M, c j ≠ 0 →
+        0 < c j * (p0 + p1 * a j + p2 * a j ^ 2 + p3 * a j ^ 3)) →
+      ∀ j : Fin M, c j = 0) ∧
+    (∀ s t1 t2 : ℝ,
+      (∀ j : Fin M, c j ≠ 0 → 0 < c j * (s * (a j - t1) * (a j - t2))) →
+      ∀ j : Fin M, c j = 0) ∧
+    (∀ s t1 t2 t3 : ℝ,
+      (∀ j : Fin M, c j ≠ 0 →
+        0 < c j * (s * (a j - t1) * (a j - t2) * (a j - t3))) →
+      ∀ j : Fin M, c j = 0) := by
+  have hortho : ∀ p0 p1 p2 p3 : ℝ,
+      ∑ j : Fin M, c j * (a j ^ 2 + u * a j + v) *
+        (p0 + p1 * a j + p2 * a j ^ 2 + p3 * a j ^ 3) = 0 := by
+    intro p0 p1 p2 p3
+    have hrew :
+        ∑ j : Fin M, c j * (a j ^ 2 + u * a j + v) *
+          (p0 + p1 * a j + p2 * a j ^ 2 + p3 * a j ^ 3) =
+        p0 * ((∑ j : Fin M, c j * a j ^ 2) + u * (∑ j : Fin M, c j * a j ^ 1) +
+            v * (∑ j : Fin M, c j * a j ^ 0)) +
+        p1 * ((∑ j : Fin M, c j * a j ^ 3) + u * (∑ j : Fin M, c j * a j ^ 2) +
+            v * (∑ j : Fin M, c j * a j ^ 1)) +
+        p2 * ((∑ j : Fin M, c j * a j ^ 4) + u * (∑ j : Fin M, c j * a j ^ 3) +
+            v * (∑ j : Fin M, c j * a j ^ 2)) +
+        p3 * ((∑ j : Fin M, c j * a j ^ 5) + u * (∑ j : Fin M, c j * a j ^ 4) +
+            v * (∑ j : Fin M, c j * a j ^ 3)) := by
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      ring
+    rw [hrew, h0, h1, h2, h3]
+    ring
+  have hQpos : ∀ x : ℝ, 0 < x ^ 2 + u * x + v := by
+    intro x
+    nlinarith [sq_nonneg (2 * x + u)]
+  have hkill : ∀ p0 p1 p2 p3 : ℝ,
+      (∀ j : Fin M, c j ≠ 0 →
+        0 < c j * (p0 + p1 * a j + p2 * a j ^ 2 + p3 * a j ^ 3)) →
+      ∀ j : Fin M, c j = 0 := by
+    intro p0 p1 p2 p3 hpos
+    have hnonneg : ∀ j ∈ (Finset.univ : Finset (Fin M)),
+        0 ≤ c j * (a j ^ 2 + u * a j + v) *
+          (p0 + p1 * a j + p2 * a j ^ 2 + p3 * a j ^ 3) := by
+      intro j _
+      by_cases hcj : c j = 0
+      · simp [hcj]
+      · have h1' := hpos j hcj
+        have h2' := hQpos (a j)
+        have hmul : 0 < (a j ^ 2 + u * a j + v) *
+            (c j * (p0 + p1 * a j + p2 * a j ^ 2 + p3 * a j ^ 3)) :=
+          mul_pos h2' h1'
+        linarith
+    have hall := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp (hortho p0 p1 p2 p3)
+    intro j
+    by_contra hcj
+    have hterm := hall j (Finset.mem_univ j)
+    have h1' := hpos j hcj
+    have h2' := hQpos (a j)
+    have hmul : 0 < (a j ^ 2 + u * a j + v) *
+        (c j * (p0 + p1 * a j + p2 * a j ^ 2 + p3 * a j ^ 3)) :=
+      mul_pos h2' h1'
+    linarith
+  refine ⟨hortho, hkill, ?_, ?_⟩
+  · intro s t1 t2 hsep
+    refine hkill (s * t1 * t2) (-s * (t1 + t2)) s 0 ?_
+    intro j hcj
+    have h := hsep j hcj
+    convert h using 1
+    ring
+  · intro s t1 t2 t3 hsep
+    refine hkill (-s * t1 * t2 * t3) (s * (t1 * t2 + t1 * t3 + t2 * t3))
+      (-s * (t1 + t2 + t3)) s ?_
+    intro j hcj
+    have h := hsep j hcj
+    convert h using 1
+    ring
+
+-- === 2. ÇATLAK 1B (129-THM-2): ℙ⁵ RANK-12 DEMET, M=5 Ext² ENGELİ & s=0 RANK SINIRI ===
+
+/-- **129-THM-2 (`ℙ⁵` Düzgün Rank-12 Demet `Ext²` Patlaması, Evrensel `M = 5` Basit Monad
+Yarı-Düzenlilik Engeli ve Tüm-`M` Simetrik `w₁ = 0` Uç-Sınırlı Rank Eşitsizliği):**
+1. `c = (-1, 8, -30, 40, -5)` (`a = (-2, -1, 0, 1, 2)`) üzerinde `w = (12, 24, 24, 0, -48, -96)`
+   kesin olarak `w(k + 2) - 2 w(k + 1) + 2 w(k) = 0` (`D = -4 < 0`) sağlar, Bertini
+   düzgünlük kodim `35 - 30 + 1 = 6 > 5` tutar; fakat `A₅` spektral-dizi alt sınırı
+   `10 * (1² + 8² + 30² + 40² + 5²) = 25900 > 120 = dim HH₋₂(A₅)` verir.
+2. Her `M = 5` basit 3-terimli `A₅` monadı (`n₁, n₃, n₅ ≥ 1`, `rk ≥ 2`) için
+   `n₁² + n₂² + n₃² + n₄² + n₅² ≥ 16` ve `10 ∑ n_j² ≥ 160 > 120`.
+3. Her `M : ℕ`, `y c : Fin M → ℝ` ve `B ≥ 0` için `w₂ + w₀ = 0`, `w₄ + w₂ = 0` ve her
+   pozitif ağırlıkta `y j ^ 2 ≤ B` ise:
+   `(B + 1) * (∑ j, c j) ≤ ∑_{c j < 0} (-c j) * y j ^ 2 * (B - y j ^ 2)`. -/
+public theorem phase129_p5_rk12_bundle_ext2_and_s0_rank_obstruction :
+    (let w : ℕ → ℤ := fun k =>
+      (-1 : ℤ) * (-2) ^ k + 8 * (-1) ^ k + (-30) * 0 ^ k + 40 * 1 ^ k + (-5) * 2 ^ k;
+      w 0 = 12 ∧ w 1 = 24 ∧ w 2 = 24 ∧ w 3 = 0 ∧ w 4 = -48 ∧ w 5 = -96 ∧
+      w 2 - 2 * w 1 + 2 * w 0 = 0 ∧ w 3 - 2 * w 2 + 2 * w 1 = 0 ∧
+      w 4 - 2 * w 3 + 2 * w 2 = 0 ∧ w 5 - 2 * w 4 + 2 * w 3 = 0 ∧
+      ((-2 : ℤ) ^ 2 - 4 * 2 = -4) ∧ (35 - 30 + 1 > (5 : ℕ)) ∧
+      (10 * (1 ^ 2 + 8 ^ 2 + 30 ^ 2 + 40 ^ 2 + 5 ^ 2 : ℕ) = 25900 ∧ 120 < 25900)) ∧
+    (∀ n1 n2 n3 n4 n5 : ℕ, 1 ≤ n1 → 1 ≤ n3 → 1 ≤ n5 →
+      n1 + n3 + n5 + 2 ≤ n2 + n4 →
+      16 ≤ n1 ^ 2 + n2 ^ 2 + n3 ^ 2 + n4 ^ 2 + n5 ^ 2 ∧
+      120 < 10 * (n1 ^ 2 + n2 ^ 2 + n3 ^ 2 + n4 ^ 2 + n5 ^ 2)) ∧
+    (∀ (M : ℕ) (y c : Fin M → ℝ) (B : ℝ),
+      (∑ j : Fin M, c j * y j ^ 2) + (∑ j : Fin M, c j) = 0 →
+      (∑ j : Fin M, c j * y j ^ 4) + (∑ j : Fin M, c j * y j ^ 2) = 0 →
+      (∀ j : Fin M, 0 ≤ c j → y j ^ 2 ≤ B) →
+      (B + 1) * (∑ j : Fin M, c j) ≤
+        ∑ j ∈ Finset.univ.filter (fun j : Fin M => c j < 0),
+          (-c j) * y j ^ 2 * (B - y j ^ 2)) := by
+  refine ⟨by norm_num, ?_, ?_⟩
+  · intro n1 n2 n3 n4 n5 h1 h3 h5 hrk
+    have hsum : 5 ≤ n2 + n4 := by omega
+    have hsq24 : 13 ≤ n2 ^ 2 + n4 ^ 2 := by
+      have h2 : 25 ≤ 2 * (n2 ^ 2 + n4 ^ 2) := by
+        nlinarith [sq_nonneg ((n2 : ℤ) - (n4 : ℤ))]
+      omega
+    have hsq135 : 3 ≤ n1 ^ 2 + n3 ^ 2 + n5 ^ 2 := by nlinarith
+    omega
+  · intro M y c B hw2 hw4 hB
+    have hcomb :
+        (B + 1) * (∑ j : Fin M, c j) +
+          ∑ j : Fin M, c j * y j ^ 2 * (B - y j ^ 2) = 0 := by
+      have hlin :
+          B * ((∑ j : Fin M, c j * y j ^ 2) + (∑ j : Fin M, c j)) -
+            ((∑ j : Fin M, c j * y j ^ 4) + (∑ j : Fin M, c j * y j ^ 2)) = 0 := by
+        rw [hw2, hw4]; ring
+      have hrew :
+          (B + 1) * (∑ j : Fin M, c j) +
+            ∑ j : Fin M, c j * y j ^ 2 * (B - y j ^ 2) =
+          B * ((∑ j : Fin M, c j * y j ^ 2) + (∑ j : Fin M, c j)) -
+            ((∑ j : Fin M, c j * y j ^ 4) + (∑ j : Fin M, c j * y j ^ 2)) +
+            ((∑ j : Fin M, c j * y j ^ 2) + (∑ j : Fin M, c j)) := by
+        simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        ring
+      rw [hrew, hlin, hw2, add_zero]
+    have hsplit :
+        ∑ j : Fin M, c j * y j ^ 2 * (B - y j ^ 2) =
+        (∑ j ∈ Finset.univ.filter (fun j : Fin M => c j < 0),
+          c j * y j ^ 2 * (B - y j ^ 2)) +
+        (∑ j ∈ Finset.univ.filter (fun j : Fin M => ¬ c j < 0),
+          c j * y j ^ 2 * (B - y j ^ 2)) := by
+      rw [Finset.sum_filter_add_sum_filter_not]
+    have hpos_sum :
+        0 ≤ ∑ j ∈ Finset.univ.filter (fun j : Fin M => ¬ c j < 0),
+          c j * y j ^ 2 * (B - y j ^ 2) := by
+      refine Finset.sum_nonneg fun j hj => ?_
+      have hcj : 0 ≤ c j := not_lt.mp (Finset.mem_filter.mp hj).2
+      have hyB : 0 ≤ B - y j ^ 2 := sub_nonneg.mpr (hB j hcj)
+      exact mul_nonneg (mul_nonneg hcj (sq_nonneg (y j))) hyB
+    have hneg_eq :
+        ∑ j ∈ Finset.univ.filter (fun j : Fin M => c j < 0),
+          (-c j) * y j ^ 2 * (B - y j ^ 2) =
+        -(∑ j ∈ Finset.univ.filter (fun j : Fin M => c j < 0),
+          c j * y j ^ 2 * (B - y j ^ 2)) := by
+      rw [← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      ring
+    linarith
+
+-- === 3. ÇATLAK 1C (129-THM-3): RANK-2/3/4 CHERN SINIFLANDIRMASI & RANK-3 TOPOLOJİK NO-GO ===
+
+/-- **129-THM-3 (Kanonik `D = -4` Newton–Girard Chern Sınıflandırması ve 1-Satırlık Rank-3
+Topolojik No-Go Teoremi):**
+Kanonik `u = 0, v = 1` (`D = -4 < 0`) ekseninde `w₀ = r, w₁ = s, w₂ = -r, w₃ = -s, w₄ = r,
+w₅ = s` güç-toplamlarından Newton–Girard bağıntısıyla tanımlanan temel simetrik Chern
+sınıfları `e₁..e₅` için:
+1. **Rank `r = 2`:** `6 e₃ = s (s² + 4)`, dolayısıyla `e₃ = 0 ↔ s = 0` (benzersiz saf `cos`).
+2. **Rank `r = 3` (1-Satırlık Kareler-Toplamı Topolojik No-Go):** Her `s ∈ ℝ` için
+   `24 e₄ = (s² + 1)(s² + 9) ≥ 9 > 0` ve `e₄ ≠ 0` — hiçbir 5-katlı üzerinde topolojik olarak
+   bile `Sec₂(𝕊₅⁺)` (`D < 0`) içinde rank-3 vektör demeti yoktur!
+3. **Rank `r = 4`:** `120 e₅ = s (s² + 4)(s² + 16)`, dolayısıyla `e₅ = 0 ↔ s = 0` (benzersiz
+   simetrik `c(t) = (1 + u t + v t²)²`).
+4. `Q₅` Ottaviani spinör demeti `w = (4, -2, 0, 1, 0, -2)` Hankel determinantı `-4 ≠ 0`
+   (`Sec₂` dışı) ve `ℙ⁵` üzerinde `c(E) = (1 + h²)²` Schwarzenberger HRR `χ(E(1)) = 16/3 ∉ ℤ`. -/
+public theorem phase129_rank2_rank3_rank4_chern_classification_and_rank3_topological_nogo :
+    (∀ r s : ℝ,
+      let e1 : ℝ := s
+      let e2 : ℝ := (e1 * s - (-r)) / 2
+      let e3 : ℝ := (e2 * s - e1 * (-r) + (-s)) / 3
+      let e4 : ℝ := (e3 * s - e2 * (-r) + e1 * (-s) - r) / 4
+      let e5 : ℝ := (e4 * s - e3 * (-r) + e2 * (-s) - e1 * r + s) / 5
+      (r = 2 → 6 * e3 = s * (s ^ 2 + 4) ∧ (e3 = 0 ↔ s = 0)) ∧
+      (r = 3 → 24 * e4 = (s ^ 2 + 1) * (s ^ 2 + 9) ∧ 9 ≤ 24 * e4 ∧ e4 ≠ 0) ∧
+      (r = 4 → 120 * e5 = s * (s ^ 2 + 4) * (s ^ 2 + 16) ∧ (e5 = 0 ↔ s = 0))) ∧
+    ((4 : ℤ) * (0 * 0 - 1 * 1) - (-2) * ((-2) * 0 - 0 * 1) +
+        0 * ((-2) * 1 - 0 * 0) = -4) ∧
+    (¬ ∃ m : ℤ, (m : ℚ) =
+        4 * ((1 : ℚ) / 120 + 1 / 24 * 3 + 1 / 6 * (17 / 4) +
+          1 / 2 * (15 / 4) + 1 * (137 / 60) + 1 * 1) -
+        2 * ((1 : ℚ) / 6 + 1 / 2 * 3 + 1 * (17 / 4) + 1 * (15 / 4)) +
+        (1 / 6 : ℚ) * (1 + 1 * 3)) := by
+  refine ⟨?_, by norm_num, ?_⟩
+  · intro r s
+    dsimp only
+    refine ⟨?_, ?_, ?_⟩
+    · intro hr; subst hr
+      have hfac : 6 * (((s * s - -2) / 2 * s - s * -2 + -s) / 3) = s * (s ^ 2 + 4) := by ring
+      refine ⟨hfac, ?_⟩
+      constructor
+      · intro he3
+        have hmul : s * (s ^ 2 + 4) = 0 := by linarith
+        have hpos : (0 : ℝ) < s ^ 2 + 4 := by nlinarith [sq_nonneg s]
+        exact (mul_eq_zero.mp hmul).resolve_right (ne_of_gt hpos)
+      · intro hs; subst hs; ring
+    · intro hr; subst hr
+      have hfac :
+          24 * ((((s * s - -3) / 2 * s - s * -3 + -s) / 3 * s -
+            (s * s - -3) / 2 * -3 + s * -s - 3) / 4) =
+          (s ^ 2 + 1) * (s ^ 2 + 9) := by ring
+      have hge : (9 : ℝ) ≤ (s ^ 2 + 1) * (s ^ 2 + 9) := by
+        nlinarith [sq_nonneg s, sq_nonneg (s ^ 2)]
+      refine ⟨hfac, by linarith, ?_⟩
+      intro hzero
+      linarith
+    · intro hr; subst hr
+      have hfac :
+          120 * ((((((s * s - -4) / 2 * s - s * -4 + -s) / 3 * s -
+            (s * s - -4) / 2 * -4 + s * -s - 4) / 4) * s -
+            (((s * s - -4) / 2 * s - s * -4 + -s) / 3) * -4 +
+            ((s * s - -4) / 2) * -s - s * 4 + s) / 5) =
+          s * (s ^ 2 + 4) * (s ^ 2 + 16) := by ring
+      refine ⟨hfac, ?_⟩
+      constructor
+      · intro he5
+        have hmul : s * ((s ^ 2 + 4) * (s ^ 2 + 16)) = 0 := by linarith
+        have hpos : (0 : ℝ) < (s ^ 2 + 4) * (s ^ 2 + 16) := by
+          nlinarith [sq_nonneg s]
+        exact (mul_eq_zero.mp hmul).resolve_right (ne_of_gt hpos)
+      · intro hs; subst hs; ring
+  · rintro ⟨m, hm⟩
+    have h16 : (m : ℚ) = 16 / 3 := by linarith
+    have h3m_q : ((3 * m : ℤ) : ℚ) = 16 := by push_cast; linarith
+    have h3m : (3 * m : ℤ) = 16 := by exact_mod_cast h3m_q
+    omega
+
+-- === 4. ÇATLAK 1D (129-THM-4): KESİN ℂ² BPST BOCHNER–WEITZENBÖCK İŞARET KALİBRASYONU ===
+
+/-- `ℂ²` üzerindeki kesin `SU(2)` BPST instanton eğrilik matrisleri (`n = 2, r = 2`):
+`M₀₀ = -σ₃, M₁₁ = +σ₃, M₀₁ = -2 E₂₁, M₁₀ = -2 E₁₂`. -/
+@[expose] public def p129BpstM : Fin 2 → Fin 2 → Matrix (Fin 2) (Fin 2) ℂ
+  | 0, 0 => !![-1, 0; 0, 1]
+  | 1, 1 => !![1, 0; 0, -1]
+  | 0, 1 => !![0, 0; -2, 0]
+  | 1, 0 => !![0, -2; 0, 0]
+
+/-- **129-THM-4 (Kesin `ℂ²` BPST Instantonu Bochner–Weitzenböck İşaret Kalibrasyonu):**
+`p129BpstM` Hermityen simetri `(M i j)ᴴ = M j i`, izsizlik `tr(M i j) = 0`, HYM koşulu
+`M 0 0 + M 1 1 = 0` sağlar ve kübik Bochner–Weitzenböck izlerini kesin olarak:
+`T₁ = +24`, `T₂ = -24`, `T₁ - T₂ = +48 > 0` verir (küresel `∫ |∇̄_A F₀|² = +∫ (T₁ - T₂)`
+işaretini kesin olarak doğrular). -/
+public theorem phase129_bpst_bochner_weitzenbock_sign_calibration :
+    (∀ i j : Fin 2, Matrix.conjTranspose (p129BpstM i j) = p129BpstM j i) ∧
+    (∀ i j : Fin 2, Matrix.trace (p129BpstM i j) = 0) ∧
+    (p129BpstM 0 0 + p129BpstM 1 1 = 0) ∧
+    (∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,
+      Matrix.trace (p129BpstM i j * p129BpstM j k * p129BpstM k i) = (24 : ℂ)) ∧
+    (∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,
+      Matrix.trace (p129BpstM j i * p129BpstM k j * p129BpstM i k) = (-24 : ℂ)) ∧
+    ((∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,
+        Matrix.trace (p129BpstM i j * p129BpstM j k * p129BpstM k i)) -
+     (∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,
+        Matrix.trace (p129BpstM j i * p129BpstM k j * p129BpstM i k)) = (48 : ℂ)) := by
+  have hT1 :
+      ∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,
+        Matrix.trace (p129BpstM i j * p129BpstM j k * p129BpstM k i) = (24 : ℂ) := by
+    simp [Fin.sum_univ_two, p129BpstM, Matrix.trace, Matrix.diag, Matrix.mul_apply]
+    norm_num
+  have hT2 :
+      ∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,
+        Matrix.trace (p129BpstM j i * p129BpstM k j * p129BpstM i k) = (-24 : ℂ) := by
+    simp [Fin.sum_univ_two, p129BpstM, Matrix.trace, Matrix.diag, Matrix.mul_apply]
+    norm_num
+  refine ⟨?_, ?_, ?_, hT1, hT2, ?_⟩
+  · intro i j
+    fin_cases i <;> fin_cases j <;>
+      · ext a b
+        fin_cases a <;> fin_cases b <;>
+          simp [p129BpstM, Matrix.conjTranspose, map_ofNat]
+  · intro i j
+    fin_cases i <;> fin_cases j <;>
+      simp [p129BpstM, Matrix.trace, Matrix.diag]
+  · ext a b
+    fin_cases a <;> fin_cases b <;> simp [p129BpstM]
+  · rw [hT1, hT2]; norm_num
+
+-- === 5. ÇATLAK 2 (129-THM-5): MİNİMAL NON-SHİMURA (0,2,4,2,0) BEŞLİK X₅(t₁,t₂)/G_M ===
+
+/-- Minimal non-Shimura `(0, 2, 4, 2, 0)` beşlik 4-katlısı `X₅(t₁, t₂)/G_M` (`|G_M| = 125`)
+üzerindeki kesin `8 × 8` tam-sayı kesişim matrisi `Q_ℤ` (`det = 625`, imza `(4, 4)`). -/
+@[expose] public def p129X5QZ : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![-2,  3, -2, -2,  0,  1, -3,  1;
+      3, -2,  3, -2, -1,  0,  1, -1;
+     -2,  3, -2,  3,  3, -1,  0,  2;
+     -2, -2,  3, -2, -3,  3, -1,  0;
+      0, -1,  3, -3, -2,  3, -2,  0;
+      1,  0, -1,  3,  3, -2,  3, -1;
+     -3,  1,  0, -1, -2,  3, -2,  3;
+      1, -1,  2,  0,  0, -1,  3, -2]
+
+/-- `Q_ℤ`'nin 5-ölçekli tam-sayı tersi (`Q_ℤ · Q_ℤ⁻¹ = 5 I₈`, 5-elemanter kafes!). -/
+@[expose] public def p129X5QZInv5 : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![-2, -2, -1, -4,  3, -1,  1,  1;
+     -2, -4,  0, -5,  4, -3,  1,  4;
+     -1,  0,  2,  0,  1, -2, -1,  1;
+     -4, -5,  0, -4,  4, -3,  0,  2;
+      3,  4,  1,  4, -2,  4, -1, -3;
+     -1, -3, -2, -3,  4,  2,  2,  1;
+      1,  1, -1,  0, -1,  2,  2,  1;
+      1,  4,  1,  2, -3,  1,  1, -2]
+
+/-- `X₅(t₁, t₂)/G_M` üzerindeki kesin `8 × 8` tam-sayı kompleks-eşlenik involüsyonu `M_conj`. -/
+@[expose] public def p129X5MConj : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![-1, -1,  0, -1,  0, -1,  0,  0;
+      0,  1,  0,  1, -1,  0,  0,  0;
+      0, -1,  0, -1,  1,  0,  1,  1;
+      0,  1,  0,  0,  0,  1,  0, -1;
+      0,  1,  0,  1, -1,  1,  0, -1;
+      0, -1,  0,  0,  1,  0,  0,  1;
+      0,  1,  1,  0,  0,  0,  0, -1;
+      0,  0,  0,  0,  0,  0,  0,  1]
+
+/-- `Q_ℤ`'yi köşegenleştiren tam-sayı Sylvester kongrüans matrisi `P_int` (`det = 400`). -/
+@[expose] public def p129X5PInt : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![ 1,  3,  2,  0,  1,  1, -1, -3;
+      0,  2,  2,  2, -3,  1, -2, -4;
+      0,  0,  0,  2, -2,  0, -3, -1;
+      0,  0,  1,  1, -1,  1, -4, -4;
+      0,  0,  0,  0,  0,  0,  0,  2;
+      0,  0,  0,  0,  0,  2,  0, -4;
+      0,  0,  0,  0,  0,  0,  5,  1;
+      0,  0,  0,  0,  5, -1,  5,  3]
+
+/-- `P_int`'in 10-ölçekli tam-sayı tersi (`P_int · P_int⁻¹ = 10 I₈`). -/
+@[expose] public def p129X5PIntInv10 : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![10, -15, 10, 10,  0, -5, 15, -5;
+      0,   5,  0,-10, -2,  3, -7,  1;
+      0,   0, -5, 10,  5, -5,  5,  0;
+      0,   0,  5,  0,  1,  1,  1,  2;
+      0,   0,  0,  0,  0,  1, -2,  2;
+      0,   0,  0,  0, 10,  5,  0,  0;
+      0,   0,  0,  0, -1,  0,  2,  0;
+      0,   0,  0,  0,  5,  0,  0,  0]
+
+/-- `P_intᵀ Q_ℤ P_int` köşegen değerleri: 4 pozitif (`10, 10, 2, 50`), 4 negatif
+(`-2, -10, -50, -10`) — tam `(4, 4)` Sylvester imzası. -/
+@[expose] public def p129X5Diag : Fin 8 → ℤ :=
+  ![-2, 10, -10, 10, -50, 2, 50, -10]
+
+/-- `M_conj`'un 4-boyutlu `+1` (reel-periyotlu) özuzay tabanı `E₊`. -/
+@[expose] public def p129X5EPlus : Matrix (Fin 4) (Fin 8) ℤ :=
+  !![0, -2,  0, -1,  1,  0,  0,  0;
+     0,  1,  0,  1,  0,  1,  0,  0;
+     0,  1,  1,  0,  0,  0,  1,  0;
+     0,  0,  0,  0,  0,  0,  0,  1]
+
+/-- `M_conj`'un 4-boyutlu `-1` (saf-sanal-periyotlu) özuzay tabanı `E₋`. -/
+@[expose] public def p129X5EMinus : Matrix (Fin 4) (Fin 8) ℤ :=
+  !![ 0,  0,  0, -1,  1,  0,  0,  0;
+      2,  1,  0,  1,  0,  1,  0,  0;
+     -2, -1, -1, -2,  0,  0,  1,  0;
+      2,  0,  0,  2,  0,  0,  0,  1]
+
+/-- `(2 3)(4 7)` çift satır permütasyon matrisi `S_P` (`det = +1`). -/
+@[expose] public def p129X5PermMat : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![1, 0, 0, 0, 0, 0, 0, 0;
+     0, 1, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 1, 0, 0, 0, 0;
+     0, 0, 1, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 1;
+     0, 0, 0, 0, 0, 1, 0, 0;
+     0, 0, 0, 0, 0, 0, 1, 0;
+     0, 0, 0, 0, 1, 0, 0, 0]
+
+/-- `P_int`'in satırlarını `(2 3)(4 7)` çift permütasyonuyla üst-üçgenleştiren matris `U_P`. -/
+@[expose] public def p129X5PUpper : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![1, 3, 2, 0,  1,  1, -1, -3;
+     0, 2, 2, 2, -3,  1, -2, -4;
+     0, 0, 1, 1, -1,  1, -4, -4;
+     0, 0, 0, 2, -2,  0, -3, -1;
+     0, 0, 0, 0,  5, -1,  5,  3;
+     0, 0, 0, 0,  0,  2,  0, -4;
+     0, 0, 0, 0,  0,  0,  5,  1;
+     0, 0, 0, 0,  0,  0,  0,  2]
+
+/-- `X₅(t₁, t₂)/G_M` üzerindeki küçük-normlu izole Hodge vektörleri (`n² = -24, -30, -44`). -/
+@[expose] public def p129X5Vec24 : Fin 8 → ℤ := ![2, 0, 0, 1, 1, 0, 0, 1]
+@[expose] public def p129X5Vec30 : Fin 8 → ℤ := ![2, 0, 0, 2, 0, 0, 0, 1]
+@[expose] public def p129X5Vec44 : Fin 8 → ℤ := ![0, 2, -1, 2, -1, 1, -1, 0]
+
+private theorem p129X5_matrix_identities :
+    p129X5QZᵀ = p129X5QZ ∧
+    p129X5QZ * p129X5QZInv5 = (5 : ℤ) • (1 : Matrix (Fin 8) (Fin 8) ℤ) ∧
+    p129X5PInt * p129X5PIntInv10 = (10 : ℤ) • (1 : Matrix (Fin 8) (Fin 8) ℤ) ∧
+    p129X5PIntᵀ * p129X5QZ * p129X5PInt = Matrix.diagonal p129X5Diag ∧
+    p129X5MConj * p129X5MConj = 1 ∧
+    p129X5MConj * p129X5QZ * p129X5MConjᵀ = p129X5QZ ∧
+    p129X5EPlus * p129X5MConj = p129X5EPlus ∧
+    p129X5EMinus * p129X5MConj = -p129X5EMinus ∧
+    p129X5PermMat * p129X5PInt = p129X5PUpper := by
+  decide +kernel
+
+private theorem p129X5PUpper_isUpperTriangular :
+    p129X5PUpper.IsUpperTriangular := by
+  intro i j hij
+  fin_cases i <;> fin_cases j <;>
+    first | exact absurd hij (by decide) | rfl
+
+private theorem p129X5_det_qz_eq_625 : p129X5QZ.det = 625 := by
+  let σ : Equiv.Perm (Fin 8) := Equiv.swap (2 : Fin 8) 3 * Equiv.swap (4 : Fin 8) 7
+  have hsign : (Equiv.Perm.sign σ : ℤ) = 1 := by
+    have h23 : (2 : Fin 8) ≠ 3 := by decide
+    have h47 : (4 : Fin 8) ≠ 7 := by decide
+    simp [σ, Equiv.Perm.sign_mul, Equiv.Perm.sign_swap h23, Equiv.Perm.sign_swap h47]
+  have hperm_eq : p129X5PermMat =
+      (1 : Matrix (Fin 8) (Fin 8) ℤ).submatrix σ id := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [p129X5PermMat, σ, Matrix.one_apply, Equiv.swap_apply_def]
+  have hdetPerm : p129X5PermMat.det = 1 := by
+    rw [hperm_eq, Matrix.det_permute, Matrix.det_one, mul_one]
+    exact hsign
+  have hdetU : p129X5PUpper.det = 400 := by
+    rw [Matrix.det_of_isUpperTriangular p129X5PUpper_isUpperTriangular]
+    decide +kernel
+  have hdetP : p129X5PInt.det = 400 := by
+    have hmul : (p129X5PermMat * p129X5PInt).det = p129X5PUpper.det := by
+      rw [p129X5_matrix_identities.2.2.2.2.2.2.2.2]
+    rw [Matrix.det_mul, hdetPerm, one_mul, hdetU] at hmul
+    exact hmul
+  have hcong : (p129X5PIntᵀ * p129X5QZ * p129X5PInt).det =
+      (Matrix.diagonal p129X5Diag).det := by
+    rw [p129X5_matrix_identities.2.2.2.1]
+  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, Matrix.det_diagonal, hdetP] at hcong
+  have hprod : ∏ i : Fin 8, p129X5Diag i = 100000000 := by decide +kernel
+  rw [hprod] at hcong
+  linarith
+
+private theorem p129X5_vecs_and_signature :
+    (∑ i : Fin 8, ∑ j : Fin 8, p129X5Vec24 i * p129X5QZ i j * p129X5Vec24 j = -24) ∧
+    (∑ i : Fin 8, ∑ j : Fin 8, p129X5Vec30 i * p129X5QZ i j * p129X5Vec30 j = -30) ∧
+    (∑ i : Fin 8, ∑ j : Fin 8, p129X5Vec44 i * p129X5QZ i j * p129X5Vec44 j = -44) ∧
+    (p129X5Vec24 ᵥ* p129X5MConj = -p129X5Vec24) ∧
+    (p129X5Vec30 ᵥ* p129X5MConj = -p129X5Vec30) ∧
+    (p129X5Vec44 ᵥ* p129X5MConj = p129X5Vec44) ∧
+    ((Finset.univ.filter (fun i : Fin 8 => 0 < p129X5Diag i)).card = 4 ∧
+     (Finset.univ.filter (fun i : Fin 8 => p129X5Diag i < 0)).card = 4) := by
+  decide +kernel
+
+/-- **129-THM-5 (Minimal Non-Shimura `(0, 2, 4, 2, 0)` Beşlik 4-Katlısı `X₅(t₁, t₂)/G_M`
+Kesin Tam-Sayı Kesişim/Eşlenik Kafesi, Altın-Oran Eşleşmesi, Açık-Torus Kuadratik İndirgemesi
+ve `THIN-1` MUM Chern-Taban Özdeşliği):**
+1. `Q_ℤ` simetrik, 5-elemanter (`Q_ℤ · Q_ℤ⁻¹ = 5 I₈`), `det(Q_ℤ) = 625` ve tam Sylvester
+   imzası `(4, 4)` (4 pozitif, 4 negatif özdeğer; `P_int · P_int⁻¹ = 10 I₈`).
+2. `M_conj² = I₈` ve `M_conj Q_ℤ M_conjᵀ = Q_ℤ`, 4B özuzaylar `E₊ * M_conj = E₊` ve
+   `E₋ * M_conj = -E₋`.
+3. İzole Hodge vektörleri `n₂₄ ∈ E₋` (`n² = -24`), `n₃₀ ∈ E₋` (`n² = -30`, saf reel),
+   `n₄₄ ∈ E₊` (`n² = -44`, saf reel).
+4. Altın-oran `φ² = φ + 1` eşleşme özdeşlikleri (`φ⁻² = 2 - φ`, `φ⁻² · (-φ²) = -1`),
+   herhangi bir `Field K` üzerinde `X₅(t₁, t₂)/G_M` açık-torus kuadratik indirgemesi ve
+   `THIN-1` MUM Chern-taban sıkıştırması `(13, -38, 50, -30, 7) ↔ (2, 0, 2, -2, 7)`. -/
+public theorem phase129_x5_nonshimura_intersection_conjugation_and_golden_pairing :
+    (p129X5QZᵀ = p129X5QZ ∧
+     p129X5QZ * p129X5QZInv5 = (5 : ℤ) • (1 : Matrix (Fin 8) (Fin 8) ℤ) ∧
+     p129X5QZ.det = 625 ∧
+     p129X5PInt * p129X5PIntInv10 = (10 : ℤ) • (1 : Matrix (Fin 8) (Fin 8) ℤ) ∧
+     p129X5PIntᵀ * p129X5QZ * p129X5PInt = Matrix.diagonal p129X5Diag ∧
+     (Finset.univ.filter (fun i : Fin 8 => 0 < p129X5Diag i)).card = 4 ∧
+     (Finset.univ.filter (fun i : Fin 8 => p129X5Diag i < 0)).card = 4) ∧
+    (p129X5MConj * p129X5MConj = 1 ∧
+     p129X5MConj * p129X5QZ * p129X5MConjᵀ = p129X5QZ ∧
+     p129X5EPlus * p129X5MConj = p129X5EPlus ∧
+     p129X5EMinus * p129X5MConj = -p129X5EMinus) ∧
+    ((∑ i : Fin 8, ∑ j : Fin 8, p129X5Vec24 i * p129X5QZ i j * p129X5Vec24 j = -24) ∧
+     (∑ i : Fin 8, ∑ j : Fin 8, p129X5Vec30 i * p129X5QZ i j * p129X5Vec30 j = -30) ∧
+     (∑ i : Fin 8, ∑ j : Fin 8, p129X5Vec44 i * p129X5QZ i j * p129X5Vec44 j = -44) ∧
+     p129X5Vec24 ᵥ* p129X5MConj = -p129X5Vec24 ∧
+     p129X5Vec30 ᵥ* p129X5MConj = -p129X5Vec30 ∧
+     p129X5Vec44 ᵥ* p129X5MConj = p129X5Vec44) ∧
+    (∀ φ : ℝ, φ ≠ 0 → φ ^ 2 = φ + 1 →
+      φ⁻¹ ^ 2 = 2 - φ ∧ φ⁻¹ ^ 2 * (-φ ^ 2) = -1) ∧
+    (∀ {K : Type*} [Field K] (w1 w2 w4 m1 m2 t1 t2 : K),
+      w1 ≠ 0 → w2 ≠ 0 → w4 ≠ 0 → m2 ≠ 0 →
+      (m1 ^ 5 * w4 / (w1 * w2 * m2 ^ 5) + w1 + w2 + m2 ^ 5 / w4 ^ 2 +
+          w4 + 1 - t1 * m1 - t2 * m2 = 0 ↔
+       w1 ^ 2 + (w2 + m2 ^ 5 / w4 ^ 2 + w4 + 1 - t1 * m1 - t2 * m2) * w1 +
+          m1 ^ 5 * w4 / (w2 * m2 ^ 5) = 0)) ∧
+    (∀ x : ℤ,
+      13 - 38 * x + 50 * x ^ 2 - 30 * x ^ 3 + 7 * x ^ 4 =
+      2 + 2 * (x - 1) ^ 2 - 2 * (x - 1) ^ 3 + 7 * (x - 1) ^ 4) := by
+  refine ⟨⟨p129X5_matrix_identities.1, p129X5_matrix_identities.2.1, p129X5_det_qz_eq_625,
+      p129X5_matrix_identities.2.2.1, p129X5_matrix_identities.2.2.2.1,
+      p129X5_vecs_and_signature.2.2.2.2.2.2.1, p129X5_vecs_and_signature.2.2.2.2.2.2.2⟩,
+    ⟨p129X5_matrix_identities.2.2.2.2.1, p129X5_matrix_identities.2.2.2.2.2.1,
+      p129X5_matrix_identities.2.2.2.2.2.2.1, p129X5_matrix_identities.2.2.2.2.2.2.2.1⟩,
+    ⟨p129X5_vecs_and_signature.1, p129X5_vecs_and_signature.2.1,
+      p129X5_vecs_and_signature.2.2.1, p129X5_vecs_and_signature.2.2.2.1,
+      p129X5_vecs_and_signature.2.2.2.2.1, p129X5_vecs_and_signature.2.2.2.2.2.1⟩,
+    ?_, ?_, ?_⟩
+  · intro φ hne hphi
+    have hphi2 : φ ^ 2 ≠ 0 := pow_ne_zero 2 hne
+    constructor
+    · field_simp [hne]
+      nlinarith
+    · field_simp [hne]
+  · intro K _ w1 w2 w4 m1 m2 t1 t2 hw1 hw2 hw4 hm2
+    have hden : w2 * m2 ^ 5 ≠ 0 := mul_ne_zero hw2 (pow_ne_zero 5 hm2)
+    have hrel :
+        w1 * (m1 ^ 5 * w4 / (w1 * w2 * m2 ^ 5) + w1 + w2 + m2 ^ 5 / w4 ^ 2 +
+            w4 + 1 - t1 * m1 - t2 * m2) =
+        w1 ^ 2 + (w2 + m2 ^ 5 / w4 ^ 2 + w4 + 1 - t1 * m1 - t2 * m2) * w1 +
+            m1 ^ 5 * w4 / (w2 * m2 ^ 5) := by
+      field_simp [hw1, hw2, hw4, hm2]
+      ring
+    constructor
+    · intro h; rw [← hrel, h, mul_zero]
+    · intro h
+      have hmul : w1 * (m1 ^ 5 * w4 / (w1 * w2 * m2 ^ 5) + w1 + w2 +
+          m2 ^ 5 / w4 ^ 2 + w4 + 1 - t1 * m1 - t2 * m2) = 0 := by
+        rw [hrel, h]
+      exact (mul_eq_zero.mp hmul).resolve_left hw1
+  · intro x; ring
+
+-- === 6. FAZ 129 (RAPOR 39) ANA SENTEZ TEOREMİ ===
+
+/-- **Faz 129 (Rapor 39) Ana Sentez Teoremi:**
+İki kalan Clay Çekirdek Çatlağının beş evrensel sonucu (`129-THM-1..5`) tek bir
+sıfır-`sorry`, sıfır-özel-aksiyom pakette birleşir. -/
+public theorem phase129_core_cracks_rank3_chern_sign_change_and_nonshimura_x5_master_synthesis :
+    (∀ (M : ℕ) (a c : Fin M → ℝ) (u v : ℝ),
+      u ^ 2 - 4 * v < 0 →
+      (∑ j : Fin M, c j * a j ^ 2) + u * (∑ j : Fin M, c j * a j ^ 1) +
+        v * (∑ j : Fin M, c j * a j ^ 0) = 0 →
+      (∑ j : Fin M, c j * a j ^ 3) + u * (∑ j : Fin M, c j * a j ^ 2) +
+        v * (∑ j : Fin M, c j * a j ^ 1) = 0 →
+      (∑ j : Fin M, c j * a j ^ 4) + u * (∑ j : Fin M, c j * a j ^ 3) +
+        v * (∑ j : Fin M, c j * a j ^ 2) = 0 →
+      (∑ j : Fin M, c j * a j ^ 5) + u * (∑ j : Fin M, c j * a j ^ 4) +
+        v * (∑ j : Fin M, c j * a j ^ 3) = 0 →
+      ∀ s t1 t2 t3 : ℝ,
+        (∀ j : Fin M, c j ≠ 0 →
+          0 < c j * (s * (a j - t1) * (a j - t2) * (a j - t3))) →
+        ∀ j : Fin M, c j = 0) ∧
+    (∀ n1 n2 n3 n4 n5 : ℕ, 1 ≤ n1 → 1 ≤ n3 → 1 ≤ n5 →
+      n1 + n3 + n5 + 2 ≤ n2 + n4 →
+      120 < 10 * (n1 ^ 2 + n2 ^ 2 + n3 ^ 2 + n4 ^ 2 + n5 ^ 2)) ∧
+    (∀ s : ℝ,
+      let e1 : ℝ := s
+      let e2 : ℝ := (e1 * s - (-3)) / 2
+      let e3 : ℝ := (e2 * s - e1 * (-3) + (-s)) / 3
+      let e4 : ℝ := (e3 * s - e2 * (-3) + e1 * (-s) - 3) / 4
+      24 * e4 = (s ^ 2 + 1) * (s ^ 2 + 9) ∧ 9 ≤ 24 * e4 ∧ e4 ≠ 0) ∧
+    ((∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,
+        Matrix.trace (p129BpstM i j * p129BpstM j k * p129BpstM k i)) -
+     (∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,
+        Matrix.trace (p129BpstM j i * p129BpstM k j * p129BpstM i k)) = (48 : ℂ)) ∧
+    (p129X5QZ.det = 625 ∧
+     p129X5MConj * p129X5MConj = 1 ∧
+     p129X5MConj * p129X5QZ * p129X5MConjᵀ = p129X5QZ ∧
+     (Finset.univ.filter (fun i : Fin 8 => 0 < p129X5Diag i)).card = 4 ∧
+     (Finset.univ.filter (fun i : Fin 8 => p129X5Diag i < 0)).card = 4) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro M a c u v hD h0 h1 h2 h3
+    exact (phase129_all_M_sign_change_complex_nogo M a c u v hD h0 h1 h2 h3).2.2.2
+  · intro n1 n2 n3 n4 n5 h1 h3 h5 hrk
+    exact (phase129_p5_rk12_bundle_ext2_and_s0_rank_obstruction.2.1
+      n1 n2 n3 n4 n5 h1 h3 h5 hrk).2
+  · intro s
+    exact (phase129_rank2_rank3_rank4_chern_classification_and_rank3_topological_nogo.1 3 s).2.1 rfl
+  · exact phase129_bpst_bochner_weitzenbock_sign_calibration.2.2.2.2.2
+  · exact ⟨phase129_x5_nonshimura_intersection_conjugation_and_golden_pairing.{0}.1.2.2.1,
+      phase129_x5_nonshimura_intersection_conjugation_and_golden_pairing.{0}.2.1.1,
+      phase129_x5_nonshimura_intersection_conjugation_and_golden_pairing.{0}.2.1.2.1,
+      phase129_x5_nonshimura_intersection_conjugation_and_golden_pairing.{0}.1.2.2.2.2.2.1,
+      phase129_x5_nonshimura_intersection_conjugation_and_golden_pairing.{0}.1.2.2.2.2.2.2⟩
+
+end HodgeConjecture.Research

@@ -270,3 +270,96 @@ public import HodgeConjecture.Research.NonSplitWeilSixfoldsAndCyclotomicCY4Closu
 
 -- 34. Faz 73-C (Rapor 14) — Bükümlü 5+5 BDPP, ∀ d ≤ 64 Tüm Boyutlar & 13 Bileşik Derece (d ≤ 102)
 public import HodgeConjecture.Research.FermatTwistedFivePlusFiveAllDimsClosure
+
+-- 35. Faz 73-B (Rapor 15) — 11-Cisim Sıfır-Demet Weil 6-Katlısı (D∈{1..21}) & Evrensel e = 4 TSR
+public import HodgeConjecture.Research.WeilSixfoldElevenFieldsAndTwistedScalarRestrictionClosure
+
+-- 36. Faz 73-A (Rapor 16) — Çarpım CY4 Galois-F¹-Doygunluk, X₆ Aut≤270, BKU & Horrocks–Mumford
+public import HodgeConjecture.Research.ProductCY4F1SaturationAndSexticNoetherLefschetzClosure
+
+-- 37. Faz 78-W (Rapor 17) — 15-Cisim Sıfır-Demet Weil 6-Katlısı (D∈{19,13,39,35}) & Tensör TSR
+public import HodgeConjecture.Research.WeilSixfoldFifteenFieldsAndTensorTSRClosure
+
+-- 38. Faz 79-C / 80 (Rapor 18) — Non-CM CY4 X_{3,4}(-16, 3) (D=3) Açık 2-Döngü & İnhomojen PF
+public import HodgeConjecture.Research.X34D3NonCMCY4ExplicitTwoCycleAndInhomogeneousPFClosure
+
+-- 39. Faz 80-R / 81 (Rapor 19) — Non-CM CY4 X_{3,4}(-16, 1) (D=43) Kübik e₃=0 2-Döngü & Coboundary
+public import HodgeConjecture.Research.X34D43NonCMCY4CubicSectionTwoCycleAndCoboundaryClosure
+
+-- 40. Faz 88–93 (Rapor 20) — Evrensel Bölüm-2 de Rham Kuadratik Engeli Φ₁ & Kalıntı-Transfer
+public import HodgeConjecture.Research.UniversalDeRhamQuadraticObstructionAndResidueTransferClosure
+
+-- 41. Faz 94 (Rapor 21) — Non-CM CY4 X_{2,2,2,3}(-1/64) (D=7) 3. Açık 2-Döngü & Coboundary
+public import HodgeConjecture.Research.X2223D7NonCMCY4ExplicitTwoCycleAndCoboundaryClosure
+
+-- 42. Faz 94 (Rapor 22) — İlk h_K = 3 Weil 4/6-Katlıları (D=23,31) & D=2 3. Bölünmemiş 4D
+public import HodgeConjecture.Research.WeilFourAndSixfoldOddClassNumberH3AndNonSplitD2Closure
+
+-- 43. Faz 95–98 (Rapor 23) — Piola, Λ³+pgl_n, ODP-Dışı Yayılım, Parite & Eulerian
+public import HodgeConjecture.Research.UniversalPiolaGaugeIdealPropagationParityAndEulerianClosure
+
+-- 44. Faz 98–99 (Rapor 24) — Türevlenmiş Cramer, CI Liaison, K3 2·m_RR & K3×K3 12B+9
+public import HodgeConjecture.Research.UniversalDifferentiatedCramerCubicConiveauLiaisonAndK3BoundClosure
+
+-- 45. Faz 99-CoreB (Rapor 25) — Kuadrik GIT, Plücker SP^{2,2}, K3×K3 25/56 & X₆^Fer 1001⊕750
+public import HodgeConjecture.Research.QuadricGITStabilityPluckerConeAndFermatSexticSplitClosure
+
+-- 46. Faz 100 (Rapor 26) — Galois-Norm İnişi, CY4 Şişirme, Yüzey Ağı, Q₄ Hasse & MUM
+public import HodgeConjecture.Research.UniversalGaloisTwistBlowupSurfaceNetAndMumClosure
+
+-- 47. Faz 101 (Rapor 27) — 4×4 Kübik MF, DT₄ Parite, RM K3×K3 SL₂, Dwork O(G,ℤ) & O(2k+1)
+public import HodgeConjecture.Research.UniversalDT4MatrixFactorizationRMK3AndDworkMirrorMonodromyClosure
+
+-- 48. Faz 102 (Rapor 28) — Ana Yarı-Düzenlilik Eşitliği, Onarılmış RM K3×K3 & X₆ Rank-4
+public import HodgeConjecture.Research.UniversalSemiregularityEqualityRMK3RepairedWindowsAndRank4SteinerClosure
+
+-- 49. Faz 104–105 (Rapor 29) — Dihedral 5B RM K3, 4B Kübik K3 & İlk Düzgün CY4 RM Aileleri
+public import HodgeConjecture.Research.DihedralNonDivisibleRMK3AndSmoothCY4Closure
+
+-- 50. Faz 108–109 (Rapor 30) — Maksimal 8B (ρ=2) ℚ(√5) RM K3, 5B Düzgün Kuartik ℚ(√2) & Clay S×S
+public import HodgeConjecture.Research.MaximalEightDimRMK3AndSmoothQuarticClosure
+
+-- 51. Faz 114 (Rapor 31) — İlk Bölünmemiş Weil 8-Katlıları (5 Cisim, 63/63) & 4 Düzgün X₅/X₆/X₇ RM
+public import HodgeConjecture.Research.FirstNonSplitWeilEightfoldsAndSmoothHypersurfaceRMClosure
+
+-- 52. Faz 121 (Rapor 32) — Markman n = 4 Secant/HYM/Bridgeland & Bölünmeyen n = 3 Brauer
+public import HodgeConjecture.Research.MarkmanSecantEightfoldAndNonSplitBrauerObstructionClosure
+
+-- 53. Faz 122–123 (Rapor 33) — Cartan Reel-Rank, Q-Spinör, n = 5 Liaison & Deligne CY4
+public import HodgeConjecture.Research.MarkmanRealRankQSpinorN5WallAndDeligneCY4Closure
+
+-- 54. Faz 124 (Rapor 34) — su(2) Eğrilik Duvarı (n ≥ 5), Kanonik D < 0 Sec₂ & K_{2,2,2} CY4
+public import HodgeConjecture.Research.Rank2SU2CurvatureWallN5CanonicalSecantAndUnifiedK222CY4Closure
+
+-- 55. Faz 125 (Rapor 35) — n = 5 Torelli Koni Engeli, HPD 10×10 & K_{2,2,2} / THIN-1 CY4
+public import HodgeConjecture.Research.TorelliWallN5ConeObstructionAndHPDK222CY4TwoCycleClosure
+
+-- 56. Faz 126 (Rapor 36) — X_{2,2,2,2,2}(-1/4) (D = 5) Açık 2-Döngü S_+ & THIN-1 Dektik ℙ⁴
+public import HodgeConjecture.Research.X22222D5NonCMCY4ExplicitTwoCycleAndThin1DecticClosure
+
+-- 57. Faz 127 (Rapor 37) — THIN-1 Richelot (2,2)-İzojeni, Köksüz Shioda–Inose & Schubert Engeli
+public import HodgeConjecture.Research.Thin1RichelotIsogenyInoseK3AndSchubertWallClosure
+
+-- 58. Faz 128 (Rapor 38) — Çekirdek Saldırı 1–3: Clifford Bochner Çöküşü (n≥4), RM T⁴ & CY4 (3,2)
+public import HodgeConjecture.Research.Phase128CoreAttacksBochnerCliffordAndCalibrationClosure
+
+-- 59. Faz 129 (Rapor 39) — Kalan 2 Çatlak: Tüm-M İşaret, Rank-3 No-Go, BPST & Non-Shimura X₅
+public import HodgeConjecture.Research.Phase129CoreCracksRank3ChernSignChangeAndNonShimuraX5Closure
+
+-- 60. Faz 130 (Rapor 40) — Clifford-Dışı Bochner, BPST Kaçışı, Projektif Monad & Non-Shimura
+public import HodgeConjecture.Research.Phase130NonCliffordBochnerProjectiveMonadAndGlobalNonShimuraClosure
+
+-- 61. Faz 131 (Rapor 41) — 1. Kapı: FM `6 ∣ r_F`, Kübik Weitzenböck `W`, Simpleks Katılığı & `ℙ⁵`
+public import HodgeConjecture.Research.Phase131MarkmanHKRCubicWeitzenbockThetaDivisorAndSimplexRigidity
+
+-- 62. Faz 132 (Rapor 42) — Stokes–HKR, `A₅` DAG, `Sym³(C̃₆)`, Weil 4 & Rank-7 `X₄/G`
+public import HodgeConjecture.Research.Phase132GlobalStokesHKRA5DAGRigidityPrymSym3NonSplitWeil4AndRank7NonShimura
+
+-- 63. Faz 133 (Rapor 43) — Çift-Yönlü `Ext¹`, Kähler–Bianchi, `B₁(n)`, `δ=3` Weil & `X_{3,3}`
+public import HodgeConjecture.Research.Phase133BidirectionalExt1KahlerBianchiHRClosedBoxKuranishiDelta3WeilAndCICY4
+
+-- 64. Faz 134 (Rapor 44) — `A₄` 3-Eşleşmeli `J₂` Kuartik-Sıfır, `Q(V)` & Weil-6
+public import HodgeConjecture.Research.Phase134MiracleA4QuarticZeroClosedCartesianDelta3AndNonSplitWeilSixfold
+
+-- 65. Faz 135 (Rapor 45) — `Q(V₁₆)`/`U=112`, Reel Plücker, Tüm-Rank Budama & `A₄` FM Yüzeyleri
+public import HodgeConjecture.Research.Phase135Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface

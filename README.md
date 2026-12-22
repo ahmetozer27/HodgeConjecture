@@ -340,7 +340,7 @@ git -C .lake/packages/mathlib status --short
 The formalization architecture, zero-free-field design, verification methodology, technical reports,
 and ongoing development of **HodgeConjecture** are authored and directed by:
 
-- **Ahmet Özer** — Computer & Software Engineer
+- **Ahmet Özer** — "Idiot, pauper, loner, misanthrope."
 
 ### Citation
 
