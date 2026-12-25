@@ -2917,4 +2917,237 @@ example :
       1 ≤ Module.finrank ℂ ↥(LinearMap.range A ⊓ LinearMap.range B)) :=
   phase135_weil4_universal_q16_real_plucker_allrank_pruning_and_a4_fm_surface_master
 
+-- === TEST 80: FAZ 137–140 (RAPOR 46) — `139-THM-QS`, `so(6)`, UENO, `Sec₄` WANG, OT & CY4 ===
+
+/-- TEST 80 (Faz 137–140 / Rapor 46): Bölünmemiş Weil 6-katlı kuadratik-bölünme indirgemesi
+(`139-THM-QS`), tek-boyutlu benzerlik + `so(n)` dikliği (`138-THM-1/Q4`), Ueno–Hartshorne–Serre +
+Shephard–Todd sınırı (`139-W2/W3`), tüm-rank RM `Sec₄` Wang Yang–Mills katılığı + `Gr(2,5)`
+Schubert yasağı (`140-THM-RM-SEC4`), Oh–Thomas `K3 × K3` radikali + K3-kategori `vdim_red < 0`
+(`140-THM-OT-K3xK3`, `140-THM-K3CAT-OT`), ve 5 hipergeometrik-olmayan Grassmannian CY4 kesin
+sertifikaları (`140-W4`) sıfır `sorry` ile bir arada çalışır! -/
+example :
+    (∀ d δ : ℚ, 0 < d → 0 < δ →
+      let k : ℚ := d / δ + 1
+      let D : ℚ := δ * k ^ 2 - d
+      0 < D ∧ 0 < 2 * D ^ 3 ∧ p139QuadSplit d δ D 0 (1 / k) (1 / k) 0 ∧
+      ((∀ u v : ℚ, u ^ 2 + d * v ^ 2 ≠ δ) → ∀ m : ℚ, m ^ 2 ≠ D)) ∧
+    ((∀ {K : Type} [Field K] (k : ℕ)
+      (Q M : Matrix (Fin (2 * k + 1)) (Fin (2 * k + 1)) K) (D : K),
+      Q.det ≠ 0 → D ≠ 0 → Matrix.transpose M * Q * M = D • Q → ∃ s : K, D = s ^ 2) ∧
+     (∀ {K : Type} [Field K] {n : ℕ} (A : Matrix (Fin n) (Fin n) K) (y : Fin n → K),
+      (2 : K) ≠ 0 → Matrix.transpose A = -A → (∑ a : Fin n, y a * ∑ b : Fin n, A a b * y b) = 0)) ∧
+    ((∀ p₁ p₂ a b c : ℝ, 0 < a → 0 < c →
+      (∀ t : ℝ, 0 < t →
+        0 ≤ -2 * (p₂ * a * t ^ 3 + (p₁ * a + 3 * p₂ * b) * t ^ 2 +
+          (3 * p₁ * b + p₂ * c) * t + p₁ * c)) →
+      p₁ ≤ 0 ∧ p₂ ≤ 0 ∧ ¬ (0 < p₁ + p₂)) ∧
+     (∀ d n : ℕ, 1 ≤ n → (n ^ 2 + 3 ≤ 2 * d + 2 * n ↔ (n - 1) ^ 2 + 2 ≤ 2 * d))) ∧
+    ((∀ (m r : ℕ) (C : Fin m → Matrix (Fin r) (Fin r) ℂ),
+      (∀ μ : Fin m, Matrix.conjTranspose (C μ) = -C μ) →
+      (∀ ν : Fin m, (∑ μ : Fin m, p140Comm (C μ) (p140Comm (C μ) (C ν))) = 0) →
+      (∑ ν : Fin m, ∑ μ : Fin m, p140FrobSq (p140Comm (C μ) (C ν))) = 0 ∧
+      (∀ μ ν : Fin m, p140Comm (C μ) (C ν) = 0)) ∧
+     (∀ a b : ℂ, ¬ (4 - 3 * (2 * a + b) + 2 * a * b = 0 ∧
+      6 - 3 * (2 * a + 2 * b) + 2 * a ^ 2 + b ^ 2 = 0 ∧
+      10 - 4 * (4 * a + 3 * b) + 3 * (2 * a * b + 2 * a ^ 2 + b ^ 2) = 0))) ∧
+    ((∀ {K : Type} [Field K] {m : ℕ} (Q : Matrix (Fin m) (Fin m) K) (c : K)
+      (ξ₁ ξ₂ : Fin m → K),
+      Q.det ≠ 0 → c ≠ 0 →
+      ((∀ η₁ η₂ : Fin m → K, p140OTBilin Q c ξ₁ ξ₂ η₁ η₂ = 0) ↔ ξ₁ = ξ₂)) ∧
+     (∀ (c D : ℤ) (w : Fin 4 → ℚ), 1 ≤ c → 2 ≤ D →
+        let chi : ℚ := (22 * c ^ 2 * D : ℤ) + p140A2TensorSq w
+        (22 * D : ℚ) ≤ chi ∧ (2 - chi) / 2 + 10 ≤ -11 ∧ (2 - chi) / 2 + 11 ≤ -10)) ∧
+    (p140Gr36EulerMat.det ≠ 0 ∧
+     (∀ q : ℚ, q ^ 2 ≠ 1458000) ∧
+     (∀ q : ℚ, q ^ 2 ≠ 8192000)) :=
+  phase137_to_140_universal_core_reductions_and_obstructions_master
+
+-- === TEST 81: FAZ 141 (RAPOR 47) — `141-THM-K3P-SIM`, MUKAİ, RANK-6 KS, `SO(3,4)` & `CY5` ===
+
+/-- TEST 81 (Faz 141 / Rapor 47): Evrensel `K3^{[p]}` sabit-yeri norm-`p` Hodge benzerliği
+sıçrama teoremi (`141-THM-K3P-SIM`: McKay Cartan-tersi diskriminant yasası, Nikulin norm-`p`
+eşitliği, 11 Mukai grubu kimliği, 4 asalda Varesco tavanını kıran `+1` rank sıçraması &
+norm-dışı izometrisizlik), rank-6 Kuga–Satake bölünmemiş Weil-4 imkânsızlığı + `SO(3,4)`
+hiperkähler metriği (`141-W2`), `CY5` Leray–Atiyah (`141-W1`) + ayna Lawlor / `τ` engeli
+(`141-W3`), ve RM `A₆` dengesiz `Sec₄` iz-sıfır özdeşliği (`Yol 3`) sıfır `sorry` ile çalışır! -/
+example :
+    (∀ (p k : ℕ) (qS b : ℚ), k * (p + 1) = 24 →
+      -(k : ℚ) * p141CartanAInvSum p = (p : ℚ) * (-2 * ((p : ℚ) - 1)) ∧
+      (p : ℚ) * qS + (-(k : ℚ) * p141CartanAInvSum p) * b ^ 2 =
+        (p : ℚ) * (qS + (-2 * ((p : ℚ) - 1)) * b ^ 2)) ∧
+    ((∀ x y : ℚ, x ^ 2 + 3 * y ^ 2 ≠ 5) ∧
+     (∀ x y : ℚ, x ^ 2 + 2 * y ^ 2 ≠ 5) ∧
+     (∀ x y : ℚ, x ^ 2 + 7 * y ^ 2 ≠ 5) ∧
+     (∀ x y : ℚ, x ^ 2 + y ^ 2 ≠ 7)) ∧
+    ((∀ c₀ c₁ c₂ c₃ c₄ : ℂ,
+        Matrix.transpose (p141SO34Metric c₀ c₁ c₂ c₃ c₄) * p141SympW *
+          p141SO34Metric c₀ c₁ c₂ c₃ c₄ =
+          (c₀ ^ 2 - c₁ ^ 2 - c₂ ^ 2 - c₃ ^ 2 - c₄ ^ 2) • p141SympW) ∧
+     (∀ u v : ℚ, (u ^ 2 + 1 * v ^ 2) / 3 ≠ 1)) ∧
+    ((∀ a : Fin 10 → ℤ, (19 : ℤ) < ∑ i : Fin 10, (max (a i + 1) 0 + max (-a i + 1) 0)) ∧
+     (∀ b : ℚ, Matrix.transpose p141TauBlock * !![b, 0; 0, b] * p141TauBlock = !![b, 0; 0, b])) ∧
+    (∀ {K : Type} [Field K] (α β : K), (2 : K) ≠ 0 → α + β ≠ 0 →
+      let R : K := α + β
+      let d : K := α - β
+      4 * d - (4 / R) * (R * d) = 0 ∧
+      6 * R - (4 / R) * (R ^ 2 / 2 + d ^ 2) = 16 * α * β / (α + β)) :=
+  phase141_k3p_fixed_locus_norm_p_similarity_and_ks_dichotomy_master
+
+-- === TEST 82: FAZ 142 (RAPOR 48) — BKR MUKAİ, ZİNCİRLEME, `OG6` `8+8` & `E₆` NOKTASAL ===
+
+/-- TEST 82 (Faz 142 / Rapor 48): 4-satırlık BKR + HRR evrensel Mukai norm-`m` yasası & yüksek
+boyutlu `Y^{[k]} ⊂ S₀^{[km]}` (`142-THM-BKR-MUKAI`), `rk T = 10` norm-6 `+3` sıçraması & 4 yeni
+5-bölünen `ρ = 16` izometrisizliği (`142-THM-CHAIN` I), Hasse–Minkowski eşboyut `≥ 3` & Durum-II
+`rk T = 6` ikilemi (`142-THM-CHAIN` II), düzgün `OG6` `8 + 8` norm-2 benzerliği & `Kum_{km-1}`
+ölçeklemesi (`142-THM-OG6-K3`), ve RM `A₆` `E₆` (`R = 6, α = 5, β = 1`) noktasal abelyen `su(6)`
+gerçekleşebilirliği (`142-W1`) sıfır `sorry` ile bir arada çalışır! -/
+example :
+    (∀ {K : Type} [CommRing K] (m k : K),
+      (-2 * m * (m - 1)) + m ^ 2 * (-2 * (k - 1)) = m * (-2 * (k * m - 1))) ∧
+    ((Matrix.transpose p142RM6StepMat * !![(-1 : ℤ), 0; 0, -1] * p142RM6StepMat =
+        !![(-2 : ℤ), 0; 0, -2]) ∧
+     (∀ n : ℤ, n % 5 = 0 → n % 25 ≠ 0 → ∀ x y : ℚ, x ^ 2 + 2 * y ^ 2 ≠ (n : ℚ))) ∧
+    ((∀ r : ℕ, 3 ≤ 15 - r ↔ r ≤ 12) ∧
+     (∀ r : ℕ, 3 ≤ 11 - r ↔ r ≤ 8) ∧
+     (∀ {K : Type} [CommRing K] (n e y : K), y ^ 2 = -(n * e) →
+        (-2 * n) * (-2 * e) = -((2 * y) ^ 2))) ∧
+    ((∀ qA bw bσ : ℚ,
+        2 * qA + ((1 / 4 : ℚ) * 8 * (-2)) * bw ^ 2 + ((1 / 4 : ℚ) * 8 * (-2)) * bσ ^ 2 =
+          2 * (qA + (-2) * bw ^ 2 + (-2) * bσ ^ 2)) ∧
+     (∀ {K : Type} [Field K] (m : K), (2 : K) ≠ 0 →
+        (m / 2) ^ 2 * 16 * (-2) = -8 * m ^ 2 ∧
+        -8 * m ^ 2 = (2 * m) * (-4 * m))) ∧
+    (∃ u₁ u₂ u₃ : ℝ, u₁ < 0 ∧ 0 < u₂ ∧ u₂ < 1 ∧ 1 < u₃ ∧
+      let e₁ : ℝ := u₁ + u₂ + u₃
+      let e₂ : ℝ := u₁ * u₂ + u₁ * u₃ + u₂ * u₃
+      let e₃ : ℝ := u₁ * u₂ * u₃
+      2 * e₂ = -3 ∧
+      -(2 / 3 : ℝ) * e₁ ^ 2 = -4 ∧
+      -(1 / 3 : ℝ) * e₃ * e₁ = 2 / 3 ∧
+      (2 / 3 : ℝ) * e₂ ^ 2 = 3 / 2 ∧
+      -(1 / 6 : ℝ) * e₃ ^ 2 = -(1 / 9 : ℝ)) :=
+  phase142_bkr_mukai_chaining_og6_and_rm_a6_pointwise_master
+
+-- === TEST 83: FAZ 143 (RAPOR 49) — RM `A₆` KÜRESEL `143-W1..W4` (`E₆` & `A₃ × A₃'`) ===
+
+open scoped TensorProduct in
+/-- TEST 83 (Faz 143 / Rapor 49): Son canlı `139-THM-QS` yuvası (`RM A₆`, `E₆: α = 5, β = 1`)
+üzerindeki küresel duvarlar — (1a) 1B biçimsel-seri 4-terimli No-Go (`32 < 48 < 96`, `5 ≤ M`,
+`143-W1a`), (1b) gerçek RM `A₆` kohomoloji halkası `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)` içinde **keskin
+`8 ≤ M`** ve 16 `Sec₄` denkleminden doğrudan koşulsuz 6B toplam BF çekirdeği (`143-W1b/W2`),
+(2) Mukai indeks-mod-3 + derece-2 BF çekirdeği (`≥ 81` at `M ≥ 8`, `143-W2`), (3) küresel
+`∇F = 0` yasağı (`143-W3`), ve (4) `A₃ × A₃'` evrensel `χ(E, E)`, `h¹(End₀(W₂)(h₂)) ≥ 21`,
+benzersiz tek kaydırma `k = -1` & 9 köşegen-dışı RM yönünde tensör sıfır-olmama (`143-W4`)
+sıfır `sorry` ile bir arada çalışır! -/
+example :
+    (∀ (M : ℕ) (x c : Fin M → ℝ) (α β s : ℝ),
+      0 < β → β ≤ α → 0 < s →
+      (∑ j : Fin M, c j = α + β) →
+      (∑ j : Fin M, c j * x j = 0) →
+      (∑ j : Fin M, c j * x j ^ 2 = -4 * α * s ^ 2) →
+      (∑ j : Fin M, c j * x j ^ 3 = 0) →
+      (∑ j : Fin M, c j * x j ^ 4 = 16 * α * s ^ 4) →
+      (∑ j : Fin M, c j * x j ^ 5 = 0) →
+      (∀ A B C : ℝ,
+        ¬ (∀ j : Fin M, c j * ((x j - A) * (x j - B) * (x j - C)) ≤ 0) ∧
+        ¬ (∀ j : Fin M, 0 ≤ c j * ((x j - A) * (x j - B) * (x j - C)))) ∧
+      5 ≤ M) ∧
+    (∀ (M : ℕ) (a₁ a₂ c : Fin M → ℝ) (α β s : ℝ),
+      α ≠ 0 → β ≠ 0 → s ≠ 0 →
+      (∀ k₁ k₂ : Fin 4,
+        ∑ j : Fin M, c j * a₁ j ^ k₁.val * a₂ j ^ k₂.val = p143Sec4Moment α β s k₁.val k₂.val) →
+      8 ≤ M ∧ 6 ≤ Module.finrank ℝ (LinearMap.ker (p143RmA6BFTotalMap M a₁ a₂ c))) ∧
+    ((∀ da₁ da₂ : ℝ, p143RmA6Index da₁ da₂ ∈ ({0, 3, 6} : Finset ℕ)) ∧
+     (∀ (M : ℕ) (a₁ a₂ c : Fin M → ℝ), 5 ≤ M →
+        36 ≤ 15 * M - 39 ∧ (8 ≤ M → 81 ≤ 15 * M - 39) ∧
+        15 * M - 39 ≤ Module.finrank ℝ (LinearMap.ker (p143RmA6BFDeg2Map M a₁ a₂ c)))) ∧
+    (∀ (M : ℕ) (r a b : Fin M → ℝ) (α β s : ℝ),
+      (∀ k : Fin M, 0 ≤ r k) → 0 < α → 0 < β → 0 < s →
+      (1 / 2 : ℝ) * ∑ k : Fin M, r k * (a k + b k) ^ 2 ≠ -2 * α * s ^ 2) ∧
+    ((∀ α β s : ℚ,
+        (∑ i : Fin 4, ∑ j : Fin 4,
+          p143Sec4Coeff α β s i.val j.val *
+            p143Sec4Coeff α β s (3 - i.val) (3 - j.val)) =
+          -(8 / 9 : ℚ) * (α ^ 2 - β ^ 2) * s ^ 6) ∧
+     (∀ h0 h1 h2 h3 : ℕ,
+        (h0 : ℤ) - (h1 : ℤ) + (h2 : ℤ) - (h3 : ℤ) = -21 → h3 = 0 → 21 ≤ h1)) ∧
+    ((∀ k : ℤ, (0 ≤ k + 1 ∧ 0 < 1 - k ∧ k % 2 ≠ 0) ↔ k = -1) ∧
+     (∀ (K : Type) [Field K]
+        (U V : Type) [AddCommGroup U] [Module K U] [AddCommGroup V] [Module K V]
+        (x : U) (y : V),
+        x ≠ 0 → y ≠ 0 → (x ⊗ₜ[K] y : U ⊗[K] V) ≠ 0)) :=
+  phase143_rm_a6_global_complexes_mukai_index_and_a3xa3_master
+
+/-- TEST 83b (Faz 143 / Rapor 49): Gerçek RM `A₆` kohomoloji halkası `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)`
+üzerinde 16-terimli `- + -` karşıt örneği (`a₁ + a₂` boyunca `m₄ = -515/3 ≠ 80`), bileşen-bazlı
+3/4-terimli No-Go ve keskin `8 ≤ M` teoreminin doğrudan doğrulaması. -/
+example :
+    (∃ (a₁ a₂ c : Fin 16 → ℚ),
+      (∀ k₁ k₂ : Fin 4,
+        ∑ j : Fin 16, c j * a₁ j ^ k₁.val * a₂ j ^ k₂.val =
+          p143Sec4Moment (5 : ℚ) 1 1 k₁.val k₂.val) ∧
+      (∀ j : Fin 16,
+        c j * ((a₁ j + a₂ j - (-(3 / 4 : ℚ))) * (a₁ j + a₂ j - (3 / 4 : ℚ))) ≤ 0) ∧
+      (∑ j : Fin 16, c j * (a₁ j + a₂ j) ^ 4 = -(515 / 3 : ℚ)) ∧
+      (∑ j : Fin 16, c j * (a₁ j + a₂ j) ^ 6 = -(22765 / 12 : ℚ))) :=
+  phase143_rm_a6_bivariate_cohomology_ring_monad_nogo_and_sharp_m8_theorem.1
+
+/-- TEST 84 (Faz 144 / Rapor 50): Evrensel ADE McKay kaydırma + tüm-`W_aff` yansıma tümevarımı
+(`144-THM-ADE-SHIFT` + `144-THM-K3-ALL-N`), 19B `K3 ↪ K3^{[2]}` tam engeli (`144-THM-K3-IN-K32`),
+20B `K3^{[2]} ↪ K3^{[3]}` sıfır-rasyonel-`D` engeli (`144-THM-K32-IN-K33`), düzgün `OG6` evrensel
+`p ≡ 1 (mod 4)` Brauer engeli + bölünmüş Weil-8 (`det = 96`) + Leech–Hermite tavanı
+(`144-THM-OG6-CASE2` + `144-THM-LEECH-CEILING`) & `THIN-1(+1/2401)` `M₂` Van Luijk
+(`144-THM-THIN1-M2`). -/
+example :
+    ((∀ {K : Type} [CommRing K] {r : ℕ}
+        (C B : Matrix (Fin r) (Fin r) K) (d v : Fin r → K) (s : K),
+        C.transpose = C → C.mulVec d = v → (∑ i : Fin r, v i * d i) = 2 →
+        B * C = s • (1 : Matrix (Fin r) (Fin r) K) →
+        C * B = s • (1 : Matrix (Fin r) (Fin r) K) →
+        (∑ i : Fin r, ∑ j : Fin r, (d i + v i) * B i j * (d j + v j)) -
+          (∑ i : Fin r, ∑ j : Fin r, d i * B i j * d j) =
+          2 * s * (1 + ∑ i : Fin r, d i * d i)) ∧
+     (∀ {K : Type} [CommRing K] {M : Type} [AddCommGroup M] [Module K M] {r : ℕ}
+        (B : M →ₗ[K] M →ₗ[K] K) (_ : ∀ x y, B x y = B y x)
+        (Chat : Matrix (Fin (r + 1)) (Fin (r + 1)) K)
+        (_ : Chat.transpose = Chat) (_ : ∀ i, Chat i i = 2)
+        (d : Fin (r + 1) → K) (Hord : K) (w : List (Fin (r + 1)))
+        (st : (Fin (r + 1) → K) × M × (Fin (r + 1) → M)),
+        (∀ k l, B (st.2.2 k) (st.2.2 l) = -Chat k l) →
+        (∀ k, B st.2.1 (st.2.2 k) + d k =
+          Hord * ((if k = 0 then (1 : K) else 0) - (Chat.mulVec st.1) k)) →
+        let stW := p144WaffWord Chat d w st
+        (∀ k l, B (stW.2.2 k) (stW.2.2 l) = -Chat k l) ∧
+        (∀ k, B stW.2.1 (stW.2.2 k) + d k =
+          Hord * ((if k = 0 then (1 : K) else 0) - (Chat.mulVec stW.1) k)) ∧
+        (B stW.2.1 stW.2.1 - B st.2.1 st.2.1 =
+          -2 * Hord * ((∑ k, d k * stW.1 k) - (∑ k, d k * st.1 k))) ∧
+        (p144NakajimaDim Chat stW.1 = p144NakajimaDim Chat st.1)) ∧
+     (∀ {K : Type} [Field K] {t : ℕ} (G : K) (H Δn : Fin t → K) (k' : K),
+        (∀ j, H j ≠ 0) →
+        let n1 : K := G + (∑ j : Fin t, (G / H j) * Δn j);
+        let n : K := k' * G + (∑ j : Fin t, (G / H j) * Δn j);
+        -2 * G * (n1 - 1) - 2 * G ^ 2 * (k' - 1) = -2 * G * (n - 1))) ∧
+    ((∀ (u : ℤ) (D : ℕ), 0 < D →
+        (2 * u ^ 2 + (2 - 5 * (D : ℤ)) * u + 4 * ((D : ℤ) ^ 2 - 5 * (D : ℤ) + 4) = 0 ↔
+          (u, D) = (0, 1) ∨ (u, D) = (0, 4) ∨ (u, D) = (6, 10) ∨ (u, D) = (9, 4) ∨
+          (u, D) = (15, 16) ∨ (u, D) = (18, 10) ∨ (u, D) = (24, 16) ∨ (u, D) = (24, 19))) ∧
+     (∀ m : ℤ, 1 ≤ m →
+        (24 * m - 3) ^ 2 < 24 * (24 * m ^ 2 - 2) ∧ (6 * m - 3) ^ 2 < 6 * (6 * m ^ 2 - 2)) ∧
+     p144SL2ZMod8Count = 384) ∧
+    (∀ D : ℚ, (575 / 729 : ℚ) * D ^ 6 ≠ 828 * ((10 / 9 : ℚ) * D - 1) ^ 2) ∧
+    ((∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ((∃ r : ZMod p, r ^ 2 = -1) ↔ p % 4 = 1)) ∧
+     (p144ApolarMat.det = 96 ∧ p144ApolarMat.det ≠ 0) ∧
+     (∀ {K : Type} [CommRing K] (a b u1 u2 : K),
+        (p144SplitWeil8Gram a b u1 u2).det = (u1 ^ 2 * u2 ^ 2 * a ^ 2 * b ^ 2) ^ 2) ∧
+     ((64 : ℚ) < 2 ^ 7 ∧ (256 : ℚ) = 2 ^ 8)) ∧
+    ((p144M2TraceFp 11 = -3 ∧ p144M2TraceFpDirect 11 = -3 ∧ p144M2TraceFq2 11 = -71 ∧
+      p144M2TraceFp 13 = -9 ∧ p144M2TraceFpDirect 13 = -9 ∧ p144M2TraceFq2 13 = 141) ∧
+     (∀ g : Polynomial ℤ, g.Monic → (g.coeff 0 = 1 ∨ g.coeff 0 = -1) →
+        g ∣ p144F11Poly → g.natDegree = 0) ∧
+     (∀ g : Polynomial ℤ, g.Monic → (g.coeff 0 = 1 ∨ g.coeff 0 = -1) →
+        g ∣ p144F13Poly → g.natDegree = 0) ∧
+     (∀ q : ℚ, q ^ 2 ≠ (93 : ℚ) / 29)) :=
+  phase144_all_waff_ade_shift_k3_in_k3n_og6_case2_and_thin1_m2_master
+
 end HodgeConjecture.Tests

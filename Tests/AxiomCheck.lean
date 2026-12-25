@@ -4809,7 +4809,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase132_global_stokes_hkr_a5_dag_rigidity_prym_sym3_nonsplit_weil4_and_rank7_master
 
--- === Faz 133 (Rapor 43): Çift-Yönlü `Ext¹`, Kähler–Bianchi, `B₁(n)`, `δ=3` Weil & `X_{3,3}` (7) ===
+-- === Faz 133 (Rapor 43): Çift-Yönlü `Ext¹`, Kähler–Bianchi, `B₁(n)`, `δ=3` Weil & `X_{3,3}` ===
 open HodgeConjecture.Research in
 #print axioms phase133_a5_bidirectional_ext1_codimension_ge4_and_elem_mod_nogo
 open HodgeConjecture.Research in
@@ -4852,3 +4852,77 @@ open HodgeConjecture.Research in
 #print axioms phase135_rank2_edge_intersection_curve_duality_theorem
 open HodgeConjecture.Research in
 #print axioms phase135_weil4_universal_q16_real_plucker_allrank_pruning_and_a4_fm_surface_master
+
+-- === Faz 137–140 (Rapor 46): `139-THM-QS`, `so(6)`/Nikulin, Ueno, `Sec₄` Wang, OT & CY4 (7) ===
+open HodgeConjecture.Research in
+#print axioms phase139_universal_quadratic_splitting_weil6_reduction
+open HodgeConjecture.Research in
+#print axioms phase138_grothendieck_trace_so6_rigidity_odd_dim_similarity_and_product_nogo
+open HodgeConjecture.Research in
+#print axioms phase139_ueno_hartshorne_serre_orbit2_nogo_and_shephard_todd_hurwitz_bound
+open HodgeConjecture.Research in
+#print axioms phase140_rm_sec4_allrank_bandosiu_wang_rigidity_and_cubic_c6_nogo
+open HodgeConjecture.Research in
+#print axioms phase140_oh_thomas_k3xk3_odd_rank_and_k3cat_vdim_closure
+open HodgeConjecture.Research in
+#print axioms phase140_nonhypergeometric_grassmannian_cy4_exact_certificates
+open HodgeConjecture.Research in
+#print axioms phase137_to_140_universal_core_reductions_and_obstructions_master
+
+-- === Faz 141 (Rapor 47): `141-THM-K3P-SIM`, Mukai, Rank-6 KS, `SO(3,4)`, `CY5` & `Yol 3` (6) ===
+open HodgeConjecture.Research in
+#print axioms phase141_mckay_discriminant_cartan_inverse_and_mukai_group_identity
+open HodgeConjecture.Research in
+#print axioms phase141_k3p_plus_one_rank_jump_nonisometry_and_rm_certificates
+open HodgeConjecture.Research in
+#print axioms phase141_ks_rank6_weil4_nonsplit_impossibility_and_so34_metric_theorem
+open HodgeConjecture.Research in
+#print axioms phase141_cy5_leray_atiyah_nogo_and_mirror_lawlor_angle_obstruction
+open HodgeConjecture.Research in
+#print axioms phase141_rm_a6_unbalanced_sec4_universal_trace_and_b1_identity
+open HodgeConjecture.Research in
+#print axioms phase141_k3p_fixed_locus_norm_p_similarity_and_ks_dichotomy_master
+
+-- === Faz 142 (Rapor 48): BKR Mukai, Zincirleme, `OG6` `8+8` & `E₆` Noktasal (6) ===
+open HodgeConjecture.Research in
+#print axioms phase142_bkr_hrr_universal_mukai_group_and_higher_dim_k3km_theorem
+open HodgeConjecture.Research in
+#print axioms phase142_chaining_rk10_norm6_rm_and_rho16_all_5divisible_nonisometry_theorem
+open HodgeConjecture.Research in
+#print axioms phase142_case2_rk6_hasse_minkowski_codim_and_og6_witt_dichotomy_theorem
+open HodgeConjecture.Research in
+#print axioms phase142_og6_aut0_eight_plus_eight_norm2_and_kumn_universal_scaling_theorem
+open HodgeConjecture.Research in
+#print axioms phase142_rm_a6_unbalanced_r6_fm_flip_and_pointwise_abelian_realizability_theorem
+open HodgeConjecture.Research in
+#print axioms phase142_bkr_mukai_chaining_og6_and_rm_a6_pointwise_master
+
+-- === Faz 143 (Rapor 49): RM `A₆` Küresel `143-W1..W4` (`E₆` & `A₃ × A₃'`) (7) ===
+open HodgeConjecture.Research in
+#print axioms phase143_rm_a6_monad_and_four_term_complex_nogo_theorem
+open HodgeConjecture.Research in
+#print axioms phase143_rm_a6_bivariate_cohomology_ring_monad_nogo_and_sharp_m8_theorem
+open HodgeConjecture.Research in
+#print axioms phase143_rm_a6_mukai_index_mod3_and_bf_semiregularity_kernel_theorem
+open HodgeConjecture.Research in
+#print axioms phase143_rm_a6_global_constant_curvature_nogo_theorem
+open HodgeConjecture.Research in
+#print axioms phase143_a3xa3_explicit_vw_e12_chern_and_hrr_theorem
+open HodgeConjecture.Research in
+#print axioms phase143_a3xa3_triangulated_obstruction_functoriality_and_offdiag_rm_theorem
+open HodgeConjecture.Research in
+#print axioms phase143_rm_a6_global_complexes_mukai_index_and_a3xa3_master
+
+-- === Faz 144 (Rapor 50): ADE Kaydırma, `W_aff`, `K3↪K3^{[n]}`, `OG6` & `THIN-1` `M₂` (6) ===
+open HodgeConjecture.Research in
+#print axioms phase144_ade_mckay_shift_all_waff_reflection_and_k3_all_n_theorem
+open HodgeConjecture.Research in
+#print axioms phase144_k3_in_k32_universal_conic_and_all_19d_obstruction_theorem
+open HodgeConjecture.Research in
+#print axioms phase144_k32_in_k33_hodge_lehn_sorger_and_mod5_obstruction_theorem
+open HodgeConjecture.Research in
+#print axioms phase144_og6_case2_brauer_split_weil8_and_leech_hermite_ceiling_theorem
+open HodgeConjecture.Research in
+#print axioms phase144_thin1_rational_total_space_m2_weierstrass_and_van_luijk_closure_theorem
+open HodgeConjecture.Research in
+#print axioms phase144_all_waff_ade_shift_k3_in_k3n_og6_case2_and_thin1_m2_master

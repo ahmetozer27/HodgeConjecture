@@ -363,3 +363,18 @@ public import HodgeConjecture.Research.Phase134MiracleA4QuarticZeroClosedCartesi
 
 -- 65. Faz 135 (Rapor 45) — `Q(V₁₆)`/`U=112`, Reel Plücker, Tüm-Rank Budama & `A₄` FM Yüzeyleri
 public import HodgeConjecture.Research.Phase135Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface
+
+-- 66. Faz 137–140 (Rapor 46) — `139-THM-QS`, `so(6)`/Nikulin, Ueno, `Sec₄` Bando–Siu/Wang, OT & CY4
+public import HodgeConjecture.Research.Phase137To140UniversalCoreReductionsAndObstructionsClosure
+
+-- 67. Faz 141 (Rapor 47) — `141-THM-K3P-SIM`, Mukai Kimliği, Rank-6 KS İkilemi, `SO(3,4)` & `CY5`
+public import HodgeConjecture.Research.Phase141K3pFixedLocusNormPSimilarityJumpAndKSDichotomyClosure
+
+-- 68. Faz 142 (Rapor 48) — `142-THM-BKR-MUKAI`, `142-THM-CHAIN`, `OG6` `8+8` & `E₆` Noktasal
+public import HodgeConjecture.Research.Phase142BKRMukaiChainingOG6AndRMA6PointwiseClosure
+
+-- 69. Faz 143 (Rapor 49) — RM `A₆` Küresel `143-W1..W4` (Monad, Mukai-Mod-3, `∇F=0` & `A₃×A₃'`)
+public import HodgeConjecture.Research.Phase143RMA6GlobalComplexesMukaiIndexConstantCurvatureAndA3xA3Closure
+
+-- 70. Faz 144 (Rapor 50) — ADE McKay Kaydırma, `W_aff`, `K3↪K3^{[2]}`, `OG6` & `THIN-1` `M₂`
+public import HodgeConjecture.Research.Phase144AllWaffADEShiftK3InK3nOG6CaseIIAndThin1M2Closure
