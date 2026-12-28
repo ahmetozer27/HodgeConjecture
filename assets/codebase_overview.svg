@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 448" width="960" height="448" role="img" aria-label="HodgeConjecture Lean 4 Formalization Codebase Overview">
+  <defs>
+    <linearGradient id="topBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="35%" stop-color="#a78bfa" />
+      <stop offset="70%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1122" />
+      <stop offset="100%" stop-color="#0f1a33" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main Card -->
+  <rect x="1" y="1" width="958" height="446" rx="16" fill="url(#bgGrad)" stroke="#21355c" stroke-width="1.5" />
+  <rect x="1" y="1" width="958" height="4" rx="2" fill="url(#topBar)" />
+
+  <!-- Header -->
+  <text x="24" y="34" fill="#f1f5f9" font-size="17" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">HodgeConjecture — Verified Lean 4 Codebase &amp; Research Architecture</text>
+  <text x="24" y="52" fill="#94a8c7" font-size="11.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">Lean 4 v4.37.0-rc1 · Unmodified Mathlib4 · Official Zero-Free-Field Target: ClayMillenniumHodgeConjecture</text>
+
+  <!-- Verified Status Pill -->
+  <rect x="756" y="20" width="180" height="26" rx="13" fill="#0d2c28" stroke="#34d399" stroke-opacity="0.55" stroke-width="1" />
+  <circle cx="772" cy="33" r="4" fill="#34d399" />
+  <text x="783" y="37" fill="#6ee7b7" font-size="11" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">0 sorry · 0 custom axiom</text>
+
+  <!-- KPI Row -->
+  <rect x="24.0" y="68" width="143.0" height="74" rx="10" fill="#111d36" stroke="#1f3358" stroke-width="1" />
+  <rect x="24.0" y="68" width="143.0" height="3" rx="1.5" fill="#38bdf8" />
+  <text x="35.0" y="87" fill="#8fa5c7" font-size="9.2" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">LEAN 4 FILES</text>
+  <text x="35.0" y="114" fill="#f8fafc" font-size="20" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">233</text>
+  <text x="35.0" y="132" fill="#38bdf8" font-size="9.0" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">0 sorry · 0 custom axiom</text>
+  <rect x="177.8" y="68" width="143.0" height="74" rx="10" fill="#111d36" stroke="#1f3358" stroke-width="1" />
+  <rect x="177.8" y="68" width="143.0" height="3" rx="1.5" fill="#a78bfa" />
+  <text x="188.8" y="87" fill="#8fa5c7" font-size="9.2" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">LINES OF CODE</text>
+  <text x="188.8" y="114" fill="#f8fafc" font-size="20" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">451,910</text>
+  <text x="188.8" y="132" fill="#a78bfa" font-size="9.0" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">13,063 total declarations</text>
+  <rect x="331.6" y="68" width="143.0" height="74" rx="10" fill="#111d36" stroke="#1f3358" stroke-width="1" />
+  <rect x="331.6" y="68" width="143.0" height="3" rx="1.5" fill="#34d399" />
+  <text x="342.6" y="87" fill="#8fa5c7" font-size="9.2" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">PROVED THEOREMS</text>
+  <text x="342.6" y="114" fill="#f8fafc" font-size="20" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">7,643</text>
+  <text x="342.6" y="132" fill="#34d399" font-size="9.0" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">2,765 thms · 4,878 lemmas</text>
+  <rect x="485.4" y="68" width="143.0" height="74" rx="10" fill="#111d36" stroke="#1f3358" stroke-width="1" />
+  <rect x="485.4" y="68" width="143.0" height="3" rx="1.5" fill="#fbbf24" />
+  <text x="496.4" y="87" fill="#8fa5c7" font-size="9.2" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">KERNEL AXIOMS</text>
+  <text x="496.4" y="114" fill="#f8fafc" font-size="20" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">2,454</text>
+  <text x="496.4" y="132" fill="#fbbf24" font-size="9.0" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">standard 3 axioms only</text>
+  <rect x="639.2" y="68" width="143.0" height="74" rx="10" fill="#111d36" stroke="#1f3358" stroke-width="1" />
+  <rect x="639.2" y="68" width="143.0" height="3" rx="1.5" fill="#f472b6" />
+  <text x="650.2" y="87" fill="#8fa5c7" font-size="9.2" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">TECH REPORTS</text>
+  <text x="650.2" y="114" fill="#f8fafc" font-size="20" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">58</text>
+  <text x="650.2" y="132" fill="#f472b6" font-size="9.0" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">reports/01..58 (audited)</text>
+  <rect x="793.0" y="68" width="143.0" height="74" rx="10" fill="#111d36" stroke="#1f3358" stroke-width="1" />
+  <rect x="793.0" y="68" width="143.0" height="3" rx="1.5" fill="#2dd4bf" />
+  <text x="804.0" y="87" fill="#8fa5c7" font-size="9.2" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">VERIFY SUITES</text>
+  <text x="804.0" y="114" fill="#f8fafc" font-size="20" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">3</text>
+  <text x="804.0" y="132" fill="#2dd4bf" font-size="9.0" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">macOS · Linux · Windows</text>
+
+  <!-- Lower Panel Container -->
+  <rect x="24" y="156" width="912" height="268" rx="12" fill="#0d172c" stroke="#1b2d50" stroke-width="1" />
+
+  <!-- Donut Chart Panel (Left) -->
+  <text x="164" y="182" text-anchor="middle" fill="#94a8c7" font-size="10.5" font-weight="700" letter-spacing="0.7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">LOC DISTRIBUTION BY MODULE</text>
+  <circle cx="164.0" cy="300.0" r="82.0" fill="none" stroke="#182847" stroke-width="26" />
+  <circle cx="164.0" cy="300.0" r="82.0" fill="none" stroke="#38bdf8" stroke-width="26" stroke-dasharray="280.64 234.58" stroke-dashoffset="-0.00" transform="rotate(-90 164.0 300.0)" />
+  <circle cx="164.0" cy="300.0" r="82.0" fill="none" stroke="#a78bfa" stroke-width="26" stroke-dasharray="190.50 324.72" stroke-dashoffset="-282.44" transform="rotate(-90 164.0 300.0)" />
+  <circle cx="164.0" cy="300.0" r="82.0" fill="none" stroke="#34d399" stroke-width="26" stroke-dasharray="15.57 499.65" stroke-dashoffset="-474.74" transform="rotate(-90 164.0 300.0)" />
+  <circle cx="164.0" cy="300.0" r="82.0" fill="none" stroke="#fbbf24" stroke-width="26" stroke-dasharray="8.97 506.25" stroke-dashoffset="-492.11" transform="rotate(-90 164.0 300.0)" />
+  <circle cx="164.0" cy="300.0" r="82.0" fill="none" stroke="#f472b6" stroke-width="26" stroke-dasharray="2.62 512.60" stroke-dashoffset="-502.88" transform="rotate(-90 164.0 300.0)" />
+  <circle cx="164.0" cy="300.0" r="82.0" fill="none" stroke="#fb923c" stroke-width="26" stroke-dasharray="2.16 513.06" stroke-dashoffset="-507.29" transform="rotate(-90 164.0 300.0)" />
+  <circle cx="164.0" cy="300.0" r="82.0" fill="none" stroke="#2dd4bf" stroke-width="26" stroke-dasharray="2.16 513.06" stroke-dashoffset="-511.26" transform="rotate(-90 164.0 300.0)" />
+  <text x="164" y="295" text-anchor="middle" fill="#f8fafc" font-size="25" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">233</text>
+  <text x="164" y="313" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">LEAN 4 FILES</text>
+  <text x="164" y="329" text-anchor="middle" fill="#8fa5c7" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">451.9K LOC</text>
+
+  <!-- Divider -->
+  <line x1="314" y1="172" x2="314" y2="408" stroke="#1b2d50" stroke-width="1" />
+
+  <!-- Module Bars (Right) -->
+  <text x="334" y="180" fill="#94a8c7" font-size="10.5" font-weight="700" letter-spacing="0.7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">DIRECTORY BREAKDOWN (FILES · LINES OF CODE · SHARE)</text>
+  <circle cx="336" cy="198" r="4.5" fill="#38bdf8" />
+  <text x="348" y="202" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Research/</text>
+  <rect x="468" y="191" width="212" height="10" rx="5" fill="#162440" />
+  <rect x="468" y="191" width="212.0" height="10" rx="5" fill="#38bdf8" />
+  <text x="692" y="202" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">155 files · 250,002 LOC (55.3%)</text>
+  <circle cx="336" cy="231" r="4.5" fill="#a78bfa" />
+  <text x="348" y="235" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Cohomology/</text>
+  <rect x="468" y="224" width="212" height="10" rx="5" fill="#162440" />
+  <rect x="468" y="224" width="144.3" height="10" rx="5" fill="#a78bfa" />
+  <text x="692" y="235" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"> 44 files · 170,214 LOC (37.7%)</text>
+  <circle cx="336" cy="264" r="4.5" fill="#34d399" />
+  <text x="348" y="268" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">DefectAlgebra/</text>
+  <rect x="468" y="257" width="212" height="10" rx="5" fill="#162440" />
+  <rect x="468" y="257" width="13.0" height="10" rx="5" fill="#34d399" />
+  <text x="692" y="268" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"> 19 files ·  15,373 LOC ( 3.4%)</text>
+  <circle cx="336" cy="297" r="4.5" fill="#fbbf24" />
+  <text x="348" y="301" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Tests/</text>
+  <rect x="468" y="290" width="212" height="10" rx="5" fill="#162440" />
+  <rect x="468" y="290" width="8.1" height="10" rx="5" fill="#fbbf24" />
+  <text x="692" y="301" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">  3 files ·   9,532 LOC ( 2.1%)</text>
+  <circle cx="336" cy="330" r="4.5" fill="#f472b6" />
+  <text x="348" y="334" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Cycles/</text>
+  <rect x="468" y="323" width="212" height="10" rx="5" fill="#162440" />
+  <rect x="468" y="323" width="5.0" height="10" rx="5" fill="#f472b6" />
+  <text x="692" y="334" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">  4 files ·   3,909 LOC ( 0.9%)</text>
+  <circle cx="336" cy="363" r="4.5" fill="#fb923c" />
+  <text x="348" y="367" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Foundations/</text>
+  <rect x="468" y="356" width="212" height="10" rx="5" fill="#162440" />
+  <rect x="468" y="356" width="5.0" height="10" rx="5" fill="#fb923c" />
+  <text x="692" y="367" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">  5 files ·   1,838 LOC ( 0.4%)</text>
+  <circle cx="336" cy="396" r="4.5" fill="#2dd4bf" />
+  <text x="348" y="400" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Statement &amp; Root</text>
+  <rect x="468" y="389" width="212" height="10" rx="5" fill="#162440" />
+  <rect x="468" y="389" width="5.0" height="10" rx="5" fill="#2dd4bf" />
+  <text x="692" y="400" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">  3 files ·   1,042 LOC ( 0.2%)</text>
+</svg>

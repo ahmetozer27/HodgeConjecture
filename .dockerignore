@@ -1,0 +1,19 @@
+# Exclude large local caches, git metadata, logs, and local scratch artifacts from Docker context
+.git/
+.lake/
+.vscode/
+build/
+logs/
+runs/
+scratch/
+python_tests/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+AGENTS.md
+RESEARCH_PLAN.md

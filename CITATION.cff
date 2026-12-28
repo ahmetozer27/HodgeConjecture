@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "HodgeConjecture: A Machine-Checked Lean 4 Formalization and Research Suite for the Clay Millennium Hodge Conjecture"
+message: "If you use this Lean 4 formalization, verification suite, or technical reports in your work, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Özer"
+    given-names: "Ahmet"
+repository-code: "https://github.com/ahmetozer27/HodgeConjecture"
+url: "https://github.com/ahmetozer27/HodgeConjecture"
+license: Apache-2.0
+keywords:
+  - Hodge Conjecture
+  - Lean 4
+  - Mathlib4
+  - Formal Verification
+  - Algebraic Geometry
+  - Hodge Theory
+  - Noether-Lefschetz Locus
+  - Calabi-Yau Fourfolds
+abstract: >-
+  A machine-checked Lean 4 + Mathlib4 formalization of the official zero-free-field
+  Clay Millennium Hodge Conjecture statement together with its complex-analytic,
+  Kahler harmonic, elliptic Hodge, rational Poincare duality, local-cohomology
+  cycle-class, Hard Lefschetz, Hodge-Riemann, and Coniveau-1/Phantom-Hodge-Class
+  infrastructure, accompanied by 58 technical reports and cross-platform executable
+  verification suites for sextic fourfolds and symmetry-free core obstructions.

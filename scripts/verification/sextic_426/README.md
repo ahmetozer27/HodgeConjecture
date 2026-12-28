@@ -35,7 +35,7 @@ Expected output (~15 seconds total):
 
 ### 2. Exact $\mathbb{F}_p$ Noether–Lefschetz Isolation (`c_NL = 426`, `ker_wt = [0,0,0,0]`, `Ob_2 = 0`)
 
-Compile with GCC/Clang + OpenMP (`g++ -O3 -fopenmp src/cert_nl_wf_omp.cpp -o cert_nl_wf_omp`):
+Compile with GCC/Clang + OpenMP (`g++ -O3 -std=c++17 -fopenmp src/cert_nl_wf_omp.cpp -o cert_nl_wf_omp`) or on macOS Apple Clang without Homebrew `libomp` (`clang++ -O3 -std=c++17 src/cert_nl_wf_omp.cpp -o cert_nl_wf_omp`):
 
 ```bash
 ./cert_nl_wf_omp 426_p53_1 witnesses/sextic_426_p53_1.txt 22 mcomp 0 1

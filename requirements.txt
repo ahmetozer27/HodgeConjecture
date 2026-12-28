@@ -1,0 +1,4 @@
+# Python dependencies for the computer-assisted verification suites under scripts/verification/
+sympy>=1.12
+numpy>=1.24
+mpmath>=1.3

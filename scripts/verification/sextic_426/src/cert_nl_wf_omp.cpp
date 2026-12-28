@@ -10,12 +10,14 @@
 #include <cmath>
 #include <cstring>
 #include <set>
+#ifdef _OPENMP
 #include <omp.h>
+#endif
 
 using namespace std;
 
-// Phase 154-P: Upgraded & Audit-Fixed Multi-Component Two-Prime Certifier
-// Fixes all 3 Phase 153 audit issues:
+// Audited Multi-Component Two-Prime Noether-Lefschetz Certifier (c_NL, ker_wt, Ob_2)
+// Incorporates all three independent audit fixes:
 //   1. Dynamic `coeffs` vector supporting arbitrary m_comp (including m >= 9).
 //   2. Exhaustive Ob_2 over ALL symmetric pairs when ker <= 14 + strict deduplication & disjointness of ver_pairs when ker > 14.
 //   3. Exact F_p-bar Nullstellensatz on fixed P^3 (grp.size() == 4, deg 17, 1140 cols) for ALL divisor subgroups d | N,
