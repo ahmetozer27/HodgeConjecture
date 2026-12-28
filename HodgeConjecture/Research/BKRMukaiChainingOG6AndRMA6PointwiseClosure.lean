@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase141K3pFixedLocusNormPSimilarityJumpAndKSDichotomyClosure
+public import HodgeConjecture.Research.K3pFixedLocusNormPSimilarityJumpAndKSDichotomyClosure
 
 /-!
 # Faz 142 (Rapor 48): 4-Satırlık BKR Evrensel Mukai Norm-`m` Teoremi (`142-THM-BKR-MUKAI`),

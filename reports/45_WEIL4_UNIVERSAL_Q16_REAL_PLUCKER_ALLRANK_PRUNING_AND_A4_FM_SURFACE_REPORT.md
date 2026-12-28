@@ -1,6 +1,6 @@
-# Report 45 (Phase 135): Universal All-$\delta$ $Q(V_{16})$ / $U = 112$ Non-Split Weil Fourfold Family, Real-Symmetric Plücker Identity, Universal All-Rank Row-Projection Pruning Obstruction on Scalar-Theta Edges, Higher-Pfaffian Escape Door, and `x_exact(μ)` 10-Block Fourier–Mukai Surface Decoding
+# Report 45: Universal All-$\delta$ $Q(V_{16})$ / $U = 112$ Non-Split Weil Fourfold Family, Real-Symmetric Plücker Identity, Universal All-Rank Row-Projection Pruning Obstruction on Scalar-Theta Edges, Higher-Pfaffian Escape Door, and `x_exact(μ)` 10-Block Fourier–Mukai Surface Decoding
 
-**Status:** Lean 4 + Mathlib4 Verified (`HodgeConjecture/Research/Phase135Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface.lean`, `TEST 79 / 79`, `2,357 / 2,357` kernel axioms `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0 admit`, `0` custom axioms, `0` new `structure`, `0 native_decide`, `0` warnings; log: `logs/runs/test_20261222_223559.log`)  
+**Status:** Lean 4 + Mathlib4 Verified (`HodgeConjecture/Research/Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface.lean`, `TEST 79 / 79`, `2,357 / 2,357` kernel axioms `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0 admit`, `0` custom axioms, `0` new `structure`, `0 native_decide`, `0` warnings; log: `logs/runs/test_20261222_223559.log`)  
 **Target Frontiers:**
 - **Wall 1 (Open 2026 Non-Split Weil Fourfold Hodge Conjecture Target):** Full nonlinear $O(t^2)$ matrix / 4D unitary-gauge theta-function Kuranishi solvability on non-split $\delta = 3$ ($E_i^4$, $H = \operatorname{diag}(1,1,1,3)$, $3 \notin \mathrm{Nm}(\mathbb{Q}(i)^\times)$) with nonzero Weil class $W_+ \neq 0$.
 - **Wall 2 (Generic 10D $\mathcal{A}_4$ `x_exact(μ)` Mechanism):** Exact cohomology $H^*(\operatorname{End} E_t)$, Fourier–Mukai surface support $\Phi_{\mathcal{P}}(E_t \otimes \mathcal{O}(\Theta)) \subset \hat{A}_4$, and structural unification with Wall 1.
@@ -37,7 +37,7 @@ Phase 135 executed two decisive, zero-horizontal-filler attacks directly against
 
 ---
 
-## Formalized Lean 4 Theorems (`Phase135Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface.lean`)
+## Formalized Lean 4 Theorems (`Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface.lean`)
 
 | Theorem ID | Lean Identifier | Scope & Universality | Key Content |
 | :--- | :--- | :--- | :--- |

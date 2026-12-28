@@ -1,4 +1,4 @@
-# Report 32 — Phase 121: Transporting Markman's (2025–2026) Secant-Sheaf + Spinorial + Buchweitz–Flenner Semiregularity Architecture to Open `n = 4` Abelian Eightfolds, Non-Split `n = 3` Sixfolds, and Odd-Dimensional `n = 5` Tenfolds — Four Exact Structural Theorems (`121-W1`..`121-W4`)
+# Report 32 — Transporting Markman's (2025–2026) Secant-Sheaf + Spinorial + Buchweitz–Flenner Semiregularity Architecture to Open `n = 4` Abelian Eightfolds, Non-Split `n = 3` Sixfolds, and Odd-Dimensional `n = 5` Tenfolds — Four Exact Structural Theorems (`121-W1`..`121-W4`)
 
 **Date:** 2026-12-21  
 **Formal Lean 4 Module:** `HodgeConjecture/Research/MarkmanSecantEightfoldAndNonSplitBrauerObstructionClosure.lean` (`866` LOC, `9` public theorems/definitions + `2` dedicated Fermat descents, `0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `23s` build)  
@@ -42,7 +42,7 @@ In this report, we transport Markman's secant-sheaf + spinorial + semiregularity
 
 ## 3. Independent Zero-Float Audits, External Classical Theorems, and Remaining Open Gates
 
-- **Independent Zero-Float Python Scripts (`550dc760-.../scratch/exp121a..i`, 100% `int`/`Fraction`/`Qi`, total `< 3s`):**
+- **Independent Zero-Float Python Pre-Audits (100% `int`/`Fraction`/`Qi`, total `< 3s`; all core theorems independently machine-verified in Lean 4 above):**
   - `exp121a`: `n = 3` (`rk = 6, ker = 9`) and `n = 4` (`(4,0), (2,2), (3,1)` all `rk = 12, ker = 16`, `χ = ±8`).
   - `exp121b`: Block-factored Orlov `W_+ ≠ 0`, Bando–Siu/HYM identity on traceless `4 × 4` Hermitian matrices.
   - `exp121c`, `exp121e`: Non-split polarizations `δ = -3, -5, -8, -15` on `A⁶ = X³ × X³^`, `32/32` Orlov splitting-ratio lock (`uū : vv̄ = 1 : 1`), and `n = 5` `rk = 20, ker = 25, dim HH_{-2} = 120`, `[2](W₃(C₅))` `Hankel3 = 261888`.

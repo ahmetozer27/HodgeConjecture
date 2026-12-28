@@ -1,4 +1,4 @@
-# Report 36 — Phase 126: Fourth Explicit `ℚ`-Rational Algebraic 2-Cycle (`S_+ - S_-`) on the Open Non-CM Real-Quadratic `X_{2,2,2,2,2}(-1/4)` (`D = 5`, `ℚ(√5)`), 4-Term `K_{2,2,2}` Griffiths–Dwork, Closed-Form Griffiths–Walcher, and the Dectic `ℙ⁴` Model of `THIN-1(+1/2401)`
+# Report 36 — Fourth Explicit `ℚ`-Rational Algebraic 2-Cycle (`S_+ - S_-`) on the Open Non-CM Real-Quadratic `X_{2,2,2,2,2}(-1/4)` (`D = 5`, `ℚ(√5)`), 4-Term `K_{2,2,2}` Griffiths–Dwork, Closed-Form Griffiths–Walcher, and the Dectic `ℙ⁴` Model of `THIN-1(+1/2401)`
 
 **Date:** 2026-12-21  
 **Formal Lean 4 Module:** `HodgeConjecture/Research/X22222D5NonCMCY4ExplicitTwoCycleAndThin1DecticClosure.lean` (`700` LOC, `6` public theorems, `0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `22s` single-module build)  
@@ -72,7 +72,7 @@ The monodromy parity wall identified in Report 35 (single-bidegree $\mathbb{Q}(t
 ## 3. Independent Zero-Float Audits, Transparency Boundary, and External Classical Theorems
 
 - **Lean 4 Kernel-Verified Portion:** All 6 public theorems above (`700` LOC, `0 sorry`, `0` custom axioms, `0 native_decide`, `0` warnings).
-- **Independent Exact / Zero-Float Python Audits (`brain/550dc760-.../scratch/exp126a..u`, 21 scripts):**
+- **Independent Exact / Zero-Float Python Pre-Audits (21 exploratory scripts; core theorems machine-verified in Lean 4 above):**
   - `exp126j..m`: 13 elliptic fibrations × 18 primes (`p = 11..79`) negative-square controlled Chebotarev multisection scan (`F11` `18/18` non-negative, `+0.903`, exact `Φ₁` factorization).
   - `exp126n..r,t,u`: 4-term `K_{2,2,2}` GD, symbolic antiderivative, full 6th-order tensor PF $L_{\mathrm{ten}}^{(5)} = L_K \otimes L_E$ ($R_{W,5}(2) = 3095169043/37045226880 \neq 0$, $R_{W,5}(-1) = 61128539/286188192 \neq 0$, $\deg P_{\mathrm{app}} = 6$), Hankel non-vanishing up to `6 × 6`, and dual Fredholm zero-coboundary checks over `ZMod 1000003` & `ZMod 1000033` at `18/18`, `26/26`, `66/66` (2-vector) and `19/19`, `37/37` (`L_ten`).
   - `exp126a..e,g,s`: `THIN-1(+1/2401)` dectic $\mathbb{P}^4$ zero-error match (`p = 17, 41`), `C₂(λ)` simple genus-2 audit, and negative scans (`logs/dead_ends.md` `126-W1..W3`).

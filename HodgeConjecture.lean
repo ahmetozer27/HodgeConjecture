@@ -341,40 +341,55 @@ public import HodgeConjecture.Research.X22222D5NonCMCY4ExplicitTwoCycleAndThin1D
 public import HodgeConjecture.Research.Thin1RichelotIsogenyInoseK3AndSchubertWallClosure
 
 -- 58. Faz 128 (Rapor 38) — Çekirdek Saldırı 1–3: Clifford Bochner Çöküşü (n≥4), RM T⁴ & CY4 (3,2)
-public import HodgeConjecture.Research.Phase128CoreAttacksBochnerCliffordAndCalibrationClosure
+public import HodgeConjecture.Research.CoreAttacksBochnerCliffordAndCalibrationClosure
 
 -- 59. Faz 129 (Rapor 39) — Kalan 2 Çatlak: Tüm-M İşaret, Rank-3 No-Go, BPST & Non-Shimura X₅
-public import HodgeConjecture.Research.Phase129CoreCracksRank3ChernSignChangeAndNonShimuraX5Closure
+public import HodgeConjecture.Research.CoreCracksRank3ChernSignChangeAndNonShimuraX5Closure
 
 -- 60. Faz 130 (Rapor 40) — Clifford-Dışı Bochner, BPST Kaçışı, Projektif Monad & Non-Shimura
-public import HodgeConjecture.Research.Phase130NonCliffordBochnerProjectiveMonadAndGlobalNonShimuraClosure
+public import HodgeConjecture.Research.NonCliffordBochnerProjectiveMonadAndGlobalNonShimuraClosure
 
 -- 61. Faz 131 (Rapor 41) — 1. Kapı: FM `6 ∣ r_F`, Kübik Weitzenböck `W`, Simpleks Katılığı & `ℙ⁵`
-public import HodgeConjecture.Research.Phase131MarkmanHKRCubicWeitzenbockThetaDivisorAndSimplexRigidity
+public import HodgeConjecture.Research.MarkmanHKRCubicWeitzenbockThetaDivisorAndSimplexRigidity
 
 -- 62. Faz 132 (Rapor 42) — Stokes–HKR, `A₅` DAG, `Sym³(C̃₆)`, Weil 4 & Rank-7 `X₄/G`
-public import HodgeConjecture.Research.Phase132GlobalStokesHKRA5DAGRigidityPrymSym3NonSplitWeil4AndRank7NonShimura
+public import HodgeConjecture.Research.GlobalStokesHKRA5DAGRigidityPrymSym3NonSplitWeil4AndRank7NonShimura
 
 -- 63. Faz 133 (Rapor 43) — Çift-Yönlü `Ext¹`, Kähler–Bianchi, `B₁(n)`, `δ=3` Weil & `X_{3,3}`
-public import HodgeConjecture.Research.Phase133BidirectionalExt1KahlerBianchiHRClosedBoxKuranishiDelta3WeilAndCICY4
+public import HodgeConjecture.Research.BidirectionalExt1KahlerBianchiHRClosedBoxKuranishiDelta3WeilAndCICY4
 
 -- 64. Faz 134 (Rapor 44) — `A₄` 3-Eşleşmeli `J₂` Kuartik-Sıfır, `Q(V)` & Weil-6
-public import HodgeConjecture.Research.Phase134MiracleA4QuarticZeroClosedCartesianDelta3AndNonSplitWeilSixfold
+public import HodgeConjecture.Research.MiracleA4QuarticZeroClosedCartesianDelta3AndNonSplitWeilSixfold
 
 -- 65. Faz 135 (Rapor 45) — `Q(V₁₆)`/`U=112`, Reel Plücker, Tüm-Rank Budama & `A₄` FM Yüzeyleri
-public import HodgeConjecture.Research.Phase135Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface
+public import HodgeConjecture.Research.Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface
 
 -- 66. Faz 137–140 (Rapor 46) — `139-THM-QS`, `so(6)`/Nikulin, Ueno, `Sec₄` Bando–Siu/Wang, OT & CY4
-public import HodgeConjecture.Research.Phase137To140UniversalCoreReductionsAndObstructionsClosure
+public import HodgeConjecture.Research.UniversalCoreReductionsAndObstructionsClosure
 
 -- 67. Faz 141 (Rapor 47) — `141-THM-K3P-SIM`, Mukai Kimliği, Rank-6 KS İkilemi, `SO(3,4)` & `CY5`
-public import HodgeConjecture.Research.Phase141K3pFixedLocusNormPSimilarityJumpAndKSDichotomyClosure
+public import HodgeConjecture.Research.K3pFixedLocusNormPSimilarityJumpAndKSDichotomyClosure
 
 -- 68. Faz 142 (Rapor 48) — `142-THM-BKR-MUKAI`, `142-THM-CHAIN`, `OG6` `8+8` & `E₆` Noktasal
-public import HodgeConjecture.Research.Phase142BKRMukaiChainingOG6AndRMA6PointwiseClosure
+public import HodgeConjecture.Research.BKRMukaiChainingOG6AndRMA6PointwiseClosure
 
 -- 69. Faz 143 (Rapor 49) — RM `A₆` Küresel `143-W1..W4` (Monad, Mukai-Mod-3, `∇F=0` & `A₃×A₃'`)
-public import HodgeConjecture.Research.Phase143RMA6GlobalComplexesMukaiIndexConstantCurvatureAndA3xA3Closure
+public import HodgeConjecture.Research.RMA6GlobalComplexesMukaiIndexConstantCurvatureAndA3xA3Closure
 
 -- 70. Faz 144 (Rapor 50) — ADE McKay Kaydırma, `W_aff`, `K3↪K3^{[2]}`, `OG6` & `THIN-1` `M₂`
-public import HodgeConjecture.Research.Phase144AllWaffADEShiftK3InK3nOG6CaseIIAndThin1M2Closure
+public import HodgeConjecture.Research.AllWaffADEShiftK3InK3nOG6CaseIIAndThin1M2Closure
+
+-- 71. Faz 145 (Rapor 51) — Hiperyüzeyler Sentezi: Tüm-Derece Şişirme, `X₄⁶`, `S₃₀` & `S6-PureCY`
+public import HodgeConjecture.Research.HypersurfaceAllDegreeBlowupX4SixfoldS30AndPureCYClosure
+
+-- 72. Faz 146 (Rapor 52) — İlk 3B Durum-II `Q_K`-Abelyen `A₈` (`G₁₃₈₂₄`), RM `A₄` Higgs & `X₄⁶`
+public import HodgeConjecture.Research.CaseIIQKA8G13824ThreeFoldFamilyAndObstructions
+
+-- 73. Faz 147 (Rapor 53) — Simetrisiz `d ≥ 6` Hiperyüzey Çekirdeği, Piola, HM `A₁₀` & `ℚ`-`Ob₂`
+public import HodgeConjecture.Research.SymmetryFreeHypersurfaceCoreClosure
+
+-- 74. Faz 148 (Rapor 54) — Sıfır-EGH `c = 36` & 2./3. Boşluk, ACM, Reye `Y₂` & Monodromi No-Go
+public import HodgeConjecture.Research.SymmetryFreeSexticZeroEGHSecondThirdGapACMAndReyeClosure
+
+-- 75. Faz 149 (Rapor 55) — Pfaffian/Ulrich Tavanı, Porteous, Ort. Frobenius, `CY4_{648}` & Enriques
+public import HodgeConjecture.Research.SymmetryFreePfaffianUlrichOrthFrobeniusAndEnriquesCY4Closure

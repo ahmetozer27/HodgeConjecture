@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase135Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface
+public import HodgeConjecture.Research.Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface
 
 /-!
 # Faz 137–140 (Rapor 46): Bölünmemiş Weil 6-Katlı Kuadratik-Bölünme İndirgemesi (`139-THM-QS`),

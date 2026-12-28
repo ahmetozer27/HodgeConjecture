@@ -6,6 +6,7 @@ Authors: HodgeConjecture Project
 module
 
 public import HodgeConjecture
+public import Tests.SolutionHarness
 
 /-!
 # Birim ve Tutarlılık Testleri (`Tests.SanityTests`)
@@ -3149,5 +3150,926 @@ example :
         g ∣ p144F13Poly → g.natDegree = 0) ∧
      (∀ q : ℚ, q ^ 2 ≠ (93 : ℚ) / 29)) :=
   phase144_all_waff_ade_shift_k3_in_k3n_og6_case2_and_thin1_m2_master
+
+/-- TEST 85 (Faz 145 / Rapor 51): Hiperyüzeyler sentezi — tüm-derece `d ≥ 4` `(2, 2)` & `(3, 1)`
+şişirme aileleri + global maksimum `151D` `X₆⁴/ℤ₃` (`145-THM-ALL-DEG-BLOWUP`), ilk açık Fano
+6-katlı `X₄⁶` `167D/110D/83D` coniveau-`≥ 2` + `ℂ`-düzgünlük (`145-THM-X4-SIXFOLD-CONIVEAU2`),
+`S₃₀` `4 × 4` Koszul MF + `3 + 3` süper-iz yokoluşu (`145-THM-X6-S30-AND-ALLRANK-WOBS`),
+`Ku(X₄⁶)` `A₃` / mod-2 / `N₂ = 3,297,280` (`145-THM-KU-X4-6FOLD-A3-BALL-AND-V5`) & %100
+BDPP-bağışık `κ = 0` `S6-PureCY` / `S6-Enr` (`145-THM-S6-PURECY-BDPP-IMMUNE-MT`). -/
+example :
+    ((∀ d : ℤ,
+        (d - 2) * p145B2S22 d = p145B4PrimPoly d + (d - 3) ∧
+        (d - 1) * p145InvB431 d = p145B4PrimPoly d + (d - 2) * (p145EulerSd d - 3)) ∧
+     (∀ d : ℕ, 11 ≤ d → 3 * d * (d + 1) - 18 < Nat.choose (d + 3) 3 + 4 * d - 20) ∧
+     (p145R2AllM6Check = true ∧ p145R3CornerDetsOk = true ∧ p145R3AllM36Check = true ∧
+      (∑ k ∈ Finset.range 7, (k + 1) * (p145Cliques4 (6 - k)).length) = 147)) ∧
+    ((∀ (x : Fin 7 → ℂ) (y : ℂ),
+        (∀ i : Fin 7, 4 * x i ^ 3 + y ^ 3 = 0) →
+        3 * y ^ 2 * (∑ i : Fin 7, x i) = 0 →
+        (∀ i : Fin 7, x i = 0) ∧ y = 0) ∧
+     (∀ (x y : Fin 4 → ℂ),
+        (∀ i : Fin 4, 3 * x i ^ 2 * y i = 0) →
+        (∀ i : Fin 4, x i ^ 3 + 4 * y i ^ 3 = 0) →
+        (∀ i : Fin 4, x i = 0) ∧ (∀ i : Fin 4, y i = 0)) ∧
+     (184 + 1 = 185 ∧ 670 + 184 + 2 = 856 ∧ 562 + 2 + 24 = 588)) ∧
+    ((∀ {K : Type} [CommRing K] (c ii x0 x1 x2 x3 x4 x5 : K),
+        c ^ 3 = -4 → ii ^ 2 = -1 →
+        4 * (p145S30P1 c x0 x2 x3 * p145S30Q1 c x0 x2 x3 +
+          p145S30P1 c x1 x4 x5 * p145S30Q1 c x1 x4 x5) +
+        p145S30P3Scaled c ii x0 x1 x2 x4 * p145S30Q3Scaled c ii x0 x1 x2 x4 =
+        4 * (x0 ^ 6 + x1 ^ 6 + x2 ^ 6 + x3 ^ 6 + x4 ^ 6 + x5 ^ 6)) ∧
+     (∀ {K : Type} [CommRing K] (c ii x0 x1 x2 x3 x4 x5 : K),
+        (p145S30Jac6 c ii x0 x1 x2 x3 x4 x5).det =
+          -6 * c * ii * (p145S30Jac3 c x0 x2 x3).det * (p145S30Jac3 c x1 x4 x5).det) ∧
+     (∀ {K : Type} [CommRing K] {p1 q1 p2 q2 : ℕ}
+        (A1 A2 A3 : Matrix (Fin p1 ⊕ Fin q1) (Fin p1 ⊕ Fin q1) K)
+        (B1 B2 B3 : Matrix (Fin p2 ⊕ Fin q2) (Fin p2 ⊕ Fin q2) K),
+        p145IsOddBlock A1 → p145IsOddBlock A2 → p145IsOddBlock A3 →
+        p145IsOddBlock B1 → p145IsOddBlock B2 → p145IsOddBlock B3 →
+        p145Supertrace (A1 * A2 * A3) * p145Supertrace (B1 * B2 * B3) = 0)) ∧
+    ((p145KuR * p145KuM3 * p145KuR.transpose = p145CartanA3 ∧ p145KuR.det = 1 ∧
+      p145KuHRRVerify = true ∧ p145SchubertN2X46 = 3297280) ∧
+     (∀ a : Fin 4 → ℤ,
+        (∑ i : Fin 4, ∑ j : Fin 4, a i * p145KuG4 i j * a j) % 2 =
+          (18 * a 0 - 36 * a 1 + 16 * a 2 - 3 * a 3) % 2)) ∧
+    ((∀ {K : Type} [CommRing K] (ζ : K) (k : ℕ),
+        (2 : K) ≠ 0 → ζ ^ 3 = 1 → -(ζ ^ k) ≠ 1) ∧
+     (p145S6EnrAgesCheck = true ∧ p145FrickeEll6 ^ 6 = (-27 : ℤ) • 1 ∧
+      (-1916244 : ℤ) ^ 2 - 4 * 16 * 531441 = 13 * 531468 ^ 2 ∧
+      (4280848 : ℤ) ^ 2 - 4 * 1 * (-180224) = 33 * 745200 ^ 2)) :=
+  phase145_hypersurface_all_degree_blowup_x4_sixfold_s30_and_purecy_master
+
+/-- TEST 86 (Faz 146 / Rapor 52): İlk 3B Hodge-jenerik Durum-II kuaterniyonik `Q_K`-abelyen
+8-katlı `A₈` (`G₁₃₈₂₄ = Dic₁₂ ∘ ⟨W(F₄), iτ⟩`, tüm dereceler `p = 1..4`: `E^{2,2}` + `W_K^{4,±}`),
+`(2, 2)` `H_par` (`det = +2`), `10 × 10` `Q_K^×`-yörünge, char-0 `3/3` KS periyot rankı, `87/87`
+`m = 1` `ℤ[ζ₂₄]` Brauer-5 + `5/5` eşli-karşıt-üs Schoen + `9/9` dış-cebir daraltma, Markman RM
+`A₄` Higgs-bölünme engeli ve açık Fano `X₄⁶` `A₃^*/A₃` koset-taban / `K3^{[3]}` HRR. -/
+example :
+    (p146LMatMul (p146LMatMul p146T1P276 p146T1HPar6) (p146LHerm p146T1P276) = p146T1Diag ∧
+     p146LDet4 p146T1HPar6 = (2 * 6 ^ 4, 0, 0, 0) ∧
+     p146QKOrb10Mat * p146QKOrb10Inv24 = (24 : ℤ) • (1 : Matrix (Fin 10) (Fin 10) ℤ) ∧
+     Function.Bijective (p146QKOrb10Mat.map (Int.cast : ℤ → ℚ)).mulVecLin) ∧
+    (p146LDet3 p146KSM3Clean = (1145127669192000, 0, 0, 0) ∧
+     ∀ s6 : ℂ, s6 ^ 2 = 6 →
+       Module.finrank ℂ (LinearMap.range (p146KSM3Complex s6).mulVecLin) = 3) ∧
+    ((∀ c : Fin 27, ∀ d : Fin 8,
+       -p146Brauer5T0 c d + p146Brauer5T1 c d + p146Brauer5T2 c d +
+         p146Brauer5T3 c d - p146Brauer5T4 c d = p146G13824ChiOdd27 c d) ∧
+     p146Wedge p146Gam6L p146Om6 = [] ∧
+     p146Wedge p146Gam6L p146Gam6R = [(15, 1)] ∧
+     p146Wedge p146Gam7 (p146Wedge p146Om7 p146Om7) = [(255, 2)]) ∧
+    ((∀ dF cMin : ℤ, 5 ≤ dF →
+       ((dF % 2 = 1 ∧ cMin = dF) ∨ (dF % 2 = 0 ∧ 8 ≤ dF ∧ 2 * cMin = dF)) →
+       14 < 4 * cMin ^ 2) ∧
+     (∀ {R : Type} [CommRing R] (g s0 s1 f0 f1 : R),
+       s0 * f0 + s1 * f1 = 2 * g →
+       Matrix.trace (p146HiggsPsi g s0 s1 f0 f1) = 0 ∧
+       (p146HiggsPsi g s0 s1 f0 f1).det = -(g ^ 2))) ∧
+    ((∀ u : Fin 3 → ℤ,
+       p146A3CosetFloor4 (u 0 + 2 * u 1 + 3 * u 2) ≤ p146A3DualForm4 u) ∧
+     (∀ q : ℚ,
+       (q / 2 + 4) * (q / 2 + 3) * (q / 2 + 2) / 6 =
+         q ^ 3 / 48 + 3 * q ^ 2 / 8 + 13 * q / 6 + 4) ∧
+     ¬ ∃ m : ℤ, m ^ 2 = 3) :=
+  phase146_case2_qk_a8_g13824_master_synthesis
+
+/-- TEST 87 (Faz 147 / Rapor 53): Simetrisiz `d ≥ 6` hiperyüzey Milenyum çekirdeği kapanışı —
+evrensel tüm-karakteristik `n × n` Jacobian ek-matris Piola diverjansı (`= 0`), log-siziji
+sıfır-`P₁` 3-adımlı kaldırma + afin aile, tüm tam-kesişim `5 × 5` Piola kaldırması (doğrudan +
+liaison), evrensel `Field K` CY4 yarı-düzenlilik `Ob₂ = 0 ↔ W ⊓ W⊥ = ⊥` & Horrocks–Mumford `A₁₀`
+(`148 → 147 → 146` / Rapor 16 `275 → 278` düzeltmesi), doğrudan `p147Fzero` `ℂ`-düzgünlüğü +
+`6 × 6` liaison + saf `ℚ` (`0 decide`, `0 mod-p`) `d ≥ 6` indirgenmemiş `Ob₂ ≠ 0` + keskin `d = 5`
+eşiği, tüm-derece tek-yüzey/sonlu-top/CI/bölünmüş-çarpım/kanonik duvar + tüm-`d ≥ 4` Steenbrink
+Pascal özdeşliği (`codim = 121` @ `d = 6`) + soyut Chow–Griffiths kilidi. -/
+example :
+    (∀ {R : Type} [CommRing R] {n : ℕ} (L : Fin n → MvPolynomial (Fin n) R) (r : Fin n),
+      let J : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) R) :=
+        Matrix.of fun i j ↦ MvPolynomial.pderiv j (L i)
+      polyDiv (fun k ↦ J.adjugate k r) = 0) ∧
+    (∀ {R : Type} [CommRing R] {n : ℕ} (F G A H₀ : MvPolynomial (Fin n) R)
+      (P₂ : Fin n → MvPolynomial (Fin n) R),
+      polyDiv P₂ = 0 → polyDot P₂ (polyGrad G) = 0 → 2 * polyDot P₂ (polyGrad F) = G * A →
+      (∀ k : ℕ, phiOp k G P₂ = 0) ∧
+      G ^ 3 * A + transferDiff F G P₂ (fun _ ↦ 0) = 0 ∧
+      G ^ 3 * (A + 2 * polyDot P₂ (polyGrad H₀)) +
+        transferDiff (F + G * H₀) G P₂ (fun _ ↦ 0) = 0) ∧
+    (∀ {R : Type} [CommRing R] (f₀ f₁ f₂ Q₀ Q₁ Q₂ : MvPolynomial (Fin 6) R),
+      let F : MvPolynomial (Fin 6) R := f₀ * Q₀ + f₁ * Q₁ + f₂ * Q₂
+      let L : Fin 6 → MvPolynomial (Fin 6) R := ![f₀, f₁, f₂, Q₀, Q₁, Q₂]
+      let J : Matrix (Fin 6) (Fin 6) (MvPolynomial (Fin 6) R) :=
+        Matrix.of fun i j ↦ MvPolynomial.pderiv j (L i)
+      let P : Fin 6 → Fin 6 → MvPolynomial (Fin 6) R := fun r k ↦ J.adjugate k r
+      (∀ a : Fin 3,
+        let G := L ⟨a.val, by omega⟩
+        let r : Fin 6 := ⟨3 + a.val, by omega⟩
+        polyDot (P r) (polyGrad F) = G * J.det ∧
+        G ^ 3 * (2 * J.det) + transferDiff F G (P r) (fun _ ↦ 0) = 0) ∧
+      (∀ a : Fin 3,
+        let G := L ⟨3 + a.val, by omega⟩
+        let r : Fin 6 := ⟨a.val, by omega⟩
+        polyDot (P r) (polyGrad F) = G * J.det ∧
+        G ^ 3 * (2 * J.det) + transferDiff F G (P r) (fun _ ↦ 0) = 0)) ∧
+    ((∀ {K : Type} [Field K] {V T : Type}
+        [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+        [AddCommGroup T] [Module K T] [FiniteDimensional K T]
+        (B : V ≃ₗ[K] Module.Dual K V) (ob : T →ₗ[K] V),
+        let W : Submodule K V := LinearMap.range ob
+        let Wperp : Submodule K V := LinearMap.ker (W.subtype.dualMap.comp B.toLinearMap)
+        let π : V →ₗ[K] Module.Dual K T := ob.dualMap.comp B.toLinearMap
+        let nab : T →ₗ[K] Module.Dual K T := π.comp ob
+        LinearMap.range nab = LinearMap.range π ↔ W ⊓ Wperp = ⊥) ∧
+     (180 - 32 = 148 ∧ 426 - 148 = 278 ∧ 278 > 270 ∧ 278 - 1 = 277 ∧ 278 - 3 = 275 ∧
+      275 > 270) ∧
+     Module.finrank ℚ (LinearMap.range (p147Sym2 (1 : ℚ) 0 1).mulVecLin) = 2 ∧
+     Module.finrank ℚ (LinearMap.range (p147Sym2 (1 : ℚ) 0 0).mulVecLin) = 1 ∧
+     Module.finrank ℚ (LinearMap.range (p147Sym2 (0 : ℚ) 0 0).mulVecLin) = 0) ∧
+    ((∀ d : ℕ, 3 ≤ d → ∀ x : Fin 6 → ℂ,
+        (∀ i : Fin 6, MvPolynomial.eval x (MvPolynomial.pderiv i (p147Fzero (R := ℂ) d)) = 0) →
+        ∀ i : Fin 6, x i = 0) ∧
+     (∀ {R : Type} [CommRing R] (A₀ A₁ B : MvPolynomial (Fin 6) R),
+        p147APi1 A₀ A₁ B + p147APi2 A₀ A₁ B = p147AQ2 A₀ A₁ B) ∧
+     (∀ (d : ℕ), 6 ≤ d → ∀ (a b c : ℚ), (a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) →
+      let F := p147Fzero (R := ℚ) d
+      let A₀ : MvPolynomial (Fin 6) ℚ := MvPolynomial.X 0 ^ (d - 1) + MvPolynomial.X 4 ^ (d - 1)
+      let A₁ : MvPolynomial (Fin 6) ℚ :=
+        2 * MvPolynomial.X 1 ^ (d - 1) + MvPolynomial.X 5 ^ (d - 1)
+      let B : MvPolynomial (Fin 6) ℚ :=
+        MvPolynomial.X 2 ^ (d - 2) + 3 * MvPolynomial.X 3 ^ (d - 2)
+      let Adiff := p147APi1 A₀ A₁ B - p147APi2 A₀ A₁ B
+      ¬ ∃ h0 h1 h2 h3 h4 h5 h6 : MvPolynomial (Fin 6) ℚ,
+        phiOp 1 (p147Gq d a b c) (p147Pq d a b c) =
+          h0 * MvPolynomial.pderiv 0 F + h1 * MvPolynomial.pderiv 1 F +
+          h2 * MvPolynomial.pderiv 2 F + h3 * MvPolynomial.pderiv 3 F +
+          h4 * MvPolynomial.pderiv 4 F + h5 * MvPolynomial.pderiv 5 F + h6 * Adiff) ∧
+     ((∃ h0 h4 : MvPolynomial (Fin 6) ℚ,
+        phiOp 1 (p147Gq 5 1 0 0) (p147Pq 5 1 0 0) =
+          h0 * MvPolynomial.pderiv 0 (p147Fzero 5) +
+          h4 * MvPolynomial.pderiv 4 (p147Fzero 5)) ∧
+      (∃ h1 h5 : MvPolynomial (Fin 6) ℚ,
+        phiOp 1 (p147Gq 5 0 0 1) (p147Pq 5 0 0 1) =
+          h1 * MvPolynomial.pderiv 1 (p147Fzero 5) +
+          h5 * MvPolynomial.pderiv 5 (p147Fzero 5)))) ∧
+    ((∀ d m Ksq chi gC : ℚ,
+        6 ≤ d → 2 * Ksq - 12 * chi ≤ 6 → 0 ≤ gC →
+        p147SurfaceSelfInt d m Ksq chi gC ≤ (d ^ 2 - 5 * d + 9) * m + (2 * d - 6)) ∧
+     (∀ d m Ssq : ℚ, 0 < d → Ssq ≤ (d ^ 2 - 5 * d + 9) * m + (2 * d - 6) →
+        Ssq - m ^ 2 / d ≤ d * (d ^ 2 - 5 * d + 9) ^ 2 / 4 + (2 * d - 6)) ∧
+     (∀ a b c : ℚ, 0 ≤ a → a ≤ 6 → 0 ≤ b → b ≤ 6 → 0 ≤ c → c ≤ 6 →
+        a * (6 - a) * b * (6 - b) * c * (6 - c) / 6 ≤ 729 / 6) ∧
+     (22 ^ 2 = 484 ∧ 484 > Nat.choose 11 5) ∧
+     (∀ m chi : ℤ, 1 ≤ m → 15 * m + chi ≤ 462 → m ≤ 9 * chi →
+        m ≤ 30 ∧ (17 * (m : ℚ) - 12 * (chi : ℚ) - (m : ℚ) ^ 2 / 6 ≤ 312)) ∧
+     (∀ d : ℕ, 4 ≤ d →
+        (Nat.choose (2 * d - 2) 4 - Nat.choose (d - 1) 4 - Nat.choose (d - 2) 4) +
+        (Nat.choose (2 * d - 3) 5 - 6 * Nat.choose (d - 1) 5) +
+        (Nat.choose (d - 2) 4 + (Nat.choose (2 * d - 3) 4 - 5 * Nat.choose (d - 1) 4)) =
+        Nat.choose (2 * d - 1) 5 - 6 * Nat.choose d 5) ∧
+     (426 = 204 + 120 + 102 ∧ 426 = 315 + 21 + 90 ∧ 426 = 350 + 1 + 1 + 74 ∧
+      Nat.choose (6 + 3) 5 - 5 = 121) ∧
+     (∀ {Z V W : Type} [AddCommGroup Z] [Module ℚ Z] [AddCommGroup V] [Module ℚ V]
+        [AddCommGroup W] [Module ℚ W]
+        (cl : Z →ₗ[ℚ] V) (N : V →ₗ[ℚ] V) (g : V →ₗ[ℚ] W) (_ : g.comp N = 0)
+        (e : ℚ) (_ : e ≠ 0),
+        LinearMap.ker (e • N) = LinearMap.ker N ∧
+        (LinearMap.range cl ≤ LinearMap.ker (e • N) ↔ LinearMap.range cl ≤ LinearMap.ker N))) :=
+  phase147_symmetry_free_core_master_synthesis
+
+section SolutionHarnessPhase147Tests
+
+open CategoryTheory AlgebraicGeometry
+
+/-- TEST 88 (Faz 147 / Rapor 53 — `Tests.SolutionHarness` Bölüm 4 & 5 Canlı Milenyum Kapıları):
+Resmi sıfır-serbest-alanlı `Tests/SolutionHarness.lean` Bölüm 4 (4-katlı/5-katlı/tüm-boyut
+codim-2, Lefschetz-`B`'siz küresel Milenyum, Hironaka `↔`, canlı koşulsuz 4-katlı
+`(X_4^2 × ℙ¹) × ℙ¹`) ve Bölüm 5 (karşıt-örnek denklikleri, `ClayAlgebraicObstructionInvariant`
+tetikleyicisi, `unpolarizedPhantomSubspace ≠ ⊥` ve tüm yüzeylere dik primitif Hodge sınıfı
+denkliği) kapılarının doğrudan çalıştığını doğrular. -/
+example :
+    (∀ (X : AlgebraicGeometry.Scheme.{0}) (toSpecX : X ⟶ SpecComplex.{0})
+      [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX],
+      (smoothProjective_canonicalPureHodgeStructureEven (d := 4)
+        (toSpecC := toSpecX) 2).hodgeClasses ≤ smoothConiveauSubspace 1 4 2 toSpecX →
+      ∀ p : ℕ, Function.Surjective (canonicalCycleClassToHodge 4 toSpecX p)) ∧
+    ((∀ (W : AlgebraicGeometry.Scheme.{0}) (toSpecW : W ⟶ SpecComplex.{0})
+        [SmoothOfRelativeDimension 4 toSpecW] [IsProjectiveOverSpecC toSpecW],
+        (smoothProjective_canonicalPureHodgeStructureEven (d := 4)
+          (toSpecC := toSpecW) 2).hodgeClasses ≤ smoothConiveauSubspace 1 4 2 toSpecW) →
+      ∀ (X : AlgebraicGeometry.Scheme.{0}) (toSpecX : X ⟶ SpecComplex.{0})
+        [SmoothOfRelativeDimension 5 toSpecX] [IsProjectiveOverSpecC toSpecX],
+        (smoothProjective_canonicalPureHodgeStructureEven (d := 5)
+          (toSpecC := toSpecX) 2).hodgeClasses ≤ smoothConiveauSubspace 1 5 2 toSpecX →
+        ∀ p : ℕ, Function.Surjective (canonicalCycleClassToHodge 5 toSpecX p)) ∧
+    (∀ (X : AlgebraicGeometry.Scheme.{0}) (d : ℕ) (toSpecX : X ⟶ SpecComplex.{0})
+      [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX],
+      (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+        (toSpecC := toSpecX) 2).hodgeClasses ≤ smoothConiveauSubspace 1 d 2 toSpecX →
+      canonicalAlgebraicClasses d toSpecX 2 =
+        (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+          (toSpecC := toSpecX) 2).hodgeClasses) ∧
+    (LowerHalfSmoothConiveauOne.{0} →
+      ∀ (X : AlgebraicGeometry.Scheme.{0}) (d : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
+        [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC] (p : ℕ),
+        Function.Surjective (canonicalCycleClassToHodge d toSpecC p)) ∧
+    ((∀ (X : AlgebraicGeometry.Scheme.{0}) (d p : ℕ) (toSpecX : X ⟶ SpecComplex.{0})
+        [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
+        (_ : 2 ≤ p) (_ : p ≤ d) (η : X) (hη : Order.coheight η = (p : ℕ∞)),
+        ∃ (Y : AlgebraicGeometry.Scheme.{0}) (toSpecY : Y ⟶ SpecComplex.{0})
+          (_ : SmoothOfRelativeDimension (d - p) toSpecY) (_ : IsProjectiveOverSpecC toSpecY)
+          (f : Y ⟶ X) (hi : f ≫ toSpecX = toSpecY),
+          smoothProjective_gysinPushforward (d₁ := d - p) (d₂ := d) f hi
+            (Nat.zero_le _) (by omega : 2 * p ≤ 2 * d) (by omega)
+            (rationalSingularCupUnit (TopCat.of (ComplexPoints toSpecY))) =
+            irreducibleCycleClass (d := d) (p := p) (toSpecC := toSpecX) η hη) →
+      (ClayMillenniumHodgeConjecture.{0} ↔ LowerHalfSmoothConiveauOne.{0})) ∧
+    (∀ p : ℕ, Function.Surjective
+      (canonicalCycleClassToHodge 4
+        (fiberProdToSpecC
+          (fiberProdToSpecC fermatQuarticToSpecC.{0} (projSpaceToSpecC.{0} 1))
+          (projSpaceToSpecC.{0} 1)) p)) ∧
+    (SolutionHarness.IsClayHodgeCounterexample.{0} ↔ ¬ ClayMillenniumHodgeConjecture.{0}) ∧
+    (SolutionHarness.IsClayHodgeCounterexample.{0} ↔ ¬ EvenDimMiddleHodgeConjecture.{0}) ∧
+    (∀ (X : AlgebraicGeometry.Scheme.{0}) (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
+      [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
+      (𝒪 : ClayAlgebraicObstructionInvariant d toSpecC p)
+      (α : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * p)),
+      α ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := d)
+        (toSpecC := toSpecC) p).hodgeClasses →
+      𝒪.eval α ≠ 0 → SolutionHarness.IsClayHodgeCounterexample.{0}) ∧
+    (∀ (X : AlgebraicGeometry.Scheme.{0}) (toSpecX : X ⟶ SpecComplex.{0})
+      [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX] [IrreducibleSpace X],
+      ¬ SatisfiesClayHodgeConjecture 4 toSpecX → unpolarizedPhantomSubspace 2 toSpecX ≠ ⊥) ∧
+    (∀ (X : AlgebraicGeometry.Scheme.{0}) (toSpecX : X ⟶ SpecComplex.{0})
+      [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX] [IrreducibleSpace X]
+      (e : ProjectiveEmbedding toSpecX),
+      ¬ SatisfiesClayHodgeConjecture 4 toSpecX ↔
+        ∃ γ : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecX)) 4,
+          γ ∈ smoothProjective_rationalPrimitiveSubspace (d := 4) e (le_rfl : 4 ≤ 4) ∧
+          γ ∈ (smoothProjective_canonicalPureHodgeStructureEven (d := 4)
+            (toSpecC := toSpecX) 2).hodgeClasses ∧
+          (∀ (η : X) (hη : Order.coheight η = ((2 : ℕ) : ℕ∞)),
+            smoothProjective_poincareFunctional (d := 4) (toSpecC := toSpecX) (by omega : 2 ≤ 4)
+              (irreducibleCycleClass (d := 4) (p := 2) (toSpecC := toSpecX) η hη) γ = 0) ∧
+          γ ≠ 0) :=
+  ⟨fun _ toSpecX _ _ hCon ↦
+     SolutionHarness.fourfold_verified_clay_positive_of_coniveauOne toSpecX hCon,
+   fun hFour _ toSpecX _ _ hFive2 ↦
+     SolutionHarness.fivefold_verified_clay_positive_of_coniveauOne hFour toSpecX hFive2,
+   fun _ d toSpecX _ _ hCon ↦
+     SolutionHarness.allDim_codimTwo_verified_clay_positive_of_coniveauOne d toSpecX hCon,
+   SolutionHarness.verifyClayMillenniumSolution_of_lowerHalf_coniveauOne.{0},
+   SolutionHarness.verifyClayMillennium_iff_lowerHalf_coniveauOne_of_hironaka.{0},
+   SolutionHarness.fermatQuarticProdProjLineSq_verified_clay_positive.{0},
+   SolutionHarness.isClayHodgeCounterexample_iff_not_clayMillennium.{0},
+   SolutionHarness.isClayHodgeCounterexample_iff_evenDim_middleCodim.{0},
+   fun _ d p toSpecC _ _ 𝒪 _ hα hne ↦
+     SolutionHarness.isClayHodgeCounterexample_of_clayObstruction d p toSpecC 𝒪 hα hne,
+   fun _ toSpecX _ _ _ hce ↦
+     SolutionHarness.fourfold_counterexample_forces_nontrivial_unpolarizedPhantom toSpecX hce,
+   fun _ toSpecX _ _ _ e ↦
+     SolutionHarness.fourfold_counterexample_iff_exists_surface_ortho_primitive toSpecX e⟩
+
+end SolutionHarnessPhase147Tests
+
+section Phase148AndHarnessMonodromyTests
+
+open CategoryTheory AlgebraicGeometry
+
+/-- TEST 89 (Faz 148 / Rapor 54 — Simetrisiz Altılık Sıfır-EGH 2./3. Boşluk, Teğet Sahte-Düzlem
+Saf-`ℚ` `Ob₂ ≠ 0`, Çift-Düzlem Sahte-Kuadrik & `8 × 8` Sylvester Bileşkesi, ACM Hilbert–Burch,
+`c = 36` Blok A/B/C & Bölünme, Reye `Y₂`, Bağımsız `egh_openai_2026` Lemma 7.4 ve
+`Tests.SolutionHarness` Monodromi-İndirgenemez Engel No-Go Kapısı):
+`phase148_symmetry_free_core_master_synthesis` ana sentezini ve yeni `Tests.SolutionHarness`
+monodromi engel no-go kapısını canlı doğrular. -/
+example :
+    (((∀ p d : ℕ, 2 ≤ d →
+        let s := (p + 1) * (d - 2)
+        (s - 1 ≥ d ↔ p * d ≥ 2 * p + 3) ∧ (s - 2 ≥ d ↔ p * d ≥ 2 * p + 4)) ∧
+     (∀ d : ℕ, 6 ≤ d → p148CQuad d + 3 < p148CCI 3 d) ∧
+     (∀ hI6 c' b' : ℕ, hI6 = 32 + c' → 1 ≤ c' →
+        (c' ≤ 4 → b' ≤ p148MacaulayUp c' 4 - 1) →
+        c' ≤ p148MacaulayUp b' 5 → 5 ≤ c' ∧ 37 ≤ hI6) ∧
+     (∀ hI6 b5 d5 d6 d7 : ℕ, hI6 = 19 + b5 → d7 ≤ p148GreenDown 20 7 →
+        20 - d7 ≤ (b5 - d5) + d6 → d6 ≤ p148MacaulayUp d5 5 →
+        (1 ≤ d7 → d6 ≤ p148MacaulayUp d5 5 - 1 ∧ d7 ≤ p148MacaulayUp d6 6 - 1) →
+        20 - d7 ≤ p148MacaulayUp (b5 - d5) 5 - 1 → 20 ≤ b5 ∧ 39 ≤ hI6)) ∧
+    ((∀ d : ℕ, 3 ≤ d → ∀ x : Fin 6 → ℂ,
+        (∀ i : Fin 6, MvPolynomial.eval x (MvPolynomial.pderiv i (p148Ffake0 (R := ℂ) d)) = 0) →
+        ∀ i : Fin 6, x i = 0) ∧
+     (∀ {R : Type} [CommRing R] (d : ℕ), 3 ≤ d → ∀ M Q : MvPolynomial (Fin 6) R,
+        MvPolynomial.pderiv 2 M = 0 → MvPolynomial.pderiv 2 Q = 0 →
+        MvPolynomial.pderiv 3 Q = 0 →
+        polyDot (p148Pfake d M Q) (polyGrad (p148Ffake0 d)) =
+          p148Gfake M * p148Afake d Q ∧
+        phiOp 1 (p148Gfake M) (p148Pfake d M Q) =
+          -((d : MvPolynomial (Fin 6) R) * MvPolynomial.X 2 ^ 2 * M ^ 2 * Q)) ∧
+     (∀ d : ℕ, 6 ≤ d →
+        let F := p148Ffake0 (R := ℚ) d
+        let Q := p148Qfake (R := ℚ) d
+        let M := p148Mfake (R := ℚ) d
+        let A := p148Afake d Q
+        let G := p148Gfake M
+        let P := p148Pfake d M Q
+        ¬ ∃ h0 h1 h2 h3 h4 h5 h6 : MvPolynomial (Fin 6) ℚ,
+          phiOp 1 G P =
+            h0 * MvPolynomial.pderiv 0 F + h1 * MvPolynomial.pderiv 1 F +
+            h2 * MvPolynomial.pderiv 2 F + h3 * MvPolynomial.pderiv 3 F +
+            h4 * MvPolynomial.pderiv 4 F + h5 * MvPolynomial.pderiv 5 F + h6 * A)) ∧
+    ((∀ d : ℕ, 6 ≤ d →
+        (3 * d ^ 2 + 3 * d) / 2 - 20 < 2 * d ^ 2 - 25 ∧
+        d ^ 2 + 2 * d - 14 < (3 * d ^ 2 + 3 * d) / 2 - 20) ∧
+     (∀ d : ℕ, 7 ≤ d →
+        (3 * d ^ 2 + 3 * d) / 2 - 14 < 2 * d ^ 2 - 25 ∧
+        d ^ 2 + 2 * d - 14 < (3 * d ^ 2 + 3 * d) / 2 - 14) ∧
+     p148SylvesterLiaison.det = -8193 ∧ p148SylvesterLiaison.det ≠ 0 ∧
+     (56 : ℚ) - 4 ^ 2 / 6 = 160 / 3) ∧
+    ((∀ d : ℚ, 4 ≤ d → ∀ B : ℚ,
+        ∃ m : ℕ, B < (m : ℚ) ^ 2 * (d ^ 2 - 3 * d + 3 - 1 / d)) ∧
+     (∀ m : ℚ,
+        (15 * p148ACMDeg m + 2 * p148ACMKsq m - 12 * p148ACMChi m) - p148ACMDeg m ^ 2 / 6 =
+          m ^ 2 * (6 ^ 2 - 3 * 6 + 3 - 1 / 6)) ∧
+     ((687 / 2 : ℚ) < 3125 / 6 ∧ (3735 / 4 : ℚ) < 7776 / 7 ∧ (2188 : ℚ) < 2744)) ∧
+    ((102 - 20 = 82 ∧ 70 - 20 = 50 ∧ 70 - (15 + 10) = 45 ∧ 70 - (15 + 15 + 2) = 38 ∧
+      2 * (6 - 2) = 8 ∧ 8 < 11 ∧ 2 * p148CPlane 2 6 = 38) ∧
+     (∀ {K : Type} [Field K] (f : (Fin 3 → K) →ₗ[K] K),
+        Function.Surjective f → Module.finrank K (LinearMap.ker f) = 2) ∧
+     (∀ {K : Type} [Field K] {V : Type} [AddCommGroup V] [Module K V]
+        [FiniteDimensional K V] (I₁ I₂ : Submodule K V),
+        I₁ ⊔ I₂ = ⊤ →
+        Module.finrank K (V ⧸ (I₁ ⊓ I₂)) =
+          Module.finrank K (V ⧸ I₁) + Module.finrank K (V ⧸ I₂)) ∧
+     (∀ {K : Type} [Field K] {R : Type} [CommRing R] [Algebra K R]
+        [FiniteDimensional K R] (I : Ideal R),
+        (∀ x ∈ I, ∀ y ∈ I, x * y = 0) →
+        Module.finrank K R =
+          Module.finrank K (R ⧸ I) + Module.finrank K (I.restrictScalars K))) ∧
+    ((∀ dimM h31Y h31X h11Y h11X h21Y h21X : ℤ,
+        dimM + h31Y = h31X →
+        2 * (-dimM + (h21X - h21Y) - (h11X - h11Y)) = -h31X + h21X - h11X →
+        dimM - h31Y = (2 * h11Y - h11X) - (2 * h21Y - h21X)) ∧
+     (720 / 2 = 360 ∧ 2 * 55 + 244 = 354 ∧ (10 : ℚ) - 26 / 35 = 324 / 35) ∧
+     (∀ {K : Type} [Field K] {V T G : Type}
+        [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+        [AddCommGroup T] [Module K T]
+        (ρ : G → (V →ₗ[K] V)),
+        (∀ W : Submodule K V, (∀ g : G, ∀ v ∈ W, ρ g v ∈ W) → W = ⊥ ∨ W = ⊤) →
+        2 ≤ Module.finrank K V →
+        ∀ (Λ : V →ₗ[K] T), (∀ g v, Λ (ρ g v) = Λ v) → Λ = 0) ∧
+     (∀ (p v ν h : ℕ), Nat.Prime p → v * ν ≤ h →
+        ∀ (A Q : Polynomial ℤ),
+          ((A.coeff ν : ℤ) : ZMod p) ≠ 0 →
+          (∀ j < ν, (p : ℤ) ∣ A.coeff j) →
+          (∀ k ≤ h, ((p : ℤ) ^ v) ∣ (A * Q).coeff k) →
+          ((p : ℤ) ^ v) ∣ Q.coeff 0) ∧
+     (Nat.choose 11 5 - 1 = 461 ∧ (6 - 1) + (Nat.choose 10 5 - 1) = 256 ∧
+      3 * (6 - 1) + (Nat.choose 8 5 - 1) = 70 ∧ 426 - 270 = 156))) ∧
+    (∀ (X : AlgebraicGeometry.Scheme.{0}) (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
+      [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
+      (𝒪 : ClayAlgebraicObstructionInvariant d toSpecC p)
+      (W : Submodule ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * p)))
+      [Module.Finite ℚ W] (_ : 2 ≤ Module.finrank ℚ W)
+      {G : Type} (ρ : G → (W →ₗ[ℚ] W)),
+      (∀ U : Submodule ℚ W, (∀ g : G, ∀ w ∈ U, ρ g w ∈ U) → U = ⊥ ∨ U = ⊤) →
+      (∀ (g : G) (w : W), 𝒪.eval (ρ g w).val = 𝒪.eval w.val) →
+      (∀ w ∈ W, 𝒪.eval w = 0) ∧ ¬ ∃ α ∈ W, 𝒪.eval α ≠ 0) :=
+  ⟨phase148_symmetry_free_core_master_synthesis,
+   fun _ d p toSpecC _ _ 𝒪 W _ hdim _ ρ hirr hinv ↦
+     SolutionHarness.monodromy_invariant_clayObstruction_vanishes_on_irreducible_primitive
+       d p toSpecC 𝒪 W hdim ρ hirr hinv⟩
+
+/-- TEST 89b (Somut Boş-Olmayan Tanıklar — `ℚ²` İndirgenemez 90°-Döndürme & `Polynomial ℤ`
+`egh_openai_2026` Lemma 7.4 `p = 3, ν = 2, v = 2` Keskin Sınır Durumu):
+Soyut monodromi-indirgenemez no-go teoremini `ℚ²` üzerindeki somut 90°-döndürme
+`R(x, y) = (-y, x)` (`t² + 1` rasyonel köksüz ⇒ indirgenemez) ve `egh_openai_2026` Lemma 7.4'ü
+somut kesilme sınırı `h = v * ν = 4` (`A = 3 + 3X + X²`, `Q = 9 + 3X + 3X² + 2X³ + X⁵`, burada
+`3 ∤ Q₃` ve `9 ∤ Q₁, Q₂` olmasına karşın `9 ∣ Q₀`) üzerinde doğrudan koşturur. -/
+example :
+    (∀ Λ : (Fin 2 → ℚ) →ₗ[ℚ] ℚ,
+      (∀ v : Fin 2 → ℚ, Λ (![-v 1, v 0]) = Λ v) → Λ = 0) ∧
+    (((3 : ℤ) ^ 2) ∣
+      ((Polynomial.C 9 + Polynomial.C 3 * Polynomial.X + Polynomial.C 3 * Polynomial.X ^ 2 +
+        Polynomial.C 2 * Polynomial.X ^ 3 + Polynomial.X ^ 5 : Polynomial ℤ).coeff 0)) := by
+  constructor
+  · intro Λ hinv
+    let rot : (Fin 2 → ℚ) →ₗ[ℚ] (Fin 2 → ℚ) :=
+      { toFun := fun v ↦ ![-v 1, v 0]
+        map_add' := fun u v ↦ by
+          ext i
+          fin_cases i
+          · change -(u 1 + v 1) = -u 1 + -v 1; ring
+          · change u 0 + v 0 = u 0 + v 0; rfl
+        map_smul' := fun c v ↦ by ext i; fin_cases i <;> simp }
+    have hirr : ∀ U : Submodule ℚ (Fin 2 → ℚ),
+        (∀ _ : Unit, ∀ v ∈ U, rot v ∈ U) → U = ⊥ ∨ U = ⊤ := by
+      intro U hU
+      by_cases hbot : U = ⊥
+      · exact Or.inl hbot
+      · right
+        rw [Submodule.eq_top_iff']
+        have hex : ∃ v ∈ U, v ≠ 0 := by
+          by_contra h
+          push Not at h
+          apply hbot
+          ext v
+          simp only [Submodule.mem_bot]
+          exact ⟨h v, fun hv ↦ hv ▸ U.zero_mem⟩
+        rcases hex with ⟨v, hvU, hvne⟩
+        have hrotU : rot v ∈ U := hU () v hvU
+        have hdet : v 0 ^ 2 + v 1 ^ 2 ≠ 0 := by
+          intro hz
+          apply hvne
+          ext i
+          fin_cases i
+          · change v 0 = 0; nlinarith [sq_nonneg (v 0), sq_nonneg (v 1)]
+          · change v 1 = 0; nlinarith [sq_nonneg (v 0), sq_nonneg (v 1)]
+        intro w
+        let a : ℚ := (v 0 * w 0 + v 1 * w 1) / (v 0 ^ 2 + v 1 ^ 2)
+        let b : ℚ := (-v 1 * w 0 + v 0 * w 1) / (v 0 ^ 2 + v 1 ^ 2)
+        have hlin : a • v + b • rot v = w := by
+          ext i
+          fin_cases i
+          · change a * v 0 + b * (-v 1) = w 0
+            dsimp only [a, b]; field_simp [hdet]; ring
+          · change a * v 1 + b * v 0 = w 1
+            dsimp only [a, b]; field_simp [hdet]; ring
+        rw [← hlin]
+        exact U.add_mem (U.smul_mem a hvU) (U.smul_mem b hrotU)
+    have hdim : 2 ≤ Module.finrank ℚ (Fin 2 → ℚ) := by simp
+    exact monodromy_irreducible_invariant_map_eq_zero (fun _ : Unit ↦ rot) hirr hdim Λ
+      (fun _ v ↦ hinv v)
+  · have hlem := enriques_cy4_reye_Y2_positive_match_monodromy_nogo_and_egh_lemma74.2.2.2.1
+    let A : Polynomial ℤ := Polynomial.C 3 + Polynomial.C 3 * Polynomial.X + Polynomial.X ^ 2
+    let Q : Polynomial ℤ :=
+      Polynomial.C 9 + Polynomial.C 3 * Polynomial.X + Polynomial.C 3 * Polynomial.X ^ 2 +
+        Polynomial.C 2 * Polynomial.X ^ 3 + Polynomial.X ^ 5
+    have hAcoeff : ∀ j : ℕ, A.coeff j =
+        if j = 0 then 3 else if j = 1 then 3 else if j = 2 then 1 else 0 := by
+      intro j
+      rcases j with _ | _ | _ | k <;> simp [A, Polynomial.coeff_X, Polynomial.coeff_X_pow]
+    have hQcoeff : ∀ j : ℕ, Q.coeff j =
+        if j = 0 then 9 else if j = 1 then 3 else if j = 2 then 3 else
+          if j = 3 then 2 else if j = 5 then 1 else 0 := by
+      intro j
+      rcases j with _ | _ | _ | _ | _ | _ | k <;>
+        simp [Q, Polynomial.coeff_X, Polynomial.coeff_X_pow]
+    have hAnu : ((A.coeff 2 : ℤ) : ZMod 3) ≠ 0 := by
+      rw [hAcoeff 2]; decide
+    have hAlt : ∀ j < 2, (3 : ℤ) ∣ A.coeff j := by
+      intro j hj
+      rw [hAcoeff j]
+      interval_cases j <;> decide
+    have hAQ : ∀ k ≤ 4, ((3 : ℤ) ^ 2) ∣ (A * Q).coeff k := by
+      intro k hk
+      rw [Polynomial.coeff_mul]
+      interval_cases k <;>
+        · simp [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_range_succ,
+            hAcoeff, hQcoeff]
+    exact hlem 3 2 2 4 (by decide) (by omega) A Q hAnu hAlt hAQ
+
+end Phase148AndHarnessMonodromyTests
+
+-- === TEST 90: Faz 149 (Rapor 55) — Pfaffian/Ulrich, Porteous, Ort. Frobenius & Harness ===
+
+section Phase149AndHarnessB1B3Tests
+
+open AlgebraicGeometry HodgeConjecture.Research HodgeConjecture.Statement HodgeConjecture.Cycles
+  HodgeConjecture.Cohomology
+
+/-- TEST 90 (Faz 149 Ana Sentez + `Tests/SolutionHarness.lean` Bölüm 5 B-3, B-1 & B-1B Kapıları):
+Evrensel Pfaffian/Ulrich tavanı & `1 < d` eşitlik-ancak-ve-ancak (C1-A), `12` maksimal düzgün
+`X₆⁴` Pfaffian & Porteous (C1-B), tüm-derece Ulrich HRR / parite / CY4 çöküşü (C1-C), sıfır-EGH
+`c = 37` & kesin Gotzmann (C2-A), `76D` `Y_{Enr,2⁵}` & `40D` Enriques `#11` pozitif kapanışları
+(A-1/A-2), evrensel ortogonal/simplektik Frobenius paritesi, `CY4_{648}` `ℚ`-indirgenemezliği
+& ölçekli birim-kök yokluğu, `D₅` `252/252` düzgünlük (B-0/B-2) ve `SolutionHarness` B-3 / B-1 /
+B-1B kapılarının tamamını birlikte doğrular. -/
+example :
+    (((∀ {ι : Type} (s : Finset ι) (_ : s.Nonempty) (a : ι → ℚ) (d : ℚ),
+        (∀ i ∈ s, (1 / 2 : ℚ) ≤ a i) → ∑ i ∈ s, a i = d → 1 ≤ d →
+        p149PfaffianC2PrimSq d (∑ i ∈ s, a i ^ 3) (∑ i ∈ s, a i ^ 5) ≤
+          d * (d ^ 2 - 1) * (4 * d ^ 2 - 1) / 180) ∧
+      (∀ {ι : Type} (s : Finset ι) (_ : s.Nonempty) (a : ι → ℚ) (d : ℚ),
+        (∀ i ∈ s, (1 / 2 : ℚ) ≤ a i) → ∑ i ∈ s, a i = d → 1 < d →
+        (p149PfaffianC2PrimSq d (∑ i ∈ s, a i ^ 3) (∑ i ∈ s, a i ^ 5) =
+          d * (d ^ 2 - 1) * (4 * d ^ 2 - 1) / 180 ↔
+         ∀ i ∈ s, a i = 1 / 2) ∧
+        ((∀ i ∈ s, a i = 1 / 2) → (s.card : ℚ) = 2 * d)) ∧
+      (∀ d : ℚ, 2 ≤ d →
+        d * (d ^ 2 - 1) * (4 * d ^ 2 - 1) / 180 <
+          d * (d ^ 2 - 5 * d + 9) ^ 2 / 4 + 2 * d - 6)) ∧
+     (p149SexticPfaffians.length = 12 ∧ 2 * 209 < 426 ∧
+      (∀ a c2h2 c2sq : ℚ,
+        let degS2 := 2 * c2h2 + 6 * a ^ 2
+        let Ksq := 16 * a ^ 2 * c2h2 + c2sq + 24 * a ^ 4
+        let chi0 := (7 / 3 : ℚ) * a ^ 2 * c2h2 + (5 / 2 : ℚ) * c2h2 - c2sq / 6 +
+          (7 / 2 : ℚ) * a ^ 4 + (15 / 2 : ℚ) * a ^ 2
+        (15 * degS2 + 2 * Ksq - 12 * chi0) - degS2 ^ 2 / 6 =
+          4 * (c2sq - c2h2 ^ 2 / 6)) ∧
+      (687 / 2 : ℚ) < 1792 / 3) ∧
+     ((∀ d r : ℤ, Even d → (2 : ℤ) ∣ r * (d - 1) → Even r) ∧
+      (∀ s : ℤ, (6 : ℤ) ∣ 5 * s * (15 * s - 4) ↔ (6 : ℤ) ∣ s) ∧
+      (∀ s : ℚ, 4 ≤ s → ∀ c2p2 : ℚ, 0 ≤ c2p2 →
+        (426 : ℚ) < p149UlrichChiEE 6 (2 * s) c2p2 - 2 ∧
+        (836 / 3 : ℚ) ≤ p149UlrichChiEE 6 (2 * s) c2p2 - 428 ∧
+        (∀ chi : ℤ, (chi : ℚ) = p149UlrichChiEE 6 (2 * s) c2p2 → (279 : ℤ) ≤ chi - 428))) ∧
+     ((p148CCI 3 6 = 37 ∧ (39 : ℚ) - 3 ^ 2 / 6 = 75 / 2 ∧ 37 < 38 ∧ 37 < 83) ∧
+      (∀ k h_k h_next : ℕ, 1 ≤ h_k → h_k ≤ k →
+        h_next ≤ p148MacaulayUp h_k k - 1 → h_next ≤ h_k - 1 ∧ h_next < h_k)) ∧
+     ((∀ {K : Type} [Field K] [CharZero K] (cols : Fin 5 → Fin 10),
+        Function.Injective cols →
+        (Matrix.of fun i j : Fin 5 ↦ ((cols j : ℕ) : K) ^ (i : ℕ)).det ≠ 0) ∧
+      (∀ (p : ℕ) [Fact (Nat.Prime p)], p ≠ 2 → ∀ v : ZMod p,
+        ∑ U : (ZMod p)ˣ, ∑ V : (ZMod p)ˣ,
+          quadraticChar (ZMod p) (U.val * V.val * v) = 0) ∧
+      (11 - 2 = 9 ∧ 3 + (108 - 12 - 12 + 2 - 1) - 2 = 86 ∧ 86 - 81 = 5)) ∧
+     ((∀ {K : Type} [Field K] (_ : (2 : K) ≠ 0) {n : ℕ} (Q A : Matrix (Fin n) (Fin n) K),
+        Q.det ≠ 0 → A.transpose * Q * A = Q →
+        ∀ (mPos mNeg : ℕ) (R : Polynomial K),
+          A.charpoly = (Polynomial.X - 1) ^ mPos * (Polynomial.X + 1) ^ mNeg * R →
+          R.eval 1 ≠ 0 → R.eval (-1) ≠ 0 →
+          A.charpoly.reverse = Polynomial.C ((-1 : K) ^ n * A.det) * A.charpoly ∧
+          ((-1 : K) ^ mPos = (-1 : K) ^ n * A.det) ∧
+          ((-1 : K) ^ mNeg = A.det) ∧
+          (mPos + mNeg) % 2 = n % 2) ∧
+      Irreducible (p149CY4_648_Q8.map (Int.castRingHom ℚ)) ∧
+      (∀ {L : Type} [Field L] [Algebra ℚ L] (k : ℕ), 1 ≤ k → ∀ ζ : L, ζ ^ k = 1 →
+        Polynomial.aeval ((49 : L) * ζ) (p149CY4_648_Q8.map (Int.castRingHom ℚ)) ≠ 0) ∧
+      (∀ (S : Finset (Fin 10)) (hS : S.card = 5),
+        (p149D5MinorMatrix (fun j ↦ S.orderEmbOfFin hS j)).det ≠ 0))) ∧
+    (∀ (X : AlgebraicGeometry.Scheme.{0}) (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
+      [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
+      (𝒪 : ClayAlgebraicObstructionInvariant d toSpecC p)
+      (W : Submodule ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * p)))
+      [Module.Finite ℚ W] (_ : 2 ≤ Module.finrank ℚ W)
+      {G : Type} (ρ : G → (W →ₗ[ℚ] W)),
+      (∀ U : Submodule ℚ W, (∀ g : G, ∀ w ∈ U, ρ g w ∈ U) → U = ⊥ ∨ U = ⊤) →
+      ∀ α ∈ W, 𝒪.eval α ≠ 0 →
+        ∃ (g : G) (w : W), 𝒪.eval (ρ g w).val ≠ 𝒪.eval w.val) ∧
+    (∀ (X : AlgebraicGeometry.Scheme.{0}) (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
+      [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
+      {B : Type} (b_ref : B) (𝒪 : B → ClayAlgebraicObstructionInvariant d toSpecC p)
+      (φ : ∀ b : B, (𝒪 b_ref).Target →ₗ[ℚ] (𝒪 b).Target),
+      (∀ b : B, Function.Injective (φ b) ∧
+        (𝒪 b).eval = (φ b).comp (𝒪 b_ref).eval) →
+      ∀ α, (∃ b₀ : B, (𝒪 b₀).eval α = 0) → ∀ b : B, (𝒪 b).eval α = 0) ∧
+    (∀ {B : Type} (X : B → AlgebraicGeometry.Scheme.{0}) (d p : ℕ)
+      (toSpecC : ∀ b : B, X b ⟶ SpecComplex.{0})
+      [∀ b : B, SmoothOfRelativeDimension d (toSpecC b)]
+      [∀ b : B, IsProjectiveOverSpecC (toSpecC b)]
+      (b_ref : B) (𝒪 : ∀ b : B, ClayAlgebraicObstructionInvariant d (toSpecC b) p)
+      (α : ∀ b : B, RationalSingularCohomology (TopCat.of (ComplexPoints (toSpecC b))) (2 * p))
+      (φ : ∀ b : B, (𝒪 b_ref).Target →ₗ[ℚ] (𝒪 b).Target),
+      (∀ b : B, Function.Injective (φ b) ∧
+        (𝒪 b).eval (α b) = φ b ((𝒪 b_ref).eval (α b_ref))) →
+      (∃ (b₀ : B) (z : RationalCodimCycle (X b₀) p),
+        smoothProjective_canonicalCycleClassMap (d := d) (toSpecC := toSpecC b₀) p z = α b₀) →
+      ∀ b : B, (𝒪 b).eval (α b) = 0) :=
+  ⟨phase149_symmetry_free_core_master_synthesis,
+   fun _ d p toSpecC _ _ 𝒪 W _ hdim _ ρ hirr _ hαW hne ↦
+     SolutionHarness.nonmonodromy_necessary_of_clayObstruction_on_irreducible_primitive
+       d p toSpecC 𝒪 W hdim ρ hirr hαW hne,
+   fun _ d p toSpecC _ _ _ b_ref 𝒪 φ hflat _ hspec ↦
+     SolutionHarness.flat_specialization_clayObstruction_vanishes
+       d p toSpecC b_ref 𝒪 φ hflat hspec,
+   fun X d p toSpecC _ _ b_ref 𝒪 α φ hflat hspec ↦
+     SolutionHarness.flat_family_algebraic_specialization_clayObstruction_vanishes
+       X d p toSpecC b_ref 𝒪 α φ hflat hspec⟩
+
+/-- TEST 90b (Somut Boş-Olmayan Tanıklar — `3 × 3` Tek-Rank `det = -1` Ortogonal Matris Üç-Kök
+Boşluğu & Somut `6 × 6` Pfaffian `[1/2, 1/2, 1/2, 1/2, 3/2, 5/2]` Evrensel Ulrich Tavanı):
+1. `A = !![-1, 0, 0; 0, 3/5, -4/5; 0, 4/5, 3/5]` (`Q = 1`, `n = 3`, `A.det = -1`) üzerinde
+   `orthogonal_oddRank_detNegOne_threeRoot_loophole` doğrudan çalıştırılır (`mPos = 0, mNeg = 1`,
+   `A.charpoly.eval 1 ≠ 0`).
+2. `a = ![1/2, 1/2, 1/2, 1/2, 3/2, 5/2] : Fin 6 → ℚ` üzerinde
+   `pfaffian_c2_prim_sq_le_ulrich_ceiling` doğrudan çalıştırılır (`653/6 ≤ 1001/6 < 687/2`). -/
+example :
+    let A : Matrix (Fin 3) (Fin 3) ℚ := !![-1, 0, 0; 0, 3 / 5, -4 / 5; 0, 4 / 5, 3 / 5]
+    let a : Fin 6 → ℚ := ![1 / 2, 1 / 2, 1 / 2, 1 / 2, 3 / 2, 5 / 2]
+    A.charpoly.eval 1 ≠ 0 ∧
+    p149PfaffianC2PrimSq 6 (∑ i : Fin 6, a i ^ 3) (∑ i : Fin 6, a i ^ 5) = 653 / 6 ∧
+    p149PfaffianC2PrimSq 6 (∑ i : Fin 6, a i ^ 3) (∑ i : Fin 6, a i ^ 5) ≤ 1001 / 6 ∧
+    (1001 / 6 : ℚ) < 687 / 2 := by
+  let A : Matrix (Fin 3) (Fin 3) ℚ := !![-1, 0, 0; 0, 3 / 5, -4 / 5; 0, 4 / 5, 3 / 5]
+  let a : Fin 6 → ℚ := ![1 / 2, 1 / 2, 1 / 2, 1 / 2, 3 / 2, 5 / 2]
+  have hA_orth : A.transpose * (1 : Matrix (Fin 3) (Fin 3) ℚ) * A = 1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [A, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
+  have hA_det : A.det = -1 := by
+    rw [Matrix.det_fin_three]
+    norm_num [A]
+  let R : Polynomial ℚ := Polynomial.X ^ 2 - Polynomial.C (6 / 5) * Polynomial.X + 1
+  have hA_ch : A.charpoly = (Polynomial.X - 1) ^ 0 * (Polynomial.X + 1) ^ 1 * R := by
+    rw [Matrix.charpoly, Matrix.det_fin_three]
+    simp only [Matrix.charmatrix, Matrix.sub_apply, Matrix.scalar_apply,
+      Matrix.diagonal_apply, RingHom.mapMatrix_apply, Matrix.map_apply, A, R,
+      pow_zero, pow_one, one_mul, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.reduceEq, ↓reduceIte,
+      zero_sub, map_zero, map_neg, map_one, zero_mul, mul_zero, add_zero,
+      sub_zero, sub_neg_eq_add]
+    have h35 : Polynomial.C (3 / 5 : ℚ) * Polynomial.C (3 / 5) +
+        Polynomial.C (4 / 5) * Polynomial.C (4 / 5) = 1 := by
+      rw [← map_mul, ← map_mul, ← map_add]; norm_num
+    have h65 : Polynomial.C (3 / 5 : ℚ) + Polynomial.C (3 / 5) = Polynomial.C (6 / 5) := by
+      rw [← map_add]; norm_num
+    have hm45 : Polynomial.C (-4 / 5 : ℚ) = -Polynomial.C (4 / 5) := by
+      rw [← map_neg]; congr 1; norm_num
+    rw [hm45]
+    linear_combination (Polynomial.X + 1) * h35 - (Polynomial.X + 1) * Polynomial.X * h65
+  have hR1 : R.eval 1 ≠ 0 := by simp [R]; norm_num
+  have hRm1 : R.eval (-1) ≠ 0 := by simp [R]; norm_num
+  have hB2 := orthogonal_oddRank_detNegOne_threeRoot_loophole (by norm_num : (2 : ℚ) ≠ 0)
+    (1 : Matrix (Fin 3) (Fin 3) ℚ) A (by simp) hA_orth (by decide) hA_det
+    0 1 R hA_ch hR1 hRm1
+  have ha_ge : ∀ i ∈ (Finset.univ : Finset (Fin 6)), (1 / 2 : ℚ) ≤ a i := by
+    intro i _
+    fin_cases i <;> norm_num [a]
+  have ha_sum : ∑ i : Fin 6, a i = 6 := by
+    rw [Fin.sum_univ_six]; norm_num [a]
+  have hU := pfaffian_c2_prim_sq_le_ulrich_ceiling Finset.univ Finset.univ_nonempty a 6
+    ha_ge ha_sum (by norm_num)
+  have hU6 : (6 : ℚ) * (6 ^ 2 - 1) * (4 * 6 ^ 2 - 1) / 180 = 1001 / 6 := by norm_num
+  rw [hU6] at hU
+  have hval : p149PfaffianC2PrimSq 6 (∑ i : Fin 6, a i ^ 3) (∑ i : Fin 6, a i ^ 5) = 653 / 6 := by
+    rw [Fin.sum_univ_six, Fin.sum_univ_six]
+    norm_num [a, p149PfaffianC2PrimSq]
+  exact ⟨hB2.2.2.2 rfl, hval, hU, by norm_num⟩
+
+/-- TEST 90c (Faz 149 Genişletilmiş Sınır-Durum Tanıkları — Belirsiz `Q ≠ 1`, Çift/Tek-Rank
+`det = ±1`, Sonlu Cisim `ZMod 7`, Vandermonde `5 × 10` & Kuadratik Karakter):
+1. Çift-rank `n = 2`, belirsiz hiperbolik `Q = !![0, 1; 1, 0] ≠ 1`, `A = !![0, 1; 1, 0]`
+   (`det = -1`) üzerinde `orthogonal_charpoly_reverse_and_exact_parity`: `mPos = 1, mNeg = 1`.
+2. Tek-rank `n = 3`, `det = +1`, `A₊ = !![1, 0, 0; 0, 3/5, -4/5; 0, 4/5, 3/5]` üzerinde
+   `orthogonal_charpoly_reverse_and_exact_parity`: `mPos = 1` tek, `mNeg = 0` çift.
+3. Pozitif karakteristikli `ZMod 7` (`char ≠ 2`) üzerinde `Q₇ = !![1, 0; 0, 2]`,
+   `A₇ = !![1, 0; 0, -1]`: ters polinom ve kesin parite.
+4. `vandermonde_five_of_ten_det_ne_zero` (`![0, 2, 4, 7, 9]` over `ℚ`) &
+   `quadraticChar_unit_pair_sum_eq_zero` (`p = 7, v = 3`). -/
+example :
+    let Q₂ : Matrix (Fin 2) (Fin 2) ℚ := !![0, 1; 1, 0]
+    let A₂ : Matrix (Fin 2) (Fin 2) ℚ := !![0, 1; 1, 0]
+    let A₃ : Matrix (Fin 3) (Fin 3) ℚ := !![1, 0, 0; 0, 3 / 5, -4 / 5; 0, 4 / 5, 3 / 5]
+    let A₇ : Matrix (Fin 2) (Fin 2) (ZMod 7) := !![1, 0; 0, -1]
+    let cols : Fin 5 → Fin 10 := ![0, 2, 4, 7, 9]
+    have : Fact (Nat.Prime 7) := ⟨by decide⟩
+    (Q₂ ≠ 1 ∧ A₂.charpoly.reverse = Polynomial.C ((-1 : ℚ) ^ 2 * A₂.det) * A₂.charpoly ∧
+     ((-1 : ℚ) ^ 1 = (-1 : ℚ) ^ 2 * A₂.det) ∧ ((-1 : ℚ) ^ 1 = A₂.det)) ∧
+    (A₃.charpoly.reverse = Polynomial.C ((-1 : ℚ) ^ 3 * A₃.det) * A₃.charpoly ∧
+     ((-1 : ℚ) ^ 1 = (-1 : ℚ) ^ 3 * A₃.det) ∧ ((-1 : ℚ) ^ 0 = A₃.det)) ∧
+    (A₇.charpoly.reverse = Polynomial.C ((-1 : ZMod 7) ^ 2 * A₇.det) * A₇.charpoly ∧
+     ((-1 : ZMod 7) ^ 1 = A₇.det)) ∧
+    ((Matrix.of fun i j : Fin 5 ↦ ((cols j : ℕ) : ℚ) ^ (i : ℕ)).det ≠ 0) ∧
+    (∑ U : (ZMod 7)ˣ, ∑ V : (ZMod 7)ˣ, quadraticChar (ZMod 7) (U.val * V.val * 3) = 0) := by
+  have : Fact (Nat.Prime 7) := ⟨by decide⟩
+  let Q₂ : Matrix (Fin 2) (Fin 2) ℚ := !![0, 1; 1, 0]
+  let A₂ : Matrix (Fin 2) (Fin 2) ℚ := !![0, 1; 1, 0]
+  have hQ₂_ne : Q₂ ≠ 1 := by
+    intro h
+    have h00 := congr_fun (congr_fun h 0) 0
+    norm_num [Q₂] at h00
+  have hQ₂_det : Q₂.det ≠ 0 := by rw [Matrix.det_fin_two]; norm_num [Q₂]
+  have hA₂_orth : A₂.transpose * Q₂ * A₂ = Q₂ := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [A₂, Q₂, Matrix.mul_apply, Fin.sum_univ_two]
+  have hA₂_ch : A₂.charpoly = (Polynomial.X - 1) ^ 1 * (Polynomial.X + 1) ^ 1 * 1 := by
+    rw [Matrix.charpoly, Matrix.det_fin_two]
+    simp only [Matrix.charmatrix, Matrix.sub_apply, Matrix.scalar_apply,
+      Matrix.diagonal_apply, RingHom.mapMatrix_apply, Matrix.map_apply, A₂,
+      pow_one, mul_one, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Fin.isValue, Fin.reduceEq, ↓reduceIte,
+      map_zero, map_one, sub_zero, zero_sub]
+    ring
+  have hB2_even := orthogonal_charpoly_reverse_and_exact_parity (by norm_num : (2 : ℚ) ≠ 0)
+    Q₂ A₂ hQ₂_det hA₂_orth 1 1 1 hA₂_ch (by simp) (by simp)
+  let A₃ : Matrix (Fin 3) (Fin 3) ℚ := !![1, 0, 0; 0, 3 / 5, -4 / 5; 0, 4 / 5, 3 / 5]
+  have hA₃_orth : A₃.transpose * (1 : Matrix (Fin 3) (Fin 3) ℚ) * A₃ = 1 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [A₃, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
+  let R₃ : Polynomial ℚ := Polynomial.X ^ 2 - Polynomial.C (6 / 5) * Polynomial.X + 1
+  have hA₃_ch : A₃.charpoly = (Polynomial.X - 1) ^ 1 * (Polynomial.X + 1) ^ 0 * R₃ := by
+    rw [Matrix.charpoly, Matrix.det_fin_three]
+    simp only [Matrix.charmatrix, Matrix.sub_apply, Matrix.scalar_apply,
+      Matrix.diagonal_apply, RingHom.mapMatrix_apply, Matrix.map_apply, A₃, R₃,
+      pow_zero, pow_one, mul_one, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.reduceEq, ↓reduceIte,
+      zero_sub, map_zero, map_one, zero_mul, mul_zero, add_zero, sub_zero]
+    have h35 : Polynomial.C (3 / 5 : ℚ) * Polynomial.C (3 / 5) +
+        Polynomial.C (4 / 5) * Polynomial.C (4 / 5) = 1 := by
+      rw [← map_mul, ← map_mul, ← map_add]; norm_num
+    have h65 : Polynomial.C (3 / 5 : ℚ) + Polynomial.C (3 / 5) = Polynomial.C (6 / 5) := by
+      rw [← map_add]; norm_num
+    have hm45 : Polynomial.C (-4 / 5 : ℚ) = -Polynomial.C (4 / 5) := by
+      rw [← map_neg]; congr 1; norm_num
+    rw [hm45]
+    linear_combination (Polynomial.X - 1) * h35 - (Polynomial.X - 1) * Polynomial.X * h65
+  have hB2_odd := orthogonal_charpoly_reverse_and_exact_parity (by norm_num : (2 : ℚ) ≠ 0)
+    (1 : Matrix (Fin 3) (Fin 3) ℚ) A₃ (by simp) hA₃_orth 1 0 R₃ hA₃_ch
+    (by simp [R₃]; norm_num) (by simp [R₃]; norm_num)
+  let Q₇ : Matrix (Fin 2) (Fin 2) (ZMod 7) := !![1, 0; 0, 2]
+  let A₇ : Matrix (Fin 2) (Fin 2) (ZMod 7) := !![1, 0; 0, -1]
+  have hQ₇_det : Q₇.det ≠ 0 := by
+    rw [Matrix.det_fin_two]
+    simp only [Q₇, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Fin.isValue, mul_zero, sub_zero, one_mul]
+    intro h
+    have hv : (2 : ZMod 7).val = (0 : ZMod 7).val := congr_arg ZMod.val h
+    have h2v : (2 : ZMod 7).val = 2 := rfl
+    have h0v : (0 : ZMod 7).val = 0 := rfl
+    omega
+  have hA₇_orth : A₇.transpose * Q₇ * A₇ = Q₇ := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [A₇, Q₇, Matrix.mul_apply, Fin.sum_univ_two]
+  have hA₇_ch : A₇.charpoly = (Polynomial.X - 1) ^ 1 * (Polynomial.X + 1) ^ 1 * 1 := by
+    rw [Matrix.charpoly, Matrix.det_fin_two]
+    simp only [Matrix.charmatrix, Matrix.sub_apply, Matrix.scalar_apply,
+      Matrix.diagonal_apply, RingHom.mapMatrix_apply, Matrix.map_apply, A₇,
+      pow_one, mul_one, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Fin.isValue, Fin.reduceEq, ↓reduceIte,
+      map_zero, map_one, map_neg, sub_zero, sub_neg_eq_add]
+    ring
+  have h2_7 : (2 : ZMod 7) ≠ 0 := by
+    intro h
+    have hv : (2 : ZMod 7).val = (0 : ZMod 7).val := congr_arg ZMod.val h
+    have h2v : (2 : ZMod 7).val = 2 := rfl
+    have h0v : (0 : ZMod 7).val = 0 := rfl
+    omega
+  have hB2_mod7 := orthogonal_charpoly_reverse_and_exact_parity h2_7
+    Q₇ A₇ hQ₇_det hA₇_orth 1 1 1 hA₇_ch (by simp) (by simp)
+  let cols : Fin 5 → Fin 10 := ![0, 2, 4, 7, 9]
+  have hcols_inj : Function.Injective cols := by
+    intro i j h; fin_cases i <;> fin_cases j <;> simp [cols] at h ⊢
+  exact ⟨⟨hQ₂_ne, hB2_even.1, hB2_even.2.1, hB2_even.2.2.1⟩,
+    ⟨hB2_odd.1, hB2_odd.2.1, hB2_odd.2.2.1⟩,
+    ⟨hB2_mod7.1, hB2_mod7.2.2.1⟩,
+    vandermonde_five_of_ten_det_ne_zero cols hcols_inj,
+    quadraticChar_unit_pair_sum_eq_zero 7 (by decide) 3⟩
+
+/-- TEST 90d (Faz 149 Derin Sınır-Durum Tanıkları — Cisim-Olmayan `CommRing ℤ`, Simetrik-Olmayan
+Simplektik `Q ≠ Qᵀ`, `n = 0` Sınırı, Koşulsuz `±1`-Çarpanlaştırma Varlığı, Tek-Referanslı İnj.
+Düz-Kesit, `CY4_{648}` `Q₈` `ℂ`-Birim-Kök Yokluğu & `(1,1)` Düzgünlüğü, Ulrich Eşitlik-Iff & `d=1`
+Keskinlik Sınırı):
+1. `orthogonal_det_sq_and_eigenvalue` cisim-olmayan `CommRing ℤ` üzerinde (`Q = A = !![0,1;1,0]`).
+2. Simetrik-olmayan **simplektik** `Q_sp = !![0,1;-1,0]` (`Q_spᵀ ≠ Q_sp`) ve `A_sp = !![2,1;1,1]`
+   üzerinde `orthogonal_charpoly_reverse_and_exact_parity` (`mPos = 0, mNeg = 0`).
+3. `n = 0` (`Fin 0`) sınırı üzerinde `orthogonal_charpoly_reverse_and_exact_parity`.
+4. `orthogonal_exists_pm_one_factorization_and_parity` (`A = !![1,0,0;0,1,0;0,0,-1]` üzerinde
+   koşulsuz çarpanlaştırma ve `A.charpoly.eval (-1) = 0`) + üç-kök dalı.
+5. Tek-referanslı (`b_ref = true`, `b₀ = false`) injektif `flat_section_obstruction_vanishes`.
+6. `cy4_648_Q8_no_scaled_integral_root` üzerinde tüm `ℂ` birim kökleri (`ζ^k = 1 ⇒ Q₈(49ζ) ≠ 0`),
+   artı `CY4_{648}` `(1, 1)` lifinin hem `ℚ` hem `ZMod 7` üzerinde düzgünlüğü.
+7. `pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff`: `d = 2` eşitlik (`![1/2,1/2,1/2,1/2]`), `d = 2`
+   kesin eşitsizlik (`![1/2, 3/2]`) ve `d = 1` keskinlik tanığı (`![1]`, `0 = 0`, `1 ≠ 1/2`). -/
+example :
+    let AZ : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, 0]
+    let Qsp : Matrix (Fin 2) (Fin 2) ℚ := !![0, 1; -1, 0]
+    let Asp : Matrix (Fin 2) (Fin 2) ℚ := !![2, 1; 1, 1]
+    let A0 : Matrix (Fin 0) (Fin 0) ℚ := 1
+    let A3 : Matrix (Fin 3) (Fin 3) ℚ := !![1, 0, 0; 0, 1, 0; 0, 0, -1]
+    let a2 : Fin 4 → ℚ := ![1 / 2, 1 / 2, 1 / 2, 1 / 2]
+    let a2_ne : Fin 2 → ℚ := ![1 / 2, 3 / 2]
+    let a1 : Fin 1 → ℚ := ![1]
+    let L : (Fin 2 → ℚ) →ₗ[ℚ] ℚ :=
+      LinearMap.proj (R := ℚ) (φ := fun _ : Fin 2 ↦ ℚ) 0 +
+      LinearMap.proj (R := ℚ) (φ := fun _ : Fin 2 ↦ ℚ) 1
+    let Oflat : Bool → ((Fin 2 → ℚ) →ₗ[ℚ] ℚ) := fun b ↦ if b then (2 : ℚ) • L else L
+    have : Fact (Nat.Prime 7) := ⟨by decide⟩
+    (AZ.det ^ 2 = 1 ∧ (1 - (-1 : ℤ) ^ 2 * AZ.det) * (AZ - (1 : ℤ) • 1).det = 0) ∧
+    (Qsp.transpose ≠ Qsp ∧
+     Asp.charpoly.reverse = Polynomial.C ((-1 : ℚ) ^ 2 * Asp.det) * Asp.charpoly) ∧
+    (A0.charpoly.reverse = Polynomial.C ((-1 : ℚ) ^ 0 * A0.det) * A0.charpoly) ∧
+    (A3.charpoly.eval (-1) = 0 ∧
+     ∃ mPos mNeg R, A3.charpoly = (Polynomial.X - 1) ^ mPos * (Polynomial.X + 1) ^ mNeg * R ∧
+       R.eval 1 ≠ 0 ∧ R.eval (-1) ≠ 0 ∧ mPos % 2 = 0 ∧ mNeg % 2 = 1) ∧
+    (∀ b : Bool, Oflat b ![1, -1] = 0) ∧
+    (∀ (k : ℕ), 1 ≤ k → ∀ ζ : ℂ, ζ ^ k = 1 →
+      Polynomial.aeval ((49 : ℂ) * ζ) (p149CY4_648_Q8.map (Int.castRingHom ℚ)) ≠ 0) ∧
+    (¬ ∃ x : Fin 6 → ℚ, (∃ i : Fin 6, x i ≠ 0) ∧
+      ∀ i : Fin 6, MvPolynomial.eval x (MvPolynomial.pderiv i (p149CY4_648_F (1 : ℚ) 1)) = 0) ∧
+    (¬ ∃ x : Fin 6 → ZMod 7, (∃ i : Fin 6, x i ≠ 0) ∧
+      ∀ i : Fin 6,
+        MvPolynomial.eval x (MvPolynomial.pderiv i (p149CY4_648_F (1 : ZMod 7) 1)) = 0) ∧
+    ((p149PfaffianC2PrimSq 2 (∑ i : Fin 4, a2 i ^ 3) (∑ i : Fin 4, a2 i ^ 5) =
+        (2 : ℚ) * (2 ^ 2 - 1) * (4 * 2 ^ 2 - 1) / 180) ∧
+     (p149PfaffianC2PrimSq 2 (∑ i : Fin 2, a2_ne i ^ 3) (∑ i : Fin 2, a2_ne i ^ 5) ≠
+        (2 : ℚ) * (2 ^ 2 - 1) * (4 * 2 ^ 2 - 1) / 180) ∧
+     (p149PfaffianC2PrimSq 1 (∑ i : Fin 1, a1 i ^ 3) (∑ i : Fin 1, a1 i ^ 5) =
+        (1 : ℚ) * (1 ^ 2 - 1) * (4 * 1 ^ 2 - 1) / 180 ∧ a1 0 ≠ 1 / 2)) := by
+  have : Fact (Nat.Prime 7) := ⟨by decide⟩
+  let QZ : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, 0]
+  let AZ : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, 0]
+  have hQZ_unit : IsUnit QZ.det := by
+    have hd : QZ.det = -1 := by rw [Matrix.det_fin_two]; norm_num [QZ]
+    rw [hd]; exact isUnit_one.neg
+  have hAZ_orth : AZ.transpose * QZ * AZ = QZ := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [AZ, QZ, Matrix.mul_apply, Fin.sum_univ_two]
+  have hZ := orthogonal_det_sq_and_eigenvalue QZ AZ hQZ_unit hAZ_orth 1 (by ring)
+  let Qsp : Matrix (Fin 2) (Fin 2) ℚ := !![0, 1; -1, 0]
+  let Asp : Matrix (Fin 2) (Fin 2) ℚ := !![2, 1; 1, 1]
+  have hQsp_nsym : Qsp.transpose ≠ Qsp := by
+    intro h
+    have h01 := congr_fun (congr_fun h 0) 1
+    norm_num [Qsp] at h01
+  have hQsp_det : Qsp.det ≠ 0 := by rw [Matrix.det_fin_two]; norm_num [Qsp]
+  have hAsp_orth : Asp.transpose * Qsp * Asp = Qsp := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Asp, Qsp, Matrix.mul_apply, Fin.sum_univ_two] <;> norm_num
+  let Rsp : Polynomial ℚ := Polynomial.X ^ 2 - Polynomial.C 3 * Polynomial.X + 1
+  have hAsp_ch : Asp.charpoly = (Polynomial.X - 1) ^ 0 * (Polynomial.X + 1) ^ 0 * Rsp := by
+    rw [Matrix.charpoly, Matrix.det_fin_two]
+    simp only [Matrix.charmatrix, Matrix.sub_apply, Matrix.scalar_apply,
+      Matrix.diagonal_apply, RingHom.mapMatrix_apply, Matrix.map_apply, Asp, Rsp,
+      pow_zero, one_mul, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Fin.isValue, Fin.reduceEq, ↓reduceIte, map_one, zero_sub]
+    have hC2 : Polynomial.C (2 : ℚ) = 2 := by
+      rw [show (2 : ℚ) = 1 + 1 by norm_num, map_add, map_one]; ring
+    have hC3 : Polynomial.C (3 : ℚ) = 3 := by
+      rw [show (3 : ℚ) = 1 + 1 + 1 by norm_num, map_add, map_add, map_one]; ring
+    rw [hC2, hC3]
+    ring
+  have hsp := orthogonal_charpoly_reverse_and_exact_parity (by norm_num : (2 : ℚ) ≠ 0)
+    Qsp Asp hQsp_det hAsp_orth 0 0 Rsp hAsp_ch (by simp [Rsp]; norm_num) (by simp [Rsp]; norm_num)
+  let A0 : Matrix (Fin 0) (Fin 0) ℚ := 1
+  have hA0_ch : A0.charpoly = (Polynomial.X - 1) ^ 0 * (Polynomial.X + 1) ^ 0 * 1 := by
+    simp [A0, Matrix.charpoly]
+  have h0 := orthogonal_charpoly_reverse_and_exact_parity (by norm_num : (2 : ℚ) ≠ 0)
+    A0 A0 (by simp [A0]) (by simp [A0]) 0 0 1 hA0_ch (by simp) (by simp)
+  let A3 : Matrix (Fin 3) (Fin 3) ℚ := !![1, 0, 0; 0, 1, 0; 0, 0, -1]
+  have hA3_orth : A3.transpose * (1 : Matrix (Fin 3) (Fin 3) ℚ) * A3 = 1 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [A3, Matrix.mul_apply, Fin.sum_univ_three]
+  have hA3_det : A3.det = -1 := by rw [Matrix.det_fin_three]; norm_num [A3]
+  have hA3_ex := orthogonal_exists_pm_one_factorization_and_parity (by norm_num : (2 : ℚ) ≠ 0)
+    (1 : Matrix (Fin 3) (Fin 3) ℚ) A3 (by simp) hA3_orth
+  obtain ⟨mPos, mNeg, R, hfac, hR1, hRm1, _, _, _⟩ := hA3_ex.1
+  have h3root := orthogonal_oddRank_detNegOne_threeRoot_loophole (by norm_num : (2 : ℚ) ≠ 0)
+    (1 : Matrix (Fin 3) (Fin 3) ℚ) A3 (by simp) hA3_orth (by decide) hA3_det
+    mPos mNeg R hfac hR1 hRm1
+  let L : (Fin 2 → ℚ) →ₗ[ℚ] ℚ :=
+    LinearMap.proj (R := ℚ) (φ := fun _ : Fin 2 ↦ ℚ) 0 +
+    LinearMap.proj (R := ℚ) (φ := fun _ : Fin 2 ↦ ℚ) 1
+  let Oflat : Bool → ((Fin 2 → ℚ) →ₗ[ℚ] ℚ) := fun b ↦ if b then (2 : ℚ) • L else L
+  have hflat_check : ∀ b : Bool, Oflat b ![1, -1] = 0 :=
+    flat_section_obstruction_vanishes (fun _ : Bool ↦ ℚ) true Oflat
+      (fun b : Bool ↦ if b then LinearMap.id else (1 / 2 : ℚ) • LinearMap.id)
+      (fun b ↦ by
+        cases b
+        · exact ⟨fun x y h ↦ by
+            have h' : (1 / 2 : ℚ) * x = (1 / 2 : ℚ) * y := by simpa using h
+            linarith,
+            LinearMap.ext fun v ↦ by simp [Oflat]⟩
+        · exact ⟨Function.injective_id, LinearMap.ext fun v ↦ by simp [Oflat]⟩)
+      ⟨false, by simp [Oflat, L]⟩
+  have hsmQ : ¬ ∃ x : Fin 6 → ℚ, (∃ i : Fin 6, x i ≠ 0) ∧
+      ∀ i : Fin 6, MvPolynomial.eval x (MvPolynomial.pderiv i (p149CY4_648_F (1 : ℚ) 1)) = 0 := by
+    rintro ⟨x, hx, hgrad⟩
+    have h0' := universal_orthogonal_frobenius_parity_cy4_648_charpoly_and_d5_smooth.2.2.1.2.1
+      (K := ℚ) (by norm_num : (2 : ℚ) ≠ 0) (by norm_num : (3 : ℚ) ≠ 0) 1 1 x hgrad hx
+    norm_num at h0'
+  have h2_7 : (2 : ZMod 7) ≠ 0 := fun h ↦ by
+    have hv : (2 : ZMod 7).val = (0 : ZMod 7).val := congr_arg ZMod.val h
+    change 2 = 0 at hv; omega
+  have h3_7 : (3 : ZMod 7) ≠ 0 := fun h ↦ by
+    have hv : (3 : ZMod 7).val = (0 : ZMod 7).val := congr_arg ZMod.val h
+    change 3 = 0 at hv; omega
+  have hsm7 : ¬ ∃ x : Fin 6 → ZMod 7, (∃ i : Fin 6, x i ≠ 0) ∧
+      ∀ i : Fin 6,
+        MvPolynomial.eval x (MvPolynomial.pderiv i (p149CY4_648_F (1 : ZMod 7) 1)) = 0 := by
+    rintro ⟨x, hx, hgrad⟩
+    have h0' := universal_orthogonal_frobenius_parity_cy4_648_charpoly_and_d5_smooth.2.2.1.2.1
+      (K := ZMod 7) h2_7 h3_7 1 1 x hgrad hx
+    have h45 : (45 : ZMod 7) = 0 := by
+      calc (45 : ZMod 7) =
+            ((1 : ZMod 7) ^ 2 - 4) * ((1 + 2) ^ 2 - 4 * 1 ^ 6) * ((1 - 2) ^ 2 - 4 * 1 ^ 6) := by
+            ring
+        _ = 0 := h0'
+    have hv : (45 : ZMod 7).val = (0 : ZMod 7).val := congr_arg ZMod.val h45
+    change 3 = 0 at hv; omega
+  let a2 : Fin 4 → ℚ := ![1 / 2, 1 / 2, 1 / 2, 1 / 2]
+  have ha2_eq : p149PfaffianC2PrimSq 2 (∑ i : Fin 4, a2 i ^ 3) (∑ i : Fin 4, a2 i ^ 5) =
+      (2 : ℚ) * (2 ^ 2 - 1) * (4 * 2 ^ 2 - 1) / 180 := by
+    refine (pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff Finset.univ Finset.univ_nonempty a2 2
+      (fun i _ ↦ by fin_cases i <;> norm_num [a2])
+      (by rw [Fin.sum_univ_four]; norm_num [a2]) (by norm_num)).1.mpr ?_
+    intro i _; fin_cases i <;> norm_num [a2]
+  let a2_ne : Fin 2 → ℚ := ![1 / 2, 3 / 2]
+  have ha2_ne : p149PfaffianC2PrimSq 2 (∑ i : Fin 2, a2_ne i ^ 3) (∑ i : Fin 2, a2_ne i ^ 5) ≠
+      (2 : ℚ) * (2 ^ 2 - 1) * (4 * 2 ^ 2 - 1) / 180 := by
+    intro heq
+    have hall := (pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff Finset.univ Finset.univ_nonempty a2_ne 2
+      (fun i _ ↦ by fin_cases i <;> norm_num [a2_ne])
+      (by rw [Fin.sum_univ_two]; norm_num [a2_ne]) (by norm_num)).1.mp heq
+    have h1 := hall 1 (Finset.mem_univ 1)
+    norm_num [a2_ne] at h1
+  let a1 : Fin 1 → ℚ := ![1]
+  have ha1_eq : p149PfaffianC2PrimSq 1 (∑ i : Fin 1, a1 i ^ 3) (∑ i : Fin 1, a1 i ^ 5) =
+      (1 : ℚ) * (1 ^ 2 - 1) * (4 * 1 ^ 2 - 1) / 180 ∧ a1 0 ≠ 1 / 2 := by
+    refine ⟨by norm_num [a1, p149PfaffianC2PrimSq], by norm_num [a1]⟩
+  exact ⟨hZ, ⟨hQsp_nsym, hsp.1⟩, h0.1,
+    ⟨hA3_ex.2.2 (by decide) hA3_det,
+      ⟨mPos, mNeg, R, hfac, hR1, hRm1, h3root.1, h3root.2.1⟩⟩,
+    hflat_check, fun k hk ζ hζ ↦ cy4_648_Q8_no_scaled_integral_root.2 k hk ζ hζ,
+    hsmQ, hsm7, ⟨ha2_eq, ha2_ne, ha1_eq⟩⟩
+
+end Phase149AndHarnessB1B3Tests
 
 end HodgeConjecture.Tests

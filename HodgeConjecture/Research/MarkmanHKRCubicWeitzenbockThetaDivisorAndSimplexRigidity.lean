@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase130NonCliffordBochnerProjectiveMonadAndGlobalNonShimuraClosure
+public import HodgeConjecture.Research.NonCliffordBochnerProjectiveMonadAndGlobalNonShimuraClosure
 
 /-!
 # Faz 131 (Rapor 41): 1. Kapı (Pozitif Çekirdek `n = 5` `𝒜₅`) — Fourier–Mukai Boyut Düşüşü

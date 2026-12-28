@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase143RMA6GlobalComplexesMukaiIndexConstantCurvatureAndA3xA3Closure
+public import HodgeConjecture.Research.RMA6GlobalComplexesMukaiIndexConstantCurvatureAndA3xA3Closure
 import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!

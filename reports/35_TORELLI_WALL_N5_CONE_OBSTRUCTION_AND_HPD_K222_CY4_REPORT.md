@@ -1,4 +1,4 @@
-# Report 35 — Phase 125: Universal `n = 5` Torelli-Wall Codim-2 Cone Obstruction (`16/16` Complete Closure), `X_{2,2,2,2,2}` `10 × 10` HPD Double Cover, Universal `ℚ(√(1-x))` 2-Isogeny 2-Cycle on `M_tw(x)`, and Exact Geometric Models for `X_{4,6}` / Thin-Monodromy `THIN-1`
+# Report 35 — Universal `n = 5` Torelli-Wall Codim-2 Cone Obstruction (`16/16` Complete Closure), `X_{2,2,2,2,2}` `10 × 10` HPD Double Cover, Universal `ℚ(√(1-x))` 2-Isogeny 2-Cycle on `M_tw(x)`, and Exact Geometric Models for `X_{4,6}` / Thin-Monodromy `THIN-1`
 
 **Date:** 2026-12-21  
 **Formal Lean 4 Module:** `HodgeConjecture/Research/TorelliWallN5ConeObstructionAndHPDK222CY4TwoCycleClosure.lean` (`668` LOC, `6` public theorems, `0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `7.9s` build)  
@@ -68,7 +68,7 @@ The three canonical vector-bundle cones breaking the $D < 0$ `Sec₂(𝕊₅⁺)
 ## 3. Independent Zero-Float Audits, Transparency Boundary, and External Classical Theorems
 
 - **Lean 4 Kernel-Verified Portion:** All 6 public theorems above (`668` LOC, `0 sorry`, `0` custom axioms, `0 native_decide`, `0` warnings).
-- **Independent Exact / Zero-Float Python Audits (`brain/550dc760-.../scratch/exp125a..r`, 18 scripts):**
+- **Independent Exact / Zero-Float Python Pre-Audits (18 exploratory scripts; core theorems machine-verified in Lean 4 above):**
   - `exp125a..e`: Exact cohomology tables of `W₃(C₅)`, Clifford contraction ranks (`20/45` vs `30/45`), `118`-family / `17,460`-twist scan (`16/16` complete closure), and `Sym²(E₁)(4x)` `25/25` GRR verification.
   - `exp125f..k,m,n,p,q,r`: `X_{2,2,2,2,2}` 16-character HPD decomposition, `Y_sign^+(x)` zero-error match at `p = 7..31` (`D = 5, 41`), `M_tw(x)` closed trace verification across `46/46` `(x, p)` pairs, and untwisted scans of `55` `(1,1)` / `330` `(2,1)` / `9` `(2,2)` curves (archived in `logs/dead_ends.md`).
   - `exp125l,o,p,r`: Exact $\mathbb{F}_p$ verifications for `X_{4,6} = K_4 × E_{1/6, 5/6}` (`p = 13, 37`, zero error) and `THIN-1 = CY3_oct * (1 - x/t)^{-1/2}` (`p = 17, 41`, zero error).

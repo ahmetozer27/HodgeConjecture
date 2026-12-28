@@ -1,7 +1,7 @@
-# Report 47 — Phase 141: Universal $K3^{[p]}$ Fixed-Locus Norm-$p$ Hodge Similarity Jump Theorem (`141-THM-K3P-SIM`), Mukai Group Discriminant Identity, Rank-6 Kuga–Satake Dichotomy, $\mathrm{SO}(3,4)$ Hyperkähler Metric, and `CY5` / Mirror Lawlor Obstructions
+# Report 47 — Universal $K3^{[p]}$ Fixed-Locus Norm-$p$ Hodge Similarity Jump Theorem (`141-THM-K3P-SIM`), Mukai Group Discriminant Identity, Rank-6 Kuga–Satake Dichotomy, $\mathrm{SO}(3,4)$ Hyperkähler Metric, and `CY5` / Mirror Lawlor Obstructions
 
 > **Status:** **100% Machine-Verified in Lean 4 + Mathlib4** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings).
-> - **Lean Module:** [`HodgeConjecture/Research/Phase141K3pFixedLocusNormPSimilarityJumpAndKSDichotomyClosure.lean`](../HodgeConjecture/Research/Phase141K3pFixedLocusNormPSimilarityJumpAndKSDichotomyClosure.lean) (`616` LOC, `6` public theorems, `6.9s` compile)
+> - **Lean Module:** [`HodgeConjecture/Research/K3pFixedLocusNormPSimilarityJumpAndKSDichotomyClosure.lean`](../HodgeConjecture/Research/K3pFixedLocusNormPSimilarityJumpAndKSDichotomyClosure.lean) (`616` LOC, `6` public theorems, `6.9s` compile)
 > - **Library Entry:** `#67` in [`HodgeConjecture.lean`](../HodgeConjecture.lean)
 > - **Sanity Test:** `TEST 81` in [`Tests/SanityTests.lean`](../Tests/SanityTests.lean)
 > - **Kernel Axiom Verification:** `2,370 / 2,370` theorems verified strictly under `[propext, Classical.choice, Quot.sound]` in [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean)

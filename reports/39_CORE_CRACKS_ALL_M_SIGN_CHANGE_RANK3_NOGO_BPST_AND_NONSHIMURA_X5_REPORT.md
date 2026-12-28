@@ -1,7 +1,7 @@
-# Report 39 — Phase 129 Closure of Both Remaining Clay Millennium Core Cracks: Universal All-$M$ Sign-Change Complex No-Go, Rank-3 Topological No-Go, $\mathbb{P}^5$ Rank-12 $\mathrm{Ext}^2$ Explosion, BPST Bochner Calibration, and Minimal Non-Shimura $(0, 2, 4, 2, 0)$ Quintic $X_5(t_1, t_2)/G_M$
+# Report 39 — Closure of Both Remaining Clay Millennium Core Cracks: Universal All-$M$ Sign-Change Complex No-Go, Rank-3 Topological No-Go, $\mathbb{P}^5$ Rank-12 $\mathrm{Ext}^2$ Explosion, BPST Bochner Calibration, and Minimal Non-Shimura $(0, 2, 4, 2, 0)$ Quintic $X_5(t_1, t_2)/G_M$
 
 **Phase:** 129 (Crack 1: Positive Core $n = 5$ $\mathcal{A}_5$ + Crack 2: Negative Core Rational $\mathbb{Q}$ Counterexample Hunt)  
-**Lean 4 Closure Module:** [`HodgeConjecture/Research/Phase129CoreCracksRank3ChernSignChangeAndNonShimuraX5Closure.lean`](../HodgeConjecture/Research/Phase129CoreCracksRank3ChernSignChangeAndNonShimuraX5Closure.lean) (`669` LOC)  
+**Lean 4 Closure Module:** [`HodgeConjecture/Research/CoreCracksRank3ChernSignChangeAndNonShimuraX5Closure.lean`](../HodgeConjecture/Research/CoreCracksRank3ChernSignChangeAndNonShimuraX5Closure.lean) (`669` LOC)  
 **Verification Status:** Lean 4 + Mathlib4 (`0 sorry`, `0 admit`, `0` custom `axiom`, `0` new `structure`, `0 opaque`, `0 native_decide`, `0` warnings; `TEST 73/73`, `217` Lean files, `2,319 / 2,319` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`).
 
 ---

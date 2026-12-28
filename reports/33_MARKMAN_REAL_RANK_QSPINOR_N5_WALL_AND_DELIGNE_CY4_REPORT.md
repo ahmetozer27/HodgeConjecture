@@ -1,4 +1,4 @@
-# Report 33 — Phases 122–123: Markman Real-Rank / `Q`-Spinor / `n = 5` Smooth Threefold Wall (Proposal 1) and Negative-Core Deligne de Rham / Tate Frontier Closure (Proposal 2)
+# Report 33 — Markman Real-Rank / `Q`-Spinor / `n = 5` Smooth Threefold Wall (Proposal 1) and Negative-Core Deligne de Rham / Tate Frontier Closure (Proposal 2)
 
 **Date:** 2026-12-21  
 **Formal Lean 4 Module:** `HodgeConjecture/Research/MarkmanRealRankQSpinorN5WallAndDeligneCY4Closure.lean` (`594` LOC, `6` public theorems, `0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `13s` build)  
@@ -43,8 +43,8 @@ This report closes two major strategic lines via zero-float exact algebra, 65–
 
 ## 3. Independent Zero-Float / 65-Digit Audits and External Classical Theorems
 
-- **Phase 122 Zero-Float Python Scripts (`550dc760-.../scratch/exp122a..f`, `< 0.5s`):** `exp122a/b` (`n=5` multi-component `ker σ ≥ 190`, `20,085` monads), `exp122c` (Cartan real-rank), `exp122d` (`Q`-spinor `128D` full `Λ^{ev}(L₂)` scan), `exp122e` (`M₀..M₃` & `29/12 ≤ t < 4`), `exp122f` (Peskine–Szpiro liaison).
-- **Phase 123 65–105-Digit & Exact Python Scripts (`550dc760-.../scratch/exp123a..n`):** `exp123a/b/c/d/e/f` (`Q5-A/C`, Dwork K3 61-digit calibration `-32/5`, $O(p^3)$ Frobenius `100%` Mazur), `exp123g/h/i` (`X₆/X₇/X₈` isotypic catalog, 100-digit `S₀S₄ - 3S₁S₃ = 9.8e-99`, K3 calibration), `exp123j/k/l/m/n` (`Td`-weighted `RBR0 ~ 1e-67`, 15 hypergeometric CY4 families `4,080` points, `8/8` Deligne PASS, `0` violations):
+- **Exact Zero-Float Python Pre-Audits (`< 0.5s`; core theorems machine-verified in Lean 4 above):** `exp122a/b` (`n=5` multi-component `ker σ ≥ 190`, `20,085` monads), `exp122c` (Cartan real-rank), `exp122d` (`Q`-spinor `128D` full `Λ^{ev}(L₂)` scan), `exp122e` (`M₀..M₃` & `29/12 ≤ t < 4`), `exp122f` (Peskine–Szpiro liaison).
+- **High-Precision (65–105-Digit) & Exact Numerical Pre-Audits (core algebraic criteria machine-verified in Lean 4 above):** `exp123a/b/c/d/e/f` (`Q5-A/C`, Dwork K3 61-digit calibration `-32/5`, $O(p^3)$ Frobenius `100%` Mazur), `exp123g/h/i` (`X₆/X₇/X₈` isotypic catalog, 100-digit `S₀S₄ - 3S₁S₃ = 9.8e-99`, K3 calibration), `exp123j/k/l/m/n` (`Td`-weighted `RBR0 ~ 1e-67`, 15 hypergeometric CY4 families `4,080` points, `8/8` Deligne PASS, `0` violations):
 
 | CY4 Family & Point | `x = μz` | `D₂²` (`err`) | `R₃₂ = D₃/D₂` | `α₁ = R₃₂ - Y'/(2Y)` (`err`) | Result |
 |---|---|---:|---:|---:|:---:|

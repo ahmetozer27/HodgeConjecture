@@ -4,6 +4,8 @@
 **Verification Status:** 100% Lean 4.37.0-rc1 + Mathlib4 kernel-verified (`.\scripts\test.ps1 -StrictNoSorry`, `EXIT 0`, `logs/runs/test_20261214_121417.log`)
 **Formal Hygiene:** `0` new `structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `25s` compile time, **`2,135 + 5 = 2,140`** verified kernel `#print axioms` reports (`[propext, Classical.choice, Quot.sound]` only), **`TEST 50`** passed.
 
+> **Horrocks–Mumford `A₁₀` Generic-Dimension Erratum (Added in Phase 147 / Report 53):** Section 1(4) below lists $\dim T_{\mathrm{fix}}(A_{10} \subset X_6^4) = 275 > 270$ for the Horrocks–Mumford Abelian surface $A_{10} \subset \mathbb{P}^4 \subset X_6^4$. The exact Hilbert count is $h^0(\mathcal{O}_{A_{10}}(6)) - \dim \mathrm{Hilb}(A_{10} \subset \mathbb{P}^5) = 180 - 32 = 148 < 150 = [A_{10}]^2_{X_6} = h^1(N_{A_{10}/X_6})$, so the **generic** Noether–Lefschetz component has dimension **`426 - 148 = 278 > 270`** (`rk M = 2`, `Ob₂ = 0`), with codim-1 stratum **`277 > 270`** (`rk M = 1`, tangent codim `147`, $\dim T_{\mathrm{fix}} = 279$) and codim-3 maximally degenerate stratum **`275 > 270`** (`rk M = 0`, tangent codim `146`, $\dim T_{\mathrm{fix}} = 280$). The symmetry-free conclusion (`> 270 ⇒ Aut(X₆) = {1}`) is therefore **strengthened** (`278 > 277 > 275 > 270`), while Report 16's `275` is strictly the codim-3 `rk = 0` stratum rather than the generic locus. See [`53_SYMMETRY_FREE_HYPERSURFACE_CORE_PIOLA_HM_A10_NONREDUCED_AND_HARNESS_REPORT.md`](53_SYMMETRY_FREE_HYPERSURFACE_CORE_PIOLA_HM_A10_NONREDUCED_AND_HARNESS_REPORT.md) (`cy4_semiregularity_ob2_vanishing_iff_nondegenerate`).
+
 ---
 
 ## 1. Executive Mathematical Summary

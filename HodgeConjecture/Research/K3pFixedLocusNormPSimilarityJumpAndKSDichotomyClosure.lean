@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase137To140UniversalCoreReductionsAndObstructionsClosure
+public import HodgeConjecture.Research.UniversalCoreReductionsAndObstructionsClosure
 
 /-!
 # Faz 141 (Rapor 47): Evrensel `K3^{[p]}` Sabit-Yeri Norm-`p` Hodge Benzerliği Sıçrama Teoremi

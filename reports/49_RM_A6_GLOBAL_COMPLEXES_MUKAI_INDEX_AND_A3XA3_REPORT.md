@@ -1,7 +1,7 @@
-# Report 49 — Phase 143: Global Obstructions on the Final Open `139-THM-QS` Slot (RM $A_6$ Unbalanced $R \ge 6$ / `E_6: α = 5, β = 1`): Bivariate Cohomology-Ring Monad/4-Term No-Go & Sharp $8 \le M$ (`143-W1`), Mukai Index-Mod-3 & Unconditional 6D Total BF Kernel (`143-W2`), Global Constant-Curvature No-Go (`143-W3`), and Explicit $A_3 \times A_3'$ `V, W, E_{12}` Construction & 9 Off-Diagonal RM Obstructions (`143-W4`)
+# Report 49 — Global Obstructions on the Final Open `139-THM-QS` Slot (RM $A_6$ Unbalanced $R \ge 6$ / `E_6: α = 5, β = 1`): Bivariate Cohomology-Ring Monad/4-Term No-Go & Sharp $8 \le M$ (`143-W1`), Mukai Index-Mod-3 & Unconditional 6D Total BF Kernel (`143-W2`), Global Constant-Curvature No-Go (`143-W3`), and Explicit $A_3 \times A_3'$ `V, W, E_{12}` Construction & 9 Off-Diagonal RM Obstructions (`143-W4`)
 
 > **Status:** **100% Machine-Verified in Lean 4 + Mathlib4** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings in module, library, and `SanityTests`).
-> - **Lean Module:** [`HodgeConjecture/Research/Phase143RMA6GlobalComplexesMukaiIndexConstantCurvatureAndA3xA3Closure.lean`](../HodgeConjecture/Research/Phase143RMA6GlobalComplexesMukaiIndexConstantCurvatureAndA3xA3Closure.lean) (`1,999` LOC, `7` public theorems, `34s` compile)
+> - **Lean Module:** [`HodgeConjecture/Research/RMA6GlobalComplexesMukaiIndexConstantCurvatureAndA3xA3Closure.lean`](../HodgeConjecture/Research/RMA6GlobalComplexesMukaiIndexConstantCurvatureAndA3xA3Closure.lean) (`1,999` LOC, `7` public theorems, `34s` compile)
 > - **Library Entry:** `#69` in [`HodgeConjecture.lean`](../HodgeConjecture.lean)
 > - **Sanity Test:** `TEST 83` & `TEST 83b` in [`Tests/SanityTests.lean`](../Tests/SanityTests.lean)
 > - **Kernel Axiom Verification:** `2,383 / 2,383` theorems verified strictly under `[propext, Classical.choice, Quot.sound]` in [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean)

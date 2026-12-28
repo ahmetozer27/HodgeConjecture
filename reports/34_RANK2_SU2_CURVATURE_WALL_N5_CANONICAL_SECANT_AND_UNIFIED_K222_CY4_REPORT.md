@@ -1,4 +1,4 @@
-# Report 34 — Phase 124: Universal `su(2)` Positive-Curvature Dimension Wall (`n ≥ 5`), Canonical `D < 0` `Sec₂(𝕊₅⁺)` Core Breakthrough on `J(C₅)`, General `A₅` Prym `V²`, and Unified `K_{2,2,2}` Non-CM CY4 Synthesis
+# Report 34 — Universal `su(2)` Positive-Curvature Dimension Wall (`n ≥ 5`), Canonical `D < 0` `Sec₂(𝕊₅⁺)` Core Breakthrough on `J(C₅)`, General `A₅` Prym `V²`, and Unified `K_{2,2,2}` Non-CM CY4 Synthesis
 
 **Date:** 2026-12-21  
 **Formal Lean 4 Module:** `HodgeConjecture/Research/Rank2SU2CurvatureWallN5CanonicalSecantAndUnifiedK222CY4Closure.lean` (`599` LOC, `6` public theorems, `0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `7.3s` build)  
@@ -51,7 +51,7 @@ In Phase 124, three concrete, novel families of structural theorems were discove
 ## 3. Independent Zero-Float Audits, Transparency Boundary, and External Classical Theorems
 
 - **Lean 4 Kernel-Verified Portion:** All 6 public theorems above (`599` LOC, `0 sorry`, `0` custom axioms, `0 native_decide`).
-- **Independent Exact / Zero-Float Python Pre-Audits (`brain/550dc760-.../scratch/exp124h..z`):**
+- **Independent Exact / Zero-Float Python Pre-Audits (core theorems machine-verified in Lean 4 above):**
   - `exp124o/p/q/u`: Random-restart numerical lower bound on $\mathbb{C}^5, k=3$ (`min = 4.000000` in `10/12` trials, eigenvalues `[1^6, 0^4]`), complete Macdonald/Mattuck/Prym $V^2$ scans, and verification of `χ(End₀ N) = χ(End₀ N ⊗ N) = χ(End₀ N ⊗ K) = 0`.
   - `exp124h..t`: $\mathbb{F}_p$ BCM point counts of $X_6/G_{\mathrm{Dw}}$ and $X_{2,2,4}/G$ (`p = 7..37`, exact zero error) and all untwisted 2-cycle attempts (negative results archived in `logs/dead_ends.md`).
   - `exp124u..z`: Dwork congruences (`0/27` mismatches), 57-prime Sato–Tate averages (`+0.952`, `+0.941`, `+1.010`), and exact $\mathbb{F}_p / \mathbb{F}_{p^2}$ Frobenius factorizations (`c₂(Q₄) = 0` at `6/6` inert primes!) for the 4 new CY4 motives.

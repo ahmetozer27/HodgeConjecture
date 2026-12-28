@@ -1,7 +1,7 @@
-# Report 42 — Phase 132 Full Positive + Negative Core Closure: Universal Global Stokes–HKR `s = 0` Collapse (`∀ r ≥ 1`), `A₅` One-Way Extension Rigidity & Prym `V²` Pell Equation, `Sym³(C̃₆)` Macdonald GRR & `D ∈ |2b Θ|`, `E³/E⁴/E⁵` Kuranishi Calibration, Non-Split Weil 4-Fold `Spin(7)` Norm Law, and Minimal Rank-7 `(0, 2, 3, 2, 0)` Non-Shimura Quartic `X₄(V₁, V₂)/G`
+# Report 42 — Full Positive + Negative Core Closure: Universal Global Stokes–HKR `s = 0` Collapse (`∀ r ≥ 1`), `A₅` One-Way Extension Rigidity & Prym `V²` Pell Equation, `Sym³(C̃₆)` Macdonald GRR & `D ∈ |2b Θ|`, `E³/E⁴/E⁵` Kuranishi Calibration, Non-Split Weil 4-Fold `Spin(7)` Norm Law, and Minimal Rank-7 `(0, 2, 3, 2, 0)` Non-Shimura Quartic `X₄(V₁, V₂)/G`
 
 **Phase:** 132 (Complete Closure of Positive Core `A₅` / Weil 4-Folds / Dihedral RM K3 + Negative Core Minimal Rank-7 Non-Shimura `X₄(V₁, V₂)/G` & Voisin Galois-Conjugation Audit)  
-**Lean 4 Closure Module:** [`HodgeConjecture/Research/Phase132GlobalStokesHKRA5DAGRigidityPrymSym3NonSplitWeil4AndRank7NonShimura.lean`](../HodgeConjecture/Research/Phase132GlobalStokesHKRA5DAGRigidityPrymSym3NonSplitWeil4AndRank7NonShimura.lean) (`715` LOC)  
+**Lean 4 Closure Module:** [`HodgeConjecture/Research/GlobalStokesHKRA5DAGRigidityPrymSym3NonSplitWeil4AndRank7NonShimura.lean`](../HodgeConjecture/Research/GlobalStokesHKRA5DAGRigidityPrymSym3NonSplitWeil4AndRank7NonShimura.lean) (`715` LOC)  
 **Verification Status:** Lean 4 + Mathlib4 (`0 sorry`, `0 admit`, `0` custom `axiom`, `0` new `structure`, `0 opaque`, `0 native_decide`, `0` warnings; `TEST 76/76`, `220` Lean files, `2,338 / 2,338` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`).
 
 ---

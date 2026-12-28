@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase132GlobalStokesHKRA5DAGRigidityPrymSym3NonSplitWeil4AndRank7NonShimura
+public import HodgeConjecture.Research.GlobalStokesHKRA5DAGRigidityPrymSym3NonSplitWeil4AndRank7NonShimura
 
 /-!
 # Faz 133 (Rapor 43): Çift-Yönlü `Ext¹` Eşboyut Teoremi, Lefschetz–HR & Kähler–Bianchi

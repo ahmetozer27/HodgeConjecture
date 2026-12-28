@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase131MarkmanHKRCubicWeitzenbockThetaDivisorAndSimplexRigidity
+public import HodgeConjecture.Research.MarkmanHKRCubicWeitzenbockThetaDivisorAndSimplexRigidity
 
 /-!
 # Faz 132 (Rapor 42): Küresel Stokes–HKR `s = 0` Çöküşü (`∀ r ≥ 1`), `A₅` Tek-Yönlü Genişleme

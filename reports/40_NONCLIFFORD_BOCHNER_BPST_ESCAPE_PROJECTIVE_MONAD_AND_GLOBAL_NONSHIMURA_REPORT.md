@@ -1,7 +1,7 @@
-# Report 40 — Phase 130 Final Two Core Moves: Universal Non-Clifford Bochner $T_1 + T_2 = 0$ Law, Exact $n = 5$ Full-5-Chern BPST-Product Escape ($B_1 \neq 0$), Universal All-$M$ Semi-Homogeneous Monad Projective Obstruction & BF Kernel, and Global Non-Shimura $X_5(U_1, U_2)/G_M$ / 3-Param $X_4/G$ Closure
+# Report 40 — Final Two Core Moves: Universal Non-Clifford Bochner $T_1 + T_2 = 0$ Law, Exact $n = 5$ Full-5-Chern BPST-Product Escape ($B_1 \neq 0$), Universal All-$M$ Semi-Homogeneous Monad Projective Obstruction & BF Kernel, and Global Non-Shimura $X_5(U_1, U_2)/G_M$ / 3-Param $X_4/G$ Closure
 
 **Phase:** 130 (Move 1: Positive Core `su(6)/su(8)` & All-$M$ Semi-Homogeneous Complexes + Move 2: Negative Core Global $\mathbb{F}_p$ Frobenius & 3-Param Non-Shimura $(0, 3, *, 3, 0)$)  
-**Lean 4 Closure Module:** [`HodgeConjecture/Research/Phase130NonCliffordBochnerProjectiveMonadAndGlobalNonShimuraClosure.lean`](../HodgeConjecture/Research/Phase130NonCliffordBochnerProjectiveMonadAndGlobalNonShimuraClosure.lean) (`685` LOC)  
+**Lean 4 Closure Module:** [`HodgeConjecture/Research/NonCliffordBochnerProjectiveMonadAndGlobalNonShimuraClosure.lean`](../HodgeConjecture/Research/NonCliffordBochnerProjectiveMonadAndGlobalNonShimuraClosure.lean) (`685` LOC)  
 **Verification Status:** Lean 4 + Mathlib4 (`0 sorry`, `0 admit`, `0` custom `axiom`, `0` new `structure`, `0 opaque`, `0 native_decide`, `0` warnings; `TEST 74/74`, `218` Lean files, `2,325 / 2,325` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`).
 
 ---

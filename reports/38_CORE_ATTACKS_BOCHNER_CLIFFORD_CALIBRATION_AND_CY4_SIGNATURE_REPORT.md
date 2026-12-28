@@ -1,7 +1,7 @@
-# Report 38 — Phase 128 True Clay Millennium Core Attacks (1 → 2 → 3): 15D $\mathcal{A}_5$ Vandermonde/Lagrange/Clifford Bochner–Weitzenböck Collapse ($n \ge 4$), RM-Twisted Non-Projective Strongly Positive Calibrated 4-Torus Obstruction, and Hypergeometric CY4 Euler Signature $(3, 2)$
+# Report 38 — True Clay Millennium Core Attacks (1 → 2 → 3): 15D $\mathcal{A}_5$ Vandermonde/Lagrange/Clifford Bochner–Weitzenböck Collapse ($n \ge 4$), RM-Twisted Non-Projective Strongly Positive Calibrated 4-Torus Obstruction, and Hypergeometric CY4 Euler Signature $(3, 2)$
 
 **Phase:** 128 (Core Attack 1 → Core Attack 2 → Core Attack 3 — Zero Horizontal Side-Quests)  
-**Lean 4 Closure Module:** [`HodgeConjecture/Research/Phase128CoreAttacksBochnerCliffordAndCalibrationClosure.lean`](../HodgeConjecture/Research/Phase128CoreAttacksBochnerCliffordAndCalibrationClosure.lean) (`1,554` LOC)  
+**Lean 4 Closure Module:** [`HodgeConjecture/Research/CoreAttacksBochnerCliffordAndCalibrationClosure.lean`](../HodgeConjecture/Research/CoreAttacksBochnerCliffordAndCalibrationClosure.lean) (`1,554` LOC)  
 **Verification Status:** Lean 4 + Mathlib4 (`0 sorry`, `0 admit`, `0` custom `axiom`, `0` new `structure`, `0 opaque`, `0 native_decide`, `0` warnings; `TEST 72/72`, `216` Lean files, `2,313 / 2,313` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`).
 
 ---
@@ -79,7 +79,7 @@ We systematically audited three genuinely global Betti-integrality candidate mec
 
 ---
 
-## Theorem Map (`Phase128CoreAttacksBochnerCliffordAndCalibrationClosure.lean`)
+## Theorem Map (`CoreAttacksBochnerCliffordAndCalibrationClosure.lean`)
 
 | Theorem | Lean Identifier | Core Verified Content |
 | :--- | :--- | :--- |

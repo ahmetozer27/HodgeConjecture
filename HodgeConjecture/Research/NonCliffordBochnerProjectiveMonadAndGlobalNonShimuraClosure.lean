@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase129CoreCracksRank3ChernSignChangeAndNonShimuraX5Closure
+public import HodgeConjecture.Research.CoreCracksRank3ChernSignChangeAndNonShimuraX5Closure
 
 /-!
 # Faz 130 (Rapor 40): Clifford-Dışı Bochner `T₁ + T₂ = 0` Yasası, `n = 5` Tam 5-Chern

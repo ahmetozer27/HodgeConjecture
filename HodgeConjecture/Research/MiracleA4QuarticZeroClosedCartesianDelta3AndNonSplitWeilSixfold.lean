@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase133BidirectionalExt1KahlerBianchiHRClosedBoxKuranishiDelta3WeilAndCICY4
+public import HodgeConjecture.Research.BidirectionalExt1KahlerBianchiHRClosedBoxKuranishiDelta3WeilAndCICY4
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
 /-!

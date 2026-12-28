@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase142BKRMukaiChainingOG6AndRMA6PointwiseClosure
+public import HodgeConjecture.Research.BKRMukaiChainingOG6AndRMA6PointwiseClosure
 
 /-!
 # Faz 143 (Rapor 49): Son Canlı `139-THM-QS` Yuvasına Küresel Saldırı — RM `A₆` Dengesiz

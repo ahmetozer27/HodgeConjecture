@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase134MiracleA4QuarticZeroClosedCartesianDelta3AndNonSplitWeilSixfold
+public import HodgeConjecture.Research.MiracleA4QuarticZeroClosedCartesianDelta3AndNonSplitWeilSixfold
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!

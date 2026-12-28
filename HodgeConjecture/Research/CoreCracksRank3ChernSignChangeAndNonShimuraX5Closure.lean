@@ -5,7 +5,7 @@ Authors: HodgeConjecture Project
 -/
 module
 
-public import HodgeConjecture.Research.Phase128CoreAttacksBochnerCliffordAndCalibrationClosure
+public import HodgeConjecture.Research.CoreAttacksBochnerCliffordAndCalibrationClosure
 
 /-!
 # Faz 129 (Rapor 39): İki Kalan Clay Çekirdek Çatlağı — Tüm-`M` İşaret-Değişimi
