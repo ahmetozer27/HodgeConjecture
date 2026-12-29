@@ -45,7 +45,7 @@
   <img src="assets/hodge_torus_3d.gif" alt="Animated 3D Complex Torus Visualizing the Hodge Conjecture" width="860" />
 </p>
 
-> *Animated 3D visualization of a complex torus $X(\mathbb{C})$ with topological basis cycles ($\gamma_1, \gamma_2$), a closed rational $(2, 3)$ algebraic cycle $Z \subset X$, and an elliptic harmonic $(p, p)$-form wave.*
+> **3D Visualization:** Animated complex torus $X(\mathbb{C})$ with topological basis cycles $\gamma_1, \gamma_2$, a closed rational $(2, 3)$ algebraic cycle $Z \subset X$, and an elliptic harmonic $(p, p)$-form wave.
 >
 > **Interactive 3D Explorer** (drag to rotate, scroll to zoom, adjust $(m, n)$ winding, or toggle the non-projective Kähler $\sqrt{2}$ obstruction): open [`docs/hodge_torus_3d.html`](docs/hodge_torus_3d.html) in any modern browser (zero external dependencies).
 
@@ -60,13 +60,13 @@ A **smooth complex projective algebraic variety** $X \subset \mathbb{CP}^N$ is a
 
 $$H^{2p}(X(\mathbb{C}), \mathbb{C}) = \bigoplus_{r + s = 2p} H^{r, s}(X), \qquad \overline{H^{r, s}(X)} = H^{s, r}(X).$$
 
-- **Algebraic Cycles and Their Shadows:** Every irreducible closed algebraic subvariety $Z \subseteq X$ of complex codimension $p$ (cut out locally by $p$ polynomial equations) determines a cohomology class $[Z] = \mathrm{cl}_p([Z]) \in H^{2p}(X(\mathbb{C}), \mathbb{Q})$. By complex geometry, this class always lands inside the central $(p, p)$-piece $H^{p, p}(X)$. Extending linearly to formal $\mathbb{Q}$-linear combinations of codimension-$p$ subvarieties $Z^p(X)_{\mathbb{Q}}$ produces the **cycle class map**:
+- **Algebraic Cycles and Their Shadows:** Every irreducible closed algebraic subvariety $Z \subseteq X$ of complex codimension $p$ (cut out locally by $p$ polynomial equations) determines a cohomology class $`[Z] = \mathrm{cl}_p([Z]) \in H^{2p}(X(\mathbb{C}), \mathbb{Q})`$. By complex geometry, this class always lands inside the central $(p, p)$-piece $H^{p, p}(X)$. Extending linearly to formal $\mathbb{Q}$-linear combinations of codimension $p$ subvarieties $`Z^p(X)_{\mathbb{Q}}`$ produces the **cycle class map**:
 
 $$\mathrm{cl}_p : Z^p(X)_{\mathbb{Q}} \longrightarrow \mathrm{Hdg}^p(X) := H^{2p}(X(\mathbb{C}), \mathbb{Q}) \cap H^{p, p}(X).$$
 
 ### The Open Conjecture and Its Sharp Mathematical Boundaries
 
-> **The Hodge Conjecture:** For every smooth complex projective algebraic variety $X$ and every integer $p \ge 0$, the cycle class map $\mathrm{cl}_p : Z^p(X)_{\mathbb{Q}} \to \mathrm{Hdg}^p(X)$ is **surjective**—every rational Hodge class is a rational linear combination of classes of algebraic subvarieties.
+> **The Hodge Conjecture:** For every smooth complex projective algebraic variety $X$ and every integer $p \ge 0$, the cycle class map $`\mathrm{cl}_p : Z^p(X)_{\mathbb{Q}} \to \mathrm{Hdg}^p(X)`$ is **surjective**—every rational Hodge class is a rational linear combination of classes of algebraic subvarieties.
 
 Why has this question resisted proof (or disproof) for over 75 years?
 
@@ -106,8 +106,8 @@ def ClayMillenniumHodgeConjecture : Prop :=
 
 In faithful correspondence with Deligne's (2000) Clay Mathematics Institute problem formulation,
 neither the analytic topology on $X(\mathbb{C})$, nor the pure $\mathbb{Q}$-Hodge decomposition
-$H^{2p}_{\mathrm{sing}}(X(\mathbb{C}), \mathbb{C}) = \bigoplus_{r+s=2p} H^{r,s}(X)$, nor the
-rational cycle class map $\mathrm{cl}_p : Z^p(X)_{\mathbb{Q}} \to H^{2p}_{\mathrm{sing}}(X(\mathbb{C}), \mathbb{Q})$
+$`H^{2p}_{\mathrm{sing}}(X(\mathbb{C}), \mathbb{C}) = \bigoplus_{r+s=2p} H^{r,s}(X)`$, nor the
+rational cycle class map $`\mathrm{cl}_p : Z^p(X)_{\mathbb{Q}} \to H^{2p}_{\mathrm{sing}}(X(\mathbb{C}), \mathbb{Q})`$
 is supplied as a user-chosen structure field. Every piece is constructed unconditionally from first
 principles:
 
@@ -133,9 +133,9 @@ principles:
   of complex codimension $\ge p + 1$ (`LocalCohomologyThomClass.lean`), compactly supported Thom
   pairing (`FiniteUnionPoincareDuality.lean`, `CompactSupportThomPairing.lean`), Wirtinger volume
   finiteness and smooth tubular Lelong–Stokes cutoffs (`SubvarietyVolumeAndCutoff.lean`), and global
-  Hodge $(p, p)$-type, universal non-vanishing $\mathrm{cl}_p([Z]) \neq 0$, exact top-degree
+  Hodge $(p, p)$-type, universal non-vanishing $`\mathrm{cl}_p([Z]) \neq 0`$, exact top-degree
   calibration with Mathlib's `AlgebraicCycle.degree` (`CanonicalCycleClassMap.lean`), and closed-immersion
-  Gysin pushforward compatibility $\mathrm{cl}_p(i_* z) = i_*(\mathrm{cl}_{p-c}(z))$
+  Gysin pushforward compatibility $`\mathrm{cl}_p(i_* z) = i_*(\mathrm{cl}_{p-c}(z))`$
   (`ConiveauReductionEquiv.lean`).
 
 ---
@@ -174,7 +174,7 @@ flowchart TD
 | Directory | Files | Lines of Lean 4 | Proved Theorems & Lemmas | Role |
 | :--- | ---: | ---: | ---: | :--- |
 | [`HodgeConjecture/Foundations/`](HodgeConjecture/Foundations/) | 5 | 1,838 | 64 | Pure $\mathbb{Q}$-Hodge structures (`PureHodgeStructure`), Hodge filtration $F^p$, $\mathrm{Hdg}^p(V)$, Tate structures $\mathbb{Q}(-p)$, polarizations & semisimplicity (`exists_hodge_complement`), `HodgeOperations`, `AlmostComplexStructure`, and linear Kähler $\mathfrak{sl}_2$ triples bridged to Mathlib's `IsSl2Triple`. |
-| [`HodgeConjecture/Cycles/`](HodgeConjecture/Cycles/) | 4 | 3,909 | 107 | Arbitrary-codimension rational algebraic cycles $Z^p(X)_{\mathbb{Q}}$, projective embeddings into $\mathbb{P}^N_{\mathbb{C}} = \mathrm{Proj}(\mathbb{C}[X_0,\dots,X_N])$, embedding-independent canonical analytic space $X(\mathbb{C})$, Mathlib `singularHomologyFunctor` base, and `AlgebraicCycle.degree` / $\mathrm{Spec}\,\mathbb{C}$ basepoint utilities. |
+| [`HodgeConjecture/Cycles/`](HodgeConjecture/Cycles/) | 4 | 3,909 | 107 | Arbitrary-codimension rational algebraic cycles $`Z^p(X)_{\mathbb{Q}}`$, projective embeddings into $`\mathbb{P}^N_{\mathbb{C}} = \mathrm{Proj}(\mathbb{C}[X_0,\dots,X_N])`$, embedding-independent canonical analytic space $X(\mathbb{C})$, Mathlib `singularHomologyFunctor` base, and `AlgebraicCycle.degree` / $\mathrm{Spec}\,\mathbb{C}$ basepoint utilities. |
 | [`HodgeConjecture/Cohomology/`](HodgeConjecture/Cohomology/) | 44 | 170,214 | 2,900 | Holomorphic complex manifold atlas on every smooth projective $X(\mathbb{C})$, global $C^\infty$ forms, $(p,q)$-bidegree & Dolbeault operators (`DolbeaultKahlerPackage`), Stokes integration, Hodge star $\star$, global Kähler identities ($\Delta_d = 2\Delta_{\bar{\partial}}$), Fourier–Sobolev elliptic regularity & Fredholm Hodge decomposition, Alexander–Whitney cup product & Hopf–Chern $c_1(\mathcal{O}(1))$, Hessian convex-ball good covers, multiplicative de Rham–singular ring isomorphism, rational fundamental class $[X(\mathbb{C})]$ & Poincaré duality, resolution-free local-cohomology Thom classes & canonical $\mathrm{cl}_p$, unconditional Hard Lefschetz & Hodge–Riemann polarization (`CanonicalHardLefschetz`), functorial Gysin pushforward & Coniveau-1 equivalence (`ConiveauReductionEquiv`), $\mathbb{P}^1/\mathbb{P}^2$ vacuity checks, and Fermat quartic K3 non-collapse. |
 | [`HodgeConjecture/Statement/`](HodgeConjecture/Statement/) | 1 | 635 | 19 | **Sole official Millennium Prize statement:** [`ClayHodgeConjecture.lean`](HodgeConjecture/Statement/ClayHodgeConjecture.lean) (`ClayMillenniumHodgeConjecture`, `SatisfiesClayHodgeConjecture`, zero-free-field conditional Lefschetz $(1,1)$ & $\dim \le 3$ / $d \ge 4$ narrowing, and unconditional proofs for $\mathrm{Spec}\,\mathbb{C}$ and all $\mathbb{P}^N_{\mathbb{C}}$). |
 | [`HodgeConjecture/DefectAlgebra/`](HodgeConjecture/DefectAlgebra/) | 19 | 15,373 | 328 | Non-commutative star-algebraic obstruction framework (`ConiveauStarAlgebra`), phantom idempotent decomposition $e_{\mathrm{Ph}} = z_{\mathrm{Ph}} + e_{\mathrm{br}}$, 4-block Peirce & Artin–Wedderburn structure, full-corner Morita equivalence, Künneth tensor formulas, and multi-layer coniveau spectral towers. |
@@ -222,11 +222,11 @@ All **59 technical reports**—spanning foundational architecture, red-team veri
 | **[`reports/01_FORMALIZATION_ARCHITECTURE_REPORT.md`](reports/01_FORMALIZATION_ARCHITECTURE_REPORT.md)** | Monograph-style architectural and mathematical report detailing all eight layers of the zero-free-field formalization pipeline (elliptic Hodge, Hard Lefschetz / Hodge–Riemann polarization, Thom cycle-class map, and Gysin / Coniveau-1 reduction). |
 | **[`reports/02_AUDIT_AND_RED_TEAM_VERIFICATION_REPORT.md`](reports/02_AUDIT_AND_RED_TEAM_VERIFICATION_REPORT.md)** | Formal-verification and anti-vacuity study addressing a 6-class formalization threat model, kernel axiom audit, $\mathbb{P}^1_{\mathbb{C}}/\mathbb{P}^2_{\mathbb{C}}$ calibrations, Fermat quartic K3 non-collapse proofs, and referee reproducibility protocol. |
 | **[`reports/03_RESEARCH_PROGRAM_AND_OBSTRUCTIONS.md`](reports/03_RESEARCH_PROGRAM_AND_OBSTRUCTIONS.md)** | Foundational synthesis of the zero-free-field research modules (`HodgeConjecture/Research/`), classical obstruction walls, Phantom-Hodge-Class Poincaré duality, Weil 4/6-folds, and K3×K3 / doubled Kuga–Satake Cayley–Spin algebra. |
-| **[`reports/53`–`55` (Symmetry-Free Sextic Core)](reports/README.md)** | Lean-verified symmetry-free $d \ge 6$ hypersurface core closures: universal adjugate Piola lifts, pure-$\mathbb{Q}$ non-reduced `Ob₂ ≠ 0`, zero-EGH closure through `c = 37`, universal Pfaffian/Ulrich ceiling, monodromy-irreducible obstruction no-go lifted onto `Tests/SolutionHarness.lean`, and Enriques CY4 closures. |
+| **[`reports/53`–`55` (Symmetry-Free Sextic Core)](reports/README.md)** | Lean-verified symmetry-free $d \ge 6$ hypersurface core closures: universal adjugate Piola lifts, pure $\mathbb{Q}$ non-reduced `Ob₂ ≠ 0`, zero-EGH closure through `c = 37`, universal Pfaffian/Ulrich ceiling, monodromy-irreducible obstruction no-go lifted onto `Tests/SolutionHarness.lean`, and Enriques CY4 closures. |
 | **[`reports/56_ISOLATED_CODIMENSION_426_NOETHER_LEFSCHETZ_ON_SMOOTH_SEXTIC_FOURFOLDS_REPORT.md`](reports/56_ISOLATED_CODIMENSION_426_NOETHER_LEFSCHETZ_ON_SMOOTH_SEXTIC_FOURFOLDS_REPORT.md)** | Independently audited computer-assisted proof of an isolated, reduced maximal-codimension (`c_NL = 426`, `ker = 0`, `Ob_2 = 0`) algebraic Noether–Lefschetz locus on smooth $X_6^4 \subset \mathbb{P}^5$ over $\overline{\mathbb{Q}} \subset \mathbb{C}$ (portable verification suite in [`scripts/verification/sextic_426/`](scripts/verification/sextic_426/README.md)). |
 | **[`reports/57_G162_ATYPICAL_HODGE_CURVES_CHIDDEN_C18_AND_MECHANISM_C_REPORT.md`](reports/57_G162_ATYPICAL_HODGE_CURVES_CHIDDEN_C18_AND_MECHANISM_C_REPORT.md)** | Exact integer equations, $p$-adic Frobenius (Mechanism C) charpolys across $p \in \{7, 13, 19, 31, 37, 43\}$, and complete algebraic cycle closure of the two atypical 1D Hodge curves $C_{\mathrm{hidden}}$ and $C_{18}$ on the minimal BDPP-immune $G_{162}$-sextic family ([`scripts/verification/g162_atypical_curves/`](scripts/verification/g162_atypical_curves/README.md)). |
-| **[`reports/58_GLOBAL_OBSTRUCTIONS_AND_BOTTLENECKS_ON_THE_SYMMETRY_FREE_HODGE_CORE_REPORT.md`](reports/58_GLOBAL_OBSTRUCTIONS_AND_BOTTLENECKS_ON_THE_SYMMETRY_FREE_HODGE_CORE_REPORT.md)** | Global positive- and negative-direction obstructions on the symmetry-free Clay Millennium Core: Baire-Category Liouville Wall K2, curved Landau $4\pi m$ gap, all-$m$ BFNP, Beyond-AH realization blindness, exact $6 \oplus 6$ K3-type proof that `HIT#105` is algebraic, Krawczyk certification of `HIT#36`, and the Bottleneck 1C Catch-22 ([`scripts/verification/core_barriers/`](scripts/verification/core_barriers/README.md)). |
-| **[`reports/59_EXACT_ALGEBRAIC_GEOMETRIC_BARRIERS_DT4_MOD2_VANISHING_AND_G162_0D_CALIBRATION_REPORT.md`](reports/59_EXACT_ALGEBRAIC_GEOMETRIC_BARRIERS_DT4_MOD2_VANISHING_AND_G162_0D_CALIBRATION_REPORT.md)** | Exact algebraic-geometric positive barriers and $G_{162}$ 0D calibration: unconditional all-$(r,c_1,c_3,c_4)$ mod-2 parity vanishing for reduced Oh–Thomas $DT_4$ on $X_6^4$, Orlov $\mathrm{HMF}^{\mathrm{gr}}$ Polishchuk–Vaintrob $\mathbb{Z}/6\mathbb{Z}$-HRR, BEK/AMMN $W_n$-flat complexity wall, algebraic Type-II proof, true K3 Borcherds degree `240` for `HIT#105`, bad-prime $p=3$ weight-6 Siegel–Weil scaling (`NEW#2` vs `HIT#36`), and Bottleneck 1C `G`-function/Route C2 audit ([`scripts/verification/dt4_hmf_and_g162_0d/`](scripts/verification/dt4_hmf_and_g162_0d/README.md)). |
+| **[`reports/58_GLOBAL_OBSTRUCTIONS_AND_BOTTLENECKS_ON_THE_SYMMETRY_FREE_HODGE_CORE_REPORT.md`](reports/58_GLOBAL_OBSTRUCTIONS_AND_BOTTLENECKS_ON_THE_SYMMETRY_FREE_HODGE_CORE_REPORT.md)** | Global positive- and negative-direction obstructions on the symmetry-free Clay Millennium Core: Baire-Category Liouville Wall K2, curved Landau $4\pi m$ gap, all-$`m`$ BFNP, Beyond-AH realization blindness, exact $6 \oplus 6$ K3-type proof that `HIT#105` is algebraic, Krawczyk certification of `HIT#36`, and the Bottleneck 1C Catch-22 ([`scripts/verification/core_barriers/`](scripts/verification/core_barriers/README.md)). |
+| **[`reports/59_EXACT_ALGEBRAIC_GEOMETRIC_BARRIERS_DT4_MOD2_VANISHING_AND_G162_0D_CALIBRATION_REPORT.md`](reports/59_EXACT_ALGEBRAIC_GEOMETRIC_BARRIERS_DT4_MOD2_VANISHING_AND_G162_0D_CALIBRATION_REPORT.md)** | Exact algebraic-geometric positive barriers and $G_{162}$ 0D calibration: unconditional arbitrary-$`(r,c_1,c_3,c_4)`$ mod-2 parity vanishing for reduced Oh–Thomas $DT_4$ on $X_6^4$, Orlov $\mathrm{HMF}^{\mathrm{gr}}$ Polishchuk–Vaintrob $\mathbb{Z}/6\mathbb{Z}$-HRR, BEK/AMMN $W_n$-flat complexity wall, algebraic Type-II proof, true K3 Borcherds degree `240` for `HIT#105`, bad-prime $p=3$ weight-6 Siegel–Weil scaling (`NEW#2` vs `HIT#36`), and Bottleneck 1C `G`-function/Route C2 audit ([`scripts/verification/dt4_hmf_and_g162_0d/`](scripts/verification/dt4_hmf_and_g162_0d/README.md)). |
 | **[`AUDIT_REPORT.md`](AUDIT_REPORT.md)** | Raw verbatim audit transcript: exact zero-free-field Lean source excerpts, source-scanner logs, `#print axioms` outputs, Mathlib4 git hash verification, and build transcripts. |
 
 Additional reference documentation: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
@@ -259,8 +259,8 @@ Summary of verified guarantees across the 233-file zero-free-field codebase:
   - `projSpace1_finrank_H2`: $\dim_{\mathbb{Q}} H^2_{\mathrm{sing}}(\mathbb{CP}^1, \mathbb{Q}) = 1$.
   - `projSpace1_pointCycle_traceTop` & `projSpace1_pointCycle_cycleClassMap_ne_zero`: the point
     cycle $[\mathrm{pt}] \in Z^1(\mathbb{P}^1_{\mathbb{C}})_{\mathbb{Q}}$ satisfies
-    $\operatorname{traceTop}(\mathrm{cl}_1([\mathrm{pt}])) = 1$ and $\mathrm{cl}_1([\mathrm{pt}]) \neq 0$
-    (and `projSpace1_anyPoint_cycleClassMap_ne_zero` holds for every point $x \in \mathbb{P}^1_{\mathbb{C}}(\mathbb{C})$).
+    $\operatorname{traceTop}(\mathrm{cl}_1([\mathrm{pt}])) = 1$ and $`\mathrm{cl}_1([\mathrm{pt}]) \neq 0`$
+    (and `projSpace1_anyPoint_cycleClassMap_ne_zero` holds for every point $`x \in \mathbb{P}^1_{\mathbb{C}}(\mathbb{C})`$).
   - `projSpace2_finrank_even` & `projSpace2_cycleClassMap_ne_zero`: $\dim_{\mathbb{Q}} H^{2p}(\mathbb{CP}^2, \mathbb{Q}) = 1$
     and $\mathrm{cl}_p \neq 0$ for all $p \in \{0, 1, 2\}$.
   - `satisfiesClayHodgeConjecture_projSpace`: unconditional proof of `SatisfiesClayHodgeConjecture`
