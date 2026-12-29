@@ -69,7 +69,7 @@ def ClayMillenniumHodgeConjecture : Prop :=
 | Codimension-$p$ rational algebraic cycles $Z^p(X)_{\mathbb{Q}}$ | `RationalCodimCycle X p` | `Cycles/AlgebraicCycles.lean` |
 | Canonical cycle class map $\mathrm{cl}_p$ | `smoothProjective_canonicalCycleClassMap p` | `Cohomology/CanonicalCycleClassMap.lean` |
 
-Equivalent formulations proved in `Statement/ClayHodgeConjecture.lean` include submodule equality (`satisfiesClayHodgeConjectureAt_iff_algebraicClasses_eq`: $\operatorname{im}(\mathrm{cl}_p) = \mathrm{Hdg}^p(X)$), surjectivity of the corestricted map (`satisfiesClayHodgeConjectureAt_iff_surjective`), and automatic validity above dimension (`satisfiesClayHodgeConjectureAt_of_gt_dim` for $p > d$).
+Equivalent formulations proved in `Statement/ClayHodgeConjecture.lean` include submodule equality (`satisfiesClayHodgeConjectureAt_iff_algebraicClasses_eq`: $\mathrm{im}(\mathrm{cl}_p) = \mathrm{Hdg}^p(X)$), surjectivity of the corestricted map (`satisfiesClayHodgeConjectureAt_iff_surjective`), and automatic validity above dimension (`satisfiesClayHodgeConjectureAt_of_gt_dim` for $p > d$).
 
 ---
 
@@ -130,7 +130,7 @@ flowchart TD
   - **Lax–Milgram Elliptic Solvability** (`exists_globalizedEllipticOp_equiv`), and
   - **Infinite Interior Elliptic Regularity** (`interior_elliptic_regularity_infty`, via difference-quotient bootstrap).
 - **`CompactEllipticHodge.lean` (4,999 LOC):** Constructs global Hilbert completions `ManifoldL2 g k` and `ManifoldH1 g k` (under the Dirichlet inner product $\langle \alpha, \beta \rangle_{L^2} + \langle d\alpha, d\beta \rangle_{L^2} + \langle d^*\alpha, d^*\beta \rangle_{L^2}$), proves global Rellich–Kondrachov compactness (`isCompactOperator_manifoldH1ToL2`), constructs the compact symmetric $L^2$-resolvent `compactResolvent`, invokes Mathlib's `Compact.FredholmAlternative` to solve the weak Green's equation (`exists_weak_green_sol`), bootstraps to global smoothness (`global_elliptic_regularity`, `weakHarmonic_eq_smoothHarmonic`), and proves:
-  - **Elliptic Hodge Orthogonal Decomposition:** $\Omega^k_{C^\infty}(M) = \mathcal{H}^k_{C^\infty}(M) \oplus \operatorname{Im} d \oplus \operatorname{Im} d^*$ (`cinfHodge_orthogonal_decomposition`),
+  - **Elliptic Hodge Orthogonal Decomposition:** $\Omega^k_{C^\infty}(M) = \mathcal{H}^k_{C^\infty}(M) \oplus \mathrm{Im} d \oplus \mathrm{Im} d^*$ (`cinfHodge_orthogonal_decomposition`),
   - **Harmonic–de Rham Isomorphism:** $\mathcal{H}^k_{C^\infty}(M, g) \simeq_{\mathbb{C}} H^k_{\mathrm{dR}, C^\infty}(M)$ (`cinfHarmonicDeRhamEquiv`),
   - **Unconditional Canonical Pure $\mathbb{Q}$-Hodge Structure:** `smoothProjective_canonicalPureHodgeStructure` for every smooth projective $X/\mathrm{Spec}\,\mathbb{C}$ and every $k \in \mathbb{N}$.
 
@@ -149,7 +149,7 @@ flowchart TD
 
 A major architectural decision was how to define $\mathrm{cl}_p([Z]) \in H^{2p}_{\mathrm{sing}}(X(\mathbb{C}), \mathbb{Q})$ for an arbitrary *possibly singular* irreducible closed subvariety $Z \subseteq X$ of codimension $p$ without assuming Hironaka's resolution of singularities. The repository implements the classical local-cohomology / Thom-class / Lelong–Stokes pipeline directly in six tightly coupled modules (39,133 LOC total):
 
-1. **Smooth-Locus Holomorphic Charts & Singular-Locus Stratification (`SubvarietySmoothLocus.lean`, 5,148 LOC):** Defines $Z(\mathbb{C})$, $Z_{\mathrm{reg}}(\mathbb{C})$, and $Z_{\mathrm{sing}}(\mathbb{C})$, constructs explicit holomorphic submanifold charts (`HolomorphicSubmanifoldChart`) along $Z_{\mathrm{reg}}(\mathbb{C})$, and proves $\operatorname{codim}_{\mathbb{C}}(Z_{\mathrm{sing}}) \ge p + 1$.
+1. **Smooth-Locus Holomorphic Charts & Singular-Locus Stratification (`SubvarietySmoothLocus.lean`, 5,148 LOC):** Defines $Z(\mathbb{C})$, $Z_{\mathrm{reg}}(\mathbb{C})$, and $Z_{\mathrm{sing}}(\mathbb{C})$, constructs explicit holomorphic submanifold charts (`HolomorphicSubmanifoldChart`) along $Z_{\mathrm{reg}}(\mathbb{C})$, and proves $\mathrm{codim}_{\mathbb{C}}(Z_{\mathrm{sing}}) \ge p + 1$.
 2. **Local Cohomology, Chart Gluing & Singular-Locus Excision (`LocalCohomologyThomClass.lean`, 10,065 LOC):** Proves vanishing of local cohomology $H^m(U, U \setminus Z; \mathbb{Q}) = 0$ for $m < 2p$, glues local orientation-normalized Thom classes along $Z_{\mathrm{reg}}$ (`subvarietySmoothThomClass`), proves the singular-locus excision isomorphism
    $$H^{2p}(X(\mathbb{C}), X(\mathbb{C}) \setminus Z(\mathbb{C}); \mathbb{Q}) \xrightarrow{\;\sim\;} H^{2p}(X(\mathbb{C}) \setminus Z_{\mathrm{sing}}(\mathbb{C}), X(\mathbb{C}) \setminus Z(\mathbb{C}); \mathbb{Q})$$
    (`subvariety_excision_singularLocus_equiv`), and pushes the global relative Thom class `subvarietyThomClass` forward to `irreducibleCycleClass` $\in H^{2p}_{\mathrm{sing}}(X(\mathbb{C}), \mathbb{Q})$.
@@ -159,7 +159,7 @@ A major architectural decision was how to define $\mathrm{cl}_p([Z]) \in H^{2p}_
    - **Global Pairing Formula (`irreducibleCycleClass_pairing_eq_integral`):** $\langle \mathrm{cl}_p([Z]), [\alpha] \rangle_{X(\mathbb{C})} = \int_{Z_{\mathrm{reg}}(\mathbb{C})} \iota_{Z_{\mathrm{reg}}}^* \alpha$.
    - **Unconditional Hodge $(p,p)$-Type (`smoothProjective_canonicalCycleClassMap_mem_hodgeClasses`):** $\mathrm{cl}_p(z) \in \mathrm{Hdg}^p(X)$ via harmonic bidegree orthogonality.
    - **Kähler Positivity & Universal Non-Vanishing (`irreducibleCycleClass_kahler_pos`, `irreducibleCycleClass_ne_zero`):** $\int_{Z_{\mathrm{reg}}} \omega_Z^{d-p} > 0$, hence $\mathrm{cl}_p([Z]) \neq 0$ for *every* irreducible subvariety $Z$ of codimension $p \le d$.
-   - **Exact Top-Degree Calibration (`smoothProjective_canonicalTraceTop_cycleClassMap`):** $\operatorname{traceTop}(\mathrm{cl}_d(z)) = \mathrm{AlgebraicCycle.degree}(z)$ for all 0-cycles $z \in Z^d(X)_{\mathbb{Q}}$.
+   - **Exact Top-Degree Calibration (`smoothProjective_canonicalTraceTop_cycleClassMap`):** $\mathrm{traceTop}(\mathrm{cl}_d(z)) = \mathrm{AlgebraicCycle.degree}(z)$ for all 0-cycles $z \in Z^d(X)_{\mathbb{Q}}$.
 
 ### 3.7 Layer 7 — Unconditional Hard Lefschetz, Hodge–Riemann Polarization & Global Coniveau-1 / Phantom-Class Duality
 
@@ -214,7 +214,7 @@ To maintain complete scientific transparency, we summarize precisely what is pro
 ### Unconditionally Proved (Zero Free Fields, Zero `sorry`, Zero Custom Axioms)
 - Full canonical pure & **polarized** $\mathbb{Q}$-Hodge structure, semisimplicity, Hard Lefschetz bijectivity, Weil primitive $\star$-formula, and rational cycle class map $\mathrm{cl}_p$ on every smooth projective $X/\mathrm{Spec}\,\mathbb{C}$.
 - Multiplicative de Rham–singular ring isomorphism, Kähler-metric independence, rational fundamental class $[X(\mathbb{C})]$, full rational Poincaré duality $H^k(X, \mathbb{Q}) \simeq H_{2d-k}(X, \mathbb{Q})$, functorial pullback $f^*$, and Poincaré-dual Gysin pushforward $f_*$ with $\mathrm{cl}_p(i_* z) = i_*(\mathrm{cl}_{p-c}(z))$.
-- Universal non-vanishing $\mathrm{cl}_p([Z]) \neq 0$, Hodge $(p,p)$-type $\mathrm{cl}_p(z) \in \mathrm{Hdg}^p(X)$, exact top-degree calibration $\operatorname{traceTop}(\mathrm{cl}_d(z)) = \deg(z)$, and unconditional boundary cases $p = d$ and connected $p = 0$ on every smooth projective $X/\mathrm{Spec}\,\mathbb{C}$.
+- Universal non-vanishing $\mathrm{cl}_p([Z]) \neq 0$, Hodge $(p,p)$-type $\mathrm{cl}_p(z) \in \mathrm{Hdg}^p(X)$, exact top-degree calibration $\mathrm{traceTop}(\mathrm{cl}_d(z)) = \deg(z)$, and unconditional boundary cases $p = d$ and connected $p = 0$ on every smooth projective $X/\mathrm{Spec}\,\mathbb{C}$.
 - Global Coniveau-1 inductive equivalence (`clayMillennium_iff_zariskiConiveauOne_and_base`) and Phantom-Hodge-Class Poincaré duality equivalence (`smoothGysinConiveauOne_iff_no_phantom_hodgeClasses`, `clayMillennium_of_no_phantom_hodgeClasses`).
 - Full Clay Hodge Conjecture for $\mathrm{Spec}\,\mathbb{C}$ (`satisfiesClayHodgeConjecture_specComplex`) and **every complex projective space $\mathbb{P}^N_{\mathbb{C}}$** (`satisfiesClayHodgeConjecture_projSpace` for all $N \in \mathbb{N}$).
 - Non-collapse of the canonical Hodge decomposition on the Fermat quartic K3 surface $S \subset \mathbb{P}^3_{\mathbb{C}}$: $H^{2,0}(S) \neq \bot$, $H^{1,1}(S) \neq \bot$, $H^{0,2}(S) \neq \bot$.

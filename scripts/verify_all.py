@@ -282,6 +282,9 @@ def run_source_and_hygiene_audit(strict_no_sorry=True):
         for hb in re.findall(r"<p\b[^>]*>.*?</p>", txt, re.S):
             if "$" in hb:
                 raise RuntimeError(f"Raw LaTeX inside HTML <p> block in {md.relative_to(ROOT)}")
+        # Ensure no GitHub-banned MathJax macros like \operatorname appear in docs
+        if re.search(r"\\operatorname\b", txt):
+            raise RuntimeError(f"GitHub-disallowed \\operatorname macro found in {md.relative_to(ROOT)} (use \\mathrm instead)")
         # Strip math blocks/spans so formulas like `[Z](w)` are not parsed as markdown links
         txt_no_math = re.sub(r"\$\$.*?\$\$", "", txt, flags=re.S)
         txt_no_math = re.sub(r"\$[^$\n]+\$", "", txt_no_math)

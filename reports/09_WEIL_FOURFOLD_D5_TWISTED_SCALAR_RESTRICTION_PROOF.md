@@ -48,7 +48,7 @@ Degenerating the 7-branch $\mathbb{P}^1$ cover to a 2-node boundary curve produc
 - Directly assembled from the first two columns of the $4 \times 4$ Fay Jacobian `wh4J4RawInt` ($M_{\mathrm{sum},\mathrm{int}} = 2 \cdot \mathrm{col}_0 + 3 \cdot \mathrm{col}_1$),
 - Strictly positive definite via exact Cholesky $U^\dagger \mathrm{diag}(841, 168)\, U = 24389 \cdot M_{\mathrm{sum},\mathrm{int}}$ (pivots $[29/6, 28/29] > 0$),
 - Exact right-inverse `wh4J4InvInt` satisfies $J_4 \cdot J_4^{\mathrm{inv}} = 298{,}620{,}000 \cdot I_4$, proving `Function.Bijective wh4J4RawC.mulVecLin` and:
-  $$\operatorname{finrank}_{\mathbb{C}}(\operatorname{range} J_4) = 4 \quad (\textbf{OPEN DOMINANCE } 4/4).$$
+  $$\mathrm{finrank}_{\mathbb{C}}(\mathrm{range} J_4) = 4 \quad (\textbf{OPEN DOMINANCE } 4/4).$$
 
 **Lean 4 Theorem:** [`wh4_fayMsum_posDef_and_open_rank_four`](../HodgeConjecture/Research/WeilFourfoldD5TwistedScalarRestrictionClosure.lean)
 
@@ -68,7 +68,7 @@ Together with $2 \not\equiv 0 \pmod{20}$ (non-vanishing even-exponent Schoen pai
 
 As an independent lower-genus / pure-étale companion family over the same field $K = \mathbb{Q}(\sqrt{-5})$, twisted scalar restriction on $\mathrm{SL}_2(5) \subset U(2, \mathbb{Q}(i, \sqrt{5}))$ yields $G_{480} \subset U(4, K)$ ($|G_{480}| = 480$, $H_V = I_4$):
 1. **Generators & Split $(2,2)$ Parabolic Form (`g480_twisted_sl25_generators_unitary_and_split_parabolicH`):** Three $H_V$-unitary bireflections $g_1, g_2, g_3$ ($g_i^2 = I_4$, $\mathrm{tr}(g_i) = 0$) generate the entire group $G_{480}$ via explicit Lean-verified words ($g_1 g_2 g_1 = \mathrm{TAU}_4$, $g_1 g_3 g_2 g_1 = \mathrm{GB}_4$, $g_3 (g_1 g_2 g_3) \mathrm{TAU}_4 g_1 \mathrm{GB}_4 = \mathrm{GA}_4$, $(g_1 g_2 g_3)^4 g_1 g_3 g_2 = Z_4$), giving signature $(2, 2)$ and split determinant $\det(H_{\mathrm{par}}) = 75/2 = 25 \cdot (1/2)^2 \cdot \mathrm{Nm}(1 + \sqrt{-5})$.
-2. **Codim-1 Rank `3/3` (`g480_fayMsum_posDef_and_codim1_rank_three`):** $M_{\mathrm{sum}} = M_1 + M_2 + M_3 > 0$ (pivots $[7/2, 124/21] > 0$) and the $3 \times 4$ left-inverse `g480J3LInvInt` satisfies $L_{34} \cdot J_3 = 120 \cdot I_3$, proving $\operatorname{finrank}_{\mathbb{C}}(\operatorname{range} J_3) = 3$.
+2. **Codim-1 Rank `3/3` (`g480_fayMsum_posDef_and_codim1_rank_three`):** $M_{\mathrm{sum}} = M_1 + M_2 + M_3 > 0$ (pivots $[7/2, 124/21] > 0$) and the $3 \times 4$ left-inverse `g480J3LInvInt` satisfies $L_{34} \cdot J_3 = 120 \cdot I_3$, proving $\mathrm{finrank}_{\mathbb{C}}(\mathrm{range} J_3) = 3$.
 3. **Complete $18 \times 18$ Character Table, $\mathrm{FS} = +1$ & 1-Term 100%-Étale $C_{20}$ (`g480_charTable_18x18_fs_and_etale_c20_identity`):**
    - Full $18 \times 18$ orthogonality (`324/324` pairs, $\sum |C_k| = 480$),
    - Frobenius–Schur indicator $\mathrm{FS} = +1$ on **all `16/16` non-$V_4$ irreps** ($\mathrm{FS} = 0$ solely on $V_4, \bar{V}_4$),

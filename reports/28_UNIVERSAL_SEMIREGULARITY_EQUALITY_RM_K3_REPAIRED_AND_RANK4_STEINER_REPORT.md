@@ -11,7 +11,7 @@
 
 1. **`cy4_master_semiregularity_exact_equality`** *(Phase 102-A)*:
    Upgrades Report 27 Theorem 4 to an **exact equality** over any field `K`, finite-dimensional `V, W`, nondegenerate symmetric bilinear equivalence `B : V ≃ₗ[K] Dual K V`, and linear map `σ : V →ₗ[K] Dual K W`:
-   $$\operatorname{finrank}_K(\operatorname{range}(\sigma \circ B^{-1} \circ \sigma^{\mathrm{flip}})) + \operatorname{finrank}_K(\ker\sigma) + \operatorname{finrank}_K\bigl(\ker\sigma \cap (\ker\sigma)^{\perp_B}\bigr) = \operatorname{finrank}_K(V).$$
+   $$\mathrm{finrank}_K(\mathrm{range}(\sigma \circ B^{-1} \circ \sigma^{\mathrm{flip}})) + \mathrm{finrank}_K(\ker\sigma) + \mathrm{finrank}_K\bigl(\ker\sigma \cap (\ker\sigma)^{\perp_B}\bigr) = \mathrm{finrank}_K(V).$$
 
 2. **`k3xk3_rank2_mod4_and_repaired_rm_windows`** *(Phase 102-A)*:
    - Proves the **Universal `K3 × K3` Rank-2 Mod-4 Law:** for all integral rank-2 locally-free data satisfying `12 ∣ (2 m₁ m₂ + G₂ - 4(a₁ m₂ + a₂ m₁ + g₁₂))`, `4 ∣ χ(E, E) - 2 a₁ a₂`.
