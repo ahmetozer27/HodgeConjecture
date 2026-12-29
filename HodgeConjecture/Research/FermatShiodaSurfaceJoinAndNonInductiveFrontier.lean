@@ -9,45 +9,43 @@ public import HodgeConjecture.Research.UniversalMod3FermatInfiniteRationality
 public import HodgeConjecture.Research.GeneralKunnethAndExternalCycleProduct
 
 /-!
-# Faz 53D: Shioda Dejenere-Olmayan `3+3` Yüzey Birleşimi (`d = 30, 42 #1, 60, 90, 120`
-# Tam Kapanışı), İndüktif-Dışı Mod-3 Ayrımı (`d = 66 #2, 78 #3`) & CM Yüzey Çarpımı Sınırı
+# Phase 53D: Shioda Non-Degenerate `3+3` Surface Join (`d = 30, 42 #1, 60, 90, 120`
+# Complete Closure), Non-Inductive Mod-3 Separation (`d = 66 #2, 78 #3`) & CM Surface Product Frontier
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), Shioda'nın (1979) **dejenere olmayan `3+3` yüzey
-birleşimini** (`c₁ ≠ 0`, `X_{d₁}² × X_{d₂}² ⤏ X_d⁴`) biçimselleştirir, tüm `d = 30, 42, 60, 90`
-ve `d = 120` inatçı yörüngelerini kapatır ve Faz 51D–52D'deki özgün Mod-3 `V`-ayrışma yönteminin
-Shioda'nın `3+3` yüzey birleşimini **kesin olarak aştığını** kanıtlar:
+This standalone research module **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`) formalizes Shioda's (1979) **non-degenerate `3+3` surface
+join** (`c₁ ≠ 0`, `X_{d₁}² × X_{d₂}² ⤏ X_d⁴`), closes all stubborn orbits of `d = 30, 42, 60, 90`
+and `d = 120`, and proves that the original Mod-3 `V`-decoupling method from Phases 51D–52D
+**strictly transcends** Shioda's `3+3` surface join:
 
-1. **Bölüm 1 — Shioda Dejenere-Olmayan `3+3` Yüzey Birleşimi & Resmi Clay Lefschetz Köprüsü**:
-   - `IsShioda33SurfaceJoinSubset` & `HasShioda33SurfaceJoin`: `|S₁| = 3`, `1 ≤ c₁ < d` iken
-     her iki yüzey 4-lüsü `(α_{S₁}, c₁)` ve `(α_{S₂}, d - c₁)` tüm `t ∈ (ℤ/dℤ)^×` için saf `(1,1)`!
-   - `shioda_33_surface_join_implies_hodge_fourfold`: Genel ağırlık kanıtı
+1. **Section 1 — Shioda Non-Degenerate `3+3` Surface Join & Formal Clay Lefschetz Bridge**:
+   - `IsShioda33SurfaceJoinSubset` & `HasShioda33SurfaceJoin`: with `|S₁| = 3`, `1 ≤ c₁ < d`,
+     both surface 4-tuples `(α_{S₁}, c₁)` and `(α_{S₂}, d - c₁)` are pure `(1,1)` for all `t ∈ (ℤ/dℤ)^×`!
+   - `shioda_33_surface_join_implies_hodge_fourfold`: General weight proof
      (`HasShioda33SurfaceJoin d α → IsShiodaHodgeGeneral 2 d α`).
-   - `shioda_33_surface_join_rational_map_identity`: Her `K` cisminde `ε^d = -1` iken
-     `ψ((x₀..x₂, y₁), (x₃..x₅, y₂)) = (x₀ y₂, x₁ y₂, x₂ y₂, ε x₃ y₁, ε x₄ y₁, ε x₅ y₁)` haritası
-     `X_d² × X_d²`'yi kesin olarak `X_d⁴`'e gönderir ve `μ_d` ağırlığını korur.
-   - `shioda_33_surface_join_lefschetz_clay_algebraic_bridge`: Resmi Clay hedefinde her iki
-     yüzey `S₁, S₂` için `Hdg¹(S₁) ⊠ Hdg¹(S₂) ≤ Alg²(S₁ × S₂)` ve her `f : S₁ × S₂ ⟶ X⁴`
-     morfizmasının Gysin ileri-itimi `Alg²(X⁴)` içindedir!
-2. **Bölüm 2 — `d = 30` (1/1), `d = 42` (2/2 — `d = 42 #1`!), `d = 60` (9/9), `d = 90` (2/2)
-   ve `d = 120` Tam Kapanışı**:
-   - `fermat_d42_first_closed_by_shioda_33_surface_join`: Uzun süredir açık olan `d = 42 #1`
-     `(1, 1, 15, 32, 38, 39)` iki bağımsız `3+3` yüzey birleşimiyle (`c₁ = 36` ve `c₁ = 29`)
-     tamamen kapanır!
-   - `fermat_d30_d42_d60_d90_complete_stubborn_closure`: `d = 30, 42, 60, 90` derecelerindeki
-     **14/14** inatçı yörüngenin tamamı `HasShioda33SurfaceJoin` ile kapanır!
-   - `fermat_d120_mod3_closed_and_15_of_16_census_le_156`: `d = 120` `(5, 6, 72, 85, 90, 102)`,
-     `X_24²(1,17,18,12) × X_20²(1,12,17,10)` (`c₁ = 60`) ile kapanır ⇒ `36 < d ≤ 156` Mod-3
-     yörüngelerinin **`15/16`'sı kapalı**, geriye **yalnızca `d = 150`** kalır!
-3. **Bölüm 3 — İndüktif-Dışı Mod-3 Ayrımı & `(h^{2,0}=2) × (h^{2,0}=1)` CM Sınırı**:
-   - `mod3_vDecoupling_strictly_transcends_shioda_33_surface_join`: `d = 66 #2` `(1,9,23,51,54,60)`
-     ve `d = 78 #3` `(1,30,42,45,53,63)` için **`¬ HasShioda33SurfaceJoin`** ama
-     **`hasMod3VDecouplingWitness`**!
-   - `fermat_truly_noninductive_frontier_cm_surface_reduction`: Gerçekten indüktif-dışı kalan
-     `d = 78 #2`, `d = 78 #5` ve `d = 150` sınır yörüngelerinin üçü de `¬ HasShioda33SurfaceJoin`
-     sağlar ve ortak `d₁ = 3 d₂` oranlı **`(h^{2,0} = 2) × (h^{2,0} = 1)` CM yüzey çarpımına**
-     indirgenir!
-   - `fermat_phase53_surface_join_and_frontier_master_synthesis`: Faz 53D ana sentezi.
+   - `shioda_33_surface_join_rational_map_identity`: Over any field `K` with `ε^d = -1`, the map
+     `ψ((x₀..x₂, y₁), (x₃..x₅, y₂)) = (x₀ y₂, x₁ y₂, x₂ y₂, ε x₃ y₁, ε x₄ y₁, ε x₅ y₁)`
+     maps `X_d² × X_d²` identically into `X_d⁴` and preserves the `μ_d`-weight.
+   - `shioda_33_surface_join_lefschetz_clay_algebraic_bridge`: For the formal Clay goal, for any two
+     surfaces `S₁, S₂`, `Hdg¹(S₁) ⊠ Hdg¹(S₂) ≤ Alg²(S₁ × S₂)` and the Gysin pushforward along any
+     morphism `f : S₁ × S₂ ⟶ X⁴` lies in `Alg²(X⁴)`!
+2. **Section 2 — Complete Closure of `d = 30` (1/1), `d = 42` (2/2 — `d = 42 #1`!), `d = 60` (9/9), `d = 90` (2/2)
+   and `d = 120`**:
+   - `fermat_d42_first_closed_by_shioda_33_surface_join`: The long-open `d = 42 #1` orbit
+     `(1, 1, 15, 32, 38, 39)` is completely closed by two independent `3+3` surface joins (`c₁ = 36` and `c₁ = 29`)!
+   - `fermat_d30_d42_d60_d90_complete_stubborn_closure`: All **14/14** stubborn orbits in degrees
+     `d = 30, 42, 60, 90` close via `HasShioda33SurfaceJoin`!
+   - `fermat_d120_mod3_closed_and_15_of_16_census_le_156`: `d = 120` `(5, 6, 72, 85, 90, 102)`
+     closes via `X_24²(1,17,18,12) × X_20²(1,12,17,10)` (`c₁ = 60`) ⇒ **`15/16` closed** among Mod-3
+     orbits with `36 < d ≤ 156`, leaving **only `d = 150`**!
+3. **Section 3 — Non-Inductive Mod-3 Separation & `(h^{2,0}=2) × (h^{2,0}=1)` CM Frontier**:
+   - `mod3_vDecoupling_strictly_transcends_shioda_33_surface_join`: For `d = 66 #2` `(1,9,23,51,54,60)`
+     and `d = 78 #3` `(1,30,42,45,53,63)`, **`¬ HasShioda33SurfaceJoin`** holds yet
+     **`hasMod3VDecouplingWitness`** holds!
+   - `fermat_truly_noninductive_frontier_cm_surface_reduction`: All three truly non-inductive frontier
+     orbits `d = 78 #2`, `d = 78 #5`, and `d = 150` satisfy `¬ HasShioda33SurfaceJoin`
+     and reduce to a **`(h^{2,0} = 2) × (h^{2,0} = 1)` CM surface product** with common ratio `d₁ = 3 d₂`!
+   - `fermat_phase53_surface_join_and_frontier_master_synthesis`: Phase 53D master synthesis.
 -/
 
 @[expose] public section
@@ -60,13 +58,13 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Shioda Dejenere-Olmayan 3+3 Yüzey Birleşimi & Resmi Clay Köprüsü ===
+-- === SECTION 1: Shioda Non-Degenerate 3+3 Surface Join & Formal Clay Bridge ===
 
 section Shioda33SurfaceJoinTheory
 
-/-- Shioda'nın dejenere olmayan `3+3` yüzey birleşimi altküme tanığı (`c₁ ≠ 0`):
-`|S₁| = 3`, `c₁ = (d - (∑_{i ∈ S₁} α i) % d) % d ∈ (0, d)`, ve hem `(α_{S₁}, c₁)` hem de
-`(α_{univ \ S₁}, d - c₁)` tüm `t ∈ (ℤ/dℤ)^×` için saf `(1, 1)` ağırlığındadır (`2 * d`). -/
+/-- Shioda's non-degenerate `3+3` surface join subset witness (`c₁ ≠ 0`):
+`|S₁| = 3`, `c₁ = (d - (∑_{i ∈ S₁} α i) % d) % d ∈ (0, d)`, and both `(α_{S₁}, c₁)` and
+`(α_{univ \ S₁}, d - c₁)` have pure `(1, 1)` weight (`2 * d`) for all `t ∈ (ℤ/dℤ)^×`. -/
 def IsShioda33SurfaceJoinSubset (d : ℕ) (α : Fin 6 → ℕ) (S₁ : Finset (Fin 6)) : Prop :=
   S₁.card = 3 ∧
   let c₁ := (d - (∑ i ∈ S₁, α i) % d) % d
@@ -80,14 +78,14 @@ instance (d : ℕ) (α : Fin 6 → ℕ) (S₁ : Finset (Fin 6)) :
     Decidable (IsShioda33SurfaceJoinSubset d α S₁) := by
   unfold IsShioda33SurfaceJoinSubset; infer_instance
 
-/-- Bir `X_d⁴` karakter 6-lısının dejenere olmayan Shioda `3+3` yüzey birleşimi taşıması. -/
+/-- Predicate that an `X_d⁴` character 6-tuple carries a non-degenerate Shioda `3+3` surface join. -/
 def HasShioda33SurfaceJoin (d : ℕ) (α : Fin 6 → ℕ) : Prop :=
   ∃ S₁ : Finset (Fin 6), IsShioda33SurfaceJoinSubset d α S₁
 
 instance (d : ℕ) (α : Fin 6 → ℕ) : Decidable (HasShioda33SurfaceJoin d α) := by
   unfold HasShioda33SurfaceJoin; infer_instance
 
-/-- Yardımcı: `1 ≤ c < d` ve `Nat.Coprime t d` iken `(t * c) % d + (t * (d - c)) % d = d`. -/
+/-- Helper: for `1 ≤ c < d` and `Nat.Coprime t d`, `(t * c) % d + (t * (d - c)) % d = d`. -/
 private lemma mul_mod_add_sub_eq {d t c : ℕ} (hc1 : 1 ≤ c) (hcd : c < d)
     (hcop : Nat.Coprime t d) :
     (t * c) % d + (t * (d - c)) % d = d := by
@@ -112,10 +110,10 @@ private lemma mul_mod_add_sub_eq {d t c : ℕ} (hc1 : 1 ≤ c) (hcd : c < d)
   rw [hk1, mul_one] at hk
   exact hk
 
-/-- **SHIODA `3+3` YÜZEY BİRLEŞİMİ OTOMATİK OLARAK 4-KATLI HODGE KARAKTERİDİR
+/-- **SHIODA `3+3` SURFACE JOIN IS AUTOMATICALLY A 4-FOLD HODGE CHARACTER
 (`shioda_33_surface_join_implies_hodge_fourfold`)**:
-Her `d ≥ 2` ve `α : Fin 6 → ℕ` için `HasShioda33SurfaceJoin d α → IsShiodaHodgeGeneral 2 d α`
-(iki saf `(1,1)` yüzey bileşeninin ağırlık toplamı `2 + 2 - 1 = 3` yani saf `(2,2)` verir!). -/
+For every `d ≥ 2` and `α : Fin 6 → ℕ`, `HasShioda33SurfaceJoin d α → IsShiodaHodgeGeneral 2 d α`
+(the weight sum of two pure `(1,1)` surface components gives `2 + 2 - 1 = 3`, i.e., pure `(2,2)`!). -/
 theorem shioda_33_surface_join_implies_hodge_fourfold {d : ℕ} {α : Fin 6 → ℕ}
     (hJ : HasShioda33SurfaceJoin d α) :
     IsShiodaHodgeGeneral 2 d α := by
@@ -132,16 +130,16 @@ theorem shioda_33_surface_join_implies_hodge_fourfold {d : ℕ} {α : Fin 6 → 
   rw [hpart]
   omega
 
-/-- **SHIODA `3+3` YÜZEY BİRLEŞİMİ RASYONEL HARİTA & `μ_d` AĞIRLIK KİMLİĞİ
+/-- **SHIODA `3+3` SURFACE JOIN RATIONAL MAP & `μ_d` WEIGHT IDENTITY
 (`shioda_33_surface_join_rational_map_identity`)**:
-Her `K` cisminde `ε^d = -1` iken Shioda rasyonel birleşim haritası
+Over any field `K` with `ε^d = -1`, the Shioda rational join map
 `ψ((x₀, x₁, x₂, y₁), (x₃, x₄, x₅, y₂)) = (x₀ y₂, x₁ y₂, x₂ y₂, ε x₃ y₁, ε x₄ y₁, ε x₅ y₁)`:
-1. İki Fermat yüzeyi `x₀^d + x₁^d + x₂^d + y₁^d = 0` ve `x₃^d + x₄^d + x₅^d + y₂^d = 0`'ın
-   çarpımını kesin olarak 4-katlı Fermat hiperyüzeyi `X_d⁴` üzerine gönderir,
-2. Diyagonal `μ_d`-ölçeklemesi `(y₁, y₂) ↦ (η y₁, η y₂)` altında tüm 6 koordinatı ortak `η`
-   skaleriyle çarpar (projektif `ℙ⁵` değişmezliği!),
-3. `IsShioda33SurfaceJoinSubset d α S₁` iken her iki yüzey 4-lüsünün toplamı `≡ 0 (mod d)`
-   ve ortak eksen ağırlığı `c₁ + (d - c₁) = d` sağlar! -/
+1. Sends the product of the two Fermat surfaces `x₀^d + x₁^d + x₂^d + y₁^d = 0` and
+   `x₃^d + x₄^d + x₅^d + y₂^d = 0` identically onto the Fermat fourfold `X_d⁴`,
+2. Under the diagonal `μ_d`-scaling `(y₁, y₂) ↦ (η y₁, η y₂)`, multiplies all 6 coordinates by the
+   common scalar `η` (projective `ℙ⁵` invariance!),
+3. Under `IsShioda33SurfaceJoinSubset d α S₁`, both surface 4-tuples sum to `≡ 0 (mod d)`
+   and satisfy the shared axis weight relation `c₁ + (d - c₁) = d`! -/
 theorem shioda_33_surface_join_rational_map_identity {K : Type u} [Field K] (d : ℕ)
     (ε x₀ x₁ x₂ x₃ x₄ x₅ y₁ y₂ η : K)
     (hε : ε ^ d = -1)
@@ -162,14 +160,14 @@ theorem shioda_33_surface_join_rational_map_identity {K : Type u} [Field K] (d :
     _ = (-(y₁ ^ d)) * y₂ ^ d + (-1) * (-(y₂ ^ d)) * y₁ ^ d := by rw [hA, hB, hε]
     _ = 0 := by ring
 
-/-- **RESMİ CLAY LEFSCHETZ `(1,1) ⊠ (1,1)` YÜZEY BİRLEŞİMİ CEBİRSELLİK KÖPRÜSÜ
+/-- **FORMAL CLAY LEFSCHETZ `(1,1) ⊠ (1,1)` SURFACE JOIN ALGEBRAICITY BRIDGE
 (`shioda_33_surface_join_lefschetz_clay_algebraic_bridge`)**:
-Herhangi iki düzgün kompleks projektif yüzey `S₁, S₂` (`d = 2`) ve her düzgün kompleks projektif
-4-katlı `X⁴` için:
-1. `Hdg¹(S₁)` ve `Hdg¹(S₂)` sınıfları Lefschetz `(1,1)` ile koşulsuz cebirseldir, dolayısıyla
-   dış çarpım `u ⊠ v` koşulsuz olarak `canonicalAlgebraicClasses (2 + 2) (S₁ × S₂) 2` içindedir!
-2. `S₁ × S₂`'nin herhangi bir düzgün çözünürlüğü veya morfizması `f : S₁ × S₂ ⟶ X⁴` altındaki
-   Gysin ileri-itimi `f_*(u ⊠ v)` koşulsuz olarak `canonicalAlgebraicClasses 4 X 2` içindedir! -/
+For any two smooth complex projective surfaces `S₁, S₂` (`d = 2`) and any smooth complex projective
+fourfold `X⁴`:
+1. The classes in `Hdg¹(S₁)` and `Hdg¹(S₂)` are unconditionally algebraic by Lefschetz `(1,1)`, so
+   their exterior product `u ⊠ v` lies unconditionally in `canonicalAlgebraicClasses (2 + 2) (S₁ × S₂) 2`!
+2. Under any smooth resolution of `S₁ × S₂` or any morphism `f : S₁ × S₂ ⟶ X⁴`, the Gysin
+   pushforward `f_*(u ⊠ v)` lies unconditionally in `canonicalAlgebraicClasses 4 X 2`! -/
 theorem shioda_33_surface_join_lefschetz_clay_algebraic_bridge
     {S₁ S₂ X : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -212,14 +210,14 @@ theorem shioda_33_surface_join_lefschetz_clay_algebraic_bridge
 
 end Shioda33SurfaceJoinTheory
 
--- === BÖLÜM 2: d = 30, 42 (#1 Dahil!), 60, 90 & d = 120 Tam 3+3 Yüzey Kapanışı ===
+-- === SECTION 2: d = 30, 42 (Including #1!), 60, 90 & d = 120 Complete 3+3 Surface Closure ===
 
 section Shioda33SurfaceJoinClosures
 
-/-- **`d = 42` #1 `(1, 1, 15, 32, 38, 39)` TAM KAPANIŞI
+/-- **COMPLETE CLOSURE OF `d = 42` #1 `(1, 1, 15, 32, 38, 39)`
 (`fermat_d42_first_closed_by_shioda_33_surface_join`)**:
-Projenin en uzun süredir açık kalan `d = 42` #1 yörüngesi **iki bağımsız Shioda `3+3` yüzey
-birleşimiyle** koşulsuz olarak kapanır:
+The project's longest-standing open orbit `d = 42` #1 is unconditionally closed by **two independent
+Shioda `3+3` surface joins**:
 1. `S₁ = {0, 2, 3}`, `c₁ = 36`: `X_42²(1, 15, 32, 36) × X_42²(1, 38, 39, 6)`,
 2. `S₁ = {0, 2, 5}`, `c₁ = 29`: `X_42²(1, 15, 39, 29) × X_42²(1, 32, 38, 13)`! -/
 theorem fermat_d42_first_closed_by_shioda_33_surface_join :
@@ -231,11 +229,11 @@ theorem fermat_d42_first_closed_by_shioda_33_surface_join :
   have h2 : IsShioda33SurfaceJoinSubset 42 ![1, 1, 15, 32, 38, 39] {0, 2, 5} := by decide
   exact ⟨h1, h2, ⟨{0, 2, 3}, h1⟩, shioda_33_surface_join_implies_hodge_fourfold ⟨{0, 2, 3}, h1⟩⟩
 
-/-- **`d = 30, 42, 60, 90` TAM İNATÇI YÖRÜNGE KAPANIŞI (`14/14` = %100)
+/-- **COMPLETE STUBBORN ORBIT CLOSURE FOR `d = 30, 42, 60, 90` (`14/14` = 100%)
 (`fermat_d30_d42_d60_d90_complete_stubborn_closure`)**:
-`d = 30` (1/1), `d = 42` (2/2), `d = 60` (9/9) ve `d = 90` (2/2) derecelerindeki tüm 14 inatçı
-yörüngenin eksiksiz her biri somut Shioda `3+3` yüzey birleşimi tanığı taşır; ayrıca `d = 78`'in
-`#1` ve `#4` yörüngeleri de `3+3` yüzey birleşimiyle kapanır! -/
+Every single one of the 14 stubborn orbits in degrees `d = 30` (1/1), `d = 42` (2/2), `d = 60` (9/9),
+and `d = 90` (2/2) carries an explicit Shioda `3+3` surface join witness; moreover, orbits `#1` and `#4`
+of `d = 78` also close via `3+3` surface joins! -/
 theorem fermat_d30_d42_d60_d90_complete_stubborn_closure :
     -- d = 30 (1/1):
     HasShioda33SurfaceJoin 30 ![1, 7, 15, 20, 20, 27] ∧
@@ -275,12 +273,12 @@ theorem fermat_d30_d42_d60_d90_complete_stubborn_closure :
    ⟨{0, 3, 5}, by decide⟩,
    ⟨{0, 2, 5}, by decide⟩⟩
 
-/-- **`d = 120` MOD-3 KAPANIŞI & `36 < d ≤ 156` ARALIĞINDA `15/16` TAM KAPANIŞ
+/-- **`d = 120` MOD-3 CLOSURE & `15/16` COMPLETE CLOSURE IN `36 < d ≤ 156`
 (`fermat_d120_mod3_closed_and_15_of_16_census_le_156`)**:
-Faz 52D'de `V`-ayrışmayan iki Mod-3 inatçı yörüngeden **`d = 120` `(5, 6, 72, 85, 90, 102)`**,
-`S₁ = {0, 3, 4}`, `c₁ = 60` (`gcd = 5 ⇒ X_24²(1, 17, 18, 12)` ve `gcd = 6 ⇒ X_20²(1, 12, 17, 10)`)
-Shioda `3+3` yüzey birleşimiyle tamamen kapanır! Böylece `36 < d ≤ 156` aralığındaki tüm 16 Mod-3
-inatçı yörüngenin **`15/16`'sı** (`14` Mod-3 `V`-ayrışma + `1` Shioda `3+3`) kapanmıştır! -/
+Of the two Mod-3 stubborn orbits in Phase 52D that did not `V`-decouple, **`d = 120` `(5, 6, 72, 85, 90, 102)`**
+closes completely via the Shioda `3+3` surface join `S₁ = {0, 3, 4}`, `c₁ = 60` (`gcd = 5 ⇒ X_24²(1, 17, 18, 12)`
+and `gcd = 6 ⇒ X_20²(1, 12, 17, 10)`)! Thus **`15/16`** of all 16 Mod-3 stubborn orbits in the range
+`36 < d ≤ 156` (`14` via Mod-3 `V`-decoupling + `1` via Shioda `3+3`) are closed! -/
 theorem fermat_d120_mod3_closed_and_15_of_16_census_le_156 :
     IsShioda33SurfaceJoinSubset 120 ![5, 6, 72, 85, 90, 102] {0, 3, 4} ∧
     HasShioda33SurfaceJoin 120 ![5, 6, 72, 85, 90, 102] ∧
@@ -302,13 +300,13 @@ theorem fermat_d120_mod3_closed_and_15_of_16_census_le_156 :
 
 end Shioda33SurfaceJoinClosures
 
--- === BÖLÜM 3: İndüktif-Dışı Mod-3 Ayrımı & (h^{2,0}=2) × (h^{2,0}=1) CM Yüzey Sınırı ===
+-- === SECTION 3: Non-Inductive Mod-3 Separation & (h^{2,0}=2) × (h^{2,0}=1) CM Surface Frontier ===
 
 section NonInductiveSeparationAndCMFrontier
 
-/-- Yardımcı: Hızlı `¬ HasShioda33SurfaceJoin` sertifikası — `Fin 6`'nın her 3-elemanlı `S₁`
-altkümesi için ya `c₁ = 0` ya da bir `t ∈ (0, d)` (`gcd(t, d) = 1`) tanığı `S₁` yüzey ağırlığını
-`2 * d`'den farklı kılar (`decide +kernel` ile milisaniyede kanıtlanır!). -/
+/-- Helper: Fast `¬ HasShioda33SurfaceJoin` certificate — for every 3-element subset `S₁` of `Fin 6`,
+either `c₁ = 0` or a witness `t ∈ (0, d)` (`gcd(t, d) = 1`) makes the `S₁` surface weight
+different from `2 * d` (proved in milliseconds via `decide +kernel`!). -/
 private lemma not_hasShioda33_of_forall_witness {d : ℕ} {α : Fin 6 → ℕ}
     (h : ∀ S₁ : Finset (Fin 6), S₁.card = 3 →
       let c₁ := (d - (∑ i ∈ S₁, α i) % d) % d
@@ -320,12 +318,12 @@ private lemma not_hasShioda33_of_forall_witness {d : ℕ} {α : Fin 6 → ℕ}
   · omega
   · exact hne (hwt t ht hcop).1
 
-/-- **ÖZGÜN AYIRIM TEOREMİ: MOD-3 `V`-AYRIŞMA `ℙ⁴`-RASYONELLİĞİ SHIODA `3+3` YÜZEY
-BİRLEŞİMİNİ KESİN OLARAK AŞAR (`mod3_vDecoupling_strictly_transcends_shioda_33_surface_join`)**:
-Hem `d = 66` `(1, 9, 23, 51, 54, 60)` hem de `d = 78` #3 `(1, 30, 42, 45, 53, 63)` için:
-1. **Hiçbir Shioda `3+3` saf-`(1,1)` yüzey birleşimi YOKTUR** (`¬ HasShioda33SurfaceJoin`),
-2. **Buna karşın** Faz 51D–52D Mod-3 `V`-ayrışma kriteri (`hasMod3VDecouplingWitness`) ve
-   `HasMod3CRTInvolutionSwap` sağlanır (`ℙ⁴`-rasyonellikle koşulsuz kapanır)! -/
+/-- **GENUINE SEPARATION THEOREM: MOD-3 `V`-DECOUPLING `ℙ⁴`-RATIONALITY STRICTLY TRANSCENDS
+SHIODA `3+3` SURFACE JOINS (`mod3_vDecoupling_strictly_transcends_shioda_33_surface_join`)**:
+For both `d = 66` `(1, 9, 23, 51, 54, 60)` and `d = 78` #3 `(1, 30, 42, 45, 53, 63)`:
+1. **NO Shioda `3+3` pure-`(1,1)` surface join exists** (`¬ HasShioda33SurfaceJoin`),
+2. **Yet** the Phase 51D–52D Mod-3 `V`-decoupling criterion (`hasMod3VDecouplingWitness`) and
+   `HasMod3CRTInvolutionSwap` hold (unconditionally closed via `ℙ⁴`-rationality)! -/
 theorem mod3_vDecoupling_strictly_transcends_shioda_33_surface_join :
     (¬ HasShioda33SurfaceJoin 66 ![1, 9, 23, 51, 54, 60] ∧
       hasMod3VDecouplingWitness 66 ![1, 9, 23, 51, 54, 60] 0 2) ∧
@@ -341,18 +339,18 @@ theorem mod3_vDecoupling_strictly_transcends_shioda_33_surface_join :
     fermat_mod3_stubborn_14_of_16_census_le_156.2.2.2.2.1.2
   exact ⟨⟨h66_no, h66_v⟩, ⟨h78_no, h78_v⟩⟩
 
-/-- Bir Fermat yüzeyi `X_d²` karakter 4-lüsü `v` üzerinde ağırlık-`w` (`w = 1`: `h^{2,0}`,
-`w = 2`: `h^{1,1}`, `w = 3`: `h^{0,2}`) Galois eşlenik sayısı. -/
+/-- Number of Galois conjugates of weight `w` (`w = 1`: `h^{2,0}`, `w = 2`: `h^{1,1}`, `w = 3`: `h^{0,2}`)
+on a Fermat surface `X_d²` character 4-tuple `v`. -/
 def fermatSurfaceWeightCount (d : ℕ) (v : Fin 4 → ℕ) (w : ℕ) : ℕ :=
   ((Finset.Ioo 0 d).filter fun t ↦
     Nat.Coprime t d ∧ (∑ i : Fin 4, (t * v i) % d) = w * d).card
 
-/-- **GERÇEK İNDÜKTİF-DIŞI SINIRIN `(h^{2,0} = 2) × (h^{2,0} = 1)` CM YÜZEY ÇARPIMINA
-İNDİRGENMESİ (`fermat_truly_noninductive_frontier_cm_surface_reduction`)**:
-`d = 78` #2 `(1, 28, 42, 45, 54, 64)`, `d = 78` #5 `(1, 12, 43, 55, 60, 63)` ve `d = 150`
-`(1, 39, 66, 101, 120, 123)` sınır yörüngelerinin üçü de gerçekten indüktif-dışıdır
-(`¬ HasShioda33SurfaceJoin`) ve her üçü de ortak `d₁ = 3 * d₂` oranlı
-**`(h^{2,0} = 2) × (h^{2,0} = 1)` CM Fermat yüzey çarpımına** (`S₁ × S₂ ⤏ X_d⁴`) ayrışır:
+/-- **REDUCTION OF THE TRULY NON-INDUCTIVE FRONTIER TO A `(h^{2,0} = 2) × (h^{2,0} = 1)` CM SURFACE
+PRODUCT (`fermat_truly_noninductive_frontier_cm_surface_reduction`)**:
+All three frontier orbits `d = 78` #2 `(1, 28, 42, 45, 54, 64)`, `d = 78` #5 `(1, 12, 43, 55, 60, 63)`,
+and `d = 150` `(1, 39, 66, 101, 120, 123)` are truly non-inductive (`¬ HasShioda33SurfaceJoin`),
+and all three decompose into a **`(h^{2,0} = 2) × (h^{2,0} = 1)` CM Fermat surface product**
+(`S₁ × S₂ ⤏ X_d⁴`) with common ratio `d₁ = 3 * d₂`:
 1. `d = 78` #2 → `X_78²(1, 28, 64, 63)` `(2, 20, 2)` × `X_26²(14, 15, 18, 5)` `(1, 10, 1)`,
 2. `d = 78` #5 → `X_78²(1, 43, 55, 57)` `(2, 20, 2)` × `X_26²(4, 20, 21, 7)` `(1, 10, 1)`,
 3. `d = 150`   → `X_150²(1, 101, 123, 75)` `(2, 36, 2)` × `X_50²(13, 22, 40, 25)` `(1, 18, 1)`! -/
@@ -388,15 +386,15 @@ theorem fermat_truly_noninductive_frontier_cm_surface_reduction :
      ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩,
      ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩⟩⟩
 
-/-- **FAZ 53D ANA SENTEZİ: SHIODA `3+3` YÜZEY BİRLEŞİMİ KAPANIŞI, MOD-3 İNDÜKTİF-DIŞI
-AYRIMI & CM YÜZEY ÇARPIMI SINIRI
+/-- **PHASE 53D MASTER SYNTHESIS: SHIODA `3+3` SURFACE JOIN CLOSURE, MOD-3 NON-INDUCTIVE
+SEPARATION & CM SURFACE PRODUCT FRONTIER
 (`fermat_phase53_surface_join_and_frontier_master_synthesis`)**:
-1. `d = 42` #1 dahil tüm `d = 30, 42, 60, 90` inatçı yörüngeleri (`14/14`) ve `d = 120` Mod-3
-   yörüngesi Shioda `3+3` yüzey birleşimiyle kapanır (`15/16` Mod-3 yörüngesi `d ≤ 156` kapalı!),
-2. Faz 51D–52D özgün Mod-3 `V`-ayrışma yöntemi `d = 66` #2 ve `d = 78` #3'te Shioda `3+3`
-   yüzey birleşimini kesin olarak aşar (`¬ HasShioda33SurfaceJoin ∧ hasMod3VDecouplingWitness`),
-3. Kalan gerçek indüktif-dışı sınır (`d = 78` #2, `d = 78` #5 ve `d = 150`) tam olarak
-   `d₁ = 3 d₂` oranlı `(h^{2,0} = 2) × (h^{2,0} = 1)` CM Fermat yüzey çarpımına indirgenir! -/
+1. All stubborn orbits of `d = 30, 42, 60, 90` (`14/14`), including `d = 42` #1, as well as the `d = 120`
+   Mod-3 orbit close via Shioda `3+3` surface joins (`15/16` Mod-3 orbits with `d ≤ 156` closed!),
+2. The original Mod-3 `V`-decoupling method of Phases 51D–52D strictly transcends Shioda `3+3`
+   surface joins at `d = 66` #2 and `d = 78` #3 (`¬ HasShioda33SurfaceJoin ∧ hasMod3VDecouplingWitness`),
+3. The remaining truly non-inductive frontier (`d = 78` #2, `d = 78` #5, and `d = 150`) reduces exactly
+   to a `(h^{2,0} = 2) × (h^{2,0} = 1)` CM Fermat surface product with ratio `d₁ = 3 d₂`! -/
 theorem fermat_phase53_surface_join_and_frontier_master_synthesis :
     HasShioda33SurfaceJoin 42 ![1, 1, 15, 32, 38, 39] ∧
     HasShioda33SurfaceJoin 120 ![5, 6, 72, 85, 90, 102] ∧

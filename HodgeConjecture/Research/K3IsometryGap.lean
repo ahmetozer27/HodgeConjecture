@@ -37,7 +37,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture HodgeConjecture.Cycles
 
--- === BÖLÜM 1: Basit Hodge Yapılarında End_HS(V) Bölüm Cebiridir (Division Algebra) ===
+-- === SECTION 1: For Simple Hodge Structures, End_HS(V) Is a Division Algebra ===
 
 /-- Convert an element of `HodgeEndSubalgebra V` into a `HodgeMorphism V V`. -/
 def hodgeEndToMorphism {k : ℤ} {V : PureHodgeStructure k}
@@ -67,7 +67,7 @@ theorem exists_hodgeEnd_inv_of_ne_zero {k : ℤ} {V : PureHodgeStructure k}
     ext v
     exact (LinearEquiv.ofBijective φ.val hbij).symm_apply_apply v
 
--- === BÖLÜM 2: K3 Hodge İzometrisi, Benzerliği ve Genel İzomorfizma Çarpanlara Ayırma ===
+-- === SECTION 2: K3 Hodge Isometry, Similitude, and General Isomorphism Factorization ===
 
 /-- A Hodge morphism `f : V → W` between polarized Hodge structures is a **Hodge isometry** if
 it preserves the polarization forms: `Q_W (f u) (f v) = Q_V u v`. -/

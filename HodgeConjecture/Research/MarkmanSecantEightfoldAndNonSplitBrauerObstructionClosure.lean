@@ -13,60 +13,60 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 
 /-!
-# Faz 121 (Rapor 32): Markman (2025–2026) Secant-Demet + Spinorial + Buchweitz–Flenner
-# Yarı-Düzenlilik Mimarisinin Açık `n = 4` Abelian 8-Katlılara, Bölünmeyen `n = 3` 6-Katlılara
-# ve Tek Boyutlu `n = 5` 10-Katlılara Taşınması — Dört Kesin Yapısal Teorem
+# Phase 121 (Report 32): Transferring the Markman (2025–2026) Secant-Sheaf + Spinorial + Buchweitz–Flenner
+# Semi-Regularity Architecture to Explicit `n = 4` Abelian 8-Folds, Non-Split `n = 3` 6-Folds,
+# and Odd-Dimensional `n = 5` 10-Folds — Four Exact Structural Theorems
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`), Faz 121'de keşfedilen dört
-özgün yapısal teoremi ve tek boyutlu `n = 5` açık kapısını Lean 4 çekirdeğinde koşulsuz
-olarak biçimselleştirir:
+This standalone research module unconditionally formalizes in the Lean 4 kernel—**without defining any new `structure`**
+(`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`)—the four original
+structural theorems discovered in Phase 121 and the odd-dimensional `n = 5` open gate:
 
-1. **Bölüm 1 — Teorem 121.1 (`markman_n4_serre_semiregularity_dichotomy_and_euler_sign` &
+1. **Section 1 — Theorem 121.1 (`markman_n4_serre_semiregularity_dichotomy_and_euler_sign` &
    `markman_n4_clifford_hochschild_rank12_kernel16_universal`)**:
-   - Herhangi bir cisim `K` üzerinde soyut **Serre-İkililiği Yarı-Düzenlilik Çöküşü**:
-     `σ = fᵀ ∘ φ : E →ₗ[K] Dual K H` (`f : H →ₗ[K] E`, `φ : E ≃ₗ[K] Dual K E`) birebir ise
-     `f` örtendir ve **`finrank K E = finrank K (range (σ ∘ f))`** zorunludur (`n = 4` için
-     `n - 2 = 2` olduğundan `Ext²(F, F)` öz-ikildir!).
-   - Her cisim `K` ve sıfırdan farklı her `(b₀, b₁, b₂, b₃) ∈ (K×)⁴` için (dolayısıyla `(4, 0)`,
-     `(2, 2)` ve **`(3, 1)`** imzalarının tamamında!) `28`-boyutlu Clifford/Hochschild kasılması
-     `σ_v ∘ ob_v : HH²(X⁴) →ₗ[K] HH_{-2}(X⁴)`'nin **kesin rank `12`** ve **kesin çekirdek `16`**
-     (tam 16B `SU(4, 4)` Weil lokusu!) verdiği simgesel olarak kanıtlanır (ve tüm `n ≥ 3` için
-     `2 · C(n, 2) = n(n - 1)` ve `n + 2 · C(n, 2) = n²`!).
-   - `χ = 2 e₀ - 2 e₁ + e₂` Serre dikotomisi: tüm geniş `(4, 0)` ve `(2, 2)` `K`-secant vektörler
-     `χ > 0 ⇒ e₂ ≥ 16 > 12` ile koşulsuz elenir; yalnızca belirsiz **`(3, 1)`** imzası (`χ < 0`)
-     ve nokta ideal demeti `ℐ_p` (`e₀ = 1, e₁ = 8, e₂ = 12, χ = -2`) yarı-düzenlilikle uyumludur.
-   - Semplektik Poincaré Orlov transferi `Ψ^H(cos β ⊠ cos β)_{2n}` tüm imzalarda (`(3, 1)` dahil!)
-     Pfaffian `= 0` (saf Weil blokları) ve sıfırdan farklı `W_+` Weil katsayısı `(-1)^n ∏ d_k² ≠ 0`
-     üretir (`markman_orlov_weil_nonzero_all_signatures`).
+   - Abstract **Serre-Duality Semi-Regularity Collapse** over any field `K`:
+     if `σ = fᵀ ∘ φ : E →ₗ[K] Dual K H` (`f : H →ₗ[K] E`, `φ : E ≃ₗ[K] Dual K E`) is injective,
+     then `f` is surjective and **`finrank K E = finrank K (range (σ ∘ f))`** holds necessarily
+     (for `n = 4`, `n - 2 = 2`, so `Ext²(F, F)` is self-dual!).
+   - For every field `K` and every nonzero `(b₀, b₁, b₂, b₃) ∈ (K×)⁴` (hence across all signatures
+     `(4, 0)`, `(2, 2)`, and **`(3, 1)`**!), it is symbolically proved that the `28`-dimensional
+     Clifford/Hochschild contraction `σ_v ∘ ob_v : HH²(X⁴) →ₗ[K] HH_{-2}(X⁴)` yields **exact rank `12`**
+     and **exact kernel `16`** (the full 16-dimensional `SU(4, 4)` Weil locus!), and for all `n ≥ 3`,
+     `2 · C(n, 2) = n(n - 1)` and `n + 2 · C(n, 2) = n²`!.
+   - `χ = 2 e₀ - 2 e₁ + e₂` Serre dichotomy: all ample `(4, 0)` and `(2, 2)` `K`-secant vectors are
+     unconditionally ruled out via `χ > 0 ⇒ e₂ ≥ 16 > 12`; only the indefinite **`(3, 1)`** signature
+     (`χ < 0`) and the point ideal sheaf `ℐ_p` (`e₀ = 1, e₁ = 8, e₂ = 12, χ = -2`) are compatible with
+     semi-regularity.
+   - The symplectic Poincaré Orlov transfer `Ψ^H(cos β ⊠ cos β)_{2n}` produces Pfaffian `= 0`
+     (pure Weil blocks) and nonzero `W_+` Weil coefficient `(-1)^n ∏ d_k² ≠ 0` across all signatures
+     (including `(3, 1)`!) (`markman_orlov_weil_nonzero_all_signatures`).
 
-2. **Bölüm 2 — Teorem 121.2 (`bando_siu_hym_signature31_nogo_universal`)**:
-   - **Evrensel Bando–Siu / HYM Eğrilik No-Go Teoremi**: Her izsiz `4 × 4` Hermit matris
-     `A : Matrix (Fin 4) (Fin 4) ℂ` (`A.IsHermitian`, `trace A = 0`) için
+2. **Section 2 — Theorem 121.2 (`bando_siu_hym_signature31_nogo_universal`)**:
+   - **Universal Bando–Siu / HYM Curvature No-Go Theorem**: For every traceless `4 × 4` Hermitian matrix
+     `A : Matrix (Fin 4) (Fin 4) ℂ` (`A.IsHermitian`, `trace A = 0`), the pointwise identity
      `-∑_{i < 3} (A_{ii} A_{33} - A_{i3} A_{3i}) = (Re A_{33})² + ∑_{i < 3} ‖A_{i3}‖² ≥ 0`
-     noktasal özdeşliği kanıtlanır; buna karşılık her `(3, 1)`-imzalı `K`-secant vektörde
-     `Δ(v) ∧ Φ₃ = 2 r² (1 + λ²) d (b₀ + b₁ + b₂) b₃ < 0` kesin negatiftir ⇒ hiçbir eğim-yarı-kararlı
-     burulmasız demet `(3, 1)` `K`-secant vektörü gerçekleştiremez!
+     is proved; by contrast, for every `(3, 1)`-signature `K`-secant vector,
+     `Δ(v) ∧ Φ₃ = 2 r² (1 + λ²) d (b₀ + b₁ + b₂) b₃ < 0` is strictly negative ⇒ no slope-semistable
+     torsion-free sheaf can realize a `(3, 1)` `K`-secant vector!
 
-3. **Bölüm 3 — Teorem 121.3 (`bridgeland_phase_parity_wall_n4_torsion_extensions`)**:
-   - **Global Bridgeland Faz-Parite Duvarı**: Maciocia–Piyaratne kararlılık üst yarı-düzleminin
-     **her `(β, t) ∈ ℝ × ℝ_{>0}` noktasında** ve her `w > 0, c₁ ≠ 0, Im(y₁) < 0` için
-     `Im(Z_{β,t}(B₃) · conj(Z_{β,t}(A₃))) > 0` kesin pozitifliği ve dolayısıyla
-     `φ(B₃) - φ(A₃) ∈ (2k, 2k + 1)` ile `0 < φ(A₃) - φ(B₃) < 1` penceresinin tüm `k ∈ ℤ` için
-     karşılıklı dışlayıcılığı kanıtlanır (`X³ × E₄` üzerinde `χ = -6, D = -3` tamsayı çözümü dahil).
+3. **Section 3 — Theorem 121.3 (`bridgeland_phase_parity_wall_n4_torsion_extensions`)**:
+   - **Global Bridgeland Phase-Parity Wall**: **At every point `(β, t) ∈ ℝ × ℝ_{>0}`** of the
+     Maciocia–Piyaratne stability upper half-plane and for all `w > 0, c₁ ≠ 0, Im(y₁) < 0`,
+     strict positivity `Im(Z_{β,t}(B₃) · conj(Z_{β,t}(A₃))) > 0` and hence mutual exclusivity
+     between `φ(B₃) - φ(A₃) ∈ (2k, 2k + 1)` and the window `0 < φ(A₃) - φ(B₃) < 1` for all `k ∈ ℤ`
+     are proved (including the integer solution `χ = -6, D = -3` on `X³ × E₄`).
 
-4. **Bölüm 4 — Teorem 121.4 (`nonsplit_weil_hasse_witt_quaternion_brauer_obstruction`)**:
-   - `A⁶ = X³ × X³^` üzerinde açık `(a, b)` kutuplama ailesi `E(a, b) = a B₁ + b B₂` (`|a| < b`):
-     `J² = -I, φ² = -I, φ J = J φ`, kesin pozitif-tanımlı `G = E J` ve `det_K(H_K) = a² - b²`
-     (`(1, 2) ↦ δ = -3` bölünmeyen Weil 6-katlısı!).
-   - **Evrensel Hasse–Witt / Kuaterniyon Brauer Engeli**: Her `d > 0` ve her norm-dışı
-     `δ ∉ Nm(ℚ(√(-d))×)` için kuaterniyon indirgenmiş norm formu `(z² + d w²) - δ (x² + d y²)`
-     `ℚ⁴` üzerinde **koşulsuz anizotroptur** ⇒ `(δ, -d)_ℚ ∈ Br₂(ℚ)` bölünmeyen bölüm cebiridir ve
-     bölünmeyen Weil kuadratik formu `q = U_ℚ^{2n-2} ⊕ Nrd` bölünen Mukai kafesi `U_ℚ^{2n}`'ye
-     izometrik olamaz! Somut `mod 3 / mod 7 / mod 3` inişleriyle `(1, 3), (1, 7), (3, 2), (7, 3)`
-     norm-dışı tanıkları + `P A = (Q B)ᵀ` 9B deformasyon denklemi kanıtlanır.
+4. **Section 4 — Theorem 121.4 (`nonsplit_weil_hasse_witt_quaternion_brauer_obstruction`)**:
+   - Explicit `(a, b)` polarization family `E(a, b) = a B₁ + b B₂` (`|a| < b`) on `A⁶ = X³ × X³^`:
+     `J² = -I, φ² = -I, φ J = J φ`, strictly positive-definite `G = E J`, and `det_K(H_K) = a² - b²`
+     (`(1, 2) ↦ δ = -3` non-split Weil 6-fold!).
+   - **Universal Hasse–Witt / Quaternion Brauer Obstruction**: For every `d > 0` and every non-norm
+     `δ ∉ Nm(ℚ(√(-d))×)`, the quaternion reduced norm form `(z² + d w²) - δ (x² + d y²)`
+     is **unconditionally anisotropic** over `ℚ⁴` ⇒ `(δ, -d)_ℚ ∈ Br₂(ℚ)` is a non-split division algebra,
+     and the non-split Weil quadratic form `q = U_ℚ^{2n-2} ⊕ Nrd` cannot be isometric to the split
+     Mukai lattice `U_ℚ^{2n}`! Concrete non-norm witnesses `(1, 3), (1, 7), (3, 2), (7, 3)` via
+     `mod 3 / mod 7 / mod 3` descents + the 9-dimensional deformation equation `P A = (Q B)ᵀ` are proved.
 
-5. **Bölüm 5 — Açık `n = 5` Kapısı & Rapor 32 Ana Sentez Teoremi (`TEST 66`)**.
+5. **Section 5 — Open `n = 5` Gate & Report 32 Master Synthesis Theorem (`TEST 66`)**.
 -/
 
 @[expose] public section
@@ -76,21 +76,21 @@ open HodgeConjecture HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Teorem 121.1 — n = 4 Serre-İkililiği Çöküşü, Clifford Rank 12/16 & Orlov ===
+-- === SECTION 1: Theorem 121.1 — n = 4 Serre-Duality Collapse, Clifford Rank 12/16 & Orlov ===
 
 section Phase121SerreAndClifford
 
-/-- **TEOREM 121.1A (`markman_n4_serre_semiregularity_dichotomy_and_euler_sign`)**:
-1. **Soyut Serre-İkililiği Yarı-Düzenlilik Çöküşü (`∀ Field K`)**: Sonlu boyutlu `H, E` vektör
-   uzayları, engel dönüşümü `f : H →ₗ[K] E` ve Serre ikiliği izomorfizması `φ : E ≃ₗ[K] Dual K E`
-   için, yarı-düzenlilik dönüşümü `σ := f.dualMap ∘ₗ φ : E →ₗ[K] Dual K H` birebir ise
-   `f` örtendir ve **`finrank K E = finrank K (LinearMap.range (σ ∘ₗ f))`** zorunludur.
-2. **`n = 4` İmzalı Dikotomi**: `χ = 2 e₀ - 2 e₁ + e₂`, `e₀ = 1`, `8 ≤ e₁`, `e₂ = 12` koşulları
-   `χ ≤ -2` gerektirir; oysa `(4, 0)` veya `(2, 2)` imzalı `β` için
-   `χ_sec = 32 c² d² b₀ b₁ b₂ b₃ > 0` olduğundan `14 + χ_sec > 12` (yarı-düzenlilik İMKÂNSIZ!).
-   Yalnızca belirsiz `(3, 1)` imzası (`b₀, b₁, b₂ > 0, b₃ < 0`) `χ_sec < 0` verir.
-3. **Nokta İdeal Demeti `ℐ_p` Kriteri**: `e₀ = 1, e₁ = 2n, e₂ = n(n - 1)` için `n = 4` değerinde
-   `e₂ = 12` ve `χ = -2` tam sağlanır. -/
+/-- **THEOREM 121.1A (`markman_n4_serre_semiregularity_dichotomy_and_euler_sign`)**:
+1. **Abstract Serre-Duality Semi-Regularity Collapse (`∀ Field K`)**: For finite-dimensional vector
+   spaces `H, E`, an obstruction map `f : H →ₗ[K] E`, and a Serre duality isomorphism
+   `φ : E ≃ₗ[K] Dual K E`, if the semi-regularity map `σ := f.dualMap ∘ₗ φ : E →ₗ[K] Dual K H` is
+   injective, then `f` is surjective and **`finrank K E = finrank K (LinearMap.range (σ ∘ₗ f))`** holds necessarily.
+2. **`n = 4` Signed Dichotomy**: The conditions `χ = 2 e₀ - 2 e₁ + e₂`, `e₀ = 1`, `8 ≤ e₁`, `e₂ = 12`
+   require `χ ≤ -2`; whereas for `β` of signature `(4, 0)` or `(2, 2)`,
+   `χ_sec = 32 c² d² b₀ b₁ b₂ b₃ > 0` implies `14 + χ_sec > 12` (semi-regularity IMPOSSIBLE!).
+   Only the indefinite `(3, 1)` signature (`b₀, b₁, b₂ > 0, b₃ < 0`) gives `χ_sec < 0`.
+3. **Point Ideal Sheaf `ℐ_p` Criterion**: For `e₀ = 1, e₁ = 2n, e₂ = n(n - 1)` at `n = 4`,
+   `e₂ = 12` and `χ = -2` are satisfied exactly. -/
 theorem markman_n4_serre_semiregularity_dichotomy_and_euler_sign :
     (∀ (K : Type*) [Field K] (H E : Type*) [AddCommGroup H] [Module K H] [FiniteDimensional K H]
       [AddCommGroup E] [Module K E] [FiniteDimensional K E]
@@ -114,7 +114,7 @@ theorem markman_n4_serre_semiregularity_dichotomy_and_euler_sign :
       (n = 4 → (2 : ℤ) * 1 - 2 * (2 * n : ℤ) + (n * (n - 1) : ℤ) = -2)) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro K _ H E _ _ _ _ _ _ f φ σ hσ
-    -- `σ = f.dualMap ∘ φ` birebir ve `φ` eşyapı olduğuna göre `f.dualMap` birebirdir.
+    -- Since `σ = f.dualMap ∘ φ` is injective and `φ` is an isomorphism, `f.dualMap` is injective.
     have hdual_inj : Function.Injective f.dualMap := by
       intro α β hαβ
       have h1 : σ (φ.symm α) = σ (φ.symm β) := by
@@ -131,8 +131,8 @@ theorem markman_n4_serre_semiregularity_dichotomy_and_euler_sign :
         have hdE : Module.finrank K (Module.Dual K E) = Module.finrank K E :=
           Subspace.dual_finrank_eq
         omega
-      -- `f.dualMap` görüntüsünün boyutu `f` görüntüsünün boyutuna eşittir:
-      -- `f.dualMap` sıfırlayıcısı `(range f).dualAnnihilator` olarak çekirdektir.
+      -- The dimension of the image of `f.dualMap` equals the dimension of the image of `f`:
+      -- The kernel of `f.dualMap` is the annihilator `(range f).dualAnnihilator`.
       have hker_eq_ann : LinearMap.ker f.dualMap = (LinearMap.range f).dualAnnihilator := by
         ext α
         simp only [LinearMap.mem_ker, Submodule.mem_dualAnnihilator, LinearMap.mem_range]
@@ -194,12 +194,12 @@ theorem markman_n4_serre_semiregularity_dichotomy_and_euler_sign :
       subst h4
       norm_num
 
-/-- **TEOREM 121.1B — Tek Çift Blok Clifford/Hochschild Kasılması (`∀ Field K, ∀ bᵢ ≠ 0`)**:
-Abelian 4-katlı `X⁴` üzerindeki `v = cos(β)` (`β = ∑ b_k dz_k ∧ dbar(z)_k`) için, her bir
-sırasız `{i, j}` çifti (tümleyeni `{k, l}`) üzerinde dört `HH²(X⁴)` operatörü
-`(B_{ij}, β_{ij}, ξ_{ij}, ξ_{ji})` tam `4 × 4` matrisle (`1, -b_i b_j`, `b_i b_k, -b_j b_k`,
-`b_i b_l, -b_j b_l`, `-b_k b_l, b_i b_j b_k b_l`) etkir. Her `b_i, b_j, b_k, b_l ≠ 0` için bu
-bloğun **kesin rankı `2`** ve **kesin çekirdeği `2`**dir. -/
+/-- **THEOREM 121.1B — Single-Pair Block Clifford/Hochschild Contraction (`∀ Field K, ∀ bᵢ ≠ 0`)**:
+For `v = cos(β)` (`β = ∑ b_k dz_k ∧ dbar(z)_k`) on an Abelian 4-fold `X⁴`, on each unordered pair
+`{i, j}` (with complement `{k, l}`), the four `HH²(X⁴)` operators `(B_{ij}, β_{ij}, ξ_{ij}, ξ_{ji})`
+act via an explicit `4 × 4` matrix (`1, -b_i b_j`, `b_i b_k, -b_j b_k`, `b_i b_l, -b_j b_l`,
+`-b_k b_l, b_i b_j b_k b_l`). For all `b_i, b_j, b_k, b_l ≠ 0`, this block has **exact rank `2`**
+and **exact kernel `2`**. -/
 def cliffordPairBlock {K : Type*} [CommRing K] (bi bj bk bl : K) :
     Matrix (Fin 4) (Fin 4) K :=
   !![1, -(bi * bj), 0, 0;
@@ -207,16 +207,15 @@ def cliffordPairBlock {K : Type*} [CommRing K] (bi bj bk bl : K) :
      0, 0, bi * bl, -(bj * bl);
      -(bk * bl), bi * bj * bk * bl, 0, 0]
 
-/-- `cliffordPairBlock` her sıfırdan farklı `(b_i, b_j, b_k, b_l)` için kesin olarak
-`finrank (range) = 2` ve `finrank (ker) = 2` sağlar (`(4,0)`, `(2,2)` ve `(3,1)` imzalarının
-tamamı için evrensel simgesel kanıt!). -/
+/-- `cliffordPairBlock` yields exactly `finrank (range) = 2` and `finrank (ker) = 2` for every
+nonzero `(b_i, b_j, b_k, b_l)` (universal symbolic proof across all of `(4,0)`, `(2,2)`, and `(3,1)`!). -/
 theorem cliffordPairBlock_rank2_ker2 {K : Type*} [Field K]
     (bi bj bk bl : K) (hbi : bi ≠ 0) (_hbj : bj ≠ 0) (hbk : bk ≠ 0) (_hbl : bl ≠ 0) :
     Module.finrank K (LinearMap.range (cliffordPairBlock bi bj bk bl).mulVecLin) = 2 ∧
     Module.finrank K (LinearMap.ker (cliffordPairBlock bi bj bk bl).mulVecLin) = 2 := by
   let M := cliffordPairBlock bi bj bk bl
-  -- 2-boyutlu tam açık çekirdek: `v = (bi*bj*t, t, bj*s, bi*s)`!
-  -- `ker(M.mulVecLin) ≃ₗ[K] (Fin 2 → K)` açık doğrusal eşyapısı kuruyoruz!
+  -- Explicit 2-dimensional kernel: `v = (bi*bj*t, t, bj*s, bi*s)`!
+  -- We construct the explicit linear isomorphism `ker(M.mulVecLin) ≃ₗ[K] (Fin 2 → K)`!
   let eKer : (Fin 2 → K) ≃ₗ[K] LinearMap.ker M.mulVecLin :=
     { toFun := fun p ↦
         ⟨![bi * bj * p 0, p 0, bj * p 1, bi * p 1], by
@@ -269,12 +268,12 @@ theorem cliffordPairBlock_rank2_ker2 {K : Type*} [Field K]
   dsimp only [M] at hker hrn
   exact ⟨by omega, hker⟩
 
-/-- **TEOREM 121.1C (`markman_n4_clifford_hochschild_rank12_kernel16_universal`)**:
-`28`-boyutlu tam `HH²(X⁴) ≃ K⁴ × (Fin 6 → Fin 4 → K)` uzayı üzerinde, `4` köşegen operatör `ξ_{ii}`
-sıfıra giderken `6` ayrık sırasız `{i, j}` çifti `cliffordPairBlock` ile etkir.
-Herhangi bir cisim `K` ve sıfırdan farklı her `(b₀, b₁, b₂, b₃) ∈ (K×)⁴` için — dolayısıyla
-**`(4, 0)`**, **`(2, 2)`** ve **`(3, 1)`** imzalarının tamamında! — tam Clifford/Hochschild
-dönüşümünün **kesin rankı `12`** ve **kesin çekirdeği `16`**dır! -/
+/-- **THEOREM 121.1C (`markman_n4_clifford_hochschild_rank12_kernel16_universal`)**:
+On the full `28`-dimensional space `HH²(X⁴) ≃ K⁴ × (Fin 6 → Fin 4 → K)`, the `4` diagonal operators
+`ξ_{ii}` vanish while the `6` disjoint unordered pairs `{i, j}` act via `cliffordPairBlock`.
+For any field `K` and any nonzero `(b₀, b₁, b₂, b₃) ∈ (K×)⁴`—hence across all signatures
+**`(4, 0)`**, **`(2, 2)`**, and **`(3, 1)`**!—the full Clifford/Hochschild map has **exact rank `12`**
+and **exact kernel `16`**! -/
 theorem markman_n4_clifford_hochschild_rank12_kernel16_universal {K : Type*} [Field K]
     (b₀ b₁ b₂ b₃ : K) (h0 : b₀ ≠ 0) (h1 : b₁ ≠ 0) (h2 : b₂ ≠ 0) (h3 : b₃ ≠ 0) :
     let blocks : Fin 6 → Matrix (Fin 4) (Fin 4) K :=
@@ -292,7 +291,7 @@ theorem markman_n4_clifford_hochschild_rank12_kernel16_universal {K : Type*} [Fi
   have hdom : Module.finrank K ((Fin 4 → K) × (Fin 6 → Fin 4 → K)) = 28 := by
     rw [Module.finrank_prod, Module.finrank_fin_fun, Module.finrank_pi_fintype]
     simp
-  -- Her bir `p : Fin 6` bloğunun çekirdeği tam 2 boyutludur:
+  -- The kernel of each `p : Fin 6` block is exactly 2-dimensional:
   have hblk_ker : ∀ p : Fin 6, Module.finrank K (LinearMap.ker (blocks p).mulVecLin) = 2 := by
     intro p
     fin_cases p
@@ -326,12 +325,12 @@ theorem markman_n4_clifford_hochschild_rank12_kernel16_universal {K : Type*} [Fi
   have hrn := LinearMap.finrank_range_add_finrank_ker fullMap
   exact ⟨hdom, by omega, hker⟩
 
-/-- **TEOREM 121.1D (`markman_orlov_weil_nonzero_all_signatures`)**:
-Semplektik Poincaré Orlov dönüşümünde, tek 1-blok `e^{i d x₁∧y₁} ⊠ e^{i d x₂∧y₂}` görüntüsünün
-derece-2 parçası `(-d²) x₁∧y₁ + (-i d) x₁∧x' + (i d) y₁∧y' + (-1) x'∧y'` (i) her `d : ℂ` için
-**sıfır Pfaffianlıdır** (tamamen ayrışabilir saf Weil 2-formu!) ve (ii) her `n` ile her
-`d : Fin n → ℂ` (`∀ k, d k ≠ 0`, özellikle `n = 3: (1,1,1)` ve `n = 4: (1,1,1,-1)`)
-için `H^{2n}(A^{2n}, ℂ)` içindeki `W_+`-Weil katsayısı `∏ k, (-(d k)²) ≠ 0` sıfırdan farklıdır! -/
+/-- **THEOREM 121.1D (`markman_orlov_weil_nonzero_all_signatures`)**:
+Under the symplectic Poincaré Orlov transform, the degree-2 part of the image of a single 1-block
+`e^{i d x₁∧y₁} ⊠ e^{i d x₂∧y₂}`, namely `(-d²) x₁∧y₁ + (-i d) x₁∧x' + (i d) y₁∧y' + (-1) x'∧y'`,
+(i) has **zero Pfaffian** for every `d : ℂ` (a completely decomposable pure Weil 2-form!) and
+(ii) for every `n` and every `d : Fin n → ℂ` (`∀ k, d k ≠ 0`, in particular `n = 3: (1,1,1)` and
+`n = 4: (1,1,1,-1)`), the `W_+`-Weil coefficient `∏ k, (-(d k)²) ≠ 0` in `H^{2n}(A^{2n}, ℂ)` is nonzero! -/
 theorem markman_orlov_weil_nonzero_all_signatures :
     (∀ d : ℂ,
       let c01 : ℂ := -(d ^ 2)
@@ -357,22 +356,22 @@ theorem markman_orlov_weil_nonzero_all_signatures :
 
 end Phase121SerreAndClifford
 
--- === BÖLÜM 2: Teorem 121.2 — (3, 1) İmzası İçin Evrensel Bando–Siu / HYM No-Go Teoremi ===
+-- === SECTION 2: Theorem 121.2 — Universal Bando–Siu / HYM No-Go Theorem for Signature (3, 1) ===
 
 section Phase121BandoSiuHYMNoGo
 
-/-- **TEOREM 121.2 (`bando_siu_hym_signature31_nogo_universal`)**:
-1. **Noktasal HYM Pozitiflik Özdeşliği (`∀ 4×4` İzsiz Hermit Matris `A`)**:
-   `A.IsHermitian` (`Aᴴ = A`) ve `Matrix.trace A = 0` sağlayan her `A : Matrix (Fin 4) (Fin 4) ℂ`
-   için, `e₃`-ekseni boyunca negatif 2. bileşik matris toplamı gerçel ve negatif-olmayandır:
+/-- **THEOREM 121.2 (`bando_siu_hym_signature31_nogo_universal`)**:
+1. **Pointwise HYM Positivity Identity (`∀ 4×4` Traceless Hermitian Matrix `A`)**:
+   For every `A : Matrix (Fin 4) (Fin 4) ℂ` satisfying `A.IsHermitian` (`Aᴴ = A`) and `Matrix.trace A = 0`,
+   the negative 2nd compound matrix sum along the `e₃`-axis is real and non-negative:
    `-(∑ i < 3, (A i i * A 3 3 - A i 3 * A 3 i)) = ((A 3 3).re)² + ∑ i < 3, ‖A i 3‖²`
-   ve gerçel kısmı **`0 ≤ (A 3 3).re² + ‖A 0 3‖² + ‖A 1 3‖² + ‖A 2 3‖²`** koşulsuz sağlanır!
-2. **Sonlu `SU(r)` Eğrilik + Kodim-2 Etkin Döngü Toplamı**: Herhangi sonlu bir izsiz Hermit eğrilik
-   ailesi `{A_a}_{a ∈ s}` (ağırlıklar `w_a ≥ 0`) ve herhangi bir etkin kodim-2 tekil döngü eşleşmesi
-   `Z_pair ≥ 0` için `Φ₃ = e₀ e₁ + e₀ e₂ + e₁ e₂` nef eşleşmesi **`≥ 0`**dır!
-3. **`(3, 1)` `K`-Secant Çelişkisi**: Buna karşılık rütbe `r ≠ 0`, `λ ∈ ℝ`, `d > 0` ve her
-   `(3, 1)`-imzalı `b₀, b₁, b₂ > 0, b₃ < 0` için `2 r² (1 + λ²) d (b₀ + b₁ + b₂) b₃ < 0` kesin
-   negatiftir ⇒ hiçbir eğim-yarı-kararlı burulmasız demet `(3, 1)` `K`-secant gerçekleştiremez! -/
+   and its real part unconditionally satisfies **`0 ≤ (A 3 3).re² + ‖A 0 3‖² + ‖A 1 3‖² + ‖A 2 3‖²`**!
+2. **Finite `SU(r)` Curvature + Codim-2 Effective Cycle Sum**: For any finite traceless Hermitian
+   curvature family `{A_a}_{a ∈ s}` (with weights `w_a ≥ 0`) and any effective codim-2 singular cycle
+   pairing `Z_pair ≥ 0`, the nef pairing with `Φ₃ = e₀ e₁ + e₀ e₂ + e₁ e₂` is **`≥ 0`**!
+3. **`(3, 1)` `K`-Secant Contradiction**: By contrast, for rank `r ≠ 0`, `λ ∈ ℝ`, `d > 0`, and any
+   `(3, 1)`-signature `b₀, b₁, b₂ > 0, b₃ < 0`, `2 r² (1 + λ²) d (b₀ + b₁ + b₂) b₃ < 0` is strictly
+   negative ⇒ no slope-semistable torsion-free sheaf can realize a `(3, 1)` `K`-secant! -/
 theorem bando_siu_hym_signature31_nogo_universal :
     (∀ A : Matrix (Fin 4) (Fin 4) ℂ,
       A.IsHermitian → Matrix.trace A = 0 →
@@ -465,22 +464,22 @@ theorem bando_siu_hym_signature31_nogo_universal :
 
 end Phase121BandoSiuHYMNoGo
 
--- === BÖLÜM 3: Teorem 121.3 — X³ × E₄ Burulmalı Uzantılar: Bridgeland Faz-Parite Duvarı ===
+-- === SECTION 3: Theorem 121.3 — X³ × E₄ Torsion Extensions: Bridgeland Phase-Parity Wall ===
 
 section Phase121BridgelandPhaseParity
 
-/-- **TEOREM 121.3 (`bridgeland_phase_parity_wall_n4_torsion_extensions`)**:
-1. **Evrensel Üst Yarı-Düzlem Pozitiflik Özdeşliği**: Her `u, w, β, t ∈ ℝ` (`0 < w`, `0 < t`),
-   her `c₁ ∈ ℂ` (`c₁ ≠ 0`) ve her `(3, 1)`-imzalı `y₁ ∈ ℂ` (`y₁.im < 0`) için, Maciocia–Piyaratne
-   Bridgeland merkez yükleri `Z_a, Z_b` üzerinde:
+/-- **THEOREM 121.3 (`bridgeland_phase_parity_wall_n4_torsion_extensions`)**:
+1. **Universal Upper Half-Plane Positivity Identity**: For all `u, w, β, t ∈ ℝ` (`0 < w`, `0 < t`),
+   all `c₁ ∈ ℂ` (`c₁ ≠ 0`), and all `(3, 1)`-signature `y₁ ∈ ℂ` (`y₁.im < 0`), on the
+   Maciocia–Piyaratne Bridgeland central charges `Z_a, Z_b`:
    `Im(Z_b * conj(Z_a)) = ‖c₁‖² * y₁.im * (((u - β)² + (w - t)²)³ - ((u - β)² + (w + t)²)³) > 0`
-   **üst yarı-düzlemin HER noktasında kesin pozitiftir!**
-2. **Faz-Parite Karşılıklı Dışlayıcılığı**: Herhangi iki gerçel faz `φ_a, φ_b : ℝ` için
-   `∃ k : ℤ, 2 * k < φ_b - φ_a ∧ φ_b - φ_a < 2 * k + 1` altında `0 < φ_a - φ_b ∧ φ_a - φ_b < 1`
-   **asla sağlanamaz** (`Hom(B₃, A₃)` ile `Ext¹(A₃, B₃)` tüm kaydırmalar için dışlayıcıdır!).
-3. **Somut `X³ × E₄` Tamsayı `(3, 1)` Tanığı (`χ = -6, D = -3`)**:
-   `a = (1, 0, -1, 1)` ve `b = (0, 1, -1, 0)` aynı `S = -1, P = 1` (`D = -3 < 0`) yinelemesini
-   sağlar ve `χ₄ = 2 * (a₀ b₃ - 3 a₁ b₂ + 3 a₂ b₁ - a₃ b₀) = -6` verir. -/
+   **is strictly positive at EVERY point of the upper half-plane!**
+2. **Phase-Parity Mutual Exclusivity**: For any two real phases `φ_a, φ_b : ℝ`, under
+   `∃ k : ℤ, 2 * k < φ_b - φ_a ∧ φ_b - φ_a < 2 * k + 1`, the condition `0 < φ_a - φ_b ∧ φ_a - φ_b < 1`
+   **can never hold** (`Hom(B₃, A₃)` and `Ext¹(A₃, B₃)` are mutually exclusive for all shifts!).
+3. **Concrete `X³ × E₄` Integer `(3, 1)` Witness (`χ = -6, D = -3`)**:
+   `a = (1, 0, -1, 1)` and `b = (0, 1, -1, 0)` satisfy the same `S = -1, P = 1` (`D = -3 < 0`)
+   recurrence and yield `χ₄ = 2 * (a₀ b₃ - 3 a₁ b₂ + 3 a₂ b₁ - a₃ b₀) = -6`. -/
 theorem bridgeland_phase_parity_wall_n4_torsion_extensions :
     (∀ (u w β t : ℝ) (c₁ y₁ : ℂ), 0 < w → 0 < t → c₁ ≠ 0 → y₁.im < 0 →
       let z₁ : ℂ := ⟨u, w⟩
@@ -511,8 +510,8 @@ theorem bridgeland_phase_parity_wall_n4_torsion_extensions :
     set Wm : ℂ := -((star z₁ - ζ) ^ 3)
     set Za : ℂ := c₁ * Wp + star c₁ * Wm
     set Zb : ℂ := y₁ * c₁ * Wp + star (y₁ * c₁) * Wm
-    -- `Zb * star Za` açılımında çapraz terimler `y₁ * c₁² * Wp * star Wm` ile eşleniği
-    -- `star(y₁ * c₁² * Wp * star Wm)` toplandığı için sanal kısımları TAM SIFIRLANIR!
+    -- In the expansion of `Zb * star Za`, the cross terms `y₁ * c₁² * Wp * star Wm` and its conjugate
+    -- `star(y₁ * c₁² * Wp * star Wm)` add up so their imaginary parts CANCEL EXACTLY!
     have hexp :
         Zb * star Za =
           y₁ * (c₁ * star c₁) * (Wp * star Wp) +
@@ -556,8 +555,8 @@ theorem bridgeland_phase_parity_wall_n4_torsion_extensions :
     have hcy_neg : ‖c₁‖ ^ 2 * y₁.im < 0 := mul_neg_of_pos_of_neg hc_pos hy₁
     exact mul_pos_of_neg_of_neg hcy_neg hdiff_neg
   · intro φa φb ⟨k, hlo, hhi⟩ ⟨hpos, hlt⟩
-    -- `0 < φa - φb < 1 ⇒ -1 < φb - φa < 0`, oysa `2k < φb - φa < 2k + 1` ⇒ `k = -1` için
-    -- `-2 < φb - φa < -1` (çelişki!) ve `k ≥ 0` için `0 < φb - φa` (çelişki!).
+    -- `0 < φa - φb < 1 ⇒ -1 < φb - φa < 0`, whereas `2k < φb - φa < 2k + 1` ⇒ for `k = -1`,
+    -- `-2 < φb - φa < -1` (contradiction!) and for `k ≥ 0`, `0 < φb - φa` (contradiction!).
     have hk_le : (2 * k : ℝ) < 0 := by linarith
     have hk_gt : (-1 : ℝ) < (2 * k + 1 : ℝ) := by linarith
     have hk1 : (2 * k : ℤ) < 0 := by exact_mod_cast hk_le
@@ -567,12 +566,12 @@ theorem bridgeland_phase_parity_wall_n4_torsion_extensions :
 
 end Phase121BridgelandPhaseParity
 
--- === BÖLÜM 4: Teorem 121.4 — Bölünmeyen n = 3 Weil 6-Katlıları & Hasse–Witt Kuaterniyon Brauer ===
+-- === SECTION 4: Theorem 121.4 — Non-Split n = 3 Weil 6-Folds & Hasse–Witt Quaternion Brauer ===
 
 section Phase121NonSplitBrauer
 
-/-- `E₁ × E^` üzerinde `4 × 4` karmaşık yapı `J`, `ℚ(i)`-Weil operatörü `φ` ve iki temel
-`(J, φ)`-değişmez kutuplama formu `B₁` (Poincaré-bükümlü) ve `B₂` (çarpım). -/
+/-- `4 × 4` complex structure `J` on `E₁ × E^`, `ℚ(i)`-Weil operator `φ`, and two basic
+`(J, φ)`-invariant polarization forms `B₁` (Poincaré-twisted) and `B₂` (product). -/
 def weilBlkJ : Matrix (Fin 4) (Fin 4) ℚ :=
   !![0, -1, 0, 0; 1, 0, 0, 0; 0, 0, 0, -1; 0, 0, 1, 0]
 
@@ -585,10 +584,10 @@ def weilBlkB1 : Matrix (Fin 4) (Fin 4) ℚ :=
 def weilBlkB2 : Matrix (Fin 4) (Fin 4) ℚ :=
   !![0, 1, 0, 0; -1, 0, 0, 0; 0, 0, 0, 1; 0, 0, -1, 0]
 
-/-- Yardımcı Fermat inişi: `3 ∉ Nm(ℚ(i)×)` (`x² + y² = 3` rasyonel çözümsüzdür!). -/
+/-- Helper Fermat descent: `3 ∉ Nm(ℚ(i)×)` (`x² + y² = 3` has no rational solutions!). -/
 private theorem rat_sq_add_sq_ne_three : ∀ x y : ℚ, x ^ 2 + y ^ 2 ≠ 3 := by
   intro x y h
-  -- Ortak payda `m > 0` ile tamsayılara indirge: `a² + b² = 3 m²`, `(a, b, m) ≠ 0`!
+  -- Clear denominators with `m > 0` to reduce to integers: `a² + b² = 3 m²`, `(a, b, m) ≠ 0`!
   let m : ℕ := x.den * y.den
   have hm_pos : 0 < m := Nat.mul_pos x.pos y.pos
   let a : ℤ := x.num * y.den
@@ -609,7 +608,7 @@ private theorem rat_sq_add_sq_ne_three : ∀ x y : ℚ, x ^ 2 + y ^ 2 ≠ 3 := b
       field_simp [hm_ne] at h
       linarith
     exact_mod_cast hq
-  -- Güçlü tümevarımla `∀ n > 0, ¬∃ a b : ℤ, a² + b² = 3 n²`:
+  -- By strong induction, `∀ n > 0, ¬∃ a b : ℤ, a² + b² = 3 n²`:
   have hdesc : ∀ n : ℕ, 0 < n → ∀ p q : ℤ, p ^ 2 + q ^ 2 ≠ 3 * (n : ℤ) ^ 2 := by
     intro n
     induction n using Nat.strong_induction_on with
@@ -635,7 +634,7 @@ private theorem rat_sq_add_sq_ne_three : ∀ x y : ℚ, x ^ 2 + y ^ 2 ≠ 3 := b
       exact ih n' hn'_lt hn'_pos p' q' (by push_cast at hpq; linarith)
   exact hdesc m hm_pos a b habm
 
-/-- Yardımcı Fermat inişi: `2 ∉ Nm(ℚ(√(-3))×)` (`x² + 3 y² = 2` rasyonel çözümsüzdür!). -/
+/-- Helper Fermat descent: `2 ∉ Nm(ℚ(√(-3))×)` (`x² + 3 y² = 2` has no rational solutions!). -/
 private theorem rat_sq_add_three_sq_ne_two : ∀ x y : ℚ, x ^ 2 + 3 * y ^ 2 ≠ 2 := by
   intro x y h
   let m : ℕ := x.den * y.den
@@ -658,7 +657,7 @@ private theorem rat_sq_add_three_sq_ne_two : ∀ x y : ℚ, x ^ 2 + 3 * y ^ 2 �
       field_simp [hm_ne] at h
       linarith
     exact_mod_cast hq
-  -- Mod 3 indirgeme: `a² ≡ 2 m² (mod 3) ⇒ 3 ∣ a` ve `3 ∣ m ⇒ 3 ∣ b` ⇒ sonsuz iniş!
+  -- Mod 3 reduction: `a² ≡ 2 m² (mod 3) ⇒ 3 ∣ a` and `3 ∣ m ⇒ 3 ∣ b` ⇒ infinite descent!
   have hdesc : ∀ n : ℕ, 0 < n → ∀ p q : ℤ, p ^ 2 + 3 * q ^ 2 ≠ 2 * (n : ℤ) ^ 2 := by
     intro n
     induction n using Nat.strong_induction_on with
@@ -684,20 +683,20 @@ private theorem rat_sq_add_three_sq_ne_two : ∀ x y : ℚ, x ^ 2 + 3 * y ^ 2 �
       exact ih n' hn'_lt hn'_pos p' q' (by push_cast at hpq; linarith)
   exact hdesc m hm_pos a b habm
 
-/-- **TEOREM 121.4 (`nonsplit_weil_hasse_witt_quaternion_brauer_obstruction`)**:
-1. **Açık Bölünmeyen `A⁶ = X³ × X³^` Kutuplama Ailesi (`|a| < b`)**:
-   `J² = -I`, `φ² = -I`, `φ J = J φ`, `Jᵀ Bᵢ J = Bᵢ`, `φᵀ Bᵢ φ = Bᵢ`; her `|a| < b` için
-   `E(a, b) = a B₁ + b B₂` üzerinde `G = E(a, b) J` **kesin pozitif-tanımlıdır**
-   (`∀ v ≠ 0, vᵀ G v > 0`) ve `ℚ(i)`-Hermit determinantı `(-a)² - (b i)(-b i) = a² - b²`dir
-   (`(a, b) = (1, 2)` ⇒ **`δ = -3`**, bölünmeyen Weil 6-katlısı!).
-2. **Evrensel Hasse–Witt / Kuaterniyon Brauer Anizotropisi (`∀ d > 0, ∀ δ ∉ Nm(ℚ(√(-d))×)`)**:
-   Herhangi bir sanal karesel cisim `K = ℚ(√(-d))` (`d > 0`) ve herhangi bir norm-dışı
-   `δ ∉ Nm(K×)` için, `(δ, -d)_ℚ` kuaterniyon cebirinin indirgenmiş norm formu
-   `(z² + d w²) - δ (x² + d y²)` `ℚ⁴` üzerinde **koşulsuz anizotroptur**!
-   Dolayısıyla `(δ, -d)_ℚ ∈ Br₂(ℚ)` bölünmeyen bir bölüm cebiridir ve `n = 3, δ = -3` Weil
-   kuadratik formu `q = U_ℚ⁴ ⊕ Nrd_{(3, -1)_ℚ}` bölünen Mukai kafesi `U_ℚ⁶`'ya izometrik olamaz!
-3. **Somut Bölünmeyen Tanıklar**: `(d = 1, δ = 3)` (`n = 3, K = ℚ(i), δ_W = -3`) ve
-   `(d = 3, δ = 2)` (`n = 3, K = ℚ(√(-3)), δ_W = -2`) koşulsuz norm-dışı ve anizotroptur! -/
+/-- **THEOREM 121.4 (`nonsplit_weil_hasse_witt_quaternion_brauer_obstruction`)**:
+1. **Explicit Non-Split `A⁶ = X³ × X³^` Polarization Family (`|a| < b`)**:
+   `J² = -I`, `φ² = -I`, `φ J = J φ`, `Jᵀ Bᵢ J = Bᵢ`, `φᵀ Bᵢ φ = Bᵢ`; for every `|a| < b`,
+   `G = E(a, b) J` for `E(a, b) = a B₁ + b B₂` is **strictly positive-definite**
+   (`∀ v ≠ 0, vᵀ G v > 0`), and its `ℚ(i)`-Hermitian determinant is `(-a)² - (b i)(-b i) = a² - b²`
+   (`(a, b) = (1, 2)` ⇒ **`δ = -3`**, a non-split Weil 6-fold!).
+2. **Universal Hasse–Witt / Quaternion Brauer Anisotropy (`∀ d > 0, ∀ δ ∉ Nm(ℚ(√(-d))×)`)**:
+   For any imaginary quadratic field `K = ℚ(√(-d))` (`d > 0`) and any non-norm `δ ∉ Nm(K×)`,
+   the reduced norm form `(z² + d w²) - δ (x² + d y²)` of the quaternion algebra `(δ, -d)_ℚ`
+   is **unconditionally anisotropic** over `ℚ⁴`!
+   Hence `(δ, -d)_ℚ ∈ Br₂(ℚ)` is a non-split division algebra, and the `n = 3, δ = -3` Weil
+   quadratic form `q = U_ℚ⁴ ⊕ Nrd_{(3, -1)_ℚ}` cannot be isometric to the split Mukai lattice `U_ℚ⁶`!
+3. **Concrete Non-Split Witnesses**: `(d = 1, δ = 3)` (`n = 3, K = ℚ(i), δ_W = -3`) and
+   `(d = 3, δ = 2)` (`n = 3, K = ℚ(√(-3)), δ_W = -2`) are unconditionally non-norm and anisotropic! -/
 theorem nonsplit_weil_hasse_witt_quaternion_brauer_obstruction :
     (weilBlkJ * weilBlkJ = -1 ∧
      weilBlkPhi * weilBlkPhi = -1 ∧
@@ -725,7 +724,7 @@ theorem nonsplit_weil_hasse_witt_quaternion_brauer_obstruction :
           (z ^ 2 + d * w ^ 2) - δ * (x ^ 2 + d * y ^ 2) = 0 →
           x = 0 ∧ y = 0 ∧ z = 0 ∧ w = 0 := by
     intro d δ hd hδ x y z w h
-    -- `su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy` teoreminin 2. yarısı!
+    -- Second half of the `su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy` theorem!
     have h4 := su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy.2 d δ hd hδ z w x y h
     exact ⟨h4.2.2.1, h4.2.2.2, h4.1, h4.2.1⟩
   refine ⟨?_, ?_, haniso, ?_⟩
@@ -793,19 +792,19 @@ theorem nonsplit_weil_hasse_witt_quaternion_brauer_obstruction :
 
 end Phase121NonSplitBrauer
 
--- === BÖLÜM 5: Tek Boyutlu n = 5 Açık Kapısı & Rapor 32 Ana Sentez Teoremi (`TEST 66`) ===
+-- === SECTION 5: Odd-Dimensional n = 5 Open Gate & Report 32 Master Synthesis Theorem (`TEST 66`) ===
 
 section Phase121OddFivefoldAndMasterSynthesis
 
-/-- **TEOREM 121.5 (`markman_n5_odd_open_gate_and_hankel_criterion`)**:
-Tek boyut `n = 5` (bölünen Abelian 10-katlı `A¹⁰ = X⁵ × X⁵^`, Schoen dejenerasyonuyla tüm `n = 4`
-8-katlıları ve bölünmeyen `n = 3` 6-katlılarını kapsayan açık kapı!) için:
+/-- **THEOREM 121.5 (`markman_n5_odd_open_gate_and_hankel_criterion`)**:
+For odd dimension `n = 5` (the split Abelian 10-fold `A¹⁰ = X⁵ × X⁵^`, an open gate subsuming all
+`n = 4` 8-folds and non-split `n = 3` 6-folds via Schoen degeneration!):
 1. `dim HH²(X⁵) = 45`, `rk(σ_v ∘ ob_v) = 20`, `ker = 25` (`SU(5, 5)`), `dim HH_{-2}(X⁵) = 120`,
-   ve `n = 5` tek olduğundan `χ(v, v) = 0` (`121-W1..W4`'ün hiçbiri çalışmaz!).
-2. `J(C₅)` üzerinde `[2](W₃(C₅))` ideal demetinin `3 × 3` Hankel determinantı `261888 ≠ 0`
-   (`Sec₂(𝕊₅⁺)` dışında kalır!), oysa `c_t(E) = (1 + u t + v t²)ᵐ` Newton güç toplamları `p_k`
-   **her `u, v, m` için** `p_{k+2} + u p_{k+1} + v p_k = 0` yinelemesini sağlayıp her iki `3 × 3`
-   Hankel determinantını **özdeş sıfırlar** (`Sec₂(𝕊₅⁺)` üzerinde!). -/
+   and since `n = 5` is odd, `χ(v, v) = 0` (none of `121-W1..W4` apply!).
+2. The `3 × 3` Hankel determinant of the ideal sheaf `[2](W₃(C₅))` on `J(C₅)` is `261888 ≠ 0`
+   (lying outside `Sec₂(𝕊₅⁺)`!), whereas the Newton power sums `p_k` of `c_t(E) = (1 + u t + v t²)ᵐ`
+   satisfy the recurrence `p_{k+2} + u p_{k+1} + v p_k = 0` **for all `u, v, m`**, making both
+   `3 × 3` Hankel determinants **vanish identically** (on `Sec₂(𝕊₅⁺)`!). -/
 theorem markman_n5_odd_open_gate_and_hankel_criterion :
     (5 * (2 * 5 - 1) = 45 ∧
      2 * Nat.choose 5 2 = 20 ∧
@@ -828,12 +827,12 @@ theorem markman_n5_odd_open_gate_and_hankel_criterion :
     dsimp only
     constructor <;> simp [Matrix.det_fin_three] <;> ring
 
-/-- **RAPOR 32 ANA SENTEZ TEOREMİ**:
-Faz 121'in dört özgün yapısal teoremini (`121-W1` Serre-ikiliği çöküşü + Clifford rank `12`/ker `16`
-+ Orlov `W_+ ≠ 0`, `121-W2` evrensel Bando–Siu/HYM `(3, 1)` no-go, `121-W3` global Bridgeland
-faz-parite duvarı, `121-W4` bölünmeyen Weil Hasse–Witt kuaterniyon Brauer anizotropisi) ve
-tek boyutlu `n = 5` açık kapı Hankel kriterini tek bir çekirdek-doğrulanmış sentez teoreminde
-birleştirir (`Tests/SanityTests.lean` `TEST 66`). -/
+/-- **REPORT 32 MASTER SYNTHESIS THEOREM**:
+Unifies the four original structural theorems of Phase 121 (`121-W1` Serre-duality collapse +
+Clifford rank `12`/ker `16` + Orlov `W_+ ≠ 0`, `121-W2` universal Bando–Siu/HYM `(3, 1)` no-go,
+`121-W3` global Bridgeland phase-parity wall, `121-W4` non-split Weil Hasse–Witt quaternion Brauer
+anisotropy) and the odd-dimensional `n = 5` open gate Hankel criterion into a single kernel-verified
+synthesis theorem (`Tests/SanityTests.lean` `TEST 66`). -/
 theorem phase121_markman_secant_eightfold_and_nonsplit_brauer_master_synthesis :
     (∀ e₀ e₁ e₂ χ : ℤ,
       χ = 2 * e₀ - 2 * e₁ + e₂ → e₀ = 1 → 8 ≤ e₁ → e₂ = 12 →

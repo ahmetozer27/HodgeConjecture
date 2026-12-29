@@ -10,25 +10,25 @@ public import HodgeConjecture.Research.UniruledFourfoldClayHodge
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
 
 /-!
-# Tüm Boyutlarda `B × ℙ^r` Leray–Hirsch İzomorfizması ve Koşulsuz Clay Hodge Varsayımı
+# `B × ℙ^r` Leray–Hirsch Isomorphism and Unconditional Clay Hodge Conjecture in All Dimensions
 
-Bu modül, Faz 43A'daki `B × ℙ¹` kırılmasını **tüm projektif çarpan boyutları `r : ℕ`** ve
-**tüm toplam boyutlar `d_B + r : ℕ`** için genelleştirir:
+This module generalizes the `B × ℙ¹` breakthrough from Phase 43A to **all projective factor dimensions `r : ℕ`** and
+**all total dimensions `d_B + r : ℕ`**:
 
-1. **`prod_puncturedRn_finrank`**: Her topolojik uzay `M` (sonlu boyutlu `H^*(M, ℚ)`) ve her
-   `m : ℕ` için `M × (ℝ^{m+2} \ {0})` çarpımının tam Betti sayıları:
+1. **`prod_puncturedRn_finrank`**: For every topological space `M` (with finite-dimensional `H^*(M, ℚ)`) and every
+   `m : ℕ`, the exact Betti numbers of the product `M × (ℝ^{m+2} \ {0})`:
    `b_k(M × (ℝ^{m+2} \ {0})) = b_k(M) + (if m + 1 ≤ k then b_{k - (m + 1)}(M) else 0)`.
-2. **`prod_projSpace_lerayHirsch_bijective` & `prod_projSpace_top_finrank`**: Her pürüzsüz
-   projektif `B^{d_B}`, her `r : ℕ` ve her derece `k : ℕ` için tam Leray–Hirsch ayrışımı:
+2. **`prod_projSpace_lerayHirsch_bijective` & `prod_projSpace_top_finrank`**: For every smooth
+   projective `B^{d_B}`, every `r : ℕ`, and every degree `k : ℕ`, the exact Leray–Hirsch decomposition:
    `H^k(B × ℙ^r, ℚ) ≃ ⨁_{0 ≤ j ≤ r, 2j ≤ k} H^{k - 2j}(B, ℚ) ⌣ pr₂^* H_r^j`.
-3. **`projSpaceHyperplaneIncl` (`Proj.map`)**: Doğrudan şema kapalı gömmesi `ℙ^r ↪ ℙ^{r+1}` ve
+3. **`projSpaceHyperplaneIncl` (`Proj.map`)**: Direct scheme closed immersion `ℙ^r ↪ ℙ^{r+1}` and
    `(id_B × ι_r)_*(1) = c • pr₂^* H_{r+1}` (`c > 0`).
 4. **`prod_projSpace_clayHodge_of_dim_le_three` &
-   `dominated_by_prod_projSpace_clayHodge_of_dim_le_three`**: Her `d_B ≤ 3`, her pürüzsüz projektif
-   `B^{d_B}`, her `r : ℕ` ve `B^{d_B} × ℙ^r` tarafından baskınlanan her `X^{d_B + r}` için
-   **KOŞULSUZ TAM BOYUTLU `SatisfiesClayHodgeConjecture (d_B + r)`**!
-5. **Somut 4-, 5-, 6-katlı tanıklar**: `fermatQuarticScheme × ℙ²` (`d = 4`), `× ℙ³` (`d = 5`),
-   `× ℙ⁴` (`d = 6`) için sıfır-serbest-alanlı, sıfır-ek-hipotezli tam Clay Hodge kanıtları.
+   `dominated_by_prod_projSpace_clayHodge_of_dim_le_three`**: For every `d_B ≤ 3`, every smooth projective
+   `B^{d_B}`, every `r : ℕ`, and every `X^{d_B + r}` dominated by `B^{d_B} × ℙ^r`,
+   **UNCONDITIONAL FULL-DIMENSIONAL `SatisfiesClayHodgeConjecture (d_B + r)`**!
+5. **Concrete 4-, 5-, 6-fold witnesses**: Full Clay Hodge proofs with zero free fields and zero extra
+   hypotheses for `fermatQuarticScheme × ℙ²` (`d = 4`), `× ℙ³` (`d = 5`), `× ℙ⁴` (`d = 6`).
 -/
 
 @[expose] public section
@@ -40,14 +40,14 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: `M × (ℝ^{m+2} \ {0})` Küresel Künneth Boyut Formülü ===
+-- === SECTION 1: `M × (ℝ^{m+2} \ {0})` Global Künneth Dimension Formula ===
 
 section PuncturedRnKunneth
 
-/-- Evren-`u` delikli Öklid uzayı `ℝ^m \ {0}`. -/
+/-- Universe-`u` punctured Euclidean space `ℝ^m \ {0}`. -/
 abbrev PuncturedRnU (m : ℕ) : Type u := { v : ULift.{u} (Fin m → ℝ) // v.down ≠ 0 }
 
-/-- Yardımcı: `PUnit` tekil kohomolojisi `k = 0` için `dim = 1`, `k ≥ 1` için `dim = 0`. -/
+/-- Helper: Singular cohomology of `PUnit` has `dim = 1` for `k = 0` and `dim = 0` for `k ≥ 1`. -/
 lemma rationalCohom_punit_finrank (k : ℕ) :
     Module.Finite ℚ (RationalSingularCohomology (TopCat.of PUnit.{u + 1}) k) ∧
     Module.finrank ℚ (RationalSingularCohomology (TopCat.of PUnit.{u + 1}) k) =
@@ -71,7 +71,7 @@ lemma rationalCohom_punit_finrank (k : ℕ) :
   · subst hk; simp
   · simp [hk]
 
-/-- Yardımcı: `pr₁^* : H^k(M, ℚ) → H^k(M × W, ℚ)` herhangi bir boş olmayan `W` için birebirdir. -/
+/-- Helper: `pr₁^* : H^k(M, ℚ) → H^k(M × W, ℚ)` is injective for any nonempty `W`. -/
 private lemma pullback_fst_injective_of_nonempty {M W : Type u}
     [TopologicalSpace M] [TopologicalSpace W] (w₀ : W) (k : ℕ) :
     Function.Injective (singularCohomologyPullback
@@ -86,8 +86,8 @@ private lemma pullback_fst_injective_of_nonempty {M W : Type u}
     hcomp, Cohomology.singularCohomologyPullback_id, Cohomology.singularCohomologyPullback_id] at h1
   exact h1
 
-/-- **TÜM BOYUTLARDA `M × (ℝ^{m+2} \ {0})` BETTİ FORMÜLÜ (`prod_puncturedRn_finrank`)**:
-Her sonlu-kohomolojili topolojik uzay `M` ve her `m : ℕ` için:
+/-- **ALL-DIMENSIONAL `M × (ℝ^{m+2} \ {0})` BETTI FORMULA (`prod_puncturedRn_finrank`)**:
+For every finite-cohomology topological space `M` and every `m : ℕ`:
 `b_k(M × (ℝ^{m+2} \ {0})) = b_k(M) + (if m + 1 ≤ k then b_{k - (m + 1)}(M) else 0)`. -/
 theorem prod_puncturedRn_finrank {M : Type u} [TopologicalSpace M]
     (hfin : ∀ k, Module.Finite ℚ (RationalSingularCohomology (TopCat.of M) k))
@@ -503,7 +503,7 @@ theorem prod_puncturedRn_finrank {M : Type u} [TopologicalSpace M]
         simpa [this] using h0.2
       | succ n => exact hsucc n |>.2
 
-/-- Yardımcı: `0 < k < m + 1` için `H^k(ℝ^{m+2} \ {0}, ℚ) = 0`. -/
+/-- Helper: `H^k(ℝ^{m+2} \ {0}, ℚ) = 0` for `0 < k < m + 1`. -/
 lemma puncturedRn_subsingleton_of_lt {m k : ℕ} (hk0 : 0 < k) (hkm : k < m + 1) :
     Subsingleton (RationalSingularCohomology (TopCat.of (PuncturedRnU.{u} (m + 2))) k) := by
   let e : PUnit.{u + 1} × PuncturedRnU.{u} (m + 2) ≃ₜ PuncturedRnU.{u} (m + 2) :=
@@ -524,7 +524,7 @@ lemma puncturedRn_subsingleton_of_lt {m k : ℕ} (hk0 : 0 < k) (hkm : k < m + 1)
 
 end PuncturedRnKunneth
 
--- === BÖLÜM 2: Tüm `r : ℕ` İçin `B × ℙ^r` Leray–Hirsch İzomorfizması ===
+-- === SECTION 2: `B × ℙ^r` Leray–Hirsch Isomorphism for All `r : ℕ` ===
 
 section ProjSpaceLerayHirsch
 
@@ -598,7 +598,7 @@ lemma projHyperplanePow_cup (r a b : ℕ) :
     rw [projHyperplanePow_succ r (a + b), ← ih,
       hcast_l (by omega : 2 * a + 2 * b = 2 * (a + b)), cohomCast_comp]
 
-/-- Yardımcı: `cohomCast` ile sarmalanmış fincan çarpımı birleşmesi. -/
+/-- Helper: Cup product associativity wrapped with `cohomCast`. -/
 private lemma cup_assoc_cast {X : Scheme.{u}} {d a b c n : ℕ} {toSpecC : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     (h1 : (a + b) + c = n) (h2 : a + (b + c) = n)
@@ -644,7 +644,7 @@ lemma projHyperplanePow_mem_hodgeClasses (r j : ℕ) :
     rw [Subsingleton.elim (projHyperplanePow.{u} r j) 0]
     exact Submodule.zero_mem _
 
-/-- İndeks alt-tipi `{ j : Fin (r + 1) // 2 * j.val ≤ k }` üzerinde Leray–Hirsch gönderimi:
+/-- Leray–Hirsch map on the index subtype `{ j : Fin (r + 1) // 2 * j.val ≤ k }`:
 `Φ_{r, k}(β) = ∑_j pr₁^* (β j) ⌣ pr₂^* (H_r^j)`. -/
 noncomputable def prodProjSpaceLerayHirschMap {B : Scheme.{u}} (d_B : ℕ)
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
@@ -675,8 +675,8 @@ noncomputable def prodProjSpaceLerayHirschMap {B : Scheme.{u}} (d_B : ℕ)
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     simp only [Pi.smul_apply, map_smul, LinearMap.smul_apply, RingHom.id_apply]
 
-/-- **LERAY–HIRSCH BİREBİRLEME (`prodProjSpaceLerayHirschMap_injective`)**:
-Her `B^{d_B}`, her `r : ℕ`, her derece `k : ℕ` için `Φ_{r, k}` her zaman birebirdir! -/
+/-- **LERAY–HIRSCH INJECTIVITY (`prodProjSpaceLerayHirschMap_injective`)**:
+For every `B^{d_B}`, every `r : ℕ`, and every degree `k : ℕ`, `Φ_{r, k}` is always injective! -/
 theorem prodProjSpaceLerayHirschMap_injective {B : Scheme.{u}} {d_B : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
     [IsProjectiveOverSpecC toSpecB] (r k : ℕ) :
@@ -901,8 +901,8 @@ theorem prodProjSpaceLerayHirschMap_injective {B : Scheme.{u}} {d_B : ℕ}
 
 set_option maxHeartbeats 800000 in
 -- Inductive Mayer–Vietoris + Leray–Hirsch proof over arbitrary `r : ℕ`
-/-- Yardımcı: `B × ℙ^r` için eşzamanlı tümevarımla tam Betti boyutu ve tam Leray–Hirsch
-eşyapısı (`prod_projSpace_lerayHirsch_bijective_and_finrank`). -/
+/-- Helper: Exact Betti dimension and full Leray–Hirsch isomorphism for `B × ℙ^r` by simultaneous
+induction (`prod_projSpace_lerayHirsch_bijective_and_finrank`). -/
 theorem prod_projSpace_lerayHirsch_bijective_and_finrank {B : Scheme.{u}} {d_B : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
     [IsProjectiveOverSpecC toSpecB] (r : ℕ) :
@@ -1800,16 +1800,16 @@ theorem prod_projSpace_lerayHirsch_bijective_and_finrank {B : Scheme.{u}} {d_B :
       rw [Module.finrank_pi_fintype, hdim1 k]
     exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfr_eq).mp hinj⟩
 
-/-- **TÜM BOYUTLARDA `B × ℙ^r` LERAY–HIRSCH İZOMORFİZMASI**:
-Her pürüzsüz projektif `B^{d_B}`, her `r : ℕ` ve her derece `k : ℕ` için `Φ_{r, k}`
-birebir ve örtendir! -/
+/-- **ALL-DIMENSIONAL `B × ℙ^r` LERAY–HIRSCH ISOMORPHISM**:
+For every smooth projective `B^{d_B}`, every `r : ℕ`, and every degree `k : ℕ`, `Φ_{r, k}`
+is bijective! -/
 theorem prod_projSpace_lerayHirsch_bijective {B : Scheme.{u}} {d_B : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
     [IsProjectiveOverSpecC toSpecB] (r k : ℕ) :
     Function.Bijective (prodProjSpaceLerayHirschMap d_B toSpecB r k) :=
   (prod_projSpace_lerayHirsch_bijective_and_finrank (d_B := d_B) toSpecB r).2 k
 
-/-- **TÜM BOYUTLARDA `B × ℙ^r` BETTİ BOYUT FORMÜLÜ**:
+/-- **ALL-DIMENSIONAL `B × ℙ^r` BETTI DIMENSION FORMULA**:
 `b_k(B × ℙ^r) = ∑_{0 ≤ j ≤ r, 2j ≤ k} b_{k - 2j}(B)`. -/
 theorem prod_projSpace_top_finrank {B : Scheme.{u}} {d_B : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
@@ -1824,13 +1824,13 @@ theorem prod_projSpace_top_finrank {B : Scheme.{u}} {d_B : ℕ}
 
 end ProjSpaceLerayHirsch
 
--- === BÖLÜM 3: Şema Hiperdüzlem Gömmesi `ℙ^r ↪ ℙ^{r+1}` ve Tüm Boyutlu Clay Hodge ===
+-- === SECTION 3: Scheme Hyperplane Embedding `ℙ^r ↪ ℙ^{r+1}` and All-Dimensional Clay Hodge ===
 
 section AllDimProjProductClayHodge
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-/-- Dereceli halka örtmesi `ℂ[X₀, ..., X_{r+1}] →+*ᵍ ℂ[X₀, ..., X_r]` (`X₀ ↦ 0, X_{i+1} ↦ X_i`). -/
+/-- Graded ring surjection `ℂ[X₀, ..., X_{r+1}] →+*ᵍ ℂ[X₀, ..., X_r]` (`X₀ ↦ 0, X_{i+1} ↦ X_i`). -/
 noncomputable def projHyperplaneRingHom (r : ℕ) :
     ProjRing.{u} (r + 1) →+* ProjRing.{u} r :=
   MvPolynomial.eval₂Hom MvPolynomial.C (Fin.cases 0 MvPolynomial.X)
@@ -1896,8 +1896,8 @@ lemma projHyperplaneGradedHom_irrelevant (r : ℕ) :
   rw [← projHyperplaneRingHom_comp_rightInv.{u} r p]
   exact Ideal.mem_map_of_mem (projHyperplaneGradedHom.{u} r).toRingHom hp_mem
 
-/-- **STANDART ŞEMA HİPERDÜZLEM GÖMMESİ (`projSpaceHyperplaneIncl`)**:
-`ℙ^r_ℂ ↪ ℙ^{r+1}_ℂ` (`X₀ = 0` kapalı hiperdüzlemi, `Proj.map` ile). -/
+/-- **STANDARD SCHEME HYPERPLANE EMBEDDING (`projSpaceHyperplaneIncl`)**:
+`ℙ^r_ℂ ↪ ℙ^{r+1}_ℂ` (the closed hyperplane `X₀ = 0`, via `Proj.map`). -/
 noncomputable def projSpaceHyperplaneIncl (r : ℕ) :
     ProjSpaceComplex.{u} r ⟶ ProjSpaceComplex.{u} (r + 1) :=
   Proj.map (projHyperplaneGradedHom.{u} r) (projHyperplaneGradedHom_irrelevant.{u} r)
@@ -1976,7 +1976,7 @@ instance projSpaceHyperplaneIncl_isClosedImmersion (r : ℕ) :
   rw [hcov_eq, hEq]
   exact @IsClosedImmersion.comp _ _ _ eSrc.hom _ inferInstance hSpec_cl
 
-/-- Standart hiperdüzlem gömmesi üzerinden `ℙ^r_ℂ ↪ ℙ^{r+1}_ℂ` projektif gömme paketi. -/
+/-- Projective embedding package `ℙ^r_ℂ ↪ ℙ^{r+1}_ℂ` via the standard hyperplane embedding. -/
 noncomputable def projSpaceHyperplaneEmbedding (r : ℕ) :
     ProjectiveEmbedding (projSpaceToSpecC.{u} r) where
   ambientDim := r + 1
@@ -1984,7 +1984,7 @@ noncomputable def projSpaceHyperplaneEmbedding (r : ℕ) :
   isClosedImmersion := projSpaceHyperplaneIncl_isClosedImmersion.{u} r
   comm := projSpaceHyperplaneIncl_comm.{u} r
 
-/-- Yardımcı: `ι_r^*(H_{r+1}^r)` sınıfının `ℙ^r` üzerindeki kanonik izi kesin pozitiftir! -/
+/-- Helper: The canonical trace of `ι_r^*(H_{r+1}^r)` on `ℙ^r` is strictly positive! -/
 lemma projSpaceHyperplaneIncl_pullback_topTrace_pos (r : ℕ) :
     0 < smoothProjective_canonicalTraceTop (d := r) (toSpecC := projSpaceToSpecC.{u} r)
       (smoothProjective_pullback (d₁ := r) (d₂ := r + 1)
@@ -2052,7 +2052,7 @@ lemma projSpaceHyperplaneIncl_pullback_topTrace_pos (r : ℕ) :
   rw [hcl0] at hpos
   simpa using hpos
 
-/-- Yardımcı: `id_B × ι_r : B × ℙ^r ⟶ B × ℙ^{r+1}` şema çarpım morfizması. -/
+/-- Helper: Scheme product morphism `id_B × ι_r : B × ℙ^r ⟶ B × ℙ^{r+1}`. -/
 noncomputable def idProdProjHyperplane {B : Scheme.{u}} (toSpecB : B ⟶ SpecComplex.{u}) (r : ℕ) :
     fiberProdSpecComplex toSpecB (projSpaceToSpecC.{u} r) ⟶
       fiberProdSpecComplex toSpecB (projSpaceToSpecC.{u} (r + 1)) :=
@@ -2067,9 +2067,9 @@ lemma idProdProjHyperplane_comm {B : Scheme.{u}} (toSpecB : B ⟶ SpecComplex.{u
   dsimp only [idProdProjHyperplane, fiberProdToSpecC]
   rw [← Category.assoc, Limits.pullback.lift_fst]
 
-/-- **ÇARPIM HİPERDÜZLEM GYSİN İTMESİ (`idProdProjHyperplane_gysin_one`)**:
-Her `B^{d_B}` ve her `r : ℕ` için `(id_B × ι_r)_*(1_{B × ℙ^r}) = c • pr₂^*(H_{r+1})`
-(`c > 0`, dolayısıyla `c ≠ 0`)! -/
+/-- **PRODUCT HYPERPLANE GYSIN PUSHFORWARD (`idProdProjHyperplane_gysin_one`)**:
+For every `B^{d_B}` and every `r : ℕ`, `(id_B × ι_r)_*(1_{B × ℙ^r}) = c • pr₂^*(H_{r+1})`
+(`c > 0`, hence `c ≠ 0`)! -/
 theorem idProdProjHyperplane_gysin_one {B : Scheme.{u}} {d_B : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
     [IsProjectiveOverSpecC toSpecB] (r : ℕ) :
@@ -2489,7 +2489,7 @@ theorem idProdProjHyperplane_gysin_one {B : Scheme.{u}} {d_B : ℕ}
         rw [hpair0, mul_zero]
       rw [hL0, hR0]
 
-/-- Yardımcı: Yatay Gysin gidiş-gelişi: `f : D^{d_D} ⟶ B^{d_B}` için
+/-- Helper: Horizontal Gysin commutation: for `f : D^{d_D} ⟶ B^{d_B}`,
 `pr₁^* (f_* u) = (f × id_{ℙ^r})_* (pr₁^* u)`. -/
 lemma prod_projSpace_pullback_gysinPushforward_eq {D B : Scheme.{u}} {d_D d_B q p r : ℕ}
     {toSpecD : D ⟶ SpecComplex.{u}} {toSpecB : B ⟶ SpecComplex.{u}}
@@ -2853,7 +2853,7 @@ lemma prod_projSpace_pullback_gysinPushforward_eq {D B : Scheme.{u}} {d_D d_B q 
         (2 * q) degB _ _) 0, map_zero, map_zero, LinearMap.zero_apply, map_zero, map_zero]
     rw [hL0, hR0]
 
-/-- Yardımcı: `ℙ⁰_ℂ` üzerindeki kanonik iz `Tr_{ℙ⁰}(1_{ℙ⁰}) = 1`. -/
+/-- Helper: Canonical trace on `ℙ⁰_ℂ` satisfies `Tr_{ℙ⁰}(1_{ℙ⁰}) = 1`. -/
 private lemma projSpaceZero_canonicalTraceTop_unit :
     smoothProjective_canonicalTraceTop (d := 0) (toSpecC := projSpaceToSpecC.{u} 0)
       (rationalSingularCupUnit (TopCat.of (ComplexPoints (projSpaceToSpecC.{u} 0)))) = 1 := by
@@ -2864,8 +2864,8 @@ private lemma projSpaceZero_canonicalTraceTop_unit :
   exact smoothProjective_canonicalTraceTop_irreducibleCycleClass_top (d := 0)
     (toSpecC := projSpaceToSpecC.{u} 0) η0 hη0
 
-/-- Yardımcı: Üst-derece `H^{2 d_B}(B, ℚ)` sınıfları nokta itmeleri `(p_x)_*(1_{ℙ⁰})` ile
-üretildiğinden `pr₁^*(β₀) ∈ Alg^{d_B}(B × ℙ^r)`! -/
+/-- Helper: Since top-degree classes in `H^{2 d_B}(B, ℚ)` are generated by point pushforwards
+`(p_x)_*(1_{ℙ⁰})`, we have `pr₁^*(β₀) ∈ Alg^{d_B}(B × ℙ^r)`! -/
 private lemma topCohom_pullback_mem_algebraic {B : Scheme.{u}} {d_B : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
     [IsProjectiveOverSpecC toSpecB] (r : ℕ)
@@ -3108,11 +3108,11 @@ private lemma topCohom_pullback_mem_algebraic {B : Scheme.{u}} {d_B : ℕ}
 
 set_option maxHeartbeats 800000 in
 -- Inductive Leray–Hirsch + coniveau algebraicity proof over all `r : ℕ`
-/-- **TÜM BOYUTLARDA `B^{d_B} × ℙ^r` KOŞULSUZ RESMİ CLAY HODGE VARSAYIMI
+/-- **UNCONDITIONAL OFFICIAL CLAY HODGE CONJECTURE FOR `B^{d_B} × ℙ^r` IN ALL DIMENSIONS
 (`prod_projSpace_clayHodge_of_dim_le_three`)**:
-**HER** `d_B ≤ 3`, **HER** pürüzsüz karmaşık projektif `B^{d_B} / Spec ℂ` ve **HER** projektif
-çarpan boyutu `r : ℕ` için çarpım `(d_B + r)`-katlısı `B × ℙ^r`, **TÜM** eşboyutlarda
-`p : ℕ` resmi sıfır-serbest-alanlı `SatisfiesClayHodgeConjecture (d_B + r)` koşulunu sağlar! -/
+For **EVERY** `d_B ≤ 3`, **EVERY** smooth complex projective `B^{d_B} / Spec ℂ`, and **EVERY** projective
+factor dimension `r : ℕ`, the product `(d_B + r)`-fold `B × ℙ^r` satisfies the official
+zero-free-field `SatisfiesClayHodgeConjecture (d_B + r)` in **ALL** codimensions `p : ℕ`! -/
 theorem prod_projSpace_clayHodge_of_dim_le_three {B : Scheme.{u}} {d_B : ℕ} (hd : d_B ≤ 3)
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
     [IsProjectiveOverSpecC toSpecB] (r : ℕ) :
@@ -3916,11 +3916,11 @@ theorem prod_projSpace_clayHodge_of_dim_le_three {B : Scheme.{u}} {d_B : ℕ} (h
       have hinv := Submodule.smul_mem _ c⁻¹ hcmem
       rwa [inv_smul_smul₀ hc_pos.ne'] at hinv
 
-/-- **BASKINLANAN TÜM BOYUTLU PROJEKTİF ÇARPIM CLAY HODGE TEOREMİ
+/-- **CLAY HODGE THEOREM FOR VARIETIES DOMINATED BY PROJECTIVE PRODUCTS IN ALL DIMENSIONS
 (`dominated_by_prod_projSpace_clayHodge_of_dim_le_three`)**:
-**HER** `d_B ≤ 3`, **HER** `r : ℕ`, **HER** pürüzsüz projektif `B^{d_B}` ve `B^{d_B} × ℙ^r`
-tarafından baskınlanan (`h_*(1) = deg • 1`, `deg ≠ 0`) **HER** `(d_B + r)`-katlı `X` için
-**KOŞULSUZ TAM `SatisfiesClayHodgeConjecture (d_B + r) toSpecX`**! -/
+For **EVERY** `d_B ≤ 3`, **EVERY** `r : ℕ`, **EVERY** smooth projective `B^{d_B}`, and **EVERY** `(d_B + r)`-fold
+`X` dominated by `B^{d_B} × ℙ^r` (`h_*(1) = deg • 1`, `deg ≠ 0`),
+**UNCONDITIONAL FULL `SatisfiesClayHodgeConjecture (d_B + r) toSpecX`**! -/
 theorem dominated_by_prod_projSpace_clayHodge_of_dim_le_three
     {B X : Scheme.{u}} {d_B r : ℕ} (hd : d_B ≤ 3)
     {toSpecB : B ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -3986,10 +3986,10 @@ theorem dominated_by_prod_projSpace_clayHodge_of_dim_le_three
     rwa [inv_smul_smul₀ hdeg] at hinv
   · exact satisfiesClayHodgeConjectureAt_of_gt_dim (d_B + r) toSpecX (by omega) α0 hα
 
--- === BÖLÜM 4: Sıfır-Ek-Hipotezli Somut 4-, 5- ve 6-Katlı Tanıklar (`K3 × ℙ², ℙ³, ℙ⁴`) ===
+-- === SECTION 4: Concrete 4-, 5-, and 6-Fold Witnesses with Zero Extra Hypotheses (`K3 × ℙ², ℙ³, ℙ⁴`) ===
 
-/-- **SOMUT 4-KATLI TANIK (`K3 × ℙ²`, `d = 4`)**: Fermat kuartik K3 yüzeyi ile projektif düzlem
-çarpımı `X₄² × ℙ²` sıfır ek hipotezle resmi tam `SatisfiesClayHodgeConjecture 4` sağlar! -/
+/-- **CONCRETE 4-FOLD WITNESS (`K3 × ℙ²`, `d = 4`)**: The product of the Fermat quartic K3 surface
+and the projective plane `X₄² × ℙ²` satisfies full official `SatisfiesClayHodgeConjecture 4` with zero extra hypotheses! -/
 theorem fermatQuartic_prod_projPlane_clayHodge :
     letI : SmoothOfRelativeDimension 4
         (fiberProdToSpecC fermatQuarticToSpecC.{u} (projSpaceToSpecC.{u} 2)) :=
@@ -3998,8 +3998,8 @@ theorem fermatQuartic_prod_projPlane_clayHodge :
       (fiberProdToSpecC fermatQuarticToSpecC.{u} (projSpaceToSpecC.{u} 2)) :=
   prod_projSpace_clayHodge_of_dim_le_three (d_B := 2) (by omega) fermatQuarticToSpecC.{u} 2
 
-/-- **SOMUT 5-KATLI TANIK (`K3 × ℙ³`, `d = 5`)**: Fermat kuartik K3 yüzeyi ile `ℙ³` çarpımı
-`X₄² × ℙ³` sıfır ek hipotezle resmi tam `SatisfiesClayHodgeConjecture 5` sağlar! -/
+/-- **CONCRETE 5-FOLD WITNESS (`K3 × ℙ³`, `d = 5`)**: The product of the Fermat quartic K3 surface
+and `ℙ³`, `X₄² × ℙ³`, satisfies full official `SatisfiesClayHodgeConjecture 5` with zero extra hypotheses! -/
 theorem fermatQuartic_prod_projThree_clayHodge :
     letI : SmoothOfRelativeDimension 5
         (fiberProdToSpecC fermatQuarticToSpecC.{u} (projSpaceToSpecC.{u} 3)) :=
@@ -4008,8 +4008,8 @@ theorem fermatQuartic_prod_projThree_clayHodge :
       (fiberProdToSpecC fermatQuarticToSpecC.{u} (projSpaceToSpecC.{u} 3)) :=
   prod_projSpace_clayHodge_of_dim_le_three (d_B := 2) (by omega) fermatQuarticToSpecC.{u} 3
 
-/-- **SOMUT 6-KATLI TANIK (`K3 × ℙ⁴`, `d = 6`)**: Fermat kuartik K3 yüzeyi ile `ℙ⁴` çarpımı
-`X₄² × ℙ⁴` sıfır ek hipotezle resmi tam `SatisfiesClayHodgeConjecture 6` sağlar! -/
+/-- **CONCRETE 6-FOLD WITNESS (`K3 × ℙ⁴`, `d = 6`)**: The product of the Fermat quartic K3 surface
+and `ℙ⁴`, `X₄² × ℙ⁴`, satisfies full official `SatisfiesClayHodgeConjecture 6` with zero extra hypotheses! -/
 theorem fermatQuartic_prod_projFour_clayHodge :
     letI : SmoothOfRelativeDimension 6
         (fiberProdToSpecC fermatQuarticToSpecC.{u} (projSpaceToSpecC.{u} 4)) :=

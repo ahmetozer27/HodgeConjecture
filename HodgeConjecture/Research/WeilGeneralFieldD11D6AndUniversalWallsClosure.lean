@@ -8,39 +8,39 @@ module
 public import HodgeConjecture.Research.WeilFourAndSixfoldUniversalFieldsClosure
 
 /-!
-# Faz 65–66: `{1, 2, 3, 7}` Bariyerini `m = 2`'de Kıran İki Pozitif Sıfır-Demet Kapanış —
-# `K = ℚ(√(-11))` (`PSL₂(11)`, Açık `4/4`) ve `K = ℚ(√(-6))` (`C₂₄ ⋊ C₂²`, Saf `ℙ² → A₄`)
+# Phase 65–66: Two Positive Zero-Sheaf Closures Breaking the `{1, 2, 3, 7}` Barrier at `m = 2` —
+# `K = ℚ(√(-11))` (`PSL₂(11)`, Open `4/4`) and `K = ℚ(√(-6))` (`C₂₄ ⋊ C₂²`, Pure `ℙ² → A₄`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, sıfır koherent demet / `Ext²₀` /
-`ch₂(E)` / Milne / Markman!), Faz 64'teki 4 evrensel cisim (`D ∈ {1, 2, 3, 7}`) bariyerini
-`m = 2` düzeyinde kırıp iki yeni pozitif sıfır-demet cisim kapanışının çekirdek kanıtlarını verir:
+This standalone research module **defines no new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, zero coherent sheaves / `Ext²₀` /
+`ch₂(E)` / Milne / Markman!), breaks the 4-universal-field (`D ∈ {1, 2, 3, 7}`) barrier of Phase 64
+at level `m = 2`, and gives the core proofs of two new positive zero-sheaf field closures:
 
-1. **Bölüm 1 — `K = ℚ(√(-11))` TÜM Bölünmüş Weil 4-Katlıları (`PSL₂(11)`, Açık `4/4`)**:
-   - `psl211_rep_generators_unitary_and_split_parabolicH`: `5×5` kesin `ℤ[√(-11)]` gösterimi
-     (`S² = I, (ST)³ = I, T¹¹ = I`), pozitif tanımlı değişmez `H_{V₅}` (`hermitian_posDef_of_ldlt`),
-     `5` açık çift-yansıma `g₁..g₅` (`gᵢ² = I`, `tr = 1`, `g₃ g₄ = g₅`, `g₃ = S`,
-     `g₁ g₂ g₄ g₁ g₄ = T ⇒ ⟨g₁..g₅⟩ = PSL₂(11)`), `(2, 2)` imzalı `H_par` ve
-     `det(H_par) = 5314683/25 = 121 · (121/5)² · Nm((1 + √(-11))/2)` (**%100 bölünmüş**!).
-   - `psl211_fayMsum_posDef_and_open_rank_four`: `M_sum` Cholesky pozitif tanımlılığı
-     (`d = [4466/225, 286/203] > 0`) ve `4×4` Fay Jacobian'ı **`finrank = 4 / 4`** (açık baskınlık).
-   - `psl211_etale_c11_character_table_fs_and_gauss_sum`: `ℤ[ζ₁₁]` içinde kesin Gauss toplamı
-     `g₁₁² = -11`, tüm `8×8` `PSL₂(11)` karakter dikliği, tüm `5` yardımcı gerçek indirgenemez için
-     kesin `FS = +1` (`10a, 10b, 11, 12a, 12b`), 1-terimli étale `C₁₁` özdeşliği
-     `Ind_{C₁₁}^{PSL₂(11)}(ψ₁) = 5a ⊕ 10a ⊕ 10b ⊕ 11 ⊕ 12a ⊕ 12b` (`8/8` sınıf),
-     `2 ≢ 0 (mod 11)` ve `((1 + √(-11))/2)⁴ = (7 - 5√(-11))/2`!
+1. **Section 1 — `K = ℚ(√(-11))` ALL Split Weil 4-Folds (`PSL₂(11)`, Open `4/4`)**:
+   - `psl211_rep_generators_unitary_and_split_parabolicH`: `5×5` exact `ℤ[√(-11)]` representation
+     (`S² = I, (ST)³ = I, T¹¹ = I`), positive definite invariant `H_{V₅}` (`hermitian_posDef_of_ldlt`),
+     `5` explicit bireflections `g₁..g₅` (`gᵢ² = I`, `tr = 1`, `g₃ g₄ = g₅`, `g₃ = S`,
+     `g₁ g₂ g₄ g₁ g₄ = T ⇒ ⟨g₁..g₅⟩ = PSL₂(11)`), `H_par` of signature `(2, 2)`, and
+     `det(H_par) = 5314683/25 = 121 · (121/5)² · Nm((1 + √(-11))/2)` (**100% split**!).
+   - `psl211_fayMsum_posDef_and_open_rank_four`: Cholesky positive definiteness of `M_sum`
+     (`d = [4466/225, 286/203] > 0`) and `4×4` Fay Jacobian **`finrank = 4 / 4`** (open dominance).
+   - `psl211_etale_c11_character_table_fs_and_gauss_sum`: exact Gauss sum `g₁₁² = -11` in `ℤ[ζ₁₁]`,
+     full `8×8` `PSL₂(11)` character orthogonality, exact `FS = +1` for all `5` auxiliary real irreducibles
+     (`10a, 10b, 11, 12a, 12b`), 1-term étale `C₁₁` identity
+     `Ind_{C₁₁}^{PSL₂(11)}(ψ₁) = 5a ⊕ 10a ⊕ 10b ⊕ 11 ⊕ 12a ⊕ 12b` (`8/8` classes),
+     `2 ≢ 0 (mod 11)` and `((1 + √(-11))/2)⁴ = (7 - 5√(-11))/2`!
 
-2. **Bölüm 2 — `K = ℚ(√(-6))` Kodim-1 Bölünmüş Weil 4-Katlıları (`C₂₄ ⋊ C₂²`, Saf `ℙ² → A₄`)**:
-   - `d6_c24_semidirect_rep_generators_and_split_parabolicH`: Paydası `1` olan saf `ℤ[√(-6)]`
-     `4×4` matrisleri (`A_z²⁴ = I, A_z¹² = -I, Σ_h A_z Σ_h = A_z^h`), pozitif tanımlı üç-köşegen
-     `H_{V₄}`, `3` üreten çift-yansıma `g₁, g₂, g₃` (`g₂ g₁ g₃ = A_z`, `g₁ = Σ₅`, `A_z²¹ g₂ = Σ₇`),
-     `(2, 2)` imzalı `H_par` ve **`det(H_par) = 6 = Nm(√(-6))`** (**%100 bölünmüş**!).
-   - `d6_fayMsum_posDef_and_codim1_rank_three`: `M_sum` Cholesky pozitif tanımlılığı
-     (`d = [14, 33/7] > 0`) ve `4×3` Fay Jacobian'ının sol-tersiyle **`finrank = 3 / 3`** (kodim-1).
-   - `d6_etale_c24_zero_auxiliary_z24_exact_identity`: `ℤ[ζ₂₄]` içinde `s₆² = -6`, tüm `24/24`
-     `C₂₄` elemanı için `Tr(A_z^k) = ∑_{h ∈ {1,5,7,11}} ζ₂₄^{hk}` ve `C₂₄` dışındaki tüm `72/72`
-     elemanda `Tr(A_z^k Σ_h) = 0` (`Ind_{C₂₄}^G(ψ₁) = V₄`, sıfır yardımcı çarpan, saf `ℙ² → A₄`).
-   - `weilFourfold_phase65_d11_and_d6_positive_master_synthesis`: İki pozitif kapanışın ana sentezi.
+2. **Section 2 — `K = ℚ(√(-6))` Codim-1 Split Weil 4-Folds (`C₂₄ ⋊ C₂²`, Pure `ℙ² → A₄`)**:
+   - `d6_c24_semidirect_rep_generators_and_split_parabolicH`: pure `ℤ[√(-6)]` `4×4` matrices
+     with denominator `1` (`A_z²⁴ = I, A_z¹² = -I, Σ_h A_z Σ_h = A_z^h`), positive definite tridiagonal
+     `H_{V₄}`, `3` generating bireflections `g₁, g₂, g₃` (`g₂ g₁ g₃ = A_z`, `g₁ = Σ₅`, `A_z²¹ g₂ = Σ₇`),
+     `H_par` of signature `(2, 2)`, and **`det(H_par) = 6 = Nm(√(-6))`** (**100% split**!).
+   - `d6_fayMsum_posDef_and_codim1_rank_three`: Cholesky positive definiteness of `M_sum`
+     (`d = [14, 33/7] > 0`) and **`finrank = 3 / 3`** via the left inverse of the `4×3` Fay Jacobian (codim-1).
+   - `d6_etale_c24_zero_auxiliary_z24_exact_identity`: `s₆² = -6` in `ℤ[ζ₂₄]`, for all `24/24`
+     `C₂₄` elements `Tr(A_z^k) = ∑_{h ∈ {1,5,7,11}} ζ₂₄^{hk}` and on all `72/72` elements outside `C₂₄`,
+     `Tr(A_z^k Σ_h) = 0` (`Ind_{C₂₄}^G(ψ₁) = V₄`, zero auxiliary factors, pure `ℙ² → A₄`).
+   - `weilFourfold_phase65_d11_and_d6_positive_master_synthesis`: master synthesis of the two positive closures.
 -/
 
 @[expose] public section
@@ -50,11 +50,11 @@ open HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 0: Evrensel `ℤ[√(-D)]` Matris Köprüsü, Sol-Ters Rank & `ℤ[ζ₁₁]` Yardımcıları ===
+-- === SECTION 0: Universal `ℤ[√(-D)]` Matrix Bridge, Left-Inverse Rank & `ℤ[ζ₁₁]` Helpers ===
 
 section Phase65UniversalHelpers
 
-/-- `ℤ[√(-D)]` üzerinde matris çarpımı (`D : ℕ`). -/
+/-- Matrix multiplication over `ℤ[√(-D)]` (`D : ℕ`). -/
 def qMatMul (D : ℕ) {m k n : ℕ}
     (A : Matrix (Fin m) (Fin k) (ℤ × ℤ))
     (B : Matrix (Fin k) (Fin n) (ℤ × ℤ)) : Matrix (Fin m) (Fin n) (ℤ × ℤ) :=
@@ -64,21 +64,21 @@ def qMatMul (D : ℕ) {m k n : ℕ}
 def qMatTrace {n : ℕ} (A : Matrix (Fin n) (Fin n) (ℤ × ℤ)) : ℤ × ℤ :=
   qSum Finset.univ fun i : Fin n ↦ A i i
 
-/-- `ℤ[√(-D)]` üzerinde eşlenik devrik matris. -/
+/-- Conjugate transpose matrix over `ℤ[√(-D)]`. -/
 def qMatConjTranspose {m n : ℕ}
     (A : Matrix (Fin m) (Fin n) (ℤ × ℤ)) : Matrix (Fin n) (Fin m) (ℤ × ℤ) :=
   Matrix.of fun i j ↦ qConj (A j i)
 
-/-- `ℤ[√(-D)]` matrisini tamsayı skalerle çarpma. -/
+/-- Scalar multiplication of a `ℤ[√(-D)]` matrix by an integer. -/
 def qMatScale (c : ℤ) {m n : ℕ}
     (A : Matrix (Fin m) (Fin n) (ℤ × ℤ)) : Matrix (Fin m) (Fin n) (ℤ × ℤ) :=
   Matrix.of fun i j ↦ qScale c (A i j)
 
-/-- `ℤ[√(-D)]` üzerinde köşegen tamsayı matrisi. -/
+/-- Diagonal integer matrix over `ℤ[√(-D)]`. -/
 def qMatDiag {n : ℕ} (d : Fin n → ℤ) : Matrix (Fin n) (Fin n) (ℤ × ℤ) :=
   Matrix.of fun i j ↦ if i = j then (d i, 0) else (0, 0)
 
-/-- `ℤ[√(-D)]` üzerinde birim matris. -/
+/-- Identity matrix over `ℤ[√(-D)]`. -/
 def qMatOne (n : ℕ) : Matrix (Fin n) (Fin n) (ℤ × ℤ) :=
   qMatDiag (fun _ : Fin n ↦ (1 : ℤ))
 
@@ -168,9 +168,9 @@ lemma qMatToC_submatrix (D : ℕ) {m n : ℕ}
   ext i j
   rfl
 
-/-- **Evrensel Sol-Ters Tam-Sütun-Rank Lemması (`finrank_range_eq_of_mul_left_inv`)**:
-Her `m × n` kompleks matris `M`, `n × m` matris `L` ve `c ≠ 0` için `L * M = c • 1` ise
-`M.mulVecLin` birebirdir ve **`Module.finrank ℂ (LinearMap.range M.mulVecLin) = n`**! -/
+/-- **Universal Left-Inverse Full-Column-Rank Lemma (`finrank_range_eq_of_mul_left_inv`)**:
+For any `m × n` complex matrix `M`, `n × m` matrix `L`, and `c ≠ 0`, if `L * M = c • 1`, then
+`M.mulVecLin` is injective and **`Module.finrank ℂ (LinearMap.range M.mulVecLin) = n`**! -/
 lemma finrank_range_eq_of_mul_left_inv {m n : ℕ}
     (M : Matrix (Fin m) (Fin n) ℂ) (L : Matrix (Fin n) (Fin m) ℂ) (c : ℂ) (hc : c ≠ 0)
     (hmul : L * M = c • (1 : Matrix (Fin n) (Fin n) ℂ)) :
@@ -187,31 +187,31 @@ lemma finrank_range_eq_of_mul_left_inv {m n : ℕ}
     rw [LinearMap.finrank_range_of_inj hinj, Module.finrank_pi, Fintype.card_fin]
   exact ⟨hinj, hrank⟩
 
-/-- `ℤ[ζ₁₁]` (`Φ₁₁(x) = 1 + x + ... + x¹⁰`) halkasında kesin çarpım. -/
+/-- Exact multiplication in the ring `ℤ[ζ₁₁]` (`Φ₁₁(x) = 1 + x + ... + x¹⁰`). -/
 def z11Mul (u v : Fin 10 → ℤ) : Fin 10 → ℤ :=
   let raw : ℕ → ℤ := fun d ↦
     ∑ i : Fin 10, ∑ j : Fin 10, if i.val + j.val = d then u i * v j else 0
   let red : ℕ → ℤ := fun r ↦ raw r + raw (r + 11)
   fun k ↦ red k.val - red 10
 
-/-- `ℤ[ζ₁₁]` Gauss toplamı `1 + 2(ζ + ζ³ + ζ⁴ + ζ⁵ + ζ⁹)` (`= √(-11)`). -/
+/-- `ℤ[ζ₁₁]` Gauss sum `1 + 2(ζ + ζ³ + ζ⁴ + ζ⁵ + ζ⁹)` (`= √(-11)`). -/
 def z11Gauss : Fin 10 → ℤ := ![1, 2, 0, 2, 2, 2, 0, 0, 0, 2]
 
-/-- `ℤ[ζ₂₄]` içinde `√(-6) = ζ₂₄ + ζ₂₄⁵ + ζ₂₄⁷ + ζ₂₄¹¹`. -/
+/-- `√(-6) = ζ₂₄ + ζ₂₄⁵ + ζ₂₄⁷ + ζ₂₄¹¹` in `ℤ[ζ₂₄]`. -/
 def z24SqrtM6 : Fin 8 → ℤ := ![0, 1, 0, -1, 0, 1, 0, 2]
 
-/-- `ℤ[ζ₂₄]` birim elemanı `1`. -/
+/-- Unit element `1` of `ℤ[ζ₂₄]`. -/
 def z24One : Fin 8 → ℤ := ![1, 0, 0, 0, 0, 0, 0, 0]
 
 /-- `ℤ[ζ₂₄]` üreteci `ζ₂₄`. -/
 def z24Gen : Fin 8 → ℤ := ![0, 1, 0, 0, 0, 0, 0, 0]
 
-/-- `ℤ[ζ₂₄]` içinde `ζ₂₄^k` kuvveti. -/
+/-- Power `ζ₂₄^k` in `ℤ[ζ₂₄]`. -/
 def z24Pow : ℕ → (Fin 8 → ℤ)
   | 0 => z24One
   | k + 1 => z24Mul (z24Pow k) z24Gen
 
-/-- `ζ₂₄^k` (`k : Fin 24`) için `O(1)` kesin tablo (`ζ₂₄⁸ = ζ₂₄⁴ - 1`, `ζ₂₄¹² = -1`). -/
+/-- `O(1)` exact table for `ζ₂₄^k` (`k : Fin 24`) (`ζ₂₄⁸ = ζ₂₄⁴ - 1`, `ζ₂₄¹² = -1`). -/
 def z24PowTable (k : Fin 24) : Fin 8 → ℤ :=
   let r := k.val % 12
   let sgn : ℤ := if k.val < 12 then 1 else -1
@@ -233,7 +233,7 @@ lemma z24Pow_eq_table (k : Fin 24) : z24Pow k.val = z24PowTable k := by
 
 end Phase65UniversalHelpers
 
--- === BÖLÜM 1: `K = ℚ(√(-11))` — `PSL₂(11)` (`d = 5`, 7 Çift-Yansıma, Açık `4/4` & Étale `C₁₁`) ===
+-- === SECTION 1: `K = ℚ(√(-11))` — `PSL₂(11)` (`d = 5`, 7 Bireflections, Open `4/4` & Étale `C₁₁`) ===
 
 section PSL211D11OpenClosure
 
@@ -253,7 +253,7 @@ def pslTInt : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (2, 0), (0, 0), (2, 0);
   (0, 0), (0, 0), (0, 0), (2, 0), (-1, 1)]
 
-/-- `2 · H_{V₅}` (`PSL₂(11)` değişmez pozitif-tanımlı Hermit formu). -/
+/-- `2 · H_{V₅}` (`PSL₂(11)` invariant positive-definite Hermitian form). -/
 def pslHInt : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (10, 0), (-1, 1), (-1, -1), (-1, 1), (-1, 1);
   (-1, -1), (10, 0), (-1, 1), (-1, -1), (-1, 1);
@@ -261,7 +261,7 @@ def pslHInt : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (-1, -1), (-1, 1), (-1, -1), (10, 0), (-1, 1);
   (-1, -1), (-1, -1), (-1, 1), (-1, -1), (10, 0)]
 
-/-- `440 · U_H` (`H_{V₅}` Cholesky üst-üçgensel çarpanı). -/
+/-- `440 · U_H` (`H_{V₅}` Cholesky upper-triangular factor). -/
 def pslHUInt : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (440, 0), (-44, 44), (-44, -44), (-44, 44), (-44, 44);
   (0, 0), (440, 0), (0, 40), (-110, -50), (-110, 50);
@@ -269,7 +269,7 @@ def pslHUInt : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (0, 0), (440, 0), (0, 120);
   (0, 0), (0, 0), (0, 0), (0, 0), (440, 0)]
 
-/-- `22 · g₁` (`(3, 4, 3, 8) ∈ PSL₂(11)`, çift-yansıma). -/
+/-- `22 · g₁` (`(3, 4, 3, 8) ∈ PSL₂(11)`, bireflection). -/
 def pslG1Int : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (-11, 3), (0, 0), (-11, -1), (44, 0), (-22, 14);
   (-22, -4), (22, 0), (11, 1), (0, 10), (-44, -6);
@@ -277,7 +277,7 @@ def pslG1Int : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (-11, 1), (0, 0), (11, -5), (44, 8), (-44, 6);
   (-11, -5), (0, 0), (22, 2), (-22, 12), (-22, -14)]
 
-/-- `22 · g₂` (`(5, 3, 6, 6) ∈ PSL₂(11)`, çift-yansıma). -/
+/-- `22 · g₂` (`(5, 3, 6, 6) ∈ PSL₂(11)`, bireflection). -/
 def pslG2Int : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (66, 0), (-11, 5), (11, -7), (0, 8), (0, 6);
   (0, 18), (-11, -3), (33, 3), (-33, 3), (-33, -3);
@@ -285,10 +285,10 @@ def pslG2Int : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (44, 10), (-22, -2), (33, -3), (-11, 7), (0, 6);
   (-33, 15), (-11, -1), (11, 7), (-11, -5), (-22, -4)]
 
-/-- `22 · g₃` (`= 22 · S`, çift-yansıma). -/
+/-- `22 · g₃` (`= 22 · S`, bireflection). -/
 def pslG3Int : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := pslSInt
 
-/-- `22 · g₄` (`(4, 7, 7, 7) ∈ PSL₂(11)`, çift-yansıma). -/
+/-- `22 · g₄` (`(4, 7, 7, 7) ∈ PSL₂(11)`, bireflection). -/
 def pslG4Int : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (-11, -7), (-11, -5), (0, 6), (11, -7), (66, 0);
   (22, -10), (22, 0), (-33, -3), (33, 3), (0, 18);
@@ -296,7 +296,7 @@ def pslG4Int : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (-11, -9), (11, -7), (0, 6), (33, -3), (44, 10);
   (44, -2), (22, 4), (-22, -4), (11, 7), (-33, 15)]
 
-/-- `22 · g₅` (`= 22 · g₃ g₄`, çift-yansıma). -/
+/-- `22 · g₅` (`= 22 · g₃ g₄`, bireflection). -/
 def pslG5Int : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (-11, -7), (0, 0), (-22, 14), (-22, 2), (33, -3);
   (22, -10), (22, 0), (-44, -6), (0, -6), (11, 11);
@@ -304,52 +304,52 @@ def pslG5Int : Matrix (Fin 5) (Fin 5) (ℤ × ℤ) := !![
   (-11, -9), (0, 0), (-44, 6), (-22, -2), (22, -2);
   (44, -2), (0, 0), (-22, -14), (0, 0), (-11, 9)]
 
-/-- `10 · H_par` (`PSL₂(11)` 7-çift-yansımalı parabolik Hermit formu, `(2, 2)`). -/
+/-- `10 · H_par` (`PSL₂(11)` 7-bireflection parabolic Hermitian form, `(2, 2)`). -/
 def pslHparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (-242, 88), (-484, -88);
   (0, 0), (0, 0), (242, 22), (-121, 143);
   (-242, -88), (242, -22), (0, 0), (363, -33);
   (-484, 88), (-121, -143), (363, 33), (242, 0)]
 
-/-- `990 · P_par` (`PSL₂(11)` köşegenleştirme geçiş matrisi). -/
+/-- `990 · P_par` (`PSL₂(11)` diagonalization transition matrix). -/
 def pslPparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (0, 0), (990, 0);
   (0, 0), (990, 0), (0, 0), (495, -585);
   (0, 0), (638, 176), (990, 0), (-22, -154);
   (990, 0), (825, -300), (495, -90), (-165, -75)]
 
-/-- `45 · L_par` (`PLU` alt-üçgensel çarpanı). -/
+/-- `45 · L_par` (`PLU` lower-triangular factor). -/
 def pslLparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (45, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (45, 0), (0, 0), (0, 0);
   (0, 0), (29, 8), (45, 0), (0, 0);
   (0, 0), (0, 0), (0, 0), (45, 0)]
 
-/-- `66 · U_par` (`PLU` üst-üçgensel çarpanı). -/
+/-- `66 · U_par` (`PLU` upper-triangular factor). -/
 def pslUparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (66, 0), (55, -20), (33, -6), (-11, -5);
   (0, 0), (66, 0), (0, 0), (33, -39);
   (0, 0), (0, 0), (66, 0), (-99, 9);
   (0, 0), (0, 0), (0, 0), (66, 0)]
 
-/-- `225 · M_sum` (`PSL₂(11)` 2-düğümlü Fay monodromi toplamı). -/
+/-- `225 · M_sum` (`PSL₂(11)` 2-node Fay monodromy sum). -/
 def pslMsumInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (4466, 0), (429, -1133);
   (429, 1133), (3520, 0)]
 
-/-- `406 · U_Msum` (`M_sum` Cholesky üst-üçgensel çarpanı). -/
+/-- `406 · U_Msum` (`M_sum` Cholesky upper-triangular factor). -/
 def pslMsumUInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (406, 0), (39, -103);
   (0, 0), (406, 0)]
 
-/-- Sütun-ölçekli `4×4` Fay Jacobian matrisi `J₄` (`PSL₂(11)`, `w₁ = 2, w₂ = 3`). -/
+/-- Column-scaled `4×4` Fay Jacobian matrix `J₄` (`PSL₂(11)`, `w₁ = 2, w₂ = 3`). -/
 def pslJ4RawInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (2486, 0), (660, 0), (52822, -4620), (-585816, 6160);
   (363, -605), (22, -176), (-1177, -23111), (-58729, 163713);
   (363, 605), (22, 176), (14993, 32351), (-80289, -176033);
   (1804, 0), (572, 0), (142230, 0), (-601150, 0)]
 
-/-- `pslJ4RawInt` için tam sağ-ters (`prod = 137723632200 · I₄`). -/
+/-- Exact right inverse for `pslJ4RawInt` (`prod = 137723632200 · I₄`). -/
 def pslJ4InvInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (1758580767, -8538915), (-15410979, -556677345),
     (122468471, 544996405), (1695492673, -32122585);
@@ -360,7 +360,7 @@ def pslJ4InvInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (11725701, 28875), (-883365, -3701391),
     (-1349615, 3740891), (11745491, 108625)]
 
-/-- `ℂ` üzerinde normalize `PSL₂(11)` üreteçleri, Hermit formlar ve `J₄`. -/
+/-- Normalized `PSL₂(11)` generators, Hermitian forms, and `J₄` over `ℂ`. -/
 noncomputable def pslSC : Matrix (Fin 5) (Fin 5) ℂ := (22 : ℂ)⁻¹ • qMatToC 11 pslSInt
 noncomputable def pslTC : Matrix (Fin 5) (Fin 5) ℂ := (2 : ℂ)⁻¹ • qMatToC 11 pslTInt
 noncomputable def pslHC : Matrix (Fin 5) (Fin 5) ℂ := (2 : ℂ)⁻¹ • qMatToC 11 pslHInt
@@ -374,11 +374,11 @@ noncomputable def pslMsumC : Matrix (Fin 2) (Fin 2) ℂ := (225 : ℂ)⁻¹ • 
 noncomputable def pslJ4RawC : Matrix (Fin 4) (Fin 4) ℂ := qMatToC 11 pslJ4RawInt
 noncomputable def pslJ4InvC : Matrix (Fin 4) (Fin 4) ℂ := qMatToC 11 pslJ4InvInt
 
-/-- **TEOREM 1A (`psl211_rep_generators_unitary_and_split_parabolicH`)**:
-`K = ℚ(√(-11))` üzerinde `PSL₂(11)`'in `5×5` kesin gösterimi (`S² = I`, `(ST)³ = I`, `T¹¹ = I`),
-pozitif tanımlı değişmez `H_{V₅}`, tüm `5` üreten çift-yansıma (`gᵢ² = I`, `tr = 1`, `H`-üniter,
-`g₃ g₄ = g₅`, `g₃ = S`, `g₁ g₂ g₄ g₁ g₄ = T`), ve `(2, 2)` imzalı parabolik Hermit formunun
-**bölünmüş** determinantı `det(H_par) = 5314683 / 25 = 121 · (121/5)² · Nm((1 + √(-11))/2)`! -/
+/-- **THEOREM 1A (`psl211_rep_generators_unitary_and_split_parabolicH`)**:
+Exact `5×5` representation of `PSL₂(11)` over `K = ℚ(√(-11))` (`S² = I`, `(ST)³ = I`, `T¹¹ = I`),
+positive-definite invariant `H_{V₅}`, all `5` generating bi-reflections (`gᵢ² = I`, `tr = 1`, `H`-unitary,
+`g₃ g₄ = g₅`, `g₃ = S`, `g₁ g₂ g₄ g₁ g₄ = T`), and the **split** determinant of the signature-`(2, 2)`
+parabolic Hermitian form `det(H_par) = 5314683 / 25 = 121 · (121/5)² · Nm((1 + √(-11))/2)`! -/
 theorem psl211_rep_generators_unitary_and_split_parabolicH :
     pslSC * pslSC = 1 ∧
     (pslSC * pslTC) ^ 3 = 1 ∧
@@ -557,10 +557,10 @@ theorem psl211_rep_generators_unitary_and_split_parabolicH :
     ⟨hTr1, hTr2, hTr3, hTr4, hTr5⟩,
     hG34C, hWordTC, hDetPar, hSplit⟩
 
-/-- **TEOREM 1B (`psl211_fayMsum_posDef_and_open_rank_four`)**:
-`PSL₂(11)` 7-çift-yansımalı 2-düğümlü dejenerasyonunda `M_sum = M₁ + M₂` kesin pozitif tanımlıdır
-(`d = [4466/225, 286/203] > 0`), `J₄`'ün ilk iki sütunundan doğrudan üretilir ve `4×4` Fay
-Jacobian'ı **`Module.finrank ℂ (LinearMap.range pslJ4RawC.mulVecLin) = 4`** (açık baskınlık)! -/
+/-- **THEOREM 1B (`psl211_fayMsum_posDef_and_open_rank_four`)**:
+In the `PSL₂(11)` 7-bi-reflection 2-nodal degeneration, `M_sum = M₁ + M₂` is strictly positive-definite
+(`d = [4466/225, 286/203] > 0`), is generated directly from the first two columns of `J₄`, and the `4×4` Fay
+Jacobian has **`Module.finrank ℂ (LinearMap.range pslJ4RawC.mulVecLin) = 4`** (open dominance)! -/
 theorem psl211_fayMsum_posDef_and_open_rank_four :
     (∀ i j : Fin 2, pslMsumInt i j =
       qAdd (pslJ4RawInt ⟨2 * i.val + j.val, by omega⟩ 0)
@@ -602,10 +602,10 @@ theorem psl211_fayMsum_posDef_and_open_rank_four :
     (137723632200 : ℂ) (by norm_num) hJ4C
   exact ⟨hLink, hMpos, hJ4C, hRank.1, hRank.2⟩
 
-/-- `PSL₂(11)` eşlenik sınıf büyüklükleri (`∑ = 660`). -/
+/-- `PSL₂(11)` conjugacy class sizes (`∑ = 660`). -/
 def pslClassSizes : Fin 8 → ℤ := ![1, 55, 110, 132, 132, 110, 60, 60]
 
-/-- `PSL₂(11)` kare alma sınıf haritası (`g ↦ g²`). -/
+/-- `PSL₂(11)` squaring class map (`g ↦ g²`). -/
 def pslSqClass : Fin 8 → Fin 8 := ![0, 0, 2, 4, 3, 2, 7, 6]
 
 /-- `2 · χ` (`PSL₂(11)` tam `8×8` karakter tablosu; `(a, b, c) ↔ a + b√(-11) + c√5`). -/
@@ -619,24 +619,24 @@ def pslChar2x : Fin 8 → Fin 8 → ℤ × ℤ × ℤ
   | 6 => ![(24,0,0), (0,0,0), (0,0,0), (-1,0,1), (-1,0,-1), (0,0,0), (2,0,0), (2,0,0)]
   | 7 => ![(24,0,0), (0,0,0), (0,0,0), (-1,0,-1), (-1,0,1), (0,0,0), (2,0,0), (2,0,0)]
 
-/-- `2 · Ind_{C₁₁}^{PSL₂(11)}(ψ₁)` tüm `8` eşlenik sınıfında. -/
+/-- `2 · Ind_{C₁₁}^{PSL₂(11)}(ψ₁)` on all `8` conjugacy classes. -/
 def pslIndC11_2x : Fin 8 → ℤ × ℤ × ℤ :=
   ![(120,0,0), (0,0,0), (0,0,0), (0,0,0), (0,0,0), (0,0,0), (-1,-1,0), (-1,1,0)]
 
-/-- `ℤ[√(-11), √5]` içinde ayrık çift-kuadratik iç-çarpım bileşeni (`b₁·c₂ = c₁·b₂ = 0`). -/
+/-- Disjoint biquadratic inner-product component in `ℤ[√(-11), √5]` (`b₁·c₂ = c₁·b₂ = 0`). -/
 def biquadInner (x y : ℤ × ℤ × ℤ) : ℤ × ℤ × ℤ :=
   (x.1 * y.1 + 11 * x.2.1 * y.2.1 + 5 * x.2.2 * y.2.2,
    -x.1 * y.2.1 + x.2.1 * y.1,
    x.1 * y.2.2 + x.2.2 * y.1)
 
-/-- **TEOREM 1C (`psl211_etale_c11_character_table_fs_and_gauss_sum`)**:
-`PSL₂(11)` için 1-terimli étale `C₁₁` Schoen sertifikası:
-1. `ℤ[ζ₁₁]` içinde kesin Gauss toplamı `g₁₁² = -11`,
-2. Tam `8×8` karakter dikliği (`∑ |C_k| = 660`, `⟨χᵢ, χⱼ⟩ = δᵢⱼ`),
-3. Tüm `5` yardımcı indirgenemez (`10a, 10b, 11, 12a, 12b`) için kesin Frobenius–Schur
-   göstergesi **`FS = +1`** (ve `5a, 5b` için `FS = 0`),
-4. Tüm `8/8` eşlenik sınıfında kesin `Ind_{C₁₁}^{PSL₂(11)}(ψ₁) = 5a ⊕ 10a ⊕ 10b ⊕ 11 ⊕ 12a ⊕ 12b`,
-5. `2 ≢ 0 (mod 11)` ve `((1 + √(-11))/2)⁴ = (7 - 5√(-11))/2 ∉ ℚ`! -/
+/-- **THEOREM 1C (`psl211_etale_c11_character_table_fs_and_gauss_sum`)**:
+1-term étale `C₁₁` Schoen certificate for `PSL₂(11)`:
+1. Exact Gauss sum `g₁₁² = -11` in `ℤ[ζ₁₁]`,
+2. Full `8×8` character orthogonality (`∑ |C_k| = 660`, `⟨χᵢ, χⱼ⟩ = δᵢⱼ`),
+3. Exact Frobenius–Schur indicator **`FS = +1`** for all `5` auxiliary irreducibles (`10a, 10b, 11, 12a, 12b`)
+   (and `FS = 0` for `5a, 5b`),
+4. Exact `Ind_{C₁₁}^{PSL₂(11)}(ψ₁) = 5a ⊕ 10a ⊕ 10b ⊕ 11 ⊕ 12a ⊕ 12b` on all `8/8` conjugacy classes,
+5. `2 ≢ 0 (mod 11)` and `((1 + √(-11))/2)⁴ = (7 - 5√(-11))/2 ∉ ℚ`! -/
 theorem psl211_etale_c11_character_table_fs_and_gauss_sum :
     z11Mul z11Gauss z11Gauss = ![-11, 0, 0, 0, 0, 0, 0, 0, 0, 0] ∧
     (∑ k : Fin 8, pslClassSizes k) = 660 ∧
@@ -682,25 +682,25 @@ theorem psl211_etale_c11_character_table_fs_and_gauss_sum :
 
 end PSL211D11OpenClosure
 
--- === BÖLÜM 2: `K = ℚ(√(-6))` — `C₂₄ ⋊ C₂²` (`d = 4`, Kodim-1 `3/3`, Saf `ℙ² → A₄`) ===
+-- === SECTION 2: `K = ℚ(√(-6))` — `C₂₄ ⋊ C₂²` (`d = 4`, Codim-1 `3/3`, Pure `ℙ² → A₄`) ===
 
 section D6C24SemidirectCodim1Closure
 
-/-- `A_z` (`ζ₂₄` çarpma eşlik matrisi, mertebe `24`, payda `1` `ℤ[√(-6)]`). -/
+/-- `A_z` (companion matrix for multiplication by `ζ₂₄`, order `24`, denominator `1` in `ℤ[√(-6)]`). -/
 def d6AzInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (0, 0), (-1, 0);
   (1, 0), (0, 0), (0, 0), (0, -1);
   (0, 0), (1, 0), (0, 0), (3, 0);
   (0, 0), (0, 0), (1, 0), (0, 1)]
 
-/-- `Σ₅` (`Gal(ℚ(ζ₂₄)/ℚ(√(-6)))` evrikliği, payda `1`). -/
+/-- `Σ₅` (`Gal(ℚ(ζ₂₄)/ℚ(√(-6)))` involution, denominator `1`). -/
 def d6Sig5Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (1, 0), (0, -1), (3, 0), (0, 0);
   (0, 0), (5, 0), (0, 2), (0, 0);
   (0, 0), (0, 2), (-5, 0), (0, 0);
   (0, 0), (-3, 0), (0, -1), (-1, 0)]
 
-/-- `Σ₇` (`Gal(ℚ(ζ₂₄)/ℚ(√(-6)))` evrikliği, payda `1`). -/
+/-- `Σ₇` (`Gal(ℚ(ζ₂₄)/ℚ(√(-6)))` involution, denominator `1`). -/
 def d6Sig7Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (1, 0), (0, 1), (0, 0), (0, 1);
   (0, 0), (-3, 0), (0, 0), (-4, 0);
@@ -714,59 +714,59 @@ def d6Sig11Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, -1), (5, 0), (0, 2);
   (0, 0), (1, 0), (0, 1), (-3, 0)]
 
-/-- `H_{V₄}` (üç-köşegen Toeplitz pozitif tanımlı değişmez Hermit formu, payda `1`). -/
+/-- `H_{V₄}` (tridiagonal Toeplitz positive-definite invariant Hermitian form, denominator `1`). -/
 def d6HInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (4, 0), (0, 1), (0, 0), (0, 0);
   (0, -1), (4, 0), (0, 1), (0, 0);
   (0, 0), (0, -1), (4, 0), (0, 1);
   (0, 0), (0, 0), (0, -1), (4, 0)]
 
-/-- `40 · U_H6` (`H_{V₄}` Cholesky üst-üçgensel çarpanı). -/
+/-- `40 · U_H6` (Cholesky upper-triangular factor of `H_{V₄}`). -/
 def d6HUInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (40, 0), (0, 10), (0, 0), (0, 0);
   (0, 0), (40, 0), (0, 16), (0, 0);
   (0, 0), (0, 0), (40, 0), (0, 25);
   (0, 0), (0, 0), (0, 0), (40, 0)]
 
-/-- `g₁ = (0, 5) = Σ₅` (1. üreten çift-yansıma). -/
+/-- `g₁ = (0, 5) = Σ₅` (1st generating bi-reflection). -/
 def d6G1Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := d6Sig5Int
 
-/-- `g₂ = (3, 7)` (2. üreten çift-yansıma, payda `1`). -/
+/-- `g₂ = (3, 7)` (2nd generating bi-reflection, denominator `1`). -/
 def d6G2Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (3, 0), (0, 1), (1, 0);
   (0, 0), (0, 2), (-5, 0), (0, 0);
   (0, 0), (-5, 0), (0, -2), (0, 0);
   (1, 0), (0, -1), (3, 0), (0, 0)]
 
-/-- `g₃ = (2, 11)` (3. üreten çift-yansıma, payda `1`). -/
+/-- `g₃ = (2, 11)` (3rd generating bi-reflection, denominator `1`). -/
 def d6G3Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (1, 0), (0, 1);
   (0, 0), (-1, 0), (0, 0), (-3, 0);
   (1, 0), (0, 0), (0, 0), (0, -1);
   (0, 0), (0, 0), (0, 0), (1, 0)]
 
-/-- `2 · H_par` (`D = 6` 6-çift-yansımalı parabolik Hermit formu, `(2, 2)`). -/
+/-- `2 · H_par` (`D = 6` 6-bi-reflection parabolic Hermitian form, `(2, 2)`). -/
 def d6HparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (-1, 2), (-7, -2);
   (0, 0), (0, 0), (6, 0), (-6, 4);
   (-1, -2), (6, 0), (-6, 0), (0, -4);
   (-7, 2), (-6, -4), (0, 4), (-18, 0)]
 
-/-- `12 · P_par` (`D = 6` köşegenleştirme geçiş matrisi). -/
+/-- `12 · P_par` (`D = 6` diagonalizing transition matrix). -/
 def d6PparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (12, 0), (0, 0);
   (0, 0), (12, 0), (12, 0), (0, 0);
   (0, 0), (12, 0), (12, 8), (12, 0);
   (12, 0), (2, -3), (-4, 1), (0, 1)]
 
-/-- `4 · L_par` (`D = 6` `PLU` alt-üçgensel çarpanı). -/
+/-- `4 · L_par` (`D = 6` `PLU` lower-triangular factor). -/
 def d6LparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (4, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (4, 0), (0, 0), (0, 0);
   (0, 0), (4, 0), (4, 0), (0, 0);
   (0, 0), (0, 0), (0, -1), (4, 0)]
 
-/-- `12 · U_par` (`D = 6` `PLU` üst-üçgensel çarpanı). -/
+/-- `12 · U_par` (`D = 6` `PLU` upper-triangular factor). -/
 def d6UparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (12, 0), (2, -3), (-4, 1), (0, 1);
   (0, 0), (12, 0), (12, 0), (0, 0);
@@ -778,7 +778,7 @@ def d6MsumInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (14, 0), (-2, -7);
   (-2, 7), (26, 0)]
 
-/-- `14 · U_Msum` (`D = 6` `M_sum` Cholesky üst-üçgensel çarpanı). -/
+/-- `14 · U_Msum` (`D = 6` Cholesky upper-triangular factor of `M_sum`). -/
 def d6MsumUInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (14, 0), (-2, -7);
   (0, 0), (14, 0)]
@@ -796,7 +796,7 @@ def d6J3LInvInt : Matrix (Fin 3) (Fin 4) (ℤ × ℤ) := !![
   (4, 0), (0, 0), (0, 0), (-2, 0);
   (-5, 1), (2, 0), (0, 0), (3, 0)]
 
-/-- `A_z^k` (`k : ℕ`) tamsayı `ℤ[√(-6)]` kuvveti. -/
+/-- Integer `ℤ[√(-6)]` power `A_z^k` (`k : ℕ`). -/
 def d6AzPowInt : ℕ → Matrix (Fin 4) (Fin 4) (ℤ × ℤ)
   | 0 => qMatOne 4
   | k + 1 => qMatMul 6 (d6AzPowInt k) d6AzInt
@@ -815,11 +815,11 @@ noncomputable def d6MsumC : Matrix (Fin 2) (Fin 2) ℂ := qMatToC 6 d6MsumInt
 noncomputable def d6J3RawC : Matrix (Fin 4) (Fin 3) ℂ := qMatToC 6 d6J3RawInt
 noncomputable def d6J3LInvC : Matrix (Fin 3) (Fin 4) ℂ := qMatToC 6 d6J3LInvInt
 
-/-- **TEOREM 2A (`d6_c24_semidirect_rep_generators_and_split_parabolicH`)**:
-`K = ℚ(√(-6))` üzerinde `G = C₂₄ ⋊ C₂²` (`|G| = 96`) payda-1 kesin `ℤ[√(-6)]` gösterimi
+/-- **THEOREM 2A (`d6_c24_semidirect_rep_generators_and_split_parabolicH`)**:
+Denominator-1 exact `ℤ[√(-6)]` representation of `G = C₂₄ ⋊ C₂²` (`|G| = 96`) over `K = ℚ(√(-6))`
 (`A_z¹² = -I`, `A_z²⁴ = I`, `Σ₅² = Σ₇² = Σ₁₁² = I`, `Σ₅ Σ₇ = Σ₁₁`, `Σ_h A_z Σ_h = A_z^h`),
-pozitif tanımlı üç-köşegen `H_{V₄}`, `3` üreten çift-yansıma (`gᵢ² = I`, `tr = 0`, `g₂ g₁ g₃ = A_z`,
-`g₁ = Σ₅`, `A_z²¹ g₂ = Σ₇`), ve `(2, 2)` imzalı `H_par` için **`det(H_par) = 6 = Nm(√(-6))`**! -/
+positive-definite tridiagonal `H_{V₄}`, `3` generating bi-reflections (`gᵢ² = I`, `tr = 0`, `g₂ g₁ g₃ = A_z`,
+`g₁ = Σ₅`, `A_z²¹ g₂ = Σ₇`), and **`det(H_par) = 6 = Nm(√(-6))`** for `H_par` of signature `(2, 2)`! -/
 theorem d6_c24_semidirect_rep_generators_and_split_parabolicH :
     d6AzC ^ 12 = -1 ∧
     d6AzC ^ 24 = 1 ∧
@@ -962,10 +962,10 @@ theorem d6_c24_semidirect_rep_generators_and_split_parabolicH :
   exact ⟨h12C, h24C, ⟨hS5C, hS7C, hS11C⟩, hS57C, hC5C, hC7C, ⟨hAHC, hS5HC, hS7HC⟩, hHpos,
     ⟨hS5C, hG2C, hG3C⟩, ⟨hTr1, hTr2, hTr3⟩, hW1C, hW2C, hDetPar, hSplit⟩
 
-/-- **TEOREM 2B (`d6_fayMsum_posDef_and_codim1_rank_three`)**:
-`K = ℚ(√(-6))` 3-düğümlü dejenerasyonunda `M_sum = M₁ + M₂ + M₃` kesin pozitif tanımlıdır
-(`d = [14, 33/7] > 0`), doğrudan `d6J3RawInt` sütun toplamıdır ve `4×3` Fay Jacobian'ı
-sol-tersiyle **`Module.finrank ℂ (LinearMap.range d6J3RawC.mulVecLin) = 3`** (kodim-1)! -/
+/-- **THEOREM 2B (`d6_fayMsum_posDef_and_codim1_rank_three`)**:
+In the `K = ℚ(√(-6))` 3-nodal degeneration, `M_sum = M₁ + M₂ + M₃` is strictly positive-definite
+(`d = [14, 33/7] > 0`), is directly the column sum of `d6J3RawInt`, and the `4×3` Fay Jacobian
+has **`Module.finrank ℂ (LinearMap.range d6J3RawC.mulVecLin) = 3`** (codim-1) via its left inverse! -/
 theorem d6_fayMsum_posDef_and_codim1_rank_three :
     (∀ i j : Fin 2, d6MsumInt i j =
       qSum Finset.univ fun c : Fin 3 ↦ d6J3RawInt ⟨2 * i.val + j.val, by omega⟩ c) ∧
@@ -1000,11 +1000,11 @@ theorem d6_fayMsum_posDef_and_codim1_rank_three :
   have hRank := finrank_range_eq_of_mul_left_inv d6J3RawC d6J3LInvC (4 : ℂ) (by norm_num) hL3C
   exact ⟨hLink, hMpos, hL3C, hRank.1, hRank.2⟩
 
-/-- `ℤ[√(-6)] → ℤ[ζ₂₄]` kanonik halka gömülmesi `(a, b) ↦ a · 1 + b · s₆`. -/
+/-- Canonical ring embedding `ℤ[√(-6)] → ℤ[ζ₂₄]`, `(a, b) ↦ a · 1 + b · s₆`. -/
 def q6ToZ24 (x : ℤ × ℤ) : Fin 8 → ℤ :=
   fun i ↦ x.1 * z24One i + x.2 * z24SqrtM6 i
 
-/-- `A_z^k` (`k : Fin 12`) kesin önceden hesaplı tablo (çekirdek derinliği `O(1)`). -/
+/-- Exact precomputed table for `A_z^k` (`k : Fin 12`) (kernel depth `O(1)`). -/
 def d6AzPowTable : Fin 12 → Matrix (Fin 4) (Fin 4) (ℤ × ℤ)
   | 0 => !![(1, 0), (0, 0), (0, 0), (0, 0); (0, 0), (1, 0), (0, 0), (0, 0);
             (0, 0), (0, 0), (1, 0), (0, 0); (0, 0), (0, 0), (0, 0), (1, 0)]
@@ -1043,7 +1043,7 @@ lemma d6AzPowInt_eq_table (k : Fin 12) : d6AzPowInt k.val = d6AzPowTable k := by
     rw [ih (by omega)]
     exact hnext ⟨n, by omega⟩
 
-/-- `A_z^k` (`k < 24`) için `O(1)` tablo indirgemesi. -/
+/-- `O(1)` table reduction for `A_z^k` (`k < 24`). -/
 def d6AzPowFast (k : Fin 24) : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   if h : k.val < 12 then d6AzPowTable ⟨k.val, h⟩
   else qMatScale (-1) (d6AzPowTable ⟨k.val - 12, by omega⟩)
@@ -1070,12 +1070,12 @@ lemma d6AzPowInt_eq_fast (k : Fin 24) : d6AzPowInt k.val = d6AzPowFast k := by
     rw [hstep (k.val - 12)]
     exact congrArg (qMatScale (-1)) (d6AzPowInt_eq_table ⟨k.val - 12, by omega⟩)
 
-/-- **TEOREM 2C (`d6_etale_c24_zero_auxiliary_z24_exact_identity`)**:
-`G = C₂₄ ⋊ C₂²` için **sıfır-yardımcılı** 1-terimli étale `C₂₄` Schoen sertifikası (`ℙ² → A₄`):
-1. `ℤ[ζ₂₄]` içinde `z24SqrtM6² = -6`,
-2. Tüm `k ∈ Fin 24` için `Tr(A_z^k) = ∑_{h ∈ {1, 5, 7, 11}} ζ₂₄^{h k}` (tüm `24/24` `C₂₄` elemanı),
-3. `C₂₄` dışındaki tüm `72/72` eleman `A_z^k · Σ_h` (`h ∈ {5, 7, 11}`) için `Tr(A_z^k · Σ_h) = 0`
-   (dolayısıyla **`Ind_{C₂₄}^G(ψ₁) = V₄`** — sıfır yardımcı indirgenemez!),
+/-- **THEOREM 2C (`d6_etale_c24_zero_auxiliary_z24_exact_identity`)**:
+**Zero-auxiliary** 1-term étale `C₂₄` Schoen certificate (`ℙ² → A₄`) for `G = C₂₄ ⋊ C₂²`:
+1. `z24SqrtM6² = -6` in `ℤ[ζ₂₄]`,
+2. `Tr(A_z^k) = ∑_{h ∈ {1, 5, 7, 11}} ζ₂₄^{h k}` for all `k ∈ Fin 24` (all `24/24` elements of `C₂₄`),
+3. `Tr(A_z^k · Σ_h) = 0` for all `72/72` elements `A_z^k · Σ_h` (`h ∈ {5, 7, 11}`) outside `C₂₄`
+   (hence **`Ind_{C₂₄}^G(ψ₁) = V₄`** — zero auxiliary irreducibles!),
 4. `(1 + √(-6))⁴ = 1 - 20√(-6) ∉ ℚ`! -/
 theorem d6_etale_c24_zero_auxiliary_z24_exact_identity :
     z24Mul z24SqrtM6 z24SqrtM6 = ![-6, 0, 0, 0, 0, 0, 0, 0] ∧
@@ -1129,10 +1129,10 @@ theorem d6_etale_c24_zero_auxiliary_z24_exact_identity :
     linear_combination (sqNegC 6 ^ 2 + 4 * sqNegC 6) * hsq
   exact ⟨hS6, hC24, hOut, hMod, hPow⟩
 
-/-- **FAZ 65–66 POZİTİF ANA SENTEZ TEOREMİ**
+/-- **PHASE 65–66 POSITIVE MASTER SYNTHESIS THEOREM**
 (`weilFourfold_phase65_d11_and_d6_positive_master_synthesis`):
-`{1, 2, 3, 7}` bariyerini `m = 2`'de kıran iki yeni sıfır-demet pozitif cisim kapanışını (`D = 11`
-`PSL₂(11)` açık `4/4` ve `D = 6` `C₂₄ ⋊ C₂²` kodim-1 `3/3` saf `ℙ² → A₄`) tek çatıda birleştirir. -/
+Unifies under one roof the two new zero-sheaf positive field closures breaking the `{1, 2, 3, 7}`
+barrier at `m = 2` (`D = 11` `PSL₂(11)` open `4/4` and `D = 6` `C₂₄ ⋊ C₂²` codim-1 `3/3` pure `ℙ² → A₄`). -/
 theorem weilFourfold_phase65_d11_and_d6_positive_master_synthesis :
     pslParabolicHC.det = (5314683 / 25 : ℂ) ∧
     Module.finrank ℂ (LinearMap.range pslJ4RawC.mulVecLin) = 4 ∧

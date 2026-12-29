@@ -8,41 +8,42 @@ module
 public import HodgeConjecture.DefectAlgebra.SylvesterMukaiCapacityAndReciprocalWall
 
 /-!
-# Faz 53B: Kuznetsov–K3 Emilim Köprüsü, `ρ ≤ 20` İmza Kapasite Duvarı, Çoklu-K3 SOD Sınırı
-# & Doğru-Demeti `exp(D)` Büküm İzometrisi NO-GO Teoremi
+# Phase 53B: Kuznetsov–K3 Absorption Bridge, `ρ ≤ 20` Signature Capacity Wall, Multi-K3 SOD Bound
+# & Line-Bundle `exp(D)` Twist Isometry NO-GO Theorem
 
-Bu bağımsız modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`,
-`0` özel `axiom`, `0 opaque`), Faz 51B–52B'nin Sylvester–Mukai çerçevesini Kuznetsov–K3 emilimi,
-`20`-boyutlu keskin K3 imza duvarı, çoklu-K3 yarı-dik ayrışım (SOD) kapasitesi ve türetilmiş
-otomorfizma / doğru-demeti `exp(D)` büküm değişmezliği teoremlerine yükseltir:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`,
+`0 opaque`), this standalone module elevates the Sylvester–Mukai framework of Phases 51B–52B to
+theorems on Kuznetsov–K3 absorption, the sharp `20`-dimensional K3 signature wall, multi-K3
+semiorthogonal decomposition (SOD) capacity, and derived automorphism / line-bundle `exp(D)` twist
+invariance:
 
-1. **Bölüm 1 — Pozitif Cebirsel Hedef Emilimi & Kuznetsov–K3 Resmi Clay Hodge Köprüsü**:
-   - `mukai_algebraic_target_absorption_kills_defect`: Cebirsel geri-çekmeli
-     (`Φ x ∈ alg₂ → x ∈ alg₁`) `Φ` ile `Φ(W) ≤ M₂.algChernSub` ise `W ≤ M₁.algChernSub`.
+1. **Section 1 — Positive Algebraic Target Absorption & Kuznetsov–K3 Official Clay Hodge Bridge**:
+   - `mukai_algebraic_target_absorption_kills_defect`: Under a linear map `Φ` with algebraic pullback
+     (`Φ x ∈ alg₂ → x ∈ alg₁`), if `Φ(W) ≤ M₂.algChernSub` then `W ≤ M₁.algChernSub`.
    - `mukai_surface_full_algebraic_absorption` & `mukai_semiorthogonal_absorption_kills_defect`:
-     `M₂.algChernSub = M₂.hdgSub` olan yüzey/K3 hedefine (veya sonlu SOD ailesine) emilim tüm
-     kusuru sıfırlar.
-   - `geometricMukai_kuznetsov_surface_absorption_clayHodge`: Resmi Clay Mukai cebirinde
-     pürüzsüz projektif yüzey (`d_S = 2`, Lefschetz `(1,1)` ile sıfır-kusurlu!) emilimi
-     doğrudan **`SatisfiesClayHodgeConjecture d toSpecX`** verir!
-2. **Bölüm 2 — Keskin Kuznetsov–K3 `20`-Boyutlu İmza Duvarı & Çoklu-K3 SOD Sınırı**:
-   - `kuznetsov_k3_twenty_dimensional_wall`: K3 Picard sınırı `ρ(S) ≤ 20` altında tek bir K3
-     yüzeyine Mukai-izometrik emilen her kesin-pozitif `W` için **`dim_ℚ W ≤ 20`**; dolayısıyla
-     `21 ≤ dim_ℚ W` olan hiçbir 4-katlı tek bir K3 bileşeniyle emilemez!
-   - `multi_kuznetsov_k3_sod_capacity_bound`: `s.card` adet yüzey/K3 bileşenli SOD ailesi en fazla
-     `∑_{i ∈ s} ρ(S_i) ≤ 20 * s.card` boyutlu kesin-pozitif hayalet emebilir!
-   - `geometric_kuznetsov_k3_twenty_dim_nogo_wall`: Resmi Clay `geometricMukaiChernDefectAlgebra`
-     üzerinde `21 ≤ dim_ℚ W` tek-K3 emilim NO-GO duvarı.
-3. **Bölüm 3 — Türetilmiş Otomorfizma Değişmezliği & Doğru-Demeti `exp(D)` Büküm İzometrisi**:
-   - `mukai_alg_autoequiv_preserves_defect_finrank`: `hdgSub` ve `algChernSub`'ı koruyan her
-     doğrusal eşyapı `Φ : M ≃ₗ[ℚ] M` bölüm kusur boyutunu `dim_ℚ(hdg / alg)` kesin korur ve
-     hiçbir hayaleti cebirsel altuzaya taşıyamaz.
-   - `mukaiCupPow` & `mukaiChernExp`: Derece-1 `D` için otomatik nilpotentlik (`k > d ⇒ D^k = 0`)
-     ve **`mukaiChernExp_mul_neg_eq_unit`**: `exp(D)^∨ = exp(-D)` ile `exp(-D) ⌣ exp(D) = 1`!
-   - `mukai_line_bundle_twist_isometry_and_prim_id`: Doğru-demeti bükümü `T_D(x) = exp(D) ⌣ x`
-     tersinir bir **Mukai izometrisidir**, `algChernSub`-kararlıdır ve `D ⌣ x = 0` olan her ilkel
-     sınıf üzerinde **`T_D(x) = x`** özdeşliğidir (ilkel hayaletleri asla kıpırdatamaz!).
-   - `kuznetsov_k3_capacity_and_twist_master_synthesis`: Faz 53B ana sentezi.
+     Absorption into a surface/K3 target with `M₂.algChernSub = M₂.hdgSub` (or into a finite SOD
+     family) annihilates the entire defect.
+   - `geometricMukai_kuznetsov_surface_absorption_clayHodge`: In the official Clay Mukai algebra,
+     absorption by a smooth projective surface (`d_S = 2`, zero-defect via Lefschetz `(1,1)`!)
+     directly yields **`SatisfiesClayHodgeConjecture d toSpecX`**!
+2. **Section 2 — Sharp Kuznetsov–K3 `20`-Dimensional Signature Wall & Multi-K3 SOD Bound**:
+   - `kuznetsov_k3_twenty_dimensional_wall`: Under the K3 Picard bound `ρ(S) ≤ 20`, every
+     positive-definite `W` Mukai-isometrically absorbed into a single K3 surface satisfies
+     **`dim_ℚ W ≤ 20`**; hence no 4-fold with `21 ≤ dim_ℚ W` can be absorbed by a single K3 component!
+   - `multi_kuznetsov_k3_sod_capacity_bound`: An SOD family with `s.card` surface/K3 components can
+     absorb a positive-definite phantom of dimension at most `∑_{i ∈ s} ρ(S_i) ≤ 20 * s.card`!
+   - `geometric_kuznetsov_k3_twenty_dim_nogo_wall`: The `21 ≤ dim_ℚ W` single-K3 absorption NO-GO
+     wall on the official Clay `geometricMukaiChernDefectAlgebra`.
+3. **Section 3 — Derived Automorphism Invariance & Line-Bundle `exp(D)` Twist Isometry**:
+   - `mukai_alg_autoequiv_preserves_defect_finrank`: Every linear equivalence `Φ : M ≃ₗ[ℚ] M`
+     preserving `hdgSub` and `algChernSub` strictly preserves the quotient defect dimension
+     `dim_ℚ(hdg / alg)` and can never move any phantom into the algebraic subspace.
+   - `mukaiCupPow` & `mukaiChernExp`: Automatic nilpotency for degree-1 `D` (`k > d ⇒ D^k = 0`) and
+     **`mukaiChernExp_mul_neg_eq_unit`**: `exp(-D) ⌣ exp(D) = 1` with `exp(D)^∨ = exp(-D)`!
+   - `mukai_line_bundle_twist_isometry_and_prim_id`: The line-bundle twist `T_D(x) = exp(D) ⌣ x`
+     is an invertible **Mukai isometry**, is `algChernSub`-stable, and equals the identity **`T_D(x) = x`**
+     on every primitive class with `D ⌣ x = 0` (it can never budge primitive phantoms!).
+   - `kuznetsov_k3_capacity_and_twist_master_synthesis`: Phase 53B master synthesis.
 -/
 
 @[expose] public section
@@ -57,14 +58,14 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Pozitif Cebirsel Hedef Emilimi & Kuznetsov–K3 Clay Hodge Köprüsü ===
+-- === SECTION 1: Positive Algebraic Target Absorption & Kuznetsov–K3 Clay Hodge Bridge ===
 
 section KuznetsovAlgebraicAbsorption
 
-/-- **POZİTİF CEBİRSEL HEDEF EMİLİMİ (`mukai_algebraic_target_absorption_kills_defect`)**:
-Cebirsel geri-çekme özelliğine sahip (`∀ x, Φ x ∈ M₂.algChernSub → x ∈ M₁.algChernSub`) herhangi
-bir doğrusal gönderim `Φ : M₁ → M₂`, bir `W ≤ M₁.carrier` altuzayını `M₂.algChernSub` içine
-gönderiyorsa **`W ≤ M₁.algChernSub`** (yani `W` üzerindeki kusur tamamen sıfırlanır!). -/
+/-- **POSITIVE ALGEBRAIC TARGET ABSORPTION (`mukai_algebraic_target_absorption_kills_defect`)**:
+If any linear map `Φ : M₁ → M₂` with the algebraic pullback property
+(`∀ x, Φ x ∈ M₂.algChernSub → x ∈ M₁.algChernSub`) maps a subspace `W ≤ M₁.carrier` into
+`M₂.algChernSub`, then **`W ≤ M₁.algChernSub`** (i.e., the defect on `W` is completely annihilated!). -/
 theorem mukai_algebraic_target_absorption_kills_defect
     (M₁ M₂ : MukaiChernDefectAlgebra.{u})
     (Φ : M₁.carrier →ₗ[ℚ] M₂.carrier)
@@ -77,10 +78,10 @@ theorem mukai_algebraic_target_absorption_kills_defect
     hRetract x (hMap (Submodule.mem_map_of_mem hx))
   refine ⟨hW, fun p x hx ↦ ⟨hW hx.1, hx.2.2⟩⟩
 
-/-- **SIFIR-KUSURLU YÜZEY / K3 HEDEFİNE EMİLİM (`mukai_surface_full_algebraic_absorption`)**:
-Hedef `M₂` koşulsuz sıfır kusurlu ise (`M₂.algChernSub = M₂.hdgSub`, örn. Lefschetz `(1,1)` ile
-her pürüzsüz projektif yüzey veya K3 yüzeyi!), `Φ(W) ≤ M₂.hdgSub` ve cebirsel geri-çekme doğrudan
-**`W ≤ M₁.algChernSub`** sonucunu verir! -/
+/-- **ABSORPTION INTO A ZERO-DEFECT SURFACE / K3 TARGET (`mukai_surface_full_algebraic_absorption`)**:
+If the target `M₂` is unconditionally zero-defect (`M₂.algChernSub = M₂.hdgSub`, e.g. any smooth
+projective surface or K3 surface via Lefschetz `(1,1)`!), then `Φ(W) ≤ M₂.hdgSub` and algebraic
+pullback directly yield **`W ≤ M₁.algChernSub`**! -/
 theorem mukai_surface_full_algebraic_absorption
     (M₁ M₂ : MukaiChernDefectAlgebra.{u})
     (hZero₂ : M₂.algChernSub = M₂.hdgSub)
@@ -92,10 +93,10 @@ theorem mukai_surface_full_algebraic_absorption
   rw [← hZero₂] at hMap
   exact (mukai_algebraic_target_absorption_kills_defect M₁ M₂ Φ hRetract W hMap).1
 
-/-- **SONLU YARI-DİK AYRIŞIM (SOD) EMİLİMİ KUSURU SIFIRLAR
+/-- **FINITE SEMIORTHOGONAL DECOMPOSITION (SOD) ABSORPTION KILLS DEFECT
 (`mukai_semiorthogonal_absorption_kills_defect`)**:
-Sonlu bir `{Φ_i : M₁ → M_i}_{i ∈ s}` ailesi her `W_i` altuzayını cebirsel geri-çekmeyle
-`M_i.algChernSub` içine emiyor ve `M₁.hdgSub ≤ M₁.algChernSub ⊔ ⨆ i ∈ s, W_i` ise
+If a finite family `{Φ_i : M₁ → M_i}_{i ∈ s}` absorbs each subspace `W_i` into `M_i.algChernSub`
+via algebraic pullback and `M₁.hdgSub ≤ M₁.algChernSub ⊔ ⨆ i ∈ s, W_i`, then
 **`M₁.algChernSub = M₁.hdgSub`**! -/
 theorem mukai_semiorthogonal_absorption_kills_defect {ι : Type*}
     (s : Finset ι) (M₁ : MukaiChernDefectAlgebra.{u})
@@ -111,14 +112,13 @@ theorem mukai_semiorthogonal_absorption_kills_defect {ι : Type*}
   exact (mukai_algebraic_target_absorption_kills_defect M₁ (M i) (Φ i)
     (hRetract i hi) (W i) (hMap i hi)).1
 
-/-- **RESMİ CLAY KUZNETSOV–YÜZEY EMİLİM KÖPRÜSÜ
+/-- **OFFICIAL CLAY KUZNETSOV–SURFACE ABSORPTION BRIDGE
 (`geometricMukai_kuznetsov_surface_absorption_clayHodge`)**:
-Her düzgün kompleks projektif `d`-katlı `X / Spec ℂ` ve pürüzsüz projektif yüzey `S² / Spec ℂ`
-(örn. bir K3 yüzeyi!) için: `S` üzerinde `geometricMukaiChernDefectAlgebra` koşulsuz sıfır
-kusurludur (`d_S = 2 ≤ 3`). Dolayısıyla `TotalHodgeClasses d X` uzayının cebirsel-olmayan kısmı
-bir `W` altuzayı üzerinden cebirsel geri-çekmeli `Φ : TotalEven X → TotalEven S` ile
-`TotalHodgeClasses 2 S` içine emiliyorsa **`SatisfiesClayHodgeConjecture d toSpecX`** koşulsuz
-olarak kanıtlanır! -/
+For every smooth complex projective `d`-fold `X / Spec ℂ` and smooth projective surface `S² / Spec ℂ`
+(e.g., a K3 surface!): on `S`, `geometricMukaiChernDefectAlgebra` is unconditionally zero-defect
+(`d_S = 2 ≤ 3`). Consequently, if the non-algebraic part of `TotalHodgeClasses d X` is absorbed
+into `TotalHodgeClasses 2 S` through a subspace `W` via an algebraic-pullback map `Φ : TotalEven X → TotalEven S`,
+then **`SatisfiesClayHodgeConjecture d toSpecX`** is proved unconditionally! -/
 theorem geometricMukai_kuznetsov_surface_absorption_clayHodge
     {X S : Scheme.{u}} {d : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecS : S ⟶ SpecComplex.{u})
@@ -148,19 +148,19 @@ theorem geometricMukai_kuznetsov_surface_absorption_clayHodge
 
 end KuznetsovAlgebraicAbsorption
 
--- === BÖLÜM 2: Keskin Kuznetsov–K3 20-Boyutlu İmza Duvarı & Çoklu-K3 SOD Sınırı ===
+-- === SECTION 2: Sharp Kuznetsov–K3 20-Dimensional Signature Wall & Multi-K3 SOD Bound ===
 
 section KuznetsovK3CapacityWall
 
-/-- **KESKİN KUZNETSOV–K3 `20`-BOYUTLU İMZA KAPASİTE DUVARI
+/-- **SHARP KUZNETSOV–K3 `20`-DIMENSIONAL SIGNATURE CAPACITY WALL
 (`kuznetsov_k3_twenty_dimensional_wall`)**:
-`dim = 2`, `dim H⁰ = dim H⁴ = 1`, Hodge İndeksli `(pt, H)` ve K3 Picard sınırı `ρ(S) ≤ 20`
-sağlayan her yüzey `M_S` hedefinde, kesin-pozitif `W ≤ M₁.carrier` altuzayını `M_S.hdgSub` içine
-gönderen her Mukai izometrisi `Φ : M₁ → M_S` için:
+For any target surface `M_S` satisfying `dim = 2`, `dim H⁰ = dim H⁴ = 1`, Hodge Index `(pt, H)`,
+and K3 Picard bound `ρ(S) ≤ 20`, and for every Mukai isometry `Φ : M₁ → M_S` sending a
+positive-definite subspace `W ≤ M₁.carrier` into `M_S.hdgSub`:
 1. **`Module.finrank ℚ W ≤ Module.finrank ℚ (M_S.hdgDegree 1) ≤ 20`**,
-2. Özelde **`21 ≤ Module.finrank ℚ W`** olan hiçbir kesin-pozitif orta Hodge altuzayı (örn. düzgün
-   kuintik/sekstik 4-katlılar veya yüksek dereceli Fermat 4-katlıları!) tek bir K3 bileşeniyle
-   Mukai-izometrik olarak emilemez! -/
+2. In particular, no positive-definite middle Hodge subspace with **`21 ≤ Module.finrank ℚ W`**
+   (e.g., smooth quintic/sextic 4-folds or high-degree Fermat 4-folds!) can be Mukai-isometrically
+   absorbed into a single K3 component! -/
 theorem kuznetsov_k3_twenty_dimensional_wall
     (M₁ M_S : MukaiChernDefectAlgebra.{u}) (hd₂ : M_S.dim = 2)
     (Φ : M₁.carrier →ₗ[ℚ] M_S.carrier)
@@ -183,7 +183,7 @@ theorem kuznetsov_k3_twenty_dimensional_wall
     omega
   exact ⟨hle, fun h21 hMap ↦ by have := hle hMap; omega⟩
 
-/-- Yardımcı: Sonlu `iSup` altuzayının `finrank`'ı bileşen `finrank` toplamıyla sınırlıdır. -/
+/-- Helper: The `finrank` of a finite `iSup` subspace is bounded by the sum of component `finrank`s. -/
 private lemma finrank_biSup_le_sum {V : Type u} [AddCommGroup V] [Module ℚ V]
     [Module.Finite ℚ V] {ι : Type*} (s : Finset ι)
     (W : ι → Submodule ℚ V) :
@@ -198,14 +198,14 @@ private lemma finrank_biSup_le_sum {V : Type u} [AddCommGroup V] [Module ℚ V]
     have hsup := Submodule.finrank_sup_add_finrank_inf_eq (W a) (⨆ i ∈ t, W i)
     omega
 
-/-- **ÇOKLU-K3 YARI-DİK AYRIŞIM (SOD) KAPASİTE SINIRI
+/-- **MULTI-K3 SEMIORTHOGONAL DECOMPOSITION (SOD) CAPACITY BOUND
 (`multi_kuznetsov_k3_sod_capacity_bound`)**:
-Sonlu `s : Finset ι` ailesindeki her yüzey/K3 bileşeni `M_i` (`dim = 2`) için
-`Φ_i(W_i) ≤ M_i.hdgSub` sağlanıyor ve kesin-pozitif `W` altuzayı bu bileşenlerle örtülüyorsa
-(`W ≤ ⨆ i ∈ s, W_i`):
+If for every surface/K3 component `M_i` (`dim = 2`) in a finite family `s : Finset ι`,
+`Φ_i(W_i) ≤ M_i.hdgSub` holds and a positive-definite subspace `W` is covered by these components
+(`W ≤ ⨆ i ∈ s, W_i`), then:
 1. **`Module.finrank ℚ W ≤ ∑ i ∈ s, Module.finrank ℚ ((M i).hdgDegree 1)`**,
-2. Her bileşen K3 ise (`ρ(S_i) ≤ 20`), `Module.finrank ℚ W ≤ 20 * s.card` olur
-   (`20 * s.card < dim W` iken `s.card` bileşenli K3 SOD imkânsızdır)! -/
+2. If every component is a K3 surface (`ρ(S_i) ≤ 20`), then `Module.finrank ℚ W ≤ 20 * s.card`
+   (when `20 * s.card < dim W`, an `s.card`-component K3 SOD is impossible)! -/
 theorem multi_kuznetsov_k3_sod_capacity_bound {ι : Type*}
     (s : Finset ι) (M₁ : MukaiChernDefectAlgebra.{u})
     (M : ι → MukaiChernDefectAlgebra.{u})
@@ -256,12 +256,12 @@ theorem multi_kuznetsov_k3_sod_capacity_bound {ι : Type*}
     rw [Finset.sum_const, Finset.card_attach, smul_eq_mul, mul_comm]
   exact le_trans (le_trans hW_le_sum hsum_att) (hcard ▸ h20)
 
-/-- **RESMİ CLAY `20`-BOYUTLU KUZNETSOV–K3 NO-GO DUVARI
+/-- **OFFICIAL CLAY `20`-DIMENSIONAL KUZNETSOV–K3 NO-GO WALL
 (`geometric_kuznetsov_k3_twenty_dim_nogo_wall`)**:
-Her çift boyutlu düzgün kompleks projektif `2m`-katlı `X / Spec ℂ` ve her pürüzsüz projektif
-K3 yüzeyi `S² / Spec ℂ` (`ρ(S) ≤ 20`, `dim H⁰ = dim H⁴ = 1`, `pt, H`) için, Mukai izometrisi
-`Φ : TotalEven(X) → TotalEven(S)` altında `21 ≤ dim_ℚ W` boyutlu hiçbir kesin-pozitif altuzay
-`W` (örneğin `21 ≤ dim PrimHdg^m(X)` olan 4-katlılar!) `TotalHodgeClasses 2 S` içine emilemez! -/
+For every even-dimensional smooth complex projective `2m`-fold `X / Spec ℂ` and every smooth projective
+K3 surface `S² / Spec ℂ` (`ρ(S) ≤ 20`, `dim H⁰ = dim H⁴ = 1`, `pt, H`), no positive-definite subspace
+`W` of dimension `21 ≤ dim_ℚ W` (for instance, 4-folds with `21 ≤ dim PrimHdg^m(X)`!) can be absorbed
+into `TotalHodgeClasses 2 S` under a Mukai isometry `Φ : TotalEven(X) → TotalEven(S)`! -/
 theorem geometric_kuznetsov_k3_twenty_dim_nogo_wall
     {X S : Scheme.{u}} {m : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecS : S ⟶ SpecComplex.{u})
@@ -301,16 +301,16 @@ theorem geometric_kuznetsov_k3_twenty_dim_nogo_wall
 
 end KuznetsovK3CapacityWall
 
--- === BÖLÜM 3: Türetilmiş Otomorfizma Değişmezliği & Doğru-Demeti exp(D) Bükümü ===
+-- === SECTION 3: Derived Autoequivalence Invariance & Line-Bundle exp(D) Twist ===
 
 section DerivedAutoequivalenceAndLineBundleTwist
 
-/-- **TÜRETİLMİŞ OTOMORFİZMA KUSUR DEĞİŞMEZLİĞİ (`mukai_alg_autoequiv_preserves_defect_finrank`)**:
-`M.hdgSub` ve `M.algChernSub` altuzaylarını koruyan her doğrusal eşyapı `Φ : M ≃ₗ[ℚ] M`
-(örneğin cebirsel çekirdekli herhangi bir türetilmiş otomorfizma `Φ_P : D^b(X) ≃ D^b(X)`!):
-1. Bölüm kusur boyutunu `Module.finrank ℚ (M.hdgSub ⧸ M.algChernSub.comap M.hdgSub.subtype)`
-   ve fark boyutunu `dim_ℚ(hdg) - dim_ℚ(alg)` korur,
-2. Hiçbir hayalet sınıfı (`x ∈ hdg \ alg`) cebirsel altuzaya taşıyamaz (`Φ x ∈ hdg ∧ Φ x ∉ alg`)! -/
+/-- **DERIVED AUTOEQUIVALENCE DEFECT INVARIANCE (`mukai_alg_autoequiv_preserves_defect_finrank`)**:
+Any linear equivalence `Φ : M ≃ₗ[ℚ] M` preserving `M.hdgSub` and `M.algChernSub`
+(for instance, any derived autoequivalence `Φ_P : D^b(X) ≃ D^b(X)` with algebraic kernel!):
+1. Preserves the quotient defect dimension `Module.finrank ℚ (M.hdgSub ⧸ M.algChernSub.comap M.hdgSub.subtype)`
+   and the difference dimension `dim_ℚ(hdg) - dim_ℚ(alg)`,
+2. Cannot transport any phantom class (`x ∈ hdg \ alg`) into the algebraic subspace (`Φ x ∈ hdg ∧ Φ x ∉ alg`)! -/
 theorem mukai_alg_autoequiv_preserves_defect_finrank
     (M : MukaiChernDefectAlgebra.{u})
     (Φ : M.carrier ≃ₗ[ℚ] M.carrier)
@@ -336,7 +336,7 @@ theorem mukai_alg_autoequiv_preserves_defect_finrank
   refine ⟨h1, h2, fun x hx hna ↦ ⟨(h1 x).mp hx, fun hfa ↦ hna ((h2 x).mpr hfa)⟩, ?_⟩
   rw [hHdg, hAlg]
 
-/-- `MukaiChernDefectAlgebra` içinde bir `D : M.carrier` elemanının tekrarlı cup kuvveti:
+/-- Iterated cup power of an element `D : M.carrier` in `MukaiChernDefectAlgebra`:
 `mukaiCupPow M D 0 = M.unit`, `mukaiCupPow M D (k + 1) = M.cup D (mukaiCupPow M D k)`. -/
 def mukaiCupPow (M : MukaiChernDefectAlgebra.{u}) (D : M.carrier) : ℕ → M.carrier
   | 0 => M.unit
@@ -362,8 +362,8 @@ lemma mukaiCupPow_neg (M : MukaiChernDefectAlgebra.{u}) (D : M.carrier) (k : ℕ
     rw [ih, map_neg, LinearMap.neg_apply, map_smul, pow_succ]
     rw [show (-1 : ℚ) ^ m * (-1) = -((-1 : ℚ) ^ m) by ring, neg_smul]
 
-/-- Yardımcı: Saf derece-1 `D` (`gradeProj 1 D = D`) için `D^k` tam derece `k`'dadır ve
-`k > M.dim` için **otomatik olarak sıfırdır** (`D^{d+1} = 0`)! -/
+/-- Helper: For pure degree-1 `D` (`gradeProj 1 D = D`), `D^k` lies in exact degree `k` and
+**vanishes automatically** for `k > M.dim` (`D^{d+1} = 0`)! -/
 lemma mukaiCupPow_grade_and_nilpotent (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 ≤ M.dim)
     {D : M.carrier} (hD : M.gradeProj ⟨1, Nat.lt_succ_of_le h1⟩ D = D) :
     ∀ k : ℕ,
@@ -422,12 +422,12 @@ lemma mukaiDual_mukaiCupPow (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 ≤ M.dim)
     have hz : mukaiCupPow M D k = 0 := (mukaiCupPow_grade_and_nilpotent M h1 hD k).2 hgt
     rw [mukaiCupPow_neg, hz, map_zero, smul_zero]
 
-/-- Derece-1 `D` sınıfının kesilmiş Chern üstel karakteri:
+/-- Truncated Chern exponential character of a degree-1 class `D`:
 `exp(D) := ∑_{k=0}^{M.dim} (1 / k!) • D^k`. -/
 def mukaiChernExp (M : MukaiChernDefectAlgebra.{u}) (D : M.carrier) : M.carrier :=
   ∑ k ∈ Finset.range (M.dim + 1), ((k.factorial : ℚ)⁻¹) • mukaiCupPow M D k
 
-/-- Yardımcı: Klasik binom iptal özdeşliği `∑_{a+b=n} (-1)^a / (a! b!) = if n = 0 then 1 else 0`. -/
+/-- Helper: Classical binomial cancellation identity `∑_{a+b=n} (-1)^a / (a! b!) = if n = 0 then 1 else 0`. -/
 private lemma alternating_inv_factorial_antidiag_sum (n : ℕ) :
     ∑ p ∈ Finset.antidiagonal n,
       ((p.1.factorial : ℚ)⁻¹ * (-1 : ℚ) ^ p.1) * (p.2.factorial : ℚ)⁻¹ =
@@ -463,8 +463,8 @@ private lemma alternating_inv_factorial_antidiag_sum (n : ℕ) :
     simp only [neg_add_cancel, zero_pow (Nat.succ_ne_zero m), mul_zero,
       Nat.succ_ne_zero, ↓reduceIte]
 
-/-- **CHERN ÜSTEL TERSİNLİK & MUKAİ İKİLİK ÖZDEŞLİĞİ (`mukaiChernExp_mul_neg_eq_unit`)**:
-`1 ≤ M.dim` ve `D ∈ M.gradeProj 1` için:
+/-- **CHERN EXPONENTIAL INVERTIBILITY & MUKAI DUALITY IDENTITY (`mukaiChernExp_mul_neg_eq_unit`)**:
+For `1 ≤ M.dim` and `D ∈ M.gradeProj 1`:
 1. **`M.mukaiDual (mukaiChernExp M D) = mukaiChernExp M (-D)`**,
 2. **`M.cup (mukaiChernExp M (-D)) (mukaiChernExp M D) = M.unit`**! -/
 theorem mukaiChernExp_mul_neg_eq_unit (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 ≤ M.dim)
@@ -499,7 +499,7 @@ theorem mukaiChernExp_mul_neg_eq_unit (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 
     rw [smul_smul, smul_smul]
     congr 1; ring
   rw [Finset.sum_congr rfl hinner]
-  -- Toplamı `n = a + b` diyagonallerine ayır (`n > M.dim` iken `D^n = 0`!):
+  -- Split the sum into diagonals `n = a + b` (since `D^n = 0` for `n > M.dim`!):
   have hsplit : (∑ a ∈ Finset.range (M.dim + 1), ∑ b ∈ Finset.range (M.dim + 1),
       (((a.factorial : ℚ)⁻¹ * (-1 : ℚ) ^ a) * (b.factorial : ℚ)⁻¹) • mukaiCupPow M D (a + b)) =
       ∑ n ∈ Finset.range (M.dim + 1),
@@ -554,21 +554,21 @@ theorem mukaiChernExp_mul_neg_eq_unit (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 
       zero_smul]
   · intro h0; exact absurd (Finset.mem_range.mpr (Nat.zero_lt_succ M.dim)) h0
 
-/-- Doğru-demeti bükümü doğrusal operatörü: `T_D(x) := exp(D) ⌣ x`. -/
+/-- Line-bundle twist linear operator: `T_D(x) := exp(D) ⌣ x`. -/
 def mukaiLineBundleTwist (M : MukaiChernDefectAlgebra.{u}) (D : M.carrier) :
     M.carrier →ₗ[ℚ] M.carrier :=
   M.cup (mukaiChernExp M D)
 
-/-- **DOĞRU-DEMETİ `exp(D)` BÜKÜMÜ İZOMETRİSİ & İLKEL ORTA ÖZDEŞLİK NO-GO TEOREMİ
+/-- **LINE-BUNDLE `exp(D)` TWIST ISOMETRY & PRIMITIVE MIDDLE IDENTITY NO-GO THEOREM
 (`mukai_line_bundle_twist_isometry_and_prim_id`)**:
-`1 ≤ M.dim` ve saf derece-1 `D` (`gradeProj 1 D = D`) için `T_D(x) = exp(D) ⌣ x`:
-1. **Tersinirdir**: `T_{-D}(T_D(x)) = x` ve `T_D(T_{-D}(x)) = x`,
-2. **Kesin Mukai izometrisidir**: `∀ x y, ⟨T_D x, T_D y⟩_Mukai = ⟨x, y⟩_Mukai`,
-3. **Cebirsel kararlıdır**: `cup` çarpımı `algChernSub`'ı koruyorsa ve `D ∈ algChernSub` ise
-   `∀ x, x ∈ algChernSub ↔ T_D x ∈ algChernSub` (hiçbir hayaleti cebirsel yapamaz!),
-4. **İlkel özdeşlik NO-GO**: `M.cup D x = 0` sağlayan her ilkel sınıf (özelde `D = c • ampleL` ve
-   `ampleL ⌣ x = 0`!) üzerinde **`T_D(x) = x`** — doğru-demeti bükümleri hiçbir ilkel orta hayaleti
-   kıpırdatamaz! -/
+For `1 ≤ M.dim` and pure degree-1 `D` (`gradeProj 1 D = D`), `T_D(x) = exp(D) ⌣ x`:
+1. **Is invertible**: `T_{-D}(T_D(x)) = x` and `T_D(T_{-D}(x)) = x`,
+2. **Is an exact Mukai isometry**: `∀ x y, ⟨T_D x, T_D y⟩_Mukai = ⟨x, y⟩_Mukai`,
+3. **Is algebraically stable**: if `cup` preserves `algChernSub` and `D ∈ algChernSub`, then
+   `∀ x, x ∈ algChernSub ↔ T_D x ∈ algChernSub` (cannot make any phantom algebraic!),
+4. **Primitive identity NO-GO**: on every primitive class satisfying `M.cup D x = 0` (in particular
+   `D = c • ampleL` and `ampleL ⌣ x = 0`!), **`T_D(x) = x`** — line-bundle twists cannot budge any
+   primitive middle phantom! -/
 theorem mukai_line_bundle_twist_isometry_and_prim_id
     (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 ≤ M.dim)
     {D : M.carrier} (hD : M.gradeProj ⟨1, Nat.lt_succ_of_le h1⟩ D = D) :
@@ -592,7 +592,7 @@ theorem mukai_line_bundle_twist_isometry_and_prim_id
     · rw [← M.cup_assoc, hexp.2, M.cup_unit_left]
     · rw [← M.cup_assoc, M.cup_comm (mukaiChernExp M D) (mukaiChernExp M (-D)), hexp.2,
         M.cup_unit_left]
-  -- Yardımcı: `mukaiDual (cup a b) = cup (mukaiDual a) (mukaiDual b)`!
+  -- Helper: `mukaiDual (cup a b) = cup (mukaiDual a) (mukaiDual b)`!
   have hdual_cup : ∀ a b : M.carrier,
       M.mukaiDual (M.cup a b) = M.cup (M.mukaiDual a) (M.mukaiDual b) := by
     intro a b
@@ -697,14 +697,14 @@ theorem mukai_line_bundle_twist_isometry_and_prim_id
     · intro h0; exact absurd (Finset.mem_range.mpr (Nat.zero_lt_succ M.dim)) h0
   exact ⟨hinv, hiso, halg, hprim⟩
 
-/-- **FAZ 53B ANA SENTEZİ: KUZNETSOV–K3 KAPASİTE DUVARI, POZİTİF EMİLİM & `exp(D)` BÜKÜMÜ
+/-- **PHASE 53B MASTER SYNTHESIS: KUZNETSOV–K3 CAPACITY WALL, POSITIVE ABSORPTION & `exp(D)` TWIST
 (`kuznetsov_k3_capacity_and_twist_master_synthesis`)**:
-Resmi Clay `geometricMukaiChernDefectAlgebra` üzerinde üç temel sonucu birleştirir:
-1. Pozitif Kuznetsov–yüzey emilimi `SatisfiesClayHodgeConjecture d toSpecX` verir,
-2. Keskin `20`-boyutlu K3 duvarı: `21 ≤ dim_ℚ W` olan hiçbir kesin-pozitif altuzay tek bir
-   K3 bileşenine Mukai-izometrik olarak emilemez,
-3. Her `1 ≤ d` projektif `X^d` üzerinde hiperdüzlem bükümü `T_{c · L} = exp(c · ampleL) ⌣ ·`
-   tersinir bir Mukai izometrisi olup her ilkel sınıf (`ampleL ⌣ x = 0`) üzerinde özdeşliktir! -/
+Unifies three foundational results on the official Clay `geometricMukaiChernDefectAlgebra`:
+1. Positive Kuznetsov–surface absorption yields `SatisfiesClayHodgeConjecture d toSpecX`,
+2. Sharp `20`-dimensional K3 wall: no positive-definite subspace with `21 ≤ dim_ℚ W` can be
+   Mukai-isometrically absorbed into a single K3 component,
+3. On every projective `X^d` with `1 ≤ d`, the hyperplane twist `T_{c · L} = exp(c · ampleL) ⌣ ·`
+   is an invertible Mukai isometry and acts as the identity on every primitive class (`ampleL ⌣ x = 0`)! -/
 theorem kuznetsov_k3_capacity_and_twist_master_synthesis
     {X S : Scheme.{u}} {m : ℕ} (hm : 1 ≤ m)
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecS : S ⟶ SpecComplex.{u})
@@ -713,13 +713,13 @@ theorem kuznetsov_k3_capacity_and_twist_master_synthesis
     (eX : ProjectiveEmbedding toSpecX) (eS : ProjectiveEmbedding toSpecS) (c : ℚ) :
     let MX := geometricMukaiChernDefectAlgebra (d := 2 * m) toSpecX eX
     let MS := geometricMukaiChernDefectAlgebra (d := 2) toSpecS eS
-    -- 1. Pozitif yüzey emilimi → resmi Clay Hodge:
+    -- 1. Positive surface absorption → official Clay Hodge:
     (∀ (Φ : MX.carrier →ₗ[ℚ] MS.carrier) (W : Submodule ℚ MX.carrier),
       (∀ x, Φ x ∈ TotalAlgebraicClasses 2 toSpecS → x ∈ TotalAlgebraicClasses (2 * m) toSpecX) →
       Submodule.map Φ W ≤ TotalHodgeClasses 2 toSpecS →
       TotalHodgeClasses (2 * m) toSpecX ≤ TotalAlgebraicClasses (2 * m) toSpecX ⊔ W →
       SatisfiesClayHodgeConjecture (2 * m) toSpecX) ∧
-    -- 2. Hiperdüzlem bükümü `T_{cL}`: tersinir Mukai izometrisi + ilkel sınıflarda özdeşlik:
+    -- 2. Hyperplane twist `T_{cL}`: invertible Mukai isometry + identity on primitive classes:
     ((∀ x y : MX.carrier,
         MX.mukaiPairing (mukaiLineBundleTwist MX (c • MX.ampleL) x)
           (mukaiLineBundleTwist MX (c • MX.ampleL) y) = MX.mukaiPairing x y) ∧

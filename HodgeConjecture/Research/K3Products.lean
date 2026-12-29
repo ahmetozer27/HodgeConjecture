@@ -45,7 +45,7 @@ open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Statement
 
 universe u
 
--- === BÖLÜM 1: Altuzay Kesişimleri ve Hodge Sınıflarının Hodge Alt-Yapısı Oluşturması ===
+-- === SECTION 1: Subspace Intersections and Hodge Substructure Generation by Hodge Classes ===
 
 /-- Complexification commutes with intersection of `ℚ`-subspaces:
 `(A ⊓ B)_ℂ = A_ℂ ⊓ B_ℂ` (immediate from our exact retraction criterion). -/
@@ -201,7 +201,7 @@ def hodgeClassesSubstructure {p : ℤ} (V : PureHodgeStructure (2 * p)) :
       rw [h0]
       exact (complexifySubmodule V.hodgeClasses).zero_mem
 
--- === BÖLÜM 2: K3 Yüzeyleri ve Aşkın Kafes T(S)_ℚ'nun Basitlik Teoremi ===
+-- === SECTION 2: K3 Surfaces and the Simplicity Theorem for the Transcendental Lattice T(S)_ℚ ===
 
 /-- Polarized weight-2 Hodge structure data of a smooth complex projective K3 surface `S`:
 - `H2 : PolarizedHodgeStructure 2` (`H²(S, ℚ)` with intersection form `Q`),
@@ -357,7 +357,7 @@ theorem transcendental_simple (S : K3SurfaceHodgeData)
 
 end K3SurfaceHodgeData
 
--- === BÖLÜM 3: Basit Hodge Yapıları İçin Schur Lemması ===
+-- === SECTION 3: Schur's Lemma for Simple Hodge Structures ===
 
 /-- A pure `ℚ`-Hodge structure `V` is **simple** if every `HodgeSubstructure V` is either
 `⊥` or `⊤`. -/
@@ -538,7 +538,7 @@ theorem hodgeMorphism_zero_or_bijective_of_simple {k : ℤ} {V W : PureHodgeStru
   · left
     exact LinearMap.ker_eq_top.mp hker_top
 
--- === BÖLÜM 4: K3 Çarpımı S₁ × S₂ İçin Hodge Varsayımı İndirgemesi ===
+-- === SECTION 4: Hodge Conjecture Reduction for the K3 Product S₁ × S₂ ===
 
 /-- **K3 Product Hodge Reduction**: On `X = S₁ × S₂`, once canonical `Hdg²(S₁ × S₂)` splits into
 the divisor/Künneth-trivial part `DivPart` (already algebraic via Lefschetz `(1, 1)`) and the

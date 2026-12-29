@@ -41,7 +41,7 @@ open HodgeConjecture
 
 universe u
 
--- === BÖLÜM 1: Maksimal Eşboyut ↔ Tam Birinci-Mertebe Yalıtılmışlık (T_α = ⊥) ===
+-- === SECTION 1: Maximal Codimension ↔ Complete First-Order Isolatedness (T_α = ⊥) ===
 
 /-- **Maximal-Codimension First-Order Isolation Theorem**:
 For any finite-dimensional fourfold IVHS package `I` and any primitive `(2, 2)` class `α ∈ P^{2,2}`,
@@ -68,7 +68,7 @@ theorem hodgeLocusTangent_eq_bot_iff_codim_eq_finrank (I : FourfoldIVHSPackage.{
     rw [finrank_bot] at hfin_lt
     omega
 
--- === BÖLÜM 2: Kübik 4-Katlılarda Evrensel Deformasyon (T_α ≠ ⊥) vs. Beşlide Tam Yalıtım ===
+-- === SECTION 2: Universal Deformation on Cubic 4-Folds (T_α ≠ ⊥) vs. Full Isolation on the Quintic ===
 
 /-- **Cubic Fourfold Universal Deformability Theorem**:
 On ANY cubic fourfold IVHS model (`dim_ℂ P^{1,3} = 1`) with `1 < dim_ℂ T_def`, **NO** primitive

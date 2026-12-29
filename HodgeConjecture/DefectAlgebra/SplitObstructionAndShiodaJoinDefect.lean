@@ -10,45 +10,47 @@ public import HodgeConjecture.Research.BirationalAndBlowupConiveau
 public import HodgeConjecture.DefectAlgebra.GeometricDefectBridge
 
 /-!
-# Faz 56B: Ayrık-Toplam Engel Teorisi (Soyut 18. NO-GO), `Spin(2,4)` Kusur Aktarımı &
-# Şema-Düzeyi Shioda Koni-Birleşimi `DefectAlgebra` İnişi
+# Phase 56B: Split-Sum Obstruction Theory (Abstract 18th NO-GO), `Spin(2,4)` Defect Transfer &
+# Scheme-Level Shioda Cone-Join `DefectAlgebra` Descent
 
-Bu bağımsız `DefectAlgebra` modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`,
-`0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`), Faz 56'nın üç ana hattını tek bir soyut ve
-resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture` çatısı altında birleştirir:
+This standalone `DefectAlgebra` module, **without defining any new `structure`** (`0 structure`,
+`0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`), unifies the three main tracks of Phase 56
+under a single abstract and formal zero-free-field `ClayMillenniumHodgeConjecture` framework:
 
-1. **Bölüm 1 — Soyut 18. NO-GO (`DeformationDefectAlgebra` Ayrık-Toplam Engel İkiliği)**:
-   - `split_directSum_horizontal_obstruction_mem_ker_sigma`: Her `D : DeformationDefectAlgebra`
-     ve her `k`-bloklu köşegen ayrışım `D.ob r = ∑ i, obBlock i r` için yatay Chern sınıfının
-     engeli `∑ i, obBlock i r ∈ ker D.sigma`; bloklar bağımsızsa ve `ker D.sigma = ⊥` ise her
-     toplanan tek tek sıfırlanmak (`∀ i, obBlock i r = 0`) zorundadır!
-   - `split_directSum_nonblind_forces_semireg_ker_ne_bot`: Bağımsız ayrık-toplam ayrışımında
-     tek bir yatay-olmayan (kör-olmayan) blok bile varsa (`obBlock i r ≠ 0`), o halde
-     `D.ob r ≠ 0`, `D.ob r ∈ ker D.sigma`, `ker D.sigma ≠ ⊥`, `¬ Function.Injective D.sigma` ve
-     `1 ≤ dim_ℚ(ker D.sigma)` zorunludur!
-   - `nonabelian_curved_escape_from_split_wall_witness`: Ayrık-toplam duvarı (`dim obs = 255`,
-     `dim ker ≥ 40` — `18`-bloklu `WIT-3` modeli!) karşısında değişmeli-olmayan eğri altuzay
-     `E_tw` (`dim = 16`, `ker(σ|_{E_tw}) = ⊥`) üzerinde `e_birth = 0` ve `e_Ph(A_t) = 0` tanığı.
-2. **Bölüm 2 — `Spin(2, 4) ↔ SU(2, 2)` Kuga–Satake `DefectAlgebra` & Yazışma Aktarımı**:
-   - `correspondence_preserves_alg_transfers_clayHodge_subspace`: Cebirsel sınıfları koruyan her
-     rasyonel yazışma `Φ : H^{2p}(X, ℚ) →ₗ[ℚ] H^{2q}(Y, ℚ)` altında kaynakta `V ≤ Alg^p(X)` ise
-     görüntüdeki hedef altuzay `W ≤ Alg^q(Y)`.
-   - `kugaSatake_spin24_weil_defect_transfer`: `(2, 4)` K3 öz-çarpımı `S × S` üzerinde
-     `DefectAlgebra = 0` (`e_Ph(S × S) = 0`) ve Kuga–Satake yazışması `Φ` altında Weil 4-katlısı
-     `A` üzerindeki Weil Hodge altuzayı `W_Weil ≤ Alg²(A)` ve Mukai derece-2 hayalet dilimi yok!
-   - `kugaSatake_spin24_full_fourfold_clayHodge_of_defect_zero`: `Hdg²(A) = W_hor ⊔ W_Weil`
-     ayrışımında `W_hor ≤ Alg²(A)` ve `W_Weil` sıfır-kusurlu Kuga–Satake görüntüsündeyse
-     **`SatisfiesClayHodgeConjecture 4 A`** koşulsuz sağlanır!
-3. **Bölüm 3 — Resmi `ClayMillenniumHodgeConjecture` Şema-Düzeyi Shioda Koni-Birleşimi İnişi**:
-   - `fourfold_clayHodge_of_codimTwo`: `d = 4` için `SatisfiesClayHodgeConjectureAt 4 X 2 →
-     SatisfiesClayHodgeConjecture 4 X` (diğer tüm `p ≠ 2` eşboyutları koşulsuz kanıtlıdır).
-   - `shioda_coneJoin_surface_prod_domination_clayHodge`: `X⁴` 4-katlısı bir Manin patlatması
-     `π : X̃⁴ ⟶ X⁴` ve yüzey çarpımı baskınlaması `φ : Y² × Z² ⟶ X̃⁴` (`deg ≠ 0`) taşıyorsa,
-     `SatisfiesClayHodgeConjecture 4 (Y² × Z²) → SatisfiesClayHodgeConjecture 4 X⁴` ve her
-     gömülmede `e_Ph(X⁴) = 0`!
-   - `shioda_subspace_correspondence_cancellation_algebraicity`: Sonlu sayıda cebirsel-koruyan
-     yazışma görüntüsünün gerdiği her Hodge altuzayı `W ≤ Alg²(X⁴)` ve Mukai hayaletini öldürür.
-   - `phase56B_split_obstruction_and_shioda_defect_master_synthesis`: Faz 56B ana sentezi.
+1. **Section 1 — Abstract 18th NO-GO (`DeformationDefectAlgebra` Split-Sum Obstruction Duality)**:
+   - `split_directSum_horizontal_obstruction_mem_ker_sigma`: For every `D : DeformationDefectAlgebra`
+     and every `k`-block diagonal decomposition `D.ob r = ∑ i, obBlock i r`, the horizontal Chern
+     class obstruction satisfies `∑ i, obBlock i r ∈ ker D.sigma`; if the blocks are independent
+     and `ker D.sigma = ⊥`, then each summand must vanish individually (`∀ i, obBlock i r = 0`)!
+   - `split_directSum_nonblind_forces_semireg_ker_ne_bot`: If in an independent direct-sum
+     decomposition even a single non-horizontal (non-blind) block occurs (`obBlock i r ≠ 0`), then
+     `D.ob r ≠ 0`, `D.ob r ∈ ker D.sigma`, `ker D.sigma ≠ ⊥`, `¬ Function.Injective D.sigma`, and
+     `1 ≤ dim_ℚ(ker D.sigma)` are forced!
+   - `nonabelian_curved_escape_from_split_wall_witness`: Against the split-sum wall (`dim obs = 255`,
+     `dim ker ≥ 40` — the `18`-block `WIT-3` model!), witness of `e_birth = 0` and `e_Ph(A_t) = 0`
+     on the non-abelian curved subspace `E_tw` (`dim = 16`, `ker(σ|_{E_tw}) = ⊥`).
+2. **Section 2 — `Spin(2, 4) ↔ SU(2, 2)` Kuga–Satake `DefectAlgebra` & Correspondence Transfer**:
+   - `correspondence_preserves_alg_transfers_clayHodge_subspace`: Under any rational correspondence
+     `Φ : H^{2p}(X, ℚ) →ₗ[ℚ] H^{2q}(Y, ℚ)` preserving algebraic classes, if `V ≤ Alg^p(X)` at the
+     source, then any target subspace in the image satisfies `W ≤ Alg^q(Y)`.
+   - `kugaSatake_spin24_weil_defect_transfer`: If `DefectAlgebra = 0` (`e_Ph(S × S) = 0`) on the
+     `(2, 4)` K3 self-product `S × S`, then under the Kuga–Satake correspondence `Φ`, the Weil
+     Hodge subspace `W_Weil` on the Weil 4-fold `A` satisfies `W_Weil ≤ Alg²(A)` and has no
+     Mukai degree-2 phantom slice!
+   - `kugaSatake_spin24_full_fourfold_clayHodge_of_defect_zero`: In a decomposition
+     `Hdg²(A) = W_hor ⊔ W_Weil`, if `W_hor ≤ Alg²(A)` and `W_Weil` lies in the zero-defect
+     Kuga–Satake image, then **`SatisfiesClayHodgeConjecture 4 A`** holds unconditionally!
+3. **Section 3 — Formal `ClayMillenniumHodgeConjecture` Scheme-Level Shioda Cone-Join Descent**:
+   - `fourfold_clayHodge_of_codimTwo`: For `d = 4`, `SatisfiesClayHodgeConjectureAt 4 X 2 →
+     SatisfiesClayHodgeConjecture 4 X` (all other codimensions `p ≠ 2` are proved unconditionally).
+   - `shioda_coneJoin_surface_prod_domination_clayHodge`: If a 4-fold `X⁴` admits a Manin blowup
+     `π : X̃⁴ ⟶ X⁴` and a surface-product domination `φ : Y² × Z² ⟶ X̃⁴` (`deg ≠ 0`), then
+     `SatisfiesClayHodgeConjecture 4 (Y² × Z²) → SatisfiesClayHodgeConjecture 4 X⁴` and
+     `e_Ph(X⁴) = 0` in every embedding!
+   - `shioda_subspace_correspondence_cancellation_algebraicity`: Any Hodge subspace spanned by
+     the images of finitely many algebraic-preserving correspondences satisfies `W ≤ Alg²(X⁴)`
+     and kills the Mukai phantom.
+   - `phase56B_split_obstruction_and_shioda_defect_master_synthesis`: Phase 56B master synthesis.
 -/
 
 @[expose] public section
@@ -63,18 +65,19 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Soyut 18. NO-GO (DeformationDefectAlgebra Ayrık-Toplam Engel İkiliği) ===
+-- === SECTION 1: Abstract 18th NO-GO (DeformationDefectAlgebra Split-Sum Obstruction Duality) ===
 
 section SplitDirectSumObstructionTheory
 
-/-- **SOYUT 18. NO-GO — AYRIK-TOPLAM YATAY ENGEL ÇEKİRDEK TEOREMİ
+/-- **ABSTRACT 18TH NO-GO — SPLIT-SUM HORIZONTAL OBSTRUCTION KERNEL THEOREM
 (`split_directSum_horizontal_obstruction_mem_ker_sigma`)**:
-Her `D : DeformationDefectAlgebra`, her `k`-bloklu engel ayrışımı
-`obBlock : Fin k → D.horSub →ₗ[ℚ] D.obsSpace` (`∀ r, D.ob r = ∑ i, obBlock i r`) ve her
-`r : D.horSub` (`D.toBaseHdg r ∈ D.base.rightIdeal`) için:
-1. `∑ i, obBlock i r ∈ LinearMap.ker D.sigma` (yatay Chern karakteri engeli `ker σ`'ya zorlar!),
-2. Bloklar doğrudan-toplam bağımsızsa (`∑ i, f i = 0 → ∀ i, f i = 0`) ve `ker D.sigma = ⊥` ise
-   **her bir blok tek tek sıfırlanmak zorundadır (`∀ i, obBlock i r = 0`)**! -/
+For every `D : DeformationDefectAlgebra`, every `k`-block obstruction decomposition
+`obBlock : Fin k → D.horSub →ₗ[ℚ] D.obsSpace` (`∀ r, D.ob r = ∑ i, obBlock i r`), and every
+`r : D.horSub` (`D.toBaseHdg r ∈ D.base.rightIdeal`):
+1. `∑ i, obBlock i r ∈ LinearMap.ker D.sigma` (the horizontal Chern character forces the obstruction
+   into `ker σ`!),
+2. If the blocks are direct-sum independent (`∑ i, f i = 0 → ∀ i, f i = 0`) and `ker D.sigma = ⊥`,
+   then **each block must vanish individually (`∀ i, obBlock i r = 0`)**! -/
 theorem split_directSum_horizontal_obstruction_mem_ker_sigma
     (D : DeformationDefectAlgebra.{u}) {k : ℕ}
     (obBlock : Fin k → D.horSub →ₗ[ℚ] D.obsSpace)
@@ -91,13 +94,13 @@ theorem split_directSum_horizontal_obstruction_mem_ker_sigma
   rw [hKer, Submodule.mem_bot] at hmem
   exact hIndep (fun i ↦ obBlock i r) (fun i ↦ ⟨r, rfl⟩) hmem
 
-/-- **SOYUT 18. NO-GO — KÖR-OLMAYAN BLOK GERÇEK 1. DERECE ENGELİ ZORLAR
+/-- **ABSTRACT 18TH NO-GO — NON-BLIND BLOCK FORCES GENUINE 1ST-ORDER OBSTRUCTION
 (`split_directSum_nonblind_forces_semireg_ker_ne_bot`)**:
-Bağımsız `k`-bloklu bir doğrudan toplamda yatay bir sınıf `r` (`D.toBaseHdg r ∈ D.base.rightIdeal`)
-en az bir blokta yatay-olmayan (sıfırsız) engel taşıyorsa (`∃ i, obBlock i r ≠ 0`), o halde:
-1. `D.ob r ≠ 0` (gerçek 1. derece deformasyon engeli sıfır değildir!),
+If in an independent `k`-block direct sum a horizontal class `r` (`D.toBaseHdg r ∈ D.base.rightIdeal`)
+carries a non-horizontal (nonzero) obstruction in at least one block (`∃ i, obBlock i r ≠ 0`), then:
+1. `D.ob r ≠ 0` (the genuine 1st-order deformation obstruction is nonzero!),
 2. `D.ob r ∈ LinearMap.ker D.sigma`,
-3. `LinearMap.ker D.sigma ≠ ⊥`, `¬ Function.Injective D.sigma` ve
+3. `LinearMap.ker D.sigma ≠ ⊥`, `¬ Function.Injective D.sigma`, and
    **`1 ≤ Module.finrank ℚ (LinearMap.ker D.sigma)`**! -/
 theorem split_directSum_nonblind_forces_semireg_ker_ne_bot
     (D : DeformationDefectAlgebra.{u}) {k : ℕ}
@@ -130,14 +133,14 @@ theorem split_directSum_nonblind_forces_semireg_ker_ne_bot
     omega
   exact ⟨hob_ne, hob_ker, hker_ne, hnot_inj, hfin_pos⟩
 
-/-- **AYRIK-TOPLAM `255 → 215` (`ker = 40`) DUVARINDAN DEĞİŞMELİ-OLMAYAN EĞRİ `16D` KAÇIŞ TANIĞI
+/-- **NON-ABELIAN CURVED `16D` ESCAPE WITNESS FROM THE SPLIT-SUM `255 → 215` (`ker = 40`) WALL
 (`nonabelian_curved_escape_from_split_wall_witness`)**:
-Sıfır hayaletli herhangi bir taban `A₀` üzerinde:
-- `dim D.obsSpace = 255` (`18`-bloklu `WIT-3` köşegen `Ext²₀` boyutu `15 · 17`),
-- `dim_ℚ(ker D.sigma) = 40` (ayrık-toplam 18. NO-GO çekirdeği: `rank = 215/255`),
-- buna karşın değişmeli-olmayan eğri altuzay `E_tw` (`dim = 16`) üzerinde
-  `ker(σ|_{E_tw}) = ⊥` sağlanarak **`D.birthPhantomIdempotent = 0`** ve
-  **`D.deformedAlgebra.phantomIdempotent = 0`** elde edilir! -/
+Over any zero-phantom base `A₀`:
+- `dim D.obsSpace = 255` (`18`-block `WIT-3` diagonal `Ext²₀` dimension `15 · 17`),
+- `dim_ℚ(ker D.sigma) = 40` (split-sum 18th NO-GO kernel: `rank = 215/255`),
+- yet on the non-abelian curved subspace `E_tw` (`dim = 16`), `ker(σ|_{E_tw}) = ⊥` holds,
+  yielding **`D.birthPhantomIdempotent = 0`** and
+  **`D.deformedAlgebra.phantomIdempotent = 0`**! -/
 theorem nonabelian_curved_escape_from_split_wall_witness
     (A₀ : ConiveauStarAlgebra.{0}) (h0 : A₀.phantomIdempotent = 0) :
     ∃ (D : DeformationDefectAlgebra.{0}) (E_tw : Submodule ℚ D.obsSpace),
@@ -222,16 +225,16 @@ theorem nonabelian_curved_escape_from_split_wall_witness
 
 end SplitDirectSumObstructionTheory
 
--- === BÖLÜM 2: Spin(2,4) ↔ SU(2,2) Kuga–Satake DefectAlgebra & Yazışma Aktarımı ===
+-- === SECTION 2: Spin(2,4) ↔ SU(2,2) Kuga–Satake DefectAlgebra & Correspondence Transfer ===
 
 section Spin24KugaSatakeDefectBridge
 
-/-- **CEBİRSEL-KORUYAN YAZIŞMA ALTINDA HODGE ALTUZAYI AKTARIMI
+/-- **HODGE SUBSPACE TRANSFER UNDER AN ALGEBRAIC-PRESERVING CORRESPONDENCE
 (`correspondence_preserves_alg_transfers_clayHodge_subspace`)**:
-Herhangi iki pürüzsüz projektif kompleks varyete `X^{d_X}, Y^{d_Y} / Spec ℂ` ve cebirsel sınıfları
-koruyan her rasyonel doğrusal yazışma `Φ : H^{2p}(X, ℚ) →ₗ[ℚ] H^{2q}(Y, ℚ)` için, kaynakta
-`V ≤ Alg^p(X)` ise `W ≤ Φ(V)` sağlayan her hedef altuzay `W ≤ canonicalAlgebraicClasses d_Y Y q`
-sağlar! -/
+For any two smooth projective complex varieties `X^{d_X}, Y^{d_Y} / Spec ℂ` and any rational
+linear correspondence `Φ : H^{2p}(X, ℚ) →ₗ[ℚ] H^{2q}(Y, ℚ)` preserving algebraic classes, if
+`V ≤ Alg^p(X)` at the source, then any target subspace satisfying `W ≤ Φ(V)` satisfies
+`W ≤ canonicalAlgebraicClasses d_Y Y q`! -/
 theorem correspondence_preserves_alg_transfers_clayHodge_subspace
     {X Y : Scheme.{u}} {dX dY p q : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})
@@ -250,10 +253,10 @@ theorem correspondence_preserves_alg_transfers_clayHodge_subspace
   rcases hCov hw with ⟨x, hxV, rfl⟩
   exact hAlg x (hV hxV)
 
-/-- **4-KATLI ORTA EŞBOYUTTAN TAM RESMİ CLAY HODGE (`fourfold_clayHodge_of_codimTwo`)**:
-Her pürüzsüz projektif 4-katlı `X / Spec ℂ` için `SatisfiesClayHodgeConjectureAt 4 toSpecX 2`
-tek başına tam `SatisfiesClayHodgeConjecture 4 toSpecX` verir (`p ∈ {0, 1, 3, 4}` ve `p > 4`
-koşulsuz olarak kanıtlıdır). -/
+/-- **FULL FORMAL CLAY HODGE FROM 4-FOLD MIDDLE CODIMENSION (`fourfold_clayHodge_of_codimTwo`)**:
+For every smooth projective 4-fold `X / Spec ℂ`, `SatisfiesClayHodgeConjectureAt 4 toSpecX 2`
+alone yields full `SatisfiesClayHodgeConjecture 4 toSpecX` (`p ∈ {0, 1, 3, 4}` and `p > 4`
+are proved unconditionally). -/
 theorem fourfold_clayHodge_of_codimTwo {X : Scheme.{u}}
     (toSpecX : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -268,15 +271,15 @@ theorem fourfold_clayHodge_of_codimTwo {X : Scheme.{u}}
   | 4 => exact satisfiesClayHodgeConjectureAt_dim 4 toSpecX
   | p + 5 => exact satisfiesClayHodgeConjectureAt_of_gt_dim 4 toSpecX (by omega)
 
-/-- **`Spin(2, 4) ↔ SU(2, 2)` KUGA–SATAKE `DefectAlgebra` AKTARIMI
+/-- **`Spin(2, 4) ↔ SU(2, 2)` KUGA–SATAKE `DefectAlgebra` TRANSFER
 (`kugaSatake_spin24_weil_defect_transfer`)**:
-İndirgenemez bir `(2, 4)` K3 öz-çarpımı `S × S` üzerinde `geometricConiveauStarAlgebra eSS`
-sıfır hayaletliyse (`e_Ph(S × S) = 0`) ve bir Kuga–Satake yazışması
-`Φ : H⁴(S × S, ℚ) →ₗ[ℚ] H⁴(A, ℚ)` cebirsel sınıfları koruyup Weil Hodge altuzayını `W_Weil`
-kaplıyorsa:
+If `geometricConiveauStarAlgebra eSS` on an irreducible `(2, 4)` K3 self-product `S × S` is
+phantom-free (`e_Ph(S × S) = 0`) and a Kuga–Satake correspondence
+`Φ : H⁴(S × S, ℚ) →ₗ[ℚ] H⁴(A, ℚ)` preserves algebraic classes and covers the Weil Hodge
+subspace `W_Weil`, then:
 1. **`W_Weil ≤ canonicalAlgebraicClasses 4 toSpecA 2`**,
-2. Her `w ∈ W_Weil` sınıfı `geometricMukaiChernDefectAlgebra 4 toSpecA eA` içindeki derece-2
-   hayalet dilimini doğrudan öldürür! -/
+2. Every class `w ∈ W_Weil` directly kills the degree-2 phantom slice in
+   `geometricMukaiChernDefectAlgebra 4 toSpecA eA`! -/
 theorem kugaSatake_spin24_weil_defect_transfer
     {SS A : Scheme.{u}}
     (toSpecSS : SS ⟶ SpecComplex.{u}) (toSpecA : A ⟶ SpecComplex.{u})
@@ -324,10 +327,10 @@ theorem kugaSatake_spin24_weil_defect_transfer
     · subst hq; rw [Pi.single_eq_same, Pi.single_eq_same]
     · rw [Pi.single_eq_of_ne hq, Pi.single_eq_of_ne hq]
 
-/-- **SIFIR-KUSURLU KUGA–SATAKE YAZIŞMASINDAN TAM 4-KATLI RESMİ CLAY HODGE
+/-- **FULL 4-FOLD FORMAL CLAY HODGE FROM ZERO-DEFECT KUGA–SATAKE CORRESPONDENCE
 (`kugaSatake_spin24_full_fourfold_clayHodge_of_defect_zero`)**:
-`Hdg²(A) ≤ W_hor ⊔ W_Weil`, `W_hor ≤ Alg²(A)` ve `W_Weil` sıfır-kusurlu `S × S` Kuga–Satake
-görüntüsündeyse **`SatisfiesClayHodgeConjecture 4 toSpecA`** koşulsuz sağlanır! -/
+If `Hdg²(A) ≤ W_hor ⊔ W_Weil`, `W_hor ≤ Alg²(A)`, and `W_Weil` lies in the zero-defect `S × S`
+Kuga–Satake image, then **`SatisfiesClayHodgeConjecture 4 toSpecA`** holds unconditionally! -/
 theorem kugaSatake_spin24_full_fourfold_clayHodge_of_defect_zero
     {SS A : Scheme.{u}}
     (toSpecSS : SS ⟶ SpecComplex.{u}) (toSpecA : A ⟶ SpecComplex.{u})
@@ -355,7 +358,7 @@ theorem kugaSatake_spin24_full_fourfold_clayHodge_of_defect_zero
 
 end Spin24KugaSatakeDefectBridge
 
--- === BÖLÜM 3: Şema-Düzeyi Shioda Koni-Birleşimi & Baskınlama DefectAlgebra İnişi ===
+-- === SECTION 3: Scheme-Level Shioda Cone-Join & Domination DefectAlgebra Descent ===
 
 section ShiodaConeJoinDefectDescent
 
@@ -385,15 +388,15 @@ private lemma canonicalAlgebraicClasses_four_eq_two_mul_two {X : Scheme.{u}}
     rintro d _ rfl _ _; congr 1
   exact h 4 (2 * 2) rfl
 
-/-- **ŞEMA-DÜZEYİ SHİODA YÜZEY-ÇARPIMI KONİ-BİRLEŞİMİ → RESMİ CLAY HODGE & `e_Ph = 0`
+/-- **SCHEME-LEVEL SHIODA SURFACE-PRODUCT CONE-JOIN → FORMAL CLAY HODGE & `e_Ph = 0`
 (`shioda_coneJoin_surface_prod_domination_clayHodge`)**:
-Resmi sıfır-serbest-alanlı bir 4-katlı `X⁴` (ör. `X_d⁴`), bir Manin patlatması `π : X̃⁴ ⟶ X⁴`
-(`HasManinBlowupCohomology π`) ve iki pürüzsüz projektif yüzeyin çarpımından gelen baskın
-morfizma `φ : Y² × Z² ⟶ X̃⁴` (`deg ≠ 0`, Shioda `3+3` koni-birleşimi!) taşıyorsa:
-`SatisfiesClayHodgeConjecture 4 (Y² × Z²)` varsayımı altında:
+If a formal zero-free-field 4-fold `X⁴` (e.g. `X_d⁴`) admits a Manin blowup `π : X̃⁴ ⟶ X⁴`
+(`HasManinBlowupCohomology π`) and a dominant morphism from the product of two smooth
+projective surfaces `φ : Y² × Z² ⟶ X̃⁴` (`deg ≠ 0`, Shioda `3+3` cone-join!), then under
+the hypothesis `SatisfiesClayHodgeConjecture 4 (Y² × Z²)`:
 1. **`SatisfiesClayHodgeConjecture 4 toSpecX`**,
-2. Her projektif gömülme `eX` için **`(geometricConiveauStarAlgebra eX).phantomIdempotent = 0`**
-   (ve `z_Ph = 0, e_br = 0`)! -/
+2. For every projective embedding `eX`, **`(geometricConiveauStarAlgebra eX).phantomIdempotent = 0`**
+   (as well as `z_Ph = 0, e_br = 0`)! -/
 theorem shioda_coneJoin_surface_prod_domination_clayHodge
     {Y Z Xt X : Scheme.{u}}
     (toSpecY : Y ⟶ SpecComplex.{u}) (toSpecZ : Z ⟶ SpecComplex.{u})
@@ -449,14 +452,14 @@ theorem shioda_coneJoin_surface_prod_domination_clayHodge
   have hzb := A.central_and_bridgeable_phantom_decomp.2.2.2.2.2.2.2.mp he0
   exact ⟨he0, hzb.1, hzb.2⟩
 
-/-- **SONLU SHİODA YAZIŞMA ÖRTÜSÜ İPTAL CEBİRSELLİĞİ
+/-- **FINITE SHIODA CORRESPONDENCE COVER CANCELLATION ALGEBRAICITY
 (`shioda_subspace_correspondence_cancellation_algebraicity`)**:
-Bir pürüzsüz projektif 4-katlı `X⁴` üzerinde sonlu bir aile `i : Fin n` boyunca cebirsel sınıfları
-koruyan yazışmalar `Φ i : H⁴(Z i, ℚ) →ₗ[ℚ] H⁴(X, ℚ)` (`SatisfiesClayHodgeConjectureAt 4 (Z i) 2`)
-bir altuzayı `W ≤ ⨆ i, map (Φ i) (Hdg²(Z i))` olarak kaplıyorsa:
+If over a smooth projective 4-fold `X⁴` a finite family `i : Fin n` of algebraic-preserving
+correspondences `Φ i : H⁴(Z i, ℚ) →ₗ[ℚ] H⁴(X, ℚ)` (`SatisfiesClayHodgeConjectureAt 4 (Z i) 2`)
+covers a subspace `W ≤ ⨆ i, map (Φ i) (Hdg²(Z i))`, then:
 1. **`W ≤ canonicalAlgebraicClasses 4 toSpecX 2`**,
-2. Her `w ∈ W` sınıfı `geometricMukaiChernDefectAlgebra 4 toSpecX eX` derece-2 hayalet dilimini
-   öldürür! -/
+2. Every class `w ∈ W` kills the degree-2 phantom slice of
+   `geometricMukaiChernDefectAlgebra 4 toSpecX eX`! -/
 theorem shioda_subspace_correspondence_cancellation_algebraicity
     {n : ℕ} {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -504,10 +507,11 @@ theorem shioda_subspace_correspondence_cancellation_algebraicity
     · subst hq; rw [Pi.single_eq_same, Pi.single_eq_same]
     · rw [Pi.single_eq_of_ne hq, Pi.single_eq_of_ne hq]
 
-/-- **SONLU SHİODA ÖRTÜSÜNDEN TAM 4-KATLI CLAY HODGE & `e_Ph = 0`
+/-- **FULL 4-FOLD CLAY HODGE & `e_Ph = 0` FROM FINITE SHIODA COVER
 (`shioda_fourfold_clayHodge_of_finite_surfaceJoin_cover`)**:
-`Hdg²(X⁴)` bir sonlu Clay-Hodge kaynak ailesinin cebirsel-koruyan yazışma görüntüleriyle
-kaplanıyorsa **`SatisfiesClayHodgeConjecture 4 toSpecX`** ve **`e_Ph(X⁴) = 0`** sağlanır! -/
+If `Hdg²(X⁴)` is covered by the images of algebraic-preserving correspondences from a finite
+family of Clay-Hodge sources, then **`SatisfiesClayHodgeConjecture 4 toSpecX`** and
+**`e_Ph(X⁴) = 0`** hold! -/
 theorem shioda_fourfold_clayHodge_of_finite_surfaceJoin_cover
     {n : ℕ} {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -552,17 +556,17 @@ theorem shioda_fourfold_clayHodge_of_finite_surfaceJoin_cover
 
 end ShiodaConeJoinDefectDescent
 
--- === BÖLÜM 4: Faz 56B Ana Sentezi ===
+-- === SECTION 4: Phase 56B Master Synthesis ===
 
 section Phase56BMasterSynthesis
 
-/-- **FAZ 56B ANA SENTEZİ (`phase56B_split_obstruction_and_shioda_defect_master_synthesis`)**:
-1. Soyut 18. NO-GO: Bağımsız `k`-bloklu ayrık-toplam deformasyonunda tek bir yatay-olmayan blok
-   zorunlu olarak `D.ob r ≠ 0`, `D.ob r ∈ ker D.sigma` ve `¬ Function.Injective D.sigma` verir;
-2. `Spin(2, 4)` Kuga–Satake aktarımı: `e_Ph(S × S) = 0` altında Kuga–Satake görüntüsündeki tüm
-   Weil sınıfları `Alg²(A)` içine iner;
-3. Şema-düzeyi Shioda koni-birleşimi: Manin patlatması + baskın `Y² × Z²` altında resmi
-   `SatisfiesClayHodgeConjecture 4 X` ve `e_Ph(X) = 0`! -/
+/-- **PHASE 56B MASTER SYNTHESIS (`phase56B_split_obstruction_and_shioda_defect_master_synthesis`)**:
+1. Abstract 18th NO-GO: In an independent `k`-block split-sum deformation, a single
+   non-horizontal block forces `D.ob r ≠ 0`, `D.ob r ∈ ker D.sigma`, and `¬ Function.Injective D.sigma`;
+2. `Spin(2, 4)` Kuga–Satake transfer: under `e_Ph(S × S) = 0`, all Weil classes in the
+   Kuga–Satake image descend into `Alg²(A)`;
+3. Scheme-level Shioda cone-join: under Manin blowup + dominant `Y² × Z²`, formal
+   `SatisfiesClayHodgeConjecture 4 X` and `e_Ph(X) = 0`! -/
 theorem phase56B_split_obstruction_and_shioda_defect_master_synthesis
     (D : DeformationDefectAlgebra.{u}) {k : ℕ}
     (obBlock : Fin k → D.horSub →ₗ[ℚ] D.obsSpace)

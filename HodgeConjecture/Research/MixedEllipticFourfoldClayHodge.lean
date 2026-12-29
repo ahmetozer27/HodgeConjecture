@@ -8,25 +8,25 @@ module
 public import HodgeConjecture.Research.EllipticAllPowersAndIsogenousAbelianClayHodge
 
 /-!
-# Faz 47C — Tam Tate–Imai–Murasaki Teoremi: Keyfî 4 Eliptik Eğri Çarpımı `E₁ × E₂ × E₃ × E₄`
+# Phase 47C — Full Tate–Imai–Murasaki Theorem: Arbitrary Product of 4 Elliptic Curves `E₁ × E₂ × E₃ × E₄`
 
-Bu modül, `0` yeni `structure` ve tamamen elemanter cebirsel kanıtlarla (Mumford–Tate grubu
-olmaksızın `ℚ[t]` UFD çarpanlara ayırma + sanal kısım oranları + `GL₂(ℚ)` izogeni indirgemesi +
-`det = 0` tamamen izotropik 2-düzlemler + bikuadratik CM cismi analizi!) **HERHANGİ 4 eliptik
-eğrinin** çarpımı `(E₁ × E₂) × (E₃ × E₄)` için koşulsuz tam 4-katlı Clay Hodge Varsayımını
-kanıtlar:
+This module proves the unconditional full 4-fold Clay Hodge Conjecture for the product
+`(E₁ × E₂) × (E₃ × E₄)` of **ANY 4 elliptic curves**, with `0` new `structure` and completely
+elementary algebraic proofs (without Mumford–Tate groups, via `ℚ[t]` UFD factorization +
+imaginary-part ratios + `GL₂(ℚ)` isogeny reduction + `det = 0` totally isotropic 2-planes +
+biquadratic CM field analysis!):
 
-1. **Bölüm 1 — Saf Cebir (5 İzogeni Bölünmesi `(4), (3,1), (2,2), (2,1,1), (1,1,1,1)`)**:
-   - `IsIsogenous`: `GL₂(ℚ)` Möbius izogeni denklik bağıntısı ve
+1. **Section 1 — Pure Algebra (5 Isogeny Partitions `(4), (3,1), (2,2), (2,1,1), (1,1,1,1)`)**:
+   - `IsIsogenous`: `GL₂(ℚ)` Möbius isogeny equivalence relation and
      `weightOne_dimTwo_hodgeOne_ne_bot_iff_iso` (`Hdg¹(V₁ ⊗ V₂) ≠ ⊥ ↔ IsIsogenous τ₁ τ₂`).
-   - `symThree_tensor_weightOne_hodge_eq_bot`: `(3, 1)` bölünmesi yokoluşu.
-   - `symTwo_iso_implies_weightOne_iso`: `(2, 2)` bölünmesinde `Sym²` eşleştirme indirgemesi.
-   - `weightOne_tensor_simple_of_noniso`: `(2, 1, 1)` için `V_σ ⊗ V_ρ` basitliği.
-   - `weightOne_tensor_iso_implies_pair_iso`: `(1, 1, 1, 1)` için tam izotropik 2-düzlem ve
-     çift-CM analizi.
-   - `weightOne_dimTwo_fourGeneral_hodge_eq_pairings`: Her `(τ₀, τ₁, τ₂, τ₃)` için
+   - `symThree_tensor_weightOne_hodge_eq_bot`: vanishing for the `(3, 1)` partition.
+   - `symTwo_iso_implies_weightOne_iso`: `Sym²` pairing reduction in the `(2, 2)` partition.
+   - `weightOne_tensor_simple_of_noniso`: simplicity of `V_σ ⊗ V_ρ` for `(2, 1, 1)`.
+   - `weightOne_tensor_iso_implies_pair_iso`: totally isotropic 2-plane and double-CM analysis
+     for `(1, 1, 1, 1)`.
+   - `weightOne_dimTwo_fourGeneral_hodge_eq_pairings`: for every `(τ₀, τ₁, τ₂, τ₃)`,
      `Hdg²(V₁ ⊗ V₂ ⊗ V₃ ⊗ V₄) = P₁₂ ⊔ P₁₃ ⊔ P₁₄`!
-2. **Bölüm 2 — Geometrik Karma Eliptik 4-Katlı `(E₁ × E₂) × (E₃ × E₄)`**:
+2. **Section 2 — Geometric Mixed Elliptic 4-Fold `(E₁ × E₂) × (E₃ × E₄)`**:
    - `mixedEllipticFourfold_clayHodge_iff_H1111`
    - `ellipticFourfold_mixed_clayHodge_unconditional`
    - `isogenous_to_mixedEllipticFourfold_clayHodge`
@@ -47,17 +47,17 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Saf Cebir — 5 İzogeni Bölünmesi İçin Tam Eşleştirme Teoremi ===
+-- === SECTION 1: Pure Algebra — Full Pairing Theorem for the 5 Isogeny Partitions ===
 
 section MixedFourEllipticAlgebra
 
-/-- İki eliptik periyodun `τ₁, τ₂ ∈ ℂ \ ℝ` üzerindeki `GL₂(ℚ)` Möbius izogeni bağıntısı. -/
+/-- `GL₂(ℚ)` Möbius isogeny relation on two elliptic periods `τ₁, τ₂ ∈ ℂ \\ ℝ`. -/
 def IsIsogenous (τ₁ τ₂ : ℂ) : Prop :=
   ∃ a b c d : ℚ, a * d - b * c ≠ 0 ∧ (c : ℂ) * τ₁ + (d : ℂ) ≠ 0 ∧
     τ₂ = ((a : ℂ) * τ₁ + (b : ℂ)) / ((c : ℂ) * τ₁ + (d : ℂ))
 
-/-- Yardımcı: `τ ∉ ℝ` (`τ ≠ starRingEnd ℂ τ`) iken sıfır olmayan `ℚ`-doğrusal `c τ + d` sıfır
-olmaz. -/
+/-- Helper: when `τ ∉ ℝ` (`τ ≠ starRingEnd ℂ τ`), a nonzero `ℚ`-linear combination `c τ + d` is
+nonzero. -/
 private lemma rat_linear_ne_zero_of_ne_conj {τ : ℂ} (hτ : τ ≠ starRingEnd ℂ τ)
     {c d : ℚ} (hcd : c ≠ 0 ∨ d ≠ 0) :
     (c : ℂ) * τ + (d : ℂ) ≠ 0 := by
@@ -125,8 +125,8 @@ lemma isIsogenous_trans {τ₁ τ₂ τ₃ : ℂ} (hτ₁ : τ₁ ≠ starRingEn
     dsimp only [c, d]; push_cast; ring
   rw [hnum, hden', div_div_div_cancel_right₀ hden₁]
 
-/-- Yardımcı: `τ₂ = (a τ₁ + b) / (c τ₁ + d)` (`a, b, c, d ∈ ℚ`) ve `τ₂ ∉ ℝ` ise `a d - b c ≠ 0`
-otomatiktir! -/
+/-- Helper: if `τ₂ = (a τ₁ + b) / (c τ₁ + d)` (`a, b, c, d ∈ ℚ`) and `τ₂ ∉ ℝ`, then `a d - b c ≠ 0` is
+automatic! -/
 private lemma isIsogenous_of_mobius {τ₁ τ₂ : ℂ} (hτ₂ : τ₂ ≠ starRingEnd ℂ τ₂)
     {a b c d : ℚ} (hden : (c : ℂ) * τ₁ + (d : ℂ) ≠ 0)
     (heq : τ₂ = ((a : ℂ) * τ₁ + (b : ℂ)) / ((c : ℂ) * τ₁ + (d : ℂ))) :
@@ -154,12 +154,12 @@ private lemma isIsogenous_of_mobius {τ₁ τ₂ : ℂ} (hτ₂ : τ₂ ≠ star
       linear_combination -hd_eq
     rw [hq, map_ratCast]
 
-/-- İki ağırlık-1 boyut-2 yapısının tensör çarpımındaki karmaşık Hodge taban vektörleri. -/
+/-- Complex Hodge basis vectors in the tensor product of two weight-1 dimension-2 structures. -/
 def mixedPairHodgeBasis (τ₁ τ₂ : ℂ) (f : Fin 2 → Bool) : CoordTensorC 2 := fun s ↦
   (if s 0 = 0 then (1 : ℂ) else if f 0 then τ₁ else starRingEnd ℂ τ₁) *
   (if s 1 = 0 then (1 : ℂ) else if f 1 then τ₂ else starRingEnd ℂ τ₂)
 
-/-- İki ağırlık-1 boyut-2 yapısının `(1, 1)`-Hodge sınıfları (`Hdg¹(V_{τ₁} ⊗ V_{τ₂})`). -/
+/-- `(1, 1)`-Hodge classes of two weight-1 dimension-2 structures (`Hdg¹(V_{τ₁} ⊗ V_{τ₂})`). -/
 def mixedPairHodge (τ₁ τ₂ : ℂ) : Submodule ℚ (CoordTensor 2) where
   carrier := {u | (fun s ↦ (u s : ℂ)) ∈
     Submodule.span ℂ
@@ -175,8 +175,8 @@ def mixedPairHodge (τ₁ τ₂ : ℂ) : Submodule ℚ (CoordTensor 2) where
     have heq : (fun s ↦ ((q • u) s : ℂ)) = (q : ℂ) • (fun s ↦ (u s : ℂ)) := by ext s; simp
     rw [Set.mem_ofPred_eq, heq]; exact Submodule.smul_mem _ (q : ℂ) hu
 
-/-- **İZOGENİ KARAKTERİZASYONU (`weightOne_dimTwo_hodgeOne_ne_bot_iff_iso`)**:
-`τ₁ ≠ τ̄₁` ve `τ₂ ≠ τ̄₂` için `Hdg¹(V_{τ₁} ⊗ V_{τ₂}) ≠ ⊥ ↔ IsIsogenous τ₁ τ₂`! -/
+/-- **ISOGENY CHARACTERIZATION (`weightOne_dimTwo_hodgeOne_ne_bot_iff_iso`)**:
+for `τ₁ ≠ τ̄₁` and `τ₂ ≠ τ̄₂`, `Hdg¹(V_{τ₁} ⊗ V_{τ₂}) ≠ ⊥ ↔ IsIsogenous τ₁ τ₂`! -/
 theorem weightOne_dimTwo_hodgeOne_ne_bot_iff_iso {τ₁ τ₂ : ℂ}
     (hτ₁ : τ₁ ≠ starRingEnd ℂ τ₁) (hτ₂ : τ₂ ≠ starRingEnd ℂ τ₂) :
     mixedPairHodge τ₁ τ₂ ≠ ⊥ ↔ IsIsogenous τ₁ τ₂ := by
@@ -292,11 +292,11 @@ theorem weightOne_dimTwo_hodgeOne_ne_bot_iff_iso {τ₁ τ₂ : ℂ}
     rw [hbot, Submodule.mem_bot] at hu_mem
     exact hu_ne hu_mem
 
-/-- Dört keyfî ağırlık-1 boyut-2 yapısının tensör çarpımındaki karmaşık Hodge tabanı. -/
+/-- Complex Hodge basis in the tensor product of four arbitrary weight-1 dimension-2 structures. -/
 def mixedHodgeBasis (τ : Fin 4 → ℂ) (f : Fin 4 → Bool) : CoordTensorC 4 := fun s ↦
   ∏ k : Fin 4, if s k = 0 then (1 : ℂ) else if f k then τ k else starRingEnd ℂ (τ k)
 
-/-- Dört ağırlık-1 boyut-2 yapısının `(2, 2)`-Hodge sınıfları (`Hdg²(V₀ ⊗ V₁ ⊗ V₂ ⊗ V₃)`). -/
+/-- `(2, 2)`-Hodge classes of four weight-1 dimension-2 structures (`Hdg²(V₀ ⊗ V₁ ⊗ V₂ ⊗ V₃)`). -/
 def mixedHodgeClasses (τ : Fin 4 → ℂ) : Submodule ℚ (CoordTensor 4) where
   carrier := {c | (fun s ↦ (c s : ℂ)) ∈ Submodule.span ℂ
     {w : CoordTensorC 4 | ∃ f : Fin 4 → Bool,
@@ -313,30 +313,30 @@ def mixedHodgeClasses (τ : Fin 4 → ℂ) : Submodule ℚ (CoordTensor 4) where
     have heq : (fun s ↦ ((q • c) s : ℂ)) = (q : ℂ) • (fun s ↦ (c s : ℂ)) := by ext s; simp
     rw [Set.mem_ofPred_eq, heq]; exact Submodule.smul_mem _ (q : ℂ) hc
 
-/-- Eşleştirme `(0, 1) | (2, 3)` altuzayı `P₁₂`. -/
+/-- Pairing `(0, 1) | (2, 3)` subspace `P₁₂`. -/
 def mixedPairing12 (τ : Fin 4 → ℂ) : Submodule ℚ (CoordTensor 4) :=
   Submodule.span ℚ {c : CoordTensor 4 |
     ∃ u ∈ mixedPairHodge (τ 0) (τ 1), ∃ v ∈ mixedPairHodge (τ 2) (τ 3),
       c = fun s ↦ u ![s 0, s 1] * v ![s 2, s 3]}
 
-/-- Eşleştirme `(0, 2) | (1, 3)` altuzayı `P₁₃`. -/
+/-- Pairing `(0, 2) | (1, 3)` subspace `P₁₃`. -/
 def mixedPairing13 (τ : Fin 4 → ℂ) : Submodule ℚ (CoordTensor 4) :=
   Submodule.span ℚ {c : CoordTensor 4 |
     ∃ u ∈ mixedPairHodge (τ 0) (τ 2), ∃ v ∈ mixedPairHodge (τ 1) (τ 3),
       c = fun s ↦ u ![s 0, s 2] * v ![s 1, s 3]}
 
-/-- Eşleştirme `(0, 3) | (1, 2)` altuzayı `P₁₄`. -/
+/-- Pairing `(0, 3) | (1, 2)` subspace `P₁₄`. -/
 def mixedPairing14 (τ : Fin 4 → ℂ) : Submodule ℚ (CoordTensor 4) :=
   Submodule.span ℚ {c : CoordTensor 4 |
     ∃ u ∈ mixedPairHodge (τ 0) (τ 3), ∃ v ∈ mixedPairHodge (τ 1) (τ 2),
       c = fun s ↦ u ![s 0, s 3] * v ![s 1, s 2]}
 
-/-- Tüm 3 ikili eşleştirme altuzayının toplamı `P₁₂ ⊔ P₁₃ ⊔ P₁₄`. -/
+/-- Sum of all 3 pairwise pairing subspaces `P₁₂ ⊔ P₁₃ ⊔ P₁₄`. -/
 def mixedPairingSpan (τ : Fin 4 → ℂ) : Submodule ℚ (CoordTensor 4) :=
   mixedPairing12 τ ⊔ mixedPairing13 τ ⊔ mixedPairing14 τ
 
-/-- Yardımcı: `mixedHodgeClasses τ` içindeki bir vektör tam olarak 6 ağırlık-2 taban vektörünün
-`ℂ`-doğrusal birleşimidir! -/
+/-- Helper: a vector in `mixedHodgeClasses τ` is a `ℂ`-linear combination of exactly 6 weight-2
+basis vectors! -/
 private lemma mem_mixedHodgeClasses_iff (τ : Fin 4 → ℂ) (c : CoordTensor 4) :
     c ∈ mixedHodgeClasses τ ↔
       ∃ z₁₂ z₃₄ z₁₃ z₂₄ z₁₄ z₂₃ : ℂ, ∀ s : Fin 4 → Fin 2,
@@ -410,7 +410,7 @@ private lemma mem_mixedHodgeClasses_iff (τ : Fin 4 → ℂ) (c : CoordTensor 4)
     · exact Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
     · exact Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
 
-/-- Yardımcı: 3 eşleştirme altuzayı `mixedHodgeClasses τ` içindedir (`P₁₂ ⊔ P₁₃ ⊔ P₁₄ ≤ Hdg²`). -/
+/-- Helper: the 3 pairing subspaces lie inside `mixedHodgeClasses τ` (`P₁₂ ⊔ P₁₃ ⊔ P₁₄ ≤ Hdg²`). -/
 private lemma mixedPairingSpan_le_mixedHodgeClasses (τ : Fin 4 → ℂ) :
     mixedPairingSpan τ ≤ mixedHodgeClasses τ := by
   have h12 : mixedPairing12 τ ≤ mixedHodgeClasses τ := by
@@ -493,7 +493,7 @@ private lemma mixedPairingSpan_le_mixedHodgeClasses (τ : Fin 4 → ℂ) :
     ring
   exact sup_le (sup_le h12 h13) h14
 
-/-- Yardımcı: 16-boyutlu `mixedHodgeBasis τ` tabanı `ℂ`-doğrusal bağımsızdır (`∀ k, τ k ≠ τ̄ k`). -/
+/-- Helper: the 16-dimensional basis `mixedHodgeBasis τ` is `ℂ`-linearly independent (`∀ k, τ k ≠ τ̄ k`). -/
 private lemma mixedHodgeBasis_linearIndependent (τ : Fin 4 → ℂ)
     (hτ : ∀ k : Fin 4, τ k ≠ starRingEnd ℂ (τ k)) :
     LinearIndependent ℂ (mixedHodgeBasis τ) := by
@@ -569,7 +569,7 @@ private lemma mixedHodgeBasis_linearIndependent (τ : Fin 4 → ℂ)
   · intro f' _ hf'; simp only [hf', ↓reduceIte, mul_zero]
   · intro h; exact absurd (Finset.mem_univ f) h
 
-/-- Yardımcı: `c ∈ mixedHodgeClasses τ` için 6 katsayı eşlenik çiftlerdir (`z₃₄ = z̄₁₂`,
+/-- Helper: for `c ∈ mixedHodgeClasses τ`, the 6 coefficients form conjugate pairs (`z₃₄ = z̄₁₂`,
 `z₂₄ = z̄₁₃`, `z₂₃ = z̄₁₄`). -/
 private lemma mem_mixedHodgeClasses_conj_iff (τ : Fin 4 → ℂ)
     (hτ : ∀ k : Fin 4, τ k ≠ starRingEnd ℂ (τ k)) (c : CoordTensor 4) :
@@ -666,8 +666,8 @@ private lemma mem_mixedHodgeClasses_conj_iff (τ : Fin 4 → ℂ)
   · rintro ⟨z₁₂, z₁₃, z₁₄, hz⟩
     exact ⟨z₁₂, starRingEnd ℂ z₁₂, z₁₃, starRingEnd ℂ z₁₃, z₁₄, starRingEnd ℂ z₁₄, hz⟩
 
-/-- `GL₂(ℚ)` koordinat-`k` taban değişimi: `τ_k = (a τ₀ + b) / (c τ₀ + d)` olduğunda
-`mixedHodgeClasses` ve `mixedPairingSpan`'i eşbiçimli olarak taşır! -/
+/-- `GL₂(ℚ)` coordinate-`k` change of basis: when `τ_k = (a τ₀ + b) / (c τ₀ + d)`, it
+isomorphically transports `mixedHodgeClasses` and `mixedPairingSpan`! -/
 private def coordSlotAct (k : Fin 4) (a b c d : ℚ) : CoordTensor 4 →ₗ[ℚ] CoordTensor 4 where
   toFun := fun x s ↦
     if s k = 0 then
@@ -697,8 +697,8 @@ private lemma coordSlotAct_comp_inv (k : Fin 4) {a b c d : ℚ} (hdet : a * d - 
       ext j; by_cases hj : j = k <;> simp [hj, hs1]
     rw [hs1']; field_simp [hdet]; ring
 
-/-- Yardımcı: `τ k = (a τ₀ + b) / (c τ₀ + d)` iken `coordSlotAct k a b c d`
-`mixedHodgeClasses (update τ k τ₀)`'ı `mixedHodgeClasses τ` içine gönderir! -/
+/-- Helper: when `τ k = (a τ₀ + b) / (c τ₀ + d)`, `coordSlotAct k a b c d` maps
+`mixedHodgeClasses (update τ k τ₀)` into `mixedHodgeClasses τ`! -/
 private lemma coordSlotAct_maps_mixedHodgeClasses (τ : Fin 4 → ℂ) (k : Fin 4)
     {τ₀ : ℂ} {a b c d : ℚ} (hden : (c : ℂ) * τ₀ + (d : ℂ) ≠ 0)
     (heq : τ k = ((a : ℂ) * τ₀ + (b : ℂ)) / ((c : ℂ) * τ₀ + (d : ℂ)))
@@ -784,8 +784,8 @@ private lemma coordSlotAct_maps_mixedHodgeClasses (τ : Fin 4 → ℂ) (k : Fin 
     dsimp only [fac]
     linear_combination z₁₂ * hb1 + z₃₄ * hb2 + z₁₃ * hb3 + z₂₄ * hb4 + z₁₄ * hb5 + z₂₃ * hb6
 
-/-- Yardımcı: `coordSlotAct k a b c d` `mixedPairingSpan (update τ k τ₀)`'ı `mixedPairingSpan τ`
-içine gönderir! -/
+/-- Helper: `coordSlotAct k a b c d` maps `mixedPairingSpan (update τ k τ₀)` into
+`mixedPairingSpan τ`! -/
 private lemma coordSlotAct_maps_mixedPairingSpan (τ : Fin 4 → ℂ) (k : Fin 4)
     {τ₀ : ℂ} {a b c d : ℚ} (hden : (c : ℂ) * τ₀ + (d : ℂ) ≠ 0)
     (heq : τ k = ((a : ℂ) * τ₀ + (b : ℂ)) / ((c : ℂ) * τ₀ + (d : ℂ)))
@@ -959,8 +959,8 @@ private lemma coordSlotAct_maps_mixedPairingSpan (τ : Fin 4 → ℂ) (k : Fin 4
     (Submodule.mem_sup_left (Submodule.mem_sup_right (h13 x₂ hx₂))))
     (Submodule.mem_sup_right (h14 x₁₄ hx₁₄))
 
-/-- Yardımcı: Koordinat-`k` periyodunu izogen bir `τ₀` ile değiştirmek eşleştirme teoremini
-korur! -/
+/-- Helper: replacing the coordinate-`k` period by an isogenous `τ₀` preserves the pairing
+theorem! -/
 private lemma mixedHodge_eq_pairings_of_isogenous_slot {τ : Fin 4 → ℂ}
     (hτ : ∀ j : Fin 4, τ j ≠ starRingEnd ℂ (τ j)) (k : Fin 4)
     {τ₀ : ℂ} (hτ₀ : τ₀ ≠ starRingEnd ℂ τ₀) (hiso : IsIsogenous τ₀ (τ k))
@@ -1026,8 +1026,8 @@ private lemma mixedHodge_eq_pairings_of_isogenous_slot {τ : Fin 4 → ℂ}
   rw [← hx_eq]
   exact coordSlotAct_maps_mixedPairingSpan τ k hden heq hy_pair
 
-/-- Yardımcı: `coordPermAct 4 σ` `mixedPairingSpan (τ ∘ σ)`'i `mixedPairingSpan τ` içine
-gönderir! -/
+/-- Helper: `coordPermAct 4 σ` maps `mixedPairingSpan (τ ∘ σ)` into
+`mixedPairingSpan τ`! -/
 private lemma coordPermAct_maps_mixedPairingSpan (τ : Fin 4 → ℂ) (σ : Equiv.Perm (Fin 4))
     {y : CoordTensor 4} (hy : y ∈ mixedPairingSpan (τ ∘ σ)) :
     coordPermAct 4 σ y ∈ mixedPairingSpan τ := by
@@ -1136,7 +1136,7 @@ private lemma coordPermAct_maps_mixedPairingSpan (τ : Fin 4 → ℂ) (σ : Equi
       (σ.injective.ne (by decide)) (σ.injective.ne (by decide)) (σ.injective.ne (by decide))
       u v hu hv
 
-/-- Yardımcı: `S₄` permütasyonu altında `mixedHodgeClasses ≤ mixedPairingSpan` değişmezdir! -/
+/-- Helper: `mixedHodgeClasses ≤ mixedPairingSpan` is invariant under `S₄` permutation! -/
 private lemma mixedHodge_eq_pairings_of_perm {τ : Fin 4 → ℂ} (σ : Equiv.Perm (Fin 4))
     (hσ : mixedHodgeClasses (τ ∘ σ) ≤ mixedPairingSpan (τ ∘ σ)) :
     mixedHodgeClasses τ ≤ mixedPairingSpan τ := by
@@ -1182,8 +1182,8 @@ private lemma mixedHodge_eq_pairings_of_perm {τ : Fin 4 → ℂ} (σ : Equiv.Pe
   rw [← hc_back]
   exact coordPermAct_maps_mixedPairingSpan τ σ hc'_pair
 
-/-- Yardımcı (Bölünme `(4)`): Tüm 4 periyot aynı (`τ, τ, τ, τ`) iken
-`mixedHodgeClasses (fun _ ↦ τ) ≤ mixedPairingSpan (fun _ ↦ τ)` (Faz 47B `r = 2` teoreminden!). -/
+/-- Helper (Partition `(4)`): when all 4 periods are equal (`τ, τ, τ, τ`),
+`mixedHodgeClasses (fun _ ↦ τ) ≤ mixedPairingSpan (fun _ ↦ τ)` (from the Phase 47B `r = 2` theorem!). -/
 private lemma mixedHodgeClasses_four_same (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) :
     mixedHodgeClasses (fun _ ↦ τ) ≤ mixedPairingSpan (fun _ ↦ τ) := by
   have h1_eq : ∀ u : CoordTensor 2,
@@ -1234,7 +1234,7 @@ private lemma mixedHodgeClasses_four_same (τ : ℂ) (hτ : τ ≠ starRingEnd �
         congr 1 <;> congr 1 <;> (ext t; fin_cases t <;> rfl)⟩))
   exact coordPermAct_maps_mixedPairingSpan (fun _ ↦ τ) σ hbase
 
-/-- Yardımcı: `mixedPairHodgeBasis` ailesi `ℂ`-doğrusal bağımsızdır (`τ₁ ≠ τ̄₁, τ₂ ≠ τ̄₂`). -/
+/-- Helper: the family `mixedPairHodgeBasis` is `ℂ`-linearly independent (`τ₁ ≠ τ̄₁, τ₂ ≠ τ̄₂`). -/
 private lemma mixedPairHodgeBasis_linearIndependent {τ₁ τ₂ : ℂ}
     (hτ₁ : τ₁ ≠ starRingEnd ℂ τ₁) (hτ₂ : τ₂ ≠ starRingEnd ℂ τ₂) :
     LinearIndependent ℂ (mixedPairHodgeBasis τ₁ τ₂) := by
@@ -1292,8 +1292,8 @@ private lemma mixedPairHodgeBasis_linearIndependent {τ₁ τ₂ : ℂ}
   · exact hTF
   · exact hTT
 
-/-- Yardımcı: Semplektik `J₂` vektörü (`J₂ ![0,1] = 1, J₂ ![1,0] = -1`) her `τ` için
-`mixedPairHodge τ τ` içindedir! -/
+/-- Helper: the symplectic vector `J₂` (`J₂ ![0,1] = 1, J₂ ![1,0] = -1`) lies in `mixedPairHodge τ τ`
+for every `τ`! -/
 private def sympJ2 : CoordTensor 2 := fun s ↦
   if s 0 = 0 ∧ s 1 = 1 then 1 else if s 0 = 1 ∧ s 1 = 0 then -1 else 0
 
@@ -1309,8 +1309,8 @@ private lemma sympJ2_mem_mixedPairHodge {τ : ℂ} (hτ : τ ≠ starRingEnd ℂ
   fin_cases a0 <;> fin_cases a1 <;>
     simp [sympJ2, mixedPairHodgeBasis] <;> field_simp [hd] <;> ring
 
-/-- **BÖLÜNME `(3, 1)` YOKOLUŞU (`symThree_tensor_weightOne_hodge_eq_bot`)**:
-`¬ IsIsogenous τ σ` iken `mixedHodgeClasses ![τ, τ, τ, σ] = ⊥`! -/
+/-- **PARTITION `(3, 1)` VANISHING (`symThree_tensor_weightOne_hodge_eq_bot`)**:
+when `¬ IsIsogenous τ σ`, `mixedHodgeClasses ![τ, τ, τ, σ] = ⊥`! -/
 theorem symThree_tensor_weightOne_hodge_eq_bot {τ σ : ℂ}
     (hτ : τ ≠ starRingEnd ℂ τ) (hσ : σ ≠ starRingEnd ℂ σ)
     (hni : ¬ IsIsogenous τ σ) :
@@ -1532,7 +1532,7 @@ theorem symThree_tensor_weightOne_hodge_eq_bot {τ σ : ℂ}
   simp only [h12_14, h13_14, hz14, hz0, map_zero, zero_mul, add_zero] at hs
   exact Rat.cast_eq_zero.mp hs
 
-/-- Yardımcı: Matris haritaları için halka homomorfizması geçiş özdeşlikleri. -/
+/-- Helper: ring homomorphism pushforward identities for matrix maps. -/
 private lemma matrix_map_transpose {m n R S : Type*} (M : Matrix m n R) (f : R → S) :
     M.transpose.map f = (M.map f).transpose := rfl
 
@@ -1558,12 +1558,12 @@ private lemma matrix_map_pow {n R S : Type*} [Fintype n] [DecidableEq n] [CommRi
   | 0 => by simp []
   | k + 1 => by rw [pow_succ, pow_succ, Matrix.map_mul, matrix_map_pow f A k]
 
-/-- Yardımcı: `3 × 3` simetrik form matrisi `J₃` (`xᵀ J₃ y = x₀ y₂ - 2 x₁ y₁ + x₂ y₀`). -/
+/-- Helper: `3 × 3` symmetric form matrix `J₃` (`xᵀ J₃ y = x₀ y₂ - 2 x₁ y₁ + x₂ y₀`). -/
 private def sym2J3 : Matrix (Fin 3) (Fin 3) ℚ :=
   ![![0, 0, 1], ![0, -2, 0], ![1, 0, 0]]
 
-/-- Yardımcı: `deg ≤ 2` polinomlar `p₀ * p₂ = p₁²` sağladığında `p₁ / p₀` derecesi `≤ 1` kesre
-sadeleşir (`ℚ[X]` Öklid bölgesi `gcd` kanıtı!). -/
+/-- Helper: when `deg ≤ 2` polynomials satisfy `p₀ * p₂ = p₁²`, `p₁ / p₀` reduces to a fraction of
+degree `≤ 1` (`ℚ[X]` Euclidean domain `gcd` proof!). -/
 private lemma poly_deg_le_two_sq_mobius {p₀ p₁ p₂ : Polynomial ℚ}
     (hd₀ : p₀.natDegree ≤ 2) (hd₂ : p₂.natDegree ≤ 2)
     (hsq : p₀ * p₂ = p₁ ^ 2)
@@ -1645,8 +1645,8 @@ private lemma poly_deg_le_two_sq_mobius {p₀ p₁ p₂ : Polynomial ℚ}
     _ = Polynomial.aeval σ p₁ := he₁.symm
     _ = Polynomial.aeval σ g * Polynomial.aeval σ q₁ := by rw [hq₁, map_mul]
 
-/-- **BÖLÜNME `(2, 2)` İZOGENİ TEOREMİ (`symTwo_iso_implies_weightOne_iso`)**:
-`¬ IsIsogenous τ σ` iken `mixedHodgeClasses ![τ, τ, σ, σ] ≤ mixedPairingSpan ![τ, τ, σ, σ]`! -/
+/-- **PARTITION `(2, 2)` ISOGENY THEOREM (`symTwo_iso_implies_weightOne_iso`)**:
+when `¬ IsIsogenous τ σ`, `mixedHodgeClasses ![τ, τ, σ, σ] ≤ mixedPairingSpan ![τ, τ, σ, σ]`! -/
 theorem symTwo_iso_implies_weightOne_iso {τ σ : ℂ}
     (hτ : τ ≠ starRingEnd ℂ τ) (hσ : σ ≠ starRingEnd ℂ σ)
     (hni : ¬ IsIsogenous τ σ) :
@@ -2212,24 +2212,24 @@ theorem symTwo_iso_implies_weightOne_iso {τ σ : ℂ}
         rw [eq_div_iff (mul_ne_zero hw hΔσ_ne)]; ring
       exact hni (isIsogenous_symm hσ hτ (isIsogenous_of_mobius hτ hden_mob hmob))
 
-/-- Yardımcı: `Fin 4` üzerindeki `4 × 4` simetrik form `q4` (`x₀ y₃ - x₁ y₂ - x₂ y₁ + x₃ y₀`). -/
+/-- Helper: `4 × 4` symmetric form `q4` on `Fin 4` (`x₀ y₃ - x₁ y₂ - x₂ y₁ + x₃ y₀`). -/
 private def pairFormQ4 : Matrix (Fin 4) (Fin 4) ℚ :=
   ![![0, 0, 0, 1], ![0, 0, -1, 0], ![0, -1, 0, 0], ![1, 0, 0, 0]]
 
-/-- `Fin 4` indeksi ile `Fin 2 × Fin 2` çifti arasındaki eşleme. -/
+/-- Equivalence between a `Fin 4` index and a `Fin 2 × Fin 2` pair. -/
 def idx4 : Fin 4 → Fin 2 × Fin 2 := ![(0, 0), (0, 1), (1, 0), (1, 1)]
 
 /-- `mixedPairHodgeBasis σ ρ f`'nin `Fin 4 → ℂ` vektörü. -/
 def pairVec4 (σ ρ : ℂ) (f : Fin 2 → Bool) : Fin 4 → ℂ :=
   fun i ↦ mixedPairHodgeBasis σ ρ f ![(idx4 i).1, (idx4 i).2]
 
-/-- Yardımcı: `Fin 4 → ℚ` vektörünü `CoordTensor 2`'ye çevirme. -/
+/-- Helper: converting a `Fin 4 → ℚ` vector into `CoordTensor 2`. -/
 private def vec4ToCoord2 (v : Fin 4 → ℚ) : CoordTensor 2 := fun t ↦
   if t 0 = 0 then (if t 1 = 0 then v 0 else v 1) else (if t 1 = 0 then v 2 else v 3)
 
-/-- **BASİTLİK TEOREMİ (`weightOne_tensor_simple_of_noniso`)**:
-`¬ IsIsogenous σ ρ` iken `V_σ ⊗ V_ρ ≅ ℚ⁴` basit bir saf `ℚ`-Hodge yapısıdır: karmaşıklaşması
-`H^{2,0} ⊕ H^{1,1} ⊕ H^{0,2}` içine ayrışan her `ℚ`-altuzay `W ≤ (Fin 4 → ℚ)` ya `⊥` ya `⊤`! -/
+/-- **SIMPLICITY THEOREM (`weightOne_tensor_simple_of_noniso`)**:
+when `¬ IsIsogenous σ ρ`, `V_σ ⊗ V_ρ ≅ ℚ⁴` is a simple pure `ℚ`-Hodge structure: every `ℚ`-subspace
+`W ≤ (Fin 4 → ℚ)` whose complexification decomposes into `H^{2,0} ⊕ H^{1,1} ⊕ H^{0,2}` is either `⊥` or `⊤`! -/
 theorem weightOne_tensor_simple_of_noniso {σ ρ : ℂ}
     (hσ : σ ≠ starRingEnd ℂ σ) (hρ : ρ ≠ starRingEnd ℂ ρ)
     (hni : ¬ IsIsogenous σ ρ)
@@ -2415,7 +2415,7 @@ theorem weightOne_tensor_simple_of_noniso {σ ρ : ℂ}
       rwa [Subspace.dual_finrank_eq] at h1
     exact Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le W) hle)
 
-/-- Yardımcı (Bölünme `(2, 1, 1)`): `τ, σ, ρ` ikili izogen-olmayan üç periyot iken
+/-- Helper (Partition `(2, 1, 1)`): when `τ, σ, ρ` are three pairwise non-isogenous periods,
 `mixedHodgeClasses ![τ, τ, σ, ρ] = ⊥`! -/
 private lemma mixedHodgeClasses_two_one_one {τ σ ρ : ℂ}
     (hτ : τ ≠ starRingEnd ℂ τ) (hσ : σ ≠ starRingEnd ℂ σ) (hρ : ρ ≠ starRingEnd ℂ ρ)
@@ -2633,8 +2633,8 @@ private lemma mixedHodgeClasses_two_one_one {τ σ ρ : ℂ}
   · exact hMij (s 0) (s 1) 2
   · exact hMij (s 0) (s 1) 3
 
-/-- Yardımcı: `Fin 4 → ℂ` uzayında `r : ℂ` için `(X - C r)` böleni ile bölünmeyen bir polinom
-`h ∣ (X - C r)^k` ise `h` birimdir (sabit). -/
+/-- Helper: in the space `Fin 4 → ℂ`, if a polynomial `h` not divisible by `(X - C r)` for `r : ℂ`
+satisfies `h ∣ (X - C r)^k`, then `h` is a unit (constant). -/
 private lemma eq_one_of_monic_dvd_X_sub_C_pow {h : Polynomial ℂ} (hmon : h.Monic)
     {r : ℂ} {k : ℕ} (hdvd : h ∣ (Polynomial.X - Polynomial.C r) ^ k)
     (hndvd : ¬ (Polynomial.X - Polynomial.C r) ∣ h) : h = 1 := by
@@ -2653,8 +2653,8 @@ private lemma eq_one_of_monic_dvd_X_sub_C_pow {h : Polynomial ℂ} (hmon : h.Mon
   exact Polynomial.eq_one_of_monic_natDegree_zero hmon
     (Polynomial.natDegree_eq_zero_of_isUnit hunit)
 
-/-- Yardımcı: `ℚ[X]` içinde indirgenemez ve monik `m` polinomunun `ℂ[X]` görüntüsü
-karesizdir (`∀ r : ℂ, ¬ (X - C r)^2 ∣ m.map (algebraMap ℚ ℂ)`). -/
+/-- Helper: the image in `ℂ[X]` of an irreducible monic polynomial `m` in `ℚ[X]` is
+squarefree (`∀ r : ℂ, ¬ (X - C r)^2 ∣ m.map (algebraMap ℚ ℂ)`). -/
 private lemma irreducible_monic_rat_map_squarefree {m : Polynomial ℚ}
     (hirr : Irreducible m) (hmon : m.Monic) (r : ℂ) :
     ¬ (Polynomial.X - Polynomial.C r) ^ 2 ∣ m.map (algebraMap ℚ ℂ) := by
@@ -2724,10 +2724,10 @@ private lemma irreducible_monic_rat_map_squarefree {m : Polynomial ℚ}
   simp at h10
 
 set_option maxHeartbeats 800000 in
--- 4×4 özdeğer / minimal polinom ayrışımının tek blokta doğrulanması için ek kalp atışı
-/-- **BÖLÜNME `(1, 1, 1, 1)` YOKOLUŞU (`weightOne_tensor_iso_implies_pair_iso`)**:
-İkili izogen-olmayan herhangi 4 periyot `τ : Fin 4 → ℂ` (`∀ i ≠ j, ¬ IsIsogenous (τ i) (τ j)`)
-için `mixedHodgeClasses τ = ⊥`! -/
+-- Extra heartbeat for verifying the 4×4 eigenvalue / minimal polynomial decomposition in a single block
+/-- **PARTITION `(1, 1, 1, 1)` VANISHING (`weightOne_tensor_iso_implies_pair_iso`)**:
+for any 4 pairwise non-isogenous periods `τ : Fin 4 → ℂ` (`∀ i ≠ j, ¬ IsIsogenous (τ i) (τ j)`),
+`mixedHodgeClasses τ = ⊥`! -/
 theorem weightOne_tensor_iso_implies_pair_iso {τ : Fin 4 → ℂ}
     (hτ : ∀ k : Fin 4, τ k ≠ starRingEnd ℂ (τ k))
     (hpair : ∀ i j : Fin 4, i ≠ j → ¬ IsIsogenous (τ i) (τ j)) :
@@ -3686,9 +3686,9 @@ theorem weightOne_tensor_iso_implies_pair_iso {τ : Fin 4 → ℂ}
       rwa [Polynomial.natDegree_map_eq_of_injective (algebraMap ℚ ℂ).injective] at h1
     exact contra_of_lam_rat (Matrix.trace A + m.coeff 2) hlam_rat (by omega)
 
-/-- **ANA CEBİRSEL TEOREM (`weightOne_dimTwo_fourGeneral_hodge_eq_pairings`)**:
-**HERHANGİ 4** ağırlık-1, boyut-2 saf `ℚ`-Hodge yapısı `τ : Fin 4 → ℂ` (`∀ k, τ k ≠ τ̄ k` —
-CM veya CM-olmayan, 5 izogeni bölünmesinin tamamı `(4), (3,1), (2,2), (2,1,1), (1,1,1,1)`!) için:
+/-- **MAIN ALGEBRAIC THEOREM (`weightOne_dimTwo_fourGeneral_hodge_eq_pairings`)**:
+for **ANY 4** weight-1, dimension-2 pure `ℚ`-Hodge structures `τ : Fin 4 → ℂ` (`∀ k, τ k ≠ τ̄ k` —
+CM or non-CM, across all 5 isogeny partitions `(4), (3,1), (2,2), (2,1,1), (1,1,1,1)`!):
 `Hdg²(V₀ ⊗ V₁ ⊗ V₂ ⊗ V₃) = P₁₂ ⊔ P₁₃ ⊔ P₁₄`! -/
 theorem weightOne_dimTwo_fourGeneral_hodge_eq_pairings (τ : Fin 4 → ℂ)
     (hτ : ∀ k : Fin 4, τ k ≠ starRingEnd ℂ (τ k)) :
@@ -3799,12 +3799,12 @@ theorem weightOne_dimTwo_fourGeneral_hodge_eq_pairings (τ : Fin 4 → ℂ)
 
 end MixedFourEllipticAlgebra
 
--- === BÖLÜM 2: Geometrik Karma Eliptik 4-Katlı `(E₁ × E₂) × (E₃ × E₄)` ===
+-- === SECTION 2: Geometric Mixed Elliptic 4-Fold `(E₁ × E₂) × (E₃ × E₄)` ===
 
 section MixedEllipticFourfoldGeometry
 
-/-- Yardımcı: 4 eliptik eğrinin `(E₀ × E₁) × (E₂ × E₃) ⟶ (E₀ × E₂) × (E₁ × E₃)` koordinat
-takası morfizması (`mixedFourfoldSwap23`). -/
+/-- Helper: coordinate-swap morphism `(E₀ × E₁) × (E₂ × E₃) ⟶ (E₀ × E₂) × (E₁ × E₃)` for 4
+elliptic curves (`mixedFourfoldSwap23`). -/
 private def mixedFourfoldSwap23 {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u}) :
@@ -3855,7 +3855,7 @@ private lemma mixedFourfoldSwap23_comp_inv {E₀ E₁ E₂ E₃ : Scheme.{u}}
       simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd,
         pullback.lift_fst_assoc, pullback.lift_snd_assoc, Category.id_comp]
 
-/-- Yardımcı: `mixedFourfoldSwap23` altında 4-lü dış çarpımın geri çekilmesi:
+/-- Helper: pullback of the 4-fold exterior product under `mixedFourfoldSwap23`:
 `swap23^*((x₀ ⊠ x₂) ⊠ (x₁ ⊠ x₃)) = (-1)^{k₂ k₁} ((x₀ ⊠ x₁) ⊠ (x₂ ⊠ x₃))`. -/
 private lemma mixedFourfoldSwap23_pullback_quadExt {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
@@ -4065,7 +4065,7 @@ private lemma mixedFourfoldSwap23_pullback_quadExt {E₀ E₁ E₂ E₃ : Scheme
     hA4.symm
   rw [cohomCast_comp] at h4; exact h4
 
-/-- Yardımcı: `mixedFourfoldSwap23` altında üst derece iz korunur
+/-- Helper: the top-degree trace is preserved under `mixedFourfoldSwap23`
 (`traceTop (sw^* β) = traceTop β`). -/
 private lemma mixedFourfoldSwap23_traceTop_pullback {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
@@ -4268,8 +4268,8 @@ private lemma mixedFourfoldSwap23_traceTop_pullback {E₀ E₁ E₂ E₃ : Schem
           (toSpecC := s02) (m := a.val) (by omega)
         simp only [hsub.elim u 0, TensorProduct.zero_tmul, map_zero]
 
-/-- Yardımcı: 4 eliptik eğrinin `(E₀ × E₁) × (E₂ × E₃) ⟶ (E₀ × E₁) × (E₃ × E₂)` son-iki
-takası (`mixedFourfoldSwap34`). -/
+/-- Helper: swap of the last two factors `(E₀ × E₁) × (E₂ × E₃) ⟶ (E₀ × E₁) × (E₃ × E₂)` for 4
+elliptic curves (`mixedFourfoldSwap34`). -/
 private def mixedFourfoldSwap34 {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u}) :
@@ -4311,7 +4311,7 @@ private lemma mixedFourfoldSwap34_comp_inv {E₀ E₁ E₂ E₃ : Scheme.{u}}
       simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd,
         pullback.lift_snd_assoc, Category.id_comp]
 
-/-- Yardımcı: `mixedFourfoldSwap34` altında 4-lü dış çarpımın geri çekilmesi:
+/-- Helper: pullback of the 4-fold exterior product under `mixedFourfoldSwap34`:
 `swap34^*((x₀ ⊠ x₁) ⊠ (x₃ ⊠ x₂)) = (-1)^{k₃ k₂} ((x₀ ⊠ x₁) ⊠ (x₂ ⊠ x₃))`. -/
 private lemma mixedFourfoldSwap34_pullback_quadExt {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
@@ -4433,7 +4433,7 @@ private lemma mixedFourfoldSwap34_pullback_quadExt {E₀ E₁ E₂ E₃ : Scheme
     (smoothProjective_pullback (d₁ := (1 + 1) + (1 + 1)) (d₂ := 1) p₄L hp₄L k₃ x₃)
   rw [hC, mul_comm k₂ k₃, map_smul]
 
-/-- Yardımcı: `mixedFourfoldSwap34` altında üst derece iz korunur
+/-- Helper: the top-degree trace is preserved under `mixedFourfoldSwap34`
 (`traceTop (sw^* β) = traceTop β`). -/
 private lemma mixedFourfoldSwap34_traceTop_pullback {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
@@ -4633,7 +4633,7 @@ private lemma mixedFourfoldSwap34_traceTop_pullback {E₀ E₁ E₂ E₃ : Schem
           (toSpecC := s01) (m := a.val) (by omega)
         simp only [hsub.elim u 0, TensorProduct.zero_tmul, map_zero]
 
-/-- Yardımcı: `mixedFourfoldSwap23` geri çekmesi `Alg^p` altuzayını korur. -/
+/-- Helper: the `mixedFourfoldSwap23` pullback preserves the subspace `Alg^p`. -/
 private lemma mixedFourfoldSwap23_pullback_mem_alg {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -4667,7 +4667,7 @@ private lemma mixedFourfoldSwap23_pullback_mem_alg {E₀ E₁ E₂ E₃ : Scheme
     (mixedFourfoldSwap23_comp_inv toSpec0 toSpec2 toSpec1 toSpec3)
     (mixedFourfoldSwap23_traceTop_pullback toSpec0 toSpec1 toSpec2 toSpec3) p α).1 hα
 
-/-- Yardımcı: `mixedFourfoldSwap34` geri çekmesi `Alg^p` altuzayını korur. -/
+/-- Helper: the `mixedFourfoldSwap34` pullback preserves the subspace `Alg^p`. -/
 private lemma mixedFourfoldSwap34_pullback_mem_alg {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -4701,7 +4701,7 @@ private lemma mixedFourfoldSwap34_pullback_mem_alg {E₀ E₁ E₂ E₃ : Scheme
     (mixedFourfoldSwap34_comp_inv toSpec0 toSpec1 toSpec3 toSpec2)
     (mixedFourfoldSwap34_traceTop_pullback toSpec0 toSpec1 toSpec2 toSpec3) p α).1 hα
 
-/-- Yardımcı: Dış çarpımların kupa çarpımı
+/-- Helper: cup product of exterior products
 `(u₁ ⊠ v₁) ⌣ (u₂ ⊠ v₂) = (-1)^{b₁ a₂} (u₁ ⌣ u₂) ⊠ (v₁ ⌣ v₂)`. -/
 private lemma mixed_externalProd_cup_externalProd {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -4802,7 +4802,7 @@ private lemma mixed_externalProd_cup_externalProd {X Y : Scheme.{u}} {d₁ d₂ 
   rw [cohomCast_comp] at hstep2
   rw [hstep2, map_smul, ← h5, cohomCast_comp]; rfl
 
-/-- Yardımcı: Eğri (`d = 1`) üzerinde `H^{2q}(E)` (`q ≤ 1`) tamamen Hodge'dur. -/
+/-- Helper: on a curve (`d = 1`), `H^{2q}(E)` (`q ≤ 1`) is entirely Hodge. -/
 private lemma mixed_curve_evenCohom_hodgeClasses_eq_top {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -4845,7 +4845,7 @@ private lemma mixed_curve_evenCohom_hodgeClasses_eq_top {E : Scheme.{u}}
   rw [eq_top_iff]; intro v _; change complexificationMap V.carrier v ∈ V.hodgePiece (q : ℤ)
   rw [htop]; trivial
 
-/-- Yardımcı: İki Hodge sınıfının dış çarpımı Hodge sınıfıdır (`Hdg^p ⊠ Hdg^q ≤ Hdg^{p+q}`). -/
+/-- Helper: the exterior product of two Hodge classes is a Hodge class (`Hdg^p ⊠ Hdg^q ≤ Hdg^{p+q}`). -/
 private lemma mixed_prod_externalProd_mem_hodgeClasses {X Y : Scheme.{u}} {d₁ d₂ p q : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -4921,9 +4921,9 @@ private lemma mixed_prod_externalProd_mem_hodgeClasses {X Y : Scheme.{u}} {d₁ 
   exact hmem_iSup
 
 set_option maxHeartbeats 600000 in
--- Künneth 3-parçalı Poincaré diklik açılımı için ek kalp atışı
-/-- Yardımcı: Herhangi iki eğri `E₀, E₁` çarpımında aşkın altuzay `T(E₀ × E₁)` tamamen
-`H¹(E₀) ⊠ H¹(E₁)` Künneth parçası içindedir! -/
+-- Extra heartbeat for the 3-part Künneth Poincaré orthogonality expansion
+/-- Helper: in the product of any two curves `E₀, E₁`, the transcendental subspace `T(E₀ × E₁)`
+lies entirely inside the Künneth piece `H¹(E₀) ⊠ H¹(E₁)`! -/
 private lemma curveProdSurface_transcendental_le_H1_H1 {E₀ E₁ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpec0] [IsProjectiveOverSpecC toSpec0]
@@ -5089,8 +5089,8 @@ private lemma curveProdSurface_transcendental_le_H1_H1 {E₀ E₁ : Scheme.{u}}
   rw [hx_sum, hx0_zero, hx2_zero, zero_add, add_zero]
   exact ⟨s1, rfl⟩
 
-/-- 4 eğrinin çarpımı `(E₀ × E₁) × (E₂ × E₃)` üzerinde `H¹(E₀) ⊠ H¹(E₁) ⊠ H¹(E₂) ⊠ H¹(E₃)`
-Künneth altuzayı (`mixedH1111Subspace`). -/
+/-- The Künneth subspace `H¹(E₀) ⊠ H¹(E₁) ⊠ H¹(E₂) ⊠ H¹(E₃)` on the product of 4 curves
+`(E₀ × E₁) × (E₂ × E₃)` (`mixedH1111Subspace`). -/
 def mixedH1111Subspace {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -5114,11 +5114,11 @@ def mixedH1111Subspace {E₀ E₁ E₂ E₃ : Scheme.{u}}
         (smoothProjective_externalProd (d₁ := 1) (d₂ := 1)
           (toSpecX := toSpec2) (toSpecY := toSpec3) 1 1 x₂ x₃)}
 
-/-- **KARMA 4-EĞRİ ÇARPIMINDA CLAY HODGE ⇔ `H¹¹¹¹ ∩ Hdg² ≤ Alg²`
+/-- **CLAY HODGE ON MIXED 4-CURVE PRODUCT ⇔ `H¹¹¹¹ ∩ Hdg² ≤ Alg²`
 (`mixedEllipticFourfold_clayHodge_iff_H1111`)**:
-Herhangi 4 pürüzsüz projektif eğri `E₀, E₁, E₂, E₃` (keyfî cinsli!) için `(E₀ × E₁) × (E₂ × E₃)`
-4-katlısının tam Clay Hodge Varsayımını sağlaması, yalnızca saf `(1, 1, 1, 1)` Künneth
-parçasındaki Hodge sınıflarının cebirsel olmasına eşdeğerdir! -/
+for any 4 smooth projective curves `E₀, E₁, E₂, E₃` (of arbitrary genus!), the full Clay Hodge
+Conjecture for the 4-fold `(E₀ × E₁) × (E₂ × E₃)` is equivalent to the algebraicity of Hodge
+classes solely in the pure `(1, 1, 1, 1)` Künneth piece! -/
 theorem mixedEllipticFourfold_clayHodge_iff_H1111 {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -5188,7 +5188,7 @@ theorem mixedEllipticFourfold_clayHodge_iff_H1111 {E₀ E₁ E₂ E₃ : Scheme.
       | tmul x₂ x₃ =>
         exact Submodule.subset_span ⟨x₀, x₁, x₂, x₃, rfl⟩
 
-/-- Yardımcı: İki eliptik eğri tabanı `B_A, B_B` üzerinde `CoordTensor 2 → H²(E_A × E_B)`. -/
+/-- Helper: map `CoordTensor 2 → H²(E_A × E_B)` over two elliptic curve bases `B_A, B_B`. -/
 private def mixedPairMap {E_A E_B : Scheme.{u}}
     (toSpecA : E_A ⟶ SpecComplex.{u}) (toSpecB : E_B ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecA] [IsProjectiveOverSpecC toSpecA]
@@ -5208,8 +5208,8 @@ private def mixedPairMap {E_A E_B : Scheme.{u}}
   map_smul' q u := by
     simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.smul_sum, mul_smul]
 
-/-- Yardımcı: `u ∈ mixedPairHodge τ_A τ_B` için `mixedPairMap B_A B_B u` hem Hodge hem de
-Lefschetz `(1, 1)` ile cebirseldir! -/
+/-- Helper: for `u ∈ mixedPairHodge τ_A τ_B`, `mixedPairMap B_A B_B u` is both Hodge and
+algebraic with Lefschetz `(1, 1)`! -/
 private lemma mixedPairMap_mem_hodge_and_alg {E_A E_B : Scheme.{u}}
     (toSpecA : E_A ⟶ SpecComplex.{u}) (toSpecB : E_B ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecA] [IsProjectiveOverSpecC toSpecA]
@@ -5380,7 +5380,7 @@ private lemma mixedPairMap_mem_hodge_and_alg {E_A E_B : Scheme.{u}}
       (Submodule.smul_mem _ b (hbasis_mem ![false, true] (by decide)))
   exact clay_lefschetz_one_one_unconditional (1 + 1) (fiberProdToSpecC toSpecA toSpecB) _ hhdg
 
-/-- Yardımcı: 4 eliptik eğri tabanı üzerinde `CoordTensor 4 → H⁴((E₀ × E₁) × (E₂ × E₃))`. -/
+/-- Helper: `CoordTensor 4 → H⁴((E₀ × E₁) × (E₂ × E₃))` over a basis of 4 elliptic curves. -/
 private def mixedQuadMap {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -5412,8 +5412,8 @@ private def mixedQuadMap {E₀ E₁ E₂ E₃ : Scheme.{u}}
   map_smul' q c := by simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.smul_sum,
     mul_smul]
 
-/-- Yardımcı: `mixedQuadMap` açık sol terse sahiptir, dolayısıyla hem kendisi hem `baseChange ℂ`
-uzantısı birebirdir! -/
+/-- Helper: `mixedQuadMap` has an explicit left inverse, so both it and its `baseChange ℂ`
+extension are injective! -/
 private lemma mixedQuadMap_exists_leftInverse {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -5538,7 +5538,7 @@ private lemma mixedQuadMap_exists_leftInverse {E₀ E₁ E₂ E₃ : Scheme.{u}}
       simp [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply, hk]
   · intro h; exact absurd (Finset.mem_univ s) h
 
-/-- Yardımcı: `mixedQuadMap` görüntüsü `mixedH1111Subspace` altuzayına eşittir. -/
+/-- Helper: the image of `mixedQuadMap` equals the subspace `mixedH1111Subspace`. -/
 private lemma mixedQuadMap_range_eq_H1111 {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -5589,8 +5589,8 @@ private lemma mixedQuadMap_range_eq_H1111 {E₀ E₁ E₂ E₃ : Scheme.{u}}
       (fun s ↦ by dsimp only [e, Equiv.coe_fn_mk]; congr 1; ring)).trans ?_
     simp only [Fintype.sum_prod_type, mul_smul]
 
-/-- Yardımcı: `τ k ≠ τ̄ k` iken `{mixedHodgeBasis τ f | f : Fin 4 → Bool}` tüm `CoordTensorC 4`
-uzayını gerer! -/
+/-- Helper: when `τ k ≠ τ̄ k`, `{mixedHodgeBasis τ f | f : Fin 4 → Bool}` spans the entire
+`CoordTensorC 4` space! -/
 private lemma mixedHodgeBasis_span_top {τ : Fin 4 → ℂ}
     (hτ : ∀ k : Fin 4, τ k ≠ starRingEnd ℂ (τ k)) :
     Submodule.span ℂ (Set.range (mixedHodgeBasis τ)) = ⊤ := by
@@ -5637,7 +5637,7 @@ private lemma mixedHodgeBasis_span_top {τ : Fin 4 → ℂ}
   rw [hsingle]
   exact Submodule.sum_mem _ fun f _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨f, rfl⟩)
 
-/-- Yardımcı: `mixedQuadMap` karmaşıklaştırmasının `mixedHodgeBasis τ f` üzerindeki açılımı. -/
+/-- Helper: expansion of the complexification of `mixedQuadMap` on `mixedHodgeBasis τ f`. -/
 private lemma mixedQuadMap_baseChange_hodgeBasis_eq {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -5779,8 +5779,8 @@ private lemma mixedQuadMap_baseChange_hodgeBasis_eq {E₀ E₁ E₂ E₃ : Schem
       congr 1; rw [Fin.prod_univ_four]; ring)).trans ?_
   simp only [Fintype.sum_prod_type, mul_smul]
 
-/-- Yardımcı: `mixedQuadMap` karmaşıklaştırması her `mixedHodgeBasis τ f` vektörünü
-`H^{r(f), 4 - r(f)}((E₀ × E₁) × (E₂ × E₃))` içine gönderir! -/
+/-- Helper: the complexification of `mixedQuadMap` maps each vector `mixedHodgeBasis τ f`
+into `H^{r(f), 4 - r(f)}((E₀ × E₁) × (E₂ × E₃))`! -/
 private lemma mixedQuadMap_baseChange_hodgeBasis {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -5950,7 +5950,7 @@ private lemma mixedQuadMap_baseChange_hodgeBasis {E₀ E₁ E₂ E₃ : Scheme.{
   change _ = LinearMap.baseChange ℂ (LinearMap.id (R := ℚ) (M := _)) _
   rw [LinearMap.baseChange_id, LinearMap.id_apply]; rfl
 
-/-- Yardımcı: `mixedQuadMap c` bir `(2, 2)`-Hodge sınıfı ise `c ∈ mixedHodgeClasses τ`! -/
+/-- Helper: if `mixedQuadMap c` is a `(2, 2)`-Hodge class, then `c ∈ mixedHodgeClasses τ`! -/
 private lemma mixedQuadMap_mem_mixedHodgeClasses_of_hodge {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -6085,7 +6085,7 @@ private lemma mixedQuadMap_mem_mixedHodgeClasses_of_hodge {E₀ E₁ E₂ E₃ :
   rw [Finset.mem_filter] at hf
   exact Submodule.subset_span ⟨f, hf.2, rfl⟩
 
-/-- Yardımcı: `c ∈ mixedPairingSpan τ` ise `mixedQuadMap c ∈ Alg²((E₀ × E₁) × (E₂ × E₃))`! -/
+/-- Helper: if `c ∈ mixedPairingSpan τ`, then `mixedQuadMap c ∈ Alg²((E₀ × E₁) × (E₂ × E₃))`! -/
 private lemma mixedQuadMap_mem_alg_of_pairingSpan {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -6377,7 +6377,7 @@ private lemma mixedQuadMap_mem_alg_of_pairingSpan {E₀ E₁ E₂ E₃ : Scheme.
   rw [map_add, map_add]
   exact Submodule.add_mem _ (Submodule.add_mem _ (hP12 c12 hc12) (hP13 c13 hc13)) (hP14 c14 hc14)
 
-/-- Yardımcı: Soyut şemada `SmoothOfRelativeDimension` örneği bağımsızlığı (`hodgeClasses`). -/
+/-- Helper: independence of the `SmoothOfRelativeDimension` instance on an abstract scheme (`hodgeClasses`). -/
 private lemma smooth_cast_hodgeClasses {X : Scheme.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [IsProjectiveOverSpecC toSpecX] {a b p : ℕ} (hab : a = b)
     {h₁ : SmoothOfRelativeDimension a toSpecX} {h₂ : SmoothOfRelativeDimension b toSpecX}
@@ -6386,7 +6386,7 @@ private lemma smooth_cast_hodgeClasses {X : Scheme.{u}} {toSpecX : X ⟶ SpecCom
     x ∈ (@smoothProjective_canonicalPureHodgeStructureEven _ b _ h₂ _ p).hodgeClasses := by
   subst hab; rw [Subsingleton.elim h₂ h₁]; exact hx
 
-/-- Yardımcı: Soyut şemada `SmoothOfRelativeDimension` örneği bağımsızlığı (`Alg`). -/
+/-- Helper: independence of the `SmoothOfRelativeDimension` instance on an abstract scheme (`Alg`). -/
 private lemma smooth_cast_alg {X : Scheme.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [IsProjectiveOverSpecC toSpecX] {a b p : ℕ} (hab : a = b)
     {h₁ : SmoothOfRelativeDimension a toSpecX} {h₂ : SmoothOfRelativeDimension b toSpecX}
@@ -6395,7 +6395,7 @@ private lemma smooth_cast_alg {X : Scheme.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     x ∈ @canonicalAlgebraicClasses _ b _ h₂ _ p := by
   subst hab; rw [Subsingleton.elim h₂ h₁]; exact hx
 
-/-- Yardımcı: Soyut şemada `SmoothOfRelativeDimension` örneği bağımsızlığı (`hodgePiece`). -/
+/-- Helper: independence of the `SmoothOfRelativeDimension` instance on an abstract scheme (`hodgePiece`). -/
 private lemma smooth_cast_hodgePiece {X : Scheme.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [IsProjectiveOverSpecC toSpecX] {a b k : ℕ} {r : ℤ} (hab : a = b)
     {h₁ : SmoothOfRelativeDimension a toSpecX} {h₂ : SmoothOfRelativeDimension b toSpecX}
@@ -6404,7 +6404,7 @@ private lemma smooth_cast_hodgePiece {X : Scheme.{u}} {toSpecX : X ⟶ SpecCompl
     z ∈ (@smoothProjective_canonicalPureHodgeStructure _ b _ h₂ _ k).hodgePiece r := by
   subst hab; rw [Subsingleton.elim h₂ h₁]; exact hz
 
-/-- Yardımcı: Soyut tabanlar `B₀..B₃` ve periyotlar `τ` üzerinde karma 4-katlı Clay Hodge. -/
+/-- Helper: mixed 4-fold Clay Hodge over abstract bases `B₀..B₃` and periods `τ`. -/
 private lemma ellipticFourfold_mixed_clayHodge_of_bases_clay {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -6473,7 +6473,7 @@ private lemma ellipticFourfold_mixed_clayHodge_of_bases_clay {E₀ E₁ E₂ E�
     (mixedQuadMap_mem_alg_of_pairingSpan toSpec0 toSpec1 toSpec2 toSpec3
       B₀ B₁ B₂ B₃ τ h10 h00 h11 h01 h12 h02 h13 h03 hc_pair)
 
-/-- Yardımcı: Soyut tabanlar `B₀..B₃` ve periyotlar `τ` üzerinde `H^{4,0} ≠ ⊥`. -/
+/-- Helper: `H^{4,0} ≠ ⊥` over abstract bases `B₀..B₃` and periods `τ`. -/
 private lemma ellipticFourfold_mixed_clayHodge_of_bases_h40 {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -6553,14 +6553,14 @@ private lemma ellipticFourfold_mixed_clayHodge_of_bases_h40 {E₀ E₁ E₂ E₃
     exact h1
   exact hz0_ne (hbc_inj (hz_zero.trans (map_zero _).symm))
 
-/-- **TAM TATE–IMAI–MURASAKİ TEOREMİ: KEYFÎ 4 ELİPTİK EĞRİ ÇARPIMI KOŞULSUZ TAM CLAY HODGE
+/-- **FULL TATE–IMAI–MURASAKI THEOREM: ARBITRARY PRODUCT OF 4 ELLIPTIC CURVES IS UNCONDITIONALLY FULL CLAY HODGE
 (`ellipticFourfold_mixed_clayHodge_unconditional`)**:
-**HERHANGİ 4 eliptik eğri** `E₀, E₁, E₂, E₃ / Spec ℂ` (`finrank ℚ H¹(E_k) = 2` — CM veya
-CM-olmayan, 5 izogeni bölünmesinin `(4), (3,1), (2,2), (2,1,1), (1,1,1,1)` **HER BİRİNDE**!)
-için `(E₀ × E₁) × (E₂ × E₃)` 4-katlısı:
-1. Koşulsuz tam 4-katlı `SatisfiesClayHodgeConjecture 4` sağlar,
-2. `H^{4, 0}((E₀ × E₁) × (E₂ × E₃)) ≠ ⊥` sağlar (tek-yönlü olmayan / non-uniruled!),
-3. `¬ HasCohomologicalDiagonalDecomposition` (köşegen ayrışımı kesinlikle yoktur!). -/
+For **ANY 4 elliptic curves** `E₀, E₁, E₂, E₃ / Spec ℂ` (`finrank ℚ H¹(E_k) = 2` — CM or
+non-CM, in **EVERY ONE** of the 5 isogeny partitions `(4), (3,1), (2,2), (2,1,1), (1,1,1,1)`!)
+the 4-fold `(E₀ × E₁) × (E₂ × E₃)` satisfies:
+1. Unconditional full 4-fold `SatisfiesClayHodgeConjecture 4`,
+2. `H^{4, 0}((E₀ × E₁) × (E₂ × E₃)) ≠ ⊥` (non-uniruled!),
+3. `¬ HasCohomologicalDiagonalDecomposition` (definitely has no diagonal decomposition!). -/
 theorem ellipticFourfold_mixed_clayHodge_unconditional {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -6654,12 +6654,12 @@ theorem ellipticFourfold_mixed_clayHodge_unconditional {E₀ E₁ E₂ E₃ : Sc
         (instSmoothOfRelativeDimension_fiberProd (d₁ := 1) (d₂ := 1))
         (instSmoothOfRelativeDimension_fiberProd (d₁ := 1) (d₂ := 1))) _ h40⟩
 
-/-- **`(E₀ × E₁) × (E₂ × E₃)` TARAFINDAN BASKINLANAN / İZOGEN HER 4-KATLI İÇİN CLAY HODGE
+/-- **CLAY HODGE FOR EVERY 4-FOLD DOMINATED BY / ISOGENOUS TO `(E₀ × E₁) × (E₂ × E₃)`
 (`isogenous_to_mixedEllipticFourfold_clayHodge`)**:
-Keyfî 4 eliptik eğri çarpımından `(E₀ × E₁) × (E₂ × E₃) ⟶ A⁴` baskın morfizması
-(`f_*(1) = deg • 1`, `deg ≠ 0`) kabul eden **HER** pürüzsüz projektif 4-katlı `A⁴` (özelde
-`E₀ × E₁ × E₂ × E₃`'e izogen her Abelyen 4-katlı ve pürüzsüz sonlu bölümler!) koşulsuz tam
-`SatisfiesClayHodgeConjecture 4 toSpecA` sağlar! -/
+**EVERY** smooth projective 4-fold `A⁴` admitting a dominant morphism
+`(E₀ × E₁) × (E₂ × E₃) ⟶ A⁴` (`f_*(1) = deg • 1`, `deg ≠ 0`) from an arbitrary product of 4 elliptic curves
+(in particular, every Abelian 4-fold isogenous to `E₀ × E₁ × E₂ × E₃` and smooth finite quotients!)
+unconditionally satisfies full `SatisfiesClayHodgeConjecture 4 toSpecA`! -/
 theorem isogenous_to_mixedEllipticFourfold_clayHodge {E₀ E₁ E₂ E₃ A : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})
@@ -6710,13 +6710,13 @@ theorem isogenous_to_mixedEllipticFourfold_clayHodge {E₀ E₁ E₂ E₃ A : Sc
     (ellipticFourfold_mixed_clayHodge_unconditional toSpec0 toSpec1 toSpec2 toSpec3
       hdim0 hdim1 hdim2 hdim3).1
 
-/-- **KARMA ELİPTİK 4-KATLI × HODGE–TATE MONOİDİ & PATLATMA ZİNCİRİ KAPATMASI
+/-- **MIXED ELLIPTIC 4-FOLD × HODGE–TATE MONOID & BLOWUP CHAIN CLOSURE
 (`mixedEllipticFourfold_prod_hodgeTate_and_blowup_clayHodge`)**:
-Keyfî 4 eliptik eğri `E₀, E₁, E₂, E₃` için `(E₀ × E₁) × (E₂ × E₃)`:
-1. Hodge–Tate monoidindeki her `T_HT^{d_T}` ile çarpıldığında (tüm `d ≥ 4` boyutlarında!) hem
-   sağdan hem soldan koşulsuz tam Clay Hodge sağlar,
-2. Kendisine `SmoothBlowupChainGeneral 4` ile bağlı her 4-katlı tam Clay Hodge sağlar,
-3. `ClayHodgeCenter` sınıfına üyedir! -/
+For arbitrary 4 elliptic curves `E₀, E₁, E₂, E₃`, `(E₀ × E₁) × (E₂ × E₃)`:
+1. When multiplied by any `T_HT^{d_T}` in the Hodge–Tate monoid (in all dimensions `d ≥ 4`!),
+   unconditionally satisfies full Clay Hodge on both the right and the left,
+2. Every 4-fold connected to it by `SmoothBlowupChainGeneral 4` satisfies full Clay Hodge,
+3. Is a member of the `ClayHodgeCenter` class! -/
 theorem mixedEllipticFourfold_prod_hodgeTate_and_blowup_clayHodge {E₀ E₁ E₂ E₃ : Scheme.{u}}
     (toSpec0 : E₀ ⟶ SpecComplex.{u}) (toSpec1 : E₁ ⟶ SpecComplex.{u})
     (toSpec2 : E₂ ⟶ SpecComplex.{u}) (toSpec3 : E₃ ⟶ SpecComplex.{u})

@@ -29,7 +29,7 @@ open CategoryTheory Limits AlgebraicTopology
 
 universe u
 
--- === BÖLÜM 1: Mathlib singularHomologyFunctor Üzerinden Tekil Homoloji ve Kohomoloji ===
+-- === SECTION 1: Singular Homology and Cohomology via Mathlib singularHomologyFunctor ===
 
 /-- Canonical `ℚ`-linear equivalence `ULift.{u} ℚ ≃ₗ[ℚ] ℚ`. -/
 def uliftRatEquiv : ULift.{u} ℚ ≃ₗ[ℚ] ℚ where

@@ -9,40 +9,41 @@ public import HodgeConjecture.Research.AtiyahDefectAndSemiregularityTest
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 
 /-!
-# Faz 42A: Otomatik Primitiflik (§3.2) ve G1 `ch₂ ≠ 0` Kesin Kıskaç / Cayley–Hamilton Kesmesi
+# Phase 42A: Automatic Primitivity (§3.2) and G1 `ch₂ ≠ 0` Exact Pinch / Cayley–Hamilton Truncation
 
-Bu bağımsız araştırma modülü **tek bir yeni `structure` dahi tanımlamadan** (`0 structure`,
-`0 sorry`, `0 admit`, `0 axiom`, `0 opaque`), iki temel yapısal sonucu ilk ilkelerden koşulsuz
-kanıtlar:
+Without defining even a single new `structure` (`0 structure`, `0 sorry`, `0 admit`, `0 axiom`,
+`0 opaque`), this standalone research module proves two fundamental structural results
+unconditionally from first principles:
 
-1. **Bölüm 1 — Otomatik Primitiflik ve Polarizasyonsuz `Phantom` Karakterizasyonu (§3.2)**:
-   - `coniveauOneOrthoSubspace` (`(N¹_sm H^{2m}(X))⊥`) ve `unpolarizedPhantomSubspace`
-     (`Hdg^m(X) ∩ (N¹_sm H^{2m}(X))⊥`) hiçbir projektif gömme/polarizasyon seçmeden tanımlanır.
-   - `coniveauOneOrtho_le_primitive`: Her indirgenemez `2m`-katlıda (`m ≥ 2`) ve her projektif
-     gömme `e` için `N¹_sm H^{2m}`'ye Poincaré-dik her sınıf **otomatik olarak primitiftir**
+1. **Section 1 — Automatic Primitivity and Unpolarized `Phantom` Characterization (§3.2)**:
+   - `coniveauOneOrthoSubspace` (`(N¹_sm H^{2m}(X))⊥`) and `unpolarizedPhantomSubspace`
+     (`Hdg^m(X) ∩ (N¹_sm H^{2m}(X))⊥`) are defined without choosing any projective embedding/polarization.
+   - `coniveauOneOrtho_le_primitive`: On any irreducible `2m`-fold (`m ≥ 2`) and for any projective
+     embedding `e`, every class Poincaré-orthogonal to `N¹_sm H^{2m}` is **automatically primitive**
      (`(N¹_sm)⊥ ≤ P^{2m}(X, e)`).
    - `primitivePhantomSubspace_map_subtype_eq_unpolarized` &
-     `primitivePhantomSubspace_image_embedding_independent`: `Phantom_{2m}(X, e)` alt uzayının
-     gömme/polarizasyon `e`'den tamamen bağımsız olduğu kanıtlanır.
-   - `fourfold_clayHodge_of_unpolarizedPhantom_eq_bot`: 4-katlılarda primitiflik ön-koşulu,
-     alt-boyut HC veya Lefschetz B varsayımı olmadan `Hdg²(X) ∩ (N¹_sm H⁴)⊥ = ⊥ → Clay HC`.
+     `primitivePhantomSubspace_image_embedding_independent`: Proves that the subspace `Phantom_{2m}(X, e)`
+     is completely independent of the embedding/polarization `e`.
+   - `fourfold_clayHodge_of_unpolarizedPhantom_eq_bot`: On 4-folds, without any primitivity precondition,
+     lower-dimensional HC, or Lefschetz B assumption, `Hdg²(X) ∩ (N¹_sm H⁴)⊥ = ⊥ → Clay HC`.
 
-2. **Bölüm 2 — G1 `ch₂ ≠ 0` Kesin Kıskacı (`r ≥ 6 ↔ r ≤ 5`) ve Cayley–Hamilton Kesmesi**:
+2. **Section 2 — G1 `ch₂ ≠ 0` Exact Pinch (`r ≥ 6 ↔ r ≤ 5`) and Cayley–Hamilton Truncation**:
    - `intB_kahlerB_pow_six`, `weilFormB_re_sq_eq_im_sq`, `weilFormB_re_mul_im_eq_zero`,
-     `weilFormB_im_sq_eq_neg32_vol`, `kahlerB_mul_weilFormB_eq_zero`: `CohB` üzerinde
-     monom açılımı gerektirmeyen saf cebirsel kesişim kimlikleri.
-   - `transferred_secantChEO_selfEulerChar_eq_zero`: Her `δ ≠ 0` için aktarılmış kesen karakteri
-     `v₁(δ) = -16 · T(secantChEO 1)` için tam HRR öz-Euler karakteristiği `χ(v₁(δ), v₁(δ)) = 0`.
-   - `secantChEO_topChern_ne_zero_of_rank_le_five`: `r ∈ {1, 2, 3, 4, 5}` ve `2c ∈ ℤ \ {0}` için
-     `c₆(r cos Ω_B + c · weilFormB.2) ≠ 0` — yani rank `r ≤ 5` hiçbir vektör demeti tam
-     `secantChEO` karakterini gerçekleştiremez (`r ≥ 6` zorunlu!).
-   - `secantSl6Atiyah_exact_full_chernCharacter`: Rank `r = 6` rasyonel matrisi
-     `secantSl6Atiyah ∈ sl₆(H^{1,1}(B_t, ℚ))` tüm 7 derecede (`ch₀..ch₆`) tam `6 · v₁(1)`'i
-     gerçekleştirir, ancak `J₆`-ters-komütatif 18D×15D = 270D bloğu tüm `q ≥ 0`'da sıfırlar
+     `weilFormB_im_sq_eq_neg32_vol`, `kahlerB_mul_weilFormB_eq_zero`: Purely algebraic intersection
+     identities on `CohB` requiring no monomial expansion.
+   - `transferred_secantChEO_selfEulerChar_eq_zero`: For every `δ ≠ 0`, the full HRR self-Euler
+     characteristic of the transferred secant character `v₁(δ) = -16 · T(secantChEO 1)` is
+     `χ(v₁(δ), v₁(δ)) = 0`.
+   - `secantChEO_topChern_ne_zero_of_rank_le_five`: For `r ∈ {1, 2, 3, 4, 5}` and `2c ∈ ℤ \ {0}`,
+     `c₆(r cos Ω_B + c · weilFormB.2) ≠ 0` — i.e., no vector bundle of rank `r ≤ 5` can realize
+     the full `secantChEO` character (`r ≥ 6` is forced!).
+   - `secantSl6Atiyah_exact_full_chernCharacter`: The rank `r = 6` rational matrix
+     `secantSl6Atiyah ∈ sl₆(H^{1,1}(B_t, ℚ))` realizes `6 · v₁(1)` verbatim in all 7 degrees
+     (`ch₀..ch₆`), yet annihilates the `J₆`-anticommuting 18D×15D = 270D block in all `q ≥ 0`
      (`secantSl6Atiyah_kills_anticommuting`).
-   - `cayleyHamilton_semireg_truncation_general`: Herhangi bir değişmeli `ℚ`-cebiri `R`,
-     herhangi bir rank `r ≥ 1`, herhangi bir `Δ : M_r(R)` ve izsiz `η ∈ sl_r(R)` için,
-     `σ₁(η) = … = σ_{r-1}(η) = 0 → ∀ n, tr(η Δⁿ) = 0` (evrensel Cayley–Hamilton kesmesi!).
+   - `cayleyHamilton_semireg_truncation_general`: For any commutative `ℚ`-algebra `R`, any rank
+     `r ≥ 1`, any `Δ : M_r(R)`, and any traceless `η ∈ sl_r(R)`,
+     `σ₁(η) = … = σ_{r-1}(η) = 0 → ∀ n, tr(η Δⁿ) = 0` (universal Cayley–Hamilton truncation!).
    - `secant_rankSix_pigeonhole_pinch`: `r ≥ 6 → (r² - 1) · 15 ≥ 525 > 480 = ∑_{q=1}^4 h^{q,q+2}`.
 -/
 
@@ -58,12 +59,12 @@ open scoped BigOperators Matrix TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Otomatik Primitiflik (§3.2) ve Polarizasyonsuz Phantom Karakterizasyonu ===
+-- === SECTION 1: Automatic Primitivity (§3.2) and Unpolarized Phantom Characterization ===
 
 section AutomaticPrimitivityAndUnpolarizedPhantom
 
-/-- Düzgün eşdüzey-1 orta kohomoloji alt uzayı `N¹_sm H^{2m}(X, ℚ)`'nun Poincaré dik tümleyeni
-`(N¹_sm H^{2m}(X))⊥ ⊆ H^{2m}(X, ℚ)` (hiçbir polarizasyon veya gömme seçimi içermez!). -/
+/-- The Poincaré orthogonal complement `(N¹_sm H^{2m}(X))⊥ ⊆ H^{2m}(X, ℚ)` of the smooth coniveau-1
+middle cohomology subspace `N¹_sm H^{2m}(X, ℚ)` (involves no choice of polarization or embedding!). -/
 def coniveauOneOrthoSubspace {X : Scheme.{u}} (m : ℕ) (toSpecX : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX] :
     Submodule ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecX)) (2 * m)) where
@@ -79,8 +80,8 @@ def coniveauOneOrthoSubspace {X : Scheme.{u}} (m : ℕ) (toSpecX : X ⟶ SpecCom
     change smoothProjective_middlePairing (m := m) (toSpecX := toSpecX) u (c • a) = 0
     rw [map_smul, ha u hu, smul_zero]
 
-/-- **Polarizasyonsuz Hayalet Alt Uzayı (`unpolarizedPhantomSubspace`)**:
-`Hdg^m(X) ∩ (N¹_sm H^{2m}(X))⊥ ⊆ H^{2m}(X, ℚ)` — tanımda primitiflik ve gömme seçimi yoktur. -/
+/-- **Unpolarized Phantom Subspace (`unpolarizedPhantomSubspace`)**:
+`Hdg^m(X) ∩ (N¹_sm H^{2m}(X))⊥ ⊆ H^{2m}(X, ℚ)` — the definition involves neither primitivity nor choice of embedding. -/
 def unpolarizedPhantomSubspace {X : Scheme.{u}} (m : ℕ) (toSpecX : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX] :
     Submodule ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecX)) (2 * m)) :=
@@ -164,9 +165,9 @@ private lemma ppsp_pullback_eq_zero_of_ortho_gysin {Y X : Scheme.{u}} {m d_Y : �
   rw [cohomCast_comp, map_zero] at hback
   exact hback
 
-/-- **OTOMATİK PRİMİTİFLİK TEOREMİ (`coniveauOneOrtho_le_primitive`)**:
-Her indirgenemez `2m`-katlı (`m ≥ 2`) ve her projektif gömme `e` için, düzgün eşdüzey-1
-alt uzayına (`N¹_sm H^{2m}(X)`) Poincaré-dik olan her sınıf **otomatik olarak primitiftir**! -/
+/-- **AUTOMATIC PRIMITIVITY THEOREM (`coniveauOneOrtho_le_primitive`)**:
+For every irreducible `2m`-fold (`m ≥ 2`) and every projective embedding `e`, every class
+Poincaré-orthogonal to the smooth coniveau-1 subspace (`N¹_sm H^{2m}(X)`) is **automatically primitive**! -/
 theorem coniveauOneOrtho_le_primitive {X : Scheme.{u}} {m : ℕ} (hm : 2 ≤ m)
     {toSpecX : X ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension (2 * m) toSpecX]
     [IsProjectiveOverSpecC toSpecX] [IrreducibleSpace X] (e : ProjectiveEmbedding toSpecX) :
@@ -195,9 +196,9 @@ theorem coniveauOneOrtho_le_primitive {X : Scheme.{u}} {m : ℕ} (hm : 2 ≤ m)
       hi_b_fund (hu Y_b (i_b ≫ toSpecX) i_b rfl)
   exact hbert (2 * m) (by omega) γ hkill
 
-/-- **TAM PRİMİTİFLİKSİZ HAYALET EŞİTLİĞİ (`primitivePhantomSubspace_map_subtype_eq_unpolarized`)**:
-`Phantom_{2m}(X, e)` alt uzayının `H^{2m}(X, ℚ)` içindeki görüntüsü tam olarak polarizasyonsuz
-`Hdg^m(X) ∩ (N¹_sm H^{2m}(X))⊥` kesişimine eşittir (tanımdaki primitiflik şartı gereksizdir!). -/
+/-- **EXACT PRIMITIVITY-FREE PHANTOM EQUALITY (`primitivePhantomSubspace_map_subtype_eq_unpolarized`)**:
+The image of the subspace `Phantom_{2m}(X, e)` inside `H^{2m}(X, ℚ)` equals the unpolarized
+intersection `Hdg^m(X) ∩ (N¹_sm H^{2m}(X))⊥` verbatim (the primitivity condition in the definition is redundant!). -/
 theorem primitivePhantomSubspace_map_subtype_eq_unpolarized {X : Scheme.{u}} {m : ℕ} (hm : 2 ≤ m)
     {toSpecX : X ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension (2 * m) toSpecX]
     [IsProjectiveOverSpecC toSpecX] [IrreducibleSpace X] (e : ProjectiveEmbedding toSpecX) :
@@ -213,9 +214,9 @@ theorem primitivePhantomSubspace_map_subtype_eq_unpolarized {X : Scheme.{u}} {m 
     exact (mem_primitivePhantomSubspace_iff_ortho_smoothConiveauOne e
       ⟨γ, hγPrim, hγHdg⟩).mpr hγOrtho
 
-/-- **POLARİZASYON / GÖMME BAĞIMSIZLIĞI (`primitivePhantomSubspace_image_embedding_independent`)**:
-İki farklı projektif gömme `e₁, e₂` seçildiğinde, dik izdüşüm operatörü `Π_{Phantom}` polarizasyona
-bağlı olsa da `Phantom_{2m}(X)` alt uzayının `H^{2m}(X, ℚ)` içindeki görüntüsü tamamen aynıdır. -/
+/-- **POLARIZATION / EMBEDDING INDEPENDENCE (`primitivePhantomSubspace_image_embedding_independent`)**:
+When two different projective embeddings `e₁, e₂` are chosen, even though the orthogonal projection
+operator `Π_{Phantom}` depends on the polarization, the image of `Phantom_{2m}(X)` inside `H^{2m}(X, ℚ)` is identical. -/
 theorem primitivePhantomSubspace_image_embedding_independent {X : Scheme.{u}} {m : ℕ} (hm : 2 ≤ m)
     {toSpecX : X ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension (2 * m) toSpecX]
     [IsProjectiveOverSpecC toSpecX] [IrreducibleSpace X]
@@ -227,7 +228,7 @@ theorem primitivePhantomSubspace_image_embedding_independent {X : Scheme.{u}} {m
   rw [primitivePhantomSubspace_map_subtype_eq_unpolarized hm e₁,
     primitivePhantomSubspace_map_subtype_eq_unpolarized hm e₂]
 
-/-- Polarizasyonsuz hayalet yokoluşu tam olarak `primitivePhantomSubspace e = ⊥` ile denktir. -/
+/-- Unpolarized phantom vanishing is equivalent to `primitivePhantomSubspace e = ⊥`. -/
 theorem unpolarizedPhantomSubspace_eq_bot_iff {X : Scheme.{u}} {m : ℕ} (hm : 2 ≤ m)
     {toSpecX : X ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension (2 * m) toSpecX]
     [IsProjectiveOverSpecC toSpecX] [IrreducibleSpace X] (e : ProjectiveEmbedding toSpecX) :
@@ -242,11 +243,11 @@ theorem unpolarizedPhantomSubspace_eq_bot_iff {X : Scheme.{u}} {m : ℕ} (hm : 2
   · intro hbot
     rw [hbot, Submodule.map_bot]
 
-/-- **4-KATLILARDA PRİMİTİFLİKSİZ & LEFSCHETZ-B'SİZ `N¹` HODGE TEOREMİ
+/-- **PRIMITIVITY-FREE & LEFSCHETZ-B-FREE `N¹` HODGE THEOREM ON 4-FOLDS
 (`fourfold_clayHodge_of_unpolarizedPhantom_eq_bot`)**:
-Herhangi bir indirgenemez pürüzsüz projektif 4-katlıda `Hdg²(X) ∩ (N¹_sm H⁴(X))⊥ = ⊥` koşulu
-(hiçbir gömme, primitiflik, alt-boyut HC veya Lefschetz B varsayımı olmaksızın) resmi Clay
-Hodge Varsayımı'nı (`SatisfiesClayHodgeConjecture 4 toSpecX`) doğrudan ve koşulsuz verir! -/
+On any irreducible smooth projective 4-fold, the condition `Hdg²(X) ∩ (N¹_sm H⁴(X))⊥ = ⊥`
+(without any embedding, primitivity, lower-dimensional HC, or Lefschetz B assumption) directly
+and unconditionally yields the official Clay Hodge Conjecture (`SatisfiesClayHodgeConjecture 4 toSpecX`)! -/
 theorem fourfold_clayHodge_of_unpolarizedPhantom_eq_bot {X : Scheme.{u}}
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension 4 toSpecX]
     [hprojX : IsProjectiveOverSpecC toSpecX] [IrreducibleSpace X]
@@ -267,12 +268,12 @@ theorem fourfold_clayHodge_of_unpolarizedPhantom_eq_bot {X : Scheme.{u}}
 
 end AutomaticPrimitivityAndUnpolarizedPhantom
 
--- === BÖLÜM 2: G1 `ch₂ ≠ 0` Kesin Kıskacı (`r ≥ 6 ↔ r ≤ 5`) ve Cayley–Hamilton Kesmesi ===
+-- === SECTION 2: G1 `ch₂ ≠ 0` Exact Pinch (`r ≥ 6 ↔ r ≤ 5`) and Cayley–Hamilton Truncation ===
 
 section SecantCh2PinchAndCayleyHamilton
 
-/-- `B_t = A_t × E²` üzerindeki temel sınıf integrali `∫_{B_t} : H•(B_t, ℚ) →ₗ[ℚ] ℚ`
-(`e₀∧e₁∧…∧e₁₁` katsayısı). -/
+/-- Fundamental class integral `∫_{B_t} : H•(B_t, ℚ) →ₗ[ℚ] ℚ` on `B_t = A_t × E²`
+(coefficient of `e₀∧e₁∧…∧e₁₁`). -/
 def intB : CohB →ₗ[ℚ] ℚ where
   toFun β := extCoord 12 β Finset.univ
   map_add' x y := by simp
@@ -480,13 +481,13 @@ private lemma intB_volB : intB volB = 1 := by
   simp
 
 /-- **`∫_{B_t} Ω_B(δ)⁶ = 720 / δ²` (`intB_kahlerB_pow_six`)**:
-Her `δ ≠ 0` için 6-katlı Kähler hacmi tam olarak `720 / δ²` (özellikle `δ = 1` için `720`,
-norm-dışı `δ = 3` için `80`). -/
+For every `δ ≠ 0`, the 6-fold Kähler volume is exactly `720 / δ²` (in particular, `720` for `δ = 1`,
+`80` for non-norm `δ = 3`). -/
 theorem intB_kahlerB_pow_six (δ : ℚ) :
     intB ((kahlerB δ) ^ 6) = 720 / δ ^ 2 := by
   rw [kahlerB_pow_six_eq, map_smul, intB_volB, smul_eq_mul, mul_one, div_eq_mul_inv, inv_pow]
 
-/-- `CohB × CohB` karmaşık eşleniği `(u, v) ↦ (u, -v)`. -/
+/-- Complex conjugation `(u, v) ↦ (u, -v)` on `CohB × CohB`. -/
 private def ppspCconjB (x : CohB × CohB) : CohB × CohB := (x.1, -x.2)
 
 private lemma cmulB_assoc' (x y z : CohB × CohB) :
@@ -610,7 +611,7 @@ private lemma gVec_pair_mem_even (a b : Fin 6) :
   dsimp only [cmulB]; rw [ha1, ha2, hb1, hb2]
   exact ⟨sub_mem (hι u1 v1) (hι u2 v2), add_mem (hι u1 v2) (hι u2 v1)⟩
 
-/-- `weilFormB` elemanları çift-derecelidir (`evenSubalgebra 12`). -/
+/-- The elements of `weilFormB` are even-degree (`evenSubalgebra 12`). -/
 lemma weilFormB_mem_even :
     weilFormB.1 ∈ evenSubalgebra 12 ∧ weilFormB.2 ∈ evenSubalgebra 12 := by
   have hmul : ∀ x y : CohB × CohB,
@@ -627,8 +628,8 @@ lemma weilFormB_mem_even :
   exact hmul _ _ (hmul _ _ (gVec_pair_mem_even 0 1) (gVec_pair_mem_even 2 3))
     (gVec_pair_mem_even 4 5)
 
-/-- **WEİL SINIFININ KÄHLER PRİMİTİFLİĞİ (`kahlerB_mul_weilFormB_eq_zero`)**:
-Her `δ ∈ ℚ` için `Ω_B(δ) ∧ weilFormB.1 = 0` ve `Ω_B(δ) ∧ weilFormB.2 = 0`! -/
+/-- **KÄHLER PRIMITIVITY OF THE WEIL CLASS (`kahlerB_mul_weilFormB_eq_zero`)**:
+For every `δ ∈ ℚ`, `Ω_B(δ) ∧ weilFormB.1 = 0` and `Ω_B(δ) ∧ weilFormB.2 = 0`! -/
 theorem kahlerB_mul_weilFormB_eq_zero (δ : ℚ) :
     kahlerB δ * weilFormB.1 = 0 ∧ kahlerB δ * weilFormB.2 = 0 := by
   have hw_kill : ∀ k : Fin 6, wB k * weilFormB.1 = 0 ∧ wB k * weilFormB.2 = 0 := by
@@ -684,10 +685,10 @@ theorem kahlerB_mul_weilFormB_eq_zero (δ : ℚ) :
   · simp only [add_mul, smul_mul_assoc, (hw_kill 0).2, (hw_kill 1).2, (hw_kill 2).2,
       (hw_kill 3).2, (hw_kill 4).2, (hw_kill 5).2, smul_zero, add_zero]
 
-/-- **WEİL KARMAŞIK İZOTROPİ VE ÖZ-KESİŞİM TEOREMİ (`weilFormB_squares_and_pairing`)**:
+/-- **WEIL COMPLEX ISOTROPY AND SELF-INTERSECTION THEOREM (`weilFormB_squares_and_pairing`)**:
 1. `weilFormB.1 ^ 2 = weilFormB.2 ^ 2`,
 2. `weilFormB.1 * weilFormB.2 = 0`,
-3. `weilFormB.2 ^ 2 = (-32 : ℚ) • volB` (dolayısıyla `intB (weilFormB.2 ^ 2) = -32` ve
+3. `weilFormB.2 ^ 2 = (-32 : ℚ) • volB` (hence `intB (weilFormB.2 ^ 2) = -32` and
    `weilFormB.2 ^ 2 = (-2 / 45 : ℚ) • (kahlerB 1) ^ 6`)! -/
 theorem weilFormB_squares_and_pairing :
     weilFormB.1 * weilFormB.1 = weilFormB.2 * weilFormB.2 ∧
@@ -827,22 +828,22 @@ theorem weilFormB_squares_and_pairing :
   · rw [him_sq, kahlerB_pow_six_eq 1, smul_smul]
     congr 1; norm_num
 
-/-- Ölçeklenmiş aktarılmış kesen karakteri `v₁(δ) = -16 · T(secantChEO 1)`:
+/-- Scaled transferred secant character `v₁(δ) = -16 · T(secantChEO 1)`:
 `1 - (1/2) Ω_B(δ)² + δ⁻¹ · weilFormB.2 + (1/24) Ω_B(δ)⁴ - (1/720) Ω_B(δ)⁶`. -/
 def secantUnitCh (δ : ℚ) : CohB :=
   (1 : CohB) - (1 / 2 : ℚ) • (kahlerB δ) ^ 2 + δ⁻¹ • weilFormB.2 +
     (1 / 24 : ℚ) • (kahlerB δ) ^ 4 - (1 / 720 : ℚ) • (kahlerB δ) ^ 6
 
-/-- `v₁(δ)^∨` dual Chern karakteri (tek dereceli `ch₃` işaret değiştirir). -/
+/-- Dual Chern character `v₁(δ)^∨` (odd-degree `ch₃` flips sign). -/
 def secantUnitChDual (δ : ℚ) : CohB :=
   (1 : CohB) - (1 / 2 : ℚ) • (kahlerB δ) ^ 2 - δ⁻¹ • weilFormB.2 +
     (1 / 24 : ℚ) • (kahlerB δ) ^ 4 - (1 / 720 : ℚ) • (kahlerB δ) ^ 6
 
-/-- **AKTARILMIŞ KESEN ÖZ-EULER KARAKTERİSTİĞİ SIFIRLANMASI
+/-- **VANISHING OF TRANSFERRED SECANT SELF-EULER CHARACTERISTIC
 (`transferred_secantChEO_selfEulerChar_eq_zero`)**:
-Her `δ ≠ 0` ve `a² + b² + c² + e² = δ` için:
+For every `δ ≠ 0` and `a² + b² + c² + e² = δ`:
 1. `secantUnitCh δ = (-16 : ℚ) • sixfoldUnitaryTransfer δ a b c e (secantChEO 1)`,
-2. **HRR öz-Euler karakteristiği tam olarak `χ(v₁(δ), v₁(δ)) = (-2 - 30 + 32) / δ² = 0`**! -/
+2. **The HRR self-Euler characteristic is identically `χ(v₁(δ), v₁(δ)) = (-2 - 30 + 32) / δ² = 0`**! -/
 theorem transferred_secantChEO_selfEulerChar_eq_zero (δ : ℚ) (hδ : δ ≠ 0)
     (a b c e : ℚ) (hsum : a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ) :
     secantUnitCh δ = (-16 : ℚ) • sixfoldUnitaryTransfer δ a b c e (secantChEO 1) ∧
@@ -1046,18 +1047,18 @@ theorem transferred_secantChEO_selfEulerChar_eq_zero (δ : ℚ) (hδ : δ ≠ 0)
     rw [h0, h2, h4, intB_kahlerB_pow_six δ, weilFormB_squares_and_pairing.2.2.2.1]
     field_simp [hδ]; ring
 
-/-- `r · cos(Ω_B) + c · weilFormB.2` kesen ailesinin tam Newton üst Chern sınıfı `c₆` katsayısı
-(`c₆ = secantTopChernCoeff r c • Ω_B⁶`, `weilFormB.2² = -(2/45) Ω_B⁶` kullanılarak). -/
+/-- Exact Newton top Chern class `c₆` coefficient of the secant family `r · cos(Ω_B) + c · weilFormB.2`
+(`c₆ = secantTopChernCoeff r c • Ω_B⁶`, using `weilFormB.2² = -(2/45) Ω_B⁶`). -/
 def secantTopChernCoeff (r : ℕ) (c : ℚ) : ℚ :=
   let a : ℚ := -(r : ℚ) / 2
   let b : ℚ := (r : ℚ) / 24
   let d : ℚ := -(r : ℚ) / 720
   0 - a ^ 3 / 6 + 6 * a * b - (4 / 45 : ℚ) * c ^ 2 - 120 * d
 
-/-- **ÜST CHERN SINIFI RANK TABANI TEOREMİ (`secantChEO_topChern_ne_zero_of_rank_le_five`)**:
-`1 ≤ r ≤ 5` ve `c₃ = 2c · weilFormB.2 ∈ H⁶(ℤ) \ {0}` (`∃ k : ℤ, k ≠ 0 ∧ c = k / 2`) sağlayan
-**HİÇBİR** `(r, c)` çiftinde `c₆(r cos Ω_B + c · weilFormB.2) = 0` olamaz! Dolayısıyla tam
-`secantChEO` Chern karakterini gerçekleştiren her vektör demetinin rankı **`r ≥ 6`** olmalıdır. -/
+/-- **TOP CHERN CLASS RANK LOWER BOUND THEOREM (`secantChEO_topChern_ne_zero_of_rank_le_five`)**:
+For **NO** pair `(r, c)` satisfying `1 ≤ r ≤ 5` and `c₃ = 2c · weilFormB.2 ∈ H⁶(ℤ) \ {0}` (`∃ k : ℤ, k ≠ 0 ∧ c = k / 2`)
+can `c₆(r cos Ω_B + c · weilFormB.2) = 0` hold! Hence every vector bundle realizing the full
+`secantChEO` Chern character must have rank **`r ≥ 6`**. -/
 theorem secantChEO_topChern_ne_zero_of_rank_le_five (r : ℕ) (hr1 : 1 ≤ r) (hr5 : r ≤ 5)
     (c : ℚ) (hk : ∃ k : ℤ, k ≠ 0 ∧ c = (k : ℚ) / 2) :
     secantTopChernCoeff r c ≠ 0 := by
@@ -1065,7 +1066,7 @@ theorem secantChEO_topChern_ne_zero_of_rank_le_five (r : ℕ) (hr1 : 1 ≤ r) (h
   have hkq : (k : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hk_ne
   have hk_sq_pos : (0 : ℚ) < (k : ℚ) ^ 2 := sq_pos_of_ne_zero hkq
   interval_cases r
-  · -- r = 1: 1/16 - (1/45) k² = 0 ⇔ 45 = 16 k² (imkânsız: 16 ∤ 45!)
+  · -- r = 1: 1/16 - (1/45) k² = 0 ⇔ 45 = 16 k² (impossible: 16 ∤ 45!)
     intro h0
     dsimp only [secantTopChernCoeff] at h0
     have h45 : (45 : ℚ) = 16 * (k : ℚ) ^ 2 := by linarith
@@ -1083,15 +1084,15 @@ theorem secantChEO_topChern_ne_zero_of_rank_le_five (r : ℕ) (hr1 : 1 ≤ r) (h
     intro h0
     dsimp only [secantTopChernCoeff] at h0
     nlinarith
-  · -- r = 5: 5/16 - (1/45) k² = 0 ⇔ 225 = 16 k² (imkânsız: 16 ∤ 225!)
+  · -- r = 5: 5/16 - (1/45) k² = 0 ⇔ 225 = 16 k² (impossible: 16 ∤ 225!)
     intro h0
     dsimp only [secantTopChernCoeff] at h0
     have h225 : (225 : ℚ) = 16 * (k : ℚ) ^ 2 := by linarith
     have h225z : (225 : ℤ) = 16 * k ^ 2 := by exact_mod_cast h225
     omega
 
-/-- Rank-6 `sl₆(H^{1,1}(B_t, ℚ))` kesen Atiyah matrisinin `3 × 3` karmaşık çekirdeği:
-`i · Ω_B(1) · I₃ + W_C` (`W_C` döngüsel Weil bloğu `(6·i·p₀, p₁, p₂)`). -/
+/-- The `3 × 3` complex kernel of the rank-6 `sl₆(H^{1,1}(B_t, ℚ))` secant Atiyah matrix:
+`i · Ω_B(1) · I₃ + W_C` (`W_C` cyclic Weil block `(6·i·p₀, p₁, p₂)`). -/
 def secantC3Atiyah : Matrix (Fin 3) (Fin 3) (CohB × CohB) :=
   Matrix.of fun i j ↦ match i, j with
     | 0, 0 => (0, kahlerB 1)
@@ -1102,7 +1103,7 @@ def secantC3Atiyah : Matrix (Fin 3) (Fin 3) (CohB × CohB) :=
     | 2, 0 => p2B
     | _, _ => 0
 
-/-- **RANK-6 `ch₂ ≠ 0` KESEN ATİYAH MATRİSİ (`secantSl6Atiyah`)**:
+/-- **RANK-6 `ch₂ ≠ 0` SECANT ATIYAH MATRIX (`secantSl6Atiyah`)**:
 `realify3x3 secantC3Atiyah ∈ sl₆(H^{1,1}(B_t, ℚ))`. -/
 def secantSl6Atiyah : Matrix (Fin 6) (Fin 6) CohB :=
   realify3x3 secantC3Atiyah
@@ -1375,10 +1376,10 @@ private lemma secantKW_base_identities :
     by rw [hK_pow 5, realify3x3_trace', Fin.sum_univ_three]; simp [diagM, kCoeff],
     by rw [hK_pow 6, realify3x3_trace', Fin.sum_univ_three]; simp [diagM, kCoeff]; module⟩
 
-/-- **TAM 7-DERECELİ `sl₆(H^{1,1})` KESEN CHERN KARAKTERİ GERÇEKLEŞMESİ
+/-- **FULL 7-DEGREE `sl₆(H^{1,1})` SECANT CHERN CHARACTER REALIZATION
 (`secantSl6Atiyah_exact_full_chernCharacter`)**:
-`secantSl6Atiyah ∈ sl₆(H^{1,1}(B_t, ℚ))` matrisi **tüm 7 derecede (`ch₀..ch₆`)** tam olarak
-`6 · v₁(1) = -96 · T(secantChEO 1)` Chern karakterini gerçekleştirir:
+The matrix `secantSl6Atiyah ∈ sl₆(H^{1,1}(B_t, ℚ))` realizes **across all 7 degrees (`ch₀..ch₆`)** the exact
+Chern character `6 · v₁(1) = -96 · T(secantChEO 1)`:
 `ch₀ = 6`, `ch₁ = 0`, `ch₂ = -3 Ω_B²`, `ch₃ = 6 weilFormB.2`, `ch₄ = (1/4) Ω_B⁴`,
 `ch₅ = 0`, `ch₆ = -(1/120) Ω_B⁶`! -/
 theorem secantSl6Atiyah_exact_full_chernCharacter :
@@ -1554,13 +1555,13 @@ theorem secantSl6Atiyah_exact_full_chernCharacter :
   simp only [inv_one, one_smul, smul_add, smul_sub, smul_smul]
   module
 
-/-- `J₆ = diag([[0, -1], [1, 0]] × 3)` gerçelleştirme karmaşık yapısı. -/
+/-- Realification complex structure `J₆ = diag([[0, -1], [1, 0]] × 3)`. -/
 def J6Mat : Matrix (Fin 6) (Fin 6) CohB :=
   realify3x3 (Matrix.of fun i j ↦ if i = j then (0, (1 : CohB)) else 0)
 
-/-- **`J₆`-TERS-KOMÜTATİF YARI-DÜZENLİLİK KÖRLÜĞÜ (`secantSl6Atiyah_kills_anticommuting`)**:
-`J₆ * η = -η * J₆` sağlayan her `η` engeli (18D × 15D = 270D engel bloğu!) için
-`atiyahSemireg secantSl6Atiyah q η = 0` **tüm dereceler `q : ℕ` boyunca** özdeş sıfırdır! -/
+/-- **`J₆`-ANTICOMMUTING SEMIREGULARITY BLINDNESS (`secantSl6Atiyah_kills_anticommuting`)**:
+For every obstruction `η` satisfying `J₆ * η = -η * J₆` (an 18D × 15D = 270D obstruction block!),
+`atiyahSemireg secantSl6Atiyah q η = 0` vanishes identically **across all degrees `q : ℕ`**! -/
 theorem secantSl6Atiyah_kills_anticommuting (η : Matrix (Fin 6) (Fin 6) CohB)
     (hAnti : J6Mat * η = -(η * J6Mat)) (q : ℕ) :
     atiyahSemireg secantSl6Atiyah q η = 0 := by
@@ -1616,13 +1617,13 @@ theorem secantSl6Atiyah_kills_anticommuting (η : Matrix (Fin 6) (Fin 6) CohB)
   dsimp only [atiyahSemireg, LinearMap.coe_mk, AddHom.coe_mk]
   rw [htr0, smul_zero]
 
-/-- **EVRENSEL CAYLEY–HAMİLTON YARI-DÜZENLİLİK KESME TEOREMİ
+/-- **UNIVERSAL CAYLEY–HAMILTON SEMIREGULARITY TRUNCATION THEOREM
 (`cayleyHamilton_semireg_truncation_general`)**:
-Herhangi bir değişmeli `ℚ`-cebiri `R` (ör. `EvenCohB`), herhangi bir rank `r ≥ 1`, herhangi bir
-Atiyah matrisi `Δ : M_r(R)` ve herhangi bir izsiz engel `η ∈ sl_r(R)` (`η.trace = 0`) için:
-eğer ilk `r - 1` yarı-düzenlilik haritası sıfırsa (`∀ k, 1 ≤ k < r → tr(η Δ^k) = 0`),
-o hâlde **TÜM** yüksek dereceler `n : ℕ` için `tr(η Δ^n) = 0` (ve tüm `q : ℕ` için
-`atiyahSemireg Δ q η = 0`) özdeş olarak sıfırlanır! -/
+For any commutative `ℚ`-algebra `R` (e.g., `EvenCohB`), any rank `r ≥ 1`, any
+Atiyah matrix `Δ : M_r(R)`, and any traceless obstruction `η ∈ sl_r(R)` (`η.trace = 0`):
+if the first `r - 1` semiregularity maps vanish (`∀ k, 1 ≤ k < r → tr(η Δ^k) = 0`),
+then `tr(η Δ^n) = 0` for **ALL** higher degrees `n : ℕ` (and `atiyahSemireg Δ q η = 0` for all `q : ℕ`)
+vanishes identically! -/
 theorem cayleyHamilton_semireg_truncation_general {R : Type*} [CommRing R] [Algebra ℚ R]
     {r : ℕ} (Δ η : Matrix (Fin r) (Fin r) R) (hTr0 : η.trace = 0)
     (hLow : ∀ k : ℕ, 1 ≤ k → k < r → (η * Δ ^ k).trace = 0) :
@@ -1670,7 +1671,7 @@ theorem cayleyHamilton_semireg_truncation_general {R : Type*} [CommRing R] [Alge
             ih (n - r + i) (by omega), smul_zero]
         rw [hsum0, neg_zero]
 
-/-- `r = 3` Cayley–Hamilton kesmesi: `σ₀ = 0 ∧ σ₁ = 0` tüm `q : ℕ` için `σ_q = 0` zorlar! -/
+/-- `r = 3` Cayley–Hamilton truncation: `σ₀ = 0 ∧ σ₁ = 0` forces `σ_q = 0` for all `q : ℕ`! -/
 theorem cayleyHamilton_semireg_truncation_sl3 {R : Type*} [CommRing R] [Algebra ℚ R]
     (Δ η : Matrix (Fin 3) (Fin 3) R) (hTr0 : η.trace = 0)
     (h0 : atiyahSemireg Δ 0 η = 0) (h1 : atiyahSemireg Δ 1 η = 0) (q : ℕ) :
@@ -1688,10 +1689,10 @@ theorem cayleyHamilton_semireg_truncation_sl3 {R : Type*} [CommRing R] [Algebra 
   dsimp only [atiyahSemireg, LinearMap.coe_mk, AddHom.coe_mk]
   rw [hall (q + 1), smul_zero]
 
-/-- **G1 `ch₂ ≠ 0` KESİN `r ≥ 6 ↔ r ≤ 5` KISKAÇ TEOREMİ (`secant_rankSix_pigeonhole_pinch`)**:
-1. Tam `secantChEO` karakteri vektör demetleri için `r ≥ 6` zorlar (`r ≤ 5`'te `c₆ ≠ 0`),
-2. Ancak `r ≥ 6` için sabit-endomorfizmli engel uzayı `dim(sl_r ⊗ H^{0,2}(E⁶)) = 15(r² - 1) ≥ 525`,
-   tüm iz-sıfır yarı-düzenlilik hedefi `∑_{q=1}^4 h^{q,q+2}(E⁶) = 120+225+120+15 = 480`'i aşar
+/-- **G1 `ch₂ ≠ 0` SHARP `r ≥ 6 ↔ r ≤ 5` PIGEONHOLE PINCH THEOREM (`secant_rankSix_pigeonhole_pinch`)**:
+1. The full `secantChEO` character forces `r ≥ 6` for vector bundles (`c₆ ≠ 0` for `r ≤ 5`),
+2. Yet for `r ≥ 6`, the constant-endomorphism obstruction space `dim(sl_r ⊗ H^{0,2}(E⁶)) = 15(r² - 1) ≥ 525`
+   exceeds the entire trace-zero semiregularity target `∑_{q=1}^4 h^{q,q+2}(E⁶) = 120+225+120+15 = 480`
    (`ker(σ) ≥ 45`)! -/
 theorem secant_rankSix_pigeonhole_pinch :
     (∀ r : ℕ, 1 ≤ r → r ≤ 5 → ∀ c : ℚ, (∃ k : ℤ, k ≠ 0 ∧ c = (k : ℚ) / 2) →

@@ -63,7 +63,7 @@ namespace HodgeConjecture.Cohomology
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
--- === BÖLÜM 1: İndirgenmiş Tamlık Altşeması Z_sch, Pürüzsüz Konum Z_reg ve Tekil Konum Z_sing ===
+-- === SECTION 1: Reduced Integral Subscheme Z_sch, Smooth Locus Z_reg and Singular Locus Z_sing ===
 
 section SubvarietyScheme
 
@@ -353,7 +353,7 @@ lemma subvarietySingComplexPoints_subset [IsProjectiveOverSpecC toSpecC] (η : X
 
 end SubvarietyScheme
 
--- === BÖLÜM 2A: Standart Pürüzsüz Yerel Halkaların Tamlık Bölgesi Olması ===
+-- === SECTION 2A: Integral Domain Property of Standard Smooth Local Rings ===
 
 section SmoothStalkIsDomain
 
@@ -1428,7 +1428,7 @@ theorem smooth_stalk_isDomain {S : Type u} [CommRing S] [Algebra (ULift.{u} ℂ)
 
 end SmoothStalkIsDomain
 
--- === BÖLÜM 2B: Ek Bağıntılarla Submersive Presentation, Kesin Eşboyut ve Altmanifold Grafiği ===
+-- === SECTION 2B: Submersive Presentation with Additional Relations, Exact Codimension and Submanifold Chart ===
 
 section ExactCodimensionAndCharts
 
@@ -3048,7 +3048,7 @@ theorem smooth_subvariety_local_complete_intersection
     fun q a ha ↦ hevS_poly q a (Metric.ball_subset_ball hδ_le ha),
     hg_mem, hΦ_has', hslice⟩
 
--- === BÖLÜM 2C: Kesin Boyut Teoremi (`r = d - p`) ve Holomorfik Altmanifold Grafikleri ===
+-- === SECTION 2C: Exact Dimension Theorem (`r = d - p`) and Holomorphic Submanifold Charts ===
 
 /-- On any affine open `U` containing `η`, the vanishing ideal sheaf `(subvarietyIdeal η).ideal U`
 equals the prime ideal `U.property.primeIdealOf ⟨η, hη⟩`. -/
@@ -4115,7 +4115,7 @@ theorem exists_holomorphicSubmanifoldChart_subvariety {X : Scheme.{u}} {d p : �
 
 end ExactCodimensionAndCharts
 
--- === BÖLÜM 3: Sonlu Düzgün Karmaşık Altmanifold Katmanlaması ===
+-- === SECTION 3: Finite Smooth Complex Submanifold Stratification ===
 
 section SmoothStratification
 
@@ -4311,7 +4311,7 @@ theorem exists_smoothStratification_of_codim_ge {X : Scheme.{u}} {d c : ℕ}
 
 end SmoothStratification
 
--- === BÖLÜM 4: Küresel Plurisubharmonik Tanımlayıcı Fonksiyon (φ_Y) ===
+-- === SECTION 4: Global Plurisubharmonic Defining Function (φ_Y) ===
 
 section GlobalPshDefining
 

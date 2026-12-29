@@ -59,7 +59,7 @@ namespace HodgeConjecture.Cohomology
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
--- === BÖLÜM 1: SubmersivePresentation ve Holomorfik Örtük Fonksiyon Grafiği ===
+-- === SECTION 1: SubmersivePresentation and Holomorphic Implicit Function Chart ===
 
 /-- Complex evaluation homomorphism `MvPolynomial ι (ULift ℂ) →+* ℂ` at `z : ι → ℂ`. -/
 def evalMvPolyC {ι : Type*} (z : ι → ℂ) : MvPolynomial ι (ULift.{u} ℂ) →+* ℂ :=
@@ -474,7 +474,7 @@ theorem exists_holomorphic_local_graph {S : Type u} [CommRing S] [Algebra (ULift
   · intro u hu v hv
     rw [hV_iff u (hO₁_sub hu.1.1) v (hU₂_sub hv), eq_comm]
 
--- === BÖLÜM 2: Projektif Haritalarda Afin Daraltma ve Q/R Polinom–Rasyonel İkiliği ===
+-- === SECTION 2: Affine Restriction on Projective Charts and Q/R Polynomial–Rational Duality ===
 
 /-- Canonical `ULift ℂ`-algebra structure on the sections `Γ(X, U)` of an open set `U ⊆ X` over
 `SpecComplex.{u}`. -/
@@ -1274,7 +1274,7 @@ def smoothProjectiveAffineDatum {X : Scheme.{u}} (d : ℕ)
     rw [hπW_eval y hyW (H ^ Rexp a), hπW_eval y hyW (Rnum a), map_pow] at hev
     exact eq_div_of_mul_eq (pow_ne_zero (Rexp a) hHne) hev
 
--- === BÖLÜM 3: Yerel Holomorfik Haritalar, Geçiş Uyumluluğu, Kanonik Manifold ve Gömülme ===
+-- === SECTION 3: Local Holomorphic Charts, Transition Compatibility, Canonical Manifold and Embedding ===
 
 /-- Local holomorphic chart data packaging a `SmoothProjectiveAffineDatum` together with the
 implicit-function neighborhood `(U₁, U₂, ψ)` around `x`. -/
@@ -2160,7 +2160,7 @@ def projectiveEmbedding_holomorphicImmersion {X : Scheme.{u}} {d : ℕ}
 
 end HodgeConjecture.Cohomology
 
--- === BÖLÜM 4: ProjectiveEmbedding Holomorf Gömülme Nokta-Notasyonu ===
+-- === SECTION 4: ProjectiveEmbedding Holomorphic Embedding Point Notation ===
 
 namespace HodgeConjecture.Cycles
 

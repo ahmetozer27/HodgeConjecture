@@ -16,28 +16,28 @@ public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
-# Faz 26B (Modül 26B-3): Chow Hiperyüzey Cebirselliği, Poincaré–Lelong ve
-# Koşulsuz Sıfır-Serbest-Alanlı Lefschetz `(1, 1)` Teoremi
+# Phase 26B (Module 26B-3): Chow Hypersurface Algebraicity, Poincaré–Lelong, and
+# the Unconditional Zero-Free-Field Lefschetz `(1, 1)` Theorem
 
-Bu modül, Faz 26B'yi tamamlayarak resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture`
-tanımı üzerinde koşulsuz klasik teoremleri kanıtlar:
+This module completes Phase 26B by proving unconditional classical theorems on the formal
+zero-free-field `ClayMillenniumHodgeConjecture` definition:
 
-1. **İndirgenemez Varyetelere İndirgeme (`satisfiesClayHodgeConjectureAt_of_irreducible`)**:
-   - Düzgün projektif bir `X / Spec ℂ` varyetesini eşboyut-0 bileşenlerine `X = ⨆_η X_η` ayırarak
-     her eşboyut `p`'de `SatisfiesClayHodgeConjectureAt d toSpecC p` problemini indirgenemez
-     `[IrreducibleSpace Y]` bileşenlere indirger.
-2. **İkili-Büküm Çarpımı `s · t ∈ H⁰(X, 𝒪_X(l))` ve Chow Cebirsellik Teoremi**:
-   - Bağlı kompleks manifoldlarda özdeşlik teoremi
+1. **Reduction to Irreducible Varieties (`satisfiesClayHodgeConjectureAt_of_irreducible`)**:
+   - Decomposing a smooth projective variety `X / Spec ℂ` into its codimension-0 components `X = ⨆_η X_η`,
+     this reduces `SatisfiesClayHodgeConjectureAt d toSpecC p` in every codimension `p` to irreducible
+     `[IrreducibleSpace Y]` components.
+2. **Dual-Twist Product `s · t ∈ H⁰(X, 𝒪_X(l))` and Chow Algebraicity Theorem**:
+   - Identity theorem on connected complex manifolds
      (`holomorphicLineBundleSection_nonvanishing_dense`),
-   - `s ∈ H⁰(X, L)` ve `t ∈ H⁰(X, L⁻¹ ⊗ 𝒪_X(l))` kesitlerinin çarpımı `f = s · t ∈ H⁰(X, 𝒪_X(l))`
-     ile global polinom büyümesi ve Noether normalizasyonu üzerinden sıfır kümesinin öz
-     Zariski-kapalı cebirsel kapsayanı (`exists_properZariskiClosed_superset_zeroLocus`).
-3. **Eşboyut-≥2 Kesme & Yaklaşık-Özdeşlik Poincaré–Lelong Formülü ve Koşulsuz Lefschetz `(1, 1)`**:
+   - Via the product `f = s · t ∈ H⁰(X, 𝒪_X(l))` of sections `s ∈ H⁰(X, L)` and `t ∈ H⁰(X, L⁻¹ ⊗ 𝒪_X(l))`,
+     global polynomial growth, and Noether normalization, a proper Zariski-closed algebraic superset
+     of the zero locus (`exists_properZariskiClosed_superset_zeroLocus`).
+3. **Codimension-≥2 Truncation & Approximate-Identity Poincaré–Lelong Formula and Unconditional Lefschetz `(1, 1)`**:
    - `clay_lefschetz_one_one_unconditional`.
-4. **Bertini Düzgün Hiperdüzlem Kesiti, Koşulsuz `p = d - 1`, `d ≤ 3`, `d ≥ 4` Alt Sınırı ve
-   Koşulsuz Hayalet İndirgemesi (`BertiniAndLowDimHodge.lean`)**:
-   - Bu modüldeki koşulsuz `clay_lefschetz_one_one_unconditional` üzerine
-     `HodgeConjecture.Cohomology.BertiniAndLowDimHodge` modülünde kanıtlanır.
+4. **Bertini Smooth Hyperplane Section, Unconditional `p = d - 1`, `d ≤ 3`, `d ≥ 4` Lower Bound, and
+   Unconditional Phantom Reduction (`BertiniAndLowDimHodge.lean`)**:
+   - Proven in `HodgeConjecture.Cohomology.BertiniAndLowDimHodge` on top of
+     the unconditional `clay_lefschetz_one_one_unconditional` in this module.
 -/
 
 @[expose] public section
@@ -53,7 +53,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: İndirgenemez Bileşenlere İndirgeme ===
+-- === SECTION 1: Reduction to Irreducible Components ===
 
 section IrreducibleReduction
 
@@ -486,7 +486,7 @@ theorem satisfiesClayHodgeConjectureAt_of_irreducible
 
 end IrreducibleReduction
 
--- === BÖLÜM 2: Özdeşlik Teoremi, İkili-Büküm Çarpımı ve Polinom Büyümesi ===
+-- === SECTION 2: Identity Theorem, Dual-Twist Product, and Polynomial Growth ===
 
 section SectionIdentityAndPolyGrowth
 
@@ -867,7 +867,7 @@ theorem exists_polyGrowth_of_hyperplanePow_section
 
 end SectionIdentityAndPolyGrowth
 
--- === BÖLÜM 3: Chow Hiperyüzey Cebirselliği (Sıfır Kümesinin Öz Zariski-Kapalı Kapsayanı) ===
+-- === SECTION 3: Chow Hypersurface Algebraicity (Proper Zariski-Closed Superset of the Zero Locus) ===
 
 section ChowZeroLocusAlgebraicity
 
@@ -1714,7 +1714,7 @@ theorem exists_properZariskiClosed_superset_zeroLocus
 
 end ChowZeroLocusAlgebraicity
 
--- === BÖLÜM 4: Öklid Uzayında Poincaré–Lelong Yaklaşık-Özdeşlik Teoremi ===
+-- === SECTION 4: Poincaré–Lelong Approximate-Identity Theorem in Euclidean Space ===
 
 section EuclideanPoincareLelong
 
@@ -3621,7 +3621,7 @@ private theorem poincare_lelong_euclidean_limit {d' : ℕ} (n : ℕ) {r₁ r₂ 
 
 end EuclideanPoincareLelong
 
--- === BÖLÜM 5: Hiperyüzey Boyunca Holomorf Çarpanlara Ayırma ===
+-- === SECTION 5: Holomorphic Factorization Along a Hypersurface ===
 
 section HolomorphicFactorization
 
@@ -4277,7 +4277,7 @@ private theorem exists_holomorphic_factorization_lastCoord_complex {d' : ℕ} {r
 
 end HolomorphicFactorization
 
--- === BÖLÜM 6: İndirgenemez Altçeşit Pürüzsüz Konum Bağlantılılığı & Küresel Chern Bağlantısı ===
+-- === SECTION 6: Smooth Locus Connectedness of Irreducible Subvarieties & Global Chern Connection ===
 
 section SubvarietyConnectednessAndGlobalChernConn
 
@@ -5589,7 +5589,7 @@ private theorem isPreconnected_subvarietySmoothComplexPoints_sdiff_closed
 
 end SubvarietyConnectednessAndGlobalChernConn
 
--- === BÖLÜM 7: Küresel Poincaré–Lelong Teoremi ve Koşulsuz Lefschetz (1, 1) ===
+-- === SECTION 7: Global Poincaré–Lelong Theorem and Unconditional Lefschetz (1, 1) ===
 
 section GlobalPoincareLelongAndLefschetzOneOne
 

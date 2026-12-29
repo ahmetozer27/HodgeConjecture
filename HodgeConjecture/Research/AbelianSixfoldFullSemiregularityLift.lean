@@ -9,48 +9,48 @@ public import HodgeConjecture.Research.AbelianSixfoldDiracCliffordLift
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
 /-!
-# Faz 52A: Çift-Kuaterniyonik Rank-4 Kaldırma (`χ = -3840`), Sıfır-`EE` Çekirdeği (`15/15`) &
-# Evrensel Kuaterniyonik `H^{0,2}(A_t)` Syzygy `AA`-Sektörü Duvarı (`dim ker σ_AA ≥ 2 n²`)
+# Phase 52A: Dual-Quaternionic Rank-4 Lift (`χ = -3840`), Zero-`EE` Kernel (`15/15`) &
+# Universal Quaternionic `H^{0,2}(A_t)` Syzygy `AA`-Sector Wall (`dim ker σ_AA ≥ 2 n²`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), Faz 51A'nın açtığı `r = 4` 6-katlı `B_t = A_t × E²`
-penceresinde hem birim-katsayılı ilk kesin negatif tam sayı `χ = -3840` & sıfır-`EE` çekirdeği
-(`15/15`, `q ≤ 2`!) kaldırmasını, hem de gerçek `hodgeOpB` karmaşık yapısında tensör-ayrık
-kuaterniyonik eğrilikler üzerindeki yeni evrensel `AA`-sektörü syzygy duvarını kanıtlar:
+This standalone research module **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`), in the `r = 4` 6-fold `B_t = A_t × E²` window opened by
+Phase 51A, proves both the first unit-coefficient strictly negative integer `χ = -3840` & zero-`EE` kernel
+(`15/15`, `q ≤ 2`!) lift, and the new universal `AA`-sector syzygy wall on tensor-split
+quaternionic curvatures under the true `hodgeOpB` complex structure:
 
-1. **Bölüm 1 — İkinci Kuaterniyonik `SU(2,2)`-Üçlüsü & Kapalı Özdeşlikler**:
+1. **Section 1 — Second Quaternionic `SU(2,2)`-Triple & Closed Identities**:
    - `dualQuatX2A`, `dualQuatY2A`, `dualQuatZ2A` (`Im(g₀g₃)+Im(g₁g₄)`, `Im(g₀g₄)+Im(g₁g₃)`,
      `Im(g₀g₁*)-Im(g₃g₄*)`),
    - `dualQuat_su22_quadratic_identities`: `s₁₁ = -ω_A² - 2·weilReA`, `s₂₂ = -ω_A²`,
      **`s₁₂ = X₁ X₂ + Y₁ Y₂ + Z₁ Z₂ = -weilImA`**!
-   - `dualQuat_evenCohB_integrals`: `B_t = A_t × E²` üzerindeki tüm 6-dereceli üst integraller.
-2. **Bölüm 2 — Evrensel `4 × 4` İzsiz Cayley–Hamilton İz Yasaları & Parametreli `M(c₃)` İzleri**:
-   - `sl4_traceless_cayley_hamilton_traces`: Her değişmeli `ℚ`-cebiri `S` ve her izsiz
-     `M ∈ Matrix (Fin 4) (Fin 4) S` (`tr M = 0`) için:
-     `tr(M⁵) = (5/6) tr(M²) tr(M³)` ve
+   - `dualQuat_evenCohB_integrals`: all degree-6 top integrals on `B_t = A_t × E²`.
+2. **Section 2 — Universal `4 × 4` Traceless Cayley–Hamilton Trace Laws & Parameterized `M(c₃)` Traces**:
+   - `sl4_traceless_cayley_hamilton_traces`: For every commutative `ℚ`-algebra `S` and every traceless
+     `M ∈ Matrix (Fin 4) (Fin 4) S` (`tr M = 0`):
+     `tr(M⁵) = (5/6) tr(M²) tr(M³)` and
      `tr(M⁶) = (3/4) tr(M²) tr(M⁴) + (1/3) (tr(M³))² - (1/8) (tr(M²))³`!
-   - `dualQuatRank4Matrix` ve `dualQuatRank4Matrix_exact_six_traces`: `tr(M¹) = 0` ve
-     `tr(M²) .. tr(M⁶)` yalnızca `(s₁₁, s₂₂, s₁₂, a₁, a₂, a₃, c₃)` cinsinden kapalıdır!
-3. **Bölüm 3 — Birim-Katsayılı Tam Sayı `χ = -3840 < 0` (`c₃ = 0`) & `c₃ = 1` Kaldırması**:
-   - `weilSixfold_rank4_dualQuat_c0_su22_and_int_neg_euler`: `%100 SU(2,2)`-değişmez `ch₂..ch₆`,
-     `ch₂` WeilRe eşleşmesi `-64 ≠ 0`, `ch₃` içinde `weilImA` ve **kesin negatif tam sayı
+   - `dualQuatRank4Matrix` and `dualQuatRank4Matrix_exact_six_traces`: `tr(M¹) = 0` and
+     `tr(M²) .. tr(M⁶)` are closed solely in terms of `(s₁₁, s₂₂, s₁₂, a₁, a₂, a₃, c₃)`!
+3. **Section 3 — Unit-Coefficient Integer `χ = -3840 < 0` (`c₃ = 0`) & `c₃ = 1` Lift**:
+   - `weilSixfold_rank4_dualQuat_c0_su22_and_int_neg_euler`: `100% SU(2,2)`-invariant `ch₂..ch₆`,
+     `ch₂` WeilRe pairing `-64 ≠ 0`, `weilImA` in `ch₃`, and **strictly negative integer
      `χ = -3840 < 0`**!
-   - `weilSixfold_rank4_dualQuat_c1_su22_and_neg_euler`: `c₃ = 1` için `%100 SU(2,2)`-değişmez,
-     `ch₂` WeilRe eşleşmesi `-96 ≠ 0`, **`χ = -113152 / 15 < 0`**!
-4. **Bölüm 4 — `EE`-Sektörü & Ham İz Sıfır-Çekirdek Kırılımı (`15/15`, `ker σ_EE = ⊥`)**:
-   - `weilSixfold_true_ee_kills_e2_lorentz`: Gerçek `hodgeOpB` karmaşık yapısında
-     (`d\bar{z}_k = e_{2k} - i e_{2k+1}`), `lorE1, lorE2, lorE3` ile `d\bar{z}_4 ∧ d\bar{z}_5`
-     dış çarpımı özdeş olarak sıfırdır.
-   - `weilSixfold_rank4_dualQuat_c1_ee_zero_kernel`: 15 açık üçgensel `Fin 8` koordinatıyla
-     `M_A(1)` üzerinde yalnızca `q = 1, 2` ile `ker σ_EE = ⊥` (`15/15` — Clifford `EE` duvarının
-     `12/15 → 8/15 → 0/15` tam çöküşü!).
-5. **Bölüm 5 — YENİ EVRENSEL NO-GO DUVARI: Kuaterniyonik `H^{0,2}(A_t)` Syzygy `AA` Duvarı**:
-   - `quaternionic_h02_syzygy_identities`: `X₁ ∧ α₁ + Y₁ ∧ α₂ = 0`, `Y₁ ∧ α₂ - Z₁ ∧ α₃ = 0` ve
+   - `weilSixfold_rank4_dualQuat_c1_su22_and_neg_euler`: for `c₃ = 1`, `100% SU(2,2)`-invariant,
+     `ch₂` WeilRe pairing `-96 ≠ 0`, **`χ = -113152 / 15 < 0`**!
+4. **Section 4 — `EE`-Sector & Raw Trace Zero-Kernel Breakthrough (`15/15`, `ker σ_EE = ⊥`)**:
+   - `weilSixfold_true_ee_kills_e2_lorentz`: Under the true `hodgeOpB` complex structure
+     (`d\bar{z}_k = e_{2k} - i e_{2k+1}`), the wedge product of `lorE1, lorE2, lorE3` with `d\bar{z}_4 ∧ d\bar{z}_5`
+     vanishes identically.
+   - `weilSixfold_rank4_dualQuat_c1_ee_zero_kernel`: With 15 explicit triangular `Fin 8` coordinates
+     on `M_A(1)`, using only `q = 1, 2`, `ker σ_EE = ⊥` (`15/15` — complete collapse of the Clifford `EE` wall
+     `12/15 → 8/15 → 0/15`!).
+5. **Section 5 — NEW UNIVERSAL NO-GO WALL: Quaternionic `H^{0,2}(A_t)` Syzygy `AA` Wall**:
+   - `quaternionic_h02_syzygy_identities`: `X₁ ∧ α₁ + Y₁ ∧ α₂ = 0`, `Y₁ ∧ α₂ - Z₁ ∧ α₃ = 0`, and
      `Y₂ ∧ α₂ - Z₂ ∧ α₃ = 0` (`α₁, α₂, α₃ ∈ H^{0,2}(A_t, ℂ)`).
-   - `quaternionic_tensorSplit_aa_semireg_wall`: **HER `n ≥ 1` (`r = 2n`)** ve **HER**
-     tensör-ayrık kuaterniyonik eğrilik `M = A₀ ⊗ I₂ + A₁ ⊗ (X₁ σ₁ + Y₁ σ₂ + Z₁ σ₃)` için
-     **`2 * n ^ 2 ≤ Module.finrank ℂ (ker σ_AA)`** (özelde `r = 4` için `≥ 8`!)!
-   - `abelianSixfold_fullSemireg_master_synthesis`: Faz 52A ana sentezi.
+   - `quaternionic_tensorSplit_aa_semireg_wall`: For **EVERY `n ≥ 1` (`r = 2n`)** and **EVERY**
+     tensor-split quaternionic curvature `M = A₀ ⊗ I₂ + A₁ ⊗ (X₁ σ₁ + Y₁ σ₂ + Z₁ σ₃)`,
+     **`2 * n ^ 2 ≤ Module.finrank ℂ (ker σ_AA)`** (in particular `≥ 8` for `r = 4`!)!
+   - `abelianSixfold_fullSemireg_master_synthesis`: Phase 52A master synthesis.
 -/
 
 @[expose] public section
@@ -62,11 +62,11 @@ namespace HodgeConjecture.Research
 open HodgeConjecture.Cohomology HodgeConjecture.DefectAlgebra
 open scoped BigOperators Matrix
 
--- === BÖLÜM 1: İkinci Kuaterniyonik SU(2,2)-Üçlüsü & Kapalı Özdeşlikler ===
+-- === SECTION 1: Second Quaternionic SU(2,2)-Triple & Closed Identities ===
 
 section DualQuaternionicIdentities
 
-/-- İkinci saf-sanal kuaterniyonik `(1,1)`-üçlüsü on `A_t`:
+/-- Second pure-imaginary quaternionic `(1,1)`-triple on `A_t`:
 `dualQuatX2A = Im(g₀∧g₃) + Im(g₁∧g₄)`, `dualQuatY2A = Im(g₀∧g₄) + Im(g₁∧g₃)`,
 `dualQuatZ2A = Im(g₀∧ḡ₁) - Im(g₃∧ḡ₄)`. -/
 def dualQuatX2A : CohA :=
@@ -151,9 +151,9 @@ private lemma dq_eA_flip (i j k l : Fin 8) :
     _ = -(eA i * eA j * (eA l * eA k)) := by rw [dq_eA_sw l j]; noncomm_ring
     _ = (eA i * eA j) * (eA k * eA l) := by rw [dq_eA_sw l k]; noncomm_ring
 
-/-- **ÇİFT-KUATERNİYONİK `SU(2,2)` KARESEL ÖZDEŞLİKLERİ (`dualQuat_su22_quadratic_identities`)**:
-`A_t` üzerinde `(quatX1A, quatY1A, quatZ1A)` ve `(dualQuatX2A, dualQuatY2A, dualQuatZ2A)`
-üçlüleri tam olarak üç kapalı `SU(2,2)`-değişmez özdeşlik sağlar:
+/-- **DUAL-QUATERNIONIC `SU(2,2)` QUADRATIC IDENTITIES (`dualQuat_su22_quadratic_identities`)**:
+On `A_t`, the triples `(quatX1A, quatY1A, quatZ1A)` and `(dualQuatX2A, dualQuatY2A, dualQuatZ2A)`
+satisfy exactly three closed `SU(2,2)`-invariant identities:
 1. `X₁² + Y₁² + Z₁² = -(kahlerA 1)² - 2 • weilReA`,
 2. `X₂² + Y₂² + Z₂² = -(kahlerA 1)²`,
 3. **`X₁ X₂ + Y₁ Y₂ + Z₁ Z₂ = -weilImA`**! -/
@@ -162,7 +162,7 @@ theorem dualQuat_su22_quadratic_identities :
     (dualQuatX2A ^ 2 + dualQuatY2A ^ 2 + dualQuatZ2A ^ 2 = -(kahlerA 1) ^ 2) ∧
     (quatX1A * dualQuatX2A + quatY1A * dualQuatY2A + quatZ1A * dualQuatZ2A = -weilImA) := by
   have hS1 := weilFourfold_hyperholomorphic_real_weilRe_exact.1
-  -- 2-form çiftlerini kısaltalım
+  -- Abbreviate 2-form pairs
   let p : Fin 8 → Fin 8 → CohA := fun i j ↦ eA i * eA j
   have hsq : ∀ i j, p i j * p i j = 0 := dq_eA_pair_sq
   have hcomm : ∀ i j k l, p i j * p k l = p k l * p i j := dq_eA_pair_comm
@@ -218,7 +218,7 @@ theorem dualQuat_su22_quadratic_identities :
       rw [hcomm 1 2 0 3, hcomm 4 7 0 3, hcomm 5 6 0 3, hcomm 4 7 1 2, hcomm 5 6 1 2,
         hcomm 5 6 4 7, hflip 0 1 2 3, hflip 4 5 6 7]
       rw [neg_smul, two_smul, two_smul]; abel
-    -- Çapraz terimleri `p 0 a * p b c` standart sırasına indirgeyip iptal edelim:
+    -- Reduce cross terms to the standard order `p 0 a * p b c` and cancel:
     have hc1 : p 0 5 * p 2 7 = -(p 0 2 * p 5 7) := hsort 0 2 5 7
     have hc2 : p 0 7 * p 2 5 = p 0 2 * p 5 7 := hflip 0 2 5 7
     have hc3 : p 0 5 * p 3 6 = -(p 0 3 * p 5 6) := hsort 0 3 5 6
@@ -288,7 +288,7 @@ private def extListZ12_52 : List (Fin 12) → Finset (Fin 12) → ℤ
   | k :: ks, S =>
       if k ∈ S then ((-1 : ℤ) ^ (S.filter (· < k)).card) * extListZ12_52 ks (S.erase k) else 0
 
-/-- `dualQuat` `EvenCohB` yardımcı elemanları ve 6-dereceli tam üst integral tablosu. -/
+/-- `dualQuat` `EvenCohB` helper elements and degree-6 full top integral table. -/
 theorem dualQuat_evenCohB_integrals :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let x1 : EvenCohB := ⟨pullA quatX1A, pullA_quat1_even_51.1⟩
@@ -462,7 +462,7 @@ theorem dualQuat_evenCohB_integrals :
     rw [hs12_sq, smul_mul_assoc, ← pow_succ, hwA5, smul_zero]
   have hs11_s12_sq : s11 * s12 ^ 2 = 0 := by rw [sq, ← mul_assoc, hs11_s12, zero_mul]
   have hs22_s12_sq : s22 * s12 ^ 2 = 0 := by rw [sq, ← mul_assoc, hs22_s12, zero_mul]
-  -- `intB (wA ^ 4 * vE) = 24` (Faz 51A'nın kanıtlanmış `weilSixfold_rank4_diracCl5` zincirinden!)
+  -- `intB (wA ^ 4 * vE) = 24` (from Phase 51A's proven `weilSixfold_rank4_diracCl5` chain!)
   have hint_w4v : intB (wA ^ 4 * vE).val = 24 := by
     have hK4 : (kahlerA 1) ^ 4 = (24 : ℚ) •
         ((eA 0 * eA 1) * (eA 2 * eA 3) * (eA 4 * eA 5) * (eA 6 * eA 7)) := by
@@ -585,14 +585,14 @@ theorem dualQuat_evenCohB_integrals :
 
 end DualQuaternionicIdentities
 
--- === BÖLÜM 2: Evrensel 4×4 İzsiz Cayley–Hamilton İz Yasaları & Parametreli M(c₃) ===
+-- === SECTION 2: Universal 4×4 Traceless Cayley–Hamilton Trace Laws & Parameterized M(c₃) ===
 
 section Sl4CayleyHamiltonAndDualQuatMatrix
 
-/-- **EVRENSEL `4 × 4` İZSİZ CAYLEY–HAMİLTON İZ YASALARI
+/-- **UNIVERSAL `4 × 4` TRACELESS CAYLEY–HAMILTON TRACE LAWS
 (`sl4_traceless_cayley_hamilton_traces`)**:
-Her değişmeli `ℚ`-cebiri `S` ve her izsiz `M : Matrix (Fin 4) (Fin 4) S` (`tr M = 0`) için
-Newton–Cayley–Hamilton özdeşlikleri tam kapalı olarak:
+For every commutative `ℚ`-algebra `S` and every traceless `M : Matrix (Fin 4) (Fin 4) S` (`tr M = 0`),
+the Newton–Cayley–Hamilton identities hold in exact closed form:
 - `tr(M⁵) = (5 / 6 : ℚ) • (tr(M²) * tr(M³))`,
 - `tr(M⁶) = (3 / 4 : ℚ) • (tr(M²) * tr(M⁴)) + (1 / 3 : ℚ) • (tr(M³) ^ 2) -
              (1 / 8 : ℚ) • (tr(M²) ^ 3)`! -/
@@ -707,7 +707,7 @@ theorem sl4_traceless_cayley_hamilton_traces {S : Type*} [CommRing S] [Algebra �
        M 1 1 * M 2 2 - M 1 1 * M 3 3 - M 2 2 * M 3 3 +
        3 * (M 0 1 * M 1 0 + M 0 2 * M 2 0 + M 0 3 * M 3 0 +
             M 1 2 * M 2 1 + M 1 3 * M 3 1 + M 2 3 * M 3 2)) * htr_exp
-  -- Şimdi `tr(CH) = 0` doğrudan `4 * c0 = -t4 - c2 * t2` verir!
+  -- Now `tr(CH) = 0` directly yields `4 * c0 = -t4 - c2 * t2`!
   have htrCH : t4 + c2 * t2 + c1 * Matrix.trace M + 4 * c0 = 0 := by
     have h := congrArg Matrix.trace hCH
     simp only [Matrix.trace_add, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin,
@@ -794,7 +794,7 @@ theorem sl4_traceless_cayley_hamilton_traces {S : Type*} [CommRing S] [Algebra �
       _ = (3 / 4 : ℚ) • (t2 * t4) + (1 / 3 : ℚ) • t3 ^ 2 - (1 / 8 : ℚ) • t2 ^ 3 := by
             rw [h1, h2]
 
-/-- Soyut değişmeli halka `R` üzerinde parametreli çift-kuaterniyonik Rank-4 Hermitian matris:
+/-- Parameterized dual-quaternionic Rank-4 Hermitian matrix over an abstract commutative ring `R`:
 `M(c₃) = (I₂ + σ₁ + c₃ σ₃) ⊗ (x₁ σ₁ + y₁ σ₂ + z₁ σ₃) + σ₂ ⊗ (x₂ σ₁ + y₂ σ₂ + z₂ σ₃)
         + a₁ (σ₁ ⊗ I₂) + a₂ (σ₂ ⊗ I₂) + a₃ (σ₃ ⊗ I₂)`. -/
 def dualQuatRank4Matrix {R : Type*} [CommRing R] (x1 y1 z1 x2 y2 z2 a1 a2 a3 c3 : R) :
@@ -808,10 +808,10 @@ def dualQuatRank4Matrix {R : Type*} [CommRing R] (x1 y1 z1 x2 y2 z2 a1 a2 a3 c3 
      (x1 - y2, y1 + x2),         (a1 - z1, a2 - z2),
      ((1 - c3) * x1, (1 - c3) * y1), (-a3 - (1 - c3) * z1, 0)]
 
-/-- `R × R` için `Prod.instCommRing` ile çakışmayan karmaşık-çarpımlı tip (`0 structure`). -/
+/-- Complex-multiplied type for `R × R` that does not clash with `Prod.instCommRing` (`0 structure`). -/
 def CPair (R : Type*) := { _p : R × R // True }
 
-/-- `R × R` çiftini `CPair R`'ye gömme. -/
+/-- Embedding the pair `R × R` into `CPair R`. -/
 def mkCPair {R : Type*} (p : R × R) : CPair R := ⟨p, trivial⟩
 
 /-- `R × R` matrisini `CPair R` matrisine gömme. -/
@@ -823,7 +823,7 @@ lemma cPair_ext {R : Type*} {p q : CPair R}
     (h1 : p.val.1 = q.val.1) (h2 : p.val.2 = q.val.2) : p = q :=
   Subtype.ext (Prod.ext h1 h2)
 
-/-- `CPair R` üzerinde standart karmaşıklaştırılmış değişmeli halka yapısı. -/
+/-- Standard complexified commutative ring structure on `CPair R`. -/
 instance cPairCommRing (R : Type*) [CommRing R] : CommRing (CPair R) where
   add p q := mkCPair (p.val.1 + q.val.1, p.val.2 + q.val.2)
   add_assoc p q r := cPair_ext (add_assoc p.val.1 q.val.1 r.val.1)
@@ -969,15 +969,15 @@ private lemma cMat4Trace_eq_matrix_trace {R : Type*} [CommRing R]
     dsimp only [Matrix.trace, Matrix.diag]
     rw [Fin.sum_univ_four, Fin.sum_univ_four]; rfl
 
-/-- **ÇİFT-KUATERNİYONİK RANK-4 `M(c₃)` 6 KUVVETLİ TAM İZ FORMÜLÜ
+/-- **DUAL-QUATERNIONIC RANK-4 `M(c₃)` 6-POWER EXACT TRACE FORMULA
 (`dualQuatRank4Matrix_exact_six_traces`)**:
-Her değişmeli `ℚ`-cebiri `R` üzerinde `M = dualQuatRank4Matrix x1 y1 z1 x2 y2 z2 a1 a2 a3 c3`
-için `s11 = x1²+y1²+z1²`, `s22 = x2²+y2²+z2²`, `s12 = x1*x2+y1*y2+z1*z2` olmak üzere:
-1. Tüm izlerin sanal kısımları `0`'dır ve `tr(M¹) = (0, 0)`,
+Over any commutative `ℚ`-algebra `R`, for `M = dualQuatRank4Matrix x1 y1 z1 x2 y2 z2 a1 a2 a3 c3`
+with `s11 = x1²+y1²+z1²`, `s22 = x2²+y2²+z2²`, `s12 = x1*x2+y1*y2+z1*z2`:
+1. The imaginary parts of all traces are `0` and `tr(M¹) = (0, 0)`,
 2. `tr(M²) = (4 * (a1² + a2² + a3² + s22 + (2 + c3²) * s11), 0)`,
 3. `tr(M³) = (24 * (s12 * a2 + s11 * (a1 + c3 * a3)), 0)`,
-4. `tr(M⁴)` tam kapalı `(s11, s22, s12, a1, a2, a3, c3)` polinomudur,
-5. `tr(M⁵) = ((5/6) • (t2 * t3), 0)` ve
+4. `tr(M⁴)` is an exact closed polynomial in `(s11, s22, s12, a1, a2, a3, c3)`,
+5. `tr(M⁵) = ((5/6) • (t2 * t3), 0)` and
    `tr(M⁶) = ((3/4) • (t2 * t4) + (1/3) • t3² - (1/8) • t2³, 0)`! -/
 theorem dualQuatRank4Matrix_exact_six_traces {R : Type*} [CommRing R] [Algebra ℚ R]
     (x1 y1 z1 x2 y2 z2 a1 a2 a3 c3 : R) :
@@ -1020,7 +1020,7 @@ theorem dualQuatRank4Matrix_exact_six_traces {R : Type*} [CommRing R] [Algebra �
     hto_inj (by
       rw [cMat4Pow_eq_matrix_pow, cMat4Mul_eq_matrix_mul, cMat4Mul_eq_matrix_mul]
       rw [pow_succ, pow_succ, pow_succ, pow_one, mul_assoc, mul_assoc])
-  -- Önce M2'nin 16 girdisini basitleştirelim (`h2`, `h3` ve `h4` için ortak hızlı temel!):
+  -- First simplify the 16 entries of M2 (a common fast foundation for `h2`, `h3`, and `h4`!):
   set e00 : R × R := M2 0 0
   set e01 : R × R := M2 0 1
   set e02 : R × R := M2 0 2
@@ -1181,7 +1181,7 @@ theorem dualQuatRank4Matrix_exact_six_traces {R : Type*} [CommRing R] [Algebra �
           (e32.1 * e23.2 + e32.2 * e23.1) + (e33.1 * e33.2 + e33.2 * e33.1)) = 0
       rw [he10, he32, he20, he31, he30, he21, he00, he11, he22, he33]
       dsimp only; ring
-  -- Şimdi `tr(M⁵)` ve `tr(M⁶)` doğrudan `sl4_traceless_cayley_hamilton_traces`'ten çıkar!
+  -- Now `tr(M⁵)` and `tr(M⁶)` follow directly from `sl4_traceless_cayley_hamilton_traces`!
   have htr0 : Matrix.trace MC = (0 : CPair R) := by
     dsimp only [MC]; rw [← cMat4Trace_eq_matrix_trace]
     have hM1 : cMat4Pow M 1 = M := hto_inj (by rw [cMat4Pow_eq_matrix_pow, pow_one])
@@ -1224,11 +1224,11 @@ theorem dualQuatRank4Matrix_exact_six_traces {R : Type*} [CommRing R] [Algebra �
 
 end Sl4CayleyHamiltonAndDualQuatMatrix
 
--- === BÖLÜM 3: Birim-Katsayılı Tam Sayı χ = -3840 (c₃ = 0) & c₃ = 1 Kaldırması ===
+-- === SECTION 3: Unit-Coefficient Integer χ = -3840 (c₃ = 0) & c₃ = 1 Lift ===
 
 section DualQuatSu22AndExactIntegerEuler
 
-/-- `B_t = A_t × E²` üzerinde parametreli Rank-4 çift-kuaterniyonik eğrilik `M(c₃)`:
+/-- Parameterized Rank-4 dual-quaternionic curvature `M(c₃)` on `B_t = A_t × E²`:
 `a₁ = ω_A`, `a₂ = lorE1`, `a₃ = lorE2`. -/
 def weilSixfoldDualQuatMatrix (c3 : ℚ) : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB) :=
   let : CommRing EvenCohB := evenSubalgebraCommRing 12
@@ -1244,7 +1244,7 @@ def weilSixfoldDualQuatMatrix (c3 : ℚ) : Matrix (Fin 4) (Fin 4) (EvenCohB × E
     ⟨pullE lorE2, pullE_lor_even_51.2.1⟩
     (algebraMap ℚ EvenCohB c3)
 
-/-- Yardımcı: `e₁, e₂ ∈ EvenCohB` için `su22FullHorizontalAlgebra 1` üyeliği ve `intB`. -/
+/-- Helper: `su22FullHorizontalAlgebra 1` membership and `intB` for `e₁, e₂ ∈ EvenCohB`. -/
 private lemma dualQuat_e12_helpers :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let e1 : EvenCohB := ⟨pullE lorE1, pullE_lor_even_51.1⟩
@@ -1323,12 +1323,12 @@ private lemma dualQuat_e12_helpers :
       (Submodule.subset_span (by right; right; right; left; rfl)))
   have he1_v : e1 * vE = 0 := by rw [mul_comm]; exact hv_e1
   have he2_v : e2 * vE = 0 := by rw [mul_comm]; exact hv_e2
-  -- `pullA y` (0..7 bitleri) ile `1` veya 2-dereceli `E²` formunun `Finset.univ` katsayısı 0'dır:
+  -- The `Finset.univ` coefficient of `pullA y` (bits 0..7) times a degree-1 or degree-2 `E²` form is 0:
   have hmiss : ∀ (y : CohA) (z : CohE) (k : Fin 4),
       (∀ S : Finset (Fin 12), Fin.natAdd 8 k ∈ S → extCoord 12 (pullE z) S = 0) →
       intB (pullA y * pullE z) = 0 := by
     intro y z k hz
-    -- Doğrudan `eB (Fin.natAdd 8 k)` olmayan terimlerin `Finset.univ` katsayısı `0`:
+    -- Directly, the `Finset.univ` coefficient of terms without `eB (Fin.natAdd 8 k)` is `0`:
     -- Daha basit: `pullA y` üzerine `ExteriorAlgebra.induction`!
     have hbase : ∀ (y : CohA) (a : CohB),
         (∀ S : Finset (Fin 12), Fin.natAdd 8 k ∈ S → extCoord 12 a S = 0) →
@@ -1430,12 +1430,12 @@ private lemma dualQuat_e12_helpers :
       hmiss y (eE 1 * eE 3) 0 (heB_pair_miss 1 3 0 (by decide) (by decide)), add_zero]
   · simpa [map_one, mul_one] using hmiss y 1 0 h1_miss
 
-/-- **BİRİM-KATSAYILI TAM SAYI `χ = -3840 < 0` RANK-4 KALDIRMASI (`c₃ = 0`)
+/-- **UNIT-COEFFICIENT INTEGER `χ = -3840 < 0` RANK-4 LIFT (`c₃ = 0`)
 (`weilSixfold_rank4_dualQuat_c0_su22_and_int_neg_euler`)**:
-`M(0) = weilSixfoldDualQuatMatrix 0` (yalnızca `±1` birim katsayılar!) için:
-1. `ch₁ = 0` ve `ch₂..ch₆ ∈ su22FullHorizontalAlgebra 1` (**%100 `SU(2,2)`-değişmez**!),
-2. `ch₂` WeilRe eşleşmesi **`-64 ≠ 0`** ve `ch₃` içinde **`weilImA`** bileşeni (`+64 ≠ 0`!),
-3. HRR öz-Euler karakteristiği hiçbir ölçekleme gerektirmeden **KESİN NEGATİF TAM SAYI**:
+For `M(0) = weilSixfoldDualQuatMatrix 0` (only `±1` unit coefficients!):
+1. `ch₁ = 0` and `ch₂..ch₆ ∈ su22FullHorizontalAlgebra 1` (**`100%` `SU(2,2)`-invariant**!),
+2. `ch₂` WeilRe pairing is **`-64 ≠ 0`** and `ch₃` has a **`weilImA`** component (`+64 ≠ 0`!),
+3. The HRR self-Euler characteristic, without requiring any scaling, is a **STRICTLY NEGATIVE INTEGER**:
    **`χ(M(0)) = -3840 < 0`**! -/
 theorem weilSixfold_rank4_dualQuat_c0_su22_and_int_neg_euler :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
@@ -1498,11 +1498,11 @@ theorem weilSixfold_rank4_dualQuat_c0_su22_and_int_neg_euler :
           = wA ^ 4 - 8 * wA ^ 2 * vE + 16 * vE ^ 2 := by ring
         _ = wA ^ 4 - 8 * wA ^ 2 * vE := by rw [hv2]; ring
     rw [h1, he12, he22, hs22_w]; ring
-  -- `s12 * wA = 0` ile `ht4_eq` daha da küçülür:
+  -- With `s12 * wA = 0`, `ht4_eq` simplifies even further:
   have ht4_simp : (cMat4Trace (cMat4Pow M 4)).1 =
       32 * s11 ^ 2 + 16 * s11 * wA ^ 2 - 128 * s11 * vE + 32 * wA ^ 2 * vE := by
     rw [ht4_eq, mul_assoc (32 : EvenCohB), hs12_wA, mul_zero, zero_mul, add_zero]
-  -- `tr(M⁶)` içindeki 12-form (`* vE`) katsayısını doğrudan `ht2_eq, ht3_eq, ht4_simp`'ten çıkar:
+  -- Extract the 12-form (`* vE`) coefficient in `tr(M⁶)` directly from `ht2_eq, ht3_eq, ht4_simp`:
   have hsu22 : ch2 ∈ su22FullHorizontalAlgebra 1 ∧ ch3 ∈ su22FullHorizontalAlgebra 1 ∧
       ch4 ∈ su22FullHorizontalAlgebra 1 ∧ ch5 ∈ su22FullHorizontalAlgebra 1 ∧
       ch6 ∈ su22FullHorizontalAlgebra 1 := by
@@ -1543,7 +1543,7 @@ theorem weilSixfold_rank4_dualQuat_c0_su22_and_int_neg_euler :
         (32 : ℚ) • s11 ^ 2 + (16 : ℚ) • (s11 * wA ^ 2) - (128 : ℚ) • (s11 * vE) +
         (32 : ℚ) • (wA ^ 2 * vE) by simp only [Algebra.smul_def, map_ofNat]; ring]
     simp only [smul_add, smul_sub, smul_smul]; norm_num
-  -- `ch2` WeilRe eşleşmesi `-64`:
+  -- `ch2` WeilRe pairing `-64`:
   have hch2_weil : intB (ch2.val * (pullA weilReA * pullE volE)) = -64 := by
     rw [hch2_eq]
     have hv0 : vE.val * (pullA weilReA * pullE volE) = 0 := by
@@ -1559,7 +1559,7 @@ theorem weilSixfold_rank4_dualQuat_c0_su22_and_int_neg_euler :
         (4 : ℚ) • (s11.val * (pullA weilReA * pullE volE)) by rw [Algebra.smul_def, map_ofNat],
       map_smul, hint_s11_wRe, smul_eq_mul]
     norm_num
-  -- `ch3` `weilImA * e1` eşleşmesi `+64` (`e1^2 = -2 vE`, `s12 * weilImA * vE = -8`):
+  -- `ch3` `weilImA * e1` pairing `+64` (`e1^2 = -2 vE`, `s12 * weilImA * vE = -8`):
   have hch3_weil : intB (ch3.val * (pullA weilImA * pullE lorE1)) = 64 := by
     rw [hch3_eq]
     let wIm : EvenCohB := ⟨pullA weilImA, pullA_weilFormA_mem_even.2⟩
@@ -1585,7 +1585,7 @@ theorem weilSixfold_rank4_dualQuat_c0_su22_and_int_neg_euler :
       rw [this, map_smul, hint_s12_wIm, smul_eq_mul]; norm_num
     change intB (((4 * s12 * e1).val + (4 * s11 * wA).val) * (pullA weilImA * pullE lorE1)) = 64
     rw [add_mul, map_add, hterm1, hterm2, add_zero]
-  -- Şimdi kesin HRR Euler karakteristiği `χ = -3840` hesabı!
+  -- Now compute the exact HRR Euler characteristic `χ = -3840`!
   have h_ch2_ch4 : ch2 * ch4 = (-32 : ℚ) • (s11 ^ 2 * vE) := by
     rw [hch2_eq, hch4_eq]
     have h1 : s11 * s11 ^ 2 = 0 := by rw [← pow_succ', hs11_cb]
@@ -1695,12 +1695,12 @@ theorem weilSixfold_rank4_dualQuat_c0_su22_and_int_neg_euler :
     dsimp only [χ]; rw [hint_ch6, hint_24, hint_33]; norm_num, by
     dsimp only [χ]; rw [hint_ch6, hint_24, hint_33]; norm_num⟩
 
-/-- **`c₃ = 1` SIFIR-`EE`-ÇEKİRDEKLİ RANK-4 KALDIRMASI (`χ = -113152 / 15 < 0`)
+/-- **`c₃ = 1` ZERO-`EE`-KERNEL RANK-4 LIFT (`χ = -113152 / 15 < 0`)
 (`weilSixfold_rank4_dualQuat_c1_su22_and_neg_euler`)**:
-`M(1) = weilSixfoldDualQuatMatrix 1` (`I₂ + σ₁ + σ₃` sol çarpanlı çift-kuaterniyonik eğrilik!) için:
-1. `ch₁ = 0` ve `ch₂..ch₆ ∈ su22FullHorizontalAlgebra 1` (**%100 `SU(2,2)`-değişmez**!),
-2. `ch₂` WeilRe eşleşmesi **`-96 ≠ 0`**,
-3. HRR öz-Euler karakteristiği **`χ(M(1)) = -113152 / 15 < 0`**! -/
+For `M(1) = weilSixfoldDualQuatMatrix 1` (dual-quaternionic curvature with `I₂ + σ₁ + σ₃` left factor!):
+1. `ch₁ = 0` and `ch₂..ch₆ ∈ su22FullHorizontalAlgebra 1` (**`100%` `SU(2,2)`-invariant**!),
+2. `ch₂` WeilRe pairing is **`-96 ≠ 0`**,
+3. The HRR self-Euler characteristic is **`χ(M(1)) = -113152 / 15 < 0`**! -/
 theorem weilSixfold_rank4_dualQuat_c1_su22_and_neg_euler :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := weilSixfoldDualQuatMatrix 1
@@ -1921,12 +1921,12 @@ theorem weilSixfold_rank4_dualQuat_c1_su22_and_neg_euler :
 
 end DualQuatSu22AndExactIntegerEuler
 
--- === BÖLÜM 4: EE-Sektörü Sıfır-Çekirdek Kırılımı (15/15, q ≤ 2) ===
+-- === SECTION 4: EE-Sector Zero-Kernel Breakthrough (15/15, q ≤ 2) ===
 
 section EESectorZeroKernelBreakthrough
 
-/-- `A_t` üzerinde `M_A(1)` (`c₃ = 1, a₁ = ω_A, a₂ = a₃ = 0`) eğrilik matrisinin 15 izsiz
-Hermitian Pauli bileşeni (`f_k(μ, ν) = (1/4) tr((σ_μ ⊗ σ_ν) M_A^k) ∈ CohA`, `k = 1, 2`). -/
+/-- The 15 traceless Hermitian Pauli components of the curvature matrix `M_A(1)` (`c₃ = 1, a₁ = ω_A, a₂ = a₃ = 0`) on `A_t`
+(`f_k(μ, ν) = (1/4) tr((σ_μ ⊗ σ_ν) M_A^k) ∈ CohA`, `k = 1, 2`). -/
 def dualQuatMA1 : Matrix (Fin 4) (Fin 4) (evenSubalgebra 8 × evenSubalgebra 8) :=
   let : CommRing (evenSubalgebra 8) := evenSubalgebraCommRing 8
   dualQuatRank4Matrix
@@ -1956,15 +1956,15 @@ def dualQuatMA1 : Matrix (Fin 4) (Fin 4) (evenSubalgebra 8 × evenSubalgebra 8) 
       exact add_mem (add_mem (add_mem (he2 0 1) (he2 2 3)) (he2 4 5)) (he2 6 7)⟩
     0 0 1
 
-/-- Gerçek `hodgeOpB` `(0,1)`-formları on `E²`: `dzbarE 0 = eE 0 - i eE 1`,
-`dzbarE 1 = eE 2 - i eE 3`, ve `EE` `(0,2)`-formu `alphaEE = dzbarE 0 ∧ dzbarE 1`. -/
+/-- True `hodgeOpB` `(0,1)`-forms on `E²`: `dzbarE 0 = eE 0 - i eE 1`,
+`dzbarE 1 = eE 2 - i eE 3`, and the `EE` `(0,2)`-form `alphaEE = dzbarE 0 ∧ dzbarE 1`. -/
 def alphaEE : CohE × CohE :=
   (eE 0 * eE 2 - eE 1 * eE 3, -(eE 0 * eE 3 + eE 1 * eE 2))
 
-/-- **GERÇEK `hodgeOpB` `EE`-SEKTÖRÜ TÜM `E²` `(1,1)`-FORMLARINI SIFIRLAR
+/-- **TRUE `hodgeOpB` `EE`-SECTOR ANNIHILATES ALL `E²` `(1,1)`-FORMS
 (`weilSixfold_true_ee_kills_e2_lorentz`)**:
-`alphaEE = (eE 0 - i eE 1) ∧ (eE 2 - i eE 3) ∈ H^{0,2}(E², ℂ)` ile `lorE1`, `lorE2`, `lorE3`
-(ve `kahlerE 1`) dış çarpımları `H^{1,3}(E²) = 0` gereği özdeş olarak sıfırdır! -/
+The wedge products of `alphaEE = (eE 0 - i eE 1) ∧ (eE 2 - i eE 3) ∈ H^{0,2}(E², ℂ)` with `lorE1`, `lorE2`, `lorE3`
+(and `kahlerE 1`) vanish identically since `H^{1,3}(E²) = 0`! -/
 theorem weilSixfold_true_ee_kills_e2_lorentz :
     let cmulE : CohE × CohE → CohE × CohE → CohE × CohE :=
       fun x y ↦ (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
@@ -2097,7 +2097,7 @@ def fin4Lo (i : Fin 4) : Fin 2 :=
 def pauli4C (μ ν : Fin 4) : Matrix (Fin 4) (Fin 4) ℂ :=
   Matrix.of fun i j ↦ pauli2C μ (fin4Hi i) (fin4Hi j) * pauli2C ν (fin4Lo i) (fin4Lo j)
 
-/-- Yardımcı: `Fin 8` dış çarpım listesi koordinatı (`ℤ`-değerli, hızlı `decide`/`norm_cast`). -/
+/-- Helper: `Fin 8` wedge product list coordinate (`ℤ`-valued, fast `decide`/`norm_cast`). -/
 private def extListZ8 : List (Fin 8) → Finset (Fin 8) → ℤ
   | [], S => if S = ∅ then 1 else 0
   | k :: ks, S =>
@@ -2146,8 +2146,8 @@ private lemma vec4_mk2 {α : Type*} (a b c d : α) (h : 2 < 4) :
 private lemma vec4_mk3 {α : Type*} (a b c d : α) (h : 3 < 4) :
     (![a, b, c, d] : Fin 4 → α) ⟨3, h⟩ = d := rfl
 
-/-- Yardımcı: soyut değişmeli halka `R` üzerinde `M(1)` ve `M(1)²` girdileri (sıfır `evenSubalgebra`
-açılımıyla anlık indirgeme!). -/
+/-- Helper: entries of `M(1)` and `M(1)²` over an abstract commutative ring `R` (instant reduction
+with zero `evenSubalgebra` expansion!). -/
 private lemma dualQuat_c1_entries {R : Type*} [CommRing R] (x1 y1 z1 x2 y2 z2 w : R) :
     let M := dualQuatRank4Matrix x1 y1 z1 x2 y2 z2 w 0 0 1
     let M2 := cMat4Mul M M
@@ -2210,12 +2210,12 @@ private def pauli2Mat : Fin 4 → Fin 2 → Fin 2 → ℂ :=
 private lemma pauli2C_eq_mat (μ : Fin 4) (a b : Fin 2) : pauli2C μ a b = pauli2Mat μ a b := by
   fin_cases μ <;> fin_cases a <;> fin_cases b <;> rfl
 
-/-- Yardımcı: `M(1)`'in `4 × 4` Pauli iz tablosu. -/
+/-- Helper: `4 × 4` Pauli trace table of `M(1)`. -/
 private def dualQuatG1 {R : Type*} [CommRing R] (x1 y1 z1 x2 y2 z2 w : R) :
     Fin 4 → Fin 4 → R :=
   ![![0, x1, y1, z1], ![w, x1, y1, z1], ![0, x2, y2, z2], ![0, x1, y1, z1]]
 
-/-- Yardımcı: `M(1)²`'nin `4 × 4` Pauli iz tablosu (`8 · φ` katsayısı öncesi). -/
+/-- Helper: `4 × 4` Pauli trace table of `M(1)²` (before the `8 · φ` factor). -/
 private def dualQuatG2 {R : Type*} [CommRing R] (x1 y1 z1 x2 y2 z2 w : R) :
     Fin 4 → Fin 4 → R :=
   let s11 := x1 ^ 2 + y1 ^ 2 + z1 ^ 2
@@ -2282,8 +2282,7 @@ private lemma dualQuat_c1_pauli_trace_q1_lo {R : Type*} [CommRing R] (φ : R →
   · ring_nf; simp only [Complex.I_sq]; ring
   · ring
 
-/-- Yardımcı: soyut değişmeli halka `R` ve toplamsal fonksiyonel `φ : R →+ ℂ` üzerinde
-`M(1)`'in tüm 15 izsiz Pauli izleri. -/
+/-- Helper: all 15 traceless Pauli traces of `M(1)` over an abstract commutative ring `R` and additive functional `φ : R →+ ℂ`. -/
 private lemma dualQuat_c1_pauli_trace_q1 {R : Type*} [CommRing R] (φ : R →+ ℂ)
     (x1 y1 z1 x2 y2 z2 w : R) (μ ν : Fin 4) (hne : ¬(μ = 0 ∧ ν = 0)) :
     let M := dualQuatRank4Matrix x1 y1 z1 x2 y2 z2 w 0 0 1
@@ -2395,8 +2394,7 @@ private lemma dualQuat_c1_pauli_trace_q2_row3 {R : Type*} [CommRing R] (φ : R �
   · ring_nf; simp only [Complex.I_sq]; ring
   · ring
 
-/-- Yardımcı: soyut değişmeli halka `R` ve toplamsal fonksiyonel `φ : R →+ ℂ` üzerinde
-`M(1)²`'nin tüm 15 izsiz Pauli izleri. -/
+/-- Helper: all 15 traceless Pauli traces of `M(1)²` over an abstract commutative ring `R` and additive functional `φ : R →+ ℂ`. -/
 private lemma dualQuat_c1_pauli_trace_q2 {R : Type*} [CommRing R] (φ : R →+ ℂ)
     (x1 y1 z1 x2 y2 z2 w : R) (μ ν : Fin 4) (hne : ¬(μ = 0 ∧ ν = 0)) :
     let M := dualQuatRank4Matrix x1 y1 z1 x2 y2 z2 w 0 0 1
@@ -2409,18 +2407,18 @@ private lemma dualQuat_c1_pauli_trace_q2 {R : Type*} [CommRing R] (φ : R →+ �
   · exact dualQuat_c1_pauli_trace_q2_row2 φ x1 y1 z1 x2 y2 z2 w ν
   · exact dualQuat_c1_pauli_trace_q2_row3 φ x1 y1 z1 x2 y2 z2 w ν
 
-/-- **`M_A(1)` `EE`-SEKTÖRÜ SIFIR-ÇEKİRDEK KIRILIMI (`15/15`, YALNIZCA `q = 1, 2` İLE!)
+/-- **`M_A(1)` `EE`-SECTOR ZERO-KERNEL BREAKTHROUGH (`15/15`, USING ONLY `q = 1, 2`!)
 (`weilSixfold_rank4_dualQuat_c1_ee_zero_kernel`)**:
-`M_A(1)` (`c₃ = 1` çift-kuaterniyonik `A_t`-eğriliği) için her izsiz `η ∈ sl_4(ℂ)`
-(`η = ∑_{(μ,ν) ≠ (0,0)} c_{μ,ν} (σ_μ ⊗ σ_ν)`) şu 15 `EE` bileşenini sıfırlıyorsa:
-- `tr(η · M_A(1)) = 0` (`q = 1`) ve `tr(η · M_A(1)²) = 0` (`q = 2`) (koordinatlı `CohA ⊗ ℂ` izi!),
-o zaman **`∀ μ ν, c μ ν = 0`**, yani **`η = 0`** (`ker σ_EE = ⊥`, `15/15` tam rank — Faz 51A
-Clifford `EE` duvarının `12/15 → 8/15 → 0/15` tam çöküşü)! -/
+For `M_A(1)` (`c₃ = 1` dual-quaternionic `A_t`-curvature), if any traceless `η ∈ sl_4(ℂ)`
+(`η = ∑_{(μ,ν) ≠ (0,0)} c_{μ,ν} (σ_μ ⊗ σ_ν)`) annihilates these 15 `EE` components:
+- `tr(η · M_A(1)) = 0` (`q = 1`) and `tr(η · M_A(1)²) = 0` (`q = 2`) (coordinatewise `CohA ⊗ ℂ` trace!),
+then **`∀ μ ν, c μ ν = 0`**, i.e., **`η = 0`** (`ker σ_EE = ⊥`, `15/15` full rank — complete collapse
+of the Phase 51A Clifford `EE` wall `12/15 → 8/15 → 0/15`)! -/
 theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
     let : CommRing (evenSubalgebra 8) := evenSubalgebraCommRing 8
     let MA1 := dualQuatMA1
     let MA2 := cMat4Mul MA1 MA1
-    -- `η = ∑_{(μ,ν)≠(0,0)} c μ ν • (σ_μ ⊗ σ_ν)` için karmaşık iz fonksiyonelinin `S` koordinatı:
+    -- The `S` coordinate of the complex trace functional for `η = ∑_{(μ,ν)≠(0,0)} c μ ν • (σ_μ ⊗ σ_ν)`:
     let trCoord (Mk : Matrix (Fin 4) (Fin 4) (evenSubalgebra 8 × evenSubalgebra 8))
         (c : Fin 4 → Fin 4 → ℂ) (S : Finset (Fin 8)) : ℂ :=
       ∑ i : Fin 4, ∑ j : Fin 4,
@@ -2431,7 +2429,7 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
       (∀ S : Finset (Fin 8), trCoord MA2 c S = 0) →
       ∀ μ ν : Fin 4, c μ ν = 0 := by
   intro _ MA1 MA2 trCoord c hc00 h1 h2
-  -- 1. `trCoord Mk c S = 4 * ∑_{(μ,ν)} c μ ν * f_k(μ, ν, S)` (Pauli dikliği!)
+  -- 1. `trCoord Mk c S = 4 * ∑_{(μ,ν)} c μ ν * f_k(μ, ν, S)` (Pauli orthogonality!)
   have hreorder : ∀ (A : Matrix (Fin 4) (Fin 4) ℂ),
       (∑ i : Fin 4, ∑ j : Fin 4,
         (∑ μ : Fin 4, ∑ ν : Fin 4, c μ ν * pauli4C μ ν i j) * A j i) =
@@ -2460,7 +2458,7 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
             (∑ i : Fin 4, ∑ j : Fin 4, pauli4C μ ν i j * A j i) := by
           refine Finset.sum_congr rfl fun μ _ ↦ Finset.sum_congr rfl fun ν _ ↦ ?_
           rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ ↦ (Finset.mul_sum ..).symm
-  -- 2. `MA1` ve `MA2`'nin tüm 15 izsiz Pauli bileşenini `φ` fonksiyonelinde kapalı indirgeyelim!
+  -- 2. Let us reduce all 15 traceless Pauli components of `MA1` and `MA2` in closed form under the functional `φ`!
   let x1 : evenSubalgebra 8 := ⟨quatX1A, by
     have he2 : ∀ i j : Fin 8, eA i * eA j ∈ evenSubalgebra 8 := fun i j ↦
       Algebra.subset_adjoin ⟨i, j, rfl⟩
@@ -2572,7 +2570,7 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
     · simp only [dualQuatG2, f2, vec4_mk3, vec4_mk1]; rw [hsm2, hvxv]
     · simp only [dualQuatG2, f2, vec4_mk3, vec4_mk2]; rw [hsm2, hvyv]
     · simp only [dualQuatG2, f2, vec4_mk3]; rw [hsm2, hvzv]
-  -- 3. `h1_lin S` ve `h2_lin S`: her `S : Finset (Fin 8)` için lineer denklem `∑ c μ ν * f_k = 0`!
+  -- 3. `h1_lin S` and `h2_lin S`: linear equation `∑ c μ ν * f_k = 0` for each `S : Finset (Fin 8)`!
   have h1_lin : ∀ S : Finset (Fin 8),
       ∑ μ : Fin 4, ∑ ν : Fin 4, c μ ν * (extCoord 8 (f1 μ ν) S : ℂ) = 0 := by
     intro S
@@ -2613,7 +2611,7 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
       · rw [htr2_eq S μ ν h0]; ring
     rw [hsum] at hS
     exact (mul_eq_zero.mp hS).resolve_left (by norm_num)
-  -- 4. 7 derece-2 koordinatını hesaplayalım (`extCoord8_pair` + `norm_cast`):
+  -- 4. Let us compute the 7 degree-2 coordinates (`extCoord8_pair` + `norm_cast`):
   have heval2 : ∀ (S : Finset (Fin 8)),
       (extCoord 8 (kahlerA 1) S =
         ((extListZ8 [0, 1] S + extListZ8 [2, 3] S + extListZ8 [4, 5] S + extListZ8 [6, 7] S : ℤ) :
@@ -2656,7 +2654,7 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
     · dsimp only [dualQuatZ2A, kChargeZeroA_eIm, kChargeZeroA_fIm, cmulA]
       simp only [mul_neg, neg_mul, map_add, map_sub, map_neg, Pi.add_apply, Pi.sub_apply,
         Pi.neg_apply, extCoord8_pair]; push_cast; ring
-  -- 7 temel derece-2 denklemi:
+  -- 7 fundamental degree-2 equations:
   have h1_eval : ∀ S : Finset (Fin 8),
       c 1 0 * (extCoord 8 (kahlerA 1) S : ℂ) +
       (c 0 1 + c 1 1 + c 3 1) * (extCoord 8 quatX1A S : ℂ) +
@@ -2704,7 +2702,7 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
     rcases heval2 {2, 4} with ⟨hw, hx1, hy1, hz1, hx2, hy2, hz2⟩
     rw [hw, hx1, hy1, hz1, hx2, hy2, hz2] at hS
     norm_num [extListZ8] at hS; exact hS
-  -- 5. Şimdi `h2_lin S`'i 8 derece-4 koordinatında değerlendirelim (önce `c 1 0 = 0` yerleştir):
+  -- 5. Now evaluate `h2_lin S` at the 8 degree-4 coordinates (first substitute `c 1 0 = 0`):
   have h2_eval : ∀ S : Finset (Fin 8),
       c 3 0 * (extCoord 8 s11A S : ℂ) +
       c 2 0 * (extCoord 8 s12A S : ℂ) +
@@ -2728,7 +2726,7 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
         (c 3 3 - c 1 3) * (extCoord 8 vzA S : ℂ)) = 0 := by
       linear_combination hS
     exact (mul_eq_zero.mp h2eq).resolve_left (by norm_num)
-  -- Yardımcı: `extCoord 8 (α * β) S` hesaplama fonksiyonu (iki 4-terimli 2-form çarpımı için!):
+  -- Helper: `extCoord 8 (α * β) S` computation function (for a product of two 4-term 2-forms!):
   let pairSum (ts : List (ℤ × Fin 8 × Fin 8)) : CohA :=
     ts.foldr (fun t acc ↦ (t.1 : ℚ) • (eA t.2.1 * eA t.2.2) + acc) 0
   let pairMulZ (l₁ l₂ : List (ℤ × Fin 8 × Fin 8)) (S : Finset (Fin 8)) : ℤ :=
@@ -2783,7 +2781,7 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
   have hZ2_eq : dualQuatZ2A = pairSum lZ2 := by
     dsimp only [dualQuatZ2A, kChargeZeroA_eIm, kChargeZeroA_fIm, cmulA, pairSum, lZ2, List.foldr]
     simp only [mul_neg, neg_mul, Int.cast_one, Int.cast_neg, one_smul, neg_smul, add_zero]; abel
-  -- Tek bir yardımcı `heval4 S`: 8 derece-4 formun `S` koordinatını saf `ℤ` ifadesine indirger!
+  -- A single helper `heval4 S`: reduces the `S` coordinate of the 8 degree-4 forms to a pure `ℤ` expression!
   have heval4 : ∀ S : Finset (Fin 8),
       extCoord 8 s11A S = ((pairMulZ lX1 lX1 S + pairMulZ lY1 lY1 S + pairMulZ lZ1 lZ1 S : ℤ) : ℚ) ∧
       extCoord 8 s12A S = ((pairMulZ lX1 lX2 S + pairMulZ lY1 lY2 S + pairMulZ lZ1 lZ2 S : ℤ) : ℚ) ∧
@@ -2808,7 +2806,7 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
         hpairMul]; push_cast; ring
     · dsimp only [vzA]; rw [hY1_eq, hX2_eq, hX1_eq, hY2_eq, map_sub, Pi.sub_apply, hpairMul,
         hpairMul]; push_cast; ring
-  -- 8 derece-4 koordinat denklemi (her biri `decide` ile saniyenin yüzde birinde çıkar!):
+  -- 8 degree-4 coordinate equations (each finishes in a hundredth of a second via `decide`!):
   have hrow7 : c 2 0 = 0 := by
     have hS := h2_eval {1, 2, 4, 6}
     rcases heval4 {1, 2, 4, 6} with ⟨h11, h12, hxw, hyw, hzw, hvx, hvy, hvz⟩
@@ -2929,7 +2927,7 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
     have d7 : pairMulZ lX1 lZ2 {0, 1, 2, 6} - pairMulZ lZ1 lX2 {0, 1, 2, 6} = 0 := by decide
     have d8 : pairMulZ lY1 lX2 {0, 1, 2, 6} - pairMulZ lX1 lY2 {0, 1, 2, 6} = 0 := by decide
     rw [d1, d2, d3, d4, d5, d6, d7, d8] at hS; simp at hS; linear_combination hS
-  -- 6. Tüm 16 `c μ ν = 0` tek hamlede çözülür!
+  -- 6. All 16 `c μ ν = 0` are solved in a single stroke!
   have hc01 : c 0 1 = 0 := by linear_combination (5 / 4 : ℂ) * hrow12 + (3 / 4 : ℂ) * hrow13 - hsum1
   have hc02 : c 0 2 = 0 := by linear_combination (5 / 2 : ℂ) * hrow10 + (1 / 2 : ℂ) * hrow11 - hsum2
   have hc03 : c 0 3 = 0 := by linear_combination (3 / 2 : ℂ) * hrow9 + (1 / 2 : ℂ) * hrow14 - hsum3
@@ -2961,15 +2959,15 @@ theorem weilSixfold_rank4_dualQuat_c1_ee_zero_kernel :
 
 end EESectorZeroKernelBreakthrough
 
--- === BÖLÜM 5: Evrensel Kuaterniyonik H^{0,2}(A_t) Syzygy AA-Sektörü Duvarı & Ana Sentez ===
+-- === SECTION 5: Universal Quaternionic H^{0,2}(A_t) Syzygy AA-Sector Wall & Master Synthesis ===
 
 section QuaternionicH02SyzygyAAWall
 
-/-- Gerçek `hodgeOpB` `(0,1)`-formları on `A_t`: `dzbarA k = eA (2k) - i * eA (2k+1)`. -/
+/-- True `hodgeOpB` `(0,1)`-forms on `A_t`: `dzbarA k = eA (2k) - i * eA (2k+1)`. -/
 def dzbarA (k : Fin 4) : CohA × CohA :=
   (eA ⟨2 * k.val, by omega⟩, -eA ⟨2 * k.val + 1, by omega⟩)
 
-/-- `H^{0,2}(A_t, ℂ)` üzerindeki hiperkähler `SU(2)_R` üçlüsü:
+/-- The hyperkähler `SU(2)_R` triple on `H^{0,2}(A_t, ℂ)`:
 `α₁ = d\bar{z}₀∧d\bar{z}₂ + d\bar{z}₁∧d\bar{z}₃`,
 `α₂ = d\bar{z}₁∧d\bar{z}₂ - d\bar{z}₀∧d\bar{z}₃`,
 `α₃ = d\bar{z}₀∧d\bar{z}₁ + d\bar{z}₂∧d\bar{z}₃`. -/
@@ -2982,9 +2980,9 @@ def quatAlpha2 : CohA × CohA :=
 def quatAlpha3 : CohA × CohA :=
   cmulA (dzbarA 0) (dzbarA 1) + cmulA (dzbarA 2) (dzbarA 3)
 
-/-- **KUATERNİYONİK `H^{0,2}(A_t)` SYZYGY ÖZDEŞLİKLERİ (`quaternionic_h02_syzygy_identities`)**:
-Gerçek `hodgeOpB` karmaşık yapısında `(quatX1A, quatY1A, quatZ1A)` ve `dualQuat2` üçlüleri
-`H^{1,3}(A_t, ℂ)` içinde tam olarak şu syzygy ilişkilerini sağlar:
+/-- **QUATERNIONIC `H^{0,2}(A_t)` SYZYGY IDENTITIES (`quaternionic_h02_syzygy_identities`)**:
+Under the genuine `hodgeOpB` complex structure, the triples `(quatX1A, quatY1A, quatZ1A)` and `dualQuat2`
+satisfy the exact syzygy relations in `H^{1,3}(A_t, ℂ)`:
 1. `X₁ ∧ α₁ + Y₁ ∧ α₂ = 0`,
 2. `Y₁ ∧ α₂ - Z₁ ∧ α₃ = 0`,
 3. `Y₂ ∧ α₂ - Z₂ ∧ α₃ = 0`! -/
@@ -3086,24 +3084,24 @@ theorem quaternionic_h02_syzygy_identities :
         hflip 0 2 5 7, hflip 0 3 4 7, hflip 1 2 5 6, hflip 1 3 4 6]
       abel
 
-/-- `CohA × CohA` karmaşık formunun `S : Finset (Fin 8)` bileşeni (`ℂ` içinde). -/
+/-- The `S : Finset (Fin 8)` component of the complex form `CohA × CohA` (in `ℂ`). -/
 def extCoordC8 (p : CohA × CohA) (S : Finset (Fin 8)) : ℂ :=
   (extCoord 8 p.1 S : ℂ) + Complex.I * (extCoord 8 p.2 S : ℂ)
 
-/-- **EVRENSEL TENSÖR-AYRIK KUATERNİYONİK `AA`-SEKTÖRÜ SYZYGY DUVARI (`dim ker σ_AA ≥ 2 n²`)
+/-- **UNIVERSAL TENSOR-SPLIT QUATERNIONIC `AA`-SECTOR SYZYGY WALL (`dim ker σ_AA ≥ 2 n²`)
 (`quaternionic_tensorSplit_aa_semireg_wall`)**:
-Her `n : ℕ` (`r = 2n`), her `ℚ`-cebiri `S` ve `A₀, A₁ : Matrix (Fin n) (Fin n) S` matrisleri
-için `M = A₀ ⊗ I₂ + A₁ ⊗ (X₁ σ₁ + Y₁ σ₂ + Z₁ σ₃)` tensör-ayrık kuaterniyonik eğriliğinde:
-1. `(X₁ σ₁ + Y₁ σ₂ + Z₁ σ₃)² = s₁₁ • I₂` olduğundan her `k : ℕ` için `M^k` daima
-   `C₀(k) ⊗ I₂ + C₁(k) ⊗ (X₁ σ₁ + Y₁ σ₂ + Z₁ σ₃)` biçimindedir!
-2. `Θ_B^{(1)} := α₁ ⊗ (B ⊗ σ₁) + α₂ ⊗ (B ⊗ σ₂)` ve
-   `Θ_B^{(2)} := α₂ ⊗ (B ⊗ σ₂) - α₃ ⊗ (B ⊗ σ₃)` elemanları her `B : Matrix (Fin n) (Fin n) ℂ`
-   için izsizdir ve `X₁ ∧ α₁ + Y₁ ∧ α₂ = 0`, `Y₁ ∧ α₂ - Z₁ ∧ α₃ = 0` özdeşlikleriyle
-   **TÜM `k : ℕ` kuvvetlerinde `σ_k(Θ_B^{(1)}) = σ_k(Θ_B^{(2)}) = 0`** sağlar!
-3. Bu `(B₁, B₂) ↦ (B₁, B₁ + B₂, -B₂)` gömülmesi enjektif olup **`2 * n ^ 2 ≤ finrank ℂ W_syz`**
-   (özelde `n = 2`, `r = 4` için **`8 ≤ dim ker σ_AA`**!) evrensel duvarını verir! -/
+For every `n : ℕ` (`r = 2n`), every `ℚ`-algebra `S`, and matrices `A₀, A₁ : Matrix (Fin n) (Fin n) S`,
+in the tensor-split quaternionic curvature `M = A₀ ⊗ I₂ + A₁ ⊗ (X₁ σ₁ + Y₁ σ₂ + Z₁ σ₃)`:
+1. Since `(X₁ σ₁ + Y₁ σ₂ + Z₁ σ₃)² = s₁₁ • I₂`, `M^k` is always of the form
+   `C₀(k) ⊗ I₂ + C₁(k) ⊗ (X₁ σ₁ + Y₁ σ₂ + Z₁ σ₃)` for every `k : ℕ`!
+2. The elements `Θ_B^{(1)} := α₁ ⊗ (B ⊗ σ₁) + α₂ ⊗ (B ⊗ σ₂)` and
+   `Θ_B^{(2)} := α₂ ⊗ (B ⊗ σ₂) - α₃ ⊗ (B ⊗ σ₃)` are traceless for every `B : Matrix (Fin n) (Fin n) ℂ`,
+   and by the identities `X₁ ∧ α₁ + Y₁ ∧ α₂ = 0`, `Y₁ ∧ α₂ - Z₁ ∧ α₃ = 0`,
+   they satisfy **`σ_k(Θ_B^{(1)}) = σ_k(Θ_B^{(2)}) = 0` at ALL powers `k : ℕ`**!
+3. This embedding `(B₁, B₂) ↦ (B₁, B₁ + B₂, -B₂)` is injective and yields the universal wall **`2 * n ^ 2 ≤ finrank ℂ W_syz`**
+   (in particular, **`8 ≤ dim ker σ_AA`** for `n = 2`, `r = 4`!) -/
 theorem quaternionic_tensorSplit_aa_semireg_wall (n : ℕ) :
-    -- 1. Tensör-ayrık kuvvet kapanışı (`M^k = C₀ ⊗ I₂ + C₁ ⊗ (V₁·σ)`):
+    -- 1. Tensor-split power closure (`M^k = C₀ ⊗ I₂ + C₁ ⊗ (V₁·σ)`):
     (∀ {R : Type} [CommRing R] (x y z : R) (A₀ A₁ : Matrix (Fin n) (Fin n) R) (k : ℕ),
       let emb (r : R) : CPair R := mkCPair (r, 0)
       let P : Matrix (Fin 2) (Fin 2) (CPair R) :=
@@ -3115,7 +3113,7 @@ theorem quaternionic_tensorSplit_aa_semireg_wall (n : ℕ) :
         M ^ k = Matrix.of fun p q ↦
           emb (C₀ p.1 q.1) * (if p.2 = q.2 then 1 else 0) +
           emb (C₁ p.1 q.1) * P p.2 q.2) ∧
-    -- 2. Her `(B₁, B₂)` için `H^{0,2}(A_t) ⊗ sl_{2n}(ℂ)` çekirdeğine enjektif `2n²` gömülme:
+    -- 2. Injective `2n²` embedding into the `H^{0,2}(A_t) ⊗ sl_{2n}(ℂ)` kernel for every `(B₁, B₂)`:
     (let embed : (Matrix (Fin n) (Fin n) ℂ × Matrix (Fin n) (Fin n) ℂ) →ₗ[ℂ]
         (Fin 3 → Matrix (Fin n) (Fin n) ℂ) :=
       { toFun := fun p i ↦ match i with | 0 => p.1 | 1 => p.1 + p.2 | 2 => -p.2
@@ -3128,7 +3126,7 @@ theorem quaternionic_tensorSplit_aa_semireg_wall (n : ℕ) :
        Matrix.trace (embed (B₁, B₂) 1 * C₁) * extCoordC8 (cmulA (quatY1A, 0) quatAlpha2) S +
        Matrix.trace (embed (B₁, B₂) 2 * C₁) *
          extCoordC8 (cmulA (quatZ1A, 0) quatAlpha3) S = 0)) := by
-  -- 1. Tensör-ayrık kuvvet kapanışı: `P^2 = (x^2 + y^2 + z^2) • I_2` üzerinden tümevarım!
+  -- 1. Tensor-split power closure: induction via `P^2 = (x^2 + y^2 + z^2) • I_2`!
   have hpow : ∀ {R : Type} [CommRing R] (x y z : R) (A₀ A₁ : Matrix (Fin n) (Fin n) R) (k : ℕ),
       let emb (r : R) : CPair R := mkCPair (r, 0)
       let P : Matrix (Fin 2) (Fin 2) (CPair R) :=
@@ -3230,7 +3228,7 @@ theorem quaternionic_tensorSplit_aa_semireg_wall (n : ℕ) :
       refine ⟨C₀ * A₀ + (x ^ 2 + y ^ 2 + z ^ 2) • (C₁ * A₁), C₀ * A₁ + C₁ * A₀, ?_⟩
       rw [pow_succ, hC]; exact hmul C₀ C₁ A₀ A₁
   refine ⟨hpow, ?_⟩
-  -- 2. Enjektiflik, `2 * n ^ 2` boyut ve tam sıfırlama özdeşliği:
+  -- 2. Injectivity, dimension `2 * n ^ 2`, and exact vanishing identity:
   dsimp only
   set embed : (Matrix (Fin n) (Fin n) ℂ × Matrix (Fin n) (Fin n) ℂ) →ₗ[ℂ]
       (Fin 3 → Matrix (Fin n) (Fin n) ℂ) :=
@@ -3274,17 +3272,17 @@ theorem quaternionic_tensorSplit_aa_semireg_wall (n : ℕ) :
   rw [hadd, hneg]
   linear_combination Matrix.trace (B₁ * C₁) * hs1 + Matrix.trace (B₂ * C₁) * hs2
 
-/-- **FAZ 52A ANA SENTEZİ (`abelianSixfold_fullSemireg_master_synthesis`)**:
-`B_t = A_t × E²` üzerinde `r = 4 ∈ {3, 4, 5}` açık penceresinde Faz 52A'nın tüm pozitif
-kaldırmaları ve evrensel `AA`-syzygy duvarının birleşik sentezi:
-1. Çift-kuaterniyonik `SU(2,2)` karesel özdeşlikleri (`s₁₁ = -ω_A² - 2·weilReA`, `s₂₂ = -ω_A²`,
+/-- **PHASE 52A MASTER SYNTHESIS (`abelianSixfold_fullSemireg_master_synthesis`)**:
+Unified synthesis of all positive lifts of Phase 52A and the universal `AA`-syzygy wall
+in the open window `r = 4 ∈ {3, 4, 5}` on `B_t = A_t × E²`:
+1. Bi-quaternionic `SU(2,2)` quadratic identities (`s₁₁ = -ω_A² - 2·weilReA`, `s₂₂ = -ω_A²`,
    `s₁₂ = -weilImA`),
-2. `c₃ = 0`: `%100 SU(2,2)`-değişmez, WeilRe `-64 ≠ 0`, `ch₃` `weilImA` `+64 ≠ 0`, **kesin negatif
-   tam sayı `χ = -3840 < 0`**,
-3. `c₃ = 1`: `%100 SU(2,2)`-değişmez, WeilRe `-96 ≠ 0`, `χ = -113152 / 15 < 0` ve **`EE`-sektörü
-   yarı-düzenlilik çekirdeği tam sıfır (`ker σ_EE = ⊥`, `15/15`, yalnızca `q ≤ 2` ile!)**,
-4. Evrensel Kuaterniyonik `H^{0,2}(A_t)` Syzygy `AA`-Sektörü Duvarı: `X₁ ∧ α₁ + Y₁ ∧ α₂ = 0`,
-   `Y₁ ∧ α₂ - Z₁ ∧ α₃ = 0` üzerinden her tensör-ayrık rank-`2n` eğrilikte `dim ker σ_AA ≥ 2 n²`! -/
+2. `c₃ = 0`: `100% SU(2,2)`-invariant, WeilRe `-64 ≠ 0`, `ch₃` `weilImA` `+64 ≠ 0`, **strictly negative
+   integer `χ = -3840 < 0`**,
+3. `c₃ = 1`: `100% SU(2,2)`-invariant, WeilRe `-96 ≠ 0`, `χ = -113152 / 15 < 0`, and **exact zero
+   `EE`-sector semiregularity kernel (`ker σ_EE = ⊥`, `15/15`, using only `q ≤ 2`!)**,
+4. Universal Quaternionic `H^{0,2}(A_t)` Syzygy `AA`-Sector Wall: via `X₁ ∧ α₁ + Y₁ ∧ α₂ = 0`,
+   `Y₁ ∧ α₂ - Z₁ ∧ α₃ = 0`, `dim ker σ_AA ≥ 2 n²` for every tensor-split rank-`2n` curvature! -/
 theorem abelianSixfold_fullSemireg_master_synthesis :
     (quatX1A ^ 2 + quatY1A ^ 2 + quatZ1A ^ 2 = -(kahlerA 1) ^ 2 - (2 : ℚ) • weilReA ∧
      dualQuatX2A ^ 2 + dualQuatY2A ^ 2 + dualQuatZ2A ^ 2 = -(kahlerA 1) ^ 2 ∧

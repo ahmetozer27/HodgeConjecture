@@ -48,7 +48,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture.Cycles HodgeConjecture.Coh
 
 universe u v
 
--- === BÖLÜM 1: Sıfır-Serbest-Alanlı Resmi Clay Hodge Kusur Modülü Δ^p_Clay(X) ===
+-- === SECTION 1: Zero-Free-Field Official Clay Hodge Defect Module Δ^p_Clay(X) ===
 
 /-- Canonical algebraic classes viewed as a `ℚ`-submodule of canonical `Hdg^p(X)`. -/
 def clayAlgebraicInHodge {X : Scheme.{u}} (d : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
@@ -108,7 +108,7 @@ theorem clayHodgeDefect_finrank_add {X : Scheme.{u}} (d : ℕ) (toSpecC : X ⟶ 
   rw [add_comm]
   exact Submodule.finrank_quotient_add_finrank (clayAlgebraicInHodge d toSpecC p)
 
--- === BÖLÜM 2: Simetri Etkisi ve İndirgenemez "Ya Hep Ya Hiç" İkiliği ===
+-- === SECTION 2: Symmetry Action and Irreducible "All-or-Nothing" Duality ===
 
 /-- A family of linear symmetries `T_i` on `H^{2p}_sing(X(ℂ), ℚ)` preserving both canonical
 `Hdg^p(X)` and `canonicalAlgebraicClasses d toSpecC p` (e.g., `Aut(X)`, monodromy, or algebraic
@@ -215,7 +215,7 @@ theorem finrank_le_clayHodgeDefect_of_disjoint {X : Scheme.{u}} {d p : ℕ}
     exact (Submodule.disjoint_def.mp hdisj) α hαM hαAlg
   exact LinearMap.finrank_le_finrank_of_injective hinj
 
--- === BÖLÜM 3: Dereceli Hodge Halkası Alt-Cebir Üreteç Kriteri ===
+-- === SECTION 3: Graded Hodge Ring Subalgebra Generator Criterion ===
 
 /-- **Graded Hodge Ring Generation Criterion**:
 Inside any `ℚ`-algebra `R` modeling the Hodge ring `Hdg•(X)` under cup product, if the algebraic

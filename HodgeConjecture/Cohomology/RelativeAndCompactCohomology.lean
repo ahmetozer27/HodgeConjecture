@@ -49,7 +49,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Bağıl Eş-Zincirler, Bağıl Uzun Tam Dizi & Bağıl Homotopi Değişmezliği ===
+-- === SECTION 1: Relative Cochains, Relative Long Exact Sequence & Relative Homotopy Invariance ===
 
 namespace SimplexFamily
 
@@ -418,7 +418,7 @@ theorem relativePair_homotopy_bijective (f : SimplexFamilyMap F₁ F₂) (K : Ty
 
 end SimplexFamilyMap
 
--- === BÖLÜM 2: Bağıl Eksizyon Teoremi (`SimplexFamily.excision_bijective`) ===
+-- === SECTION 2: Relative Excision Theorem (`SimplexFamily.excision_bijective`) ===
 
 namespace SimplexFamily
 
@@ -759,7 +759,7 @@ lemma excisionEquiv_symm_mono (U : Opens M) {C₁ C₂ : Set M}
       (F.excisionEquiv K U hC₁ hC₁U k ((F.excisionEquiv K U hC₁ hC₁U k).symm y)) = _
   rw [LinearEquiv.apply_symm_apply]
 
--- === BÖLÜM 3: Kompakt Destekli Tekil & Pürüzsüz-Tekil Kohomoloji (`H*_c`) ve `j_*` ===
+-- === SECTION 3: Compactly Supported Singular & Smooth-Singular Cohomology (`H*_c`) and `j_*` ===
 
 /-- Compactly supported `k`-cochains `C^k_c(F; K) ≤ C^k(F; K)`: cochains vanishing on all
 simplices outside some compact subset `C ⊆ M`. -/
@@ -1337,7 +1337,7 @@ theorem compactExtendByZero_top [T2Space M] (k : ℕ) :
 
 end SimplexFamily
 
--- --- Uzmanlaştırma: Rasyonel ve Pürüzsüz-Tekil Kompakt Destekli Kohomoloji ---
+-- --- Specialization: Rational and Smooth-Singular Compactly Supported Cohomology ---
 
 /-- Compactly supported rational singular cohomology `H^k_c(M, ℚ)`. -/
 abbrev RationalCompactCohomology (M : Type u) [TopologicalSpace M] (k : ℕ) : Type u :=
@@ -1743,7 +1743,7 @@ theorem compactSingularToSmoothSingular_eq_of_compact (E : Type*) [NormedAddComm
       compactSingularToSmoothSingular_tmul, map_smul]
     rfl
 
--- === BÖLÜM 4: Kompakt Destekli C^∞ de Rham Kohomolojisi, Yönlü İntegral & Karşılaştırma ===
+-- === SECTION 4: Compactly Supported C^∞ de Rham Cohomology, Oriented Integral & Comparison ===
 
 private lemma extDeriv_zero_loc {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k : ℕ}
     (x : E) : extDeriv (0 : E → (E [⋀^Fin k]→L[ℝ] ℂ)) x = 0 := by
@@ -2444,7 +2444,7 @@ def compactCInfDeRhamEquivOfCompact (E : Type*) [NormedAddCommGroup E] [NormedSp
     (LinearMap.ext fun x ↦ by
       obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ x; rfl)
 
--- --- Yönlü Kompakt Destekli İntegral ve Kompakt Stokes Teoremi (Kompaktlık Gerekmez!) ---
+-- --- Oriented Compactly Supported Integral and Compact Stokes' Theorem (No Compactness Required!) ---
 
 /-- Canonical `ℝ`-linear homeomorphism `EuclideanSpace ℝ (Fin (2 * n)) ≃L[ℝ] (Fin n → ℂ)`. -/
 def eucCoordEquiv (n : ℕ) : EuclideanSpace ℝ (Fin (2 * n)) ≃L[ℝ] (Fin n → ℂ) :=
@@ -3624,7 +3624,7 @@ theorem compactDeRhamTraceTop_eq_cinfDeRhamTraceTop_of_compact (n : ℕ) (M : Ty
   obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   exact compactManifoldIntegral_eq_manifoldIntegral_of_compact z.val
 
--- --- Kompakt Destekli de Rham → Pürüzsüz Tekil Karşılaştırma Haritası ---
+-- --- Compactly Supported de Rham → Smooth Singular Comparison Map ---
 
 /-- Integration of a compactly supported `C^∞` `k`-form vanishes on every smooth simplex outside
 its compact support! -/
@@ -3771,7 +3771,7 @@ theorem compactDeRhamToSmoothSingular_eq_of_compact (E : Type*) [NormedAddCommGr
   obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   rfl
 
--- === BÖLÜM 5: Kompakt Destekli Mayer–Vietoris Uzun Tam Dizileri & Beş Lemması ===
+-- === SECTION 5: Compactly Supported Mayer–Vietoris Long Exact Sequences & Five Lemma ===
 
 /-- On a locally compact space covered by two open sets `U ⊔ V = ⊤`, every compact subset `K` can
 be covered by `K_U ∪ K_V` with `K_U ⊆ U` and `K_V ⊆ V` compact. -/
@@ -3811,7 +3811,7 @@ theorem isCompact_cover_split {M : Type*} [TopologicalSpace M] [LocallyCompactSp
   · exact Or.inl (Set.mem_biUnion (Finset.mem_filter.mpr ⟨hx_s, hU⟩) hyN)
   · exact Or.inr (Set.mem_biUnion (Finset.mem_filter.mpr ⟨hx_s, hU⟩) hyN)
 
--- --- 5A: Kompakt Destekli C^∞ de Rham Mayer–Vietoris Kısa Tam Dizisi ---
+-- --- 5A: Compactly Supported C^∞ de Rham Mayer–Vietoris Short Exact Sequence ---
 
 open Classical in
 /-- Multiply a `RealCInfForm` by a globally `C^∞` real function `ρ : M → ℝ`. -/
@@ -5153,7 +5153,7 @@ theorem compactMV_surjective_of_inter_subsingleton [T2Space M] [LocallyCompactSp
 
 end SimplexFamily
 
--- --- 5C: Kompakt Destekli Mayer–Vietoris Beş Lemmaları (de Rham & Tekil Karşılaştırma) ---
+-- --- 5C: Compactly Supported Mayer–Vietoris Five Lemmas (de Rham & Singular Comparison) ---
 
 /-- **Compactly Supported Mayer–Vietoris Five Lemma for `C^∞` de Rham vs Smooth Singular**:
 if `U ⊔ V = ⊤` on a Hausdorff σ-compact real `C^∞` manifold `M` and `compactDeRhamToSmoothSingular`

@@ -8,40 +8,40 @@ module
 public import HodgeConjecture.Research.TorelliWallN5ConeObstructionAndHPDK222CY4TwoCycleClosure
 
 /-!
-# Faz 126 (Rapor 36): Açık Non-CM Gerçel-Kuadratik `X_{2,2,2,2,2}(-1/4)` (`D = 5`, `ℚ(√5)`)
-# Üzerinde Dördüncü Açık `ℚ`-Rasyonel Cebirsel 2-Döngü (`S_+ - S_-`), 4-Terimli `K_{2,2,2}`
-# Griffiths–Dwork, Kapalı-Form Griffiths–Walcher & `THIN-1(+1/2401)` Dektik `ℙ⁴` Modeli
+# Phase 126 (Report 36): Explicit Non-CM Real-Quadratic `X_{2,2,2,2,2}(-1/4)` (`D = 5`, `ℚ(√5)`)
+# Fourth Explicit `ℚ`-Rational Algebraic 2-Cycle (`S_+ - S_-`), 4-Term `K_{2,2,2}`
+# Griffiths–Dwork, Closed-Form Griffiths–Walcher & `THIN-1(+1/2401)` Dectic `ℙ⁴` Model
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), tarihî dördüncü açık non-CM gerçel-kuadratik Calabi–Yau 4-katlısı 2-döngüsünü
-(`X_{2,2,2,2,2}(-1/4)`, `D = 5`, `Y_sign^+(-1/4) ~ Y_chain(-1/4)`) ve `THIN-1(+1/2401)` (`D = 42,
-χ₇`) için yeni temel dektik `ℙ⁴` çift-örtü geometrisini Lean 4 çekirdeğinde kanıtlar:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) proves in the Lean 4 kernel the historic fourth explicit non-CM real-quadratic
+Calabi–Yau 4-fold 2-cycle (`X_{2,2,2,2,2}(-1/4)`, `D = 5`, `Y_sign^+(-1/4) ~ Y_chain(-1/4)`) and
+the new fundamental dectic `ℙ⁴` double-cover geometry for `THIN-1(+1/2401)` (`D = 42, χ₇`):
 
-## Ana Teoremler
+## Main Theorems
 
-1. `x22222_d5_explicit_rational_ruled_two_cycle_and_uniqueness` (`Teorem 126-THM-1`):
-   - `F11 : x₂ = r(x₁ - 1)/x₁` üzerinde `1 + 4x = 0 ⇔ x = -1/4` diskriminant tekilliği (`∀ R`),
-   - `Y_sign^+(-1/4)` ve 10-hiperdüzlem `Y_chain(-1/4) ⊂ ℙ⁴` üzerinde regle rasyonel yüzey
-     `S_+ ≅ ℙ¹_s × ℙ¹_x` kesin polinom kare özdeşlikleri (`∀ CommRing R`),
-   - Sıfır-bükümlü izomorfizma, sabit Jakobiyen `J / (y_K/y_E) = -2/s²` ve `β₀(s) + β₀(s') = 0`.
-2. `k222_four_term_griffiths_dwork_and_e_leg_gauss_manin_exact` (`Teorem 126-THM-2`):
-   - Yeni 4-terimli `S₂`-simetrik `K_{2,2,2}(t)` Griffiths–Dwork teoremi (`∀ CommRing R`),
-   - `E_Leg(-1/(4t))` kesin Gauss–Manin bağlantısı, 2. mertebe PF, evrensel `∀ k : ℕ`
-     Frobenius yinelemesi ve rasyonel Wronskiyen `W(t) = 1/(4t + 1)`.
-3. `x22222_d5_exact_griffiths_walcher_closed_form_and_pole_cancellation` (`Teorem 126-THM-3`):
-   - Evrensel sembolik eliptik ters-türev indirgemesi (`∀ s x : ℚ`),
-   - İlk ilkelerden `ℚ(s)` kovaryant türeviyle `B_mov` türetimi (`decide +kernel`),
-   - İki dal toplamında `t = 2` dallanma kutbu iptali & tek basit kutuplu kapalı-form
+1. `x22222_d5_explicit_rational_ruled_two_cycle_and_uniqueness` (`Theorem 126-THM-1`):
+   - Discriminant singularity `1 + 4x = 0 ⇔ x = -1/4` on `F11 : x₂ = r(x₁ - 1)/x₁` (`∀ R`),
+   - Exact polynomial square identities for the ruled rational surface `S_+ ≅ ℙ¹_s × ℙ¹_x` on
+     `Y_sign^+(-1/4)` and the 10-hyperplane `Y_chain(-1/4) ⊂ ℙ⁴` (`∀ CommRing R`),
+   - Zero-twist isomorphism, constant Jacobian `J / (y_K/y_E) = -2/s²`, and `β₀(s) + β₀(s') = 0`.
+2. `k222_four_term_griffiths_dwork_and_e_leg_gauss_manin_exact` (`Theorem 126-THM-2`):
+   - New 4-term `S₂`-symmetric `K_{2,2,2}(t)` Griffiths–Dwork theorem (`∀ CommRing R`),
+   - Exact `E_Leg(-1/(4t))` Gauss–Manin connection, 2nd-order PF, universal `∀ k : ℕ`
+     Frobenius recurrence, and rational Wronskian `W(t) = 1/(4t + 1)`.
+3. `x22222_d5_exact_griffiths_walcher_closed_form_and_pole_cancellation` (`Theorem 126-THM-3`):
+   - Universal symbolic elliptic antiderivative reduction (`∀ s x : ℚ`),
+   - First-principles derivation of `B_mov` via `ℚ(s)` covariant derivative (`decide +kernel`),
+   - Cancellation of the `t = 2` branch pole in the two-branch sum & single simple-pole closed-form
      `L_K(ν) = ((t - 1)/(2(4t + 1))) Ω_E + (t(3 - 8t)/(2(4t + 1))) Ω_E'` (`∀ s : ℚ`),
-   - `u = 4t + 1 = 0` kutup iptali (`[u⁻¹] = 0, [u⁰] = -3/64 ≠ 0`) ve `t = 0` Hankel `3 × 3 ≠ 0`.
-4. `x22222_d5_global_fuchsian_and_dual_fredholm_zero_coboundary` (`Teorem 126-THM-4`):
-   - Küresel 5-satır Fuchs indisli sıfır-coboundary kanıtı (`∀ r : ℤ, (2r + 1)³ ≠ 0`),
-   - `ZMod 1000003` üzerinde kompakt (`18/18`, `19` satır) ve geniş (`26/26`, `27` satır)
-     dual Fredholm sıfır-rasyonel-coboundary çekirdek sertifikaları (`decide +kernel`),
+   - `u = 4t + 1 = 0` pole cancellation (`[u⁻¹] = 0, [u⁰] = -3/64 ≠ 0`) and `t = 0` Hankel `3 × 3 ≠ 0`.
+4. `x22222_d5_global_fuchsian_and_dual_fredholm_zero_coboundary` (`Theorem 126-THM-4`):
+   - Global 5-row Fuchsian indicial zero-coboundary proof (`∀ r : ℤ, (2r + 1)³ ≠ 0`),
+   - Compact (`18/18`, `19` rows) and wide (`26/26`, `27` rows) dual Fredholm zero-rational-coboundary
+     kernel certificates over `ZMod 1000003` (`decide +kernel`),
    - Deligne–Zucker `dim IH¹(ℙ¹, 𝕃_K ⊗ 𝕃_E) = 12 - (0 + 0 + 4 + 3) = 5` (`W₄ H¹ = IH¹`).
-5. `thin1_dectic_p4_double_cover_k4_c2_and_x24_fibrations` (`Teorem 126-THM-5`):
-   - `THIN-1(+1/2401)` dektik `ℙ⁴` çift-örtüsü `W² = 7 v₀ v₁ v₂ v₃ v₄ (28 v₀ - ∑ vᵢ)(∏ vᵢ - v₀⁴)`,
-   - `K₄(256λ) × C₂(λ)` & `X_{2,4}(1024/u⁴)` liflemeleri (`∀ CommRing R`) ve Hadamard (`∀ k : ℕ`).
+5. `thin1_dectic_p4_double_cover_k4_c2_and_x24_fibrations` (`Theorem 126-THM-5`):
+   - `THIN-1(+1/2401)` dectic `ℙ⁴` double cover `W² = 7 v₀ v₁ v₂ v₃ v₄ (28 v₀ - ∑ vᵢ)(∏ vᵢ - v₀⁴)`,
+   - `K₄(256λ) × C₂(λ)` & `X_{2,4}(1024/u⁴)` fibrations (`∀ CommRing R`) and Hadamard (`∀ k : ℕ`).
 6. `phase126_x22222_d5_explicit_two_cycle_and_thin1_dectic_master_synthesis` (`TEST 70`).
 -/
 
@@ -51,25 +51,25 @@ namespace HodgeConjecture.Research
 
 open scoped BigOperators
 
--- === 1. Teorem 126-THM-1: X_{2,2,2,2,2}(-1/4) Açık ℚ-Rasyonel Regle 2-Döngüsü S_+ ===
+-- === 1. Theorem 126-THM-1: X_{2,2,2,2,2}(-1/4) Explicit ℚ-Rational Ruled 2-Cycle S_+ ===
 
-/-- Teorem `126-THM-1` (`X_{2,2,2,2,2}(-1/4)`, `D = 5` Açık `ℚ`-Rasyonel Cebirsel 2-Döngü `S_+`
-İnşası, `x = -1/4` Diskriminant Tekilliği ve 2-Dal Sabit Jakobiyen Özdeşliği):
-1. **`x = -1/4` Tekilliği (`∀ CommRing R`):** `F11` liflemesinde `λ₁₁ = 1 - x/t` denklemi
-   `-x r² + t r + t² = t² r` verir; sol tarafın diskriminantı `t² - 4(-x) t² = t²(1 + 4x)`
-   yalnızca `1 + 4x = 0` iken sıfırlanır ve `x = -1/4`'te `r² - 4t(t - 1)r + 4t² = (r + 2t)² - 4t²r`
-   özdeşliğiyle `r = s²`, `t = s² / (2(s - 1))` rasyonel parametrizasyonunu verir!
-2. **`Y_sign^+(-1/4)` Kesirsiz Polinom Kare Özdeşliği (`∀ CommRing R`):**
-   `S_+ ≅ ℙ¹_s × ℙ¹_x` üzerinde `x₁ = s²(1 - x)/(s² - 1)`, `x₂ = (1 - s² x)/(1 - x)`,
-   `x₃ = (s + 1)/(2(1 - s² x))`, `x₄ = x` ile `F(x₁, x₂, x₃, x₄)` tam olarak
-   `(s x (2 s² x + s - 1) / (4(s - 1)))²` karesidir!
-3. **10-Hiperdüzlem `Y_chain(-1/4) ⊂ ℙ⁴` Regle Yüzey Kare Özdeşliği (`∀ CommRing R`):**
-   `b₀ = 2(s - 1)(s² - 1)`, `b₁ = 2(s - 1) s² (1 - x)`, `b₂ = 2(s - 1) s² (1 - s² x)`,
-   `b₃ = s² (s² - 1)`, `b₄ = s² (s² - 1) x` (tamamen `x`'te doğrusal regle yüzey!) üzerinde
+/-- Theorem `126-THM-1` (`X_{2,2,2,2,2}(-1/4)`, `D = 5` Construction of Explicit `ℚ`-Rational Algebraic 2-Cycle `S_+`,
+`x = -1/4` Discriminant Singularity, and 2-Branch Constant Jacobian Identity):
+1. **`x = -1/4` Singularity (`∀ CommRing R`):** In the `F11` fibration, `λ₁₁ = 1 - x/t` yields
+   `-x r² + t r + t² = t² r`; the discriminant of the left-hand side `t² - 4(-x) t² = t²(1 + 4x)`
+   vanishes only when `1 + 4x = 0`, and at `x = -1/4` the identity `r² - 4t(t - 1)r + 4t² = (r + 2t)² - 4t²r`
+   yields the rational parametrization `r = s²`, `t = s² / (2(s - 1))`!
+2. **`Y_sign^+(-1/4)` Fraction-Free Polynomial Square Identity (`∀ CommRing R`):**
+   On `S_+ ≅ ℙ¹_s × ℙ¹_x` with `x₁ = s²(1 - x)/(s² - 1)`, `x₂ = (1 - s² x)/(1 - x)`,
+   `x₃ = (s + 1)/(2(1 - s² x))`, `x₄ = x`, `F(x₁, x₂, x₃, x₄)` is identically the square
+   `(s x (2 s² x + s - 1) / (4(s - 1)))²`!
+3. **10-Hyperplane `Y_chain(-1/4) ⊂ ℙ⁴` Ruled Surface Square Identity (`∀ CommRing R`):**
+   On `b₀ = 2(s - 1)(s² - 1)`, `b₁ = 2(s - 1) s² (1 - x)`, `b₂ = 2(s - 1) s² (1 - s² x)`,
+   `b₃ = s² (s² - 1)`, `b₄ = s² (s² - 1) x` (a ruled surface completely linear in `x`!),
    `b₀ b₁ b₂ b₃ b₄ (b₁ - b₀)(b₂ - b₁)(b₃ - b₂)(b₄ - b₃)(4 b₄ + b₀) =
      ((s² - 1) b₀ b₁ b₂ b₃ s x (2 s² x + s - 1))²`!
-4. **Sıfır-Büküm İzomorfizma, Sabit Jakobiyen `J / (y_K/y_E) = -2/s²` & `β₀(s) + β₀(s') = 0`:**
-   `s' = s / (s - 1)` için `t(s') = t(s)` ve `β₀(s) + β₀(s') = 0` (`∀ s : ℚ`). -/
+4. **Zero-Twist Isomorphism, Constant Jacobian `J / (y_K/y_E) = -2/s²` & `β₀(s) + β₀(s') = 0`:**
+   For `s' = s / (s - 1)`, `t(s') = t(s)` and `β₀(s) + β₀(s') = 0` (`∀ s : ℚ`). -/
 theorem x22222_d5_explicit_rational_ruled_two_cycle_and_uniqueness :
     (∀ {R : Type*} [CommRing R] (x r t s : R),
       t ^ 2 - 4 * (-x) * t ^ 2 = t ^ 2 * (1 + 4 * x) ∧
@@ -122,37 +122,37 @@ theorem x22222_d5_explicit_rational_ruled_two_cycle_and_uniqueness :
       field_simp [hs0, hsm1, hsm2]
       ring
 
--- === 2. Teorem 126-THM-2: 4-Terimli K_{2,2,2} Griffiths–Dwork & E_Leg Gauss–Manin ===
+-- === 2. Theorem 126-THM-2: 4-Term K_{2,2,2} Griffiths–Dwork & E_Leg Gauss–Manin ===
 
-/-- `E_Leg(-1/(4t))` Frobenius katsayısı `(-4)^k · ((2k)! / (4^k (k!)²))²`. -/
+/-- `E_Leg(-1/(4t))` Frobenius coefficient `(-4)^k · ((2k)! / (4^k (k!)²))²`. -/
 def coeffELegNeg4 (k : ℕ) : ℚ :=
   (-4 : ℚ) ^ k * ((Nat.factorial (2 * k) : ℚ) / ((4 : ℚ) ^ k * (Nat.factorial k : ℚ) ^ 2)) ^ 2
 
-/-- Teorem `126-THM-2` (Yeni 4-Terimli `K_{2,2,2}(t)` Griffiths–Dwork Teoremi &
-`E_Leg(-1/(4t))` Kesin Gauss–Manin Bağlantısı + Rasyonel Wronskiyen):
-1. **4-Terimli `S₂`-Simetrik `K_{2,2,2}(t)` Griffiths–Dwork Özdeşliği (`∀ CommRing R`):**
-   `V₁(x₁, x₂) = (t/8)(t(1 + 2 x₂) + x₁ x₂ (2 + x₂))`, `V₂(x₁, x₂) = V₁(x₂, x₁)` ile
-   (8-ölçekli kesirsiz biçimde) `d/dx₁(x₁(x₁-1) V₁ / (B^{1/2} H^{5/2})) +
-   d/dx₂(x₂(x₂-1) V₂ / (B^{1/2} H^{5/2}))` payı, `L_K = (1 - t) t³ d_t³ + (3 - 9t/2) t² d_t² +
-   (1 - 13t/4) t d_t - t/8` operatörünün `B^{-1/2} H^{-1/2}` üzerindeki payına özdeşçe eşittir!
-2. **`E_Leg(μ)` Kesin Gauss–Manin İndirgeme Özdeşlikleri (`∀ CommRing R`):**
-   `f(x) = x(x - 1)(x - μ)` için `d(y/(x - μ))` ve `d(y/(x - μ)²)` tam diferansiyel özdeşlikleri
-   `d/dμ(ω₀) = (1/(2(1-μ))) ω₀ - (1/(2μ(1-μ))) ω₁`,
-   `d/dμ(ω₁) = (1/(2(1-μ))) (ω₀ - ω₁)` ve `(+3/4)[dx/((x-μ)² y)] = ∇_{d/dμ}(M_{μ,0})` verir!
-3. **`E_Leg(-1/(4t))` 2. Mertebe PF, Evrensel `∀ k : ℕ` Frobenius Yinelemesi & Wronskiyen:**
-   `4 k² c_k + 4(2k - 1)² c_{k-1} = 0` (`∀ k : ℕ`) ve `W(t) = 1/(4t + 1)` rasyonel Wronskiyen
-   `W'(t) = (-4/(4t + 1)) W(t)`! -/
+/-- Theorem `126-THM-2` (New 4-Term `K_{2,2,2}(t)` Griffiths–Dwork Theorem &
+`E_Leg(-1/(4t))` Exact Gauss–Manin Connection + Rational Wronskian):
+1. **4-Term `S₂`-Symmetric `K_{2,2,2}(t)` Griffiths–Dwork Identity (`∀ CommRing R`):**
+   With `V₁(x₁, x₂) = (t/8)(t(1 + 2 x₂) + x₁ x₂ (2 + x₂))`, `V₂(x₁, x₂) = V₁(x₂, x₁)`
+   (in 8-scaled fraction-free form), the numerator of `d/dx₁(x₁(x₁-1) V₁ / (B^{1/2} H^{5/2})) +
+   d/dx₂(x₂(x₂-1) V₂ / (B^{1/2} H^{5/2}))` is identically equal to the numerator of the operator
+   `L_K = (1 - t) t³ d_t³ + (3 - 9t/2) t² d_t² + (1 - 13t/4) t d_t - t/8` acting on `B^{-1/2} H^{-1/2}`!
+2. **`E_Leg(μ)` Exact Gauss–Manin Reduction Identities (`∀ CommRing R`):**
+   For `f(x) = x(x - 1)(x - μ)`, the exact differential identities for `d(y/(x - μ))` and `d(y/(x - μ)²)`
+   yield `d/dμ(ω₀) = (1/(2(1-μ))) ω₀ - (1/(2μ(1-μ))) ω₁`,
+   `d/dμ(ω₁) = (1/(2(1-μ))) (ω₀ - ω₁)`, and `(+3/4)[dx/((x-μ)² y)] = ∇_{d/dμ}(M_{μ,0})`!
+3. **`E_Leg(-1/(4t))` 2nd-Order PF, Universal `∀ k : ℕ` Frobenius Recurrence & Wronskian:**
+   `4 k² c_k + 4(2k - 1)² c_{k-1} = 0` (`∀ k : ℕ`) and rational Wronskian `W(t) = 1/(4t + 1)`
+   satisfying `W'(t) = (-4/(4t + 1)) W(t)`! -/
 theorem k222_four_term_griffiths_dwork_and_e_leg_gauss_manin_exact :
     (∀ {R : Type*} [CommRing R] (x₁ x₂ t : R),
       let H := t - x₁ * x₂
-      -- 64-ölçekli kesirsiz L_K payı:
+      -- 64-scaled fraction-free L_K numerator:
       -- c3*(-15/8) + c2*(3/4)*H + c1*(-1/2)*H^2 + c0*H^3
       let lhs64 :=
         -120 * (1 - t) * t ^ 3 +
           24 * (6 - 9 * t) * t ^ 2 * H -
           8 * (4 - 13 * t) * t * H ^ 2 -
           8 * t * H ^ 3
-      -- 8-ölçekli V₁, V₂:
+      -- 8-scaled V₁, V₂:
       let U1 := t * (t * (1 + 2 * x₂) + x₁ * x₂ * (2 + x₂))
       let dU1 := t * x₂ * (2 + x₂)
       let U2 := t * (t * (1 + 2 * x₁) + x₁ * x₂ * (2 + x₁))
@@ -197,9 +197,9 @@ theorem k222_four_term_griffiths_dwork_and_e_leg_gauss_manin_exact :
   · intro t ht
     field_simp [ht]
 
--- === 3. Teorem 126-THM-3: Evrensel Sembolik Griffiths–Walcher & Kutup İptali ===
+-- === 3. Theorem 126-THM-3: Universal Symbolic Griffiths–Walcher & Pole Cancellation ===
 
-/-- `ℤ`-polinom aritmetiği (`List ℤ`) — ilk ilkelerden `β₀, β₁, β₂ ↦ B_mov` doğrulaması. -/
+/-- `ℤ`-polynomial arithmetic (`List ℤ`) — verification of `β₀, β₁, β₂ ↦ B_mov` from first principles. -/
 def d5ZpTrim : List ℤ → List ℤ
   | [] => []
   | a :: rest =>
@@ -233,14 +233,14 @@ def d5ZpDeriv : List ℤ → List ℤ
   | [] => []
   | _ :: rest => d5ZpTrim (d5ZpDerivAux 1 rest)
 
-/-- `s^a (s-1)^b (s+1)^c (s-2)^d (2s-1)^e` çarpanlı `ℤ[s]` payda oluşturucu. -/
+/-- `ℤ[s]` denominator builder with factors `s^a (s-1)^b (s+1)^c (s-2)^d (2s-1)^e`. -/
 def d5ZpDen (a b c d e : ℕ) : List ℤ :=
   d5ZpMul (d5ZpPow [0, 1] a)
     (d5ZpMul (d5ZpPow [-1, 1] b)
       (d5ZpMul (d5ZpPow [1, 1] c)
         (d5ZpMul (d5ZpPow [-2, 1] d) (d5ZpPow [-1, 2] e))))
 
-/-- Kesin kovaryant türev doğrulayıcısı `∇_t(v₀ ω₀ + v₁ ω₁) = (o₀ ω₀ + o₁ ω₁)` (`ℤ[s]`). -/
+/-- Exact covariant derivative verifier `∇_t(v₀ ω₀ + v₁ ω₁) = (o₀ ω₀ + o₁ ω₁)` (`ℤ[s]`). -/
 def d5ZpCheckCovDerivT (n0 d0 n1 d1 o0 od0 o1 od1 : List ℤ) : Bool :=
   let dsN := d5ZpScale 2 (d5ZpPow [-1, 1] 2)
   let dsD := d5ZpMul [0, 1] [-2, 1]
@@ -264,7 +264,7 @@ def d5ZpCheckCovDerivT (n0 d0 n1 d1 o0 od0 o1 od1 : List ℤ) : Bool :=
   let ok1 := decide (d5ZpTrim (d5ZpMul lhs1N od1) = d5ZpTrim (d5ZpMul o1 lhs1D))
   ok0 && ok1
 
-/-- İlk ilkelerden `β₀ ↦ ∇_t β₀ ↦ ∇_t² β₀`, `β₁ ↦ ∇_t β₁` ve `B_mov` tam doğrulaması. -/
+/-- Full verification from first principles of `β₀ ↦ ∇_t β₀ ↦ ∇_t² β₀`, `β₁ ↦ ∇_t β₁`, and `B_mov`. -/
 def checkD5BMovFirstPrinciples : Bool :=
   let b0N0 : List ℤ := [-4, 8, -4]; let b0D0 := d5ZpDen 3 0 0 1 0
   let b0N1 : List ℤ := []; let b0D1 : List ℤ := [1]
@@ -316,7 +316,7 @@ def checkD5BMovFirstPrinciples : Bool :=
   let rhs1 := d5ZpScale 16 (d5ZpMul bm1N (d5ZpDen 5 2 0 0 0))
   okDeriv && decide (d5ZpTrim sum0 = d5ZpTrim rhs0) && decide (d5ZpTrim sum1 = d5ZpTrim rhs1)
 
-/-- `st0(s), st1(s), b0(s), b1(s)` kapalı rasyonel fonksiyonları (`ℚ → ℚ`). -/
+/-- Closed-form rational functions `st0(s), st1(s), b0(s), b1(s)` (`ℚ → ℚ`). -/
 def d5St0 (s : ℚ) : ℚ :=
   (-5 + 9 * s - 5 * s ^ 2 + 5 * s ^ 3 - 2 * s ^ 4) / (4 * s * (2 * s - 1) ^ 2 * (s - 1))
 
@@ -333,24 +333,24 @@ def d5BMov1 (s : ℚ) : ℚ :=
     18 * s ^ 8 - 2 * s ^ 9) /
     ((s - 1) ^ 2 * (s + 1) ^ 2 * (s - 2) ^ 3 * (2 * s - 1) ^ 2)
 
-/-- `t = 0` normal fonksiyon serisi `ν_k` ve oranı `q_k = [t^k](ν(t)/Ω_E(t))` (`k = 0..5`). -/
+/-- `t = 0` normal function series `ν_k` and ratio `q_k = [t^k](ν(t)/Ω_E(t))` (`k = 0..5`). -/
 def d5NuSer : Fin 6 → ℚ := ![2, -2 / 3, 47 / 30, -209 / 70, 76787 / 10080, -453767 / 22176]
 def d5QSer : Fin 6 → ℚ := ![2, 4 / 3, -8 / 5, 172 / 35, -4352 / 315, 6649 / 154]
 
-/-- Teorem `126-THM-3` (`X_{2,2,2,2,2}(-1/4)` Evrensel Sembolik Eliptik Ters-Türev, İki-Dal
-`(s - 2)^5` Kutup İptali, Tek Basit Kutuplu Kapalı-Form Griffiths–Walcher `A_E, B_E` &
-`u = 4t + 1 = 0` Kutup İptali):
-1. **Evrensel Sembolik Eliptik Ters-Türev Özdeşliği (`∀ s x : ℚ`):**
-   3 terimli açık ters-türev `h_s(x) = c_a/(x - 1) + c_b/(x - μ) + c_c/(x - μ)²` için
-   `φ_s^*(η_K) = (st₀(s) + st₁(s) x + h_s'(x) f(x) + (1/2) h_s(x) f'(x)) dx/y_E` özdeşçe tutar!
-2. **İki Dal Toplamında `(s - 2)^5` Dallanma Kutbu İptali & Kapalı-Form `A_E, B_E` (`∀ s : ℚ`):**
+/-- Theorem `126-THM-3` (`X_{2,2,2,2,2}(-1/4)` Universal Symbolic Elliptic Antiderivative, Two-Branch
+`(s - 2)^5` Pole Cancellation, Single Simple-Pole Closed-Form Griffiths–Walcher `A_E, B_E` &
+`u = 4t + 1 = 0` Pole Cancellation):
+1. **Universal Symbolic Elliptic Antiderivative Identity (`∀ s x : ℚ`):**
+   For the 3-term explicit antiderivative `h_s(x) = c_a/(x - 1) + c_b/(x - μ) + c_c/(x - μ)²`,
+   `φ_s^*(η_K) = (st₀(s) + st₁(s) x + h_s'(x) f(x) + (1/2) h_s(x) f'(x)) dx/y_E` holds identically!
+2. **`(s - 2)^5` Branch Pole Cancellation in Two-Branch Sum & Closed-Form `A_E, B_E` (`∀ s : ℚ`):**
    `st₀(s) + st₀(s') + b₀(s) + b₀(s') = (1/4 - (7/2)t + 2t²) / (4t + 1)²`,
    `st₁(s) + st₁(s') + b₁(s) + b₁(s') = (3t - 8t²) / (4t + 1)²`,
-   ve `(Ω_E, Ω_E')` tabanında:
+   and in the `(Ω_E, Ω_E')` basis:
    `A_E(t) = (t - 1) / (2(4t + 1))`, `B_E(t) = t(3 - 8t) / (2(4t + 1))`!
-3. **`u = 4t + 1 = 0` (`t = -1/4`) Kutup İptali & `t = 0` Hankel Sıfırsızlığı:**
+3. **`u = 4t + 1 = 0` (`t = -1/4`) Pole Cancellation & `t = 0` Hankel Nonvanishing:**
    `[u⁻¹] = (-5/8)(1) + (-5/8)(-1) = 0`, `[u⁰] = -3/64 ≠ 0`, `A_E(1) = 0, B_E(1) = -1/2 ≠ 0`,
-   ve `ν(t)/Ω_E(t)` için `3 × 3` Hankel determinantı sıfırdan farklıdır! -/
+   and the `3 × 3` Hankel determinant for `ν(t)/Ω_E(t)` is nonzero! -/
 theorem x22222_d5_exact_griffiths_walcher_closed_form_and_pole_cancellation :
     (∀ s x : ℚ, s ≠ 0 → s ≠ 1 → s ≠ -1 → 2 * s - 1 ≠ 0 →
         x ≠ 1 → 2 * s ^ 2 * x + s - 1 ≠ 0 → 1 - s ^ 2 * x ≠ 0 →
@@ -460,9 +460,9 @@ theorem x22222_d5_exact_griffiths_walcher_closed_form_and_pole_cancellation :
   · refine ⟨by norm_num, by norm_num, by decide +kernel, ?_⟩
     norm_num [det3Ring, d5QSer]
 
--- === 4. Teorem 126-THM-4: Küresel Fuchs & Dual Fredholm Sıfır-Rasyonel-Coboundary ===
+-- === 4. Theorem 126-THM-4: Global Fuchsian & Dual Fredholm Zero-Rational-Coboundary ===
 
-/-- `ZMod 1000003` üzerinde 3. mertebe Taylor jeti aritmetiği (dual Fredholm çekirdek testi). -/
+/-- 3rd-order Taylor jet arithmetic over `ZMod 1000003` (dual Fredholm kernel test). -/
 abbrev D5ZP := ZMod 1000003
 abbrev D5Jet4 := D5ZP × D5ZP × D5ZP × D5ZP
 
@@ -495,7 +495,7 @@ def d5JDeriv (a : D5Jet4) : D5Jet4 := (a.2.1, 2 * a.2.2.1, 3 * a.2.2.2, 0)
 
 def d5JConst (c : D5ZP) : D5Jet4 := (c, 0, 0, 0)
 
-/-- `t = tv` noktasında `L_K(g₀ w₀ + g₁ w₀')` 2-vektör değerlendirmesi (`ZMod 1000003`). -/
+/-- 2-vector evaluation of `L_K(g₀ w₀ + g₁ w₀')` at `t = tv` (`ZMod 1000003`). -/
 def d5EvalLK2Vec (tv : D5ZP) (g0 g1 : D5Jet4) : D5ZP × D5ZP :=
   let tj : D5Jet4 := (tv, 1, 0, 0)
   let t2 := d5JMul tj tj
@@ -517,7 +517,7 @@ def d5EvalLK2Vec (tv : D5ZP) (g0 g1 : D5Jet4) : D5ZP × D5ZP :=
   (c3.1 * d3.1.1 + c2.1 * d2.1.1 + c1.1 * d1.1.1 + c0.1 * d0.1.1,
    c3.1 * d3.2.1 + c2.1 * d2.2.1 + c1.1 * d1.2.1 + c0.1 * d0.2.1)
 
-/-- Dual Fredholm sıfır-rasyonel-coboundary çekirdek doğrulayıcısı (`uᵀ M = 0 ∧ uᵀ rhs ≠ 0`). -/
+/-- Dual Fredholm zero-rational-coboundary kernel verifier (`uᵀ M = 0 ∧ uᵀ rhs ≠ 0`). -/
 def checkD5DualCoboundary (k0 k1 k2 dtop : ℕ) (u : List D5ZP) : Bool :=
   let nb1 := k0 + k1 + k2 + dtop + 1
   let ncols := 2 * nb1
@@ -561,17 +561,17 @@ def d5DualWide : List D5ZP :=
    182449, 465474, 262774, 617872, 122531, 206301, 389784, 653100, 381316, 412974,
    601934, 344081, 866579, 375935, 981240, 780176, 675689]
 
-/-- Teorem `126-THM-4` (`X_{2,2,2,2,2}(-1/4)`, `D = 5` Küresel Fuchs & Çift Ölçekli Dual Fredholm
-Sıfır-Rasyonel-Coboundary + Deligne–Zucker `IH¹ = 5` Teoremi):
-1. **Küresel Fuchs İndisli Sıfırsızlık (`∀ r : ℤ`):**
-   `t = 0` ve `t = ∞` noktalarında `(2r + 1)³ ≠ 0` (`∀ r : ℤ`), `t = 1`'de `r(r - 1)(2r - 1) = 0 ↔
-   r ∈ {0, 1/2, 1}`, ve `A_E(2) = 1/18 ≠ 0`, `B_E(1) = -1/2 ≠ 0`!
-2. **Kompakt Dual Fredholm Sıfır-Rasyonel-Coboundary (`k₀=k₁=k₂=d=2`, `18/18` kolon, `19` satır):**
+/-- Theorem `126-THM-4` (`X_{2,2,2,2,2}(-1/4)`, `D = 5` Global Fuchsian & Dual-Scale Dual Fredholm
+Zero-Rational-Coboundary + Deligne–Zucker `IH¹ = 5` Theorem):
+1. **Global Fuchsian Indicial Nonvanishing (`∀ r : ℤ`):**
+   At `t = 0` and `t = ∞`, `(2r + 1)³ ≠ 0` (`∀ r : ℤ`); at `t = 1`, `r(r - 1)(2r - 1) = 0 ↔
+   r ∈ {0, 1/2, 1}`; and `A_E(2) = 1/18 ≠ 0`, `B_E(1) = -1/2 ≠ 0`!
+2. **Compact Dual Fredholm Zero-Rational-Coboundary (`k₀=k₁=k₂=d=2`, `18/18` columns, `19` rows):**
    `checkD5DualCoboundary 2 2 2 2 d5DualCompact = true` (`ZMod 1000003`, `decide +kernel`)!
-3. **Geniş Dual Fredholm Sıfır-Rasyonel-Coboundary (`k₀=k₁=k₂=d=3`, `26/26` kolon, `27` satır):**
+3. **Wide Dual Fredholm Zero-Rational-Coboundary (`k₀=k₁=k₂=d=3`, `26/26` columns, `27` rows):**
    `checkD5DualCoboundary 3 3 3 3 d5DualWide = true` (`ZMod 1000003`, `decide +kernel`)!
-4. **Deligne–Zucker Ağırlık Teoremi (`W₄ H¹ = IH¹`):**
-   4 tekillik `{0, 1, -1/4, ∞}` ayrık (`-1/4 ≠ 0, -1/4 ≠ 1`),
+4. **Deligne–Zucker Weight Theorem (`W₄ H¹ = IH¹`):**
+   The 4 singularities `{0, 1, -1/4, ∞}` are distinct (`-1/4 ≠ 0, -1/4 ≠ 1`),
    `dim IH¹ = 12 - (0 + 0 + 4 + 3) = 5`! -/
 theorem x22222_d5_global_fuchsian_and_dual_fredholm_zero_coboundary :
     (∀ r : ℤ, (2 * r + 1) ^ 3 ≠ 0) ∧
@@ -596,26 +596,26 @@ theorem x22222_d5_global_fuchsian_and_dual_fredholm_zero_coboundary :
       · exact Or.inr (Or.inr (by linarith))
     · rintro (rfl | rfl | rfl) <;> norm_num
 
--- === 5. Teorem 126-THM-5: THIN-1(+1/2401) Dektik ℙ⁴ Çift-Örtüsü, K₄ × C₂ & X_{2,4} ===
+-- === 5. Theorem 126-THM-5: THIN-1(+1/2401) Dectic ℙ⁴ Double Cover, K₄ × C₂ & X_{2,4} ===
 
-/-- `X_{2,4}` CY3 (`(1/4, 1/2, 1/2, 3/4)`) katsayısı `(4k)!(2k)! / ((k!)⁶ · 1024^k)`. -/
+/-- `X_{2,4}` CY3 (`(1/4, 1/2, 1/2, 3/4)`) coefficient `(4k)!(2k)! / ((k!)⁶ · 1024^k)`. -/
 def coeffCY324 (k : ℕ) : ℚ :=
   (Nat.factorial (4 * k) : ℚ) * (Nat.factorial (2 * k) : ℚ) /
     ((Nat.factorial k : ℚ) ^ 6 * (1024 : ℚ) ^ k)
 
-/-- Teorem `126-THM-5` (İnce-Monodromili `THIN-1(+1/2401)`, `D = 42, χ₇` Temel Dektik `ℙ⁴`
-Çift-Örtüsü `W² = 7 v₀ v₁ v₂ v₃ v₄ (28 v₀ - ∑ vᵢ)(∏ vᵢ - v₀⁴)`, `K₄(256λ) × C₂(λ)` ve
-`X_{2,4}(1024/u⁴)` Lifleme Kimlikleri):
-1. **Dektik `ℙ⁴` Çift-Örtüsü Ölçekleme & Açık `7` (`χ₇`) Faktörü (`∀ CommRing R`):**
-   `v_k = 28 u_k` iken
+/-- Theorem `126-THM-5` (Thin-Monodromy `THIN-1(+1/2401)`, `D = 42, χ₇` Fundamental Dectic `ℙ⁴`
+Double Cover `W² = 7 v₀ v₁ v₂ v₃ v₄ (28 v₀ - ∑ vᵢ)(∏ vᵢ - v₀⁴)`, `K₄(256λ) × C₂(λ)` and
+`X_{2,4}(1024/u⁴)` Fibration Identities):
+1. **Dectic `ℙ⁴` Double Cover Scaling & Explicit `7` (`χ₇`) Factor (`∀ CommRing R`):**
+   When `v_k = 28 u_k`,
    `28^9 · u₁ u₂ u₃ u₄ (1 - u₁ - u₂ - u₃ - u₄) (256 · 7^4 · u₁ u₂ u₃ u₄ - 1) =
      28^4 · 7 · 4 · v₁ v₂ v₃ v₄ (28 - v₁ - v₂ - v₃ - v₄) (v₁ v₂ v₃ v₄ - 1)`
-   (`28^4 · 4 = (2 · 28^2)²` tam kare olup açık **`7`** faktörü `χ₇` bükümünü doğrudan üretir!)
-2. **`K₄(256λ) × C₂(λ)` & `X_{2,4}(1024/u⁴)` Çifte Lifleme Özdeşlikleri (`∀ CommRing R`):**
-   `v_k = u y_k` (`y₁ + y₂ + y₃ + y₄ = 1`, `λ = y₁ y₂ y₃ y₄`) iken:
+   (`28^4 · 4 = (2 · 28^2)²` is a perfect square, and the explicit **`7`** factor directly yields the `χ₇` twist!)
+2. **`K₄(256λ) × C₂(λ)` & `X_{2,4}(1024/u⁴)` Double Fibration Identities (`∀ CommRing R`):**
+   When `v_k = u y_k` (`y₁ + y₂ + y₃ + y₄ = 1`, `λ = y₁ y₂ y₃ y₄`):
    `7 v₁ v₂ v₃ v₄ (28 - u)(v₁ v₂ v₃ v₄ - 1) = (u²)² · [7 λ (28 - u)(λ u⁴ - 1)]`!
-3. **`X_{2,4}` CY3 Evrensel Hadamard Özdeşliği (`∀ k : ℕ`) & Dallanma Noktası `1024/28⁴ = 4/7⁴`:**
-   `coeffK4 k * coeffSqrtHalf k = coeffCY324 k` (`256 · 4 = 1024`) ve `1024 / 28⁴ = 4 / 2401`! -/
+3. **`X_{2,4}` CY3 Universal Hadamard Identity (`∀ k : ℕ`) & Branch Point `1024/28⁴ = 4/7⁴`:**
+   `coeffK4 k * coeffSqrtHalf k = coeffCY324 k` (`256 · 4 = 1024`) and `1024 / 28⁴ = 4 / 2401`! -/
 theorem thin1_dectic_p4_double_cover_k4_c2_and_x24_fibrations :
     (∀ {R : Type*} [CommRing R] (u₁ u₂ u₃ u₄ : R),
       let v₁ := 28 * u₁; let v₂ := 28 * u₂; let v₃ := 28 * u₃; let v₄ := 28 * u₄
@@ -646,16 +646,16 @@ theorem thin1_dectic_p4_double_cover_k4_c2_and_x24_fibrations :
     rw [← hp]
     ring
 
--- === 6. Faz 126 (Rapor 36) Birleştirici Ana Sentez Teoremi (TEST 70) ===
+-- === 6. Phase 126 (Report 36) Unifying Master Synthesis Theorem (TEST 70) ===
 
-/-- Faz 126 (Rapor 36) Ana Sentez Teoremi (`TEST 70`):
-1. `X_{2,2,2,2,2}(-1/4)` (`D = 5`) 10-hiperdüzlem `Y_chain(-1/4) ⊂ ℙ⁴` üzerinde açık `ℚ`-rasyonel
-   regle yüzey 2-döngüsü `S_+` polinom kare özdeşliği (`∀ CommRing R`);
-2. Yeni 4-terimli `K_{2,2,2}(t)` Griffiths–Dwork özdeşliği (`∀ CommRing R`);
-3. İki dal toplamında `(s - 2)^5` kutup iptali & kapalı-form `A_E, B_E` (`∀ s : ℚ`);
-4. `ZMod 1000003` üzerinde kompakt (`18/18`) & geniş (`26/26`) dual Fredholm sıfır-coboundary +
-   küresel Fuchs `∀ r : ℤ, (2r + 1)³ ≠ 0` + Deligne–Zucker `dim IH¹ = 5`;
-5. `THIN-1(+1/2401)` (`D = 42, χ₇`) dektik `ℙ⁴` çift-örtüsü `K₄ × C₂` & `X_{2,4}` özdeşliği. -/
+/-- Phase 126 (Report 36) Master Synthesis Theorem (`TEST 70`):
+1. Polynomial square identity for the explicit `ℚ`-rational ruled surface 2-cycle `S_+` on the
+   10-hyperplane `Y_chain(-1/4) ⊂ ℙ⁴` of `X_{2,2,2,2,2}(-1/4)` (`D = 5`) (`∀ CommRing R`);
+2. New 4-term `K_{2,2,2}(t)` Griffiths–Dwork identity (`∀ CommRing R`);
+3. `(s - 2)^5` pole cancellation in the two-branch sum & closed-form `A_E, B_E` (`∀ s : ℚ`);
+4. Compact (`18/18`) & wide (`26/26`) dual Fredholm zero-coboundary over `ZMod 1000003` +
+   global Fuchsian `∀ r : ℤ, (2r + 1)³ ≠ 0` + Deligne–Zucker `dim IH¹ = 5`;
+5. `THIN-1(+1/2401)` (`D = 42, χ₇`) dectic `ℙ⁴` double cover `K₄ × C₂` & `X_{2,4}` identity. -/
 theorem phase126_x22222_d5_explicit_two_cycle_and_thin1_dectic_master_synthesis.{u, v} :
     (∀ {R : Type u} [CommRing R] (s x : R),
       let b0 := 2 * (s - 1) * (s ^ 2 - 1)

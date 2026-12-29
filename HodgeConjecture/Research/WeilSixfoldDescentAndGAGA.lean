@@ -34,7 +34,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
 
 universe u
 
--- === BÖLÜM 1: Abelian 6-Katlılarda Lefschetz Halkası vs. Weil Uzayı Tam Denklik Teoremi ===
+-- === SECTION 1: Exact Equivalence Theorem for Lefschetz Ring vs. Weil Space on Abelian 6-Folds ===
 
 /-- **Abelian Sixfold Moonen–Zarhin Dichotomy Theorem (`p = 3`, Zero-Free-Field)**:
 Suppose canonical `Hdg³(X₆) = Lef³(X₆) ⊔ W_K(X₆)` with `Lef³(X₆) ≤ canonicalAlgebraicClasses`.
@@ -60,7 +60,7 @@ theorem satisfiesClayHodgeConjectureAt_three_iff_weilSixfold_algebraic
     rw [hdecomp]
     exact sup_le hLef_alg hWeil_alg
 
--- === BÖLÜM 2: Tek Tanıklı (Cebirsel veya Chow–GAGA Analitik) 6-Katlı Çöküş Teoremi ===
+-- === SECTION 2: Single-Witness (Algebraic or Chow–GAGA Analytic) 6-Fold Collapse Theorem ===
 
 /-- **Weil Sixfold Single Algebraic Witness Collapse Theorem (Zero-Free-Field)**:
 If the exceptional Weil subspace `WeilSpace ≤ Hdg³(X₆)` is irreducible under a symmetry action `A`,
@@ -149,7 +149,7 @@ theorem sixfold_and_fourfold_algebraic_of_single_analytic_weil_witness
       hX6 hcover
   exact ⟨hX6, hX4⟩
 
--- === BÖLÜM 3: Kol 2 — 6-Katlı Weil Uzayında Griffiths Normal Fonksiyon Engel Amplifikasyonu ===
+-- === SECTION 3: Branch 2 — Griffiths Normal Function Obstruction Amplification in the 6-Fold Weil Space ===
 
 /-- **Track 2 Weil Sixfold Griffiths Obstruction Amplification Theorem (Zero-Free-Field)**:
 If the 2-dimensional rational Weil plane `Weil6 ≤ Hdg³(X₆)` (`dim_ℚ Weil6 = 2`) is irreducible

@@ -1,0 +1,19 @@
+name: Proof / Counterexample / Research Proposal
+description: Propose a new Lean 4 formalization module, verification suite, or core research direction.
+title: "[Proposal] "
+labels: ["enhancement", "research"]
+body:
+  - type: textarea
+    id: statement
+    attributes:
+      label: Mathematical Statement or Target
+      description: State the precise theorem, obstruction, or verification check you propose to add.
+    validations:
+      required: true
+  - type: textarea
+    id: architecture
+    attributes:
+      label: Proof Strategy & Verification Plan
+      description: Outline how it integrates with existing Lean 4 modules (0 sorry, 0 custom axiom) or scripts/verification/.
+    validations:
+      required: true

@@ -43,7 +43,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture.Cycles HodgeConjecture.Coh
 
 universe u
 
--- === BÖLÜM 1: Pozitif Kol — Bloch–Pridham–Markman Yarı-Düzenlilik (Semi-Regularity) ===
+-- === SECTION 1: Positive Branch — Bloch–Pridham–Markman Semi-Regularity ===
 
 /-- Formal deformation-obstruction package for an algebraic cycle or coherent sheaf along a
 variation of Hodge structure / Hodge locus:
@@ -88,7 +88,7 @@ theorem obstruction_vanishes_of_ker_eq_bot (S : SemiRegularityPackage.{u})
     obs = 0 :=
   obstruction_vanishes_of_semiRegular S (LinearMap.ker_eq_bot.mp hker) hHoriz
 
--- === BÖLÜM 2: Sıfır-Serbest-Alanlı Resmi Clay İfadesi İçin Engel İkiliği ===
+-- === SECTION 2: Obstruction Duality for the Zero-Free-Field Official Clay Statement ===
 
 /-- **Zero-Free-Field Algebraic-Vanishing Obstruction Invariant**:
 a `ℚ`-linear map `𝒪 : H^{2p}_sing(X(ℂ), ℚ) →ₗ[ℚ] Target` vanishing identically on the image of

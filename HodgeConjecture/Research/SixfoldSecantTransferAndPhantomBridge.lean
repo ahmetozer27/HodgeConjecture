@@ -9,44 +9,44 @@ public import HodgeConjecture.Research.SimilitudeAndDefect
 public import HodgeConjecture.Research.PhantomVanishingAttack
 
 /-!
-# Faz 40B: Lagrange 4-Kare Üniter Transfer, Saf `E²` Künneth Büzmesi ve `Phantom₄` Köprüsü
+# Phase 40B: Lagrange 4-Square Unitary Transfer, Pure `E²` Künneth Contraction, and `Phantom₄` Bridge
 
-Bu bağımsız modül **tek bir yeni `structure` dahi tanımlamadan** (`0 structure`), Faz 40A'nın
-(`SpinSixSixSecantOrlovEngine`) `Spin(6,6)` kesen Orlov–Mukai motorunu Faz 39'un
-(`SixfoldToWeilKunnethTest`) 6-katlı `B_t = A_t × E²` Weil–Casimir yapısına ve Faz 29'un
-(`PhantomVanishingAttack`) `Phantom_{2m}(X, e)` yokoluş köprüsüne bağlar
+Without defining **even a single new `structure`** (`0 structure`), this standalone module connects Phase 40A's
+(`SpinSixSixSecantOrlovEngine`) `Spin(6,6)` secant Orlov–Mukai engine to Phase 39's
+(`SixfoldToWeilKunnethTest`) 6-fold `B_t = A_t × E²` Weil–Casimir structure and Phase 29's
+(`PhantomVanishingAttack`) `Phantom_{2m}(X, e)` vanishing bridge
 (`0 sorry`, `0 admit`, `0 axiom`, `0 opaque`):
 
-1. **Bölüm 1 — Lagrange 4-Kare Üniter Geçiş Matrisi ve Her `δ > 0` İçin `A₀ ≃ B_t` Eşyapısı**:
-   - Her `K = ℚ(√(-d))` üzerinde `M(a,b,c,e) ∈ M₂(K)` Lagrange üniter matrisi:
-     `M^* M = M M^* = Δ · I₂` ve `det_K M = Δ` (`Δ = a² + d b² + c² + d e²`).
-   - Norm-dışı somut tanıklar: `(K = ℚ(i), δ = 3)` için `(1,1,1,0)` ve
-     `(K = ℚ(√(-3)), δ = 2)` için `(1,0,1,0)` ile birlikte `not_norm_two_in_qSqrtNeg3`.
-   - `rat_sum_four_squares` ile **her `δ > 0`** için kurucu cebir eşyapısı
+1. **Section 1 — Lagrange 4-Square Unitary Transition Matrix and `A₀ ≃ B_t` Isomorphism for Every `δ > 0`**:
+   - On each `K = ℚ(√(-d))`, the Lagrange unitary matrix `M(a,b,c,e) ∈ M₂(K)`:
+     `M^* M = M M^* = Δ · I₂` and `det_K M = Δ` (`Δ = a² + d b² + c² + d e²`).
+   - Concrete non-norm witnesses: `(1,1,1,0)` for `(K = ℚ(i), δ = 3)` and
+     `(1,0,1,0)` for `(K = ℚ(√(-3)), δ = 2)`, together with `not_norm_two_in_qSqrtNeg3`.
+   - Via `rat_sum_four_squares`, for **every `δ > 0`**, the constructive algebra isomorphism
      `sixfoldUnitaryEquiv : CohXXhat ≃ₐ[ℚ] CohB` (`T(kahlerSplit 1) = (1/2) Ω_{6,inv}(δ)`,
-     `T(ch₃(E_eo)) = -(1/(16δ)) Im(g₀∧…∧g₅)` ve
+     `T(ch₃(E_eo)) = -(1/(16δ)) Im(g₀∧…∧g₅)` and
      `Ω₂₀(δ) = -(4δ/3) Ω_{6,inv}(δ)³ - 320δ · T(ch₃(E_eo))`).
 
-2. **Bölüm 2 — Saf `E²` Künneth Büzmesi, Cebirsellik Denkliği ve `Phantom₄(A_t)` Köprüsü**:
+2. **Section 2 — Pure `E²` Künneth Contraction, Algebraicity Equivalence, and `Phantom₄(A_t)` Bridge**:
    - `transferred_secantCh3_contractions_recover_weilA`:
      `⟨T(ch₃(E_eo)), Im(g₂∧g₅)⟩ = (1/(8δ)) w_re`,
      `⟨T(ch₃(E_eo)), Re(g₂∧g₅)⟩ = (1/(8δ)) w_im`,
-     `⟨T(ch₃(E_eo)), Ω_{E,inv}(δ)⟩ = 0` (sıfır Kähler bulaşması!).
+     `⟨T(ch₃(E_eo)), Ω_{E,inv}(δ)⟩ = 0` (zero Kähler contamination!).
    - `transferred_secantCh3_algebraicity_equiv`:
      `T(ch₃(E_eo)) ∈ AlgB ↔ Ω₂₀(δ) ∈ AlgB ↔ W_K(A_t) ≤ AlgA`.
-   - `algebraic_subspace_ortho_and_disjoint_phantom_of_hironaka` ve
+   - `algebraic_subspace_ortho_and_disjoint_phantom_of_hironaka` and
      `fourfold_weil_phantom_elimination_bridge`:
-     Hironaka çözünürlüğü altında `T(ch₃(E_eo)) ∈ AlgB` varsayımı, `W_K(A_t)`'yi `Phantom₄(A_t)`'ye
-     kesin dik ve ayrık kılar; genel Weil 4-katlısında (`P⁴ ∩ Hdg² ≤ Alg² ⊔ W_K(A_t)`) ise doğrudan
-     `Phantom₄(A_t, e) = ⊥`, `(Π_{Phantom})_* = 0` ve `HasRightConiveauOneHodgeProjector` verir.
+     Under Hironaka resolution, the hypothesis `T(ch₃(E_eo)) ∈ AlgB` makes `W_K(A_t)` strictly
+     orthogonal and disjoint from `Phantom₄(A_t)`; on a general Weil 4-fold (`P⁴ ∩ Hdg² ≤ Alg² ⊔ W_K(A_t)`), it directly yields
+     `Phantom₄(A_t, e) = ⊥`, `(Π_{Phantom})_* = 0`, and `HasRightConiveauOneHodgeProjector`.
 
-3. **Bölüm 3 — Buchweitz–Flenner Yarı-Düzenlilik Denetimi ve Faz 40 Genel Sentezi**:
-   - `sixfold_hodge_obstruction_dimensions`: `A₀⁶` üzerinde `∑_{q=0}^4 h^{q, q+2} = 495 = C(12, 4)`
-     (`15+120+225+120+15`), Siegel moduli `dim = 21`, `SU(3,3)` Weil ailesi `dim = 9`, kodim `12`.
-   - `semiregularity_obstruction_vanishing_criterion`: Enjektif yarı-düzenlilik haritası altında
-     Hodge-korunumlu deformasyonların engel yokoluşu ve rank-nullity ölçütü.
-   - `phase40_markman_secant_orlov_weil_phantom_synthesis`: Faz 38, 39, 40A ve 40B'nin tek teoremde
-     koşulsuz sentezi.
+3. **Section 3 — Buchweitz–Flenner Semiregularity Audit and Phase 40 General Synthesis**:
+   - `sixfold_hodge_obstruction_dimensions`: on `A₀⁶`, `∑_{q=0}^4 h^{q, q+2} = 495 = C(12, 4)`
+     (`15+120+225+120+15`), Siegel moduli `dim = 21`, `SU(3,3)` Weil family `dim = 9`, codim `12`.
+   - `semiregularity_obstruction_vanishing_criterion`: obstruction vanishing and rank-nullity criterion for
+     Hodge-preserving deformations under an injective semiregularity map.
+   - `phase40_markman_secant_orlov_weil_phantom_synthesis`: unconditional synthesis of Phases 38, 39, 40A, and 40B
+     in a single theorem.
 -/
 
 @[expose] public section
@@ -61,25 +61,25 @@ open scoped BigOperators Matrix TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Lagrange 4-Kare Üniter Matrisi ve Her δ > 0 İçin A₀ ≃ B_t Cebir Eşyapısı ===
+-- === SECTION 1: Lagrange 4-Square Unitary Matrix and A₀ ≃ B_t Algebra Isomorphism for Every δ > 0 ===
 
 section LagrangeUnitarySixfoldTransfer
 
-/-- `K = ℚ(√(-d))` çarpımı `(x₁, x₂) ·_d (y₁, y₂) = (x₁ y₁ - d x₂ y₂, x₁ y₂ + x₂ y₁)`. -/
+/-- Multiplication in `K = ℚ(√(-d))`: `(x₁, x₂) ·_d (y₁, y₂) = (x₁ y₁ - d x₂ y₂, x₁ y₂ + x₂ y₁)`. -/
 def qmulD (d : ℚ) (x y : ℚ × ℚ) : ℚ × ℚ :=
   (x.1 * y.1 - d * x.2 * y.2, x.1 * y.2 + x.2 * y.1)
 
-/-- `K = ℚ(√(-d))` eşleniği `(x₁, x₂) ↦ (x₁, -x₂)`. -/
+/-- Conjugation in `K = ℚ(√(-d))`: `(x₁, x₂) ↦ (x₁, -x₂)`. -/
 def qconjD (x : ℚ × ℚ) : ℚ × ℚ := (x.1, -x.2)
 
-/-- Lagrange / Hamilton `2 × 2` üniter geçiş matrisi `M(a,b,c,e) ∈ M₂(ℚ(√(-d)))`:
+/-- Lagrange / Hamilton `2 × 2` unitary transition matrix `M(a,b,c,e) ∈ M₂(ℚ(√(-d)))`:
 `[[a + b√(-d), c + e√(-d)], [-c + e√(-d), a - b√(-d)]]`. -/
 def lagrange2x2Matrix (a b c e : ℚ) : Matrix (Fin 2) (Fin 2) (ℚ × ℚ) :=
   ![![(a, b), (c, e)], ![(-c, e), (a, -b)]]
 
-/-- **LAGRANGE 4-KARE ÜNİTER ÖLÇEKLEME TEOREMİ (`lagrange2x2Matrix_hermitian_scale`)**:
-Her `d, a, b, c, e ∈ ℚ` için `M = lagrange2x2Matrix a b c e` matrisi `Δ = a² + d b² + c² + d e²`
-ile `M^* M = Δ · I₂`, `M M^* = Δ · I₂` ve `det_K(M) = (Δ, 0)` sağlar. -/
+/-- **LAGRANGE 4-SQUARE UNITARY SCALING THEOREM (`lagrange2x2Matrix_hermitian_scale`)**:
+For all `d, a, b, c, e ∈ ℚ`, the matrix `M = lagrange2x2Matrix a b c e` with `Δ = a² + d b² + c² + d e²`
+satisfies `M^* M = Δ · I₂`, `M M^* = Δ · I₂`, and `det_K(M) = (Δ, 0)`. -/
 theorem lagrange2x2Matrix_hermitian_scale (d a b c e : ℚ) :
     let M := lagrange2x2Matrix a b c e
     let Δ : ℚ := a ^ 2 + d * b ^ 2 + c ^ 2 + d * e ^ 2
@@ -100,10 +100,9 @@ theorem lagrange2x2Matrix_hermitian_scale (d a b c e : ℚ) :
       ext <;> dsimp [lagrange2x2Matrix, qmulD, qconjD] <;> ring
   · ext <;> dsimp [lagrange2x2Matrix, qmulD] <;> ring
 
-/-- **SOMUT NORM-DIŞI TANIK I (`lagrange2x2_discThree_witness`)**:
-`K = ℚ(i)` (`d = 1`) ve norm-dışı `δ = 3` için `(a, b, c, e) = (1, 1, 1, 0)` matrisi
-`M^* M = 3 I₂` ve `det_K(M) = 3` verir (4-katlıda imkânsız olan `δ = 3` norm geçişini 6-katlıda
-`2 × 2` üniter blokla gerçekleştirir!). -/
+/-- **CONCRETE NON-NORM WITNESS I (`lagrange2x2_discThree_witness`)**:
+For `K = ℚ(i)` (`d = 1`) and the non-norm `δ = 3`, the matrix `(a, b, c, e) = (1, 1, 1, 0)`
+yields `M^* M = 3 I₂` and `det_K(M) = 3` (realizing via a `2 × 2` unitary block on the 6-fold the `δ = 3` norm transition impossible on a 4-fold!). -/
 theorem lagrange2x2_discThree_witness :
     let M := lagrange2x2Matrix 1 1 1 0
     (∀ i j : Fin 2,
@@ -114,9 +113,9 @@ theorem lagrange2x2_discThree_witness :
   rw [hΔ] at h
   exact ⟨h.1, h.2.2⟩
 
-/-- **NORM-DIŞI `δ = 2` (`K = ℚ(√(-3))`) ARİTMETİK ENGELLİLİK TEOREMİ
-(`not_norm_two_in_qSqrtNeg3`)**: `2` sayısı `ℚ(√(-3))` cisminin normu değildir:
-`¬ ∃ x y : ℚ, x² + 3 y² = 2` (mod-3 sonsuz iniş). -/
+/-- **NON-NORM `δ = 2` (`K = ℚ(√(-3))`) ARITHMETIC OBSTRUCTION THEOREM
+(`not_norm_two_in_qSqrtNeg3`)**: `2` is not a norm of the field `ℚ(√(-3))`:
+`¬ ∃ x y : ℚ, x² + 3 y² = 2` (mod-3 infinite descent). -/
 theorem not_norm_two_in_qSqrtNeg3 : ¬ ∃ x y : ℚ, x ^ 2 + 3 * y ^ 2 = 2 := by
   have hnat : ∀ D : ℕ, 0 < D → ∀ a b : ℕ, a ^ 2 + 3 * b ^ 2 ≠ 2 * D ^ 2 := by
     intro D
@@ -188,9 +187,9 @@ theorem not_norm_two_in_qSqrtNeg3 : ¬ ∃ x y : ℚ, x ^ 2 + 3 * y ^ 2 = 2 := b
     exact_mod_cast hz
   exact hnat D hD_pos u.natAbs v.natAbs hnat_eq
 
-/-- **SOMUT NORM-DIŞI TANIK II (`lagrange2x2_discTwo_qSqrtNeg3_witness`)**:
-`K = ℚ(√(-3))` (`d = 3`) ve norm-dışı `δ = 2` için `(a, b, c, e) = (1, 0, 1, 0)` matrisi
-`M^* M = 2 I₂` ve `det_K(M) = 2` verir! -/
+/-- **CONCRETE NON-NORM WITNESS II (`lagrange2x2_discTwo_qSqrtNeg3_witness`)**:
+For `K = ℚ(√(-3))` (`d = 3`) and the non-norm `δ = 2`, the matrix `(a, b, c, e) = (1, 0, 1, 0)`
+yields `M^* M = 2 I₂` and `det_K(M) = 2`! -/
 theorem lagrange2x2_discTwo_qSqrtNeg3_witness :
     let M := lagrange2x2Matrix 1 0 1 0
     (∀ i j : Fin 2,
@@ -201,10 +200,9 @@ theorem lagrange2x2_discTwo_qSqrtNeg3_witness :
   rw [hΔ] at h
   exact ⟨h.1, h.2.2⟩
 
-/-- **HER `δ > 0` İÇİN LAGRANGE 4-KARE ÜNİTER GEÇİŞ MATRİSİ VARLIĞI
-(`exists_lagrange2x2_of_pos`)**: `K = ℚ(i)` üzerinde her pozitif rasyonel diskriminant `δ > 0`
-için `a² + b² + c² + e² = δ`, `M^* M = δ I₂`, `M M^* = δ I₂` ve `det_K(M) = δ` sağlayan rasyonel
-`a, b, c, e` vardır. -/
+/-- **EXISTENCE OF LAGRANGE 4-SQUARE UNITARY TRANSITION MATRIX FOR EVERY `δ > 0`
+(`exists_lagrange2x2_of_pos`)**: For every positive rational discriminant `δ > 0` over `K = ℚ(i)`,
+there exist rational `a, b, c, e` satisfying `a² + b² + c² + e² = δ`, `M^* M = δ I₂`, `M M^* = δ I₂`, and `det_K(M) = δ`. -/
 theorem exists_lagrange2x2_of_pos {δ : ℚ} (hδ : 0 < δ) :
     ∃ a b c e : ℚ,
       a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ ∧
@@ -221,9 +219,9 @@ theorem exists_lagrange2x2_of_pos {δ : ℚ} (hδ : 0 < δ) :
   · simpa only [hΔ] using h.1
   · simpa only [hΔ] using h.2.2
 
--- --- Kurucu 6-katlı üniter cebir eşyapısı: CohXXhat ≃ₐ[ℚ] CohB ---
+-- --- Constructive 6-fold unitary algebra isomorphism: CohXXhat ≃ₐ[ℚ] CohB ---
 
-/-- `B_t = A_t × E²` üzerinde `g₀..g₅` taban koordinatlarından `ℚ¹²`'ye geçiş:
+/-- Transition from `g₀..g₅` basis coordinates on `B_t = A_t × E²` to `ℚ¹²`:
 `ι (gCoordToB c) = ∑ j, ((c j).1 • (gVec j).1 + (c j).2 • (gVec j).2)`. -/
 def gCoordToB (c : Fin 6 → ℚ × ℚ) : Fin 12 → ℚ
   | 0  => (c 0).1
@@ -248,7 +246,7 @@ def bToGCoord (w : Fin 12 → ℚ) : Fin 6 → ℚ × ℚ
   | 4 => (w 6, -w 7)
   | 5 => (w 10, -w 11)
 
-/-- Faz-döndürülmüş Lagrange üniter blok eylemi `(h₀..h₅) ↦ (i·g₀, g₁, g₂, g₃, δ⁻¹ M(g₄, g₅))`. -/
+/-- Phase-rotated Lagrange unitary block action `(h₀..h₅) ↦ (i·g₀, g₁, g₂, g₃, δ⁻¹ M(g₄, g₅))`. -/
 def unitaryBlockAction (δ a b c e : ℚ) (x : Fin 6 → ℚ × ℚ) : Fin 6 → ℚ × ℚ
   | 0 => ((x 0).2, -(x 0).1)
   | 1 => x 1
@@ -259,7 +257,7 @@ def unitaryBlockAction (δ a b c e : ℚ) (x : Fin 6 → ℚ × ℚ) : Fin 6 →
   | 5 => ((c * (x 4).1 + e * (x 4).2 + a * (x 5).1 - b * (x 5).2) / δ,
           (-e * (x 4).1 + c * (x 4).2 + b * (x 5).1 + a * (x 5).2) / δ)
 
-/-- `unitaryBlockAction`'ın tam tersi `unitaryBlockActionInv`. -/
+/-- Exact inverse `unitaryBlockActionInv` of `unitaryBlockAction`. -/
 def unitaryBlockActionInv (a b c e : ℚ) (y : Fin 6 → ℚ × ℚ) : Fin 6 → ℚ × ℚ
   | 0 => (-(y 0).2, (y 0).1)
   | 1 => y 1
@@ -270,7 +268,7 @@ def unitaryBlockActionInv (a b c e : ℚ) (y : Fin 6 → ℚ × ℚ) : Fin 6 →
   | 5 => (-c * (y 4).1 - e * (y 4).2 + a * (y 5).1 + b * (y 5).2,
           e * (y 4).1 - c * (y 4).2 - b * (y 5).1 + a * (y 5).2)
 
-/-- `H¹(X × X̂, ℚ) →ₗ[ℚ] H¹(B_t, ℚ)` Lagrange üniter izometri haritası (`sixfoldTransferLin`). -/
+/-- Lagrange unitary isometry map `H¹(X × X̂, ℚ) →ₗ[ℚ] H¹(B_t, ℚ)` (`sixfoldTransferLin`). -/
 def sixfoldTransferLin (δ a b c e : ℚ) : (Fin 12 → ℚ) →ₗ[ℚ] (Fin 12 → ℚ) where
   toFun v := gCoordToB (unitaryBlockAction δ a b c e (splitToHCoord 1 v))
   map_add' x y := by
@@ -282,7 +280,7 @@ def sixfoldTransferLin (δ a b c e : ℚ) : (Fin 12 → ℚ) →ₗ[ℚ] (Fin 12
     fin_cases j <;>
       (dsimp [gCoordToB, unitaryBlockAction, splitToHCoord, RingHom.id_apply]; ring)
 
-/-- `H¹(B_t, ℚ) →ₗ[ℚ] H¹(X × X̂, ℚ)` ters Lagrange üniter haritası (`sixfoldTransferInvLin`). -/
+/-- Inverse Lagrange unitary map `H¹(B_t, ℚ) →ₗ[ℚ] H¹(X × X̂, ℚ)` (`sixfoldTransferInvLin`). -/
 def sixfoldTransferInvLin (a b c e : ℚ) : (Fin 12 → ℚ) →ₗ[ℚ] (Fin 12 → ℚ) where
   toFun w := hCoordToSplit 1 (unitaryBlockActionInv a b c e (bToGCoord w))
   map_add' x y := by
@@ -294,11 +292,11 @@ def sixfoldTransferInvLin (a b c e : ℚ) : (Fin 12 → ℚ) →ₗ[ℚ] (Fin 12
     fin_cases j <;>
       (dsimp [hCoordToSplit, unitaryBlockActionInv, bToGCoord, RingHom.id_apply]; ring)
 
-/-- `H•(X × X̂, ℚ) →ₐ[ℚ] H•(B_t, ℚ)` dış cebir üniter transfer homomorfizması. -/
+/-- Exterior algebra unitary transfer homomorphism `H•(X × X̂, ℚ) →ₐ[ℚ] H•(B_t, ℚ)`. -/
 def sixfoldUnitaryTransfer (δ a b c e : ℚ) : CohXXhat →ₐ[ℚ] CohB :=
   ExteriorAlgebra.map (sixfoldTransferLin δ a b c e)
 
-/-- `H•(B_t, ℚ) →ₐ[ℚ] H•(X × X̂, ℚ)` ters dış cebir transfer homomorfizması. -/
+/-- Inverse exterior algebra transfer homomorphism `H•(B_t, ℚ) →ₐ[ℚ] H•(X × X̂, ℚ)`. -/
 def sixfoldUnitaryTransferInv (a b c e : ℚ) : CohB →ₐ[ℚ] CohXXhat :=
   ExteriorAlgebra.map (sixfoldTransferInvLin a b c e)
 
@@ -350,9 +348,9 @@ private lemma unitaryBlockActionInv_comp (δ : ℚ) (hδ : δ ≠ 0) (a b c e : 
   · ext <;> dsimp [unitaryBlockAction, unitaryBlockActionInv] <;>
       (field_simp [hδ]; rw [← hsum]; ring)
 
-/-- **KURUCU 6-KATLI ÜNİTER CEBİR EŞYAPISI (`sixfoldUnitaryEquiv : CohXXhat ≃ₐ[ℚ] CohB`)**:
-`a² + b² + c² + e² = δ ≠ 0` sağlayan her Lagrange 4-kare ayrışımı için
-`H•(X × X̂, ℚ) ≃ₐ[ℚ] H•(A_t × E², ℚ)` dereceli dış cebir izomorfizmasıdır. -/
+/-- **CONSTRUCTIVE 6-FOLD UNITARY ALGEBRA ISOMORPHISM (`sixfoldUnitaryEquiv : CohXXhat ≃ₐ[ℚ] CohB`)**:
+For every Lagrange 4-square decomposition satisfying `a² + b² + c² + e² = δ ≠ 0`, this is
+a graded exterior algebra isomorphism `H•(X × X̂, ℚ) ≃ₐ[ℚ] H•(A_t × E², ℚ)`. -/
 def sixfoldUnitaryEquiv (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
     (hsum : a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ) : CohXXhat ≃ₐ[ℚ] CohB :=
   AlgEquiv.ofAlgHom (sixfoldUnitaryTransfer δ a b c e) (sixfoldUnitaryTransferInv a b c e)
@@ -379,9 +377,9 @@ def sixfoldUnitaryEquiv (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
       rw [bToGCoord_gCoordToB, unitaryBlockActionInv_comp δ hδ a b c e hsum,
         hCoordToSplit_splitToHCoord_one])
 
--- --- Yardımcı karmaşık çift skaler eylemi ve h₀..h₅ görüntüleri ---
+-- --- Helper complex pair scalar action and images of h₀..h₅ ---
 
-/-- `ℚ(i)` skalerinin `CohB × CohB` üzerindeki çarpma eylemi. -/
+/-- Multiplication action of `ℚ(i)` scalars on `CohB × CohB`. -/
 def qactB (z : ℚ × ℚ) (u : CohB × CohB) : CohB × CohB :=
   (z.1 • u.1 - z.2 • u.2, z.2 • u.1 + z.1 • u.2)
 
@@ -601,9 +599,9 @@ private lemma transfer_on_hSplitVec (δ a b c e : ℚ) :
     · rw [h1 5, Fin.sum_univ_six]; dsimp [unitaryBlockAction, qactB]; ring_nf; module
     · rw [h2 5, Fin.sum_univ_six]; dsimp [unitaryBlockAction, qactB]; ring_nf; module
 
-/-- **KÄHLER TRANSFER KİMLİĞİ (`transfer_kahlerSplit_eq`)**:
-`a² + b² + c² + e² = δ ≠ 0` için Lagrange üniter transferi `T` bölünmüş Kähler 2-formunu
-tam olarak `B_t = A_t × E²` üzerindeki `su(h₆(δ))`-değişmez Kähler 2-formuna taşır:
+/-- **KÄHLER TRANSFER IDENTITY (`transfer_kahlerSplit_eq`)**:
+For `a² + b² + c² + e² = δ ≠ 0`, the Lagrange unitary transfer `T` carries the split Kähler 2-form
+exactly to the `su(h₆(δ))`-invariant Kähler 2-form on `B_t = A_t × E²`:
 `T(kahlerSplit 1) = (1/2) · kahlerB δ`. -/
 theorem transfer_kahlerSplit_eq (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
     (hsum : a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ) :
@@ -721,10 +719,10 @@ theorem transfer_kahlerSplit_eq (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
   simp only [smul_add, smul_smul, one_div]
   module
 
-/-- **WEİL 6-FORMU TRANSFER KİMLİĞİ (`transfer_weilSplitForm_eq`)**:
-`a² + b² + c² + e² = δ ≠ 0` için Lagrange üniter transferi `T` karmaşık Weil 6-formunu
-**sıfır faz bulaşmasıyla** tam olarak `B_t` üzerindeki `weilFormB`'ye taşır:
-`T((weilSplitForm 1).1) = -(1/(8δ)) · weilFormB.1` ve
+/-- **WEIL 6-FORM TRANSFER IDENTITY (`transfer_weilSplitForm_eq`)**:
+For `a² + b² + c² + e² = δ ≠ 0`, the Lagrange unitary transfer `T` carries the complex Weil 6-form
+**with zero phase contamination** directly to `weilFormB` on `B_t`:
+`T((weilSplitForm 1).1) = -(1/(8δ)) · weilFormB.1` and
 `T((weilSplitForm 1).2) = -(1/(8δ)) · weilFormB.2`! -/
 theorem transfer_weilSplitForm_eq (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
     (hsum : a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ) :
@@ -791,8 +789,8 @@ theorem transfer_weilSplitForm_eq (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
     rw [hsc]
     congr 1; field_simp [hδ]
 
-/-- **TRANSFER EDİLMİŞ KESEN `ch₃` KİMLİĞİ (`transfer_secantCh3EO_eq`)**:
-`T(ch₃(E_eo)) = T((1/2) Im(ω_Weil⁺(1))) = -(1/(16δ)) · Im(g₀∧…∧g₅)` (sıfır faz bulaşması!). -/
+/-- **TRANSFERRED SECANT `ch₃` IDENTITY (`transfer_secantCh3EO_eq`)**:
+`T(ch₃(E_eo)) = T((1/2) Im(ω_Weil⁺(1))) = -(1/(16δ)) · Im(g₀∧…∧g₅)` (zero phase contamination!). -/
 theorem transfer_secantCh3EO_eq (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
     (hsum : a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ) :
     sixfoldUnitaryTransfer δ a b c e ((1 / 2 : ℚ) • (weilSplitForm 1).2) =
@@ -800,9 +798,9 @@ theorem transfer_secantCh3EO_eq (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
   rw [map_smul, (transfer_weilSplitForm_eq δ hδ a b c e hsum).2, smul_smul]
   congr 1; field_simp [hδ]; ring
 
-/-- **TAM TRANSFER EDİLMİŞ KESEN CHERN KARAKTERİ (`transfer_secantChEO_full_closed_form`)**:
-`secantChEO 1`'in `B_t = A_t × E²` üzerindeki tüm derece bileşenleri (`ch₀, ch₂, ch₄, ch₆` ve saf
-`ch₃ = -(1/(16δ)) · weilFormB.2`). -/
+/-- **FULL TRANSFERRED SECANT CHERN CHARACTER (`transfer_secantChEO_full_closed_form`)**:
+All degree components (`ch₀, ch₂, ch₄, ch₆` and pure
+`ch₃ = -(1/(16δ)) · weilFormB.2`) of `secantChEO 1` on `B_t = A_t × E²`. -/
 theorem transfer_secantChEO_full_closed_form (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
     (hsum : a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ) :
     sixfoldUnitaryTransfer δ a b c e (secantChEO 1) =
@@ -817,9 +815,9 @@ theorem transfer_secantChEO_full_closed_form (δ : ℚ) (hδ : δ ≠ 0) (a b c 
   rw [← sub_eq_add_neg]
   congr 2; field_simp [hδ]; ring
 
-/-- **FAZ 39 `Ω₂₀(δ)` ↔ FAZ 40 KESEN `ch₃` KÖPRÜSÜ (`omega20_from_transferred_secantCh3`)**:
-`a² + b² + c² + e² = δ ≠ 0` için Faz 39'daki kanonik Casimir `(3,3)`-sınıfı `Ω₂₀(δ)` tam olarak
-`Ω₂₀(δ) = -(4δ/3) · (kahlerB δ)³ - (320δ) · T(ch₃(E_eo))` biçimindedir! -/
+/-- **PHASE 39 `Ω₂₀(δ)` ↔ PHASE 40 SECANT `ch₃` BRIDGE (`omega20_from_transferred_secantCh3`)**:
+For `a² + b² + c² + e² = δ ≠ 0`, the canonical Casimir `(3,3)`-class `Ω₂₀(δ)` from Phase 39 is exactly
+`Ω₂₀(δ) = -(4δ/3) · (kahlerB δ)³ - (320δ) · T(ch₃(E_eo))`! -/
 theorem omega20_from_transferred_secantCh3 (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
     (hsum : a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ) :
     omega20 δ hδ =
@@ -829,10 +827,10 @@ theorem omega20_from_transferred_secantCh3 (δ : ℚ) (hδ : δ ≠ 0) (a b c e 
     smul_smul, show (320 * δ) * -(1 / (16 * δ)) = -(20 : ℚ) by field_simp [hδ]; ring]
   module
 
-/-- **HER `δ > 0` İÇİN TAM ÜNİTER TRANSFER VARLIĞI
+/-- **EXISTENCE OF FULL UNITARY TRANSFER FOR EVERY `δ > 0`
 (`exists_sixfold_unitary_transfer_for_all_pos`)**:
-`K = ℚ(i)` üzerindeki her `δ > 0` için (özellikle norm-dışı `δ = 3`!), `CohXXhat ≃ₐ[ℚ] CohB`
-cebir eşyapısı kurulup `kahlerSplit 1`, `(weilSplitForm 1).2` ve `omega20 δ` tam taşınır. -/
+For every `δ > 0` over `K = ℚ(i)` (in particular the non-norm `δ = 3`!), the algebra isomorphism
+`CohXXhat ≃ₐ[ℚ] CohB` is constructed and transfers `kahlerSplit 1`, `(weilSplitForm 1).2`, and `omega20 δ` exactly. -/
 theorem exists_sixfold_unitary_transfer_for_all_pos {δ : ℚ} (hδ : 0 < δ) :
     ∃ a b c e : ℚ, ∃ hsum : a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ,
       let eAlg := sixfoldUnitaryEquiv δ (ne_of_gt hδ) a b c e hsum
@@ -849,7 +847,7 @@ theorem exists_sixfold_unitary_transfer_for_all_pos {δ : ℚ} (hδ : 0 < δ) :
 
 end LagrangeUnitarySixfoldTransfer
 
--- === BÖLÜM 2: Saf E² Künneth Büzmesi, Cebirsellik Denkliği ve Phantom₄(A_t) Köprüsü ===
+-- === SECTION 2: Pure E² Künneth Contraction, Algebraicity Equivalence, and Phantom₄(A_t) Bridge ===
 
 section PureKunnethRecoveryAndPhantomBridge
 
@@ -967,11 +965,11 @@ private lemma weilFormB_im_contractions (δ : ℚ) :
   · rw [hexp reG25E, hir, hrr, zero_smul, zero_add]
   · rw [hexp (kahlerE δ), hik, hrk, zero_smul, zero_smul, add_zero]
 
-/-- **SAF `E²` KÜNNETH BÜZMESİYLE `W_K(A_t)` GERİ KAZANIMI
+/-- **RECOVERY OF `W_K(A_t)` BY PURE `E²` KÜNNETH CONTRACTION
 (`transferred_secantCh3_contractions_recover_weilA`)**:
-`a² + b² + c² + e² = δ ≠ 0` için transfer edilmiş kesen Chern sınıfı
-`T(ch₃(E_eo)) = T((1/2) Im(ω_Weil⁺(1)))` sınıfının `E²` üzerindeki `(1,1)`-bölen sınıflarıyla
-büzmeleri **sıfır Kähler bulaşmasıyla** tam `W_K(A_t)` Weil uzayını geri verir:
+For `a² + b² + c² + e² = δ ≠ 0`, contractions of the transferred secant Chern class
+`T(ch₃(E_eo)) = T((1/2) Im(ω_Weil⁺(1)))` with `(1,1)`-divisor classes on `E²`
+recover the exact Weil space `W_K(A_t)` **with zero Kähler contamination**:
 1. `⟨T(ch₃(E_eo)), Im(g₂∧g₅)⟩ = (1/(8δ)) · w_re`,
 2. `⟨T(ch₃(E_eo)), Re(g₂∧g₅)⟩ = (1/(8δ)) · w_im`,
 3. `⟨T(ch₃(E_eo)), Ω_{E,inv}(δ)⟩ = 0`! -/
@@ -991,12 +989,12 @@ theorem transferred_secantCh3_contractions_recover_weilA (δ : ℚ) (hδ : δ �
   · rw [hα, hsm, him, smul_smul]; congr 1; field_simp [hδ]; ring
   · rw [hα, hsm, hkah, smul_zero]
 
-/-- **KESEN `ch₃` ↔ `Ω₂₀(δ)` ↔ `W_K(A_t)` CEBİRSELLİK DENKLİĞİ
+/-- **SECANT `ch₃` ↔ `Ω₂₀(δ)` ↔ `W_K(A_t)` ALGEBRAICITY EQUIVALENCE
 (`transferred_secantCh3_algebraicity_equiv`)**:
-`a² + b² + c² + e² = δ ≠ 0` için, `(1,1)`-bölen itmesi ve çarpımı altında kapalı herhangi iki
-alt uzay `AlgB ≤ H•(B_t, ℚ)` ve `AlgA ≤ H•(A_t, ℚ)` için:
-1. `T(ch₃(E_eo)) ∈ AlgB ↔ W_K(A_t) ≤ AlgA` (`(kahlerB δ)³ ∈ AlgB` varsayımı bile gerekmeden!),
-2. `(kahlerB δ)³ ∈ AlgB` altında ayrıca `T(ch₃(E_eo)) ∈ AlgB ↔ Ω₂₀(δ) ∈ AlgB`! -/
+For `a² + b² + c² + e² = δ ≠ 0`, for any two subspaces `AlgB ≤ H•(B_t, ℚ)` and `AlgA ≤ H•(A_t, ℚ)`
+closed under `(1,1)`-divisor pushforward and multiplication:
+1. `T(ch₃(E_eo)) ∈ AlgB ↔ W_K(A_t) ≤ AlgA` (even without assuming `(kahlerB δ)³ ∈ AlgB`!),
+2. Under `(kahlerB δ)³ ∈ AlgB`, furthermore `T(ch₃(E_eo)) ∈ AlgB ↔ Ω₂₀(δ) ∈ AlgB`! -/
 theorem transferred_secantCh3_algebraicity_equiv (δ : ℚ) (hδ : δ ≠ 0) (a b c e : ℚ)
     (hsum : a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ)
     (AlgB : Submodule ℚ CohB) (AlgA : Submodule ℚ CohA)
@@ -1029,17 +1027,17 @@ theorem transferred_secantCh3_algebraicity_equiv (δ : ℚ) (hδ : δ ≠ 0) (a 
   refine ⟨h1, fun hKah ↦ ?_⟩
   rw [h1, ← sixfold_omega20_algebraicity_equiv δ hδ AlgB AlgA hPush hProd hKah]
 
--- --- Faz 29 Phantom_{2m}(X, e) Köprüsü ---
+-- --- Phase 29 Phantom_{2m}(X, e) Bridge ---
 
-/-- **CEBİRSEL ALT UZAY ↔ `Phantom_{2m}(X, e)` DİKLİK, AYRIKLIK VE YOKOLUŞ TEOREMİ
+/-- **ALGEBRAIC SUBSPACE ↔ `Phantom_{2m}(X, e)` ORTHOGONALITY, DISJOINTNESS, AND VANISHING THEOREM
 (`algebraic_subspace_ortho_and_disjoint_phantom_of_hironaka`)**:
-Her `m ≥ 1`, pürüzsüz projektif `2m`-katlı `X`, Hironaka çözünürlüğü
-`HasSmoothResolutionOfMiddleCycles m toSpecX` ve herhangi bir cebirsel alt uzay
-`W ≤ canonicalAlgebraicClasses (2 * m) toSpecX m` için:
-1. `W` içindeki her sınıf `Phantom_{2m}(X, e)` içindeki tüm hayalet sınıflarına diktir;
-2. `W` hiçbir sıfırdan farklı hayalet sınıfı içermez (`W ∩ Phantom_{2m}(X, e) = ⊥`);
-3. `P^{2m}(X) ∩ Hdg^m(X)` tümüyle `canonicalAlgebraicClasses ⊔ W` içinde kalıyorsa,
-   **`primitivePhantomSubspace (m := m) e = ⊥`** (hayalet uzayı tam sıfırlanır!). -/
+For any `m ≥ 1`, smooth projective `2m`-fold `X`, Hironaka resolution
+`HasSmoothResolutionOfMiddleCycles m toSpecX`, and any algebraic subspace
+`W ≤ canonicalAlgebraicClasses (2 * m) toSpecX m`:
+1. Every class in `W` is orthogonal to all phantom classes in `Phantom_{2m}(X, e)`;
+2. `W` contains no nonzero phantom class (`W ∩ Phantom_{2m}(X, e) = ⊥`);
+3. If `P^{2m}(X) ∩ Hdg^m(X)` lies entirely inside `canonicalAlgebraicClasses ⊔ W`,
+   then **`primitivePhantomSubspace (m := m) e = ⊥`** (the phantom space vanishes completely!). -/
 theorem algebraic_subspace_ortho_and_disjoint_phantom_of_hironaka {X : Scheme.{u}} {m : ℕ}
     (hm : 1 ≤ m) {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -1076,19 +1074,19 @@ theorem algebraic_subspace_ortho_and_disjoint_phantom_of_hironaka {X : Scheme.{u
   exact Subtype.ext
     ((primitive_hodgeClasses_eq_zero_iff_selfPairing (m := m) e α.prop.1 α.prop.2).mpr hself0)
 
-/-- **4-KATLI WEİL `Phantom₄(A_t)` YOKOLUŞ KÖPRÜSÜ (`fourfold_weil_phantom_elimination_bridge`)**:
-`a² + b² + c² + e_q² = δ ≠ 0` (ör. norm-dışı `δ = 3`!) için pürüzsüz projektif indirgenemez
-4-katlı `A` (`2 * 2 = 4`), Hironaka çözünürlüğü `HasSmoothResolutionOfMiddleCycles 2 toSpecA`,
-`(1,1)`-bölen büzmesine kapalı `AlgB, AlgA` ve `AlgA`'yı `canonicalAlgebraicClasses` içine taşıyan
-`φ : CohA →ₗ[ℚ] H⁴(A, ℚ)` için:
-**Transfer edilmiş Markman kesen Chern sınıfı `T(ch₃(E_eo)) ∈ AlgB` ise**:
-1. Tüm 2-boyutlu Weil uzayı `W_K(A_t)` cebirseldir (`weilSpaceA ≤ AlgA` ve
+/-- **4-FOLD WEIL `Phantom₄(A_t)` VANISHING BRIDGE (`fourfold_weil_phantom_elimination_bridge`)**:
+For `a² + b² + c² + e_q² = δ ≠ 0` (e.g. non-norm `δ = 3`!), a smooth projective irreducible
+4-fold `A` (`2 * 2 = 4`), Hironaka resolution `HasSmoothResolutionOfMiddleCycles 2 toSpecA`,
+`AlgB, AlgA` closed under `(1,1)`-divisor contraction, and `φ : CohA →ₗ[ℚ] H⁴(A, ℚ)` carrying `AlgA`
+into `canonicalAlgebraicClasses`:
+**If the transferred Markman secant Chern class satisfies `T(ch₃(E_eo)) ∈ AlgB`**, then:
+1. The entire 2-dimensional Weil space `W_K(A_t)` is algebraic (`weilSpaceA ≤ AlgA` and
    `φ(W_K(A_t)) ≤ canonicalAlgebraicClasses 4 toSpecA 2`);
-2. `φ(W_K(A_t))` tüm `Phantom₄(A, emb)` uzayına diktir ve hiçbir sıfırdan farklı hayalet sınıfı
-   `φ(W_K(A_t))` içinde olamaz;
-3. Genel Weil 4-katlısında (`∀ α ∈ P⁴ ∩ Hdg², α ∈ Alg²(A) ⊔ φ(W_K(A_t))`),
-   **`Phantom₄(A, emb) = ⊥`**, **`(Π_{Phantom}(emb))_* = 0`** ve
-   **`HasRightConiveauOneHodgeProjector (m := 2) emb`** koşulsuz çıkar! -/
+2. `φ(W_K(A_t))` is orthogonal to the entire space `Phantom₄(A, emb)`, and no nonzero phantom class
+   can lie in `φ(W_K(A_t))`;
+3. On a general Weil 4-fold (`∀ α ∈ P⁴ ∩ Hdg², α ∈ Alg²(A) ⊔ φ(W_K(A_t))`),
+   **`Phantom₄(A, emb) = ⊥`**, **`(Π_{Phantom}(emb))_* = 0`**, and
+   **`HasRightConiveauOneHodgeProjector (m := 2) emb`** follow unconditionally! -/
 theorem fourfold_weil_phantom_elimination_bridge {A : Scheme.{u}}
     {toSpecA : A ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * 2) toSpecA] [IsProjectiveOverSpecC toSpecA]
@@ -1139,16 +1137,16 @@ theorem fourfold_weil_phantom_elimination_bridge {A : Scheme.{u}}
 
 end PureKunnethRecoveryAndPhantomBridge
 
--- === BÖLÜM 3: Buchweitz–Flenner Yarı-Düzenlilik Denetimi ve Faz 40 Genel Sentezi ===
+-- === SECTION 3: Buchweitz–Flenner Semiregularity Audit and Phase 40 General Synthesis ===
 
 section SemiregularityAuditAndPhase40Synthesis
 
-/-- **6-KATLI `A₀⁶` HODGE ENGEL VE MODULİ BOYUT DENETİMİ
+/-- **6-FOLD `A₀⁶` HODGE OBSTRUCTION AND MODULI DIMENSION AUDIT
 (`sixfold_hodge_obstruction_dimensions`)**:
-Abelian 6-katlı `A₀⁶` üzerinde Buchweitz–Flenner yarı-düzenlilik hedef uzayı
-`⨁_{q=0}^4 H^{q, q+2}(A₀⁶)` boyutları tam `15 + 120 + 225 + 120 + 15 = 495 = C(12, 4)` olup,
-Siegel moduli boyutu `21`, `SU(3,3)` Weil ailesi boyutu `9`, kodimension `12` ve `W₂₀⁺` boyutu
-`20`'dir. -/
+On the abelian 6-fold `A₀⁶`, the dimensions of the Buchweitz–Flenner semiregularity target space
+`⨁_{q=0}^4 H^{q, q+2}(A₀⁶)` are exactly `15 + 120 + 225 + 120 + 15 = 495 = C(12, 4)`,
+the Siegel moduli dimension is `21`, the `SU(3,3)` Weil family dimension is `9`, codimension is `12`, and the dimension of `W₂₀⁺`
+is `20`. -/
 theorem sixfold_hodge_obstruction_dimensions :
     Nat.choose 6 0 * Nat.choose 6 2 = 15 ∧
     Nat.choose 6 1 * Nat.choose 6 3 = 120 ∧
@@ -1163,14 +1161,14 @@ theorem sixfold_hodge_obstruction_dimensions :
     Nat.choose 6 3 = 20 := by
   decide
 
-/-- **BUCHWEİTZ–FLENNER YARI-DÜZENLİLİK ENGEL YOKOLUŞ ÖLÇÜTÜ
+/-- **BUCHWEITZ–FLENNER SEMIREGULARITY OBSTRUCTION VANISHING CRITERION
 (`semiregularity_obstruction_vanishing_criterion`)**:
-Doğrusal cebirsel çekirdek: `σ : Obs →ₗ[ℚ] H` yarı-düzenlilik haritası ve `V_def` boyunca
-Hodge-tipini koruyan (`∀ v ∈ V_def, σ (ob v) = 0`) deformasyonlar için:
-1. `σ` enjektif (`ker σ = ⊥`) ise `V_def` boyunca **tüm engeller sıfırlanır**
+Linear-algebraic core: for a semiregularity map `σ : Obs →ₗ[ℚ] H` and deformations preserving
+Hodge type along `V_def` (`∀ v ∈ V_def, σ (ob v) = 0`):
+1. If `σ` is injective (`ker σ = ⊥`), then **all obstructions vanish** along `V_def`
    (`∀ v ∈ V_def, ob v = 0`);
-2. Sonlu boyutlu `Obs` için `finrank (range σ) = finrank Obs` eşitliği `σ`'nın enjektifliğini
-   (ve dolayısıyla tüm engellerin sıfırlanmasını) garanti eder! -/
+2. For finite-dimensional `Obs`, the equality `finrank (range σ) = finrank Obs` guarantees injectivity of `σ`
+   (and hence vanishing of all obstructions)! -/
 theorem semiregularity_obstruction_vanishing_criterion
     {Obs Def H : Type*} [AddCommGroup Obs] [Module ℚ Obs]
     [AddCommGroup H] [Module ℚ H]
@@ -1193,30 +1191,29 @@ theorem semiregularity_obstruction_vanishing_criterion
   have hσinj : Function.Injective σ := LinearMap.ker_eq_bot.mp hbot
   exact ⟨hσinj, hinj hσinj⟩
 
-/-- **FAZ 40 KOŞULSUZ GENEL SENTEZ TEOREMİ
+/-- **PHASE 40 UNCONDITIONAL GENERAL SYNTHESIS THEOREM
 (`phase40_markman_secant_orlov_weil_phantom_synthesis`)**:
-Sıfır yeni `structure`, `0 sorry`, `0 admit`, `0` özel `axiom` ile Faz 38 + 39 + 40A + 40B'nin
-tek teoremde birleşimi:
-1. **4-katlı K3 iniş imkânsızlığı**: `δ = 3` (`K = ℚ(i)`) için `V₁₂` indirgenemez ve
+Unification of Phases 38 + 39 + 40A + 40B in a single theorem with zero new `structure`, `0 sorry`, `0 admit`, and `0` custom `axiom`:
+1. **4-fold K3 descent impossibility**: for `δ = 3` (`K = ℚ(i)`), `V₁₂` is irreducible and
    `dim_ℚ W_K(A_t) = 2`;
-2. **Norm-dışı engel ve Lagrange 4-kare aşımı**: `2 ∉ N(ℚ(√(-3)))` (`not_norm_two_in_qSqrtNeg3`),
-   buna karşın hem `(K = ℚ(i), δ = 3)` hem `(K = ℚ(√(-3)), δ = 2)` hem de `K = ℚ(i)` üzerinde
-   **her `δ > 0`** Lagrange `2 × 2` üniter matrisiyle 6-katlıda çözülür;
-3. **`Spin(6,6)` + Simetrik Orlov–Mukai motoru (`d = 1`)**:
+2. **Non-norm obstruction and Lagrange 4-square bypass**: `2 ∉ N(ℚ(√(-3)))` (`not_norm_two_in_qSqrtNeg3`),
+   whereas `(K = ℚ(i), δ = 3)`, `(K = ℚ(√(-3)), δ = 2)`, and **every `δ > 0`** over `K = ℚ(i)`
+   are resolved on the 6-fold via a Lagrange `2 × 2` unitary matrix;
+3. **`Spin(6,6)` + Symmetric Orlov–Mukai engine (`d = 1`)**:
    - `(cliffordAct66 u ξ)² = (∑ ξ_i u_i) · id`,
    - `⟨v_even(1), v_odd(1)⟩_Muk = -4`,
-   - `secantChEO 1` için `rk = -1/16`, `c₁ = 0`, saf `ch₃ = (1/2) Im(ω_Weil⁺(1))`,
-   - Tüm 35-boyutlu `su(3,3)` altında `secantChEO 1`, `secantChEE 1`, `secantChOO 1` her derecede
-     tam değişmez;
-4. **Kurucu `A₀ ≃ B_t` üniter transfer ve saf `E²` Künneth geri kazanımı (her `δ > 0`)**:
-   - `eAlg : CohXXhat ≃ₐ[ℚ] CohB` için `eAlg (kahlerSplit 1) = (1/2) Ω_{6,inv}(δ)`,
+   - `secantChEO 1` has `rk = -1/16`, `c₁ = 0`, pure `ch₃ = (1/2) Im(ω_Weil⁺(1))`,
+   - Under the full 35-dimensional `su(3,3)`, `secantChEO 1`, `secantChEE 1`, and `secantChOO 1` are
+     strictly invariant in every degree;
+4. **Constructive `A₀ ≃ B_t` unitary transfer and pure `E²` Künneth recovery (every `δ > 0`)**:
+   - For `eAlg : CohXXhat ≃ₐ[ℚ] CohB`, `eAlg (kahlerSplit 1) = (1/2) Ω_{6,inv}(δ)`,
      `eAlg (ch₃(E_eo)) = -(1/(16δ)) Im(g₀∧…∧g₅)`,
    - `Ω₂₀(δ) = -(4δ/3) Ω_{6,inv}(δ)³ - (320δ) eAlg(ch₃(E_eo))`,
    - `⟨eAlg(ch₃(E_eo)), Im(g₂∧g₅)⟩ = (1/(8δ)) w_re`,
      `⟨eAlg(ch₃(E_eo)), Re(g₂∧g₅)⟩ = (1/(8δ)) w_im`,
      `⟨eAlg(ch₃(E_eo)), Ω_{E,inv}(δ)⟩ = 0`;
-5. **Buchweitz–Flenner engel boyutu**: `∑_{q=0}^4 h^{q, q+2}(A₀⁶) = 495 = C(12, 4)`,
-   `dim SU(3,3)-Weil = 9`, kodimension `12`. -/
+5. **Buchweitz–Flenner obstruction dimension**: `∑_{q=0}^4 h^{q, q+2}(A₀⁶) = 495 = C(12, 4)`,
+   `dim SU(3,3)-Weil = 9`, codimension `12`. -/
 theorem phase40_markman_secant_orlov_weil_phantom_synthesis {δ : ℚ} (hδ : 0 < δ) :
     (∀ U : Submodule ℚ ExtTwoK4, IsSuInvariant 3 U → U = ⊥ ∨ U = ⊤) ∧
     Module.finrank ℚ weilSpaceA = 2 ∧

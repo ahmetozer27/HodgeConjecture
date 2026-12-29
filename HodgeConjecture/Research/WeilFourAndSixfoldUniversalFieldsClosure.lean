@@ -10,64 +10,64 @@ public import HodgeConjecture.Research.GeneralKunnethAndExternalCycleProduct
 public import HodgeConjecture.Research.WeilSixfoldAllDiscriminantsQIClosure
 
 /-!
-# Faz 64: Dört Evrensel İmajiner Kuadratik Cisim (`K = ℚ(√(-3)), ℚ(√(-2)), ℚ(√(-7))` + `ℚ(i)`)
-# İçin Demetsiz Açık-Baskınlık, Étale `s = 0` Schoen, Siklotomik Brauer & Resmi Clay 4-Katlı Köprüsü
+# Phase 64: Sheaf-Free Open-Dominance, Étale `s = 0` Schoen, Cyclotomic Brauer & Formal Clay 4-Fold Bridge
+# for the Four Universal Imaginary Quadratic Fields (`K = ℚ(√(-3)), ℚ(√(-2)), ℚ(√(-7))` + `ℚ(i)`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, sıfır koherent demet / `Ext²₀` /
-`ch₂(E)` / Milne / Markman!), Faz 63'teki `K = ℚ(i)` demetsiz paradigmasını tam dört evrensel
-imajiner kuadratik cisme genişleten Faz 64 teoremlerinin eksiksiz çekirdek kanıtlarını verir:
+This standalone research module **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, zero coherent sheaves / `Ext²₀` /
+`ch₂(E)` / Milne / Markman!) provides complete kernel proofs of the Phase 64 theorems extending the
+`K = ℚ(i)` sheaf-free paradigm of Phase 63 to all four universal imaginary quadratic fields:
 
-1. **Bölüm 1 — `K = ℚ(√(-3))` TÜM Diskriminantlı Weil 6-Katlıları (`G₃₄` Açık `16/16` & `G₃₃`)**:
-   - `g34_roots_reflections_and_split_parabolicH`: 10 açık `G₃₄` Eisenstein kökü (`norm² = 6`),
-     10 üniter yansıma (`s² = I₆`), kesin çekirdek `K_res`, bölünmüş `H_par` (`(4, 4)` imza,
+1. **Section 1 — `K = ℚ(√(-3))` ALL-Discriminant Weil 6-Folds (`G₃₄` Open `16/16` & `G₃₃`)**:
+   - `g34_roots_reflections_and_split_parabolicH`: 10 explicit `G₃₄` Eisenstein roots (`norm² = 6`),
+     10 unitary reflections (`s² = I₆`), exact kernel `K_res`, split `H_par` (`(4, 4)` signature,
      **`det(H_par) = 1`**!).
-   - `g34_fayMsum_posDef_and_open_rank_sixteen`: Doğrudan `g34Roots` + `g34KRes` üzerinden
-     hesaplanan `M_sum` Cholesky kesin pozitif tanımlılığı (`d = [20, 21/5, 190/21, 372/95] > 0`)
-     ve `16 × 16` Fay Jacobian'ının **AÇIK BASKINLIK `16 / 16`** (`finrank = 16`, Rouché'siz!).
-   - `g34_brauer25_and_g33_brauer5_exact_m1_certificates`: `G₃₄` için 25-terimli **tüm-`±1`**
-     `m = 1` Brauer sertifikası (`24` dallı `ord = 6`, `r ≥ 4320` + `1` étale `ord = 12`,
-     `∑ c_j n₀ = 4`), + `G₃₃` için 5-terimli `m = 1` sertifikası ve kesin mod-4 dallı-yalnız engeli!
+   - `g34_fayMsum_posDef_and_open_rank_sixteen`: `M_sum` Cholesky strict positive definiteness computed
+     directly over `g34Roots` + `g34KRes` (`d = [20, 21/5, 190/21, 372/95] > 0`)
+     and **OPEN DOMINANCE `16 / 16`** of the `16 × 16` Fay Jacobian (`finrank = 16`, without Rouché!).
+   - `g34_brauer25_and_g33_brauer5_exact_m1_certificates`: 25-term **all-`±1`** `m = 1` Brauer
+     certificate for `G₃₄` (`24` ramified `ord = 6`, `r ≥ 4320` + `1` étale `ord = 12`,
+     `∑ c_j n₀ = 4`), + 5-term `m = 1` certificate for `G₃₃` and exact mod-4 ramified-only obstruction!
 
-2. **Bölüm 2 — `K = ℚ(√(-2))` Bölünmüş 6-Katlılar & TÜM 4-Katlılar (`⟨W(F₄), iτ⟩`, Açık `9/9`)**:
-   - `wf4_itau_outer_involution_and_split_parabolicH`: Rank-2 dış evriklik `g_out` (`g_out² = I₄`,
-     `tr = 0`) doğrudan `W(F₄)`'ün 4 Bourbaki basit yansımasını normalize eder (uzun ↔ kısa!),
-     5 yansıma + çekirdek `K_res` + bölünmüş `H_par` (`(3, 3)` imza, **`det(H_par) = -8/3`**!).
-   - `wf4_fayMsum_posDef_and_open_rank_nine`: Doğrudan `M_sum` Cholesky pozitif tanımlılığı
-     (`d = [10/3, 62/5, 116/31] > 0`) ve `9 × 9` Fay Jacobian'ı **AÇIK BASKINLIK `9 / 9`**!
-   - `wf4_brauer5_ramified_z24_exact_m1_certificate`: Tam siklotomik `ℤ[ζ₂₄]` (`√(-2)² = -2`)
-     içinde **5-terimli tüm-`±1` %100 DALLI** (`r ∈ {12, 16, 60, 80}`, étale GEREKMEZ!) `m = 1`
-     Brauer özdeşliğinin **tüm `29 / 29` eşlenik sınıfında** sıfır-kayan-noktalı doğrulaması!
+2. **Section 2 — `K = ℚ(√(-2))` Split 6-Folds & ALL 4-Folds (`⟨W(F₄), iτ⟩`, Open `9/9`)**:
+   - `wf4_itau_outer_involution_and_split_parabolicH`: Rank-2 outer involution `g_out` (`g_out² = I₄`,
+     `tr = 0`) directly normalizes the 4 Bourbaki simple reflections of `W(F₄)` (long ↔ short!),
+     5 reflections + kernel `K_res` + split `H_par` (`(3, 3)` signature, **`det(H_par) = -8/3`**!).
+   - `wf4_fayMsum_posDef_and_open_rank_nine`: Direct `M_sum` Cholesky positive definiteness
+     (`d = [10/3, 62/5, 116/31] > 0`) and `9 × 9` Fay Jacobian **OPEN DOMINANCE `9 / 9`**!
+   - `wf4_brauer5_ramified_z24_exact_m1_certificate`: Zero-floating-point verification across
+     **all `29 / 29` conjugacy classes** of the **5-term all-`±1` 100% RAMIFIED** (`r ∈ {12, 16, 60, 80}`,
+     no étale needed!) `m = 1` Brauer identity in the full cyclotomic ring `ℤ[ζ₂₄]` (`√(-2)² = -2`)!
 
-3. **Bölüm 3 — `K = ℚ(√(-7))` Bölünmüş 6-Katlılar & TÜM 4-Katlılar (`G₂₄`, Açık `9/9`)**:
-   - `g24_reflections_and_split_parabolicH`: 6 açık `G₂₄` yansıması (`s² = I₃`), çekirdek `K_res`,
-     bölünmüş `H_par` (`(3, 3)` imza, **`det(H_par) = -343/4`**!).
-   - `g24_fayMsum_posDef_and_open_rank_nine`: Doğrudan `M_sum` Cholesky pozitif tanımlılığı
-     (`d = [11, 20/11, 9/5] > 0`) ve `9 × 9` Fay Jacobian'ı **AÇIK BASKINLIK `9 / 9`**!
-   - `g24_etale_c14_z14_exact_m1_identity`: Tam siklotomik `ℤ[ζ₁₄]` (`√(-7)² = -7`) içinde
-     **1-terimli étale `C₁₄`** `m = 1` özdeşliği (`12 / 12` sınıf, `∑ = 336`) + tek-mertebe `21`
-     dallı-yalnız engeli!
+3. **Section 3 — `K = ℚ(√(-7))` Split 6-Folds & ALL 4-Folds (`G₂₄`, Open `9/9`)**:
+   - `g24_reflections_and_split_parabolicH`: 6 explicit `G₂₄` reflections (`s² = I₃`), kernel `K_res`,
+     split `H_par` (`(3, 3)` signature, **`det(H_par) = -343/4`**!).
+   - `g24_fayMsum_posDef_and_open_rank_nine`: Direct `M_sum` Cholesky positive definiteness
+     (`d = [11, 20/11, 9/5] > 0`) and `9 × 9` Fay Jacobian **OPEN DOMINANCE `9 / 9`**!
+   - `g24_etale_c14_z14_exact_m1_identity`: **1-term étale `C₁₄`** `m = 1` identity in the full
+     cyclotomic ring `ℤ[ζ₁₄]` (`√(-7)² = -7`) (`12 / 12` classes, `∑ = 336`) + odd-order `21`
+     ramified-only obstruction!
 
-4. **Bölüm 4 — Étale `s = 0` Çevrim-Çarpım Lemması, Genel `ℚ(√(-D))` 2B Üretim, Evrensel
-   `G`-Örtü Tavanı & Resmi Clay 4-Katlı Telafi Köprüsü (`A₆ ⟶ A₄ × A₂ ⟶ A₄`)**:
-   - `etale_cycle_stabilizer_prod_zero`: Her abelyen grup `A` ve permütasyon `π₀` için
-     `τ(i) + r(π₀⁻¹ i) = r(i) ⇒ ∑ τ(i) = 0` (`Y → Sym^m(B)` her noktada étale!).
-   - `twoDim_QQuad_weilSpace_le_alg_and_four_fields_endPows`: Her `D > 0` için 2B Weil üretimi
+4. **Section 4 — Étale `s = 0` Cycle-Product Lemma, General `ℚ(√(-D))` 2D Generation, Universal
+   `G`-Cover Ceiling & Formal Clay 4-Fold Compensation Bridge (`A₆ ⟶ A₄ × A₂ ⟶ A₄`)**:
+   - `etale_cycle_stabilizer_prod_zero`: For every abelian group `A` and permutation `π₀`,
+     `τ(i) + r(π₀⁻¹ i) = r(i) ⇒ ∑ τ(i) = 0` (`Y → Sym^m(B)` is étale at every point!).
+   - `twoDim_QQuad_weilSpace_le_alg_and_four_fields_endPows`: 2D Weil generation for every `D > 0`
      + `(3 + ω)⁴, (3 + ω)⁶`, `(1 + √(-2))⁴, (1 + √(-2))⁶`, `((1 + √(-7))/2)⁴, ((1 + √(-7))/2)⁶`!
-   - `universal_gCover_ceiling_dimension_thresholds`: `m = 3, 4, 5` evrensel `G`-örtü tavanları.
-   - `weilFourfold_clay_algebraicity_of_sixfold_compensation`: Resmi sıfır-serbest-alanlı Clay
-     hedefinde `A₆ ⟶ A₄ × A₂ ⟶ A₄` köprüsüyle **`α ∈ canonicalAlgebraicClasses 4 toSpecA₄ 2`**!
-   - `weilFourAndSixfold_phase64_universal_fields_master_synthesis`: Faz 64 ana sentezi.
+   - `universal_gCover_ceiling_dimension_thresholds`: `m = 3, 4, 5` universal `G`-cover ceilings.
+   - `weilFourfold_clay_algebraicity_of_sixfold_compensation`: **`α ∈ canonicalAlgebraicClasses 4 toSpecA₄ 2`**
+     in the formal zero-free-field Clay target via the `A₆ ⟶ A₄ × A₂ ⟶ A₄` bridge!
+   - `weilFourAndSixfold_phase64_universal_fields_master_synthesis`: Phase 64 master synthesis.
 
-## Hakem-Şeffaf Kapsam Ayrımı
-- **Lean 4 çekirdeğinde koşulsuz kanıtlı**: `G₃₄` (`16/16`, `det = 1`, Brauer-25), `G₃₃`
-  (Brauer-5 & mod-4 engeli), `⟨W(F₄), iτ⟩` (`g_out` normalizasyonu, `9/9`, `det = -8/3`,
-  %100 dallı `ℤ[ζ₂₄]` Brauer-5), `G₂₄` (`9/9`, `det = -343/4`, étale `C₁₄` `ℤ[ζ₁₄]` özdeşliği &
-  tek-mertebe engeli), Étale `s = 0` çevrim-çarpım lemması, genel `ℚ(√(-D))` 2B Weil üretimi,
-  evrensel `G`-örtü eşikleri ve resmi Clay `A₆ ⟶ A₄ × A₂ ⟶ A₄` 4-katlı Gysin köprüsü.
-- **Klasik dış analitik/geometrik teoremler**: Harris–Mumford / ACV düğüm düzgünleştirmesi,
-  Fay / Yamada plumbing açılımı, Kodaira–Spencer / Griffiths dönem haritası, étale Schoen
-  kanonik-bölen rank/değişmezliği, Landherr Hermit sınıflaması ve Riemann izogeni teoremi.
+## Referee-Transparent Scope Separation
+- **Unconditionally proved in the Lean 4 kernel**: `G₃₄` (`16/16`, `det = 1`, Brauer-25), `G₃₃`
+  (Brauer-5 & mod-4 obstruction), `⟨W(F₄), iτ⟩` (`g_out` normalization, `9/9`, `det = -8/3`,
+  100% ramified `ℤ[ζ₂₄]` Brauer-5), `G₂₄` (`9/9`, `det = -343/4`, étale `C₁₄` `ℤ[ζ₁₄]` identity &
+  odd-order obstruction), Étale `s = 0` cycle-product lemma, general `ℚ(√(-D))` 2D Weil generation,
+  universal `G`-cover thresholds, and the formal Clay `A₆ ⟶ A₄ × A₂ ⟶ A₄` 4-fold Gysin bridge.
+- **Classical external analytic/geometric theorems**: Harris–Mumford / ACV nodal smoothing,
+  Fay / Yamada plumbing expansion, Kodaira–Spencer / Griffiths period map, étale Schoen
+  canonical-divisor rank/invariance, Landherr Hermitian classification, and Riemann isogeny theorem.
 -/
 
 @[expose] public section
@@ -80,31 +80,31 @@ universe u
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 0: `ℤ[ω]`, `ℤ[√(-D)]`, `ℤ[ζ₁₄]`, `ℤ[ζ₂₄]` Yardımcıları & Evrensel Matris Lemmaları ===
+-- === SECTION 0: `ℤ[ω]`, `ℤ[√(-D)]`, `ℤ[ζ₁₄]`, `ℤ[ζ₂₄]` Helpers & Universal Matrix Lemmas ===
 
 section UniversalRingAndMatrixHelpers
 
-/-- Eisenstein tamsayı (`ℤ[ω]`, `ω² = -ω - 1`) toplama. -/
+/-- Eisenstein integer (`ℤ[ω]`, `ω² = -ω - 1`) addition. -/
 def eAdd (x y : ℤ × ℤ) : ℤ × ℤ := (x.1 + y.1, x.2 + y.2)
 
-/-- Eisenstein tamsayı çıkarma. -/
+/-- Eisenstein integer subtraction. -/
 def eSub (x y : ℤ × ℤ) : ℤ × ℤ := (x.1 - y.1, x.2 - y.2)
 
-/-- Eisenstein tamsayı çarpma (`(a + b ω)(c + d ω)`). -/
+/-- Eisenstein integer multiplication (`(a + b ω)(c + d ω)`). -/
 def eMul (x y : ℤ × ℤ) : ℤ × ℤ :=
   (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1 - x.2 * y.2)
 
-/-- Eisenstein tamsayı eşleniği (`conj(a + b ω) = (a - b) - b ω`). -/
+/-- Eisenstein integer conjugate (`conj(a + b ω) = (a - b) - b ω`). -/
 def eConj (x : ℤ × ℤ) : ℤ × ℤ := (x.1 - x.2, -x.2)
 
-/-- Eisenstein tamsayı skaler çarpımı. -/
+/-- Eisenstein integer scalar multiplication. -/
 def eScale (c : ℤ) (x : ℤ × ℤ) : ℤ × ℤ := (c * x.1, c * x.2)
 
-/-- Sonlu küme üzerinde Eisenstein tamsayı toplamı. -/
+/-- Eisenstein integer sum over a finite set. -/
 def eSum {α : Type*} (s : Finset α) (f : α → ℤ × ℤ) : ℤ × ℤ :=
   (∑ a ∈ s, (f a).1, ∑ a ∈ s, (f a).2)
 
-/-- İlkel küp birim kökü `ω = (-1 + i √3) / 2 ∈ ℂ`. -/
+/-- Primitive cube root of unity `ω = (-1 + i √3) / 2 ∈ ℂ`. -/
 noncomputable def omegaC : ℂ := (-1 + (Real.sqrt 3 : ℂ) * Complex.I) / 2
 
 lemma omegaC_sq : omegaC ^ 2 = -omegaC - 1 := by
@@ -118,7 +118,7 @@ lemma omegaC_conj : star omegaC = -1 - omegaC := by
     Complex.conj_ofReal, Complex.conj_I, map_ofNat]
   ring
 
-/-- `ℤ[ω] → ℂ` kanonik yıldız-halka gömülmesi `(a, b) ↦ a + b ω`. -/
+/-- Canonical star-ring embedding `ℤ[ω] → ℂ`, `(a, b) ↦ a + b ω`. -/
 noncomputable def eToC (x : ℤ × ℤ) : ℂ := (x.1 : ℂ) + (x.2 : ℂ) * omegaC
 
 lemma eToC_zero : eToC (0, 0) = 0 := by simp [eToC]
@@ -149,23 +149,23 @@ lemma eToC_sum {α : Type*} (s : Finset α) (f : α → ℤ × ℤ) :
     simp only [eSum, Finset.sum_insert ha, eToC, Int.cast_add]
     ring
 
-/-- Genel kuadratik halka `ℤ[√(-D)]` toplama. -/
+/-- General quadratic ring `ℤ[√(-D)]` addition. -/
 def qAdd (x y : ℤ × ℤ) : ℤ × ℤ := (x.1 + y.1, x.2 + y.2)
 
-/-- Genel kuadratik halka `ℤ[√(-D)]` çıkarma. -/
+/-- General quadratic ring `ℤ[√(-D)]` subtraction. -/
 def qSub (x y : ℤ × ℤ) : ℤ × ℤ := (x.1 - y.1, x.2 - y.2)
 
-/-- Genel kuadratik halka `ℤ[√(-D)]` çarpma (`(a + b √(-D))(c + d √(-D))`). -/
+/-- General quadratic ring `ℤ[√(-D)]` multiplication (`(a + b √(-D))(c + d √(-D))`). -/
 def qMul (D : ℤ) (x y : ℤ × ℤ) : ℤ × ℤ :=
   (x.1 * y.1 - D * x.2 * y.2, x.1 * y.2 + x.2 * y.1)
 
-/-- Genel kuadratik halka `ℤ[√(-D)]` eşleniği. -/
+/-- General quadratic ring `ℤ[√(-D)]` conjugate. -/
 def qConj (x : ℤ × ℤ) : ℤ × ℤ := (x.1, -x.2)
 
-/-- Genel kuadratik halka `ℤ[√(-D)]` skaler çarpımı. -/
+/-- General quadratic ring `ℤ[√(-D)]` scalar multiplication. -/
 def qScale (c : ℤ) (x : ℤ × ℤ) : ℤ × ℤ := (c * x.1, c * x.2)
 
-/-- Sonlu küme üzerinde `ℤ[√(-D)]` toplamı. -/
+/-- `ℤ[√(-D)]` sum over a finite set. -/
 def qSum {α : Type*} (s : Finset α) (f : α → ℤ × ℤ) : ℤ × ℤ :=
   (∑ a ∈ s, (f a).1, ∑ a ∈ s, (f a).2)
 
@@ -182,7 +182,7 @@ lemma sqNegC_conj (D : ℝ) : star (sqNegC D) = -sqNegC D := by
   simp only [sqNegC, Complex.star_def, map_mul, Complex.conj_ofReal, Complex.conj_I]
   ring
 
-/-- `ℤ[√(-D)] → ℂ` kanonik yıldız-halka gömülmesi (`D : ℕ`). -/
+/-- Canonical star-ring embedding `ℤ[√(-D)] → ℂ` (`D : ℕ`). -/
 noncomputable def qToC (D : ℕ) (x : ℤ × ℤ) : ℂ := (x.1 : ℂ) + (x.2 : ℂ) * sqNegC (D : ℝ)
 
 lemma qToC_zero (D : ℕ) : qToC D (0, 0) = 0 := by simp [qToC]
@@ -219,9 +219,9 @@ lemma qToC_sum (D : ℕ) {α : Type*} (s : Finset α) (f : α → ℤ × ℤ) :
     simp only [qSum, Finset.sum_insert ha, qToC, Int.cast_add]
     ring
 
-/-- **Evrensel Cholesky Pozitif-Tanımlılık Lemması (`hermitian_posDef_of_ldlt`)**:
-Her `n`, pozitif ölçek `0 < c`, pozitif köşegen `d : Fin n → ℝ`, köşegeni sıfırsız üst-üçgensel
-`U` ve `(c : ℂ) • M = Uᴴ * diag(d) * U` için `∀ v ≠ 0, 0 < (star v ⬝ᵥ M *ᵥ v).re`! -/
+/-- **Universal Cholesky Positive-Definiteness Lemma (`hermitian_posDef_of_ldlt`)**:
+For all `n`, positive scale `0 < c`, positive diagonal `d : Fin n → ℝ`, upper-triangular `U`
+with nonzero diagonal, and `(c : ℂ) • M = Uᴴ * diag(d) * U`, `∀ v ≠ 0, 0 < (star v ⬝ᵥ M *ᵥ v).re`! -/
 lemma hermitian_posDef_of_ldlt {n : ℕ}
     (M U : Matrix (Fin n) (Fin n) ℂ) (d : Fin n → ℝ) (c : ℝ) (hc : 0 < c)
     (hd : ∀ k : Fin n, 0 < d k)
@@ -273,9 +273,9 @@ lemma hermitian_posDef_of_ldlt {n : ℕ}
     exact ⟨k₀, Finset.mem_univ k₀, mul_pos (hd k₀) (Complex.normSq_pos.mpr hk₀)⟩
   nlinarith
 
-/-- **Evrensel Sağ-Ters Tam-Rank Lemması (`finrank_range_eq_of_mul_right_inv`)**:
-Her `m × m` kompleks matris `J` ve `c ≠ 0` için `J * Jinv = c • 1` sağlanıyorsa
-`J.mulVecLin` biyektiftir ve **`Module.finrank ℂ (LinearMap.range J.mulVecLin) = m`**! -/
+/-- **Universal Right-Inverse Full-Rank Lemma (`finrank_range_eq_of_mul_right_inv`)**:
+For every `m × m` complex matrix `J` and `c ≠ 0`, if `J * Jinv = c • 1` holds,
+then `J.mulVecLin` is bijective and **`Module.finrank ℂ (LinearMap.range J.mulVecLin) = m`**! -/
 lemma finrank_range_eq_of_mul_right_inv {m : ℕ}
     (J Jinv : Matrix (Fin m) (Fin m) ℂ) (c : ℂ) (hc : c ≠ 0)
     (hmul : J * Jinv = c • (1 : Matrix (Fin m) (Fin m) ℂ)) :
@@ -294,11 +294,11 @@ lemma finrank_range_eq_of_mul_right_inv {m : ℕ}
     rw [hrange, finrank_top, Module.finrank_pi, Fintype.card_fin]
   exact ⟨⟨hinj, hsurj⟩, hrank⟩
 
-/-- **Evrensel Hermit Konjügasyon + PLU Determinant Lemması**
+/-- **Universal Hermitian Congruence + PLU Determinant Lemma**
 (`det_eq_of_hermitian_congruence_plu`):
-Her `n × n` Hermit `H` ve geçiş matrisi `P` için `L * U = c • P.submatrix σ id` (`L` alt-üçgensel,
-`U` üst-üçgensel, `|(∏ L_kk)(∏ U_kk)|² = |c^n|²`) ve `P * H * Pᴴ = diag(d)` sağlanıyorsa:
-`P.det * star P.det = 1` ve **`H.det = ∏ k, (d k : ℂ)`**! -/
+For every `n × n` Hermitian `H` and transition matrix `P`, if `L * U = c • P.submatrix σ id` (`L` lower-triangular,
+`U` upper-triangular, `|(∏ L_kk)(∏ U_kk)|² = |c^n|²`) and `P * H * Pᴴ = diag(d)` hold,
+then `P.det * star P.det = 1` and **`H.det = ∏ k, (d k : ℂ)`**! -/
 lemma det_eq_of_hermitian_congruence_plu {n : ℕ}
     (H P L U : Matrix (Fin n) (Fin n) ℂ) (σ : Equiv.Perm (Fin n))
     (d : Fin n → ℝ) (c : ℂ) (hc : c ≠ 0)
@@ -344,7 +344,7 @@ lemma det_eq_of_hermitian_congruence_plu {n : ℕ}
     exact h
   exact ⟨hPnorm, hdetH⟩
 
-/-- Siklotomik halka `ℤ[ζ₂₄]` (`Φ₂₄(x) = x⁸ - x⁴ + 1`) çarpımı. -/
+/-- Cyclotomic ring `ℤ[ζ₂₄]` (`Φ₂₄(x) = x⁸ - x⁴ + 1`) multiplication. -/
 def z24Mul (u v : Fin 8 → ℤ) : Fin 8 → ℤ :=
   let raw : ℕ → ℤ := fun d ↦
     ∑ i : Fin 8, ∑ j : Fin 8, if i.val + j.val = d then u i * v j else 0
@@ -362,7 +362,7 @@ def z24Mul (u v : Fin 8 → ℤ) : Fin 8 → ℤ :=
 /-- `√(-2) = ζ₂₄³ + ζ₂₄⁹ = -ζ₂₄ + ζ₂₄³ + ζ₂₄⁵ ∈ ℤ[ζ₂₄]`. -/
 def z24SqrtM2 : Fin 8 → ℤ := ![0, -1, 0, 1, 0, 1, 0, 0]
 
-/-- Siklotomik halka `ℤ[ζ₁₄]` (`Φ₁₄(x) = x⁶ - x⁵ + x⁴ - x³ + x² - x + 1`) çarpımı. -/
+/-- Cyclotomic ring `ℤ[ζ₁₄]` (`Φ₁₄(x) = x⁶ - x⁵ + x⁴ - x³ + x² - x + 1`) multiplication. -/
 def z14Mul (u v : Fin 6 → ℤ) : Fin 6 → ℤ :=
   let raw : ℕ → ℤ := fun d ↦
     ∑ i : Fin 6, ∑ j : Fin 6, if i.val + j.val = d then u i * v j else 0
@@ -380,11 +380,11 @@ def z14SqrtM7 : Fin 6 → ℤ := ![1, -2, 2, 0, 2, 0]
 end UniversalRingAndMatrixHelpers
 
 
--- === BÖLÜM 1: `K = ℚ(√(-3))` — `G₃₄` Açık Baskınlık (`16/16`), `det = 1` & `G₃₄/G₃₃` Brauer ===
+-- === SECTION 1: `K = ℚ(√(-3))` — `G₃₄` Open Dominance (`16/16`), `det = 1` & `G₃₄/G₃₃` Brauer ===
 
 section QSqrtNeg3G34AndG33
 
-/-- 10 açık `G₃₄` Eisenstein kökü (`norm² = 6`, `126/126` doğru yörüngesi). -/
+/-- 10 explicit `G₃₄` Eisenstein roots (`norm² = 6`, `126/126` line orbit). -/
 def g34Roots : Fin 10 → Fin 6 → ℤ × ℤ := ![
   ![(1, 2), (0, 0), (0, 0), (0, 0), (2, 1), (0, 0)],
   ![(1, 0), (1, 0), (1, 0), (-1, -1), (1, 0), (0, 1)],
@@ -397,14 +397,14 @@ def g34Roots : Fin 10 → Fin 6 → ℤ × ℤ := ![
   ![(1, 2), (0, 0), (0, 0), (0, 0), (0, 0), (2, 1)],
   ![(1, 0), (0, 1), (1, 0), (0, 1), (1, 0), (0, 1)]]
 
-/-- `G₃₄` artık çekirdek tabanı `K_res` (`4 × 10`, tam Eisenstein, `∑_k K_res(a,k) r_k = 0`). -/
+/-- `G₃₄` residual kernel basis `K_res` (`4 × 10`, integral Eisenstein, `∑_k K_res(a,k) r_k = 0`). -/
 def g34KRes : Fin 4 → Fin 10 → ℤ × ℤ := ![
   ![(-2, -2), (0, 1), (-1, 0), (-1, -1), (1, 1), (0, -1), (1, 0), (0, 0), (0, 0), (0, 0)],
   ![(-1, 0), (0, 0), (0, 0), (0, 0), (1, 0), (0, 0), (0, 0), (1, 0), (0, 0), (0, 0)],
   ![(0, -2), (-1, 0), (-1, 0), (0, -2), (0, 2), (1, 0), (0, 0), (0, 0), (1, 0), (0, 0)],
   ![(0, 1), (0, 0), (0, 0), (1, 1), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (1, 0)]]
 
-/-- 10 açık nokta `pts₁₀ ∈ ℤ`. -/
+/-- 10 explicit points `pts₁₀ ∈ ℤ`. -/
 def g34Pts : Fin 10 → ℤ :=
   ![0, 1, -1, 2, -2, 3, -3, 4, -4, 5]
 
@@ -412,7 +412,7 @@ def g34Pts : Fin 10 → ℤ :=
 def g34Piv16 : Fin 16 → ℕ :=
   ![0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
 
-/-- `3990 · U` üst-üçgensel Cholesky çarpanı (`G₃₄` `M_sum`). -/
+/-- `3990 · U` upper-triangular Cholesky factor (`G₃₄` `M_sum`). -/
 def g34MsumCholU : Fin 4 → Fin 4 → ℤ × ℤ := ![
   ![(3990, 0), (1197, 1197), (399, -3990), (-399, 798)],
   ![(0, 0), (3990, 0), (-1900, -1330), (760, 190)],
@@ -454,7 +454,7 @@ def g34J16Tab : Fin 16 → Fin 16 → ℤ × ℤ := ![
   ![(1680, 0), (0, 0), (0, 0), (1680, 0), (0, 0), (0, 0), (0, 0), (0, 0), (1680, 0), (-280, 0),
     (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (-896, 0)]]
 
-/-- `136080 · J₁₆⁻¹` sağ-ters tablosu (`J₁₆Tab * J₁₆Inv = 114307200 · I₁₆`). -/
+/-- `136080 · J₁₆⁻¹` right-inverse table (`J₁₆Tab * J₁₆Inv = 114307200 · I₁₆`). -/
 def g34J16Inv : Fin 16 → Fin 16 → ℤ × ℤ := ![
   ![(0, 0), (-12960, -6480), (0, 0), (8424, 35316), (-6480, 6480), (0, 0), (2052, 1026),
     (9072, 24948), (0, 0), (1026, -1026), (0, 0), (-68526, -38880), (-26892, -35316),
@@ -516,7 +516,7 @@ def g34HparInt : Fin 8 → Fin 8 → ℤ × ℤ := ![
   ![(-12, -6), (3, 0), (3, 0), (0, 6), (12, 15), (9, 9), (18, 0), (3, 3)],
   ![(0, 3), (0, 0), (0, 0), (1, -1), (3, 3), (0, 0), (0, -3), (0, 0)]]
 
-/-- `6 · P` (`G₃₄` köşegenleştirme geçiş matrisi, `det(P) = -1`). -/
+/-- `6 · P` (`G₃₄` diagonalization transition matrix, `det(P) = -1`). -/
 def g34PInt : Fin 8 → Fin 8 → ℤ × ℤ := ![
   ![(0, 0), (0, 0), (0, 0), (0, 0), (6, 0), (0, 0), (0, 0), (0, 0)],
   ![(0, 0), (6, 0), (0, 0), (0, 0), (-2, -2), (0, 0), (0, 0), (0, 0)],
@@ -527,7 +527,7 @@ def g34PInt : Fin 8 → Fin 8 → ℤ × ℤ := ![
   ![(6, 12), (0, 36), (0, 18), (0, 18), (0, 0), (6, 0), (0, 0), (0, 0)],
   ![(3, 0), (0, 0), (6, 3), (6, 3), (0, 0), (1, 2), (0, 0), (0, 0)]]
 
-/-- `6 · L` (`G₃₄` `P` alt-üçgensel PLU çarpanı). -/
+/-- `6 · L` (`G₃₄` `P` lower-triangular PLU factor). -/
 def g34LInt : Fin 8 → Fin 8 → ℤ × ℤ := ![
   ![(6, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
   ![(0, 0), (6, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
@@ -538,7 +538,7 @@ def g34LInt : Fin 8 → Fin 8 → ℤ × ℤ := ![
   ![(0, 0), (6, 0), (-9, -3), (-3, 3), (24, 3), (0, 0), (6, 0), (0, 0)],
   ![(0, 0), (0, 0), (0, 0), (0, 0), (0, 18), (0, 0), (0, 0), (6, 0)]]
 
-/-- `3 · U` (`G₃₄` `P` üst-üçgensel PLU çarpanı). -/
+/-- `3 · U` (`G₃₄` `P` upper-triangular PLU factor). -/
 def g34UInt : Fin 8 → Fin 8 → ℤ × ℤ := ![
   ![(3, 6), (0, 18), (0, 9), (0, 9), (0, 0), (3, 0), (0, 0), (0, 0)],
   ![(0, 0), (3, 0), (0, 0), (0, 0), (-1, -1), (0, 0), (0, 0), (0, 0)],
@@ -555,26 +555,26 @@ def g34Brauer25Target : Fin 24 → ℤ × ℤ :=
     (-1, -1), (-1, 0), (-1, 0), (2, 0), (1, 1), (1, -1), (-2, -1), (0, 1), (1, 3), (-2, -3),
     (-1, -1), (0, 1), (2, 2), (0, 2)]
 
-/-- `G₃₄` 25-terimli **tüm-`±1`** `m = 1` Brauer katsayıları. -/
+/-- `G₃₄` 25-term **all-`±1`** `m = 1` Brauer coefficients. -/
 def g34Brauer25Coeffs : Fin 25 → ℤ :=
   ![-1, -1, -1, 1, -1, -1, 1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 1, 1, 1, 1]
 
-/-- `G₃₄` Brauer-25 karakter mertebeleri (`1 × ord 12` étale + `24 × ord 6` dallı). -/
+/-- `G₃₄` Brauer-25 character orders (`1 × ord 12` étale + `24 × ord 6` ramified). -/
 def g34Brauer25Ords : Fin 25 → ℕ :=
   ![12, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
 
-/-- `G₃₄` Brauer-25 dallanma sayıları (`0` étale, diğer 24'ü `≥ 4320`). -/
+/-- `G₃₄` Brauer-25 ramification numbers (`0` étale, the other 24 are `≥ 4320`). -/
 def g34Brauer25Branches : Fin 25 → ℕ :=
   ![0, 4320, 7200, 21600, 6400, 6400, 19200, 35100, 28800, 28800, 32000, 32000, 4320, 47520,
     19200, 19200, 19200, 14400, 4800, 28800, 28800, 33600, 16200, 5400, 5400]
 
-/-- `G₃₄` Brauer-25 `n₀(j)` boyutları (`∑ c_j n₀(j) = 4`). -/
+/-- `G₃₄` Brauer-25 `n₀(j)` dimensions (`∑ c_j n₀(j) = 4`). -/
 def g34Brauer25N0 : Fin 25 → ℤ :=
   ![1067040, 6264, 21760, 50760, 55360, 55360, 58560, 76140, 87040, 87040, 88640, 88640, 99144,
     120744, 122160, 122160, 122160, 119760, 114960, 126960, 128160, 129360, 136080, 130680,
     130680]
 
-/-- `G₃₄` 25-terimli indirgenmiş karakter tablosu (`25 × 24` tam Eisenstein). -/
+/-- `G₃₄` 25-term reduced character table (`25 × 24` integral Eisenstein). -/
 def g34Brauer25Table : Fin 25 → Fin 24 → ℤ × ℤ := ![
   ![(272160, 0), (4320, 0), (0, 0), (0, 0), (0, 0), (6, 0), (-486, 0), (-96, 0), (0, 0), (0, 0),
     (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (54, 54), (0, -54), (0, 0),
@@ -652,23 +652,23 @@ def g34Brauer25Table : Fin 25 → Fin 24 → ℤ × ℤ := ![
     (0, 0), (0, 0), (0, 0), (12, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0),
     (0, 0), (6, 6), (0, 18)]]
 
-/-- `ℤ[ω]⁶` içinde Hermit iç çarpımı `⟨u, v⟩ = ∑ u_i conj(v_i)`. -/
+/-- Hermitian inner product `⟨u, v⟩ = ∑ u_i conj(v_i)` in `ℤ[ω]⁶`. -/
 def eDot6 (u v : Fin 6 → ℤ × ℤ) : ℤ × ℤ :=
   eSum Finset.univ (fun i : Fin 6 ↦ eMul (u i) (eConj (v i)))
 
-/-- `G₃₄` norm² = `6` kökü için `3 · s_r = 3 · I₆ - r rᴴ`. -/
+/-- `3 · s_r = 3 · I₆ - r rᴴ` for a `G₃₄` root of `norm² = 6`. -/
 def g34Refl3 (r : Fin 6 → ℤ × ℤ) (i j : Fin 6) : ℤ × ℤ :=
   eSub (if i = j then (3, 0) else (0, 0)) (eMul (r i) (eConj (r j)))
 
-/-- Doğrudan `g34Roots` + `g34KRes` üzerinden `3 · P_{kl}(a, b)`. -/
+/-- `3 · P_{kl}(a, b)` directly over `g34Roots` + `g34KRes`. -/
 def g34Pkl3 (k l : Fin 10) (a b : Fin 4) : ℤ × ℤ :=
   eMul (eMul (g34KRes a k) (eConj (g34KRes b l))) (eDot6 (g34Roots k) (g34Roots l))
 
-/-- Doğrudan `g34Roots` + `g34KRes` üzerinden `3 · M_sum(a, b)`. -/
+/-- `3 · M_sum(a, b)` directly over `g34Roots` + `g34KRes`. -/
 def g34MsumRaw (a b : Fin 4) : ℤ × ℤ :=
   eSum Finset.univ (fun k : Fin 10 ↦ g34Pkl3 k k a b)
 
-/-- Doğrudan `g34Roots` + `g34KRes` + `g34Pts` üzerinden `7560 · J₁₆(r, c)`. -/
+/-- `7560 · J₁₆(r, c)` directly over `g34Roots` + `g34KRes` + `g34Pts`. -/
 def g34J16Raw (r c : Fin 16) : ℤ × ℤ :=
   let a : Fin 4 := ⟨r.val / 4, by omega⟩
   let b : Fin 4 := ⟨r.val % 4, by omega⟩
@@ -684,7 +684,7 @@ def g34J16Raw (r c : Fin 16) : ℤ × ℤ :=
       if k = m then (0, 0)
       else eScale (2520 / (g34Pts m - g34Pts k)) (eAdd (g34Pkl3 k m a b) (g34Pkl3 m k a b)))
 
-/-- `G₃₄` `H_par` köşegen girişleri `[3, -1/3, 1, -1, -2/3, 1/2, 6, -1/2]`. -/
+/-- `G₃₄` `H_par` diagonal entries `[3, -1/3, 1, -1, -2/3, 1/2, 6, -1/2]`. -/
 noncomputable def g34HparDiagR : Fin 8 → ℝ :=
   ![(3 : ℝ), -(1 / 3 : ℝ), (1 : ℝ), -(1 : ℝ), -(2 / 3 : ℝ), (1 / 2 : ℝ), (6 : ℝ), -(1 / 2 : ℝ)]
 
@@ -696,15 +696,15 @@ noncomputable def g34ParabolicHC : Matrix (Fin 8) (Fin 8) ℂ :=
 noncomputable def g34PMatC : Matrix (Fin 8) (Fin 8) ℂ :=
   Matrix.of fun i j ↦ (1 / 6 : ℂ) * eToC (g34PInt i j)
 
-/-- `G₃₄` `M_sum` (`ℂ` matrisi, doğrudan `g34MsumRaw / 3`). -/
+/-- `G₃₄` `M_sum` (`ℂ` matrix, directly `g34MsumRaw / 3`). -/
 noncomputable def g34MsumC : Matrix (Fin 4) (Fin 4) ℂ :=
   Matrix.of fun a b ↦ (1 / 3 : ℂ) * eToC (g34MsumRaw a b)
 
-/-- `G₃₄` `16 × 16` Fay Jacobian matrisi (doğrudan `g34J16Raw / 9`). -/
+/-- `G₃₄` `16 × 16` Fay Jacobian matrix (directly `g34J16Raw / 9`). -/
 noncomputable def g34J16RawC : Matrix (Fin 16) (Fin 16) ℂ :=
   Matrix.of fun r c ↦ (1 / 9 : ℂ) * eToC (g34J16Raw r c)
 
-/-- `G₃₄` `16 × 16` sağ-ters matrisi (`g34J16Inv`). -/
+/-- `G₃₄` `16 × 16` right-inverse matrix (`g34J16Inv`). -/
 noncomputable def g34J16InvC : Matrix (Fin 16) (Fin 16) ℂ :=
   Matrix.of fun r c ↦ eToC (g34J16Inv r c)
 
@@ -715,12 +715,12 @@ def g34Perm : Equiv.Perm (Fin 8) where
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-/-- **TEOREM 1A (`g34_roots_reflections_and_split_parabolicH`)**:
-`K = ℚ(√(-3))` için `G₃₄` (`d_V = 6, N = 20`) 10 Eisenstein kökünün tamamı `norm² = 6`,
-10 yansımanın tamamı üniter evriklik (`(3 s_k)² = 9 I₆`, `(3 s_k)ᴴ (3 s_k) = 9 I₆`), `g34KRes`
-kesin çekirdek tabanıdır (`∑_k K_res(a,k) r_k = 0`), ve `8 × 8` parabolik Hermit formu `H_par`
-kesin Hermit, `(4, 4)` imzalı (4 pozitif + 4 negatif köşegen), **`det(H_par) = 1`** (bölünmüş
-norm sınıfı `+1`!) olarak köşegenleşir! -/
+/-- **THEOREM 1A (`g34_roots_reflections_and_split_parabolicH`)**:
+For `K = ℚ(√(-3))`, all 10 Eisenstein roots of `G₃₄` (`d_V = 6, N = 20`) have `norm² = 6`,
+all 10 reflections are unitary involutions (`(3 s_k)² = 9 I₆`, `(3 s_k)ᴴ (3 s_k) = 9 I₆`), `g34KRes`
+is an exact kernel basis (`∑_k K_res(a,k) r_k = 0`), and the `8 × 8` parabolic Hermitian form `H_par`
+is strictly Hermitian, diagonalizes with `(4, 4)` signature (4 positive + 4 negative diagonal entries),
+and **`det(H_par) = 1`** (split norm class `+1`!)! -/
 theorem g34_roots_reflections_and_split_parabolicH :
     (∀ k : Fin 10, eDot6 (g34Roots k) (g34Roots k) = (6, 0)) ∧
     (∀ k : Fin 10, ∀ i j : Fin 6,
@@ -833,12 +833,12 @@ theorem g34_roots_reflections_and_split_parabolicH :
     simp [g34HparDiagR]; norm_num
   exact ⟨hnorm6, hrefl, hker, hHerm, hcong, hpos4, hneg4, hdet1⟩
 
-/-- **TEOREM 1B (`g34_fayMsum_posDef_and_open_rank_sixteen`)**:
-`K = ℚ(√(-3))` için doğrudan `g34Roots` + `g34KRes` üzerinden hesaplanan `M_sum` Hermit matrisi
-kesin pozitif tanımlıdır (`Cholesky d = [20, 21/5, 190/21, 372/95] > 0`) ve doğrudan `g34Roots`,
-`g34KRes`, `g34Pts` üzerinden kurulan `16 × 16` Fay Jacobian'ı **`g34J16RawC`** tersinirdir:
-**`Module.finrank ℂ (LinearMap.range g34J16RawC.mulVecLin) = 16`** (**AÇIK BASKINLIK `16 / 16`**,
-Rouché gerekmez!)! -/
+/-- **THEOREM 1B (`g34_fayMsum_posDef_and_open_rank_sixteen`)**:
+For `K = ℚ(√(-3))`, the `M_sum` Hermitian matrix computed directly over `g34Roots` + `g34KRes`
+is strictly positive definite (`Cholesky d = [20, 21/5, 190/21, 372/95] > 0`) and the `16 × 16`
+Fay Jacobian **`g34J16RawC`** constructed directly over `g34Roots`, `g34KRes`, `g34Pts` is invertible:
+**`Module.finrank ℂ (LinearMap.range g34J16RawC.mulVecLin) = 16`** (**OPEN DOMINANCE `16 / 16`**,
+no Rouché needed!)! -/
 theorem g34_fayMsum_posDef_and_open_rank_sixteen :
     g34MsumCᴴ = g34MsumC ∧
     (∀ v : Fin 4 → ℂ, v ≠ 0 → 0 < (star v ⬝ᵥ g34MsumC *ᵥ v).re) ∧
@@ -900,10 +900,10 @@ theorem g34_fayMsum_posDef_and_open_rank_sixteen :
     (by norm_num) hJmul
   exact ⟨hHerm, hpos, hJmul, hrank.1, hrank.2⟩
 
-/-- `G₃₃` 5-terimli `m = 1` Brauer katsayıları (`1 × ord 12` étale + `4 × ord 6` dallı). -/
+/-- `G₃₃` 5-term `m = 1` Brauer coefficients (`1 × ord 12` étale + `4 × ord 6` ramified). -/
 def g33Brauer5Coeffs : Fin 5 → ℤ := ![-1, 2, -1, 1, -1]
 
-/-- `G₃₃` 5-terimli indirgenmiş karakter vektörleri (`5 × 5`). -/
+/-- `G₃₃` 5-term reduced character vectors (`5 × 5`). -/
 def g33Brauer5Table : Fin 5 → Fin 5 → ℤ := ![
   ![6, 0, 0, 0, -54],
   ![-3, 0, -1, 0, -27],
@@ -914,16 +914,16 @@ def g33Brauer5Table : Fin 5 → Fin 5 → ℤ := ![
 /-- `G₃₃` hedef karakteri `tr(V₅)` (5 serbest yörünge). -/
 def g33Brauer5Target : Fin 5 → ℤ := ![-1, -1, -1, -2, 3]
 
-/-- `G₃₃` mod-4 dallı-yalnız engeli ikili tanığı `u = [0, 0, 1, 0, 1]`. -/
+/-- `G₃₃` mod-4 ramified-only obstruction dual witness `u = [0, 0, 1, 0, 1]`. -/
 def g33Mod4Witness : Fin 5 → ℤ := ![0, 0, 1, 0, 1]
 
-/-- **TEOREM 1C (`g34_brauer25_and_g33_brauer5_exact_m1_certificates`)**:
-1. **`G₃₄` 25-terimli tüm-`±1` `m = 1` sertifikası**: 24 serbest `μ₆`-yörüngesinin tamamında
-   `∑_j c_j χ_j = tr(V₆)` (`ℤ[ω]`), tüm `c_j ∈ {+1, -1}`, `j = 0` étale `ord = 12` (`r = 0`),
-   `j ≥ 1` dallı `ord = 6` (`r_j ≥ 4320`), ve `∑_j c_j n₀(j) = 4`!
-2. **`G₃₃` 5-terimli `m = 1` sertifikası**: `∑_j c_j v_j = tr(V₅)` (`5/5` yörünge)!
-3. **`G₃₃` kesin mod-4 dallı-yalnız engeli**: 4 dallı üretecin (indeks `1..4`) hiçbir tamsayı
-   doğrusal birleşimi `tr(V₅)`'i veremez (`u · v_j ≡ 0 [MOD 4]`, ama `u · tr(V₅) ≡ 2 [MOD 4]`)! -/
+/-- **THEOREM 1C (`g34_brauer25_and_g33_brauer5_exact_m1_certificates`)**:
+1. **`G₃₄` 25-term all-`±1` `m = 1` certificate**: Across all 24 free `μ₆`-orbits,
+   `∑_j c_j χ_j = tr(V₆)` (`ℤ[ω]`), all `c_j ∈ {+1, -1}`, `j = 0` étale `ord = 12` (`r = 0`),
+   `j ≥ 1` ramified `ord = 6` (`r_j ≥ 4320`), and `∑_j c_j n₀(j) = 4`!
+2. **`G₃₃` 5-term `m = 1` certificate**: `∑_j c_j v_j = tr(V₅)` (`5/5` orbits)!
+3. **`G₃₃` exact mod-4 ramified-only obstruction**: No integer linear combination of the 4 ramified
+   generators (indices `1..4`) can produce `tr(V₅)` (`u · v_j ≡ 0 [MOD 4]`, whereas `u · tr(V₅) ≡ 2 [MOD 4]`)! -/
 theorem g34_brauer25_and_g33_brauer5_exact_m1_certificates :
     (∀ c : Fin 24,
       eSum Finset.univ (fun j : Fin 25 ↦ eScale (g34Brauer25Coeffs j) (g34Brauer25Table j c)) =
@@ -977,11 +977,11 @@ theorem g34_brauer25_and_g33_brauer5_exact_m1_certificates :
 end QSqrtNeg3G34AndG33
 
 
--- === BÖLÜM 2: `K = ℚ(√(-2))` — `⟨W(F₄), iτ⟩` Açık Baskınlık (`9/9`) & %100 Dallı `ℤ[ζ₂₄]` ===
+-- === SECTION 2: `K = ℚ(√(-2))` — `⟨W(F₄), iτ⟩` Open Dominance (`9/9`) & 100% Ramified `ℤ[ζ₂₄]` ===
 
 section QSqrtNeg2WF4Twist
 
-/-- `W(F₄)`'ten 5 açık kök (`2 · β_k ∈ ℤ[√(-2)]⁴`). -/
+/-- 5 explicit roots from `W(F₄)` (`2 · β_k ∈ ℤ[√(-2)]⁴`). -/
 def wf4Betas2 : Fin 5 → Fin 4 → ℤ × ℤ := ![
   ![(1, 0), (1, 0), (1, 0), (1, 0)],
   ![(1, 0), (-1, 0), (1, 0), (1, 0)],
@@ -989,13 +989,13 @@ def wf4Betas2 : Fin 5 → Fin 4 → ℤ × ℤ := ![
   ![(0, 0), (0, 0), (0, 0), (4, 0)],
   ![(0, 0), (2, 0), (0, 0), (2, 0)]]
 
-/-- `6 · K_res` (`3 × 7`, `[u₀, u₁, β₀..β₄]` çekirdek tabanı). -/
+/-- `6 · K_res` (`3 × 7`, `[u₀, u₁, β₀..β₄]` kernel basis). -/
 def wf4KRes6 : Fin 3 → Fin 7 → ℤ × ℤ := ![
   ![(-4, -2), (0, 0), (4, 2), (-2, 2), (6, 0), (0, 0), (0, 0)],
   ![(4, 2), (0, -6), (-4, 4), (-4, -8), (0, 0), (6, 0), (0, 0)],
   ![(2, 1), (0, -3), (-8, 2), (4, -4), (0, 0), (0, 0), (6, 0)]]
 
-/-- `155 · U` üst-üçgensel Cholesky çarpanı (`⟨W(F₄), iτ⟩` `M_sum`). -/
+/-- `155 · U` upper-triangular Cholesky factor (`⟨W(F₄), iτ⟩` `M_sum`). -/
 def wf4MsumCholU : Fin 3 → Fin 3 → ℤ × ℤ := ![
   ![(155, 0), (-93, -62), (-93, -31)],
   ![(0, 0), (155, 0), (45, -20)],
@@ -1013,7 +1013,7 @@ def wf4J9Tab : Fin 9 → Fin 9 → ℤ × ℤ := ![
   ![(480, 0), (240, 120), (240, 240), (0, 0), (0, 0), (0, 0), (0, 0), (-350, 20), (102, -6)],
   ![(240, 0), (360, 0), (240, 0), (0, 0), (0, 0), (360, 0), (0, 0), (0, 0), (-168, 0)]]
 
-/-- `1216 · J₉⁻¹` sağ-ters tablosu (`J₉Tab * J₉Inv = 218880 · I₉`). -/
+/-- `1216 · J₉⁻¹` right-inverse table (`J₉Tab * J₉Inv = 218880 · I₉`). -/
 def wf4J9Inv : Fin 9 → Fin 9 → ℤ × ℤ := ![
   ![(0, 0), (-494, -247), (684, 342), (-494, 247), (0, 0), (152, 95), (684, -342), (152, -95),
     (0, 0)],
@@ -1042,7 +1042,7 @@ def wf4HparInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(2, -2), (-6, 0), (2, 1), (2, -3), (-8, 0), (-2, -2)],
   ![(1, -1), (-3, 0), (1, 2), (2, -2), (-2, 2), (0, 0)]]
 
-/-- `12 · P` (`⟨W(F₄), iτ⟩` köşegenleştirme geçiş matrisi, `det(P) = -1`). -/
+/-- `12 · P` (`⟨W(F₄), iτ⟩` diagonalization transition matrix, `det(P) = -1`). -/
 def wf4PInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(0, 0), (0, 0), (0, 0), (12, 0), (0, 0), (0, 0)],
   ![(0, 0), (0, 0), (12, 0), (6, 6), (0, 0), (0, 0)],
@@ -1051,7 +1051,7 @@ def wf4PInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(0, -4), (0, 0), (0, 4), (8, 4), (12, 0), (-8, 8)],
   ![(6, 6), (12, 0), (6, 6), (-6, 0), (-6, 3), (0, -6)]]
 
-/-- `6 · L` (`⟨W(F₄), iτ⟩` `P` alt-üçgensel PLU çarpanı). -/
+/-- `6 · L` (`⟨W(F₄), iτ⟩` `P` lower-triangular PLU factor). -/
 def wf4LInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(6, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
   ![(3, 3), (6, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
@@ -1060,7 +1060,7 @@ def wf4LInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(0, 0), (0, 0), (0, -3), (0, 3), (6, 0), (0, 0)],
   ![(0, 0), (0, 0), (0, 0), (6, -6), (0, 0), (6, 0)]]
 
-/-- `4 · U` (`⟨W(F₄), iτ⟩` `P` üst-üçgensel PLU çarpanı). -/
+/-- `4 · U` (`⟨W(F₄), iτ⟩` `P` upper-triangular PLU factor). -/
 def wf4UInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(4, 0), (0, 0), (8, 0), (2, 4), (0, 0), (-2, 2)],
   ![(0, 0), (4, 0), (-2, -2), (1, -3), (-2, 1), (3, -2)],
@@ -1069,7 +1069,7 @@ def wf4UInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(0, 0), (0, 0), (0, 0), (0, 0), (0, 2), (-2, -2)],
   ![(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (4, 0)]]
 
-/-- `⟨W(F₄), iτ⟩` 5-terimli **tüm-`±1` %100 dallı** `m = 1` Brauer katsayıları. -/
+/-- `⟨W(F₄), iτ⟩` 5-term **all-`±1` 100% ramified** `m = 1` Brauer coefficients. -/
 def wf4Brauer5Coeffs : Fin 5 → ℤ :=
   ![-1, 1, 1, 1, -1]
 
@@ -1077,11 +1077,11 @@ def wf4Brauer5Coeffs : Fin 5 → ℤ :=
 def wf4Brauer5Ords : Fin 5 → ℕ :=
   ![6, 8, 6, 8, 8]
 
-/-- `⟨W(F₄), iτ⟩` Brauer-5 dallanma sayıları (`r ∈ {12, 16, 60, 80}`, tamamı `≥ 12`!). -/
+/-- `⟨W(F₄), iτ⟩` Brauer-5 ramification indices (`r ∈ {12, 16, 60, 80}`, all `≥ 12`!). -/
 def wf4Brauer5Branches : Fin 5 → ℕ :=
   ![80, 60, 16, 12, 12]
 
-/-- `⟨W(F₄), iτ⟩` hedef karakter `tr(V₄)` (`29` sınıf × `ℤ[ζ₂₄]`). -/
+/-- `⟨W(F₄), iτ⟩` target character `tr(V₄)` (`29` classes × `ℤ[ζ₂₄]`). -/
 def wf4Brauer5Target : Fin 29 → Fin 8 → ℤ := ![
   ![4, 0, 0, 0, 0, 0, 0, 0],
   ![2, 0, 0, 0, 0, 0, 0, 0],
@@ -1113,7 +1113,7 @@ def wf4Brauer5Target : Fin 29 → Fin 8 → ℤ := ![
   ![0, 1, 0, -1, 0, -1, 0, 0],
   ![0, -1, 0, 1, 0, 1, 0, 0]]
 
-/-- `⟨W(F₄), iτ⟩` 5-terimli indirgenmiş karakter tablosu (`5 × 29 × ℤ[ζ₂₄]`). -/
+/-- `⟨W(F₄), iτ⟩` 5-term reduced character table (`5 × 29 × ℤ[ζ₂₄]`). -/
 def wf4Brauer5Table : Fin 5 → Fin 29 → Fin 8 → ℤ := ![
   ![
     ![192, 0, 0, 0, 0, 0, 0, 0],
@@ -1272,34 +1272,34 @@ def wf4Brauer5Table : Fin 5 → Fin 29 → Fin 8 → ℤ := ![
   ]
 ]
 
-/-- `2 · u₀` ve `2 · u₁` (`g_out = I₄ - u₀ u₀ᴴ - u₁ u₁ᴴ` rank-2 dış evrikliğinin vektörleri). -/
+/-- `2 · u₀` and `2 · u₁` (vectors of the rank-2 outer involution `g_out = I₄ - u₀ u₀ᴴ - u₁ u₁ᴴ`). -/
 def wf4U0 : Fin 4 → ℤ × ℤ := ![(2, 0), (0, 0), (0, 1), (0, 1)]
 def wf4U1 : Fin 4 → ℤ × ℤ := ![(0, 0), (2, 0), (0, 1), (0, -1)]
 
-/-- `ℤ[√(-2)]⁴` içinde Hermit iç çarpımı `⟨u, v⟩ = ∑ u_i conj(v_i)`. -/
+/-- Hermitian inner product `⟨u, v⟩ = ∑ u_i conj(v_i)` in `ℤ[√(-2)]⁴`. -/
 def qDot4_2 (u v : Fin 4 → ℤ × ℤ) : ℤ × ℤ :=
   qSum Finset.univ (fun i : Fin 4 ↦ qMul 2 (u i) (qConj (v i)))
 
-/-- `4 · g_out = 4 I₄ - (2 u₀)(2 u₀)ᴴ - (2 u₁)(2 u₁)ᴴ` (doğrudan `u₀, u₁`'den!). -/
+/-- `4 · g_out = 4 I₄ - (2 u₀)(2 u₀)ᴴ - (2 u₁)(2 u₁)ᴴ` (directly from `u₀, u₁`!). -/
 def wf4GOut4 (i j : Fin 4) : ℤ × ℤ :=
   qSub (qSub (if i = j then (4, 0) else (0, 0)) (qMul 2 (wf4U0 i) (qConj (wf4U0 j))))
     (qMul 2 (wf4U1 i) (qConj (wf4U1 j)))
 
-/-- `W(F₄)`'ün 4 Bourbaki basit kökü (ikiye katlanmış: uzun `norm² = 8`, kısa `norm² = 4`). -/
+/-- The 4 Bourbaki simple roots of `W(F₄)` (doubled: long `norm² = 8`, short `norm² = 4`). -/
 def wf4SimpleRoots2 : Fin 4 → Fin 4 → ℤ × ℤ := ![
   ![(0, 0), (2, 0), (-2, 0), (0, 0)],
   ![(0, 0), (0, 0), (2, 0), (-2, 0)],
   ![(0, 0), (0, 0), (0, 0), (2, 0)],
   ![(1, 0), (-1, 0), (-1, 0), (-1, 0)]]
 
-/-- `g_out` konjügasyonu altında hedeflenen 4 `F₄` kökü (uzun ↔ kısa!). -/
+/-- The 4 target `F₄` roots under `g_out` conjugation (long ↔ short!). -/
 def wf4ConjRoots2 : Fin 4 → Fin 4 → ℤ × ℤ := ![
   ![(1, 0), (1, 0), (1, 0), (-1, 0)],
   ![(0, 0), (2, 0), (0, 0), (0, 0)],
   ![(2, 0), (-2, 0), (0, 0), (0, 0)],
   ![(2, 0), (0, 0), (0, 0), (2, 0)]]
 
-/-- `2 · s_r` yansıma matrisi (`F₄` kökleri `norm² = 4, 8, 16` için tam değerli). -/
+/-- `2 · s_r` reflection matrix (integral-valued for `F₄` roots with `norm² = 4, 8, 16`). -/
 def wf4Refl2 (r : Fin 4 → ℤ × ℤ) (i j : Fin 4) : ℤ × ℤ :=
   let n2 : ℤ := (qDot4_2 r r).1
   let prod : ℤ × ℤ := qMul 2 (r i) (qConj (r j))
@@ -1311,25 +1311,25 @@ def wf4Vecs7 (k : Fin 7) : Fin 4 → ℤ × ℤ :=
   else if h1 : k.val = 1 then wf4U1
   else wf4Betas2 ⟨k.val - 2, by omega⟩
 
-/-- Doğrudan `12 · R_f4(a, k, i)`. -/
+/-- Direct `12 · R_f4(a, k, i)`. -/
 def wf4R12 (a : Fin 3) (k : Fin 6) (i : Fin 4) : ℤ × ℤ :=
   if hk : k.val = 0 then
     qAdd (qMul 2 (wf4KRes6 a 0) (wf4U0 i)) (qMul 2 (wf4KRes6 a 1) (wf4U1 i))
   else
     qMul 2 (wf4KRes6 a ⟨k.val + 1, by omega⟩) (wf4Betas2 ⟨k.val - 1, by omega⟩ i)
 
-/-- Doğrudan `144 · P_{kl}(a, b)`. -/
+/-- Direct `144 · P_{kl}(a, b)`. -/
 def wf4Pkl144 (k l : Fin 6) (a b : Fin 3) : ℤ × ℤ :=
   qDot4_2 (wf4R12 a k) (wf4R12 b l)
 
-/-- Doğrudan `144 · M_sum(a, b)` (`⟨W(F₄), iτ⟩`). -/
+/-- Direct `144 · M_sum(a, b)` (`⟨W(F₄), iτ⟩`). -/
 def wf4MsumRaw (a b : Fin 3) : ℤ × ℤ :=
   qSum Finset.univ (fun k : Fin 6 ↦ wf4Pkl144 k k a b)
 
-/-- 6 açık nokta `pts₆ = [0, 1, -1, 2, 3, 5]`. -/
+/-- 6 explicit points `pts₆ = [0, 1, -1, 2, 3, 5]`. -/
 def pts6 : Fin 6 → ℤ := ![0, 1, -1, 2, 3, 5]
 
-/-- Doğrudan `8640 · J₉(r, c)` (`⟨W(F₄), iτ⟩`). -/
+/-- Direct `8640 · J₉(r, c)` (`⟨W(F₄), iτ⟩`). -/
 def wf4J9Raw (r c : Fin 9) : ℤ × ℤ :=
   let a : Fin 3 := ⟨r.val / 3, by omega⟩
   let b : Fin 3 := ⟨r.val % 3, by omega⟩
@@ -1341,7 +1341,7 @@ def wf4J9Raw (r c : Fin 9) : ℤ × ℤ :=
       if k = m then (0, 0)
       else qScale (60 / (pts6 m - pts6 k)) (qAdd (wf4Pkl144 k m a b) (wf4Pkl144 m k a b)))
 
-/-- `⟨W(F₄), iτ⟩` `H_par` köşegen girişleri `[-2/3, 1/2, 2, -3/2, -8/3, 1]`. -/
+/-- `⟨W(F₄), iτ⟩` `H_par` diagonal entries `[-2/3, 1/2, 2, -3/2, -8/3, 1]`. -/
 noncomputable def wf4HparDiagR : Fin 6 → ℝ :=
   ![-(2 / 3 : ℝ), (1 / 2 : ℝ), (2 : ℝ), -(3 / 2 : ℝ), -(8 / 3 : ℝ), (1 : ℝ)]
 
@@ -1353,15 +1353,15 @@ noncomputable def wf4ParabolicHC : Matrix (Fin 6) (Fin 6) ℂ :=
 noncomputable def wf4PMatC : Matrix (Fin 6) (Fin 6) ℂ :=
   Matrix.of fun i j ↦ (1 / 12 : ℂ) * qToC 2 (wf4PInt i j)
 
-/-- `⟨W(F₄), iτ⟩` `M_sum` (`ℂ` matrisi, doğrudan `wf4MsumRaw / 144`). -/
+/-- `⟨W(F₄), iτ⟩` `M_sum` (`ℂ` matrix, directly `wf4MsumRaw / 144`). -/
 noncomputable def wf4MsumC : Matrix (Fin 3) (Fin 3) ℂ :=
   Matrix.of fun a b ↦ (1 / 144 : ℂ) * qToC 2 (wf4MsumRaw a b)
 
-/-- `⟨W(F₄), iτ⟩` `9 × 9` Fay Jacobian matrisi (doğrudan `wf4J9Raw / 48`). -/
+/-- `⟨W(F₄), iτ⟩` `9 × 9` Fay Jacobian matrix (directly `wf4J9Raw / 48`). -/
 noncomputable def wf4J9RawC : Matrix (Fin 9) (Fin 9) ℂ :=
   Matrix.of fun r c ↦ (1 / 48 : ℂ) * qToC 2 (wf4J9Raw r c)
 
-/-- `⟨W(F₄), iτ⟩` `9 × 9` sağ-ters matrisi (`wf4J9Inv`). -/
+/-- `⟨W(F₄), iτ⟩` `9 × 9` right-inverse matrix (`wf4J9Inv`). -/
 noncomputable def wf4J9InvC : Matrix (Fin 9) (Fin 9) ℂ :=
   Matrix.of fun r c ↦ qToC 2 (wf4J9Inv r c)
 
@@ -1372,12 +1372,11 @@ def wf4Perm : Equiv.Perm (Fin 6) where
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-/-- **TEOREM 2A (`wf4_itau_outer_involution_and_split_parabolicH`)**:
-`K = ℚ(√(-2))` için `g_out = I₄ - u₀ u₀ᴴ - u₁ u₁ᴴ` rank-2 dış üniter evrikliktir
-(`g_out² = I₄`, `tr(g_out) = 0`), `W(F₄)`'ün 4 Bourbaki basit yansımasını uzun ↔ kısa
-değiştirerek normalize eder, `wf4KRes6` kesin çekirdek tabanıdır ve `6 × 6` parabolik Hermit
-formu `H_par` kesin `(3, 3)` imzalı, **`det(H_par) = -8/3`** (bölünmüş norm sınıfı `-1`!)
-olarak köşegenleşir! -/
+/-- **THEOREM 2A (`wf4_itau_outer_involution_and_split_parabolicH`)**:
+For `K = ℚ(√(-2))`, `g_out = I₄ - u₀ u₀ᴴ - u₁ u₁ᴴ` is a rank-2 outer unitary involution
+(`g_out² = I₄`, `tr(g_out) = 0`), normalizes the 4 Bourbaki simple reflections of `W(F₄)` by
+swapping long ↔ short, `wf4KRes6` is an exact kernel basis, and the `6 × 6` parabolic Hermitian
+form `H_par` diagonalizes with exact `(3, 3)` signature and **`det(H_par) = -8/3`** (split norm class `-1`!)! -/
 theorem wf4_itau_outer_involution_and_split_parabolicH :
     (qDot4_2 wf4U0 wf4U0 = (8, 0) ∧ qDot4_2 wf4U1 wf4U1 = (8, 0) ∧
       qDot4_2 wf4U0 wf4U1 = (0, 0)) ∧
@@ -1498,11 +1497,11 @@ theorem wf4_itau_outer_involution_and_split_parabolicH :
     rw [hdet, Fin.prod_univ_six]; norm_num [wf4HparDiagR]
   exact ⟨hu, hg2, htr, hnormF4, hker, hHerm, hcong, hpos3, hneg3, hdetVal, by norm_num⟩
 
-/-- **TEOREM 2B (`wf4_fayMsum_posDef_and_open_rank_nine`)**:
-`K = ℚ(√(-2))` için doğrudan `wf4U0, wf4U1, wf4Betas2, wf4KRes6` üzerinden hesaplanan `M_sum`
-kesin pozitif tanımlıdır (`Cholesky d = [10/3, 62/5, 116/31] > 0`) ve `9 × 9` Fay Jacobian'ı
-**`wf4J9RawC`** tam ranklıdır: **`Module.finrank ℂ (LinearMap.range wf4J9RawC.mulVecLin) = 9`**
-(**AÇIK BASKINLIK `9 / 9`**)! -/
+/-- **THEOREM 2B (`wf4_fayMsum_posDef_and_open_rank_nine`)**:
+For `K = ℚ(√(-2))`, `M_sum` computed directly from `wf4U0, wf4U1, wf4Betas2, wf4KRes6` is
+strictly positive definite (`Cholesky d = [10/3, 62/5, 116/31] > 0`) and the `9 × 9` Fay Jacobian
+**`wf4J9RawC`** has full rank: **`Module.finrank ℂ (LinearMap.range wf4J9RawC.mulVecLin) = 9`**
+(**OPEN DOMINANCE `9 / 9`**)! -/
 theorem wf4_fayMsum_posDef_and_open_rank_nine :
     wf4MsumCᴴ = wf4MsumC ∧
     (∀ v : Fin 3 → ℂ, v ≠ 0 → 0 < (star v ⬝ᵥ wf4MsumC *ᵥ v).re) ∧
@@ -1563,10 +1562,10 @@ theorem wf4_fayMsum_posDef_and_open_rank_nine :
     (by norm_num) hJmul
   exact ⟨hHerm, hpos, hJmul, hrank.1, hrank.2⟩
 
-/-- **TEOREM 2C (`wf4_brauer5_ramified_z24_exact_m1_certificate`)**:
-Siklotomik `ℤ[ζ₂₄]` (`Φ₂₄ = x⁸ - x⁴ + 1`) içinde `z24SqrtM2² = -2` ve `⟨W(F₄), iτ⟩` için
-**5-terimli tüm-`±1` %100 DALLI** (`r_j ∈ {12, 16, 60, 80}`, `ord ∈ {6, 8}`, sıfır étale!) `m = 1`
-Brauer özdeşliği **tüm `29 / 29` eşlenik sınıfında** sıfır kayan nokta ile kesin doğrulanır! -/
+/-- **THEOREM 2C (`wf4_brauer5_ramified_z24_exact_m1_certificate`)**:
+Inside cyclotomic `ℤ[ζ₂₄]` (`Φ₂₄ = x⁸ - x⁴ + 1`), `z24SqrtM2² = -2`, and for `⟨W(F₄), iτ⟩` the
+**5-term all-`±1` 100% RAMIFIED** (`r_j ∈ {12, 16, 60, 80}`, `ord ∈ {6, 8}`, zero étale!) `m = 1`
+Brauer identity is verified exactly across **all `29 / 29` conjugacy classes** with zero floating point! -/
 theorem wf4_brauer5_ramified_z24_exact_m1_certificate :
     z24Mul z24SqrtM2 z24SqrtM2 = ![-2, 0, 0, 0, 0, 0, 0, 0] ∧
     (∀ c : Fin 29, ∀ d : Fin 8,
@@ -1579,11 +1578,11 @@ theorem wf4_brauer5_ramified_z24_exact_m1_certificate :
 end QSqrtNeg2WF4Twist
 
 
--- === BÖLÜM 3: `K = ℚ(√(-7))` — `G₂₄` Açık Baskınlık (`9/9`) & 1-Terimli Étale `C₁₄` (`ℤ[ζ₁₄]`) ===
+-- === SECTION 3: `K = ℚ(√(-7))` — `G₂₄` Open Dominance (`9/9`) & 1-Term Étale `C₁₄` (`ℤ[ζ₁₄]`) ===
 
 section QSqrtNeg7G24
 
-/-- `G₂₄` 6 açık yansıma kökü (`4 · β_k ∈ ℤ[√(-7)]³`). -/
+/-- `G₂₄` 6 explicit reflection roots (`4 · β_k ∈ ℤ[√(-7)]³`). -/
 def g24Betas4 : Fin 6 → Fin 3 → ℤ × ℤ := ![
   ![(4, 0), (-4, 0), (0, 0)],
   ![(4, 0), (1, 1), (1, 1)],
@@ -1592,13 +1591,13 @@ def g24Betas4 : Fin 6 → Fin 3 → ℤ × ℤ := ![
   ![(2, 0), (-1, 1), (-2, 0)],
   ![(2, 0), (2, 0), (-1, 1)]]
 
-/-- `16 · K_res` (`3 × 6`, `G₂₄` artık çekirdek tabanı). -/
+/-- `16 · K_res` (`3 × 6`, `G₂₄` residual kernel basis). -/
 def g24KRes16 : Fin 3 → Fin 6 → ℤ × ℤ := ![
   ![(-10, -2), (-12, 4), (22, -2), (16, 0), (0, 0), (0, 0)],
   ![(-1, 3), (-2, -2), (-5, -1), (0, 0), (16, 0), (0, 0)],
   ![(6, -2), (-8, 0), (-6, 2), (0, 0), (0, 0), (16, 0)]]
 
-/-- `220 · U` üst-üçgensel Cholesky çarpanı (`G₂₄` `M_sum`). -/
+/-- `220 · U` upper-triangular Cholesky factor (`G₂₄` `M_sum`). -/
 def g24MsumCholU : Fin 3 → Fin 3 → ℤ × ℤ := ![
   ![(220, 0), (-25, 5), (-15, -15)],
   ![(0, 0), (220, 0), (-11, 33)],
@@ -1616,7 +1615,7 @@ def g24J9Tab : Fin 9 → Fin 9 → ℤ × ℤ := ![
   ![(-36, -12), (12, -12), (12, -12), (0, 0), (0, 0), (0, 0), (0, 0), (-23, 21), (7, -7)],
   ![(48, 0), (48, 0), (48, 0), (0, 0), (0, 0), (96, 0), (0, 0), (0, 0), (-40, 0)]]
 
-/-- `252 · J₉⁻¹` sağ-ters tablosu (`J₉Tab * J₉Inv = 24192 · I₉`). -/
+/-- `252 · J₉⁻¹` right-inverse table (`J₉Tab * J₉Inv = 24192 · I₉`). -/
 def g24J9Inv : Fin 9 → Fin 9 → ℤ × ℤ := ![
   ![(0, 0), (42, -10), (7, 21), (42, 10), (0, 0), (-196, -12), (7, -21), (-196, 12), (0, 0)],
   ![(0, 0), (-210, -190), (448, -42), (-210, 190), (0, 0), (686, -66), (448, 42), (686, 66),
@@ -1645,7 +1644,7 @@ def g24HparInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(21, 1), (-14, 2), (-7, 5), (0, -4), (-14, 0), (14, -6)],
   ![(-14, -6), (0, 8), (14, 6), (-28, 4), (14, 6), (0, 0)]]
 
-/-- `56 · P` (`G₂₄` köşegenleştirme geçiş matrisi, `det(P) = +1`). -/
+/-- `56 · P` (`G₂₄` diagonalization transition matrix, `det(P) = +1`). -/
 def g24PInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(0, 0), (0, 0), (0, 0), (56, 0), (0, 0), (0, 0)],
   ![(0, 0), (56, 0), (0, 0), (-28, 12), (0, 0), (0, 0)],
@@ -1654,7 +1653,7 @@ def g24PInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(84, 28), (-14, 14), (0, 0), (-28, 0), (56, 0), (28, -28)],
   ![(28, 4), (28, 4), (56, 0), (14, -6), (-28, 12), (28, 20)]]
 
-/-- `56 · L` (`G₂₄` `P` alt-üçgensel PLU çarpanı). -/
+/-- `56 · L` (`G₂₄` `P` lower-triangular PLU factor). -/
 def g24LInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(56, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
   ![(0, 0), (56, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
@@ -1663,7 +1662,7 @@ def g24LInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(84, 28), (-42, -6), (0, 0), (-16, 4), (56, 0), (0, 0)],
   ![(0, 0), (35, 21), (0, 0), (28, -4), (0, 0), (56, 0)]]
 
-/-- `196 · U` (`G₂₄` `P` üst-üçgensel PLU çarpanı). -/
+/-- `196 · U` (`G₂₄` `P` upper-triangular PLU factor). -/
 def g24UInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(196, 0), (98, 14), (0, 0), (-49, 21), (0, 0), (0, -56)],
   ![(0, 0), (196, 0), (0, 0), (-98, 42), (0, 0), (0, 0)],
@@ -1672,7 +1671,7 @@ def g24UInt : Fin 6 → Fin 6 → ℤ × ℤ := ![
   ![(0, 0), (0, 0), (0, 0), (0, 0), (196, 0), (-98, -14)],
   ![(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (196, 0)]]
 
-/-- `G₂₄` 1-terimli étale `Ind_{C₁₄}^{G₂₄}(ψ₁₄)` (`12` sınıf × `ℤ[ζ₁₄]`). -/
+/-- `G₂₄` 1-term étale `Ind_{C₁₄}^{G₂₄}(ψ₁₄)` (`12` classes × `ℤ[ζ₁₄]`). -/
 def g24IndC14Table : Fin 12 → Fin 6 → ℤ := ![
   ![24, 0, 0, 0, 0, 0],
   ![-24, 0, 0, 0, 0, 0],
@@ -1687,7 +1686,7 @@ def g24IndC14Table : Fin 12 → Fin 6 → ℤ := ![
   ![1, -1, 1, 0, 1, 0],
   ![0, 1, -1, 0, -1, 0]]
 
-/-- `G₂₄` standart 3B karakter `tr(V₃)` (`12` sınıf × `ℤ[ζ₁₄]`). -/
+/-- `G₂₄` standard 3D character `tr(V₃)` (`12` classes × `ℤ[ζ₁₄]`). -/
 def g24V3Table : Fin 12 → Fin 6 → ℤ := ![
   ![3, 0, 0, 0, 0, 0],
   ![-3, 0, 0, 0, 0, 0],
@@ -1702,32 +1701,32 @@ def g24V3Table : Fin 12 → Fin 6 → ℤ := ![
   ![1, -1, 1, 0, 1, 0],
   ![0, 1, -1, 0, -1, 0]]
 
-/-- `G₂₄` gerçel tip-I bileşen `χ(6⁻ ⊕ 7⁻ ⊕ 8⁻)` (`12` sınıf). -/
+/-- `G₂₄` real type-I component `χ(6⁻ ⊕ 7⁻ ⊕ 8⁻)` (`12` classes). -/
 def g24RealTable : Fin 12 → ℤ :=
   ![21, -21, -1, 1, 0, -1, 1, 0, 0, 0, 0, 0]
 
-/-- `G₂₄` 12 eşlenik sınıfı büyüklükleri (`∑ = 336`). -/
+/-- `G₂₄` sizes of the 12 conjugacy classes (`∑ = 336`). -/
 def g24ClassSizes : Fin 12 → ℕ :=
   ![1, 1, 21, 21, 56, 42, 42, 56, 24, 24, 24, 24]
 
-/-- `ℤ[√(-7)]³` içinde Hermit iç çarpımı `⟨u, v⟩ = ∑ u_i conj(v_i)`. -/
+/-- Hermitian inner product `⟨u, v⟩ = ∑ u_i conj(v_i)` in `ℤ[√(-7)]³`. -/
 def qDot3_7 (u v : Fin 3 → ℤ × ℤ) : ℤ × ℤ :=
   qSum Finset.univ (fun i : Fin 3 ↦ qMul 7 (u i) (qConj (v i)))
 
-/-- `G₂₄` kökü `r = 4 β` için `n2 · s_r = n2 · I₃ - 2 r rᴴ`. -/
+/-- `n2 · s_r = n2 · I₃ - 2 r rᴴ` for the `G₂₄` root `r = 4 β`. -/
 def g24ReflScaled (r : Fin 3 → ℤ × ℤ) (i j : Fin 3) : ℤ × ℤ :=
   let n2 : ℤ := (qDot3_7 r r).1
   qSub (if i = j then (n2, 0) else (0, 0)) (qScale 2 (qMul 7 (r i) (qConj (r j))))
 
-/-- Doğrudan `4096 · P_{kl}(a, b)` (`G₂₄`). -/
+/-- Direct `4096 · P_{kl}(a, b)` (`G₂₄`). -/
 def g24Pkl4096 (k l : Fin 6) (a b : Fin 3) : ℤ × ℤ :=
   qMul 7 (qMul 7 (g24KRes16 a k) (qConj (g24KRes16 b l))) (qDot3_7 (g24Betas4 k) (g24Betas4 l))
 
-/-- Doğrudan `4096 · M_sum(a, b)` (`G₂₄`). -/
+/-- Direct `4096 · M_sum(a, b)` (`G₂₄`). -/
 def g24MsumRaw (a b : Fin 3) : ℤ × ℤ :=
   qSum Finset.univ (fun k : Fin 6 ↦ g24Pkl4096 k k a b)
 
-/-- Doğrudan `245760 · J₉(r, c)` (`G₂₄`). -/
+/-- Direct `245760 · J₉(r, c)` (`G₂₄`). -/
 def g24J9Raw (r c : Fin 9) : ℤ × ℤ :=
   let a : Fin 3 := ⟨r.val / 3, by omega⟩
   let b : Fin 3 := ⟨r.val % 3, by omega⟩
@@ -1739,7 +1738,7 @@ def g24J9Raw (r c : Fin 9) : ℤ × ℤ :=
       if k = m then (0, 0)
       else qScale (60 / (pts6 m - pts6 k)) (qAdd (g24Pkl4096 k m a b) (g24Pkl4096 m k a b)))
 
-/-- `G₂₄` `H_par` köşegen girişleri `[7/2, -2, 7/4, -1, 7/2, -2]`. -/
+/-- `G₂₄` `H_par` diagonal entries `[7/2, -2, 7/4, -1, 7/2, -2]`. -/
 noncomputable def g24HparDiagR : Fin 6 → ℝ :=
   ![(7 / 2 : ℝ), -(2 : ℝ), (7 / 4 : ℝ), -(1 : ℝ), (7 / 2 : ℝ), -(2 : ℝ)]
 
@@ -1751,15 +1750,15 @@ noncomputable def g24ParabolicHC : Matrix (Fin 6) (Fin 6) ℂ :=
 noncomputable def g24PMatC : Matrix (Fin 6) (Fin 6) ℂ :=
   Matrix.of fun i j ↦ (1 / 56 : ℂ) * qToC 7 (g24PInt i j)
 
-/-- `G₂₄` `M_sum` (`ℂ` matrisi, doğrudan `g24MsumRaw / 4096`). -/
+/-- `G₂₄` `M_sum` (`ℂ` matrix, directly `g24MsumRaw / 4096`). -/
 noncomputable def g24MsumC : Matrix (Fin 3) (Fin 3) ℂ :=
   Matrix.of fun a b ↦ (1 / 4096 : ℂ) * qToC 7 (g24MsumRaw a b)
 
-/-- `G₂₄` `9 × 9` Fay Jacobian matrisi (doğrudan `g24J9Raw / 2560`). -/
+/-- `G₂₄` `9 × 9` Fay Jacobian matrix (directly `g24J9Raw / 2560`). -/
 noncomputable def g24J9RawC : Matrix (Fin 9) (Fin 9) ℂ :=
   Matrix.of fun r c ↦ (1 / 2560 : ℂ) * qToC 7 (g24J9Raw r c)
 
-/-- `G₂₄` `9 × 9` sağ-ters matrisi (`g24J9Inv`). -/
+/-- `G₂₄` `9 × 9` right-inverse matrix (`g24J9Inv`). -/
 noncomputable def g24J9InvC : Matrix (Fin 9) (Fin 9) ℂ :=
   Matrix.of fun r c ↦ qToC 7 (g24J9Inv r c)
 
@@ -1770,11 +1769,10 @@ def g24Perm : Equiv.Perm (Fin 6) where
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-/-- **TEOREM 3A (`g24_reflections_and_split_parabolicH`)**:
-`K = ℚ(√(-7))` için `G₂₄` (`d_V = 3, N = 12`) 6 yansımasının tamamı üniter evrikliktir
-(`(n₂ s_k)² = n₂² I₃`), `g24KRes16` kesin çekirdek tabanıdır ve `6 × 6` parabolik Hermit formu
-`H_par` kesin `(3, 3)` imzalı, **`det(H_par) = -343/4`** (bölünmüş norm sınıfı `-1`!) olarak
-köşegenleşir! -/
+/-- **THEOREM 3A (`g24_reflections_and_split_parabolicH`)**:
+For `K = ℚ(√(-7))`, all 6 reflections of `G₂₄` (`d_V = 3, N = 12`) are unitary involutions
+(`(n₂ s_k)² = n₂² I₃`), `g24KRes16` is an exact kernel basis, and the `6 × 6` parabolic Hermitian form
+`H_par` diagonalizes with exact `(3, 3)` signature and **`det(H_par) = -343/4`** (split norm class `-1`!)! -/
 theorem g24_reflections_and_split_parabolicH :
     (∀ k : Fin 6, ∀ i j : Fin 3,
       let n2 := (qDot3_7 (g24Betas4 k) (g24Betas4 k)).1
@@ -1876,11 +1874,11 @@ theorem g24_reflections_and_split_parabolicH :
     rw [hdet, Fin.prod_univ_six]; norm_num [g24HparDiagR]
   exact ⟨hrefl, hker, hHerm, hcong, hpos3, hneg3, hdetVal, by norm_num⟩
 
-/-- **TEOREM 3B (`g24_fayMsum_posDef_and_open_rank_nine`)**:
-`K = ℚ(√(-7))` için doğrudan `g24Betas4, g24KRes16` üzerinden hesaplanan `M_sum` kesin pozitif
-tanımlıdır (`Cholesky d = [11, 20/11, 9/5] > 0`) ve `9 × 9` Fay Jacobian'ı **`g24J9RawC`** tam
-ranklıdır: **`Module.finrank ℂ (LinearMap.range g24J9RawC.mulVecLin) = 9`**
-(**AÇIK BASKINLIK `9 / 9`**)! -/
+/-- **THEOREM 3B (`g24_fayMsum_posDef_and_open_rank_nine`)**:
+For `K = ℚ(√(-7))`, `M_sum` computed directly from `g24Betas4, g24KRes16` is strictly positive
+definite (`Cholesky d = [11, 20/11, 9/5] > 0`) and the `9 × 9` Fay Jacobian **`g24J9RawC`** has full
+rank: **`Module.finrank ℂ (LinearMap.range g24J9RawC.mulVecLin) = 9`**
+(**OPEN DOMINANCE `9 / 9`**)! -/
 theorem g24_fayMsum_posDef_and_open_rank_nine :
     g24MsumCᴴ = g24MsumC ∧
     (∀ v : Fin 3 → ℂ, v ≠ 0 → 0 < (star v ⬝ᵥ g24MsumC *ᵥ v).re) ∧
@@ -1941,12 +1939,12 @@ theorem g24_fayMsum_posDef_and_open_rank_nine :
     (by norm_num) hJmul
   exact ⟨hHerm, hpos, hJmul, hrank.1, hrank.2⟩
 
-/-- **TEOREM 3C (`g24_etale_c14_z14_exact_m1_identity`)**:
-Siklotomik `ℤ[ζ₁₄]` (`Φ₁₄ = x⁶ - x⁵ + x⁴ - x³ + x² - x + 1`) içinde `z14SqrtM7² = -7`,
-`G₂₄ = PSL₂(7) × C₂` (`∑ classSizes = 336`) için **1-terimli étale `C₁₄`** özdeşliği
-`Ind_{C₁₄}^{G₂₄}(ψ₁₄) = V₃ ⊕ (6⁻ ⊕ 7⁻ ⊕ 8⁻)` **tüm `12 / 12` eşlenik sınıfında** sıfır kayan
-nokta ile kesin doğrulanır ve `PSL₂(7)`'de `7`-bölünen tüm altgrupların mertebesi (`∣ 21`) tektir
-(dallı-yalnız engel)! -/
+/-- **THEOREM 3C (`g24_etale_c14_z14_exact_m1_identity`)**:
+Inside cyclotomic `ℤ[ζ₁₄]` (`Φ₁₄ = x⁶ - x⁵ + x⁴ - x³ + x² - x + 1`), `z14SqrtM7² = -7`,
+for `G₂₄ = PSL₂(7) × C₂` (`∑ classSizes = 336`), the **1-term étale `C₁₄`** identity
+`Ind_{C₁₄}^{G₂₄}(ψ₁₄) = V₃ ⊕ (6⁻ ⊕ 7⁻ ⊕ 8⁻)` is verified exactly across **all `12 / 12` conjugacy classes**
+with zero floating point, and all subgroups of `PSL₂(7)` divisible by `7` have odd order (`∣ 21`)
+(ramified-only obstruction)! -/
 theorem g24_etale_c14_z14_exact_m1_identity :
     z14Mul z14SqrtM7 z14SqrtM7 = ![-7, 0, 0, 0, 0, 0] ∧
     (∑ c : Fin 12, g24ClassSizes c) = 336 ∧
@@ -1962,17 +1960,17 @@ theorem g24_etale_c14_z14_exact_m1_identity :
 
 end QSqrtNeg7G24
 
--- === BÖLÜM 4: Étale `s = 0` Lemması, Genel `ℚ(√(-D))` Üretim, Evrensel Tavan & Clay 4-Katlı ===
+-- === SECTION 4: Étale `s = 0` Lemma, General `ℚ(√(-D))` Generation, Universal Ceiling & Clay 4-Fold ===
 
 section EtaleSchoenThresholdsAndClayFourfoldBridge
 
-/-- **TEOREM 4A — ÉTALE `s = 0` SCHOEN ÇEVRİM-ÇARPIM LEMMASI (`etale_cycle_stabilizer_prod_zero`)**:
-Herhangi bir abelyen grup `A`, herhangi bir `m : ℕ`, herhangi bir permütasyon `π₀ ∈ S_m` ve
-herhangi bir yaprak-etiket vektörü `r : Fin m → A` için:
-`(τ, π₀) ∈ A^m ⋊ S_m` elemanı `C_ψ^m` üzerinde bir noktayı sabitliyorsa (`τ i + r (π₀⁻¹ i) = r i`),
-o zaman **`∑ i : Fin m, τ i = 0`** (yani `(τ, π₀) ∈ G₀ ⋊ S_m`, dolayısıyla
-`Y = C_ψ^m / (G₀ ⋊ S_m) → Sym^m(B)` bölümü **HER NOKTADA DALLANMASIZ / ÉTALE**dir!).
-Her çift üs `2 k ≥ 4` için `(2 : ZMod (2 k)) ≠ 0` (`G₀`-ortalaması karışık terimleri siler). -/
+/-- **THEOREM 4A — ÉTALE `s = 0` SCHOEN CYCLE-PRODUCT LEMMA (`etale_cycle_stabilizer_prod_zero`)**:
+For any abelian group `A`, any `m : ℕ`, any permutation `π₀ ∈ S_m`, and
+any leaf-label vector `r : Fin m → A`:
+if `(τ, π₀) ∈ A^m ⋊ S_m` fixes a point on `C_ψ^m` (`τ i + r (π₀⁻¹ i) = r i`),
+then **`∑ i : Fin m, τ i = 0`** (i.e., `(τ, π₀) ∈ G₀ ⋊ S_m`, so the quotient
+`Y = C_ψ^m / (G₀ ⋊ S_m) → Sym^m(B)` is **UNRAMIFIED / ÉTALE EVERYWHERE**!).
+For every even exponent `2 k ≥ 4`, `(2 : ZMod (2 k)) ≠ 0` (`G₀`-averaging kills mixed terms). -/
 theorem etale_cycle_stabilizer_prod_zero :
     (∀ {A : Type u} [AddCommGroup A] {m : ℕ} (π₀ : Equiv.Perm (Fin m)) (r τ : Fin m → A),
       (∀ i : Fin m, τ i + r (π₀⁻¹ i) = r i) → ∑ i : Fin m, τ i = 0) ∧
@@ -1991,12 +1989,12 @@ theorem etale_cycle_stabilizer_prod_zero :
     have hle : 2 * k ≤ 2 := Nat.le_of_dvd (by norm_num) hdvd
     omega
 
-/-- **TEOREM 4B (`twoDim_QQuad_weilSpace_le_alg_and_four_fields_endPows`)**:
-1. **Genel `K = ℚ(√(-D))` 2-Boyutlu Weil Üretim Teoremi**: Her `D > 0`, 2-boyutlu `ℚ`-uzayı `W`,
-   `J² = (-D) • id`, sıfırsız `γ ∈ Alg` ve `b ≠ 0` için `(a • id + b • J) γ ∈ Alg ⇒ Alg = ⊤`!
-2. **Üç Yeni Cisim İçin Açık Endomorfizma-Üssü Tanıkları**:
-   - `ℚ(√(-3))`: `(3 + ω)⁴ = 39 + 55 ω` & `(3 + ω)⁶ = 37 + 360 ω` (ayrıca tuzak köşeler:
-     `(1 + 2 ω)⁴ = 9` ve `(2 + ω)⁶ = -27` salt rasyonel!),
+/-- **THEOREM 4B (`twoDim_QQuad_weilSpace_le_alg_and_four_fields_endPows`)**:
+1. **General `K = ℚ(√(-D))` 2-Dimensional Weil Generation Theorem**: For any `D > 0`, 2-dimensional `ℚ`-space `W`,
+   `J² = (-D) • id`, nonzero `γ ∈ Alg`, and `b ≠ 0`, `(a • id + b • J) γ ∈ Alg ⇒ Alg = ⊤`!
+2. **Explicit Endomorphism-Power Witnesses for Three New Fields**:
+   - `ℚ(√(-3))`: `(3 + ω)⁴ = 39 + 55 ω` & `(3 + ω)⁶ = 37 + 360 ω` (also trap vertices:
+     `(1 + 2 ω)⁴ = 9` and `(2 + ω)⁶ = -27` are purely rational!),
    - `ℚ(√(-2))`: `(1 + √(-2))⁴ = -7 - 4 √(-2)` & `(1 + √(-2))⁶ = 23 - 10 √(-2)`,
    - `ℚ(√(-7))`: `((1 + √(-7))/2)⁴ = (1 - 3 √(-7))/2` &
      `((1 + √(-7))/2)⁶ = (9 + 5 √(-7))/2`! -/
@@ -2089,16 +2087,16 @@ theorem twoDim_QQuad_weilSpace_le_alg_and_four_fields_endPows :
     · linear_combination
         ((sqNegC 7 ^ 4 + 6 * sqNegC 7 ^ 3 + 8 * sqNegC 7 ^ 2 - 22 * sqNegC 7 - 41) / 64) * h7
 
-/-- **TEOREM 4C — EVRENSEL `G`-ÖRTÜ TAVAN EŞİKLERİ**
+/-- **THEOREM 4C — UNIVERSAL `G`-COVER CEILING THRESHOLDS**
 (`universal_gCover_ceiling_dimension_thresholds`):
-`m ∈ {3, 4, 5}` için `𝒟_{m, m}(K)` Shimura modüli boyutları (`m²`), eşboyut-1 hedefi (`m² - 1`),
-`G`-örtü üst sınırları (`G₃₄`, `W(E₈)·μ₄`, `G₃₃`, `⟨W(F₄), iτ⟩`, `G₂₄`, primitif-olmayan `G₁₂ ≀ S₂`,
-`PSL₂(11)`, `2.A₇`) arasındaki kesin aritmetik eşikler:
-1. `m = 5` (10-katlı, hedef `≥ 21`): global maks `19 < 21` (**HİÇBİR cisim `m = 5`'e erişemez**),
-2. `m = 4` (8-katlı, hedef `≥ 15`): yalnızca `ℚ(√(-3))` (`17 ≥ 16`) & `ℚ(i)` (`15 = 15`);
-   `ℚ(√(-2)), ℚ(√(-7))` tavanı `11 < 15`,
-3. `m = 3` (6-katlı, hedef `≥ 8` / açık `9`): yalnızca 4 cisim (`{1, 2, 3, 7}`); `G₁₂ ≀ S₂`
-   çöküşü `7 < 9`, diğer tüm `D ∉ {1, 2, 3, 7}` için tavan `≤ 6 < 8`! -/
+Exact arithmetic thresholds for `m ∈ {3, 4, 5}` between `𝒟_{m, m}(K)` Shimura moduli dimensions (`m²`), codimension-1 target (`m² - 1`),
+and `G`-cover upper bounds (`G₃₄`, `W(E₈)·μ₄`, `G₃₃`, `⟨W(F₄), iτ⟩`, `G₂₄`, imprimitive `G₁₂ ≀ S₂`,
+`PSL₂(11)`, `2.A₇`):
+1. `m = 5` (10-fold, target `≥ 21`): global max `19 < 21` (**NO field reaches `m = 5`**),
+2. `m = 4` (8-fold, target `≥ 15`): only `ℚ(√(-3))` (`17 ≥ 16`) & `ℚ(i)` (`15 = 15`);
+   `ℚ(√(-2)), ℚ(√(-7))` ceiling `11 < 15`,
+3. `m = 3` (6-fold, target `≥ 8` / open `9`): only 4 fields (`{1, 2, 3, 7}`); `G₁₂ ≀ S₂`
+   collapse `7 < 9`, for all other `D ∉ {1, 2, 3, 7}` ceiling `≤ 6 < 8`! -/
 theorem universal_gCover_ceiling_dimension_thresholds :
     (3 ^ 2 = 9 ∧ 4 ^ 2 = 16 ∧ 5 ^ 2 = 25) ∧
     (19 < 5 ^ 2 - 4 ∧ 19 < 5 ^ 2) ∧
@@ -2106,16 +2104,16 @@ theorem universal_gCover_ceiling_dimension_thresholds :
     (9 = 3 ^ 2 ∧ 7 < 3 ^ 2 ∧ 6 < 3 ^ 2 - 1 ∧ 5 < 3 ^ 2 - 1 ∧ 4 < 3 ^ 2 - 1) := by
   omega
 
-/-- **TEOREM 4D — RESMİ SIFIR-SERBEST-ALANLI CLAY `A₆ ⟶ A₄ × A₂ ⟶ A₄` 4-KATLI TELAFİ KÖPRÜSÜ
+/-- **THEOREM 4D — FORMAL ZERO-FREE-SLOT CLAY `A₆ ⟶ A₄ × A₂ ⟶ A₄` 4-FOLD COMPENSATION BRIDGE
 (`weilFourfold_clay_algebraicity_of_sixfold_compensation`)**:
-Her pürüzsüz projektif 4-katlı `A₄`, yüzey `A₂` ve bölünmüş 6-katlı `A₆` ile herhangi bir
-`f : A₆ ⟶ A₄ × A₂` izogenisi için:
-- `w₆ ∈ canonicalAlgebraicClasses 6 toSpecA₆ 3` (`A₆` üzerindeki cebirsel 3-döngü!),
-- `η ∈ Hdg¹(A₂)` (`clay_lefschetz_one_one_unconditional 2` ile **KOŞULSUZ CEBİRSEL**!),
+For every smooth projective 4-fold `A₄`, surface `A₂`, and split 6-fold `A₆` with any
+isogeny `f : A₆ ⟶ A₄ × A₂`, given:
+- `w₆ ∈ canonicalAlgebraicClasses 6 toSpecA₆ 3` (algebraic 3-cycle on `A₆`!),
+- `η ∈ Hdg¹(A₂)` (**UNCONDITIONALLY ALGEBRAIC** by `clay_lefschetz_one_one_unconditional 2`!),
 - `Tr_{A₂}(δ ⌣ η) ≠ 0`,
-- `z = pr₁^* α ⌣ pr₂^* (δ ⌣ η) ∈ canonicalAlgebraicClasses (4 + 2) _ 4` kesişimi verilsin.
-O zaman `η`, `pr₂^* η`, `f_* w₆` cebirseldir ve **`α ∈ canonicalAlgebraicClasses 4 toSpecA₄ 2`**!
-(`K = ℚ(√(-2))` ve `K = ℚ(√(-7))` üzerindeki **TÜM** diskriminantlı Weil 4-katlılarını kapatır!) -/
+- intersection `z = pr₁^* α ⌣ pr₂^* (δ ⌣ η) ∈ canonicalAlgebraicClasses (4 + 2) _ 4`.
+Then `η`, `pr₂^* η`, `f_* w₆` are algebraic and **`α ∈ canonicalAlgebraicClasses 4 toSpecA₄ 2`**!
+(Closes **ALL** discriminant Weil 4-folds over `K = ℚ(√(-2))` and `K = ℚ(√(-7))`!) -/
 theorem weilFourfold_clay_algebraicity_of_sixfold_compensation
     {A₄ A₂ A₆ : Scheme.{u}}
     (toSpecA₄ : A₄ ⟶ SpecComplex.{u}) (toSpecA₂ : A₂ ⟶ SpecComplex.{u})
@@ -2190,17 +2188,16 @@ theorem weilFourfold_clay_algebraicity_of_sixfold_compensation
     exact Submodule.smul_mem _ c⁻¹ hcαAlg
   exact ⟨hηAlg, hpbηAlg, hfAlg, hαAlg⟩
 
-/-- **FAZ 64 ANA SENTEZ TEOREMİ (`weilFourAndSixfold_phase64_universal_fields_master_synthesis`)**:
-Dört evrensel imajiner kuadratik cismin (`ℚ(√(-3)), ℚ(√(-2)), ℚ(√(-7))` + Faz 63 `ℚ(i)`)
-demetsiz tüm çekirdek kanıtlarını tek çatıda birleştirir:
-1. `ℚ(√(-3))` (`G₃₄`): `det(H_par) = 1`, `M_sum > 0`, **AÇIK `16/16`**, 25-terimli tüm-`±1` `m = 1`,
-   `G₃₃` 5-terimli `m = 1` & mod-4 engeli, `(3+ω)⁴, (3+ω)⁶`,
-2. `ℚ(√(-2))` (`⟨W(F₄), iτ⟩`): `det(H_par) = -8/3`, `M_sum > 0`, **AÇIK `9/9`**, 5-terimli %100
-   dallı `ℤ[ζ₂₄]` (`29/29` sınıf), `(1+√(-2))⁴, (1+√(-2))⁶`,
-3. `ℚ(√(-7))` (`G₂₄`): `det(H_par) = -343/4`, `M_sum > 0`, **AÇIK `9/9`**, 1-terimli étale `C₁₄`
-   `ℤ[ζ₁₄]` (`12/12` sınıf), `((1+√(-7))/2)⁴, ((1+√(-7))/2)⁶`,
-4. Étale `s = 0` çevrim-çarpım lemması (`∑ τ_i = 0`), evrensel `G`-örtü tavan eşikleri (`19 < 21`,
-   `6 < 8`) ve Faz 63 `ℚ(i)` (`det = 1`, `rank = 15`) sentezi! -/
+/-- **PHASE 64 MASTER SYNTHESIS THEOREM (`weilFourAndSixfold_phase64_universal_fields_master_synthesis`)**:
+Unifies all sheaf-free core proofs for the four universal imaginary quadratic fields (`ℚ(√(-3)), ℚ(√(-2)), ℚ(√(-7))` + Phase 63 `ℚ(i)`) under a single roof:
+1. `ℚ(√(-3))` (`G₃₄`): `det(H_par) = 1`, `M_sum > 0`, **OPEN `16/16`**, 25-term all-`±1` `m = 1`,
+   `G₃₃` 5-term `m = 1` & mod-4 obstruction, `(3+ω)⁴, (3+ω)⁶`,
+2. `ℚ(√(-2))` (`⟨W(F₄), iτ⟩`): `det(H_par) = -8/3`, `M_sum > 0`, **OPEN `9/9`**, 5-term 100%
+   ramified `ℤ[ζ₂₄]` (`29/29` classes), `(1+√(-2))⁴, (1+√(-2))⁶`,
+3. `ℚ(√(-7))` (`G₂₄`): `det(H_par) = -343/4`, `M_sum > 0`, **OPEN `9/9`**, 1-term étale `C₁₄`
+   `ℤ[ζ₁₄]` (`12/12` classes), `((1+√(-7))/2)⁴, ((1+√(-7))/2)⁶`,
+4. Étale `s = 0` cycle-product lemma (`∑ τ_i = 0`), universal `G`-cover ceiling thresholds (`19 < 21`,
+   `6 < 8`), and Phase 63 `ℚ(i)` (`det = 1`, `rank = 15`) synthesis! -/
 theorem weilFourAndSixfold_phase64_universal_fields_master_synthesis :
     g34ParabolicHC.det = 1 ∧
     Module.finrank ℂ (LinearMap.range g34J16RawC.mulVecLin) = 16 ∧

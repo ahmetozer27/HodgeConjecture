@@ -76,7 +76,7 @@ open scoped BigOperators Polynomial
 
 universe u
 
--- === BÖLÜM 1: Dereceli Çift Rasyonel Kohomoloji, Toplam Hodge ve Cebirsel Altuzaylar ===
+-- === SECTION 1: Graded Even Rational Cohomology, Total Hodge and Algebraic Subspaces ===
 
 section GradedEvenCohomology
 
@@ -239,7 +239,7 @@ lemma cohomAdamsOp_apply {X : Scheme.{u}} {d : ℕ} {toSpecC : X ⟶ SpecComplex
 
 end GradedEvenCohomology
 
--- === BÖLÜM 2: Vandermonde Sıfırdan Farklılık ve Adams Özdeğer İzdüşüm Teoremi ===
+-- === SECTION 2: Vandermonde Nonvanishing and Adams Eigenvalue Projection Theorem ===
 
 section AdamsEigenvalueProjection
 
@@ -529,7 +529,7 @@ theorem adamsEigenvalueProjector_cohomAdamsOp {X : Scheme.{u}} (d : ℕ)
 
 end AdamsEigenvalueProjection
 
--- === BÖLÜM 3: Grothendieck K₀^alg ve Rasyonel Chern Karakteri Denkliği ===
+-- === SECTION 3: Grothendieck K₀^alg and Rational Chern Character Equivalence ===
 
 section GrothendieckChernCharacter
 
@@ -986,7 +986,7 @@ theorem satisfiesClayHodgeConjectureAt_iff_adamsTwoEigenspace_surjective
 
 end GrothendieckChernCharacter
 
--- === BÖLÜM 4: Topolojik K₀^top → Cebirsel K₀^alg Kaldırma Denkliği ve Engeller ===
+-- === SECTION 4: Topological K₀^top → Algebraic K₀^alg Lifting Equivalence and Obstructions ===
 
 section TopologicalKTheoryLifting
 
@@ -1321,7 +1321,7 @@ theorem satisfiesClayHodgeConjecture_iff_all_kTheory_obstructions_vanish
 
 end TopologicalKTheoryLifting
 
--- === BÖLÜM 5: Duvar 1 (ℤ-Payda / Faktöriyel Temizleme) ve Küresel Clay Denkliği ===
+-- === SECTION 5: Wall 1 (ℤ-Denominator / Factorial Clearing) and Global Clay Equivalence ===
 
 section WallOneDenominatorsAndGlobalEquiv
 

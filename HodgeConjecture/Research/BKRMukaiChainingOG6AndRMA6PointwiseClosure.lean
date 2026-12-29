@@ -8,58 +8,58 @@ module
 public import HodgeConjecture.Research.K3pFixedLocusNormPSimilarityJumpAndKSDichotomyClosure
 
 /-!
-# Faz 142 (Rapor 48): 4-Satırlık BKR Evrensel Mukai Norm-`m` Teoremi (`142-THM-BKR-MUKAI`),
-# Hasse–Minkowski + Buskin Zincirleme Teoremi (`142-THM-CHAIN`), Düzgün `OG6` `8 + 8` Norm-2
-# Benzerliği (`142-THM-OG6-K3`) & RM `A₆` Dengesiz `R = 6` Noktasal Gerçekleşebilirlik (`142-W1`)
+# Phase 142 (Report 48): 4-Line BKR Universal Mukai Norm-`m` Theorem (`142-THM-BKR-MUKAI`),
+# Hasse–Minkowski + Buskin Chaining Theorem (`142-THM-CHAIN`), Smooth `OG6` `8 + 8` Norm-2
+# Similarity (`142-THM-OG6-K3`) & RM `A₆` Unbalanced `R = 6` Pointwise Realizability (`142-W1`)
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 141'deki `141-THM-K3P-SIM` atılımını üç bağımsız dikey yönde genişleten
-Faz 142 teoremlerini ve RM `A₆` son canlı yuvasının kesin noktasal gerçekleşebilirlik sınırını
-Lean 4 + Mathlib4 çekirdeğinde biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in the Lean 4 + Mathlib4 kernel the Phase 142 theorems
+extending the Phase 141 `141-THM-K3P-SIM` breakthrough in three independent vertical directions,
+together with the exact pointwise realizability boundary of the last live RM `A₆` slot:
 
-## Ana Teoremler
+## Main Theorems
 
 1. `phase142_bkr_hrr_universal_mukai_group_and_higher_dim_k3km_theorem` (`142-THM-BKR-MUKAI`):
-   - **Evrensel 4-Satırlık BKR + HRR Norm-`m` Yasası (`∀ CommRing K, ∀ m : K`):**
+   - **Universal 4-Line BKR + HRR Norm-`m` Law (`∀ CommRing K, ∀ m : K`):**
      `r = m, s = 2 - m, χ(V, V) = 2m ⇒ c₁(V)² = 2rs - 2m = -2m(m - 1) = m · (-2(m - 1))`;
-   - **Yüksek Boyutlu Sabit-Yeri `Y^{[k]} ⊂ Fix(G^{[km]}) ⊂ S₀^{[km]}` (`∀ m k : K`):**
+   - **Higher-Dimensional Fixed-Locus `Y^{[k]} ⊂ Fix(G^{[km]}) ⊂ S₀^{[km]}` (`∀ m k : K`):**
      `(-2m(m - 1)) + m² · (-2(k - 1)) = m · (-2(km - 1))`;
-   - **Non-Abelyen `D₄, D₅, E₆` Kesin Cartan Tersleri & BKR İrrep Boyutu Kimliği:**
+   - **Non-Abelian `D₄, D₅, E₆` Exact Cartan Inverses & BKR Irrep Dimension Identity:**
      `C_{D₄} B_{D₄} = 2 I₄` (`2·26` vs `2·14`), `C_{D₅} B_{D₅} = 4 I₅` (`71` vs `30`),
-     `C_{E₆} B_{E₆} = 3 I₆` (`334` vs `78`), ve 12 yeni non-asal / non-Abelyen Mukai grubunun
-     tamamında (`Q₈, Dic₁₂, SL(2,3), D₁₀, D₁₂, ℤ/2×ℤ/4, (ℤ/2)³, (ℤ/3)², F₂₁, S₄, A₅, L₂(7)`)
-     hem orbifold `χ = 24` hem `∑_j (m/|H_j|)² (dᵀ C_{R_j}⁻¹ d) = 2m(m - 1)`.
+     `C_{E₆} B_{E₆} = 3 I₆` (`334` vs `78`), and across all 12 new non-prime / non-Abelian Mukai groups
+     (`Q₈, Dic₁₂, SL(2,3), D₁₀, D₁₂, ℤ/2×ℤ/4, (ℤ/2)³, (ℤ/3)², F₂₁, S₄, A₅, L₂(7)`)
+     both orbifold `χ = 24` and `∑_j (m/|H_j|)² (dᵀ C_{R_j}⁻¹ d) = 2m(m - 1)`.
 2. `phase142_chaining_rk10_norm6_rm_and_rho16_all_5divisible_nonisometry_theorem`
    (`142-THM-CHAIN` I):
-   - **`rk T = 10` (8B Aile & 3B `ℚ(√6)` RM, `+3` Sıçrama):**
-     `[[1,1],[1,-1]]ᵀ diag(-1,-1) [[1,1],[1,-1]] = diag(-2,-2)` ile
+   - **`rk T = 10` (8-dim Family & 3-dim `ℚ(√6)` RM, `+3` Jump):**
+     via `[[1,1],[1,-1]]ᵀ diag(-1,-1) [[1,1],[1,-1]] = diag(-2,-2)`,
      `U² ⊕ ⟨-1,-6⟩³ ⊕ ⟨6⟩ ≅_ℚ (L₃)_ℚ`;
-   - **`rk T = 6` Evrensel Tüm-`D` 1B `ℚ(√D)` RM Gömülmesi:**
+   - **`rk T = 6` Universal All-`D` 1-dim `ℚ(√D)` RM Embedding:**
      `∀ D, U² ⊕ ⟨-2,-2D⟩ ⊕ ⟨2D⟩ ≅_ℚ U³ ⊕ ⟨-2⟩ = (L₅)_ℚ`;
-   - **Tüm 4 Yeni 5-Bölünen `ρ = 16` Sınıfında (`D ∈ {5, 10, 15, 30}`) Koşulsuz İzometrisizlik:**
-     Evrensel mod-5 iniş (`5 ∣ n ∧ ¬ 25 ∣ n ⇒ ∀ x y : ℚ, x² + 2 y² ≠ n`) + `10 ∉ Nm(ℚ(√-7)×)`
-     ve `15 ∉ Nm(ℚ(√-3)×)`.
+   - **Unconditional Non-Isometry in All 4 New 5-Divisible `ρ = 16` Classes (`D ∈ {5, 10, 15, 30}`):**
+     universal mod-5 descent (`5 ∣ n ∧ ¬ 25 ∣ n ⇒ ∀ x y : ℚ, x² + 2 y² ≠ n`) + `10 ∉ Nm(ℚ(√-7)×)`
+     and `15 ∉ Nm(ℚ(√-3)×)`.
 3. `phase142_case2_rk6_hasse_minkowski_codim_and_og6_witt_dichotomy_theorem` (`142-THM-CHAIN` II):
-   - **Hasse–Minkowski Eşboyut `≥ 3` Sınırları:**
+   - **Hasse–Minkowski Codimension `≥ 3` Bounds:**
      `L₂` (`15 - r ≥ 3 ↔ r ≤ 12`), `L₃` (`11 - r ≥ 3 ↔ r ≤ 8`), `L₅` (`7 - r ≥ 3 ↔ r ≤ 4`);
-   - **Açık Durum-II `rk T = 6` (`KS ~ A₈²`) Kafesinin `Λ_{OG6}` Gömülmesi & Witt İkilemi:**
-     `U ⊕ ⟨15, -3, -2, -2⟩ ⊕ ⟨3, -15⟩ ≅_ℚ U³ ⊕ ⟨-2, -2⟩`, buna karşın her `U² ⊕ ⟨-2n, -2e⟩`
-     (`Kum_{n-1}` & `(L₅)_ℚ`) üzerinde `(-2n)(-2e) = (2)² n e` (Durum I kilidi).
+   - **`Λ_{OG6}` Embedding of Open Case-II `rk T = 6` (`KS ~ A₈²`) Lattice & Witt Dichotomy:**
+     `U ⊕ ⟨15, -3, -2, -2⟩ ⊕ ⟨3, -15⟩ ≅_ℚ U³ ⊕ ⟨-2, -2⟩`, whereas on every `U² ⊕ ⟨-2n, -2e⟩`
+     (`Kum_{n-1}` & `(L₅)_ℚ`) one has `(-2n)(-2e) = (2)² n e` (Case I lock).
 4. `phase142_og6_aut0_eight_plus_eight_norm2_and_kumn_universal_scaling_theorem` (`142-THM-OG6-K3`):
-   - **`OG6` `Aut₀ = (ℤ/2)⁸` `Ext¹` Ayrışması & `8 + 8` Düğüm Bölünmesi Norm-2 Benzerliği:**
+   - **Smooth `OG6` `Aut₀ = (ℤ/2)⁸` `Ext¹` Decomposition & `8 + 8` Node Split Norm-2 Similarity:**
      `dim(+1) = 6 - 4 = 2`, `dim(-1) = 2 + 2 = 4`, `8 + 8 = 16`, `(1/4)·8·(-2) = -4 = 2·(-2)`;
-   - **Evrensel `Kum_{km-1}` Norm Ölçeklemesi (`∀ k m : ℚ`):**
-     `k ≥ 3 ⇒ m²(-2k) = m(-2km)` ve `k = 2 ⇒ (m/2)² · 16 · (-2) = -8 m² = (2m)(-4m)`.
+   - **Universal `Kum_{km-1}` Norm Scaling (`∀ k m : ℚ`):**
+     `k ≥ 3 ⇒ m²(-2k) = m(-2km)` and `k = 2 ⇒ (m/2)² · 16 · (-2) = -8 m² = (2m)(-4m)`.
 5. `phase142_rm_a6_unbalanced_r6_fm_flip_and_pointwise_abelian_realizability_theorem` (`142-W1`):
-   - **Evrensel RM `A₆` Tam Fourier–Mukai `β`-İşaret Çevirmesi (`∀ α β`):**
-     `(α, β) ↦ -(α, -β)`; `E₆ (5, 1)` için `F = Φ_P(E₆)[3]` rank `4`, `c₆(4, 6) = +20 ≠ 0`
-     (yerel-serbest `IT₃` imkânsız) ve anti-köşegen `ch₂ = +2 > 0`;
-   - **Kesin Noktasal Abelyen `su(6)` Gerçekleşebilirliği (`∀ t : ℝ`, Ara Değer Teoremi ile):**
-     `P(t) = t³ - √6 t² - (3/2) t + √6/3` kübiğinin kesin diskriminantı `Δ = +111 > 0` ve
-     `∃ u₁ < 0 < u₂ < 1 < u₃` üç ayrık reel kökü tüm `(ch₀, ch₂, ch₄, ch₆)` sınıflarını
-     `E₆` ile özdeş (`6, -3, -4, -3, 2/3, 3/2, 2/3, -1/9`) verir!
+   - **Universal RM `A₆` Full Fourier–Mukai `β`-Sign Flip (`∀ α β`):**
+     `(α, β) ↦ -(α, -β)`; for `E₆ (5, 1)`, `F = Φ_P(E₆)[3]` has rank `4`, `c₆(4, 6) = +20 ≠ 0`
+     (locally-free `IT₃` impossible), and anti-diagonal `ch₂ = +2 > 0`;
+   - **Exact Pointwise Abelian `su(6)` Realizability (`∀ t : ℝ`, via Intermediate Value Theorem):**
+     the cubic `P(t) = t³ - √6 t² - (3/2) t + √6/3` has exact discriminant `Δ = +111 > 0` and
+     three distinct real roots `∃ u₁ < 0 < u₂ < 1 < u₃` yielding all `(ch₀, ch₂, ch₄, ch₆)` classes
+     identical to `E₆` (`6, -3, -4, -3, 2/3, 3/2, 2/3, -1/9`)!
 6. `phase142_bkr_mukai_chaining_og6_and_rm_a6_pointwise_master`:
-   - Tüm beş evrensel Faz 142 teoreminin birleşik ana sentezi.
+   - Unified master synthesis of all five universal Phase 142 theorems.
 -/
 
 open scoped BigOperators
@@ -67,9 +67,9 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: 4-SATIRLIK BKR MUKAİ TEOREMİ & `D₄, D₅, E₆` TERSLERİ (`142-THM-BKR-MUKAI`) ===
+-- === SECTION 1: 4-LINE BKR MUKAI THEOREM & `D₄, D₅, E₆` INVERSES (`142-THM-BKR-MUKAI`) ===
 
-/-- `A_{n-1}` Cartan matrisi tersinin giriş toplamı `1ᵀ C_{A_{n-1}}⁻¹ 1 = n(n² - 1) / 12`. -/
+/-- Entry sum of the inverse `A_{n-1}` Cartan matrix: `1ᵀ C_{A_{n-1}}⁻¹ 1 = n(n² - 1) / 12`. -/
 public def p142CartanAInvSum (n : ℕ) : ℚ :=
   ((n : ℚ) * ((n : ℚ) ^ 2 - 1)) / 12
 
@@ -77,7 +77,7 @@ public def p142CartanAInvSum (n : ℕ) : ℚ :=
 public def p142CartanD4 : Matrix (Fin 4) (Fin 4) ℤ :=
   !![2, -1, 0, 0; -1, 2, -1, -1; 0, -1, 2, 0; 0, -1, 0, 2]
 
-/-- `2 · C_{D₄}⁻¹` kesin tamsayı matrisi. -/
+/-- Exact integer matrix `2 · C_{D₄}⁻¹`. -/
 public def p142InvD4Scaled : Matrix (Fin 4) (Fin 4) ℤ :=
   !![2, 2, 1, 1; 2, 4, 2, 2; 1, 2, 2, 1; 1, 2, 1, 2]
 
@@ -88,7 +88,7 @@ public def p142VecD4 : Fin 4 → ℤ := ![1, 2, 1, 1]
 public def p142CartanD5 : Matrix (Fin 5) (Fin 5) ℤ :=
   !![2, -1, 0, 0, 0; -1, 2, -1, 0, 0; 0, -1, 2, -1, -1; 0, 0, -1, 2, 0; 0, 0, -1, 0, 2]
 
-/-- `4 · C_{D₅}⁻¹` kesin tamsayı matrisi. -/
+/-- Exact integer matrix `4 · C_{D₅}⁻¹`. -/
 public def p142InvD5Scaled : Matrix (Fin 5) (Fin 5) ℤ :=
   !![4, 4, 4, 2, 2; 4, 8, 8, 4, 4; 4, 8, 12, 6, 6; 2, 4, 6, 5, 3; 2, 4, 6, 3, 5]
 
@@ -100,7 +100,7 @@ public def p142CartanE6 : Matrix (Fin 6) (Fin 6) ℤ :=
   !![2, -1, 0, 0, 0, 0; -1, 2, -1, 0, 0, 0; 0, -1, 2, -1, 0, -1;
      0, 0, -1, 2, -1, 0; 0, 0, 0, -1, 2, 0; 0, 0, -1, 0, 0, 2]
 
-/-- `3 · C_{E₆}⁻¹` kesin tamsayı matrisi. -/
+/-- Exact integer matrix `3 · C_{E₆}⁻¹`. -/
 public def p142InvE6Scaled : Matrix (Fin 6) (Fin 6) ℤ :=
   !![4, 5, 6, 4, 2, 3; 5, 10, 12, 8, 4, 6; 6, 12, 18, 12, 6, 9;
      4, 8, 12, 10, 5, 6; 2, 4, 6, 5, 4, 3; 3, 6, 9, 6, 3, 6]
@@ -108,17 +108,17 @@ public def p142InvE6Scaled : Matrix (Fin 6) (Fin 6) ℤ :=
 /-- `E₆` McKay irrep boyut vektörü `d_{E₆} = (1, 2, 3, 2, 1, 2)`. -/
 public def p142VecE6 : Fin 6 → ℤ := ![1, 2, 3, 2, 1, 2]
 
-/-- **142-THM-BKR-MUKAI (4-Satırlık BKR + HRR Evrensel Norm-`m` & 12 Yeni Mukai Grubu Kimliği):**
-(i) Her `CommRing K` ve `m : K` için BKR eşdeğerliğiyle `r = m, s = 2 - m, χ(V,V) = 2m`:
+/-- **142-THM-BKR-MUKAI (4-Line BKR + HRR Universal Norm-`m` & 12 New Mukai Groups Identity):**
+(i) For all `CommRing K` and `m : K`, via the BKR equivalence with `r = m, s = 2 - m, χ(V,V) = 2m`:
     `2 r s - 2 m = -2 m (m - 1) = m · (-2(m - 1))`;
-(ii) Her `CommRing K` ve `m, k : K` için yüksek boyutlu `Y^{[k]} ⊂ Fix(G^{[km]}) ⊂ S₀^{[km]}`:
+(ii) For all `CommRing K` and `m, k : K`, higher-dimensional `Y^{[k]} ⊂ Fix(G^{[km]}) ⊂ S₀^{[km]}`:
      `(-2 m (m - 1)) + m² · (-2(k - 1)) = m · (-2(k m - 1))`;
-(iii) Non-Abelyen `D₄, D₅, E₆` ölçekli Cartan tersleri & `dᵀ B d` vs `1ᵀ B 1` ayrımı:
+(iii) Non-Abelian `D₄, D₅, E₆` scaled Cartan inverses & `dᵀ B d` vs `1ᵀ B 1` separation:
       `D₄`: `2·26 = 52` (`≠ 2·14 = 28`), `D₅`: `4·71 = 284` (`≠ 4·30 = 120`),
       `E₆`: `3·334 = 1002` (`≠ 3·78 = 234`);
-(iv) 12 yeni non-asal / non-Abelyen Mukai grubunun tamamında (`Q₈, Dic₁₂, SL(2,3), D₁₀, D₁₂,
-     ℤ/2×ℤ/4, (ℤ/2)³, (ℤ/3)², F₂₁, S₄, A₅, L₂(7)`) hem orbifold `χ = 24` hem de
-     `∑_j (m/|H_j|)² (dᵀ C_{R_j}⁻¹ d) = 2m(m - 1)` kesin kimliği. -/
+(iv) Across all 12 new non-prime / non-Abelian Mukai groups (`Q₈, Dic₁₂, SL(2,3), D₁₀, D₁₂,
+     ℤ/2×ℤ/4, (ℤ/2)³, (ℤ/3)², F₂₁, S₄, A₅, L₂(7)`), both orbifold `χ = 24` and the exact identity
+     `∑_j (m/|H_j|)² (dᵀ C_{R_j}⁻¹ d) = 2m(m - 1)`. -/
 public theorem phase142_bkr_hrr_universal_mukai_group_and_higher_dim_k3km_theorem :
     (∀ {K : Type} [CommRing K] (m : K),
       let r : K := m
@@ -193,9 +193,9 @@ public theorem phase142_bkr_hrr_universal_mukai_group_and_higher_dim_k3km_theore
       ⟨by norm_num, by norm_num [p142CartanAInvSum]⟩,
       ⟨by norm_num, by norm_num [p142CartanAInvSum]⟩⟩
 
--- === BÖLÜM 2: ZİNCİRLEME (`rk T = 10` NORM-6 & `ρ = 16` 5-BÖLÜNEN İZOMETRİSİZLİK) ===
+-- === SECTION 2: CHAINING (`rk T = 10` NORM-6 & `ρ = 16` 5-DIVISIBLE NON-ISOMETRY) ===
 
-/-- `U` ile `⟨a, -a⟩` arasındaki evrensel rasyonel eşlenikleme matrisi. -/
+/-- Universal rational conjugation matrix between `U` and `⟨a, -a⟩`. -/
 public def p142HyperbolicSplit {K : Type*} [Field K] : Matrix (Fin 2) (Fin 2) K :=
   !![1 / 2, 1 / 2; 1 / 2, -(1 / 2)]
 
@@ -363,14 +363,14 @@ private lemma p142_not_norm_10_d7 (x y : ℚ) : x ^ 2 + 7 * y ^ 2 ≠ 10 := by
     all_goals omega
   exact p142_dvd_gcd_contra (p := 7) (by decide) hcop ⟨a', ha'⟩ hb7 ⟨c', hc'⟩
 
-/-- **142-THM-CHAIN (Bölüm I — `rk T = 10` Norm-6 `+3` Sıçraması & `ρ = 16` 5-Bölünen Aileler):**
-(i) `3B ℚ(√6)` RM `rk T = 10` gömülme tanığı: `[[1,1],[1,-1]]ᵀ diag(-1,-1) [[1,1],[1,-1]] =
-    diag(-2,-2)` ve `∀ a, Sᵀ diag(a, -a) S = (a/2) • U`, artı `+3` rank sıçraması (`10 - 7 = 3`);
-(ii) Evrensel tüm-`D` `1B ℚ(√D)` RM `rk T = 6` gömülmesi (`(L₅)_ℚ = U³ ⊕ ⟨-2⟩`):
+/-- **142-THM-CHAIN (Part I — `rk T = 10` Norm-6 `+3` Jump & `ρ = 16` 5-Divisible Families):**
+(i) `3-dim ℚ(√6)` RM `rk T = 10` embedding witness: `[[1,1],[1,-1]]ᵀ diag(-1,-1) [[1,1],[1,-1]] =
+    diag(-2,-2)` and `∀ a, Sᵀ diag(a, -a) S = (a/2) • U`, plus the `+3` rank jump (`10 - 7 = 3`);
+(ii) Universal all-`D` `1-dim ℚ(√D)` RM `rk T = 6` embedding (`(L₅)_ℚ = U³ ⊕ ⟨-2⟩`):
      `∀ D, Sᵀ diag(2D, -2D) S = D • U`;
-(iii) Tüm 4 yeni 5-bölünen `ρ = 16` sınıfı (`D ∈ {5, 10, 15, 30}`) için koşulsuz izometrisizlik:
-      evrensel `5 ∣ n ∧ ¬ 25 ∣ n ⇒ x² + 2y² ≠ n` (tüm `D ∈ {5, 10, 15, 30}`),
-      `15 ∉ Nm(ℚ(√-3)×)` ve `10 ∉ Nm(ℚ(√-7)×)`. -/
+(iii) Unconditional non-isometry for all 4 new 5-divisible `ρ = 16` classes (`D ∈ {5, 10, 15, 30}`):
+      universal `5 ∣ n ∧ ¬ 25 ∣ n ⇒ x² + 2y² ≠ n` (all `D ∈ {5, 10, 15, 30}`),
+      `15 ∉ Nm(ℚ(√-3)×)`, and `10 ∉ Nm(ℚ(√-7)×)`. -/
 public theorem phase142_chaining_rk10_norm6_rm_and_rho16_all_5divisible_nonisometry_theorem :
     ((p142RM6StepMatᵀ * !![(-1 : ℤ), 0; 0, -1] * p142RM6StepMat = !![(-2 : ℤ), 0; 0, -2]) ∧
      (∀ {K : Type} [Field K] (a : K), (2 : K) ≠ 0 →
@@ -406,17 +406,17 @@ public theorem phase142_chaining_rk10_norm6_rm_and_rho16_all_5divisible_nonisome
       p142_not_norm_d2_of_5_dvd_not_25 (by decide) (by decide),
       p142_not_norm_15_d3, p142_not_norm_10_d7⟩
 
--- === BÖLÜM 3: HASSE–MİNKOWSKİ EŞBOYUT `≥ 3` & DURUM-II `rk T = 6` (`KS ~ A₈²`) İKİLEMİ ===
+-- === SECTION 3: HASSE–MINKOWSKI CODIMENSION `≥ 3` & CASE-II `rk T = 6` (`KS ~ A₈²`) DICHOTOMY ===
 
-/-- **142-THM-CHAIN (Bölüm II — Hasse–Minkowski Eşboyut `≥ 3` & Durum-II `rk T = 6` İkilemi):**
-(i) `(L₂)_ℚ` (`dim = 15`), `(L₃)_ℚ` (`dim = 11`) ve `(L₅)_ℚ` (`dim = 7`) için Hasse–Minkowski
-    belirsiz tümleyen eşboyut `≥ 3` sınırları (`r ≤ 12`, `r ≤ 8`, `r ≤ 4`) ve `r = 6` ayrımı
+/-- **142-THM-CHAIN (Part II — Hasse–Minkowski Codimension `≥ 3` & Case-II `rk T = 6` Dichotomy):**
+(i) Hasse–Minkowski indefinite orthogonal complement codimension `≥ 3` bounds for `(L₂)_ℚ` (`dim = 15`),
+    `(L₃)_ℚ` (`dim = 11`), and `(L₅)_ℚ` (`dim = 7`) (`r ≤ 12`, `r ≤ 8`, `r ≤ 4`) and the `r = 6` separation
     (`15 - 6 = 9 ≥ 3`, `11 - 6 = 5 ≥ 3`, `7 - 6 = 1 < 3`);
-(ii) Durum-I Witt kilidi (`Kum_{n-1}` & `(L₅)_ℚ`): her `n, e` için `(-2n)(-2e) = 4 n e`, dolayısıyla
-     `y² = -n e` uzantısında `(-2n) * (-2e) = -(2 y)²`;
-(iii) Açık Durum-II `rk T = 6` (`KS ~ A₈²`, `d = 5`) tanığı `U ⊕ ⟨15, -3, -2, -2⟩`'nin
-      `Λ_{OG6} = U³ ⊕ ⟨-2, -2⟩` içine kesin gömülmesi (`⟨15, -15⟩ ≅_ℚ U` ve `⟨3, -3⟩ ≅_ℚ U`) ve
-      `210 = 2·3·5·7`'nin `2⁴ - 1 = 15` aşikâr-olmayan kare-serbest böleni. -/
+(ii) Case-I Witt lock (`Kum_{n-1}` & `(L₅)_ℚ`): for all `n, e`, `(-2n)(-2e) = 4 n e`, hence
+     in the extension `y² = -n e`, `(-2n) * (-2e) = -(2 y)²`;
+(iii) Exact embedding of the open Case-II `rk T = 6` (`KS ~ A₈²`, `d = 5`) witness `U ⊕ ⟨15, -3, -2, -2⟩`
+      into `Λ_{OG6} = U³ ⊕ ⟨-2, -2⟩` (`⟨15, -15⟩ ≅_ℚ U` and `⟨3, -3⟩ ≅_ℚ U`) and the
+      `2⁴ - 1 = 15` nontrivial squarefree divisors of `210 = 2·3·5·7`. -/
 public theorem phase142_case2_rk6_hasse_minkowski_codim_and_og6_witt_dichotomy_theorem :
     ((∀ r : ℕ, 3 ≤ 15 - r ↔ r ≤ 12) ∧
      (∀ r : ℕ, 3 ≤ 11 - r ↔ r ≤ 8) ∧
@@ -442,15 +442,15 @@ public theorem phase142_case2_rk6_hasse_minkowski_codim_and_og6_witt_dichotomy_t
       fin_cases i <;> fin_cases j <;>
         norm_num [p142HyperbolicSplit, Matrix.mul_apply, Fin.sum_univ_two]
 
--- === BÖLÜM 4: DÜZGÜN `OG6` `8 + 8` NORM-2 & `Kum_{km-1}` ÖLÇEKLEMESİ (`142-THM-OG6-K3`) ===
+-- === SECTION 4: SMOOTH `OG6` `8 + 8` NORM-2 & `Kum_{km-1}` SCALING (`142-THM-OG6-K3`) ===
 
-/-- **142-THM-OG6-K3 (Düzgün `OG6` `Aut₀ = (ℤ/2)⁸` `8 + 8` Norm-2 & `Kum_{km-1}` Norm Yasası):**
-(i) `E = f_*(I_Z(L)) ∈ M₂^s(A)` üzerinde `Ext¹_A(E,E)₀` öz-uzay ayrışması (`dim(+1) = 6 - 4 = 2`,
-    `dim(-1) = 2 + 2 = 4`, `2 + 4 = 6`) ve Mongardi–Wandel 16 K3 sabit yüzeyi (`8 · 2 = 16`);
-(ii) `Km(A)` 16 düğümünün `8 + 8` ayrık bölünmesi (`2p = 0 → w`, `2p = e → σ`):
-     her `qA, bw, bσ : ℚ` için `2 qA + ((1/4)·8·(-2)) bw² + ((1/4)·8·(-2)) bσ² =
-     2 · (qA + (-2) bw² + (-2) bσ²)` — tüm 8B `Λ_{OG6} = U³ ⊕ ⟨-2, -2⟩` üzerinde kesin norm-2;
-(iii) Evrensel `Kum_{km-1}` sabit-yeri norm yasası (`∀ CommRing K, ∀ k m : K`):
+/-- **142-THM-OG6-K3 (Smooth `OG6` `Aut₀ = (ℤ/2)⁸` `8 + 8` Norm-2 & `Kum_{km-1}` Norm Law):**
+(i) Eigenspace decomposition of `Ext¹_A(E,E)₀` on `E = f_*(I_Z(L)) ∈ M₂^s(A)` (`dim(+1) = 6 - 4 = 2`,
+    `dim(-1) = 2 + 2 = 4`, `2 + 4 = 6`) and Mongardi–Wandel 16 K3 fixed surfaces (`8 · 2 = 16`);
+(ii) `8 + 8` disjoint split of the 16 nodes of `Km(A)` (`2p = 0 → w`, `2p = e → σ`):
+     for all `qA, bw, bσ : ℚ`, `2 qA + ((1/4)·8·(-2)) bw² + ((1/4)·8·(-2)) bσ² =
+     2 · (qA + (-2) bw² + (-2) bσ²)` — exact norm-2 over the full 8-dimensional `Λ_{OG6} = U³ ⊕ ⟨-2, -2⟩`;
+(iii) Universal `Kum_{km-1}` fixed-locus norm law (`∀ CommRing K, ∀ k m : K`):
       `k ≥ 3` (`Kum_{k-1}`): `m² · (-2 k) = m · (-2 k m)`;
       `k = 2` (`Km(B) ⊂ Kum_{2m-1}`): `(m / 2)² · 16 · (-2) = -8 m² = (2 m) · (-4 m)`. -/
 public theorem phase142_og6_aut0_eight_plus_eight_norm2_and_kumn_universal_scaling_theorem :
@@ -466,9 +466,9 @@ public theorem phase142_og6_aut0_eight_plus_eight_norm2_and_kumn_universal_scali
   field_simp [h2]
   ring
 
--- === BÖLÜM 5: RM `A₆` DENGESİZ `R = 6` FM ÇEVİRMESİ & NOKTASAL ABELYEN GERÇEKLEŞEBİLİRLİK ===
+-- === SECTION 5: RM `A₆` UNBALANCED `R = 6` FM FLIP & POINTWISE ABELIAN REALIZABILITY ===
 
-/-- RM `A₆` `E₆ (α = 5, β = 1)` abelyen `su(6)` özdeğer kübiği
+/-- Abelian `su(6)` eigenvalue cubic for RM `A₆` `E₆ (α = 5, β = 1)`:
 `P(t) = t³ - √6 t² - (3/2) t + √6 / 3`. -/
 public noncomputable def p142E6Cubic (t : ℝ) : ℝ :=
   t ^ 3 - Real.sqrt 6 * t ^ 2 - (3 / 2 : ℝ) * t + Real.sqrt 6 / 3
@@ -537,16 +537,16 @@ private lemma p142_e6_cubic_three_real_roots :
     linarith
   exact ⟨u₁, u₂, u₃, hu₁_neg, hu₂_pos, hu₂_lt1, hu₃_gt1, he1, he2, he3⟩
 
-/-- **142-W1 (RM `A₆` `R = 6` Tam FM `β`-Çevirmesi & Noktasal Abelyen Gerçekleşebilirlik):**
-(i) Evrensel RM `A₆` tam Fourier–Mukai `β`-işaret çevirmesi (`∀ Field K, 2 ≠ 0, 3 ≠ 0, ∀ α β`):
-    `ch₀' = 36(-((α+β)·20/720)...) = -(α - β)` ve `E₆ (5, 1)` için `F = Φ_P(E₆)[3]` rank `4`,
-    `c₆(4, 6) = 6(2·6² + 3·4² - 30·4 + 40)/12 = +20 ≠ 0` (yerel-serbest `IT₃` imkânsız) ve
-    anti-köşegen `ch₂ = -2 + 6 - 2 = +2 > 0`;
-(ii) `P(t) = t³ - √6 t² - (3/2) t + √6/3` kübiğinin kesin diskriminantı `Δ = 111 > 0` (reel olarak
+/-- **142-W1 (RM `A₆` `R = 6` Full FM `β`-Flip & Pointwise Abelian Realizability):**
+(i) Universal RM `A₆` full Fourier–Mukai `β`-sign flip (`∀ Field K, 2 ≠ 0, 3 ≠ 0, ∀ α β`):
+    `ch₀' = 36(-((α+β)·20/720)...) = -(α - β)`, and for `E₆ (5, 1)`, `F = Φ_P(E₆)[3]` has rank `4`,
+    `c₆(4, 6) = 6(2·6² + 3·4² - 30·4 + 40)/12 = +20 ≠ 0` (locally-free `IT₃` impossible), and
+    anti-diagonal `ch₂ = -2 + 6 - 2 = +2 > 0`;
+(ii) Exact discriminant of the cubic `P(t) = t³ - √6 t² - (3/2) t + √6/3` is `Δ = 111 > 0` (over the reals,
      `18 b c d - 4 b³ d + b² c² - 4 c³ - 27 d² = 111`);
-(iii) Ara Değer Teoremi ile `∃ u₁ < 0 < u₂ < 1 < u₃` üç ayrık reel kökü vardır ve komütatif ilkel
-      `su(6)` eğriliği `3·(u; -u) + 3·(-u; u)` `E₆`'nın tüm Chern sınıflarını noktasal olarak
-      **%100 kesin** gerçekleştirir (`2 e₂ = -3`, `-(2/3) e₁² = -4`, `-(1/3) e₃ e₁ = 2/3`,
+(iii) By the Intermediate Value Theorem there are three distinct real roots `∃ u₁ < 0 < u₂ < 1 < u₃`, and the
+      commutative primitive `su(6)` curvature `3·(u; -u) + 3·(-u; u)` realizes all Chern classes of `E₆`
+      pointwise **100% exactly** (`2 e₂ = -3`, `-(2/3) e₁² = -4`, `-(1/3) e₃ e₁ = 2/3`,
       `(2/3) e₂² = 3/2`, `-(1/6) e₃² = -1/9`). -/
 public theorem phase142_rm_a6_unbalanced_r6_fm_flip_and_pointwise_abelian_realizability_theorem :
     ((∀ {K : Type} [Field K] (α β : K), (2 : K) ≠ 0 → (3 : K) ≠ 0 →
@@ -593,15 +593,15 @@ public theorem phase142_rm_a6_unbalanced_r6_fm_flip_and_pointwise_abelian_realiz
     · rw [he2]; norm_num
     · rw [he3]; linear_combination -(1 / 54 : ℝ) * hsq6
 
--- === BÖLÜM 6: BİRLEŞİK FAZ 142 ANA SENTEZ TEOREMİ ===
+-- === SECTION 6: UNIFIED PHASE 142 MASTER SYNTHESIS THEOREM ===
 
-/-- **Faz 142 (Rapor 48) Birleşik Ana Teoremi:**
-4-satırlık BKR + HRR evrensel Mukai norm-`m` yasası & yüksek boyutlu `Y^{[k]} ⊂ S₀^{[km]}`
-(`142-THM-BKR-MUKAI`), `rk T = 10` norm-6 `+3` sıçraması & 4 yeni 5-bölünen `ρ = 16` izometrisizliği
-(`142-THM-CHAIN` I), Hasse–Minkowski eşboyut `≥ 3` & Durum-II `rk T = 6` ikilemi
-(`142-THM-CHAIN` II), düzgün `OG6` `8 + 8` norm-2 benzerliği & `Kum_{km-1}` ölçeklemesi
-(`142-THM-OG6-K3`), ve RM `A₆` `E₆` (`R = 6, α = 5, β = 1`) noktasal abelyen `su(6)`
-gerçekleşebilirliğinin (`142-W1`) birleşik özeti. -/
+/-- **Phase 142 (Report 48) Unified Master Theorem:**
+Unified summary of the 4-line BKR + HRR universal Mukai norm-`m` law & higher-dimensional `Y^{[k]} ⊂ S₀^{[km]}`
+(`142-THM-BKR-MUKAI`), `rk T = 10` norm-6 `+3` jump & 4 new 5-divisible `ρ = 16` non-isometries
+(`142-THM-CHAIN` I), Hasse–Minkowski codimension `≥ 3` & Case-II `rk T = 6` dichotomy
+(`142-THM-CHAIN` II), smooth `OG6` `8 + 8` norm-2 similarity & `Kum_{km-1}` scaling
+(`142-THM-OG6-K3`), and RM `A₆` `E₆` (`R = 6, α = 5, β = 1`) pointwise abelian `su(6)`
+realizability (`142-W1`). -/
 public theorem phase142_bkr_mukai_chaining_og6_and_rm_a6_pointwise_master :
     (∀ {K : Type} [CommRing K] (m k : K),
       (-2 * m * (m - 1)) + m ^ 2 * (-2 * (k - 1)) = m * (-2 * (k * m - 1))) ∧

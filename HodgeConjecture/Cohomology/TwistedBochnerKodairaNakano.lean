@@ -9,36 +9,32 @@ public import HodgeConjecture.Cohomology.IntegralCechDolbeaultLineBundle
 public import HodgeConjecture.Cohomology.CompactEllipticHodge
 
 /-!
-# Faz 26B (Modül 26B-2): Doğru Demeti Değerli `C^∞` Formlar, Bochner–Kodaira–Nakano,
-# Eliptik `∂̄`-Çözücüsü ve Sabit `ε`-Ağırlıklı Hörmander Global Holomorf Kesit Teoremi
+# Phase 26B (Module 26B-2): Line-Bundle-Valued `C^∞` Forms, Bochner–Kodaira–Nakano,
+# Elliptic `∂̄`-Solver and Fixed-`ε`-Weighted Hörmander Global Holomorphic Section Theorem
 
-Bu modül, koşulsuz sıfır-serbest-alanlı Lefschetz `(1, 1)` teoreminin analitik PDE motorunu
-kurar:
+This module builds the analytic PDE engine for the unconditional zero-free-variable Lefschetz `(1, 1)` theorem:
 
-1. **Ağırlık Bükümü (`HermHolLineBundle.addWeight`), Holomorf Kesitler
-   (`HolomorphicLineBundleSection`), ve Doğru Demeti Değerli `C^∞` Formlar
+1. **Weight Twisting (`HermHolLineBundle.addWeight`), Holomorphic Sections
+   (`HolomorphicLineBundleSection`), and Line-Bundle-Valued `C^∞` Forms
    (`LineBundleCInfForm`)**:
-   - Global pürüzsüz gerçel fonksiyonun `ddbarForm` eğrilik formu
+   - The `ddbarForm` curvature form of a global smooth real function
      (`Θ(E.addWeight ψ) = Θ(E) + ddbar ψ`).
-   - Doğru demeti değerli formlarda `⋆_E`, `L_E`, `Λ_E`, bidegree izdüşümü `π_{p,q}` ve Hermit
-     `L²_E` iç çarpımı (`lbL2Inner`).
-   - `K_M⁻¹`-değerli `∂̄`-kapalı `(d, 0)`-formlarından `HolomorphicLineBundleSection L`
-     çıkarımı.
-2. **Bükülmüş Dolbeault Operatörleri (`∂̄_E`, `∂_E`, `∂*_E`, `∂̄*_E`) ve
+   - `⋆_E`, `L_E`, `Λ_E`, bidegree projection `π_{p,q}` and Hermitian
+     `L²_E` inner product (`lbL2Inner`).
+   - Extraction of `HolomorphicLineBundleSection L` from `K_M⁻¹`-valued `∂̄`-closed `(d, 0)`-forms.
+2. **Twisted Dolbeault Operators (`∂̄_E`, `∂_E`, `∂*_E`, `∂̄*_E`) and
    Bochner–Kodaira–Nakano**:
-   - Yerel trivializasyonda bükülmüş Kähler özdeşlikleri (`[Λ, ∂̄_E] = -i ∂*_E`,
-     `[Λ, ∂_E] = i ∂̄*_E`), eğrilik komütatörü `(∂_E ∂̄_E + ∂̄_E ∂_E) α = (-2 i) • (Θ(E) ∧ α)`,
-     ve **Bochner–Kodaira–Nakano** özdeşliği ile `(d, 1)`-formlarda kesin pozitiflik
-     eşitsizliği.
-3. **Doğru Demeti Değerli `∂̄`-Laplasyeni için Global Eliptik Düzenlilik & `L²` Çözücüsü**:
-   - `LbDbarH1`, Riesz zayıf çözümü, `ManifoldH1`'e sınırlı yerelleştirme ve
-     `interior_elliptic_regularity_infty` ile `∂̄_E u = f` sağlayan pürüzsüz çözüm
+   - Twisted Kähler identities in local trivializations (`[Λ, ∂̄_E] = -i ∂*_E`,
+     `[Λ, ∂_E] = i ∂̄*_E`), curvature commutator `(∂_E ∂̄_E + ∂̄_E ∂_E) α = (-2 i) • (Θ(E) ∧ α)`,
+     and strict positivity inequality on `(d, 1)`-forms via the **Bochner–Kodaira–Nakano** identity.
+3. **Global Elliptic Regularity & `L²` Solver for the Line-Bundle-Valued `∂̄`-Laplacian**:
+   - `LbDbarH1`, Riesz weak solution, chartwise localization to `ManifoldH1`, and smooth solution
+     satisfying `∂̄_E u = f` via `interior_elliptic_regularity_infty`
      (`‖u‖²_{L²(E)} ≤ (1 / (2 c)) ‖f‖²_{L²(E)}`).
-4. **Sabit Pürüzsüz `ε`-Ağırlıklı Hörmander İnşası
+4. **Fixed Smooth `ε`-Weighted Hörmander Construction
    (`exists_nonzero_holomorphic_section_twist`)**:
-   - Tekil ağırlık ve `ε → 0` limiti kullanmadan, tek bir açık `ε₀ > 0` seçimi ile her
-     `L : HermHolLineBundle d X(ℂ)` için `L ⊗ 𝒪_X(k)` demetinin sıfırdan farklı global
-     holomorf kesitinin varlığı!
+   - Without singular weights or an `ε → 0` limit, existence of a nonzero global holomorphic section
+     of `L ⊗ 𝒪_X(k)` for every `L : HermHolLineBundle d X(ℂ)` via a single explicit choice of `ε₀ > 0`!
 -/
 
 @[expose] public section
@@ -52,7 +48,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Ağırlık Bükümü, Holomorf Kesitler, Demet Formları ve L²_E ===
+-- === SECTION 1: Weight Twisting, Holomorphic Sections, Bundle Forms and L²_E ===
 
 section LineBundleFormsAndL2
 
@@ -2960,7 +2956,7 @@ lemma holomorphicSectionOfAnticanonicalTopForm_localVal_eq (g : KahlerManifoldMe
 
 end LineBundleFormsAndL2
 
--- === BÖLÜM 2: Bükülmüş Dolbeault Operatörleri, Kähler Özdeşlikleri ve Bochner–Kodaira–Nakano ===
+-- === SECTION 2: Twisted Dolbeault Operators, Kähler Identities and Bochner–Kodaira–Nakano ===
 
 section TwistedDolbeaultOperators
 

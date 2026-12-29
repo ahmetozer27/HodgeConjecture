@@ -8,13 +8,13 @@ module
 public import HodgeConjecture.Research.UniversalDeRhamQuadraticObstructionAndResidueTransferClosure
 
 /-!
-# Faz 99-CoreB (Rapor 25): Kuadrik-Çarpım GIT Kararlılığı, Plücker + AM-GM `SP^{2,2}`
-# Keskinliği (`ε ≥ 1/4`), `K3 × K3` `M_eff = 25/56`, `X₄'` Kesişim Pozitif-Tanımlılığı &
-# `X₆^Fer` `1001 ⊕ 750` Monom Ayrışması / `S₂₇` Kübik `Φ₁` Teoremi
+# Phase 99-CoreB (Report 25): Quadric-Product GIT Stability, Plücker + AM-GM `SP^{2,2}`
+# Sharpness (`ε ≥ 1/4`), `K3 × K3` `M_eff = 25/56`, `X₄'` Intersection Positive-Definiteness &
+# `X₆^Fer` `1001 ⊕ 750` Monomial Decomposition / `S₂₇` Cubic `Φ₁` Theorem
 
-Bu bağımsız modül (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 99-CoreB (Kapı 27B) pozitif yapısal bulgularını (`parked_discoveries.md`
-§16) Lean 4 çekirdeğinde koşulsuz biçimselleştirir (sıfır No-Go/duvar).
+This standalone module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) unconditionally formalizes the positive structural findings of Phase 99-CoreB
+(Gate 27B, `parked_discoveries.md` §16) in the Lean 4 kernel (zero No-Go/wall).
 -/
 
 @[expose] public section
@@ -24,16 +24,16 @@ open MvPolynomial
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Kuadrik-Çarpım Hilbert–Mumford GIT Kararlılık Kriteri ===
+-- === SECTION 1: Quadric-Product Hilbert–Mumford GIT Stability Criterion ===
 
 section QuadricGITStability
 
-/-- **TEOREM 1 (`quadric_git_symmetric_spectrum_and_block_pos`)**:
-1. Sıfır toplamlı `a : Fin (2 * r) → ℤ` için tüm simetrik çiftler `a_k + a_{2r-1-k} ≤ 0` ise
-   spektrum zorunlu olarak simetriktir: `∀ k < r, a_{2r-1-k} = -a_k`.
-2. Azalmayan-olmayan (büyükten küçüğe sıralı) simetrik spektrumda `0 < a_{r-1}` ve `a_r ≤ 0`
-   (`r` pozitif ağırlık) iken sol-üst `r × (2n - r)` bloğundaki her `(i, j)` çifti için
-   `0 < a_i + a_j` (enine `Q_1 ∩ Q_2 ∩ Q_3` için `μ(Q_1 Q_2 Q_3, a) > 0` kanıtının çekirdeği!). -/
+/-- **THEOREM 1 (`quadric_git_symmetric_spectrum_and_block_pos`)**:
+1. For zero-sum `a : Fin (2 * r) → ℤ`, if all symmetric pairs satisfy `a_k + a_{2r-1-k} ≤ 0`,
+   then the spectrum is necessarily symmetric: `∀ k < r, a_{2r-1-k} = -a_k`.
+2. In a non-increasing (sorted descending) symmetric spectrum with `0 < a_{r-1}` and `a_r ≤ 0`
+   (`r` positive weights), `0 < a_i + a_j` for every `(i, j)` pair in the top-left `r × (2n - r)`
+   block (the core of the `μ(Q_1 Q_2 Q_3, a) > 0` proof for transverse `Q_1 ∩ Q_2 ∩ Q_3`!). -/
 theorem quadric_git_symmetric_spectrum_and_block_pos :
     (∀ (r : ℕ) (a : Fin (2 * r) → ℤ),
       (∑ i : Fin (2 * r), a i) = 0 →
@@ -77,16 +77,16 @@ theorem quadric_git_symmetric_spectrum_and_block_pos :
 
 end QuadricGITStability
 
--- === BÖLÜM 2: Plücker + AM-GM `SP^{2,2}` Keskinliği (`ε ≥ 1/4`) ===
+-- === SECTION 2: Plücker + AM-GM `SP^{2,2}` Sharpness (`ε ≥ 1/4`) ===
 
 section PluckerAMGM
 
-/-- **TEOREM 2 (`plucker_amgm_sp22_bound_and_ei4_threshold`)**:
-Plücker ilişkisini (`z₀ z₅ - z₁ z₄ + z₂ z₃ = 0`) sağlayan her ayrışabilir `z : Fin 6 → ℂ`
-(ve her sonlu pozitif toplamı `H_{ab} = ∑_s z_s a · conj(z_s b)`) için:
+/-- **THEOREM 2 (`plucker_amgm_sp22_bound_and_ei4_threshold`)**:
+For every decomposable `z : Fin 6 → ℂ` satisfying the Plücker relation (`z₀ z₅ - z₁ z₄ + z₂ z₃ = 0`)
+(and every finite positive sum `H_{ab} = ∑_s z_s a · conj(z_s b)`):
 1. `‖z₀ · conj(z₅)‖ ≤ (‖z₁‖² + ‖z₂‖² + ‖z₃‖² + ‖z₄‖²) / 2`,
-2. Sonlu toplamlar: `‖∑_s z_s 0 · conj(z_s 5)‖ ≤ (1/2) ∑_s ∑_{k=1}^4 ‖z_s k‖²`,
-3. DELV sınıfı `η_+ + ε ω²` (`H₀₅ = 1`, `H₁₁ = H₂₂ = H₃₃ = H₄₄ = 2 ε`) için
+2. Finite sums: `‖∑_s z_s 0 · conj(z_s 5)‖ ≤ (1/2) ∑_s ∑_{k=1}^4 ‖z_s k‖²`,
+3. For the DELV class `η_+ + ε ω²` (`H₀₅ = 1`, `H₁₁ = H₂₂ = H₃₃ = H₄₄ = 2 ε`),
    `1 ≤ (1/2)(2ε + 2ε + 2ε + 2ε) ↔ 1/4 ≤ ε`! -/
 theorem plucker_amgm_sp22_bound_and_ei4_threshold :
     (∀ z : Fin 6 → ℂ, z 0 * z 5 - z 1 * z 4 + z 2 * z 3 = 0 →
@@ -121,24 +121,24 @@ theorem plucker_amgm_sp22_bound_and_ei4_threshold :
 
 end PluckerAMGM
 
--- === BÖLÜM 3: `K3 × K3` `M_eff = 25/56` & `X₄'` Kesişim Pozitif-Tanımlılığı ===
+-- === SECTION 3: `K3 × K3` `M_eff = 25/56` & `X₄'` Intersection Positive-Definiteness ===
 
 section IntersectionCones
 
-/-- `K3 × K3` (`ρ = 1`, `h² = 4`) `(p₁, p₂, h₁ h₂, Δ)` bazında `4 × 4` kesişim matrisi. -/
+/-- `4 × 4` intersection matrix for `K3 × K3` (`ρ = 1`, `h² = 4`) in the basis `(p₁, p₂, h₁ h₂, Δ)`. -/
 def k3xK3Gram : Matrix (Fin 4) (Fin 4) ℚ :=
   !![0, 1, 0, 1;
      1, 0, 0, 1;
      0, 0, 16, 4;
      1, 1, 4, 24]
 
-/-- **TEOREM 3 (`k3xk3_gram_det_and_meff_25_56`)**:
-`K3 × K3` (`ρ = 1`) kesişim matrisi `k3xK3Gram` için:
+/-- **THEOREM 3 (`k3xk3_gram_det_and_meff_25_56`)**:
+For the `K3 × K3` (`ρ = 1`) intersection matrix `k3xK3Gram`:
 1. `det = -336`,
-2. `Δ_prim = (-1, -1, -1/4, 1)` vektörü `(p₁, p₂, h₁ h₂)`'ye diktir ve `Δ_prim² = 21`,
+2. The vector `Δ_prim = (-1, -1, -1/4, 1)` is orthogonal to `(p₁, p₂, h₁ h₂)` and `Δ_prim² = 21`,
 3. `Δ · Z_q = -14`, `Δ · Z_bitan = -80` (`Δ ∉ Nef²`),
 4. `-Δ_prim + (25/56) · (h₁ + h₂)² = (11/14) Z_q + (1/28) Z_bitan ∈ Eff²`,
-5. `N_{Z_q} = (13/2, 13/2, 11/4, -1)` için `N_{Z_q} · (Δ - a · h₁ h₂) = -40 a`! -/
+5. For `N_{Z_q} = (13/2, 13/2, 11/4, -1)`, `N_{Z_q} · (Δ - a · h₁ h₂) = -40 a`! -/
 theorem k3xk3_gram_det_and_meff_25_56 :
     let amp : Fin 4 → ℚ := ![4, 4, 2, 0]
     let dlt : Fin 4 → ℚ := ![0, 0, 0, 1]
@@ -167,10 +167,10 @@ theorem k3xk3_gram_det_and_meff_25_56 :
   · simp [k3xK3Gram, dotProduct, Matrix.mulVec, Fin.sum_univ_four]
     ring
 
-/-- **TEOREM 4 (`x4_planes_veronese_gram_posdef_and_rank1_norm`)**:
-Simetrisiz `X₄' ⊃ Π₁ ⊔ Π₂ ⊔ V₄` `(h², Π₁, Π₂, V₄)` kesişim matrisi kesin pozitif tanımlıdır
-(`det = 3220`, açık kareler toplamı `vᵀ M v = 4 u₀² + (27/4) u₁² + (182/27) u₂² + (3220/182) u₃²`),
-ve `γ = Π₁ + 2 Π₂ + 3 Π₃ + 4 Π₄` için `γ² = 210`, `γ_prim² = 185`, `γ₀² = 740`! -/
+/-- **THEOREM 4 (`x4_planes_veronese_gram_posdef_and_rank1_norm`)**:
+The asymmetric `X₄' ⊃ Π₁ ⊔ Π₂ ⊔ V₄` `(h², Π₁, Π₂, V₄)` intersection matrix is strictly positive-definite
+(`det = 3220`, explicit sum of squares `vᵀ M v = 4 u₀² + (27/4) u₁² + (182/27) u₂² + (3220/182) u₃²`),
+and for `γ = Π₁ + 2 Π₂ + 3 Π₃ + 4 Π₄`, `γ² = 210`, `γ_prim² = 185`, `γ₀² = 740`! -/
 theorem x4_planes_veronese_gram_posdef_and_rank1_norm :
     let M : Matrix (Fin 4) (Fin 4) ℚ :=
       !![4, 1, 1, 4;
@@ -215,17 +215,16 @@ theorem x4_planes_veronese_gram_posdef_and_rank1_norm :
 
 end IntersectionCones
 
--- === BÖLÜM 4: `X₆^Fer` `1001 ⊕ 750` Ayrışması, `S₂₇` `Φ₁` & Steenbrink Toplamları ===
+-- === SECTION 4: `X₆^Fer` `1001 ⊕ 750` Decomposition, `S₂₇` `Φ₁` & Steenbrink Totals ===
 
 section FermatSexticAndSteenbrink
 
-/-- **TEOREM 5 (`fermat_sextic_s27_cubic_phi1_sum_sq_over_ring`)**:
-Her değişmeli halka `R` (sıfır bölme, her karakteristik!) ve her `c : Fin 6 → R` için,
-`F₆ = ∑ x_k⁶`, `G = ∑ c_k x_k³`, `A_{S₂₇} = (∏ x_j)²` ve `P_k = c_k · (∏_{j ≠ k} x_j)²`
-alındığında:
+/-- **THEOREM 5 (`fermat_sextic_s27_cubic_phi1_sum_sq_over_ring`)**:
+For every commutative ring `R` (no division, any characteristic!) and every `c : Fin 6 → R`,
+taking `F₆ = ∑ x_k⁶`, `G = ∑ c_k x_k³`, `A_{S₂₇} = (∏ x_j)²`, and `P_k = c_k · (∏_{j ≠ k} x_j)²`:
 1. `P · ∇F₆ = 6 · G · A_{S₂₇}`,
 2. `div(P) = 0`,
-3. `Φ₁(G; P) = -3 · (∑ c_k²) · A_{S₂₇}` (dolayısıyla `∑ c_k² = 0 ⇒ Φ₁(G; P) = 0`!). -/
+3. `Φ₁(G; P) = -3 · (∑ c_k²) · A_{S₂₇}` (hence `∑ c_k² = 0 ⇒ Φ₁(G; P) = 0`!). -/
 theorem fermat_sextic_s27_cubic_phi1_sum_sq_over_ring {R : Type*} [CommRing R] (c : Fin 6 → R) :
     let F₆ : MvPolynomial (Fin 6) R := ∑ k : Fin 6, X k ^ 6
     let G : MvPolynomial (Fin 6) R := ∑ k : Fin 6, C (c k) * X k ^ 3
@@ -295,12 +294,12 @@ theorem fermat_sextic_s27_cubic_phi1_sum_sq_over_ring {R : Type*} [CommRing R] (
   simp only [phiOp, hdiv, hdotG, mul_zero, Nat.cast_one, one_mul, zero_sub]
   ring
 
-/-- **TEOREM 6 (`fermat_sextic_1001_750_and_steenbrink_totals`)**:
-1. `X₆^Fer` `R^{12}`'nin `18` `S₆`-yörüngesinin tam `1001 ⊕ 750 = 1751` ayrışması
-   (`555` adet `m₀^mon = 1`, `195` adet `m₀^mon = 2` `750`-sektörde; `243 = 3⁵` ODP düğümü),
-2. Tip-III Steenbrink ağırlık toplamları ve `N` Jordan blokları:
+/-- **THEOREM 6 (`fermat_sextic_1001_750_and_steenbrink_totals`)**:
+1. Exact `1001 ⊕ 750 = 1751` decomposition of the `18` `S₆`-orbits of `X₆^Fer` `R^{12}`
+   (`555` with `m₀^mon = 1`, `195` with `m₀^mon = 2` in the `750`-sector; `243 = 3⁵` ODP nodes),
+2. Type-III Steenbrink weight totals and `N` Jordan blocks:
    `X₆ ⇝ Q₁ Q₂ Q₃` (`2606`, `rk N = 344, rk N² = 21`), `X₄ ⇝ L₁ L₂ Q₃` (`184`, `rk N = 20`),
-   `K3 × K3 II × II` (`484`, ilkel `441`). -/
+   `K3 × K3 II × II` (`484`, primitive `441`). -/
 theorem fermat_sextic_1001_750_and_steenbrink_totals :
     (20 + 180 + 90 + 180 + 360 + 30 + 20 + 90 + 30 + 1 = 1001) ∧
     (15 + 15 + 180 + 180 + 60 + 60 + 120 + 120 = 750) ∧
@@ -315,8 +314,8 @@ theorem fermat_sextic_1001_750_and_steenbrink_totals :
     (4 + 72 + 332 + 72 + 4 = 484 ∧ 4 + 68 + 297 + 68 + 4 = 441) := by
   decide
 
-/-- **TEOREM 7 (`quadric_git_plucker_cone_fermat_sextic_phase99_master_synthesis`)**:
-Faz 99-CoreB (Rapor 25) pozitif yapısal teoremlerinin tek çatı sentezi (`TEST 59`). -/
+/-- **THEOREM 7 (`quadric_git_plucker_cone_fermat_sextic_phase99_master_synthesis`)**:
+Unified synthesis of the Phase 99-CoreB (Report 25) positive structural theorems (`TEST 59`). -/
 theorem quadric_git_plucker_cone_fermat_sextic_phase99_master_synthesis :
     (∀ (r : ℕ) (a : Fin (2 * r) → ℤ),
       (∑ i : Fin (2 * r), a i) = 0 →

@@ -46,7 +46,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: `ℂ^s \ V(g)` Bağlantılılığı ve Çok Değişkenli Liouville Teoremi ===
+-- === SECTION 1: Connectedness of `ℂ^s \ V(g)` and Multivariate Liouville's Theorem ===
 
 section ConnectedComplAndLiouville
 
@@ -620,7 +620,7 @@ theorem exists_mvPolynomial_of_differentiableOn_polyGrowth :
 
 end ConnectedComplAndLiouville
 
--- === BÖLÜM 2: Pürüzsüz Afin Halkaların İndirgenmişliği, Tamlık Bölgesi ve Yoğunluk ===
+-- === SECTION 2: Reducedness, Integral Domain Property and Density of Smooth Affine Rings ===
 
 section SmoothDomainAndDensity
 
@@ -835,7 +835,7 @@ theorem dense_zariskiOpen_complexPoints_of_irreducible {X : Scheme.{u}} {d : ℕ
 
 end SmoothDomainAndDensity
 
--- === BÖLÜM 3: Noether Normalizasyonu, İlkel Eleman ve İndirgenemez Çeşit Bağlantılılığı ===
+-- === SECTION 3: Noether Normalization, Primitive Element and Connectedness of Irreducible Varieties ===
 
 section IrreducibleConnected
 
@@ -2559,7 +2559,7 @@ theorem irreducible_smoothProjective_connectedSpace {X : Scheme.{u}} (d : ℕ)
 
 end IrreducibleConnected
 
--- === BÖLÜM 4: İndirgenemez Bileşen Ayrışımı ve Koşulsuz Eşboyut-0 Clay Hodge Varsayımı ===
+-- === SECTION 4: Irreducible Component Decomposition and Unconditional Codimension-0 Clay Hodge Conjecture ===
 
 section UnconditionalCodimZero
 

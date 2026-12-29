@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security & Formal-Soundness Vulnerability (Private Advisory)
+    url: https://github.com/ahmetozer27/HodgeConjecture/security/advisories/new
+    about: Privately report a supply-chain, CI, or security vulnerability via GitHub Security Advisories.

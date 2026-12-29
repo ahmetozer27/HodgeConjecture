@@ -9,34 +9,34 @@ public import HodgeConjecture.Research.FermatNonAbelianWallAndD42EllipticFibrati
 public import HodgeConjecture.Research.FermatAokiUnirationalEscape
 
 /-!
-# Faz 51D: Evrensel Mod-3 CRT İnvolüsyon `ℙ⁴`-Rasyonellik Makinesi (`d = 42, 60, 78`)
+# Phase 51D: Universal Mod-3 CRT Involution `ℙ⁴`-Rationality Machine (`d = 42, 60, 78`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), süper-sert Fermat 4-katlılarında dört açık yörüngeyi
-(`d = 42` #2, `d = 60`, `d = 78` #3 ve `d = 78` #4) tek bir evrensel **Mod-3 CRT involüsyon**
-(`t ≡ -1 (mod 3)`, `t ≡ 1 (mod D/3)`) ve `U = (1 + r) / y`, `V = r / y²`,
-`(1 + r³) / y³ = U³ - 3 U V` doğrusal-`V` indirgemesiyle doğrudan **`ℙ⁴`'e derece-1 birasyonel**
-kılar ve resmi Clay rasyonel-model & yörünge-çöküş köprüsüne bağlar:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`,
+`0 opaque`), this standalone research module renders four open orbits in super-rigid Fermat 4-folds
+(`d = 42` #2, `d = 60`, `d = 78` #3, and `d = 78` #4) directly **degree-1 birational to `ℙ⁴`** via a
+single universal **Mod-3 CRT involution** (`t ≡ -1 (mod 3)`, `t ≡ 1 (mod D/3)`) and the linear-in-`V`
+reduction `U = (1 + r) / y`, `V = r / y²`, `(1 + r³) / y³ = U³ - 3 U V`, and connects them to the
+official Clay rational-model & orbit-collapse bridge:
 
-1. **Bölüm 1 — Evrensel Mod-3 İnvolüsyon Çekirdeği
+1. **Section 1 — Universal Mod-3 Involution Core
    (`mod3Involution_cubic_identity_and_quadratic_fiber`)**:
-   - `g₂(r, y) = (r⁻¹, y / r)` involüsyonu altında `U = (1 + r) / y` ve `V = r / y²` değişmezdir,
-   - `(1 + r³) / y³ = U³ - 3 U V` ve `(T - y⁻¹)(T - r / y) = T² - U T + V`.
-2. **Bölüm 2 — `d = 42` #2 (`(2,3,16,33,36,36)`) `ℙ⁴`-Rasyonelliği & `V₄` `(0,0,6,0,0)` Çöküşü**:
-   - `fermat_d42_second_g2_quotient_rational_P4`: Doğrusal-`V` çözümü
-     `V = -x₄ x₅ (U³ + x₄ + x₅) / (s(1 + s²) - 3 U x₄ x₅)`, homojen derece-42 kök `z = r² s / y³`,
-     kesin `g₂(z) = z²⁹ / (u₀¹ u₁² u₂¹¹ u₃²² u₄²⁴ u₅²⁴)` ve açık `ℚ`-noktası `(2, 2, 1, 2, -1)`.
-   - `fermat_d42_second_V4_hodge_profile_pure_22`: `V₄ = ⟨g₁, g₂⟩` profili **`(0, 0, 6, 0, 0)`**.
-3. **Bölüm 3 — `d = 60` (`(3,4,30,44,48,51)`, `t = 41`) `ℙ⁴`-Rasyonelliği & `(0,0,8,0,0)`**:
-   - `fermat_d60_t41_g2_quotient_rational_P4`: Kesin 60. kök `z = s X⁵ r³ / (y⁴ w⁶)`,
-     doğrusal-`V` `ℙ⁴`-rasyonelliği `V = -(1 + s² + (X/w²)⁴ + X U³) / (X(w - 3 U))`,
-     `gcd(20, 17) = 1` derece-1 birasyonelliği ve **`(0, 0, 8, 0, 0)`** Hodge profili!
-4. **Bölüm 4 — `d = 78` #3 & #4 Açık Derece-1 `ℙ⁴`-Rasyonelliği**:
+   - Under the involution `g₂(r, y) = (r⁻¹, y / r)`, `U = (1 + r) / y` and `V = r / y²` are invariant,
+   - `(1 + r³) / y³ = U³ - 3 U V` and `(T - y⁻¹)(T - r / y) = T² - U T + V`.
+2. **Section 2 — `d = 42` #2 (`(2,3,16,33,36,36)`) `ℙ⁴`-Rationality & `V₄` `(0,0,6,0,0)` Collapse**:
+   - `fermat_d42_second_g2_quotient_rational_P4`: Linear-in-`V` solution
+     `V = -x₄ x₅ (U³ + x₄ + x₅) / (s(1 + s²) - 3 U x₄ x₅)`, homogeneous degree-42 root `z = r² s / y³`,
+     exact `g₂(z) = z²⁹ / (u₀¹ u₁² u₂¹¹ u₃²² u₄²⁴ u₅²⁴)`, and explicit `ℚ`-point `(2, 2, 1, 2, -1)`.
+   - `fermat_d42_second_V4_hodge_profile_pure_22`: `V₄ = ⟨g₁, g₂⟩` profile **`(0, 0, 6, 0, 0)`**.
+3. **Section 3 — `d = 60` (`(3,4,30,44,48,51)`, `t = 41`) `ℙ⁴`-Rationality & `(0,0,8,0,0)`**:
+   - `fermat_d60_t41_g2_quotient_rational_P4`: Exact 60th root `z = s X⁵ r³ / (y⁴ w⁶)`,
+     linear-in-`V` `ℙ⁴`-rationality `V = -(1 + s² + (X/w²)⁴ + X U³) / (X(w - 3 U))`,
+     `gcd(20, 17) = 1` degree-1 birationality, and **`(0, 0, 8, 0, 0)`** Hodge profile!
+4. **Section 4 — `d = 78` #3 & #4 Explicit Degree-1 `ℙ⁴`-Rationality**:
    - `fermat_d78_third_g2_quotient_rational_P4`: `61·α mod 78 = (61, 36, 66, 15, 35, 21)`,
-     `𝔾_m`-ayar sabitlemesi `s = 1` ile `(U, q, X, c₁)` derece-1 `ℙ⁴`-rasyonelliği.
+     degree-1 `ℙ⁴`-rationality in `(U, q, X, c₁)` with `𝔾_m`-gauge fixing `s = 1`.
    - `fermat_d78_fourth_g2_quotient_rational_P4`: `67·α mod 78 = (56, 57, 4, 42, 9, 66)`,
-     `X = 1` ve `(W, Q, s, u₄)` (`W = U³, T = V/U², Q = q/U`) ile derece-1 `ℙ⁴`-rasyonelliği.
-5. **Bölüm 5 — Resmi Clay Rasyonel-Model Köprüsü, `ℚ[G]`-Yörünge Çöküşü & Yüksek Derece Sayımı**:
+     degree-1 `ℙ⁴`-rationality with `X = 1` and `(W, Q, s, u₄)` (`W = U³, T = V/U², Q = q/U`).
+5. **Section 5 — Official Clay Rational-Model Bridge, `ℚ[G]`-Orbit Collapse & Higher-Degree Census**:
    - `fermat_mod3_rational_quotient_clayHodge_and_orbit_collapse`,
    - `fermat_mod3_swap_higher_degree_census` (`d = 102, 114, 120`),
    - `fermat_phase51_mod3_rationality_master_synthesis`.
@@ -52,27 +52,27 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Evrensel Mod-3 CRT İnvolüsyon Çekirdeği (U³ - 3 U V) ===
+-- === SECTION 1: Universal Mod-3 CRT Involution Core (U³ - 3 U V) ===
 
 section Mod3InvolutionCore
 
-/-- Evrensel Mod-3 CRT involüsyonu `g₂(r, y) = (r⁻¹, y / r)` altında değişmez toplam koordinatı
+/-- Invariant sum coordinate under the universal Mod-3 CRT involution `g₂(r, y) = (r⁻¹, y / r)`:
 `U := (1 + r) / y = y⁻¹ + r / y`. -/
 def mod3InvolutionU {K : Type*} [Field K] (r y : K) : K :=
   (1 + r) / y
 
-/-- Evrensel Mod-3 CRT involüsyonu `g₂(r, y) = (r⁻¹, y / r)` altında değişmez çarpım koordinatı
+/-- Invariant product coordinate under the universal Mod-3 CRT involution `g₂(r, y) = (r⁻¹, y / r)`:
 `V := r / y² = y⁻¹ · (r / y)`. -/
 def mod3InvolutionV {K : Type*} [Field K] (r y : K) : K :=
   r / y ^ 2
 
-/-- **EVRENSEL MOD-3 İNVOLÜSYON KÜBİK ÖZDEŞLİĞİ VE KARESEL LİF TEOREMİ
+/-- **UNIVERSAL MOD-3 INVOLUTION CUBIC IDENTITY AND QUADRATIC FIBER THEOREM
 (`mod3Involution_cubic_identity_and_quadratic_fiber`)**:
-Her `K` cisminde `r ≠ 0`, `y ≠ 0` için `g₂(r, y) = (r⁻¹, y / r)`:
-1. Kesin bir involüsyondur (`g₂² = id`),
-2. `U = (1 + r) / y` ve `V = r / y²` fonksiyonlarını tam olarak sabit bırakır,
-3. `(1 + r³) / y³ = U³ - 3 U V` (dolayısıyla kübik toplam `V`'de **DOĞRUSALDIR**!),
-4. `y⁻¹` ve `r / y` kesin olarak `T² - U T + V = 0` karesel lifinin iki köküdür! -/
+Over any field `K`, for `r ≠ 0`, `y ≠ 0`, `g₂(r, y) = (r⁻¹, y / r)`:
+1. Is an exact involution (`g₂² = id`),
+2. Fixes the functions `U = (1 + r) / y` and `V = r / y²` identically,
+3. Satisfies `(1 + r³) / y³ = U³ - 3 U V` (hence the cubic sum is **LINEAR** in `V`!),
+4. `y⁻¹` and `r / y` are the exact two roots of the quadratic fiber `T² - U T + V = 0`! -/
 theorem mod3Involution_cubic_identity_and_quadratic_fiber {K : Type*} [Field K]
     (r y : K) (hr : r ≠ 0) (hy : y ≠ 0) :
     ((r⁻¹)⁻¹ = r ∧ (y / r) / r⁻¹ = y) ∧
@@ -90,23 +90,23 @@ theorem mod3Involution_cubic_identity_and_quadratic_fiber {K : Type*} [Field K]
 
 end Mod3InvolutionCore
 
--- === BÖLÜM 2: d = 42 #2 Açık ℙ⁴-Rasyonelliği & V₄ (0, 0, 6, 0, 0) Çöküşü ===
+-- === SECTION 2: d = 42 #2 Explicit ℙ⁴-Rationality & V₄ (0, 0, 6, 0, 0) Collapse ===
 
 section FermatD42SecondRationality
 
-/-- `d = 42` #2 (`α₂ = (2, 3, 16, 33, 36, 36)`) karakter 6-lısı. -/
+/-- Character 6-tuple for `d = 42` #2 (`α₂ = (2, 3, 16, 33, 36, 36)`). -/
 def fermatD42SecondTuple : Fin 6 → ℕ :=
   ![2, 3, 16, 33, 36, 36]
 
-/-- `Y_max(α) / ⟨g₂⟩` bölümünde `k ↔ t·k (mod D)` eşleşmesi altında hayatta kalan
-sırasız `{k, t·k}` ağırlık-`w` çiftlerinin sayısı (`k < (t * k) % D`). -/
+/-- Number of unordered weight-`w` pairs `{k, t·k}` surviving in the quotient `Y_max(α) / ⟨g₂⟩`
+under the matching `k ↔ t·k (mod D)` (`k < (t * k) % D`). -/
 def mod3SwapPairWeightCount (D : ℕ) (α : Fin 6 → ℕ) (t w : ℕ) : ℕ :=
   ((Finset.Ioo 0 D).filter fun k ↦
     k < (t * k) % D ∧
     (∀ i : Fin 6, (k * α i) % D ≠ 0) ∧
     (∑ i : Fin 6, (k * α i) % D) = w * D).card
 
-/-- `Y_max(α) / V₄` (`V₄ = ⟨g₁, g₂⟩`) bölümünde hayatta kalan tek-`k` ağırlık-`w` çift sayısı. -/
+/-- Number of odd-`k` weight-`w` pairs surviving in the quotient `Y_max(α) / V₄` (`V₄ = ⟨g₁, g₂⟩`). -/
 def mod3V4OddPairWeightCount (D : ℕ) (α : Fin 6 → ℕ) (t w : ℕ) : ℕ :=
   ((Finset.Ioo 0 D).filter fun k ↦
     k % 2 = 1 ∧
@@ -114,21 +114,21 @@ def mod3V4OddPairWeightCount (D : ℕ) (α : Fin 6 → ℕ) (t w : ℕ) : ℕ :=
     (∀ i : Fin 6, (k * α i) % D ≠ 0) ∧
     (∑ i : Fin 6, (k * α i) % D) = w * D).card
 
-/-- **`d = 42` #2 AÇIK `ℙ⁴`-RASYONELLİĞİ (`fermat_d42_second_g2_quotient_rational_P4`)**:
-`α₂ = (2, 3, 16, 33, 36, 36)` (`t = 29, swap(0, 2)`) için:
-1. `u₄ = x₄ y³`, `u₅ = x₅ y³`, `U = (1+r)/y`, `V = r/y²` altında
-   `d42SecondCRTFourfoldPoly r s y (x₄ y³) (x₅ y³)` tam olarak `y⁹` katı bir **`V`-doğrusal**
-   polinoma çarpanlanır: `V · (s(1 + s²) - 3 U x₄ x₅) + x₄ x₅ (U³ + x₄ + x₅)`,
-2. `s(1 + s²) - 3 U x₄ x₅ ≠ 0` üzerinde tek rasyonel çözüm
-   `V = -x₄ x₅ (U³ + x₄ + x₅) / (s(1 + s²) - 3 U x₄ x₅)` bölüm denklemini özdeş sıfırlar
-   (**`Y_max(α₂) / ⟨g₂⟩ ≈ ℙ⁴`**, serbest koordinatlar `(U, s, x₄, x₅)`!),
-3. Homojen koordinatlar `u₀ = y⁻³`, `u₂ = r³ / y³`, `u₄ = x₄`, `u₅ = x₅`,
-   `u₃ = -((1 + r³)/y³ + x₄ + x₅) / (1 + s²)`, `u₁ = s² u₃` ve `z = r² s / y³` için:
+/-- **`d = 42` #2 EXPLICIT `ℙ⁴`-RATIONALITY (`fermat_d42_second_g2_quotient_rational_P4`)**:
+For `α₂ = (2, 3, 16, 33, 36, 36)` (`t = 29, swap(0, 2)`):
+1. Under `u₄ = x₄ y³`, `u₅ = x₅ y³`, `U = (1+r)/y`, `V = r/y²`,
+   `d42SecondCRTFourfoldPoly r s y (x₄ y³) (x₅ y³)` factors as `y⁹` times a polynomial **linear in `V`**:
+   `V · (s(1 + s²) - 3 U x₄ x₅) + x₄ x₅ (U³ + x₄ + x₅)`,
+2. On `s(1 + s²) - 3 U x₄ x₅ ≠ 0`, the unique rational solution
+   `V = -x₄ x₅ (U³ + x₄ + x₅) / (s(1 + s²) - 3 U x₄ x₅)` identically vanishes the quotient equation
+   (**`Y_max(α₂) / ⟨g₂⟩ ≈ ℙ⁴`**, free coordinates `(U, s, x₄, x₅)`!),
+3. For homogeneous coordinates `u₀ = y⁻³`, `u₂ = r³ / y³`, `u₄ = x₄`, `u₅ = x₅`,
+   `u₃ = -((1 + r³)/y³ + x₄ + x₅) / (1 + s²)`, `u₁ = s² u₃`, and `z = r² s / y³`:
    - `u₀ + u₁ + u₂ + u₃ + u₄ + u₅ = 0`,
    - `z⁴² = u₀² u₁³ u₂¹⁶ u₃³³ u₄³⁶ u₅³⁶`,
-   - `g₂(r, y) = (r⁻¹, y/r)` eylemi `u₀ ↔ u₂`'yi takas eder, `u₁, u₃, u₄, u₅`'i sabit bırakır ve
-     kesin olarak **`g₂(z) = z²⁹ / (u₀¹ u₁² u₂¹¹ u₃²² u₄²⁴ u₅²⁴)`** sağlar,
-4. Sabit-olmayan açık `ℚ`-noktası: `(r, s, y, x₄, x₅) = (2, 2, 1, 2, -1)` (`U = 3, V = 2`). -/
+   - the action `g₂(r, y) = (r⁻¹, y/r)` swaps `u₀ ↔ u₂`, fixes `u₁, u₃, u₄, u₅`, and
+     satisfies **`g₂(z) = z²⁹ / (u₀¹ u₁² u₂¹¹ u₃²² u₄²⁴ u₅²⁴)`** identically,
+4. Non-fixed explicit `ℚ`-point: `(r, s, y, x₄, x₅) = (2, 2, 1, 2, -1)` (`U = 3, V = 2`). -/
 theorem fermat_d42_second_g2_quotient_rational_P4 :
     (∀ {K : Type u} [Field K] (r s y x₄ x₅ : K), y ≠ 0 →
       d42SecondCRTFourfoldPoly r s y (x₄ * y ^ 3) (x₅ * y ^ 3) =
@@ -205,12 +205,12 @@ theorem fermat_d42_second_g2_quotient_rational_P4 :
     exact ⟨hsum, hz42, hswap, hgz⟩
   · unfold d42SecondCRTFourfoldPoly mod3InvolutionU; norm_num
 
-/-- **`d = 42` #2 `V₄ = ⟨g₁, g₂⟩` SAF-`(2, 2)` HODGE PROFİLİ `(0, 0, 6, 0, 0)`
+/-- **`d = 42` #2 `V₄ = ⟨g₁, g₂⟩` PURE-`(2, 2)` HODGE PROFILE `(0, 0, 6, 0, 0)`
 (`fermat_d42_second_V4_hodge_profile_pure_22`)**:
-`α₂ = (2, 3, 16, 33, 36, 36)` için:
-1. `V₄ = ⟨g₁, g₂⟩` bölümü altında `(h^{4,0}, h^{3,1}, h^{2,2}, h^{1,3}, h^{0,4}) = (0, 0, 6, 0, 0)`!
-2. Sağ kalan 6 tek çift kesin olarak `(1,29), (5,19), (11,25), (13,41), (17,31), (23,37)`'dir!
-3. `(ℤ/42ℤ)×` içindeki tüm 12 birim `u ≠ 29 u (mod 42)` olup ağırlık `3` (`H^{2,2}`) taşır! -/
+For `α₂ = (2, 3, 16, 33, 36, 36)`:
+1. Under the `V₄ = ⟨g₁, g₂⟩` quotient, `(h^{4,0}, h^{3,1}, h^{2,2}, h^{1,3}, h^{0,4}) = (0, 0, 6, 0, 0)`!
+2. The 6 surviving odd pairs are precisely `(1,29), (5,19), (11,25), (13,41), (17,31), (23,37)`!
+3. All 12 units in `(ℤ/42ℤ)×` satisfy `u ≠ 29 u (mod 42)` and carry weight `3` (`H^{2,2}`)! -/
 theorem fermat_d42_second_V4_hodge_profile_pure_22 :
     (mod3V4OddPairWeightCount 42 fermatD42SecondTuple 29 1 = 0 ∧
      mod3V4OddPairWeightCount 42 fermatD42SecondTuple 29 2 = 0 ∧
@@ -228,7 +228,7 @@ theorem fermat_d42_second_V4_hodge_profile_pure_22 :
 
 end FermatD42SecondRationality
 
--- === BÖLÜM 3: d = 60 (t = 41) Açık ℙ⁴-Rasyonelliği & (0, 0, 8, 0, 0) Çöküşü ===
+-- === SECTION 3: d = 60 (t = 41) Explicit ℙ⁴-Rationality & (0, 0, 8, 0, 0) Collapse ===
 
 section FermatD60Rationality
 
@@ -236,18 +236,18 @@ section FermatD60Rationality
 def fermatD60Mod3Tuple : Fin 6 → ℕ :=
   ![3, 4, 30, 44, 48, 51]
 
-/-- **`d = 60` (`(3,4,30,44,48,51)`, `t = 41`) AÇIK DERECE-1 `ℙ⁴`-RASYONELLİĞİ & `(0,0,8,0,0)`
+/-- **`d = 60` (`(3,4,30,44,48,51)`, `t = 41`) EXPLICIT DEGREE-1 `ℙ⁴`-RATIONALITY & `(0,0,8,0,0)`
 (`fermat_d60_t41_g2_quotient_rational_P4`)**:
-1. Bézout kimliği `7·40 - 7·45 + 36 = 1`, `IsGaloisOrbitPermStab 60 α 41 (swap 1 3)` ve saf
-   Shioda Hodge koşulu (`∀ u ∈ (ℤ/60ℤ)×, ∑ (u·α_i % 60) = 180`),
-2. `u₀ = 1`, `u₁ = X / y³`, `u₂ = s²`, `u₃ = X r³ / y³`, `u₄ = X V w`, `u₅ = (X / w²)⁴` için:
-   - Hiperdüzlem `∑ u_i = V · X (w - 3 U) + (1 + s² + (X / w²)⁴ + X U³)`,
-   - Doğrusal-`V` `ℙ⁴`-rasyonelliği `V = -(1 + s² + (X / w²)⁴ + X U³) / (X(w - 3 U))`
-     (4 serbest parametre `(U, s, X, w)` ve `gcd(20, 17) = 1`: **derece-1 birasyonellik**!),
-   - Kesin 60. kök `z = s X⁵ r³ / (y⁴ w⁶)` doğrudan `z⁶⁰ = u₀³ u₁⁴ u₂³⁰ u₃⁴⁴ u₄⁴⁸ u₅⁵¹` sağlar,
-   - `g₂(r, y) = (r⁻¹, y/r)` eylemi `u₁ ↔ u₃`'ü takas eder, `u₀, u₂, u₄, u₅`'i sabitler ve
-     kesin olarak **`g₂(z) = z⁴¹ / (u₀² u₁² u₂²⁰ u₃³⁰ u₄³² u₅³⁴)`** sağlar,
-3. `Y_max / ⟨g₂⟩` bölümünün Hodge profili doğrudan **`(0, 0, 8, 0, 0)`** olur! -/
+1. Bézout identity `7·40 - 7·45 + 36 = 1`, `IsGaloisOrbitPermStab 60 α 41 (swap 1 3)`, and pure
+   Shioda Hodge condition (`∀ u ∈ (ℤ/60ℤ)×, ∑ (u·α_i % 60) = 180`),
+2. For `u₀ = 1`, `u₁ = X / y³`, `u₂ = s²`, `u₃ = X r³ / y³`, `u₄ = X V w`, `u₅ = (X / w²)⁴`:
+   - Hyperplane `∑ u_i = V · X (w - 3 U) + (1 + s² + (X / w²)⁴ + X U³)`,
+   - Linear-in-`V` `ℙ⁴`-rationality `V = -(1 + s² + (X / w²)⁴ + X U³) / (X(w - 3 U))`
+     (4 free parameters `(U, s, X, w)` and `gcd(20, 17) = 1`: **degree-1 birationality**!),
+   - Exact 60th root `z = s X⁵ r³ / (y⁴ w⁶)` directly satisfies `z⁶⁰ = u₀³ u₁⁴ u₂³⁰ u₃⁴⁴ u₄⁴⁸ u₅⁵¹`,
+   - The action `g₂(r, y) = (r⁻¹, y/r)` swaps `u₁ ↔ u₃`, fixes `u₀, u₂, u₄, u₅`, and
+     satisfies **`g₂(z) = z⁴¹ / (u₀² u₁² u₂²⁰ u₃³⁰ u₄³² u₅³⁴)`** identically,
+3. The Hodge profile of the quotient `Y_max / ⟨g₂⟩` is directly **`(0, 0, 8, 0, 0)`**! -/
 theorem fermat_d60_t41_g2_quotient_rational_P4 :
     ((7 : ℤ) * 40 - 7 * 45 + 36 = 1 ∧ Nat.gcd 20 17 = 1 ∧
      IsGaloisOrbitPermStab 60 fermatD60Mod3Tuple 41 (Equiv.swap 1 3) ∧
@@ -305,7 +305,7 @@ theorem fermat_d60_t41_g2_quotient_rational_P4 :
 
 end FermatD60Rationality
 
--- === BÖLÜM 4: d = 78 #3 ve #4 Açık Derece-1 ℙ⁴-Rasyonelliği ===
+-- === SECTION 4: d = 78 #3 and #4 Explicit Degree-1 ℙ⁴-Rationality ===
 
 section FermatD78Rationality
 
@@ -313,7 +313,7 @@ section FermatD78Rationality
 def fermatD78ThirdOrigTuple : Fin 6 → ℕ :=
   ![1, 30, 42, 45, 53, 63]
 
-/-- `d = 78` #3 Galois eşdeğeri `61 · α mod 78 = (61, 36, 66, 15, 35, 21)`. -/
+/-- Galois equivalent of `d = 78` #3: `61 · α mod 78 = (61, 36, 66, 15, 35, 21)`. -/
 def fermatD78ThirdRepTuple : Fin 6 → ℕ :=
   ![61, 36, 66, 15, 35, 21]
 
@@ -321,22 +321,22 @@ def fermatD78ThirdRepTuple : Fin 6 → ℕ :=
 def fermatD78FourthOrigTuple : Fin 6 → ℕ :=
   ![2, 9, 28, 60, 63, 72]
 
-/-- `d = 78` #4 Galois eşdeğeri `67 · α mod 78 = (56, 57, 4, 42, 9, 66)`. -/
+/-- Galois equivalent of `d = 78` #4: `67 · α mod 78 = (56, 57, 4, 42, 9, 66)`. -/
 def fermatD78FourthRepTuple : Fin 6 → ℕ :=
   ![56, 57, 4, 42, 9, 66]
 
-/-- **`d = 78` #3 (`(1, 30, 42, 45, 53, 63)`) AÇIK DERECE-1 `ℙ⁴`-RASYONELLİĞİ
+/-- **`d = 78` #3 (`(1, 30, 42, 45, 53, 63)`) EXPLICIT DEGREE-1 `ℙ⁴`-RATIONALITY
 (`fermat_d78_third_g2_quotient_rational_P4`)**:
-1. Galois eşdeğerliği `61 · (1,30,42,45,53,63) ≡ (61,36,66,15,35,21) (mod 78)`,
-   `IsGaloisOrbitPermStab 78 rep 53 (swap 0 4)` ve saf Shioda Hodge koşulu,
-2. `𝔾_m`-ayar sabitlemesi (`s = 1`) ile **4 serbest parametreli `(U, q, X, c₁)`** derece-1 `ℙ⁴`
-   modelinde (`u₀ = X/y³`, `u₁ = c₁ V`, `u₂ = q¹³ / (X⁵ c₁¹⁰)`, `u₃ = V`, `u₄ = X r³/y³`, `u₅ = 1`):
-   - Hiperdüzlem `∑ u_i = V(c₁ + 1 - 3 U X) + (X U³ + q¹³/(X⁵ c₁¹⁰) + 1)`,
-   - Doğrusal-`V` `ℙ⁴`-rasyonelliği `V = -(X U³ + q¹³/(X⁵ c₁¹⁰) + 1) / (c₁ + 1 - 3 U X)`,
-   - Kesin 78. kök `z = r² q¹¹ / (X³ y⁵ c₁⁸)` doğrudan `z⁷⁸ = u₀⁶¹ u₁³⁶ u₂⁶⁶ u₃¹⁵ u₄³⁵ u₅²¹` sağlar,
-   - `g₂(r, y) = (r⁻¹, y/r)` eylemi `u₀ ↔ u₄`'ü takas eder, `u₁, u₂, u₃, u₅`'i sabitler ve
-     kesin olarak **`g₂(z) = z⁵³ / (u₀⁴¹ u₁²⁴ u₂⁴⁴ u₃¹⁰ u₄²³ u₅¹⁴)`** sağlar,
-3. Ters rasyonellik (`K(Y_max / ⟨g₂⟩) = K(U, q, X, c₁)`): `c₁ = u₁ / u₃`,
+1. Galois equivalence `61 · (1,30,42,45,53,63) ≡ (61,36,66,15,35,21) (mod 78)`,
+   `IsGaloisOrbitPermStab 78 rep 53 (swap 0 4)`, and pure Shioda Hodge condition,
+2. In the **4-free-parameter `(U, q, X, c₁)`** degree-1 `ℙ⁴` model with `𝔾_m`-gauge fixing (`s = 1`)
+   (`u₀ = X/y³`, `u₁ = c₁ V`, `u₂ = q¹³ / (X⁵ c₁¹⁰)`, `u₃ = V`, `u₄ = X r³/y³`, `u₅ = 1`):
+   - Hyperplane `∑ u_i = V(c₁ + 1 - 3 U X) + (X U³ + q¹³/(X⁵ c₁¹⁰) + 1)`,
+   - Linear-in-`V` `ℙ⁴`-rationality `V = -(X U³ + q¹³/(X⁵ c₁¹⁰) + 1) / (c₁ + 1 - 3 U X)`,
+   - Exact 78th root `z = r² q¹¹ / (X³ y⁵ c₁⁸)` directly satisfies `z⁷⁸ = u₀⁶¹ u₁³⁶ u₂⁶⁶ u₃¹⁵ u₄³⁵ u₅²¹`,
+   - The action `g₂(r, y) = (r⁻¹, y/r)` swaps `u₀ ↔ u₄`, fixes `u₁, u₂, u₃, u₅`, and
+     satisfies **`g₂(z) = z⁵³ / (u₀⁴¹ u₁²⁴ u₂⁴⁴ u₃¹⁰ u₄²³ u₅¹⁴)`** identically,
+3. Inverse rationality (`K(Y_max / ⟨g₂⟩) = K(U, q, X, c₁)`): `c₁ = u₁ / u₃`,
    `z₂ = X V²` (`z₂² = u₀ u₃ u₄ u₅`), `z₁₃ = X q V³` (`z₁₃¹³ = u₀⁹ u₁¹⁰ u₂ u₃² u₄⁹ u₅⁸`)! -/
 theorem fermat_d78_third_g2_quotient_rational_P4 :
     (Nat.Coprime 61 78 ∧
@@ -391,19 +391,19 @@ theorem fermat_d78_third_g2_quotient_rational_P4 :
     · dsimp only [V, c₂, u₀, u₁, u₂, u₃, u₄, u₅, mod3InvolutionV]
       field_simp [hy, hX, hc1]
 
-/-- **`d = 78` #4 (`(2, 9, 28, 60, 63, 72)`) AÇIK DERECE-1 `ℙ⁴`-RASYONELLİĞİ
+/-- **`d = 78` #4 (`(2, 9, 28, 60, 63, 72)`) EXPLICIT DEGREE-1 `ℙ⁴`-RATIONALITY
 (`fermat_d78_fourth_g2_quotient_rational_P4`)**:
-1. Galois eşdeğerliği `67 · (2,9,28,60,63,72) ≡ (56,57,4,42,9,66) (mod 78)`,
-   `IsGaloisOrbitPermStab 78 rep 53 (swap 0 2)` ve saf Shioda Hodge koşulu,
-2. `𝔾_m`-ayar sabitlemesi (`X = 1`) üzerinde (`u₀ = 1/y³`, `u₁ = s² u₄`, `u₂ = r³/y³`, `u₃ = 1`,
+1. Galois equivalence `67 · (2,9,28,60,63,72) ≡ (56,57,4,42,9,66) (mod 78)`,
+   `IsGaloisOrbitPermStab 78 rep 53 (swap 0 2)` and pure Shioda Hodge condition,
+2. Over the `𝔾_m`-gauge fixing (`X = 1`) (`u₀ = 1/y³`, `u₁ = s² u₄`, `u₂ = r³/y³`, `u₃ = 1`,
    `u₅ = (q¹³ / (s¹⁰ u₄)) V`, `z = r q¹¹ / (y⁴ s⁷)`):
-   - Hiperdüzlem `∑ u_i = V (q¹³ / (s¹⁰ u₄) - 3 U) + (U³ + (1 + s²) u₄ + 1)`,
-   - Kesin 78. kök `z⁷⁸ = u₀⁵⁶ u₁⁵⁷ u₂⁴ u₃⁴² u₄⁹ u₅⁶⁶`,
-   - `g₂(r, y) = (r⁻¹, y/r)` eylemi `u₀ ↔ u₂`'yi takas eder ve kesin olarak
-     **`g₂(z) = z⁵³ / (u₀³⁸ u₁³⁸ u₂² u₃²⁸ u₄⁶ u₅⁴⁴)`** sağlar,
-3. **`μ₃`-değişmez derece-1 `ℙ⁴` birasyonel modeli**: `W = U³`, `T = V / U²`, `Q = q / U`
-   değişkenleri `(y, q) ↦ (ω⁻¹ y, ω q)` derece-3 örtü simetrisini tamamen öldürür ve hiperdüzlem
-   **`T`'de HÂLÂ DOĞRUSALDIR**:
+   - Hyperplane `∑ u_i = V (q¹³ / (s¹⁰ u₄) - 3 U) + (U³ + (1 + s²) u₄ + 1)`,
+   - Exact 78th root `z⁷⁸ = u₀⁵⁶ u₁⁵⁷ u₂⁴ u₃⁴² u₄⁹ u₅⁶⁶`,
+   - The `g₂(r, y) = (r⁻¹, y/r)` action swaps `u₀ ↔ u₂` and satisfies the exact identity
+     **`g₂(z) = z⁵³ / (u₀³⁸ u₁³⁸ u₂² u₃²⁸ u₄⁶ u₅⁴⁴)`**,
+3. **`μ₃`-invariant degree-1 `ℙ⁴` birational model**: the variables `W = U³`, `T = V / U²`, `Q = q / U`
+   completely kill the degree-3 cover symmetry `(y, q) ↦ (ω⁻¹ y, ω q)`, and the hyperplane
+   **REMAINS LINEAR IN `T`**:
    `T = -(W + (1 + s²) u₄ + 1) / (W⁵ Q¹³ / (s¹⁰ u₄) - 3 W)` (`K(Y_max / ⟨g₂⟩) = K(W, Q, s, u₄)`)! -/
 theorem fermat_d78_fourth_g2_quotient_rational_P4 :
     (Nat.Coprime 67 78 ∧
@@ -465,24 +465,24 @@ theorem fermat_d78_fourth_g2_quotient_rational_P4 :
 
 end FermatD78Rationality
 
--- === BÖLÜM 5: Resmi Clay Rasyonel-Model & Yörünge-Çöküş Köprüsü + Yüksek Derece Sayımı ===
+-- === SECTION 5: Formal Clay Rational-Model & Orbit-Collapse Bridge + Higher-Degree Census ===
 
 section ClayRationalBridgeAndCensus
 
-/-- **RESMİ CLAY RASYONEL-MODEL & `ℚ[G]`-YÖRÜNGE ÇÖKÜŞ KÖPRÜSÜ
+/-- **FORMAL CLAY RATIONAL-MODEL & `ℚ[G]`-ORBIT COLLAPSE BRIDGE
 (`fermat_mod3_rational_quotient_clayHodge_and_orbit_collapse`)**:
-1. **Rasyonel Bölüm Modeli İçin Tam Resmi Clay Hodge & `DefectAlgebra = 0`**:
-   `B × ℙ¹` (`B = ℙ³` özel hâlinde `ℙ³ × ℙ¹ ≈ ℙ⁴`!) tarafından baskınlanan bir pürüzsüz projektif
-   4-katlı model `U` ve ona sonlu `SmoothBlowupChain4` ile birasyonel bağlı her pürüzsüz projektif
-   4-katlı çözünümü `Ỹ` (ör. `Y_max / ⟨g₂⟩` çözünümü!) için:
-   - Koşulsuz **`SatisfiesClayHodgeConjecture 4 toSpecYtilde`** ve `U` için Clay Hodge,
-   - Her projektif gömülme `e` için **`DefectAlgebra(U, e) = 0`** (`e_Ph = z_Ph = e_br = 0`,
+1. **Full Formal Clay Hodge & `DefectAlgebra = 0` for the Rational Quotient Model**:
+   For a smooth projective 4-fold model `U` dominated by `B × ℙ¹` (`ℙ³ × ℙ¹ ≈ ℙ⁴` in the special
+   case `B = ℙ³`!) and any smooth projective 4-fold resolution `Ỹ` birationally connected to it
+   via a finite `SmoothBlowupChain4` (e.g., a resolution of `Y_max / ⟨g₂⟩`!):
+   - Unconditional **`SatisfiesClayHodgeConjecture 4 toSpecYtilde`** and Clay Hodge for `U`,
+   - For every projective embedding `e`, **`DefectAlgebra(U, e) = 0`** (`e_Ph = z_Ph = e_br = 0`,
      `P = ⊥`, `R = ⊤`)!
-2. **`ℚ[G]`-İndirgenemez Yörünge Çöküşü**:
-   Bir `G` grubunun `ℚ`-doğrusal eylemi altında indirgenemez (basit) bir `V` `ℚ`-temsilinde
-   (ör. `X_D^4` üzerinde `ℚ[μ_D⁶]`-indirgenemez `V_α` Galois yörüngesi!), `G`-değişmez bir cebirsel
-   altuzay `Alg ≤ V` tek bir sıfırsız tanık `w ∈ Alg` (`w ≠ 0`, ör. `π^*(γ)`, `Ω_α - Ω_{tα} ≠ 0`!)
-   içeriyorsa **`Alg = ⊤`** (tüm yörünge cebirseldir)! -/
+2. **`ℚ[G]`-Irreducible Orbit Collapse**:
+   In an irreducible (simple) `ℚ`-representation `V` under the `ℚ`-linear action of a group `G`
+   (e.g., a `ℚ[μ_D⁶]`-irreducible Galois orbit `V_α` on `X_D^4`!), if a `G`-invariant algebraic
+   subspace `Alg ≤ V` contains a single nonzero witness `w ∈ Alg` (`w ≠ 0`, e.g., `π^*(γ)`, `Ω_α - Ω_{tα} ≠ 0`!),
+   then **`Alg = ⊤`** (the entire orbit is algebraic)! -/
 theorem fermat_mod3_rational_quotient_clayHodge_and_orbit_collapse
     {B U Ytilde : Scheme.{u}}
     {toSpecB : B ⟶ SpecComplex.{u}}
@@ -525,13 +525,13 @@ def HasMod3CRTInvolutionSwap (D : ℕ) (α : Fin 6 → ℕ) (t : ℕ) (i j : Fin
   3 ∣ D ∧ t % 3 = 2 ∧ t % (D / 3) = 1 ∧ i ≠ j ∧
   IsGaloisOrbitPermStab D α t (Equiv.swap i j)
 
-/-- **YÜKSEK DERECE MOD-3 CRT İNVOLÜSYON SAYIMI (`d = 102, 114, 120`)
+/-- **HIGHER-DEGREE MOD-3 CRT INVOLUTION CENSUS (`d = 102, 114, 120`)
 (`fermat_mod3_swap_higher_degree_census`)**:
-Aynı evrensel Mod-3 CRT involüsyon mekanizması (`t ≡ -1 (mod 3)`, `t ≡ 1 (mod D/3)`) yüksek
-derecelerde de sistematik olarak ortaya çıkar:
-- `d = 102` (`t = 35`): `(1,15,35,72,84,99)` (`swap 0 2`) ve `(2,15,42,70,81,96)` (`swap 0 3`),
-- `d = 114` (`t = 77`): `(1,18,42,77,93,111)` (`swap 0 3`) ve `(2,15,40,84,93,108)` (`swap 0 2`),
-- `d = 120` (`t = 41`): `(5,6,72,85,90,102)` (`swap 0 3`) — tümü saf Shioda Hodge! -/
+The same universal Mod-3 CRT involution mechanism (`t ≡ -1 (mod 3)`, `t ≡ 1 (mod D/3)`) also
+appears systematically in higher degrees:
+- `d = 102` (`t = 35`): `(1,15,35,72,84,99)` (`swap 0 2`) and `(2,15,42,70,81,96)` (`swap 0 3`),
+- `d = 114` (`t = 77`): `(1,18,42,77,93,111)` (`swap 0 3`) and `(2,15,40,84,93,108)` (`swap 0 2`),
+- `d = 120` (`t = 41`): `(5,6,72,85,90,102)` (`swap 0 3`) — all pure Shioda Hodge! -/
 theorem fermat_mod3_swap_higher_degree_census :
     let α102a : Fin 6 → ℕ := ![1, 15, 35, 72, 84, 99]
     let α102b : Fin 6 → ℕ := ![2, 15, 42, 70, 81, 96]
@@ -559,14 +559,14 @@ theorem fermat_mod3_swap_higher_degree_census :
     ⟨⟨by decide, by decide, by decide, by decide,
       ⟨by decide, by decide, by decide, fun i ↦ by fin_cases i <;> decide⟩⟩, by decide +kernel⟩⟩
 
-/-- **FAZ 51D MOD-3 CRT İNVOLÜSYON `ℙ⁴`-RASYONELLİĞİ ANA SENTEZİ
+/-- **PHASE 51D MOD-3 CRT INVOLUTION `ℙ⁴`-RATIONALITY MASTER SYNTHESIS
 (`fermat_phase51_mod3_rationality_master_synthesis`)**:
-Tek bir evrensel kübik özdeşlik `(1 + r³)/y³ = U³ - 3 U V` altında:
-1. `d = 42` #2 (`(2,3,16,33,36,36)`): `Y_max / ⟨g₂⟩ ≈ ℙ⁴` ve `V₄` profili `(0, 0, 6, 0, 0)`,
-2. `d = 60` (`(3,4,30,44,48,51)`): `Y_max / ⟨g₂⟩ ≈ ℙ⁴` (derece-1) ve profil `(0, 0, 8, 0, 0)`,
-3. `d = 78` #3 (`(1,30,42,45,53,63)`): `Y_max / ⟨g₂⟩ ≈ ℙ⁴` (derece-1, `s = 1` ayarı),
-4. `d = 78` #4 (`(2,9,28,60,63,72)`): `Y_max / ⟨g₂⟩ ≈ ℙ⁴` (derece-1, `(W, Q, s, u₄)`),
-5. Yüksek derece `d = 102, 114, 120` için 5 saf Shioda Hodge Mod-3 involüsyon tanığı! -/
+Under a single universal cubic identity `(1 + r³)/y³ = U³ - 3 U V`:
+1. `d = 42` #2 (`(2,3,16,33,36,36)`): `Y_max / ⟨g₂⟩ ≈ ℙ⁴` and `V₄` profile `(0, 0, 6, 0, 0)`,
+2. `d = 60` (`(3,4,30,44,48,51)`): `Y_max / ⟨g₂⟩ ≈ ℙ⁴` (degree-1) and profile `(0, 0, 8, 0, 0)`,
+3. `d = 78` #3 (`(1,30,42,45,53,63)`): `Y_max / ⟨g₂⟩ ≈ ℙ⁴` (degree-1, `s = 1` gauge),
+4. `d = 78` #4 (`(2,9,28,60,63,72)`): `Y_max / ⟨g₂⟩ ≈ ℙ⁴` (degree-1, `(W, Q, s, u₄)`),
+5. 5 pure Shioda Hodge Mod-3 involution witnesses for higher degrees `d = 102, 114, 120`! -/
 theorem fermat_phase51_mod3_rationality_master_synthesis :
     (∀ {K : Type u} [Field K] (r y : K), r ≠ 0 → y ≠ 0 →
       (1 + r ^ 3) / y ^ 3 =

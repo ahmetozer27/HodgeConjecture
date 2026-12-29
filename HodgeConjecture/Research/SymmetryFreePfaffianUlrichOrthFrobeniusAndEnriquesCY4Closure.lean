@@ -15,62 +15,61 @@ public import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
 /-!
-# Faz 149 (Rapor 55): Simetrisiz Pfaffian & Ulrich Tavanı, Porteous Top-Kırma,
-Evrensel Ortogonal Frobenius Paritesi, `CY4_{648}` İndirgenemezliği, Sıfır-EGH `c = 37`,
-Enriques CY4 Pozitif Kapanışları (`76D` `Y_{Enr,2⁵}` & `40D` `#11`) ve `D₅` `252/252` Düzgünlük
+# Phase 149 (Report 55): Symmetry-Free Pfaffian & Ulrich Ceiling, Porteous Ball-Breaking,
+Universal Orthogonal Frobenius Parity, `CY4_{648}` Irreducibility, Zero-EGH `c = 37`,
+Enriques CY4 Positive Closures (`76D` `Y_{Enr,2⁵}` & `40D` `#11`) and `D₅` `252/252` Smoothness
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`,
-`0 opaque`, `0 native_decide`, `0` EGH aksiyomu), Faz 149'da denetlenen **7 ana kamusal
-teoremi** (ve `Tests/SolutionHarness.lean` ile `Tests/SanityTests.lean` tarafından doğrudan
-çağrılan evren-polimorfik temel teoremleri) Lean 4 + Mathlib4 çekirdeğinde koşulsuz olarak
-biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`,
+`0 opaque`, `0 native_decide`, `0` EGH axiom) unconditionally formalizes in the Lean 4 + Mathlib4
+kernel the **7 main public theorems** audited in Phase 149 (along with the universe-polymorphic
+foundational theorems called directly by `Tests/SolutionHarness.lean` and `Tests/SanityTests.lean`):
 
-1. `universal_pfaffian_c2_prim_sq_and_ulrich_ceiling` (Teorem C1-A):
-   Evrensel Pfaffian ilkel öz-kesişim formülü `p149PfaffianC2PrimSq` (ve GRR `Δ h²`, `Δ²`
-   türetimi), `2 × 2` bölünmüş demetlerde özdeş sıfırlanma, üniform `2k × 2k` derece-`r`
-   uzmanlaşması, keyfî sonlu indeks `ι` ve `a i ≥ 1/2` için saf-cebirsel **Evrensel Ulrich
-   Tavanı** (`pfaffian_c2_prim_sq_le_ulrich_ceiling`), `1 < d` için kesin **eşitlik-ancak-ve-ancak
-   karakterizasyonu** (`pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff`) ve tüm `d ≥ 2` için kesin
-   alt-top baskınlığı (`1001/6 < 687/2` at `d = 6`).
-2. `sextic_twelve_maximal_smooth_pfaffians_and_porteous_ball_break` (Teorem C1-B):
-   `d = 6`'da `12` maksimal düzgün tam-kesişim-olmayan Pfaffian ağırlık vektörünün tam
-   doğrulaması (Yarı-Modüli BKU Bariyeri `2 * 209 < 426`, `7` adet `Aut = {1}`, `6` adet
-   Horrocks–Mumford `A₁₀` üstü, `#2`'de `e₀ = 1 + C(6, 1) = 7`, `#4` `dim = 303 > 278` &
-   `1306/3 > 687/2`, `9` adet `m = 2` Porteous top-kırma `4 * c₂p² > 687/2`), evrensel sembolik
-   `S₂ = D₂(𝒪³ → E(t)²)` Porteous/Eagon–Northcott bitişiklik özdeşliği ve `#10` (`[1,1,1,1,1,1]`)
-   tanığı (`176, 16800, 2540, 1792/3 > 687/2, 524 = 461 + 63`).
-3. `universal_all_degree_all_rank_ulrich_hrr_parity_and_semiregularity_collapse` (Teorem C1-C):
-   Tüm-derece tüm-rank Ulrich HRR `p149UlrichChiEE`, çift-derece parite zorlaması
-   (`Even d → 2 ∣ r(d - 1) → Even r`), `d = 6` çok-jenerik tamsayılık yasası
-   (`6 ∣ 5s(15s - 4) ↔ 6 ∣ s`, `r ∈ {2,4,6,8,10}` için `[c₂]_prim ≠ 0`) ve evrensel
-   kuadratik CY4 yarı-düzenlilik çöküşü (`s ≥ 4 ⇒ 836/3 ≤ χ - 428`, tamsayı `χ` için
-   `279 ≤ χ - 428`; `r = 6` keskin eşiği `61/2 < c2p2`).
-4. `zero_egh_c37_cubic_uniqueness_h1_5_closure_and_strict_gotzmann` (Teorem C2-A):
-   `h(1) ≤ 4` sıfır-EGH `c = 37` kapanışı (`a = 3` kübik tekliği `52 - 15 = 37`,
-   `[S₃]²_prim = 75/2`, `389 > 270`; kesin `a = 4` `32 + 6 = 38 > 37`; `a = 2` `83 > 37`;
-   `a = 5` `39 > 37`), `h(1) = 5` kuadrik & yükseklik-3 kübik kapanışı
-   (`55, 50, 47, 45, 98 - 60 = 38 > 37`) ve evrensel kesin Macaulay/Gotzmann düşüş yasası
-   (`∀ k c, c ≤ k → c^{⟨k⟩} = c`) + dürüst artık sağkalan `[1, 5, 15, 32, 33, 33, 33]`.
-5. `enriques_cy4_Y25_76d_and_enriques11_40d_positive_closures_and_census` (Teorem A-1 & A-2):
-   `76D` `Y_{Enr,2⁵}` kesin Hodge/Noether/düzgünlük kimlikleri + herhangi bir `CharZero K`
-   üzerinde koşulsuz `5 × 10` Vandermonde düzgünlüğü (`vandermonde_five_of_ten_det_ne_zero`);
-   `40D` Enriques CICY4 `#11` torik BDPP, `26` ODP, `SO(12)`, Hodge kimlikleri + her tek
-   asal `p` için sonlu-cisim kuadratik karakter iptali (`quadraticChar_unit_pair_sum_eq_zero`);
-   düzeltilmiş 9-aile sayımı (`11 - 2 = 9 = 3 + 1 + 5`) ve `#2` (`86D`, fazlalık `86 - 81 = 5`).
-6. `universal_orthogonal_frobenius_parity_cy4_648_charpoly_and_d5_smooth` (Teorem B-0/B-1/B-2):
-   Tek-referanslı injektif düz-kesit engel sıfırlanması (`flat_section_obstruction_vanishes`),
-   her `CommRing K` & her tersinir bilineer form `Q` üzerinde `orthogonal_det_sq_and_eigenvalue`,
-   her `2 ≠ 0` cisim `K` üzerinde sıfır cebirsel-kapanışlı tam ters-polinom & kesin parite teoremi
-   (`orthogonal_charpoly_reverse_and_exact_parity`), koşulsuz `±1`-çarpanlaştırma varlığı
-   (`orthogonal_exists_pm_one_factorization_and_parity`), tek-rank `det = -1` üç-kök boşluğu
-   (`orthogonal_oddRank_detNegOne_threeRoot_loophole`), `CY4_{648}` `p = 7` karakteristik
-   polinomu `Q₈`'in Rabin + `ZMod 5` + Gauss lemması ile koşulsuz **`ℚ`-indirgenemezliği** ve
-   ölçekli tam-cebirsel/birim-kök yokluğu (`cy4_648_Q8_no_scaled_integral_root`),
-   palindromik ölçekleme & `W₄` `det = 81 = 9²`, `CY4_{648}` kesin diskriminant çarpanları
-   & tüm-`Field` (`char ≠ 2, 3`) düzgünlük karakterizasyonu, gizli-`Aut` BDPP yaş `1/2 < 1`,
-   ve `D₅`-eşdeğişir `A = circ5(1,0,2), B = circ5(0,1,-2)` için kesin **`252/252` sıfırsız
-   `5 × 5` minör sertifikası**.
-7. `phase149_symmetry_free_core_master_synthesis`: Teorem 1–6'nın birleşik ana sentezi.
+1. `universal_pfaffian_c2_prim_sq_and_ulrich_ceiling` (Theorem C1-A):
+   Universal Pfaffian primitive self-intersection formula `p149PfaffianC2PrimSq` (and GRR `Δ h²`, `Δ²`
+   derivation), identical vanishing on `2 × 2` split bundles, uniform `2k × 2k` degree-`r`
+   specialization, pure-algebraic **Universal Ulrich Ceiling** (`pfaffian_c2_prim_sq_le_ulrich_ceiling`)
+   for arbitrary finite index `ι` and `a i ≥ 1/2`, sharp **equality-iff characterization**
+   (`pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff`) for `1 < d`, and strict sub-ball dominance for all
+   `d ≥ 2` (`1001/6 < 687/2` at `d = 6`).
+2. `sextic_twelve_maximal_smooth_pfaffians_and_porteous_ball_break` (Theorem C1-B):
+   Complete verification of the `12` maximal smooth non-complete-intersection Pfaffian weight vectors
+   at `d = 6` (Half-Moduli BKU Barrier `2 * 209 < 426`, `7` with `Aut = {1}`, `6` above
+   Horrocks–Mumford `A₁₀`, `e₀ = 1 + C(6, 1) = 7` at `#2`, `#4` `dim = 303 > 278` &
+   `1306/3 > 687/2`, `9` with `m = 2` Porteous ball-breaking `4 * c₂p² > 687/2`), universal symbolic
+   `S₂ = D₂(𝒪³ → E(t)²)` Porteous/Eagon–Northcott adjunction identity and `#10` (`[1,1,1,1,1,1]`)
+   witness (`176, 16800, 2540, 1792/3 > 687/2, 524 = 461 + 63`).
+3. `universal_all_degree_all_rank_ulrich_hrr_parity_and_semiregularity_collapse` (Theorem C1-C):
+   All-degree all-rank Ulrich HRR `p149UlrichChiEE`, even-degree parity forcing
+   (`Even d → 2 ∣ r(d - 1) → Even r`), `d = 6` multi-generic integrality law
+   (`6 ∣ 5s(15s - 4) ↔ 6 ∣ s`, forcing `[c₂]_prim ≠ 0` for `r ∈ {2,4,6,8,10}`), and universal
+   quadratic CY4 semiregularity collapse (`s ≥ 4 ⇒ 836/3 ≤ χ - 428`, for integer `χ`
+   `279 ≤ χ - 428`; `r = 6` sharp threshold `61/2 < c2p2`).
+4. `zero_egh_c37_cubic_uniqueness_h1_5_closure_and_strict_gotzmann` (Theorem C2-A):
+   `h(1) ≤ 4` zero-EGH `c = 37` closure (`a = 3` cubic uniqueness `52 - 15 = 37`,
+   `[S₃]²_prim = 75/2`, `389 > 270`; strict `a = 4` `32 + 6 = 38 > 37`; `a = 2` `83 > 37`;
+   `a = 5` `39 > 37`), `h(1) = 5` quadric & height-3 cubic closure
+   (`55, 50, 47, 45, 98 - 60 = 38 > 37`) and universal strict Macaulay/Gotzmann drop law
+   (`∀ k c, c ≤ k → c^{⟨k⟩} = c`) + honest residual survivor `[1, 5, 15, 32, 33, 33, 33]`.
+5. `enriques_cy4_Y25_76d_and_enriques11_40d_positive_closures_and_census` (Theorems A-1 & A-2):
+   `76D` `Y_{Enr,2⁵}` exact Hodge/Noether/smoothness identities + unconditional `5 × 10` Vandermonde
+   smoothness over any `CharZero K` (`vandermonde_five_of_ten_det_ne_zero`);
+   `40D` Enriques CICY4 `#11` toric BDPP, `26` ODPs, `SO(12)`, Hodge identities + finite-field
+   quadratic character cancellation for every odd prime `p` (`quadraticChar_unit_pair_sum_eq_zero`);
+   corrected 9-family census (`11 - 2 = 9 = 3 + 1 + 5`) and `#2` (`86D`, excess `86 - 81 = 5`).
+6. `universal_orthogonal_frobenius_parity_cy4_648_charpoly_and_d5_smooth` (Theorems B-0/B-1/B-2):
+   Single-reference injective flat-section obstruction vanishing (`flat_section_obstruction_vanishes`),
+   `orthogonal_det_sq_and_eigenvalue` over every `CommRing K` & every invertible bilinear form `Q`,
+   algebraic-closure-free full reciprocal-polynomial & exact parity theorem over every `2 ≠ 0` field `K`
+   (`orthogonal_charpoly_reverse_and_exact_parity`), unconditional `±1`-factorization existence
+   (`orthogonal_exists_pm_one_factorization_and_parity`), odd-rank `det = -1` three-root loophole
+   (`orthogonal_oddRank_detNegOne_threeRoot_loophole`), unconditional **`ℚ`-irreducibility** of the
+   `CY4_{648}` `p = 7` characteristic polynomial `Q₈` via Rabin + `ZMod 5` + Gauss's lemma and
+   absence of scaled algebraic-integer/roots-of-unity (`cy4_648_Q8_no_scaled_integral_root`),
+   palindromic scaling & `W₄` `det = 81 = 9²`, `CY4_{648}` exact discriminant factors
+   & all-`Field` (`char ≠ 2, 3`) smoothness characterization, hidden-`Aut` BDPP age `1/2 < 1`,
+   and exact **`252/252` nonzero `5 × 5` minor certificate** for `D₅`-equivariant
+   `A = circ5(1,0,2), B = circ5(0,1,-2)`.
+7. `phase149_symmetry_free_core_master_synthesis`: Unified master synthesis of Theorems 1–6.
 -/
 
 @[expose] public section
@@ -80,11 +79,11 @@ open MvPolynomial
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Evrensel Pfaffian İlkel Öz-Kesişimi & Saf-Cebirsel Ulrich Tavanı (C1-A) ===
+-- === SECTION 1: Universal Pfaffian Primitive Self-Intersection & Pure-Algebraic Ulrich Ceiling (C1-A) ===
 
 section UniversalPfaffianUlrichCeiling
 
-/-- Evrensel Pfaffian ilkel `c₂`-öz-kesişim formülü:
+/-- Universal Pfaffian primitive `c₂`-self-intersection formula:
 `[c₂]_prim² = (d⁶ - 5 d³ p₃ + 9 d p₅ - 5 p₃²) / (45 d)`. -/
 def p149PfaffianC2PrimSq (d p3 p5 : ℚ) : ℚ :=
   (d ^ 6 - 5 * d ^ 3 * p3 + 9 * d * p5 - 5 * p3 ^ 2) / (45 * d)
@@ -174,10 +173,10 @@ private lemma p149_ulrich_ceiling_gap_ge {ι : Type*} (s : Finset ι) (hs : s.No
     linarith
   exact ⟨hq3_eq, hterm_nonneg, hq3_nonneg, hgap⟩
 
-/-- **EVRENSEL SAF-CEBİRSEL ULRİCH TAVANI (`pfaffian_c2_prim_sq_le_ulrich_ceiling`)**:
-Keyfî sonlu indeks kümesi `ι`, boş olmayan `s : Finset ι` ve tüm `i ∈ s` için `a i ≥ 1/2`,
-`∑ i ∈ s, a i = d`, `1 ≤ d` koşulları altında Pfaffian ilkel öz-kesişimi her zaman üniform
-Ulrich tavanı `d (d² - 1) (4 d² - 1) / 180` ile sınırlıdır. -/
+/-- **UNIVERSAL PURE-ALGEBRAIC ULRICH CEILING (`pfaffian_c2_prim_sq_le_ulrich_ceiling`)**:
+For an arbitrary finite index set `ι`, nonempty `s : Finset ι`, and under the conditions `a i ≥ 1/2`
+for all `i ∈ s`, `∑ i ∈ s, a i = d`, `1 ≤ d`, the Pfaffian primitive self-intersection is always
+bounded by the uniform Ulrich ceiling `d (d² - 1) (4 d² - 1) / 180`. -/
 theorem pfaffian_c2_prim_sq_le_ulrich_ceiling {ι : Type*} (s : Finset ι) (hs : s.Nonempty)
     (a : ι → ℚ) (d : ℚ) (ha : ∀ i ∈ s, (1 / 2 : ℚ) ≤ a i) (hsum : ∑ i ∈ s, a i = d)
     (hd : 1 ≤ d) :
@@ -190,10 +189,10 @@ theorem pfaffian_c2_prim_sq_le_ulrich_ceiling {ι : Type*} (s : Finset ι) (hs :
     mul_nonneg hq3_nonneg hdd
   nlinarith
 
-/-- **EVRENSEL ULRİCH TAVANI EŞİTLİK-IFF (`pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff`)**:
-`1 < d` (keskin sınır: `d = 1`'de `a = ![1]` de `0 = 0` verir) ve `∀ i ∈ s, 1/2 ≤ a i`,
-`∑ i ∈ s, a i = d` altında Evrensel Ulrich Tavanında eşitlik **ancak ve ancak** tüm ağırlıklar
-lineer Ulrich değeri `a i = 1/2` olduğunda sağlanır (bu durumda `(s.card : ℚ) = 2 * d`). -/
+/-- **UNIVERSAL ULRICH CEILING EQUALITY-IFF (`pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff`)**:
+Under `1 < d` (sharp bound: at `d = 1`, `a = ![1]` also gives `0 = 0`) and `∀ i ∈ s, 1/2 ≤ a i`,
+`∑ i ∈ s, a i = d`, equality holds in the Universal Ulrich Ceiling **if and only if** all weights
+take the linear Ulrich value `a i = 1/2` (in which case `(s.card : ℚ) = 2 * d`). -/
 theorem pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff {ι : Type*} (s : Finset ι) (hs : s.Nonempty)
     (a : ι → ℚ) (d : ℚ) (ha : ∀ i ∈ s, (1 / 2 : ℚ) ≤ a i) (hsum : ∑ i ∈ s, a i = d)
     (hd : 1 < d) :
@@ -234,14 +233,14 @@ theorem pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff {ι : Type*} (s : Finset ι) (
     field_simp [hd_ne]
     ring
 
-/-- **TEOREM 1 (`universal_pfaffian_c2_prim_sq_and_ulrich_ceiling`, Teorem C1-A)**:
-1. GRR Chern türetimi `∫ Δ² - (∫ Δ h²)² / d = p149PfaffianC2PrimSq d p₃ p₅` ve tüm `2 × 2`
-   bölünmüş demetlerde (`a₁ + a₂ = d`) özdeş `0`.
-2. Üniform `2k × 2k` derece-`r` uzmanlaşmasında `r⁵ k (k² - 1) (4 k² - 1) / 180` verir.
-3. Evrensel Saf-Cebirsel Ulrich Tavanı (`1 ≤ d`) & kesin eşitlik-ancak-ve-ancak karakterizasyonu
+/-- **THEOREM 1 (`universal_pfaffian_c2_prim_sq_and_ulrich_ceiling`, Theorem C1-A)**:
+1. GRR Chern derivation `∫ Δ² - (∫ Δ h²)² / d = p149PfaffianC2PrimSq d p₃ p₅` and identical `0` on all `2 × 2`
+   split bundles (`a₁ + a₂ = d`).
+2. In the uniform `2k × 2k` degree-`r` specialization, yields `r⁵ k (k² - 1) (4 k² - 1) / 180`.
+3. Universal Pure-Algebraic Ulrich Ceiling (`1 ≤ d`) & sharp equality-iff characterization
    (`1 < d`, `∀ i ∈ s, a i = 1/2`, `(s.card : ℚ) = 2 * d`).
-4. Kesin Alt-Top Baskınlığı: her `d ≥ 2` için Ulrich tavanı kesin olarak Faz 147'nin tek-yüzey
-   topunun (`d (d² - 5d + 9)² / 4 + 2d - 6`) kesin altındadır (`d = 6`: `1001/6 < 687/2`). -/
+4. Strict Sub-Ball Dominance: for every `d ≥ 2`, the Ulrich ceiling lies strictly below
+   Phase 147's single-surface ball (`d (d² - 5d + 9)² / 4 + 2d - 6`) (`d = 6`: `1001/6 < 687/2`). -/
 theorem universal_pfaffian_c2_prim_sq_and_ulrich_ceiling :
     ((∀ d p3 p5 : ℚ, d ≠ 0 →
       (7 * d ^ 5 - 40 * d ^ 2 * p3 + 48 * p5) / 240 - ((d ^ 3 - 4 * p3) / 12) ^ 2 / d =
@@ -306,16 +305,16 @@ theorem universal_pfaffian_c2_prim_sq_and_ulrich_ceiling :
 
 end UniversalPfaffianUlrichCeiling
 
--- === BÖLÜM 2: `X₆⁴` 12 Maksimal Düzgün Pfaffian & Porteous Top-Kırma (C1-B) ===
+-- === SECTION 2: `X₆⁴` 12 Maximal Smooth Pfaffians & Porteous Ball-Breaking (C1-B) ===
 
 section SexticTwelvePfaffiansAndPorteous
 
-/-- Liste kuvvet toplamı `∑_{x ∈ L} x^k`. -/
+/-- List power sum `∑_{x ∈ L} x^k`. -/
 def p149ListPowSum (k : ℕ) (L : List ℚ) : ℚ :=
   (L.map (fun x ↦ x ^ k)).sum
 
-/-- `d = 6`'da `12` maksimal düzgün tam-kesişim-olmayan Pfaffian ağırlık vektörü:
-`(ağırlıklar, eşboyut c, modüli boyutu dim = 426 - c, [c₂]_prim²)`. -/
+/-- `12` maximal smooth non-complete-intersection Pfaffian weight vectors at `d = 6`:
+`(weights, codimension c, moduli dimension dim = 426 - c, [c₂]_prim²)`. -/
 def p149SexticPfaffians : List (List ℚ × ℕ × ℕ × ℚ) :=
   [ ([-1, -1, 2, 2, 2, 2], 62, 364, 184 / 3),
     ([1 / 2, 1 / 2, 1 / 2, 1 / 2, 1 / 2, 7 / 2], 71, 355, 413 / 6),
@@ -331,17 +330,17 @@ def p149SexticPfaffians : List (List ℚ × ℕ × ℕ × ℚ) :=
     ([1 / 2, 1 / 2, 1 / 2, 1 / 2, 1 / 2, 1 / 2, 1 / 2, 1 / 2, 1 / 2, 1 / 2, 1 / 2, 1 / 2],
       209, 217, 1001 / 6) ]
 
-/-- **TEOREM 2 (`sextic_twelve_maximal_smooth_pfaffians_and_porteous_ball_break`, C1-B)**:
-1. `d = 6`'daki `12` maksimal düzgün Pfaffian ailesinin tamamı ağırlık toplamı `= 6`, kesin
-   `p149PfaffianC2PrimSq 6 p₃ p₅` değeri, Evrensel Ulrich Tavanı `c₂p² ≤ 1001/6` (negatif/sıfır
-   ağırlıklı `#1, #3, #5, #7` dâhil!), `c + dim = 426` ve Yarı-Modüli BKU Bariyeri
-   `c ≤ 209`, `2 * 209 < 426` sağlar.
-2. İlk `7` aile (`#1..#7`) `426 - c > 270` (`Aut = {1}`), ilk `6` aile (`#1..#6`) `426 - c > 278`
-   (Horrocks–Mumford `A₁₀` üstü, `#2`'de `e₀ = 7`), ve son `9` aile (`#4..#12`)
-   `4 * c₂p² > 687/2` ile Faz 147'nin `343.5` tek-yüzey topunu `m = 2` Porteous yüzeyiyle kırar.
-3. Evrensel sembolik `S₂ = D₂(𝒪³ → E(t)²)` Porteous / Eagon–Northcott bitişiklik ve `χ(𝒪_{S₂}(6))`
-   HRR özdeşlikleri tüm `a, c2h2, c2sq : ℚ` için özdeş sağlanır.
-4. `#10` (`[1,1,1,1,1,1]`, `a = 4, c2h2 = 40, c2sq = 416`) tanığı:
+/-- **THEOREM 2 (`sextic_twelve_maximal_smooth_pfaffians_and_porteous_ball_break`, C1-B)**:
+1. All `12` maximal smooth Pfaffian families at `d = 6` satisfy weight sum `= 6`, exact
+   `p149PfaffianC2PrimSq 6 p₃ p₅` value, Universal Ulrich Ceiling `c₂p² ≤ 1001/6` (including `#1, #3, #5, #7`
+   with negative/zero weights!), `c + dim = 426`, and Half-Moduli BKU Barrier
+   `c ≤ 209`, `2 * 209 < 426`.
+2. The first `7` families (`#1..#7`) satisfy `426 - c > 270` (`Aut = {1}`), the first `6` families (`#1..#6`) satisfy `426 - c > 278`
+   (above Horrocks–Mumford `A₁₀`, `e₀ = 7` at `#2`), and the last `9` families (`#4..#12`)
+   break Phase 147's `343.5` single-surface ball via an `m = 2` Porteous surface with `4 * c₂p² > 687/2`.
+3. Universal symbolic `S₂ = D₂(𝒪³ → E(t)²)` Porteous / Eagon–Northcott adjunction and `χ(𝒪_{S₂}(6))`
+   HRR identities hold identically for all `a, c2h2, c2sq : ℚ`.
+4. `#10` (`[1,1,1,1,1,1]`, `a = 4, c2h2 = 40, c2sq = 416`) witness:
    `degS2 = 176`, `Ksq = 16800`, `chi0 = 2540`, `4*(416 - 40²/6) = 1792/3 > 687/2`,
    `chi6 = 524 = 461 + 63`, `3 * C(7, 2) = 63`. -/
 theorem sextic_twelve_maximal_smooth_pfaffians_and_porteous_ball_break :
@@ -404,25 +403,25 @@ theorem sextic_twelve_maximal_smooth_pfaffians_and_porteous_ball_break :
 
 end SexticTwelvePfaffiansAndPorteous
 
--- === BÖLÜM 3: Evrensel Tüm-Derece Tüm-Rank Ulrich HRR, Parite & CY4 Çöküşü (C1-C) ===
+-- === SECTION 3: Universal All-Degree All-Rank Ulrich HRR, Parity & CY4 Collapse (C1-C) ===
 
 section UniversalUlrichHRRAndCollapse
 
-/-- Evrensel tüm-derece, tüm-rank Ulrich demeti `χ(E, E)` formülü. -/
+/-- Universal all-degree, all-rank Ulrich bundle `χ(E, E)` formula. -/
 def p149UlrichChiEE (d r c2p2 : ℚ) : ℚ :=
   -(d * (d ^ 4 - 260 * d ^ 2 + 1440 * d - 1901) / 720) * r ^ 2 + c2p2
 
-/-- **TEOREM 3 (`universal_all_degree_all_rank_ulrich_hrr_parity_and_semiregularity_collapse`,
-Teorem C1-C)**:
-1. `d = 6, r = 2s` uzmanlaşması: `p149UlrichChiEE 6 (2s) c2p2 = (265/6) s² + c2p2`.
-2. Çift-derece parite yasası: `Even d → 2 ∣ r(d - 1) → Even r`.
-3. `d = 6` çok-jenerik tamsayılık yasası: `6 ∣ 5s(15s - 4) ↔ 6 ∣ s`; dolayısıyla
-   `s ∈ {1,2,3,4,5}` (`r ∈ {2,4,6,8,10}`) için `6 ∤ 5s(15s - 4)` olup `[c₂]_prim ≠ 0`
-   zorunludur.
-4. Evrensel kuadratik CY4 yarı-düzenlilik çöküşü: her `s ≥ 4` (`r ≥ 8`) ve `0 ≤ c2p2` için
-   `426 < χ - 2`, kesin rasyonel alt sınır `836/3 ≤ χ - 428`, ve her tamsayı Euler
-   karakteristiği `chi : ℤ` (`(chi : ℚ) = p149UlrichChiEE 6 (2s) c2p2`) için
-   `279 ≤ chi - 428`; ayrıca `r = 6` (`s = 3`) için kesin eşik `426 < χ - 2 ↔ 61/2 < c2p2`. -/
+/-- **THEOREM 3 (`universal_all_degree_all_rank_ulrich_hrr_parity_and_semiregularity_collapse`,
+Theorem C1-C)**:
+1. `d = 6, r = 2s` specialization: `p149UlrichChiEE 6 (2s) c2p2 = (265/6) s² + c2p2`.
+2. Even-degree parity law: `Even d → 2 ∣ r(d - 1) → Even r`.
+3. `d = 6` multi-generic integrality law: `6 ∣ 5s(15s - 4) ↔ 6 ∣ s`; hence
+   for `s ∈ {1,2,3,4,5}` (`r ∈ {2,4,6,8,10}`), `6 ∤ 5s(15s - 4)`, so `[c₂]_prim ≠ 0`
+   is forced.
+4. Universal quadratic CY4 semiregularity collapse: for every `s ≥ 4` (`r ≥ 8`) and `0 ≤ c2p2`,
+   `426 < χ - 2`, sharp rational lower bound `836/3 ≤ χ - 428`, and for every integer Euler
+   characteristic `chi : ℤ` (`(chi : ℚ) = p149UlrichChiEE 6 (2s) c2p2`),
+   `279 ≤ chi - 428`; moreover, for `r = 6` (`s = 3`), the sharp threshold is `426 < χ - 2 ↔ 61/2 < c2p2`. -/
 theorem universal_all_degree_all_rank_ulrich_hrr_parity_and_semiregularity_collapse :
     (∀ s c2p2 : ℚ, p149UlrichChiEE 6 (2 * s) c2p2 = (265 / 6 : ℚ) * s ^ 2 + c2p2) ∧
     (∀ d r : ℤ, Even d → (2 : ℤ) ∣ r * (d - 1) → Even r) ∧
@@ -479,7 +478,7 @@ theorem universal_all_degree_all_rank_ulrich_hrr_parity_and_semiregularity_colla
 
 end UniversalUlrichHRRAndCollapse
 
--- === BÖLÜM 4: Sıfır-EGH `c = 37` Kübik Tekliği, `h(1)=5` & Kesin Gotzmann (C2-A) ===
+-- === SECTION 4: Zero-EGH `c = 37` Cubic Uniqueness, `h(1)=5` & Strict Gotzmann (C2-A) ===
 
 section ZeroEGHC37AndStrictGotzmann
 
@@ -554,20 +553,20 @@ private lemma p149_macaulayUp_succ_self (k : ℕ) (hk : 1 ≤ k) :
     have hzero : p148MacaulayUp 0 d = 0 := by cases d <;> rfl
     rw [hmax, hch, hch2, Nat.sub_self, hzero, add_zero]
 
-/-- **TEOREM 4 (`zero_egh_c37_cubic_uniqueness_h1_5_closure_and_strict_gotzmann`, C2-A)**:
-1. `h(1) ≤ 4` sıfır-EGH `c = 37` kapanışı:
-   - `a = 3` kübik bağlantı tekliği: `c_CI(3, 6) = 37`, `52 - 15 = 37`,
+/-- **THEOREM 4 (`zero_egh_c37_cubic_uniqueness_h1_5_closure_and_strict_gotzmann`, C2-A)**:
+1. `h(1) ≤ 4` zero-EGH `c = 37` closure:
+   - `a = 3` cubic linkage uniqueness: `c_CI(3, 6) = 37`, `52 - 15 = 37`,
      `[S₃]²_prim = 39 - 3²/6 = 75/2`, `426 - 37 = 389 > 270`;
-   - Kesin `a = 4` yükseltmesi: `32 + 6 = 38 > 37` (`h'_1 = 3 ⇒ 8 > 5`, `h'_1 = 4 ⇒ 10 > 5`);
-   - `a = 2` parametre duvarı `33 + 33 + 37 - 20 = 83 > 37` ve `a = 5` `39 > 37`.
-2. `h(1) = 5` kuadrik & yükseklik-3 kübik kapanışı (`c ≤ 37`):
-   `55, 50, 47, 45 > 37` ve `CI(3,3,3,5,5)` derece-6 değeri `98`, `98 - 60 = 38 > 37`.
-3. Evrensel Kesin Macaulay / Gotzmann Düşüş Yasası & Keskinliği:
-   Her `k` ve `c ≤ k` için `p148MacaulayUp c k = c` (ve keskin sınır `1 ≤ k ⇒ (k+1)^{⟨k⟩} = k+2`);
-   dolayısıyla `1 ≤ h_k ≤ k` ve `h_next ≤ p148MacaulayUp h_k k - 1` ise `h_next ≤ h_k - 1 < h_k`
-   (ve derece-5 Artin `1 ≤ h_D4 ≤ 4` düşüşü), artı dürüst `h(1) = 5, I₂ = 0, ht(I₃) ≤ 2` artık
-   sağkalanı `H = [1, 5, 15, 32, 33, 33, 33]` üzerinde tüm `1..5` derecelerinin indeksli Macaulay
-   kabul edilebilirliği (`h_D = [1, 4, 10, 17, 1, 0, 0]`, `H[6] = 33 ≤ 37`). -/
+   - Strict `a = 4` lifting: `32 + 6 = 38 > 37` (`h'_1 = 3 ⇒ 8 > 5`, `h'_1 = 4 ⇒ 10 > 5`);
+   - `a = 2` parameter wall `33 + 33 + 37 - 20 = 83 > 37` and `a = 5` `39 > 37`.
+2. `h(1) = 5` quadric & height-3 cubic closure (`c ≤ 37`):
+   `55, 50, 47, 45 > 37` and `CI(3,3,3,5,5)` degree-6 value `98`, `98 - 60 = 38 > 37`.
+3. Universal Strict Macaulay / Gotzmann Drop Law & Sharpness:
+   For all `k` and `c ≤ k`, `p148MacaulayUp c k = c` (and sharp threshold `1 ≤ k ⇒ (k+1)^{⟨k⟩} = k+2`);
+   hence if `1 ≤ h_k ≤ k` and `h_next ≤ p148MacaulayUp h_k k - 1`, then `h_next ≤ h_k - 1 < h_k`
+   (and degree-5 Artin `1 ≤ h_D4 ≤ 4` drop), plus indexed Macaulay admissibility of all
+   degrees `1..5` on the honest `h(1) = 5, I₂ = 0, ht(I₃) ≤ 2` residual survivor
+   `H = [1, 5, 15, 32, 33, 33, 33]` (`h_D = [1, 4, 10, 17, 1, 0, 0]`, `H[6] = 33 ≤ 37`). -/
 theorem zero_egh_c37_cubic_uniqueness_h1_5_closure_and_strict_gotzmann :
     ((p148CCI 3 6 = 37 ∧ 52 - 15 = 37 ∧ (39 : ℚ) - 3 ^ 2 / 6 = 75 / 2 ∧
       426 - 37 = 389 ∧ 270 < 389) ∧
@@ -606,13 +605,13 @@ theorem zero_egh_c37_cubic_uniqueness_h1_5_closure_and_strict_gotzmann :
 
 end ZeroEGHC37AndStrictGotzmann
 
--- === BÖLÜM 5: `76D` `Y_{Enr,2⁵}` & `40D` Enriques CICY4 `#11` Pozitif Kapanışları (A-1/A-2) ===
+-- === SECTION 5: `76D` `Y_{Enr,2⁵}` & `40D` Enriques CICY4 `#11` Positive Closures (A-1/A-2) ===
 
 section EnriquesCY4PositiveClosures
 
-/-- **KOŞULSUZ `5 × 10` VANDERMONDE DÜZGÜNLÜK TEOREMİ (`vandermonde_five_of_ten_det_ne_zero`)**:
-Sıfır karakteristikli HER cisim `K` üzerinde, `Fin 10`'dan seçilen herhangi `5` farklı sütun
-indisinin Vandermonde matrisi `det ≠ 0` sağlar. -/
+/-- **UNCONDITIONAL `5 × 10` VANDERMONDE SMOOTHNESS THEOREM (`vandermonde_five_of_ten_det_ne_zero`)**:
+Over EVERY field `K` of characteristic zero, the Vandermonde matrix of any `5` distinct column
+indices chosen from `Fin 10` satisfies `det ≠ 0`. -/
 theorem vandermonde_five_of_ten_det_ne_zero {K : Type*} [Field K] [CharZero K]
     (cols : Fin 5 → Fin 10) (hinj : Function.Injective cols) :
     (Matrix.of fun i j : Fin 5 ↦ ((cols j : ℕ) : K) ^ (i : ℕ)).det ≠ 0 := by
@@ -627,8 +626,8 @@ theorem vandermonde_five_of_ten_det_ne_zero {K : Type*} [Field K] [CharZero K]
   have hnat : (cols j₁ : ℕ) = (cols j₂ : ℕ) := Nat.cast_injective hEq
   exact hinj (Fin.ext hnat)
 
-/-- **KESİN SONLU-CİSİM KUADRATİK KARAKTER İPTALİ (`quadraticChar_unit_pair_sum_eq_zero`)**:
-Her tek asal `p ≠ 2` ve her `v : ZMod p` için,
+/-- **EXACT FINITE-FIELD QUADRATIC CHARACTER CANCELLATION (`quadraticChar_unit_pair_sum_eq_zero`)**:
+For every odd prime `p ≠ 2` and every `v : ZMod p`,
 `∑ U : (ZMod p)ˣ, ∑ V : (ZMod p)ˣ, quadraticChar (ZMod p) (U.val * V.val * v) = 0`. -/
 theorem quadraticChar_unit_pair_sum_eq_zero (p : ℕ) [Fact (Nat.Prime p)] (hp2 : p ≠ 2)
     (v : ZMod p) :
@@ -671,26 +670,26 @@ theorem quadraticChar_unit_pair_sum_eq_zero (p : ℕ) [Fact (Nat.Prime p)] (hp2 
         simp_rw [← Finset.sum_mul, ← Finset.mul_sum, ← Finset.sum_mul]
     _ = 0 := by rw [hsum_units]; ring
 
-/-- Enriques CICY4 `#11` üzerinde `6` adet `-1` ve `6` adet `+1` özdeğerli açık `SO(12)`
-involüsyonu. -/
+/-- Explicit `SO(12)` involution on Enriques CICY4 `#11` with `6` eigenvalues `-1` and `6`
+eigenvalues `+1`. -/
 def p149SO12Involution : Matrix (Fin 12) (Fin 12) ℤ :=
   Matrix.diagonal fun i ↦ if i.val < 6 then (-1 : ℤ) else 1
 
-/-- **TEOREM 5 (`enriques_cy4_Y25_76d_and_enriques11_40d_positive_closures_and_census`,
-Teorem A-1 & A-2)**:
-1. **`76D` `Y_{Enr,2⁵} = X_{2,2,2,2,2}/ι` Pozitif Kapanışı:**
-   Kesin Hodge/Chern/Noether/yönetici-eşleşme kimlikleri (`960/2 = 480`, `2*75 + 326 = 476`,
+/-- **THEOREM 5 (`enriques_cy4_Y25_76d_and_enriques11_40d_positive_closures_and_census`,
+Theorem A-1 & A-2)**:
+1. **`76D` `Y_{Enr,2⁵} = X_{2,2,2,2,2}/ι` Positive Closure:**
+   Exact Hodge/Chern/Noether/governing-matching identities (`960/2 = 480`, `2*75 + 326 = 476`,
    `476 - 1 = 475`, `76 = 75 + 1`, `1 + 76 + 326 + 76 + 1 = 480`, `1150 + 1250 = 12 * 200`,
-   `2*75 + 325 = 475`, `-8/2 = -4 ≠ 0`) + her `CharZero K` cismi üzerinde koşulsuz `5 × 10`
-   Vandermonde düzgünlüğü.
-2. **`40D` Enriques CICY4 `#11` (`Y_{#11} = V_{4,x} × V_{4,y}[(1,1)²]/ι`) Pozitif Kapanışı:**
-   Torik `B̄₄` kanonik sınıfı `4 - 3 = 1`, BDPP tek-yönlülük `2 * (-1) = -2 < 0`, açık `12 × 12`
-   `SO(12)` involüsyon matrisi (`M² = 1, Mᵀ M = 1, det M = 1`, `6` adet `-1` özdeğeri),
-   `H⁴`: `2*34 + 166 = 234`, `dim M = 40 = 34 + 6`, artı her tek asal `p ≠ 2` için kesin
-   kuadratik karakter iptali.
-3. **Düzeltilmiş 9-Aile Sayımı & `#2` (`86D`):**
-   `11 - 2 = 9 = 3 + 1 + 5`, `#2` boyut `3 + (108 - 12 - 12 + 2 - 1) - 2 = 86`,
-   `H⁴ = (0, 81, 358, 81, 0)` (`2*81 + 358 = 520`), fazlalık `86 - 81 = 5`. -/
+   `2*75 + 325 = 475`, `-8/2 = -4 ≠ 0`) + unconditional `5 × 10` Vandermonde smoothness
+   over every `CharZero K` field.
+2. **`40D` Enriques CICY4 `#11` (`Y_{#11} = V_{4,x} × V_{4,y}[(1,1)²]/ι`) Positive Closure:**
+   Toric `B̄₄` canonical class `4 - 3 = 1`, BDPP unidirectionality `2 * (-1) = -2 < 0`, explicit `12 × 12`
+   `SO(12)` involution matrix (`M² = 1, Mᵀ M = 1, det M = 1`, `6` eigenvalues `-1`),
+   `H⁴`: `2*34 + 166 = 234`, `dim M = 40 = 34 + 6`, plus exact quadratic character cancellation
+   for every odd prime `p ≠ 2`.
+3. **Corrected 9-Family Census & `#2` (`86D`):**
+   `11 - 2 = 9 = 3 + 1 + 5`, `#2` dimension `3 + (108 - 12 - 12 + 2 - 1) - 2 = 86`,
+   `H⁴ = (0, 81, 358, 81, 0)` (`2*81 + 358 = 520`), excess `86 - 81 = 5`. -/
 theorem enriques_cy4_Y25_76d_and_enriques11_40d_positive_closures_and_census :
     ((960 / 2 = 480 ∧ 2 * 75 + 326 = 476 ∧ 476 - 1 = 475 ∧ 76 = 75 + 1 ∧
       1 + 76 + 326 + 76 + 1 = 480 ∧ 1150 + 1250 = 12 * 200 ∧
@@ -734,15 +733,15 @@ theorem enriques_cy4_Y25_76d_and_enriques11_40d_positive_closures_and_census :
 
 end EnriquesCY4PositiveClosures
 
--- === BÖLÜM 6: Düz-Kesit No-Go, Evrensel Ortogonal Frobenius Paritesi, `CY4_{648}` & `D₅` ===
+-- === SECTION 6: Flat-Section No-Go, Universal Orthogonal Frobenius Parity, `CY4_{648}` & `D₅` ===
 
 section OrthogonalFrobeniusCY4648AndD5
 
-/-- **TEOREM B-1 (`flat_section_obstruction_vanishes`)**:
-Tek bir referans noktası `b_ref : B` üzerinden her `b : B` lifine injektif paralel taşıma
-haritası `φ b : T b_ref →ₗ[K] T b` ile düz olan (`𝒪 b = (φ b).comp (𝒪 b_ref)`) bir doğrusal
-engel ailesi herhangi bir `b₀ : B` uzmanlaşma noktasında `𝒪 b₀ v = 0` veriyorsa (injektiflik
-`𝒪 b_ref v = 0` zorlar!), her `b : B` noktasında özdeş `𝒪 b v = 0` verir. -/
+/-- **THEOREM B-1 (`flat_section_obstruction_vanishes`)**:
+If a linear obstruction family that is flat via injective parallel-transport maps
+`φ b : T b_ref →ₗ[K] T b` from a single reference point `b_ref : B` to each fiber `b : B`
+(`𝒪 b = (φ b).comp (𝒪 b_ref)`) gives `𝒪 b₀ v = 0` at some specialization point `b₀ : B` (injectivity
+forces `𝒪 b_ref v = 0`!), then it gives identically `𝒪 b v = 0` at every point `b : B`. -/
 theorem flat_section_obstruction_vanishes {K : Type*} [Field K] {B V : Type*}
     (T : B → Type*) [AddCommGroup V] [Module K V]
     [∀ b, AddCommGroup (T b)] [∀ b, Module K (T b)]
@@ -759,10 +758,10 @@ theorem flat_section_obstruction_vanishes {K : Type*} [Field K] {B V : Type*}
   have happ : 𝒪 b v = φ b (𝒪 b_ref v) := LinearMap.congr_fun (hflat b).2 v
   rw [happ, href, map_zero]
 
-/-- **TEOREM B-2 BÖLÜM 1 (`orthogonal_det_sq_and_eigenvalue`)**:
-Keyfî değişmeli halka `K` üzerinde **herhangi bir tersinir bilineer form** `Q` (simetrik ortogonal
-veya çarpık-simetrik simplektik dâhil!) koruyan her `A` matrisi (`Aᵀ Q A = Q`, `IsUnit Q.det`) için
-`A.det² = 1` ve `ε² = 1` sağlayan her `ε : K` için `(1 - (-ε)^n * A.det) * (A - ε • 1).det = 0`. -/
+/-- **THEOREM B-2 PART 1 (`orthogonal_det_sq_and_eigenvalue`)**:
+Over an arbitrary commutative ring `K`, for every matrix `A` preserving **any invertible bilinear form** `Q`
+(including symmetric orthogonal or skew-symmetric symplectic!) (`Aᵀ Q A = Q`, `IsUnit Q.det`),
+`A.det² = 1`, and for every `ε : K` satisfying `ε² = 1`, `(1 - (-ε)^n * A.det) * (A - ε • 1).det = 0`. -/
 theorem orthogonal_det_sq_and_eigenvalue {K : Type*} [CommRing K] {n : ℕ}
     (Q A : Matrix (Fin n) (Fin n) K) (hQunit : IsUnit Q.det)
     (horth : A.transpose * Q * A = Q) :
@@ -935,15 +934,15 @@ private lemma p149_neg_one_pow_eq_one_iff {K : Type*} [Field K] (h2 : (2 : K) �
       exact False.elim (hne h)
     · intro h; omega
 
-/-- **TEOREM B-2 BÖLÜM 2 (`orthogonal_charpoly_reverse_and_exact_parity`)**:
-Karakteristiği `2` olmayan (`(2 : K) ≠ 0`) HER cisim `K` üzerinde (sıfır `AlgebraicClosure`,
-sıfır `Splits`!), **herhangi bir tersinir bilineer form** `Q` (`Q.det ≠ 0`) koruyan her
-`A : Matrix (Fin n) (Fin n) K` için `A.charpoly = (X - 1)^m₊ (X + 1)^m₋ R`
-(`R(1) ≠ 0, R(-1) ≠ 0`) ayrışımı:
+/-- **THEOREM B-2 PART 2 (`orthogonal_charpoly_reverse_and_exact_parity`)**:
+Over EVERY field `K` of characteristic not `2` (`(2 : K) ≠ 0`) (zero `AlgebraicClosure`,
+zero `Splits`!), for every `A : Matrix (Fin n) (Fin n) K` preserving **any invertible bilinear form**
+`Q` (`Q.det ≠ 0`), the factorization `A.charpoly = (X - 1)^m₊ (X + 1)^m₋ R`
+(`R(1) ≠ 0, R(-1) ≠ 0`) unconditionally satisfies the identities:
 1. `A.charpoly.reverse = C ((-1)^n * A.det) * A.charpoly`,
 2. `(-1)^m₊ = (-1)^n * A.det`,
 3. `(-1)^m₋ = A.det`,
-4. `(m₊ + m₋) % 2 = n % 2` özdeşliklerini koşulsuz sağlar. -/
+4. `(m₊ + m₋) % 2 = n % 2`. -/
 theorem orthogonal_charpoly_reverse_and_exact_parity {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
     {n : ℕ} (Q A : Matrix (Fin n) (Fin n) K) (hQdet : Q.det ≠ 0)
     (horth : A.transpose * Q * A = Q) (mPos mNeg : ℕ) (R : Polynomial K)
@@ -956,7 +955,7 @@ theorem orthogonal_charpoly_reverse_and_exact_parity {K : Type*} [Field K] (h2 :
   have hQunit : IsUnit Q.det := isUnit_iff_ne_zero.mpr hQdet
   have hAdet_sq : A.det ^ 2 = 1 :=
     (orthogonal_det_sq_and_eigenvalue Q A hQunit horth 1 (by ring)).1
-  -- 1. Ters polinom kimliği
+  -- 1. Reverse polynomial identity
   let QP : Matrix (Fin n) (Fin n) (Polynomial K) := Q.map Polynomial.C
   let AP : Matrix (Fin n) (Fin n) (Polynomial K) := A.map Polynomial.C
   have horthP : AP.transpose * QP * AP = QP := by
@@ -1009,7 +1008,7 @@ theorem orthogonal_charpoly_reverse_and_exact_parity {K : Type*} [Field K] (h2 :
       _ = ((-1 : Polynomial K) ^ n * A.charpoly) * Polynomial.C A.det := by rw [hcan]
       _ = Polynomial.C ((-1 : K) ^ n * A.det) * A.charpoly := by
           rw [hCneg, map_mul]; ring
-  -- 2. Çarpanlarda ters-polinom karşılaştırması
+  -- 2. Reverse-polynomial comparison on factors
   have hrev_fac :
       A.charpoly.reverse =
         Polynomial.C ((-1 : K) ^ mPos) * (Polynomial.X - 1) ^ mPos *
@@ -1037,7 +1036,7 @@ theorem orthogonal_charpoly_reverse_and_exact_parity {K : Type*} [Field K] (h2 :
         _ = ((Polynomial.X - 1) ^ mPos * (Polynomial.X + 1) ^ mNeg) *
               (Polynomial.C ((-1 : K) ^ n * A.det) * R) := by rw [hfac]; ring
     exact mul_left_cancel₀ (mul_ne_zero hXsub_ne hXadd_ne) hboth
-  -- 3. `x = 1` değerlendirmesi -> `(-1)^mPos = (-1)^n * A.det`
+  -- 3. Evaluation at `x = 1` -> `(-1)^mPos = (-1)^n * A.det`
   have hRrev1 : R.reverse.eval 1 = R.eval 1 := by
     let : Invertible (1 : K) := invertibleOne
     have h := Polynomial.eval₂_reverse_mul_pow (RingHom.id K) (1 : K) R
@@ -1048,7 +1047,7 @@ theorem orthogonal_charpoly_reverse_and_exact_parity {K : Type*} [Field K] (h2 :
     have he1 := congr_arg (Polynomial.eval 1) hRrev_eq
     simp only [Polynomial.eval_mul, Polynomial.eval_C, hRrev1] at he1
     exact mul_right_cancel₀ hR1 he1
-  -- 4. `x = -1` değerlendirmesi -> `R.natDegree % 2 = 0`
+  -- 4. Evaluation at `x = -1` -> `R.natDegree % 2 = 0`
   have hRrev_m1 : R.reverse.eval (-1) * (-1 : K) ^ R.natDegree = R.eval (-1) := by
     let : Invertible (-1 : K) := ⟨-1, by ring, by ring⟩
     have hinv : ⅟(-1 : K) = -1 := invOf_eq_right_inv (by ring : (-1 : K) * (-1) = 1)
@@ -1076,7 +1075,7 @@ theorem orthogonal_charpoly_reverse_and_exact_parity {K : Type*} [Field K] (h2 :
       have : (-1 : K) ^ R.natDegree * R.eval (-1) = 1 * R.eval (-1) := by rw [one_mul, ← h1]
       exact mul_right_cancel₀ hRm1 this
     exact (p149_neg_one_pow_eq_one_iff h2 R.natDegree).mp hpow1
-  -- 5. Derece toplamı -> `(mPos + mNeg) % 2 = n % 2` ve `(-1)^mNeg = A.det`
+  -- 5. Degree sum -> `(mPos + mNeg) % 2 = n % 2` and `(-1)^mNeg = A.det`
   have hR_ne : R ≠ 0 := fun h ↦ hR1 (by simp [h])
   have hdeg_sum : n = mPos + mNeg + R.natDegree := by
     have hch_deg : A.charpoly.natDegree = n := by
@@ -1137,11 +1136,11 @@ private lemma p149_factor_out_root {K : Type*} [Field K] (a : K) :
       rw [hq, hr, pow_succ']; ring
     · exact ⟨0, p, by simp, ha⟩
 
-/-- **TEOREM B-2 BÖLÜM 2B (`orthogonal_exists_pm_one_factorization_and_parity`)**:
-Karakteristiği `2` olmayan HER cisim `K` üzerinde tersinir `Q` formunu koruyan HER
-`A : Matrix (Fin n) (Fin n) K` için `(X - 1)^m₊ (X + 1)^m₋ R` (`R(±1) ≠ 0`) ayrışımı koşulsuz
-olarak vardır, tam pariteyi sağlar, ve tek-ranklı durumda `A.det = ±1` doğrudan `±1` özdeğerini
-zorlar (`n % 2 = 1 → A.det = 1 → A.charpoly.eval 1 = 0` ve
+/-- **THEOREM B-2 PART 2B (`orthogonal_exists_pm_one_factorization_and_parity`)**:
+Over EVERY field `K` of characteristic not `2`, for EVERY `A : Matrix (Fin n) (Fin n) K` preserving
+an invertible form `Q`, the factorization `(X - 1)^m₊ (X + 1)^m₋ R` (`R(±1) ≠ 0`) unconditionally
+exists, satisfies exact parity, and in the odd-rank case `A.det = ±1` directly forces an eigenvalue `±1`
+(`n % 2 = 1 → A.det = 1 → A.charpoly.eval 1 = 0` and
 `n % 2 = 1 → A.det = -1 → A.charpoly.eval (-1) = 0`). -/
 theorem orthogonal_exists_pm_one_factorization_and_parity {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
     {n : ℕ} (Q A : Matrix (Fin n) (Fin n) K) (hQdet : Q.det ≠ 0)
@@ -1189,10 +1188,10 @@ theorem orthogonal_exists_pm_one_factorization_and_parity {K : Type*} [Field K] 
       Polynomial.eval_X, Polynomial.eval_one, neg_add_cancel, zero_pow hmNeg_ne, mul_zero,
       zero_mul]
 
-/-- **TEOREM B-2 SONUCU (`orthogonal_oddRank_detNegOne_threeRoot_loophole`)**:
-Tek ranklı (`n % 2 = 1`) ve `A.det = -1` olan tersinir-`Q` koruyucu dönüşümde `mPos` zorunlu olarak
-çifttir, `mNeg` zorunlu olarak tektir; dolayısıyla `mPos ≥ 1` en az üç `±1` özdeğeri
-(`mPos ≥ 2 ∧ mNeg ≥ 1`) zorlar, `mPos = 0` ise `A.charpoly.eval 1 ≠ 0` verir. -/
+/-- **COROLLARY TO THEOREM B-2 (`orthogonal_oddRank_detNegOne_threeRoot_loophole`)**:
+In an invertible-`Q`-preserving transformation of odd rank (`n % 2 = 1`) with `A.det = -1`, `mPos` is
+necessarily even and `mNeg` is necessarily odd; hence `mPos ≥ 1` forces at least three `±1` eigenvalues
+(`mPos ≥ 2 ∧ mNeg ≥ 1`), while `mPos = 0` gives `A.charpoly.eval 1 ≠ 0`. -/
 theorem orthogonal_oddRank_detNegOne_threeRoot_loophole {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
     {n : ℕ} (Q A : Matrix (Fin n) (Fin n) K) (hQdet : Q.det ≠ 0)
     (horth : A.transpose * Q * A = Q) (hn : n % 2 = 1) (hdet : A.det = -1)
@@ -1217,9 +1216,9 @@ theorem orthogonal_oddRank_detNegOne_threeRoot_loophole {K : Type*} [Field K] (h
   rw [htwo]
   exact mul_ne_zero (pow_ne_zero mNeg h2) hR1
 
--- === BÖLÜM 6B: `CY4_{648}` `p = 7` Oktik `Q₈` Koşulsuz `ℚ`-İndirgenemezliği (Rabin mod 5) ===
+-- === SECTION 6B: Unconditional `ℚ`-Irreducibility of the `CY4_{648}` `p = 7` Octic `Q₈` (Rabin mod 5) ===
 
-/-- `CY4_{648}` `p = 7` Frobenius karakteristik polinomunun oktik çarpanı `Q₈(X) ∈ ℤ[X]`. -/
+/-- Octic factor `Q₈(X) ∈ ℤ[X]` of the `CY4_{648}` `p = 7` Frobenius characteristic polynomial. -/
 noncomputable def p149CY4_648_Q8 : Polynomial ℤ :=
   Polynomial.X ^ 8 - Polynomial.C 31 * Polynomial.X ^ 7 - Polynomial.C 434 * Polynomial.X ^ 6 -
   Polynomial.C 56693 * Polynomial.X ^ 5 + Polynomial.C 5479082 * Polynomial.X ^ 4 -
@@ -1449,7 +1448,7 @@ private lemma p149_f5_irreducible : Irreducible (p149PolyOfList p149F5List) := b
   have hf5_not_unit : ¬ IsUnit f5 := fun hu ↦ by
     have h0 := Polynomial.natDegree_eq_zero_of_isUnit hu
     omega
-  -- Rabin kongrüans & Bézout tanıkları (`ZMod 5` çekirdek kontrolü)
+  -- Rabin congruence & Bézout witnesses (`ZMod 5` kernel check)
   have hQ2 : f5 * p149PolyOfList p149Q2List + p149PolyOfList p149R2List =
       (p149PolyOfList p149R1List) ^ 5 := by
     dsimp only [f5]
@@ -1492,7 +1491,7 @@ private lemma p149_f5_irreducible : Irreducible (p149PolyOfList p149F5List) := b
     exact p149PolyOfList_eq_of_trim _ _ p149_trim_B4
   have hR1_eq : p149PolyOfList p149R1List = Polynomial.X ^ 5 := by
     simp [p149PolyOfList, p149R1List]; ring
-  -- İndirgenemezlik kanıtı: en küçük pozitif dereceli bölen `p ∣ f5`
+  -- Irreducibility proof: smallest positive-degree divisor `p ∣ f5`
   refine ⟨hf5_not_unit, fun a b hab ↦ ?_⟩
   by_contra hboth
   push Not at hboth
@@ -1606,12 +1605,12 @@ private lemma p149_Q8_irreducible_Q : Irreducible (p149CY4_648_Q8.map (Int.castR
   rw [heq]
   exact (Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map hprim).mp hQ8_irr_Z
 
-/-- **SİKLOTOMİK-OLMAMA & ÖLÇEKLİ TAM-CEBİRSEL KÖK YOKLUĞU
+/-- **NON-CYCLOTOMICITY & ABSENCE OF SCALED INTEGRAL ROOTS
 (`cy4_648_Q8_no_scaled_integral_root`)**:
-`Q₈` `ℚ` üzerinde indirgenemez ve `-31 / 49 ∉ ℤ` olduğundan, her `ℚ`-cebiri cismi `L` (`ℂ` dâhil!)
-üzerinde `ℤ` üzerinde tam-cebirsel olan HİÇBİR `ζ : L` (özel olarak her `k ≥ 1` için `ζ ^ k = 1`
-birim kökü!) `Q₈(49 * ζ) = 0` denklemini sağlayamaz; dolayısıyla `(X + 49) * Q₈(X)`'in tek ölçekli
-birim kökü `-49`'dur (`dim Alg²(X/ℚ)^{G₆₄₈} = 0`, `dim Alg²(X/ℚ̄)^{G₆₄₈} ≤ 1`). -/
+Since `Q₈` is irreducible over `ℚ` and `-31 / 49 ∉ ℤ`, over any `ℚ`-algebra field `L` (including `ℂ`!),
+NO `ζ : L` that is integral over `ℤ` (in particular, any root of unity `ζ ^ k = 1` for `k ≥ 1`!)
+can satisfy `Q₈(49 * ζ) = 0`; hence the unique scaled root of unity of `(X + 49) * Q₈(X)` is `-49`
+(`dim Alg²(X/ℚ)^{G₆₄₈} = 0`, `dim Alg²(X/ℚ̄)^{G₆₄₈} ≤ 1`). -/
 theorem cy4_648_Q8_no_scaled_integral_root {L : Type*} [Field L] [Algebra ℚ L] :
     (∀ ζ : L, IsIntegral ℤ ζ →
       Polynomial.aeval ((49 : L) * ζ) (p149CY4_648_Q8.map (Int.castRingHom ℚ)) ≠ 0) ∧
@@ -1758,7 +1757,7 @@ theorem cy4_648_Q8_no_scaled_integral_root {L : Type*} [Field L] [Algebra ℚ L]
   refine ⟨Polynomial.X ^ k - 1, Polynomial.monic_X_pow_sub_C 1 (by omega), ?_⟩
   simp [hζ]
 
-/-- `CY4_{648}` 2-parametreli altılık polinomu:
+/-- 2-parameter sextic polynomial of `CY4_{648}`:
 `F_{ψ,φ}(x) = ∑ x_i⁶ - 6 ψ x₀x₁x₂x₃x₄x₅ + φ x₀³ x₁³` (`|G_{648}| = 1296/2 = 648`). -/
 noncomputable def p149CY4_648_F {R : Type*} [CommRing R] (ψ φ : R) : MvPolynomial (Fin 6) R :=
   X 0 ^ 6 + X 1 ^ 6 + X 2 ^ 6 + X 3 ^ 6 + X 4 ^ 6 + X 5 ^ 6 -
@@ -1925,35 +1924,35 @@ private lemma p149_CY4_648_smooth_iff_disc {K : Type*} [Field K]
       have hz := (mul_eq_zero.mp hprod).resolve_right hP6
       rw [hz, mul_zero]
 
--- === BÖLÜM 6C: `D₅`-Eşdeğişir `A = circ5(1,0,2), B = circ5(0,1,-2)` `252/252` Minörleri ===
+-- === SECTION 6C: `252/252` Minors of `D₅`-Equivariant `A = circ5(1,0,2), B = circ5(0,1,-2)` ===
 
 /-- `D₅` grubunun `5 × 5` döngüsel döndürme üreteci `R` (`i ↦ i + 1 mod 5`). -/
 def p149D5Rot : Matrix (Fin 5) (Fin 5) ℤ :=
   Matrix.of fun i j ↦ if (i.val + 5 - j.val) % 5 = 1 then 1 else 0
 
-/-- `D₅` grubunun `5 × 5` dihedral yansıma üreteci `S` (`i ↦ -i mod 5`). -/
+/-- `5 × 5` dihedral reflection generator `S` of the group `D₅` (`i ↦ -i mod 5`). -/
 def p149D5Refl : Matrix (Fin 5) (Fin 5) ℤ :=
   Matrix.of fun i j ↦ if (i.val + j.val) % 5 = 0 then 1 else 0
 
-/-- `D₅`-eşdeğişir simetrik `5 × 5` sirkülant `A = circ5(1, 0, 2)`. -/
+/-- `D₅`-equivariant symmetric `5 × 5` circulant `A = circ5(1, 0, 2)`. -/
 def p149D5A : Matrix (Fin 5) (Fin 5) ℤ :=
   Matrix.of fun i j ↦
     let d := (i.val + 5 - j.val) % 5
     if d = 0 then 1 else if d = 1 ∨ d = 4 then 0 else 2
 
-/-- `D₅`-eşdeğişir simetrik `5 × 5` sirkülant `B = circ5(0, 1, -2)`. -/
+/-- `D₅`-equivariant symmetric `5 × 5` circulant `B = circ5(0, 1, -2)`. -/
 def p149D5B : Matrix (Fin 5) (Fin 5) ℤ :=
   Matrix.of fun i j ↦
     let d := (i.val + 5 - j.val) % 5
     if d = 0 then 0 else if d = 1 ∨ d = 4 then 1 else -2
 
-/-- Birleşik `5 × 10` `D₅`-eşdeğişir matris `[A | B]`. -/
+/-- Concatenated `5 × 10` `D₅`-equivariant matrix `[A | B]`. -/
 def p149D5Full : Matrix (Fin 5) (Fin 10) ℤ :=
   Matrix.of fun i j ↦
     if h : j.val < 5 then p149D5A i ⟨j.val, h⟩
     else p149D5B i ⟨j.val - 5, by omega⟩
 
-/-- Verilen `5` sütun indisi `cols : Fin 5 → Fin 10` için `[A | B]`'nin `5 × 5` alt-matrisi. -/
+/-- `5 × 5` submatrix of `[A | B]` for given `5` column indices `cols : Fin 5 → Fin 10`. -/
 def p149D5MinorMatrix (cols : Fin 5 → Fin 10) : Matrix (Fin 5) (Fin 5) ℤ :=
   Matrix.of fun i j ↦ p149D5Full i (cols j)
 
@@ -2101,24 +2100,24 @@ private lemma p149_CY4_648_eval {R : Type*} [CommRing R] (ψ φ : R) (x : Fin 6 
   unfold p149CY4_648_F
   simp
 
-/-- **TEOREM 6 (`universal_orthogonal_frobenius_parity_cy4_648_charpoly_and_d5_smooth`,
-Teorem B-0, B-1, B-2)**:
-1. **Düz-Kesit Engel Sıfırlanması (`flat_section_obstruction_vanishes`)**.
-2. **Evrensel Ortogonal Frobenius Paritesi (`orthogonal_det_sq_and_eigenvalue`,
-   `orthogonal_charpoly_reverse_and_exact_parity` & tek-rank `det = -1` üç-kök boşluğu
+/-- **THEOREM 6 (`universal_orthogonal_frobenius_parity_cy4_648_charpoly_and_d5_smooth`,
+Theorem B-0, B-1, B-2)**:
+1. **Flat-Section Obstruction Vanishing (`flat_section_obstruction_vanishes`)**.
+2. **Universal Orthogonal Frobenius Parity (`orthogonal_det_sq_and_eigenvalue`,
+   `orthogonal_charpoly_reverse_and_exact_parity` & odd-rank `det = -1` three-root loophole
    `orthogonal_oddRank_detNegOne_threeRoot_loophole`)**.
-3. **`CY4_{648}` `p = 7` Oktik `Q₈` Koşulsuz `ℚ`-İndirgenemezliği, `(X + 49) * Q₈`, Palindromik
-   Ölçekleme, `W₄` `det = 81 = 9²` & Kesin Diskriminant Karakterizasyonu:**
+3. **`CY4_{648}` `p = 7` Octic `Q₈` Unconditional `ℚ`-Irreducibility, `(X + 49) * Q₈`, Palindromic
+   Scaling, `W₄` `det = 81 = 9²` & Exact Discriminant Characterization:**
    `Irreducible (p149CY4_648_Q8.map (Int.castRingHom ℚ))`, `49⁸ = 33232930569601`,
    `P₉ = (X + 49) * Q₈` (`deg 9`, `P₉(-49) = 0`, `P₉(49) ≠ 0`), `Q₈(±49) ≠ 0`, `49 ∤ 31`,
-   `IsSquare (81 : ℤ)`, tüm `char ≠ 2, 3` cisimlerde `CY4_{648}` tekil nokta
-   `⇒ (φ² - 4)((φ + 2)² - 4 ψ⁶)((φ - 2)² - 4 ψ⁶) = 0` ve her 6 indirgenemez diskriminant dalında
-   hem `F(x) = 0` hem `∇F(x) = 0` sağlayan açık `CommRing R` tekil nokta tanıkları.
-4. **Gizli-`Aut` BDPP Sızıntı Yaşı `(1/2 : ℚ) < 1`**.
-5. **Kesin `D₅`-Eşdeğişirlik & `252/252` Sıfırsız `5 × 5` Minör Sertifikası:**
-   `⟨R, S⟩ ≅ D₅` grup ilişkileri, `A = circ5(1, 0, 2)` ve `B = circ5(0, 1, -2)` için kesin
-   `D₅`-eşdeğişirlik, tüm `252 = C(10, 5)` alt-kümede `ℤ` ve her `CharZero K` cismi üzerinde
-   `det ≠ 0` (sıfır `native_decide`!). -/
+   `IsSquare (81 : ℤ)`, in all fields with `char ≠ 2, 3`, a `CY4_{648}` singular point
+   `⇒ (φ² - 4)((φ + 2)² - 4 ψ⁶)((φ - 2)² - 4 ψ⁶) = 0`, and explicit `CommRing R` singular-point
+   witnesses satisfying both `F(x) = 0` and `∇F(x) = 0` on each of the 6 irreducible discriminant branches.
+4. **Hidden-`Aut` BDPP Leakage Threshold `(1/2 : ℚ) < 1`**.
+5. **Exact `D₅`-Equivariance & `252/252` Nonzero `5 × 5` Minor Certificate:**
+   `⟨R, S⟩ ≅ D₅` group relations, exact `D₅`-equivariance for `A = circ5(1, 0, 2)` and
+   `B = circ5(0, 1, -2)`, and `det ≠ 0` across all `252 = C(10, 5)` subsets over `ℤ` and every
+   `CharZero K` field (zero `native_decide`!). -/
 theorem universal_orthogonal_frobenius_parity_cy4_648_charpoly_and_d5_smooth :
     (∀ {K : Type} [Field K] {B V : Type} (T : B → Type)
       [AddCommGroup V] [Module K V] [∀ b, AddCommGroup (T b)] [∀ b, Module K (T b)]
@@ -2356,15 +2355,15 @@ theorem universal_orthogonal_frobenius_parity_cy4_648_charpoly_and_d5_smooth :
 
 end OrthogonalFrobeniusCY4648AndD5
 
--- === BÖLÜM 7: Faz 149 Ana Sentez Teoremi ===
+-- === SECTION 7: Phase 149 Master Synthesis Theorem ===
 
-/-- **TEOREM 7 (`phase149_symmetry_free_core_master_synthesis`)**:
-Faz 149 (Rapor 55) Evrensel Pfaffian/Ulrich Tavanı (C1-A), `12` Maksimal Düzgün `X₆⁴` Pfaffian &
-Porteous Top-Kırma (C1-B), Tüm-Derece Ulrich HRR / Parite / CY4 Çöküşü (C1-C), Sıfır-EGH `c = 37`
-& Evrensel Kesin Gotzmann (C2-A), `76D` `Y_{Enr,2⁵}` & `40D` Enriques `#11` Pozitif Kapanışları
-(A-1/A-2), Evrensel Ortogonal Frobenius Paritesi, `CY4_{648}` Koşulsuz `ℚ`-İndirgenemezliği ve
-`D₅` `252/252` Düzgünlük Sertifikasını (B-0/B-1/B-2) tek bir birleşik ana teoremde toplar
-(`0 structure`, `0 sorry`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, `0` EGH). -/
+/-- **THEOREM 7 (`phase149_symmetry_free_core_master_synthesis`)**:
+Assembles into a single unified master theorem the Phase 149 (Report 55) Universal Pfaffian/Ulrich
+Ceiling (C1-A), `12` Maximal Smooth `X₆⁴` Pfaffians & Porteous Ball-Breaking (C1-B), All-Degree
+Ulrich HRR / Parity / CY4 Collapse (C1-C), Zero-EGH `c = 37` & Universal Sharp Gotzmann (C2-A),
+`76D` `Y_{Enr,2⁵}` & `40D` Enriques `#11` Positive Closures (A-1/A-2), Universal Orthogonal
+Frobenius Parity, `CY4_{648}` Unconditional `ℚ`-Irreducibility, and `D₅` `252/252` Smoothness
+Certificate (B-0/B-1/B-2) (`0 structure`, `0 sorry`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` EGH). -/
 theorem phase149_symmetry_free_core_master_synthesis :
     ((∀ {ι : Type} (s : Finset ι) (_ : s.Nonempty) (a : ι → ℚ) (d : ℚ),
         (∀ i ∈ s, (1 / 2 : ℚ) ≤ a i) → ∑ i ∈ s, a i = d → 1 ≤ d →

@@ -37,7 +37,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture.Cycles HodgeConjecture.Coh
 
 universe u
 
--- === BÖLÜM 1: Homolojik Olarak Sıfır Döngüler ve Ara Jacobian / Abel–Jacobi Paketi ===
+-- === SECTION 1: Homologically Trivial Cycles and Intermediate Jacobian / Abel–Jacobi Package ===
 
 /-- The `ℚ`-subspace `Z^p_{hom}(X)_ℚ = ker(cl_p : Z^p(X)_ℚ → H^{2p}_sing(X(ℂ), ℚ))` of
 **homologically trivial** codimension-`p` rational algebraic cycles on `X`. -/
@@ -76,7 +76,7 @@ def AbelJacobiPackage.abelJacobiKernel {X : Scheme.{u}} {d p : ℕ} {toSpecC : X
     (AJ : AbelJacobiPackage d toSpecC p) : Submodule ℚ (HomTrivialCycles d toSpecC p) :=
   LinearMap.ker AJ.abelJacobiMap
 
--- === BÖLÜM 2: Griffiths Normal Fonksiyonu ve Sonsuz Küçük Değişmez (δν) Paketi ===
+-- === SECTION 2: Griffiths Normal Function and Infinitesimal Invariant (δν) Package ===
 
 /-- Package encoding a **Griffiths normal function / infinitesimal invariant** `δν` at
 codimension `p` on `X`: a `ℚ`-linear map `δν : H^{2p}_sing(X(ℂ), ℚ) →ₗ[ℚ] InfObs` into an
@@ -120,7 +120,7 @@ theorem counterexample_via_griffiths_invariant {X : Scheme.{u}} {d p : ℕ}
     ¬ SatisfiesClayHodgeConjectureAt d toSpecC p :=
   not_satisfiesClayHodgeConjectureAt_of_obstruction G.toObstructionInvariant hα hne
 
--- === BÖLÜM 3: Bloch–Srinivas Ayrışma İndirgemesi ve Çift Yönlü Kriter ===
+-- === SECTION 3: Bloch–Srinivas Decomposition Reduction and Bidirectional Criterion ===
 
 /-- **Diagonal / Correspondence Splitting Criterion (Bloch–Srinivas Pattern)**:
 If `H^{2p}_sing(X(ℂ), ℚ)` admits a projector/endomorphism `π` preserving canonical `Hdg^p(X)`

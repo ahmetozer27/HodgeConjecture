@@ -8,56 +8,54 @@ module
 public import HodgeConjecture.Research.CoreAttacksBochnerCliffordAndCalibrationClosure
 
 /-!
-# Faz 129 (Rapor 39): İki Kalan Clay Çekirdek Çatlağı — Tüm-`M` İşaret-Değişimi
-# Kompleks Engeli, Rank-3 Topolojik No-Go, `ℙ⁵` Rank-12 `Ext²` Patlaması, BPST
-# Bochner İşaret Kalibrasyonu ve Minimal Non-Shimura `X₅(t₁, t₂)/G_M`
+# Phase 129 (Report 39): Two Remaining Clay Core Cracks — All-`M` Sign-Change
+# Complex Obstruction, Rank-3 Topological No-Go, `ℙ⁵` Rank-12 `Ext²` Blowup, BPST
+# Bochner Sign Calibration, and Minimal Non-Shimura `X₅(t₁, t₂)/G_M`
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 128'in hemen ardından kalan iki Clay Milenyum Çekirdek Çatlağı
-(**Çatlak 1 — Pozitif Çekirdek `n = 5` `𝒜₅`** ve **Çatlak 2 — Negatif Çekirdek Rasyonel `ℚ`
-Karşıt-Örnek Taraması**) üzerinde kanıtlanan beş evrensel teoremi Lean 4 çekirdeğinde
-biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in the Lean 4 kernel five universal theorems proved on the two
+Clay Millennium Core Cracks remaining immediately after Phase 128 (**Crack 1 — Positive Core `n = 5` `𝒜₅`**
+and **Crack 2 — Negative Core Rational `ℚ` Counterexample Scan**):
 
-## Ana Teoremler
+## Main Theorems
 
-1. `phase129_all_M_sign_change_complex_nogo` (`129-THM-1`, Çatlak 1A):
-   - Her `M : ℕ`, her reel eğim dizisi `a : Fin M → ℝ`, her ağırlık dizisi `c : Fin M → ℝ` ve
-     her `D = u² - 4v < 0` için `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0..3`) reküransı
-     keyfî derece `≤ 3` polinomlarıyla tam diklik sağlar.
-   - Bu diklikten `≤ 3` işaret değişimli her ağırlık dizisinin `c ≡ 0` olduğu 3 satırda çıkar:
-     ayrılmış 3-terimli monadlar (`2` işaret değişimi) ve ayrılmış 4-terimli kompleksler
-     (`3` işaret değişimi) **herhangi bir `M` ve herhangi bir rank için** `Sec₂(𝕊₅⁺)`
-     (`D < 0`) dışındadır.
-2. `phase129_p5_rk12_bundle_ext2_and_s0_rank_obstruction` (`129-THM-2`, Çatlak 1B):
-   - `ℙ⁵` üzerindeki açık düzgün rank-12 vektör demetinin (`c = (-1, 8, -30, 40, -5)`) tam
-     Chern karakteri `12 e^h (cos h + sin h)` (`D = -4 < 0`) her 15B `A₅ ∈ 𝒜₅`'e geri çekilir,
-     ancak spektral-dizi alt sınırı `10 ∑ n_j² = 25900 > 120 = dim HH₋₂(A₅)` ile Markman
-     yarı-düzenliliğini ezer.
-   - Evrensel `M = 5` basit 3-terimli monad yarı-düzenlilik engeli: `n₁, n₃, n₅ ≥ 1` ve
-     `rk ≥ 2` ise `∑ n_j² ≥ 16` ⇒ `10 ∑ n_j² ≥ 160 > 120`.
-   - Evrensel tüm-`M` simetrik (`w₁ = 0`) uç-sınırlı rank eşitsizliği:
+1. `phase129_all_M_sign_change_complex_nogo` (`129-THM-1`, Crack 1A):
+   - For every `M : ℕ`, every real slope sequence `a : Fin M → ℝ`, every weight sequence `c : Fin M → ℝ`,
+     and every `D = u² - 4v < 0`, the recurrence `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0..3`)
+     yields exact orthogonality against arbitrary polynomials of degree `≤ 3`.
+   - From this orthogonality, it follows in 3 lines that any weight sequence with `≤ 3` sign changes
+     satisfies `c ≡ 0`: split 3-term monads (`2` sign changes) and split 4-term complexes
+     (`3` sign changes) lie outside `Sec₂(𝕊₅⁺)` (`D < 0`) **for any `M` and any rank**.
+2. `phase129_p5_rk12_bundle_ext2_and_s0_rank_obstruction` (`129-THM-2`, Crack 1B):
+   - The exact Chern character `12 e^h (cos h + sin h)` (`D = -4 < 0`) of the explicit smooth rank-12
+     vector bundle on `ℙ⁵` (`c = (-1, 8, -30, 40, -5)`) pulls back to every 15D `A₅ ∈ 𝒜₅`,
+     yet violates Markman semiregularity via the spectral-sequence lower bound
+     `10 ∑ n_j² = 25900 > 120 = dim HH₋₂(A₅)`.
+   - Universal `M = 5` simple 3-term monad semiregularity obstruction: if `n₁, n₃, n₅ ≥ 1` and
+     `rk ≥ 2`, then `∑ n_j² ≥ 16` ⇒ `10 ∑ n_j² ≥ 160 > 120`.
+   - Universal all-`M` symmetric (`w₁ = 0`) endpoint-bounded rank inequality:
      `(B + 1) · ∑ c_j ≤ ∑_{c_j < 0} (-c_j) y_j² (B - y_j²)`.
 3. `phase129_rank2_rank3_rank4_chern_classification_and_rank3_topological_nogo`
-   (`129-THM-3`, Çatlak 1C):
-   - Kanonik `D = -4` (`u = 0, v = 1`) ekseninde Newton–Girard sınıflandırması:
-     rank `2` (`6 e₃ = s(s² + 4) = 0 ↔ s = 0`), **rank `3` topolojik No-Go**
-     (`24 e₄ = (s² + 1)(s² + 9) ≥ 9 > 0` — hiçbir 5-katlıda topolojik olarak bile `D < 0`
-     rank-3 vektör demeti yoktur!), rank `4` (`120 e₅ = s(s² + 4)(s² + 16) = 0 ↔ s = 0`),
-     artı `Q₅` Ottaviani spinörü (`det₃ = -4 ≠ 0`) ve `ℙ⁵` `(1 + h²)²` Schwarzenberger
-     `χ(E(1)) = 16/3 ∉ ℤ` engeli.
-4. `phase129_bpst_bochner_weitzenbock_sign_calibration` (`129-THM-4`, Çatlak 1D):
-   - Kesin `ℂ²` BPST instantonu (`n = 2, r = 2`, Hermityen, izsiz, HYM) için kübik
-     Bochner–Weitzenböck izleri `T₁ = +24, T₂ = -24, T₁ - T₂ = +48 > 0` kanıtlanarak
-     `∫ |∇̄_A F₀|² = +∫ (T₁ - T₂) dvol` küresel `+` işareti kesin olarak kilitlenir.
+   (`129-THM-3`, Crack 1C):
+   - Newton–Girard classification along the canonical `D = -4` (`u = 0, v = 1`) axis:
+     rank `2` (`6 e₃ = s(s² + 4) = 0 ↔ s = 0`), **rank `3` topological No-Go**
+     (`24 e₄ = (s² + 1)(s² + 9) ≥ 9 > 0` — on no 5-fold does a `D < 0` rank-3 vector bundle exist
+     even topologically!), rank `4` (`120 e₅ = s(s² + 4)(s² + 16) = 0 ↔ s = 0`),
+     plus the `Q₅` Ottaviani spinor (`det₃ = -4 ≠ 0`) and the `ℙ⁵` `(1 + h²)²` Schwarzenberger
+     `χ(E(1)) = 16/3 ∉ ℤ` obstruction.
+4. `phase129_bpst_bochner_weitzenbock_sign_calibration` (`129-THM-4`, Crack 1D):
+   - For the exact `ℂ²` BPST instanton (`n = 2, r = 2`, Hermitian, traceless, HYM), the cubic
+     Bochner–Weitzenböck traces `T₁ = +24, T₂ = -24, T₁ - T₂ = +48 > 0` are proved, locking the
+     global `+` sign in `∫ |∇̄_A F₀|² = +∫ (T₁ - T₂) dvol` with certainty.
 5. `phase129_x5_nonshimura_intersection_conjugation_and_golden_pairing`
-   (`129-THM-5`, Çatlak 2):
-   - Minimal non-Shimura (`MT = SO(4, 4)`, asal `d = 5`, konik-demetsiz, André-1996-dışı)
-     `(0, 2, 4, 2, 0)` beşlik 4-katlısı `X₅(t₁, t₂)/G_M` (`|G_M| = 125`) için kesin `8 × 8`
-     tam-sayı kesişim matrisi `Q_ℤ` (`Q_ℤᵀ = Q_ℤ`, `Q_ℤ · Q_ℤ⁻¹ = 5 I₈`, `det(Q_ℤ) = 625`,
-     Sylvester imzası `(4, 4)`), kesin tam-sayı kompleks-eşlenik involüsyonu `M_conj`
-     (`M_conj² = I₈`, `M_conj Q_ℤ M_conjᵀ = Q_ℤ`, 4B reel-modüli özuzayları `E₊ ⊕ E₋`),
-     küçük-norm negatif-kare Hodge vektörleri (`n² ∈ {-24, -30, -44}`), altın-oran eşleşmesi,
-     açık-torus kuadratik indirgemesi ve `THIN-1` MUM Chern-taban özdeşliği kanıtlanır.
+   (`129-THM-5`, Crack 2):
+   - For the minimal non-Shimura (`MT = SO(4, 4)`, prime `d = 5`, conic-bundle-free, non-André-1996)
+     `(0, 2, 4, 2, 0)` quintic 4-fold `X₅(t₁, t₂)/G_M` (`|G_M| = 125`), we prove the exact `8 × 8`
+     integer intersection matrix `Q_ℤ` (`Q_ℤᵀ = Q_ℤ`, `Q_ℤ · Q_ℤ⁻¹ = 5 I₈`, `det(Q_ℤ) = 625`,
+     Sylvester signature `(4, 4)`), the exact integer complex-conjugation involution `M_conj`
+     (`M_conj² = I₈`, `M_conj Q_ℤ M_conjᵀ = Q_ℤ`, 4D real-moduli eigenspaces `E₊ ⊕ E₋`),
+     small-norm negative-square Hodge vectors (`n² ∈ {-24, -30, -44}`), golden-ratio pairing,
+     explicit-torus quadratic reduction, and the `THIN-1` MUM Chern-basis identity.
 -/
 
 namespace HodgeConjecture.Research
@@ -65,18 +63,18 @@ namespace HodgeConjecture.Research
 open scoped BigOperators
 open Matrix
 
--- === 1. ÇATLAK 1A (129-THM-1): TÜM-M İŞARET-DEĞİŞİMİ KOMPLEKS ENGELİ ===
+-- === 1. CRACK 1A (129-THM-1): ALL-M SIGN-CHANGE COMPLEX OBSTRUCTION ===
 
-/-- **129-THM-1 (Tüm-`M` Derece-`≤ 3` Diklik & `≤ 3` İşaret-Değişimi Kompleks No-Go):**
-Her `M : ℕ`, her `a c : Fin M → ℝ` ve `D = u² - 4v < 0` için, `w k = ∑ j, c j * a j ^ k`
-dizisi `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0, 1, 2, 3`) reküransını sağlıyorsa:
-1. Keyfî derece `≤ 3` polinomu `P(x) = p₀ + p₁ x + p₂ x² + p₃ x³` ile
-   `∑ j, c j * (a j ^ 2 + u * a j + v) * P(a j) = 0` özdeştir.
-2. `c j ≠ 0 → 0 < c j * P(a j)` sağlayan herhangi bir derece `≤ 3` ayırıcı polinom varsa
-   `∀ j, c j = 0` zorunludur.
-3. Özellikle `2` işaret değişimli ayrılmış 3-terimli monadlar (`P(x) = s(x - t₁)(x - t₂)`)
-   ve `3` işaret değişimli ayrılmış 4-terimli kompleksler (`P(x) = s(x - t₁)(x - t₂)(x - t₃)`)
-   keyfî `M` ve keyfî rankta `Sec₂(𝕊₅⁺)` (`D < 0`) içinde özdeşçe sıfıra çöker. -/
+/-- **129-THM-1 (All-`M` Degree-`≤ 3` Orthogonality & `≤ 3` Sign-Change Complex No-Go):**
+For every `M : ℕ`, every `a c : Fin M → ℝ`, and `D = u² - 4v < 0`, if the sequence `w k = ∑ j, c j * a j ^ k`
+satisfies the recurrence `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0, 1, 2, 3`), then:
+1. For an arbitrary degree-`≤ 3` polynomial `P(x) = p₀ + p₁ x + p₂ x² + p₃ x³`,
+   `∑ j, c j * (a j ^ 2 + u * a j + v) * P(a j) = 0` identically.
+2. If there exists any degree-`≤ 3` separating polynomial satisfying `c j ≠ 0 → 0 < c j * P(a j)`,
+   then `∀ j, c j = 0` is forced.
+3. In particular, separated 3-term monads with `2` sign changes (`P(x) = s(x - t₁)(x - t₂)`)
+   and separated 4-term complexes with `3` sign changes (`P(x) = s(x - t₁)(x - t₂)(x - t₃)`)
+   collapse identically to zero inside `Sec₂(𝕊₅⁺)` (`D < 0`) for arbitrary `M` and arbitrary rank. -/
 public theorem phase129_all_M_sign_change_complex_nogo
     (M : ℕ) (a c : Fin M → ℝ) (u v : ℝ)
     (hD : u ^ 2 - 4 * v < 0)
@@ -167,18 +165,18 @@ public theorem phase129_all_M_sign_change_complex_nogo
     convert h using 1
     ring
 
--- === 2. ÇATLAK 1B (129-THM-2): ℙ⁵ RANK-12 DEMET, M=5 Ext² ENGELİ & s=0 RANK SINIRI ===
+-- === 2. CRACK 1B (129-THM-2): ℙ⁵ RANK-12 BUNDLE, M=5 Ext² OBSTRUCTION & s=0 RANK BOUND ===
 
-/-- **129-THM-2 (`ℙ⁵` Düzgün Rank-12 Demet `Ext²` Patlaması, Evrensel `M = 5` Basit Monad
-Yarı-Düzenlilik Engeli ve Tüm-`M` Simetrik `w₁ = 0` Uç-Sınırlı Rank Eşitsizliği):**
-1. `c = (-1, 8, -30, 40, -5)` (`a = (-2, -1, 0, 1, 2)`) üzerinde `w = (12, 24, 24, 0, -48, -96)`
-   kesin olarak `w(k + 2) - 2 w(k + 1) + 2 w(k) = 0` (`D = -4 < 0`) sağlar, Bertini
-   düzgünlük kodim `35 - 30 + 1 = 6 > 5` tutar; fakat `A₅` spektral-dizi alt sınırı
-   `10 * (1² + 8² + 30² + 40² + 5²) = 25900 > 120 = dim HH₋₂(A₅)` verir.
-2. Her `M = 5` basit 3-terimli `A₅` monadı (`n₁, n₃, n₅ ≥ 1`, `rk ≥ 2`) için
-   `n₁² + n₂² + n₃² + n₄² + n₅² ≥ 16` ve `10 ∑ n_j² ≥ 160 > 120`.
-3. Her `M : ℕ`, `y c : Fin M → ℝ` ve `B ≥ 0` için `w₂ + w₀ = 0`, `w₄ + w₂ = 0` ve her
-   pozitif ağırlıkta `y j ^ 2 ≤ B` ise:
+/-- **129-THM-2 (`ℙ⁵` Smooth Rank-12 Bundle `Ext²` Blow-Up, Universal `M = 5` Simple Monad
+Semi-Regularity Obstruction, and All-`M` Symmetric `w₁ = 0` Endpoint-Bounded Rank Inequality):**
+1. On `c = (-1, 8, -30, 40, -5)` (`a = (-2, -1, 0, 1, 2)`), `w = (12, 24, 24, 0, -48, -96)`
+   satisfies `w(k + 2) - 2 w(k + 1) + 2 w(k) = 0` (`D = -4 < 0`) exactly, and Bertini
+   smoothness codim `35 - 30 + 1 = 6 > 5` holds; however, the `A₅` spectral-sequence lower bound
+   yields `10 * (1² + 8² + 30² + 40² + 5²) = 25900 > 120 = dim HH₋₂(A₅)`.
+2. For every `M = 5` simple 3-term `A₅` monad (`n₁, n₃, n₅ ≥ 1`, `rk ≥ 2`),
+   `n₁² + n₂² + n₃² + n₄² + n₅² ≥ 16` and `10 ∑ n_j² ≥ 160 > 120`.
+3. For every `M : ℕ`, `y c : Fin M → ℝ`, and `B ≥ 0`, if `w₂ + w₀ = 0`, `w₄ + w₂ = 0`, and
+   `y j ^ 2 ≤ B` at every positive weight, then:
    `(B + 1) * (∑ j, c j) ≤ ∑_{c j < 0} (-c j) * y j ^ 2 * (B - y j ^ 2)`. -/
 public theorem phase129_p5_rk12_bundle_ext2_and_s0_rank_obstruction :
     (let w : ℕ → ℤ := fun k =>
@@ -250,21 +248,21 @@ public theorem phase129_p5_rk12_bundle_ext2_and_s0_rank_obstruction :
       ring
     linarith
 
--- === 3. ÇATLAK 1C (129-THM-3): RANK-2/3/4 CHERN SINIFLANDIRMASI & RANK-3 TOPOLOJİK NO-GO ===
+-- === 3. CRACK 1C (129-THM-3): RANK-2/3/4 CHERN CLASSIFICATION & RANK-3 TOPOLOGICAL NO-GO ===
 
-/-- **129-THM-3 (Kanonik `D = -4` Newton–Girard Chern Sınıflandırması ve 1-Satırlık Rank-3
-Topolojik No-Go Teoremi):**
-Kanonik `u = 0, v = 1` (`D = -4 < 0`) ekseninde `w₀ = r, w₁ = s, w₂ = -r, w₃ = -s, w₄ = r,
-w₅ = s` güç-toplamlarından Newton–Girard bağıntısıyla tanımlanan temel simetrik Chern
-sınıfları `e₁..e₅` için:
-1. **Rank `r = 2`:** `6 e₃ = s (s² + 4)`, dolayısıyla `e₃ = 0 ↔ s = 0` (benzersiz saf `cos`).
-2. **Rank `r = 3` (1-Satırlık Kareler-Toplamı Topolojik No-Go):** Her `s ∈ ℝ` için
-   `24 e₄ = (s² + 1)(s² + 9) ≥ 9 > 0` ve `e₄ ≠ 0` — hiçbir 5-katlı üzerinde topolojik olarak
-   bile `Sec₂(𝕊₅⁺)` (`D < 0`) içinde rank-3 vektör demeti yoktur!
-3. **Rank `r = 4`:** `120 e₅ = s (s² + 4)(s² + 16)`, dolayısıyla `e₅ = 0 ↔ s = 0` (benzersiz
-   simetrik `c(t) = (1 + u t + v t²)²`).
-4. `Q₅` Ottaviani spinör demeti `w = (4, -2, 0, 1, 0, -2)` Hankel determinantı `-4 ≠ 0`
-   (`Sec₂` dışı) ve `ℙ⁵` üzerinde `c(E) = (1 + h²)²` Schwarzenberger HRR `χ(E(1)) = 16/3 ∉ ℤ`. -/
+/-- **129-THM-3 (Canonical `D = -4` Newton–Girard Chern Classification and 1-Line Rank-3
+Topological No-Go Theorem):**
+On the canonical `u = 0, v = 1` (`D = -4 < 0`) axis, for the elementary symmetric Chern classes
+`e₁..e₅` defined via the Newton–Girard relation from the power sums `w₀ = r, w₁ = s, w₂ = -r,
+w₃ = -s, w₄ = r, w₅ = s`:
+1. **Rank `r = 2`:** `6 e₃ = s (s² + 4)`, hence `e₃ = 0 ↔ s = 0` (unique pure `cos`).
+2. **Rank `r = 3` (1-Line Sum-of-Squares Topological No-Go):** For every `s ∈ ℝ`,
+   `24 e₄ = (s² + 1)(s² + 9) ≥ 9 > 0` and `e₄ ≠ 0` — there is not even topologically a rank-3
+   vector bundle inside `Sec₂(𝕊₅⁺)` (`D < 0`) on any 5-fold!
+3. **Rank `r = 4`:** `120 e₅ = s (s² + 4)(s² + 16)`, hence `e₅ = 0 ↔ s = 0` (unique
+   symmetric `c(t) = (1 + u t + v t²)²`).
+4. The `Q₅` Ottaviani spinor bundle `w = (4, -2, 0, 1, 0, -2)` has Hankel determinant `-4 ≠ 0`
+   (outside `Sec₂`), and on `ℙ⁵`, `c(E) = (1 + h²)²` has Schwarzenberger HRR `χ(E(1)) = 16/3 ∉ ℤ`. -/
 public theorem phase129_rank2_rank3_rank4_chern_classification_and_rank3_topological_nogo :
     (∀ r s : ℝ,
       let e1 : ℝ := s
@@ -326,9 +324,9 @@ public theorem phase129_rank2_rank3_rank4_chern_classification_and_rank3_topolog
     have h3m : (3 * m : ℤ) = 16 := by exact_mod_cast h3m_q
     omega
 
--- === 4. ÇATLAK 1D (129-THM-4): KESİN ℂ² BPST BOCHNER–WEITZENBÖCK İŞARET KALİBRASYONU ===
+-- === 4. CRACK 1D (129-THM-4): EXACT ℂ² BPST BOCHNER–WEITZENBÖCK SIGN CALIBRATION ===
 
-/-- `ℂ²` üzerindeki kesin `SU(2)` BPST instanton eğrilik matrisleri (`n = 2, r = 2`):
+/-- Exact `SU(2)` BPST instanton curvature matrices on `ℂ²` (`n = 2, r = 2`):
 `M₀₀ = -σ₃, M₁₁ = +σ₃, M₀₁ = -2 E₂₁, M₁₀ = -2 E₁₂`. -/
 @[expose] public def p129BpstM : Fin 2 → Fin 2 → Matrix (Fin 2) (Fin 2) ℂ
   | 0, 0 => !![-1, 0; 0, 1]
@@ -336,11 +334,11 @@ public theorem phase129_rank2_rank3_rank4_chern_classification_and_rank3_topolog
   | 0, 1 => !![0, 0; -2, 0]
   | 1, 0 => !![0, -2; 0, 0]
 
-/-- **129-THM-4 (Kesin `ℂ²` BPST Instantonu Bochner–Weitzenböck İşaret Kalibrasyonu):**
-`p129BpstM` Hermityen simetri `(M i j)ᴴ = M j i`, izsizlik `tr(M i j) = 0`, HYM koşulu
-`M 0 0 + M 1 1 = 0` sağlar ve kübik Bochner–Weitzenböck izlerini kesin olarak:
-`T₁ = +24`, `T₂ = -24`, `T₁ - T₂ = +48 > 0` verir (küresel `∫ |∇̄_A F₀|² = +∫ (T₁ - T₂)`
-işaretini kesin olarak doğrular). -/
+/-- **129-THM-4 (Exact `ℂ²` BPST Instanton Bochner–Weitzenböck Sign Calibration):**
+`p129BpstM` satisfies Hermitian symmetry `(M i j)ᴴ = M j i`, tracelessness `tr(M i j) = 0`, the HYM condition
+`M 0 0 + M 1 1 = 0`, and yields exact cubic Bochner–Weitzenböck traces:
+`T₁ = +24`, `T₂ = -24`, `T₁ - T₂ = +48 > 0` (rigorously verifying the global sign
+`∫ |∇̄_A F₀|² = +∫ (T₁ - T₂)`). -/
 public theorem phase129_bpst_bochner_weitzenbock_sign_calibration :
     (∀ i j : Fin 2, Matrix.conjTranspose (p129BpstM i j) = p129BpstM j i) ∧
     (∀ i j : Fin 2, Matrix.trace (p129BpstM i j) = 0) ∧
@@ -376,10 +374,10 @@ public theorem phase129_bpst_bochner_weitzenbock_sign_calibration :
     fin_cases a <;> fin_cases b <;> simp [p129BpstM]
   · rw [hT1, hT2]; norm_num
 
--- === 5. ÇATLAK 2 (129-THM-5): MİNİMAL NON-SHİMURA (0,2,4,2,0) BEŞLİK X₅(t₁,t₂)/G_M ===
+-- === 5. CRACK 2 (129-THM-5): MINIMAL NON-SHIMURA (0,2,4,2,0) QUINTIC X₅(t₁,t₂)/G_M ===
 
-/-- Minimal non-Shimura `(0, 2, 4, 2, 0)` beşlik 4-katlısı `X₅(t₁, t₂)/G_M` (`|G_M| = 125`)
-üzerindeki kesin `8 × 8` tam-sayı kesişim matrisi `Q_ℤ` (`det = 625`, imza `(4, 4)`). -/
+/-- Exact `8 × 8` integer intersection matrix `Q_ℤ` (`det = 625`, signature `(4, 4)`)
+on the minimal non-Shimura `(0, 2, 4, 2, 0)` quintic 4-fold `X₅(t₁, t₂)/G_M` (`|G_M| = 125`). -/
 @[expose] public def p129X5QZ : Matrix (Fin 8) (Fin 8) ℤ :=
   !![-2,  3, -2, -2,  0,  1, -3,  1;
       3, -2,  3, -2, -1,  0,  1, -1;
@@ -390,7 +388,7 @@ public theorem phase129_bpst_bochner_weitzenbock_sign_calibration :
      -3,  1,  0, -1, -2,  3, -2,  3;
       1, -1,  2,  0,  0, -1,  3, -2]
 
-/-- `Q_ℤ`'nin 5-ölçekli tam-sayı tersi (`Q_ℤ · Q_ℤ⁻¹ = 5 I₈`, 5-elemanter kafes!). -/
+/-- 5-scaled integer inverse of `Q_ℤ` (`Q_ℤ · Q_ℤ⁻¹ = 5 I₈`, 5-elementary lattice!). -/
 @[expose] public def p129X5QZInv5 : Matrix (Fin 8) (Fin 8) ℤ :=
   !![-2, -2, -1, -4,  3, -1,  1,  1;
      -2, -4,  0, -5,  4, -3,  1,  4;
@@ -401,7 +399,7 @@ public theorem phase129_bpst_bochner_weitzenbock_sign_calibration :
       1,  1, -1,  0, -1,  2,  2,  1;
       1,  4,  1,  2, -3,  1,  1, -2]
 
-/-- `X₅(t₁, t₂)/G_M` üzerindeki kesin `8 × 8` tam-sayı kompleks-eşlenik involüsyonu `M_conj`. -/
+/-- Exact `8 × 8` integer complex-conjugation involution `M_conj` on `X₅(t₁, t₂)/G_M`. -/
 @[expose] public def p129X5MConj : Matrix (Fin 8) (Fin 8) ℤ :=
   !![-1, -1,  0, -1,  0, -1,  0,  0;
       0,  1,  0,  1, -1,  0,  0,  0;
@@ -412,7 +410,7 @@ public theorem phase129_bpst_bochner_weitzenbock_sign_calibration :
       0,  1,  1,  0,  0,  0,  0, -1;
       0,  0,  0,  0,  0,  0,  0,  1]
 
-/-- `Q_ℤ`'yi köşegenleştiren tam-sayı Sylvester kongrüans matrisi `P_int` (`det = 400`). -/
+/-- Integer Sylvester congruence matrix `P_int` (`det = 400`) diagonalizing `Q_ℤ`. -/
 @[expose] public def p129X5PInt : Matrix (Fin 8) (Fin 8) ℤ :=
   !![ 1,  3,  2,  0,  1,  1, -1, -3;
       0,  2,  2,  2, -3,  1, -2, -4;
@@ -423,7 +421,7 @@ public theorem phase129_bpst_bochner_weitzenbock_sign_calibration :
       0,  0,  0,  0,  0,  0,  5,  1;
       0,  0,  0,  0,  5, -1,  5,  3]
 
-/-- `P_int`'in 10-ölçekli tam-sayı tersi (`P_int · P_int⁻¹ = 10 I₈`). -/
+/-- 10-scaled integer inverse of `P_int` (`P_int · P_int⁻¹ = 10 I₈`). -/
 @[expose] public def p129X5PIntInv10 : Matrix (Fin 8) (Fin 8) ℤ :=
   !![10, -15, 10, 10,  0, -5, 15, -5;
       0,   5,  0,-10, -2,  3, -7,  1;
@@ -434,26 +432,26 @@ public theorem phase129_bpst_bochner_weitzenbock_sign_calibration :
       0,   0,  0,  0, -1,  0,  2,  0;
       0,   0,  0,  0,  5,  0,  0,  0]
 
-/-- `P_intᵀ Q_ℤ P_int` köşegen değerleri: 4 pozitif (`10, 10, 2, 50`), 4 negatif
-(`-2, -10, -50, -10`) — tam `(4, 4)` Sylvester imzası. -/
+/-- Diagonal entries of `P_intᵀ Q_ℤ P_int`: 4 positive (`10, 10, 2, 50`), 4 negative
+(`-2, -10, -50, -10`) — exact `(4, 4)` Sylvester signature. -/
 @[expose] public def p129X5Diag : Fin 8 → ℤ :=
   ![-2, 10, -10, 10, -50, 2, 50, -10]
 
-/-- `M_conj`'un 4-boyutlu `+1` (reel-periyotlu) özuzay tabanı `E₊`. -/
+/-- 4-dimensional `+1` (real-period) eigenspace basis `E₊` of `M_conj`. -/
 @[expose] public def p129X5EPlus : Matrix (Fin 4) (Fin 8) ℤ :=
   !![0, -2,  0, -1,  1,  0,  0,  0;
      0,  1,  0,  1,  0,  1,  0,  0;
      0,  1,  1,  0,  0,  0,  1,  0;
      0,  0,  0,  0,  0,  0,  0,  1]
 
-/-- `M_conj`'un 4-boyutlu `-1` (saf-sanal-periyotlu) özuzay tabanı `E₋`. -/
+/-- 4-dimensional `-1` (purely-imaginary-period) eigenspace basis `E₋` of `M_conj`. -/
 @[expose] public def p129X5EMinus : Matrix (Fin 4) (Fin 8) ℤ :=
   !![ 0,  0,  0, -1,  1,  0,  0,  0;
       2,  1,  0,  1,  0,  1,  0,  0;
      -2, -1, -1, -2,  0,  0,  1,  0;
       2,  0,  0,  2,  0,  0,  0,  1]
 
-/-- `(2 3)(4 7)` çift satır permütasyon matrisi `S_P` (`det = +1`). -/
+/-- `(2 3)(4 7)` even row-permutation matrix `S_P` (`det = +1`). -/
 @[expose] public def p129X5PermMat : Matrix (Fin 8) (Fin 8) ℤ :=
   !![1, 0, 0, 0, 0, 0, 0, 0;
      0, 1, 0, 0, 0, 0, 0, 0;
@@ -464,7 +462,7 @@ public theorem phase129_bpst_bochner_weitzenbock_sign_calibration :
      0, 0, 0, 0, 0, 0, 1, 0;
      0, 0, 0, 0, 1, 0, 0, 0]
 
-/-- `P_int`'in satırlarını `(2 3)(4 7)` çift permütasyonuyla üst-üçgenleştiren matris `U_P`. -/
+/-- Matrix `U_P` upper-triangularizing the rows of `P_int` via the even permutation `(2 3)(4 7)`. -/
 @[expose] public def p129X5PUpper : Matrix (Fin 8) (Fin 8) ℤ :=
   !![1, 3, 2, 0,  1,  1, -1, -3;
      0, 2, 2, 2, -3,  1, -2, -4;
@@ -475,7 +473,7 @@ public theorem phase129_bpst_bochner_weitzenbock_sign_calibration :
      0, 0, 0, 0,  0,  0,  5,  1;
      0, 0, 0, 0,  0,  0,  0,  2]
 
-/-- `X₅(t₁, t₂)/G_M` üzerindeki küçük-normlu izole Hodge vektörleri (`n² = -24, -30, -44`). -/
+/-- Small-norm isolated Hodge vectors on `X₅(t₁, t₂)/G_M` (`n² = -24, -30, -44`). -/
 @[expose] public def p129X5Vec24 : Fin 8 → ℤ := ![2, 0, 0, 1, 1, 0, 0, 1]
 @[expose] public def p129X5Vec30 : Fin 8 → ℤ := ![2, 0, 0, 2, 0, 0, 0, 1]
 @[expose] public def p129X5Vec44 : Fin 8 → ℤ := ![0, 2, -1, 2, -1, 1, -1, 0]
@@ -539,18 +537,18 @@ private theorem p129X5_vecs_and_signature :
      (Finset.univ.filter (fun i : Fin 8 => p129X5Diag i < 0)).card = 4) := by
   decide +kernel
 
-/-- **129-THM-5 (Minimal Non-Shimura `(0, 2, 4, 2, 0)` Beşlik 4-Katlısı `X₅(t₁, t₂)/G_M`
-Kesin Tam-Sayı Kesişim/Eşlenik Kafesi, Altın-Oran Eşleşmesi, Açık-Torus Kuadratik İndirgemesi
-ve `THIN-1` MUM Chern-Taban Özdeşliği):**
-1. `Q_ℤ` simetrik, 5-elemanter (`Q_ℤ · Q_ℤ⁻¹ = 5 I₈`), `det(Q_ℤ) = 625` ve tam Sylvester
-   imzası `(4, 4)` (4 pozitif, 4 negatif özdeğer; `P_int · P_int⁻¹ = 10 I₈`).
-2. `M_conj² = I₈` ve `M_conj Q_ℤ M_conjᵀ = Q_ℤ`, 4B özuzaylar `E₊ * M_conj = E₊` ve
+/-- **129-THM-5 (Minimal Non-Shimura `(0, 2, 4, 2, 0)` Quintic 4-Fold `X₅(t₁, t₂)/G_M`
+Exact Integer Intersection/Conjugation Lattice, Golden-Ratio Pairing, Open-Torus Quadratic Reduction,
+and `THIN-1` MUM Chern-Basis Identity):**
+1. `Q_ℤ` is symmetric, 5-elementary (`Q_ℤ · Q_ℤ⁻¹ = 5 I₈`), `det(Q_ℤ) = 625`, with exact Sylvester
+   signature `(4, 4)` (4 positive, 4 negative eigenvalues; `P_int · P_int⁻¹ = 10 I₈`).
+2. `M_conj² = I₈` and `M_conj Q_ℤ M_conjᵀ = Q_ℤ`, with 4D eigenspaces `E₊ * M_conj = E₊` and
    `E₋ * M_conj = -E₋`.
-3. İzole Hodge vektörleri `n₂₄ ∈ E₋` (`n² = -24`), `n₃₀ ∈ E₋` (`n² = -30`, saf reel),
-   `n₄₄ ∈ E₊` (`n² = -44`, saf reel).
-4. Altın-oran `φ² = φ + 1` eşleşme özdeşlikleri (`φ⁻² = 2 - φ`, `φ⁻² · (-φ²) = -1`),
-   herhangi bir `Field K` üzerinde `X₅(t₁, t₂)/G_M` açık-torus kuadratik indirgemesi ve
-   `THIN-1` MUM Chern-taban sıkıştırması `(13, -38, 50, -30, 7) ↔ (2, 0, 2, -2, 7)`. -/
+3. Isolated Hodge vectors `n₂₄ ∈ E₋` (`n² = -24`), `n₃₀ ∈ E₋` (`n² = -30`, purely real),
+   `n₄₄ ∈ E₊` (`n² = -44`, purely real).
+4. Golden-ratio `φ² = φ + 1` pairing identities (`φ⁻² = 2 - φ`, `φ⁻² · (-φ²) = -1`),
+   open-torus quadratic reduction of `X₅(t₁, t₂)/G_M` over any `Field K`, and
+   `THIN-1` MUM Chern-basis compression `(13, -38, 50, -30, 7) ↔ (2, 0, 2, -2, 7)`. -/
 public theorem phase129_x5_nonshimura_intersection_conjugation_and_golden_pairing :
     (p129X5QZᵀ = p129X5QZ ∧
      p129X5QZ * p129X5QZInv5 = (5 : ℤ) • (1 : Matrix (Fin 8) (Fin 8) ℤ) ∧
@@ -613,11 +611,11 @@ public theorem phase129_x5_nonshimura_intersection_conjugation_and_golden_pairin
       exact (mul_eq_zero.mp hmul).resolve_left hw1
   · intro x; ring
 
--- === 6. FAZ 129 (RAPOR 39) ANA SENTEZ TEOREMİ ===
+-- === 6. PHASE 129 (REPORT 39) MAIN SYNTHESIS THEOREM ===
 
-/-- **Faz 129 (Rapor 39) Ana Sentez Teoremi:**
-İki kalan Clay Çekirdek Çatlağının beş evrensel sonucu (`129-THM-1..5`) tek bir
-sıfır-`sorry`, sıfır-özel-aksiyom pakette birleşir. -/
+/-- **Phase 129 (Report 39) Main Synthesis Theorem:**
+The five universal results (`129-THM-1..5`) of the two remaining Clay Core Cracks unify into a single
+zero-`sorry`, zero-custom-axiom package. -/
 public theorem phase129_core_cracks_rank3_chern_sign_change_and_nonshimura_x5_master_synthesis :
     (∀ (M : ℕ) (a c : Fin M → ℝ) (u v : ℝ),
       u ^ 2 - 4 * v < 0 →

@@ -9,52 +9,52 @@ public import HodgeConjecture.Research.WeilSixfoldIsotropicNullTripleBreakthroug
 public import HodgeConjecture.DefectAlgebra.TwistedDeformationAndConiveauOneDefect
 
 /-!
-# Faz 55A: Weil 6-Katlısında 16. & 17. NO-GO Duvarları, Eğri `ker([Δ,-])` Kaçışı &
-# Mukai (1978) Yarı-Homojen `WIT-3` `Ext²₀` Paradigma Geçişi
+# Phase 55A: 16th & 17th NO-GO Walls on the Weil 6-Fold, Curved `ker([Δ,-])` Escape &
+# Mukai (1978) Semihomogeneous `WIT-3` `Ext²₀` Paradigm Shift
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, saf çekirdek `decide +kernel` + cebirsel ispat),
-`diagnose_weil_ker4.py` kesin rasyonel teşhislerinin tüm üç sonucunu Lean 4 çekirdeğinde
-kanıtlar ve Weil 6-katlısı programını düz `15(r² - 1)` modelinden gerçek eğri Mukai
-yarı-homojen `Ext²₀` çerçevesine taşır:
+This standalone research module, **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, pure kernel `decide +kernel` + algebraic proof),
+proves all three outcomes of the exact rational diagnostics in `diagnose_weil_ker4.py` inside the
+Lean 4 kernel and transitions the Weil 6-fold program from the flat `15(r² - 1)` model to the genuine
+curved Mukai semihomogeneous `Ext²₀` framework:
 
-1. **Bölüm 1 — 16. NO-GO Duvarı (`weilSixfold_sixteenth_nogo_m54a_ks_hodgeLocus_hits_ker`)**:
-   - Gerçek dış-cebir iç daraltma türevi `ksDeriv2Pair a b` / `symKSDeriv2Pair a b`
-     üzerinde tam karmaşık Leibniz kuralı (`ksDeriv2Pair_cmulB`, `symKSDeriv2Pair_cmulB`) ve
-     Chern iz türev yasası (`symKSDeriv2Pair_trace_pow`) kanıtlanır.
-   - `M_54A_int` için 4 simetrik Abelyen Weil modüli yönü `ξ_{0,2}, ξ_{1,2}, ξ_{0,3}, ξ_{1,3}`
-     tam Hodge lokusunda (`ξ(ch_{2,3,4}) = 0`) kalır; bunların 4 daraltması doğrudan `K = ker σ`
-     içine düşer (`v₃ = v₀`) ve **`{v₀, v₁, v₂}` `ℂ`-lineer bağımsızdır** (`K`'nın **`3/4`**'ü
-     gerçek Weil modüli engelleri tarafından vurulur!).
-   - Ayrıca `su(2,2)` altında `K`'yı yalnız `1/15` üreteç `u(1)_J` korur (`14/15` üreteç `K`'yı
-     dışarı taşır ve `M_54A_int`'i doğrudan sıfırlamaz, oysa `15/15` tüm `ch₁..ch₆`'yı sıfırlar).
-2. **Bölüm 2 — 17. NO-GO Duvarı (`weilSixfold_seventeenth_nogo_pythagorean_nonlinear_rigidity`)**:
-   - 1. derece teğet kesmesi `M_lin1 = M_54A_int + 2 A₁` (`225/225, ker = 0`) sıçramasını yalnız
-     `ch₂ ∉ su22FullHorizontalAlgebra 1` (`SU(2,2)` ihlali) pahasına yapar.
-   - Kesin kapalı Pisagor eğrisi tanığı `M_exact0_3_5` (`(t, s) = (3/5, 4/5)`, `t² + s² = 1`)
-     tüm `Tr(M'^k) = Tr(M^k)` (`k = 1..6`, `%100 SU(2,2)`, `c₅ = c₆ = 0`, `χ = -134144`) izlerini
-     geri kurduğunda rank tekrar **`221/225` (`ker = 4`)**'e kilitlenir!
-   - İzleri ve `χ` işaretini gerçekten değiştiren `%100 SU(2,2)` + `c₅ = c₆ = 0` tanığı
-     `M_54A_zWAx2` (`zWA ↦ 2 zWA`, `intB ch₆: -7552/3 → +33664/15`) dahi **`221/225` (`ker = 4`)**
-     duvarında kilitli kalır!
-3. **Bölüm 3 — Eğri `ker([Δ,-])` Kaçışı & Mukai (1978) Yarı-Homojen `WIT-3` `Ext²₀` Kuramı**:
-   - `weilSixfold_curved_adjoint_kills_ker4_and_r6_below_480`: `M_54A_int` (`r = 4`) için
-     `ker([Δ,-]) = ⊥` (`0/225`, dolayısıyla `K ∩ ker([Δ,-]) = ⊥` ve `rank([Δ,-]|_K) = 4/4`);
-     `r = 6` `%100 SU(2,2)` `M_54A_int ⊕ B₂` için kesin blok ayrışımıyla
-     **`dim ker([Δ₆,-]) = 16/525 < 480`** ve **`ker([Δ₆,-]) ∩ ker(σ_{1..4}) = ⊥`** (`16/16`)!
-   - `mukai_semihomogeneous_ext0_vanishing_and_multiBlock_dim`: Soyut Mukai (1978) basit
-     yarı-homojen `Ext^q_0(E, E) = 0` (`∀ r ≥ 1`) ve çok-bloklu `WIT-3` `dim Ext²₀ = 15(k - 1)`
-     teoremleri doğrudan Faz 55B kusur cebirine bağlanır.
-   - `weilSixfold_mukai_wit3_rotated_6block_kerZero_and_18block_su22`: Cebirsel Weil `(3,3,0)`
-     imza kriteri (`det H_A = (u₀² + u₁² - u₂²)²`, `det H_E = -(v₀² + v₁² + v₂²)`) + Pisagor
-     `(3,4)/5`-döndürülmüş **`6`-bloklu `WIT-3` tanığı** (`15/15` `(3,3,0)` + **`75/75`, `ker = 0`**
-     ve Faz 55B bağlantısı!) + **`18`-bloklu `%100 SU(2,2)` `WIT-3` tanığı** (`153/153` `(3,3,0)`,
-     `dim Ext²₀ = 255 < 480` vs düz `4845 ≫ 480`, `6/6 SU(2,2)`, Weil `-11200 / 23520000`,
+1. **Section 1 — 16th NO-GO Wall (`weilSixfold_sixteenth_nogo_m54a_ks_hodgeLocus_hits_ker`)**:
+   - Proves the full complex Leibniz rule (`ksDeriv2Pair_cmulB`, `symKSDeriv2Pair_cmulB`) and the
+     Chern trace derivative law (`symKSDeriv2Pair_trace_pow`) on the genuine exterior-algebra
+     interior contraction derivation `ksDeriv2Pair a b` / `symKSDeriv2Pair a b`.
+   - For `M_54A_int`, 4 symmetric Abelian Weil moduli directions `ξ_{0,2}, ξ_{1,2}, ξ_{0,3}, ξ_{1,3}`
+     remain on the exact Hodge locus (`ξ(ch_{2,3,4}) = 0`); their 4 contractions land directly inside
+     `K = ker σ` (`v₃ = v₀`), and **`{v₀, v₁, v₂}` are `ℂ`-linearly independent** (**`3/4`** of `K`
+     is hit by genuine Weil moduli obstructions!).
+   - Moreover, under `su(2,2)`, only `1/15` generator `u(1)_J` preserves `K` (`14/15` generators carry
+     `K` outside and do not directly annihilate `M_54A_int`, whereas `15/15` annihilate all `ch₁..ch₆`).
+2. **Section 2 — 17th NO-GO Wall (`weilSixfold_seventeenth_nogo_pythagorean_nonlinear_rigidity`)**:
+   - The 1st-order tangent truncation `M_lin1 = M_54A_int + 2 A₁` achieves its jump to (`225/225, ker = 0`)
+     only at the cost of `ch₂ ∉ su22FullHorizontalAlgebra 1` (`SU(2,2)` violation).
+   - When the exact closed Pythagorean curve witness `M_exact0_3_5` (`(t, s) = (3/5, 4/5)`, `t² + s² = 1`)
+     restores all traces `Tr(M'^k) = Tr(M^k)` (`k = 1..6`, `%100 SU(2,2)`, `c₅ = c₆ = 0`, `χ = -134144`),
+     the rank locks back to **`221/225` (`ker = 4`)**!
+   - Even the `%100 SU(2,2)` + `c₅ = c₆ = 0` witness `M_54A_zWAx2` (`zWA ↦ 2 zWA`, `intB ch₆: -7552/3 → +33664/15`),
+     which genuinely changes the traces and the sign of `χ`, remains locked at the **`221/225` (`ker = 4`)**
+     wall!
+3. **Section 3 — Curved `ker([Δ,-])` Escape & Mukai (1978) Semihomogeneous `WIT-3` `Ext²₀` Theory**:
+   - `weilSixfold_curved_adjoint_kills_ker4_and_r6_below_480`: For `M_54A_int` (`r = 4`),
+     `ker([Δ,-]) = ⊥` (`0/225`, hence `K ∩ ker([Δ,-]) = ⊥` and `rank([Δ,-]|_K) = 4/4`);
+     for `r = 6` `%100 SU(2,2)` `M_54A_int ⊕ B₂`, via exact block decomposition,
+     **`dim ker([Δ₆,-]) = 16/525 < 480`** and **`ker([Δ₆,-]) ∩ ker(σ_{1..4}) = ⊥`** (`16/16`)!
+   - `mukai_semihomogeneous_ext0_vanishing_and_multiBlock_dim`: Abstract Mukai (1978) simple
+     semihomogeneous `Ext^q_0(E, E) = 0` (`∀ r ≥ 1`) and multi-block `WIT-3` `dim Ext²₀ = 15(k - 1)`
+     theorems connect directly to the Phase 55B defect algebra.
+   - `weilSixfold_mukai_wit3_rotated_6block_kerZero_and_18block_su22`: Algebraic Weil `(3,3,0)`
+     signature criterion (`det H_A = (u₀² + u₁² - u₂²)²`, `det H_E = -(v₀² + v₁² + v₂²)`) + Pythagorean
+     `(3,4)/5`-rotated **`6`-block `WIT-3` witness** (`15/15` `(3,3,0)` + **`75/75`, `ker = 0`**
+     and Phase 55B connection!) + **`18`-block `%100 SU(2,2)` `WIT-3` witness** (`153/153` `(3,3,0)`,
+     `dim Ext²₀ = 255 < 480` vs flat `4845 ≫ 480`, `6/6 SU(2,2)`, Weil `-11200 / 23520000`,
      `χ = -9422136000`)!
-   - **Hakem Şeffaflığı**: Bu modül yukarıdaki tüm cebirsel/kohomolojik teoremleri, imzaları ve
-     rank/çekirdek sertifikalarını Lean 4 çekirdeğinde koşulsuz olarak kanıtlar; Mukai (1978)
-     yarı-homojen kararlı demetinin somut projektif 6-katlı `B_t` üzerinde geometrik inşası ve
-     gerçekleşimi ayrı bir açık geometrik literatür köprüsü olarak tutulur.
+   - **Referee Transparency**: This module unconditionally proves all of the above algebraic/cohomological
+     theorems, signatures, and rank/kernel certificates in the Lean 4 kernel; the geometric construction and
+     realization of the Mukai (1978) semihomogeneous stable bundle on the concrete projective 6-fold `B_t`
+     is kept as a separate explicit geometric literature bridge.
 -/
 
 @[expose] public section
@@ -65,7 +65,7 @@ open HodgeConjecture.Cohomology HodgeConjecture.DefectAlgebra
 open scoped BigOperators Matrix
 
 
--- === YARDIMCI MOTOR: 12-Bit Hesaplanabilir Dış Cebir, extDeriv & 𝔽₄₉ Seyrek LU ===
+-- === HELPER ENGINE: 12-Bit Computable Exterior Algebra, extDeriv & 𝔽₄₉ Sparse LU ===
 
 section ComputableEngine55A
 
@@ -613,7 +613,7 @@ private lemma intB_evalB (f : Form12Z) (hf : formValid12 f) :
   rw [← huniv]
   exact extCoord12_evalB f hf 4095 (by omega)
 
--- === 12-Bit Dış Cebir Türevi (extDeriv) Yapısal Köprüsü ===
+-- === 12-Bit Exterior Algebra Derivative (extDeriv) Structural Bridge ===
 
 def opToLin12 (cols : Fin 12 → List (Nat × ℤ)) :
     (Fin 12 → ℚ) →ₗ[ℚ] (Fin 12 → ℚ) :=
@@ -816,7 +816,7 @@ private lemma extDeriv_evalB (cols : Fin 12 → List (Nat × ℤ)) (f : Form12Z)
     rw [htm0] at hdt
     rw [hdt]
 
--- === 𝔽₄₉ = (ZMod 7)[i] Seyrek Markowitz LU Rank Kaldırma Motoru ===
+-- === 𝔽₄₉ = (ZMod 7)[i] Sparse Markowitz LU Rank-Lifting Engine ===
 
 lemma cPair_ext_55 {R : Type*} [CommRing R] {x y : CPair R}
     (h1 : x.val.1 = y.val.1) (h2 : x.val.2 = y.val.2) : x = y := by
@@ -1209,7 +1209,7 @@ private lemma checkLUShape_sound (r i : Nat) (L U : List (List Nat))
         have hadd : i + 1 + k' = i + (k' + 1) := by omega
         rwa [hadd] at h'
 
-/-- `mulRowP` sonucunu tek geçişte `entryFn` sütunlarıyla eşleştiren `O(r)` kontrolcü. -/
+/-- `O(r)` checker matching the output of `mulRowP` against `entryFn` columns in a single pass. -/
 def eqBuildRowP (entryFn : Nat → Nat → Nat → Nat) (rt rm idx : Nat) :
     List Nat → List Nat → Bool
   | prod, [] => prod.isEmpty
@@ -1223,8 +1223,7 @@ def eqBuildRowP (entryFn : Nat → Nat → Nat → Nat) (rt rm idx : Nat) :
               decide (v < 49) && (p == idx * 49 + v) &&
                 eqBuildRowP entryFn rt rm (idx + 1) ps cs
 
-/-- Genel `𝔽₄₉` seyrek Markowitz LU satır eşleşme kontrolü (`L * U == A_sub`,
-tek `mulRowP`/satır). -/
+/-- General `𝔽₄₉` sparse Markowitz LU row-match check (`L * U == A_sub`, single `mulRowP`/row). -/
 def checkLUProduct (entryFn : Nat → Nat → Nat → Nat) (uMat : List (List Nat))
     (cols : List Nat) (i : Nat) : List (List Nat) → List (Nat × Nat) → Bool
   | [], [] => true
@@ -1374,7 +1373,7 @@ private lemma finrank_range_ge_of_packedLU {α β : Type*} [Finite α] [Decidabl
       omega
   · intro k; simpa [U] using (hLUprop k.val (by omega)).2.2.2
 
-/-- Köşegen pivotlu `d` adet `ℤ[i]` çekirdek vektöründen `d ≤ finrank ℂ (ker T)` alt sınırı. -/
+/-- Lower bound `d ≤ finrank ℂ (ker T)` from `d` `ℤ[i]` kernel vectors with diagonal pivots. -/
 noncomputable def sparseVecToC55 {k n : ℕ} (v : List (Nat × ℤ × ℤ)) :
     Fin k × Fin n → ℂ := fun ⟨a, p⟩ ↦
   let idx := a.val * n + p.val
@@ -1443,7 +1442,7 @@ private lemma diagonal_kerVecs_finrank_ge_55 {k n d : ℕ} {β : Type*} [AddComm
   simpa using hli.fintype_card_le_finrank
 
 
--- === 4×4 Karmaşık 12-Bit Matris İşlemleri, Pauli15 & Temel Üreteç Köprüsü ===
+-- === 4×4 Complex 12-Bit Matrix Operations, Pauli15 & Basis Generator Bridge ===
 
 def matMulC12 (A B : Fin 4 → Fin 4 → CForm12Z) (i j : Fin 4) : CForm12Z :=
   cadd12Z (cadd12Z (cmul12Z (A i 0) (B 0 j)) (cmul12Z (A i 1) (B 1 j)))
@@ -1638,7 +1637,7 @@ private lemma extCoordC12_semireg_single {k : ℕ} (forms12 : Fin k → CForm12Z
   rw [hsum_eq]
   exact extCoordC12_evalBC _ (hVal q a p).1 (hVal q a p).2 m hm
 
--- === Temel A_t ve E² Formlarının 12-Bit Kodları & M_54A_int Köprüsü ===
+-- === 12-Bit Codes of Basic A_t and E² Forms & M_54A_int Bridge ===
 
 def z55_wA : Form12Z := [(3, 1), (12, 1), (48, 1), (192, 1)]
 def z55_eW4 : Form12Z := [(768, 1)]
@@ -1806,7 +1805,7 @@ private lemma evalB_chiral_generators :
       p2, p3, p6, p7]
     rw [hp 72 3 6 (by decide) rfl, hp 132 2 7 (by decide) rfl]; abel
 
--- === su(2,2) Üreteçlerinin Tam 15 Operatörü & su22FullHorizontalAlgebra Yok-Etme Lemması ===
+-- === Full 15 Operators of su(2,2) Generators & su22FullHorizontalAlgebra Annihilation Lemma ===
 
 def su22OpCols : Fin 15 → Fin 12 → List (Nat × ℤ)
   | 0, b => match b.val with
@@ -1904,7 +1903,7 @@ def su22OpCols : Fin 15 → Fin 12 → List (Nat × ℤ)
     | 7 => [(2, 1)]
     | _ => []
 
-/-- `su(2,2)`'nin 15 üretecinin `H^1(B_t, ℚ)` üzerindeki doğrusal operatörleri. -/
+/-- Linear operators of the 15 generators of `su(2,2)` on `H^1(B_t, ℚ)`. -/
 noncomputable def su22GenOp (g : Fin 15) : (Fin 12 → ℚ) →ₗ[ℚ] (Fin 12 → ℚ) :=
   opToLin12 (su22OpCols g)
 
@@ -1939,8 +1938,8 @@ private lemma su22GenOp_annihilates_generators :
     extDeriv_evalB _ _ (formValid12_of_bool (by decide)), h1, h2, h3, h4, h5, h6, h7]
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- `su22FullHorizontalAlgebra 1` içindeki **HER** eleman tüm `15` `su(2,2)` üreteci tarafından
-sıfırlanır (`su22FullHorizontalAlgebra_annihilated_by_su22`). -/
+/-- **EVERY** element in `su22FullHorizontalAlgebra 1` is annihilated by all `15` `su(2,2)`
+generators (`su22FullHorizontalAlgebra_annihilated_by_su22`). -/
 theorem su22FullHorizontalAlgebra_annihilated_by_su22 (g : Fin 15) (x : EvenCohB)
     (hx : x ∈ su22FullHorizontalAlgebra 1) :
     extDeriv (su22GenOp g) x.val = 0 := by
@@ -1996,7 +1995,7 @@ private lemma mem_su22FullHorizontalAlgebra_gens :
     Algebra.subset_adjoin (Or.inr (by simp)),
     Algebra.subset_adjoin (Or.inr (by simp))⟩
 
--- === M_54A_int 12-Bit Temsili & Eşdeğerlik Köprüsü ===
+-- === 12-Bit Representation of M_54A_int & Equivalence Bridge ===
 
 def m54A_12 : Fin 4 → Fin 4 → CForm12Z
   | 0, 0 => (
@@ -2137,7 +2136,7 @@ private lemma evalMatEven12B_m54A_eq :
         two_mul, two_smul, sub_eq_add_neg] <;> abel
 
 
--- === Yapısal `formValid12` & `formEven12` Korunma Lemmaları (`0` gereksiz `decide +kernel`) ===
+-- === Structural `formValid12` & `formEven12` Preservation Lemmas (`0` redundant `decide +kernel`) ===
 
 private lemma wedgeRec12_disjoint_add_lt :
     ∀ (n a b : Nat), a < 2 ^ n → b < 2 ^ n → wedgeRec12 n a b ≠ 0 → a + b < 2 ^ n := by
@@ -2516,7 +2515,7 @@ private lemma cMat4Trace_pow_add_55 (M : Matrix (Fin 4) (Fin 4) (EvenCohB × Eve
 end ComputableEngine55A
 
 
--- === YARDIMCI MOTOR 2: 𝔽₄₉ 12-Bit Dış Cebir Homomorfizması & E-Tipi Sektör Ayrışımı ===
+-- === HELPER ENGINE 2: 𝔽₄₉ 12-Bit Exterior Algebra Homomorphism & E-Type Sector Decomposition ===
 
 section Form12F49AndSectorDecoupling
 
@@ -4055,7 +4054,7 @@ private lemma evenCohB_val_intCast (z : ℤ) :
       Int.cast_sub, Int.cast_neg, Int.cast_natCast, Int.cast_one]
     change -((n : EvenCohB) : CohB) - 1 = _; rw [hnat n]
 
--- === KÖPRÜ A: Evrensel E²-Türevli 3-Sektör Ayrışımı (EE / AA / AE) ===
+-- === BRIDGE A: Universal E²-Derived 3-Sector Decomposition (EE / AA / AE) ===
 
 noncomputable def e2DerivC : (Finset (Fin 12) → ℂ) →ₗ[ℂ] (Finset (Fin 12) → ℂ) where
   toFun f S :=
@@ -4398,7 +4397,7 @@ private lemma semiregFullMap_sector_split_of_e2Inv
   rw [hMapEq allH02PairB, hMapEq eePairB, hMapEq aaPairB, hMapEq aePairB]
   exact general_three_sector_split_of_e2Inv B hB
 
--- === KÖPRÜ B: 8-Bit Ayrışımlı Matris Motoru (M = M_A + c · E_clean, M_A^5 = 0) ===
+-- === BRIDGE B: 8-Bit Decomposed Matrix Engine (M = M_A + c · E_clean, M_A^5 = 0) ===
 
 def filterLow8 (f : Form12Z) : Form12Z := f.filter (fun p => p.1 < 256)
 
@@ -5719,7 +5718,7 @@ private lemma extCoordC12_semireg_single_split {k : ℕ} (forms12 : Fin k → CF
   rw [hEq]
   exact extCoordC12_evalBC _ (hVal q a p).1 (hVal q a p).2 m hm
 
-/-- 8-bit ayrışımlı `splitTracePauliC12` için `𝔽₄₉` Markowitz LU rank kaldırma lemması. -/
+/-- `𝔽₄₉` Markowitz LU rank-lifting lemma for 8-bit decomposed `splitTracePauliC12`. -/
 private lemma semiregSector_finrank_ge_of_splitTrTab7 {k : ℕ}
     (off : Nat) (hk : off + k ≤ 15)
     (forms : Fin k → CohB × CohB)
@@ -5811,7 +5810,7 @@ private lemma semiregSector_finrank_ge_of_splitTrTab7 {k : ℕ}
       (fun m ↦ by rw [allH02PairF49_eq aF]; exact evalRowP_cFormToF49 (allH02Pair12Z aF) m.val)
       (htr7 qF pF)
 
-/-- Önbellekli `B2s` ile tek geçişli `𝔽₄₉` `trTab7` eşleşme kontrolü (`0` tekrarlı çarpım!). -/
+/-- Single-pass `𝔽₄₉` `trTab7` match check with cached `B2s` (`0` repeated multiplications!). -/
 def checkSplitTrTab7 (c : ℤ) (MA MA2 MA3 : Fin 4 → Fin 4 → CForm12Z)
     (B2s : Fin 4 → Fin 4 → Fin 4 → CForm12Z)
     (trTab7 : Nat → Nat → List Nat) : Bool :=
@@ -6060,7 +6059,7 @@ private lemma semiregSector_finrank_ge_of_splitTrTab7B64 {k : ℕ}
       (htr7 qF pF)
 
 
--- === 8-Bit Ayrışım Tabloları: M_54A_int (M_A^5 = 0) ===
+-- === 8-Bit Decomposition Tables: M_54A_int (M_A^5 = 0) ===
 
 def m54A_A2 : Fin 4 → Fin 4 → CForm12Z
   | 0, 0 => (
@@ -6349,26 +6348,26 @@ private lemma m54A_split_bridge :
   rw [hsp i j, ← evalMatEven12B_m54A_eq]; rfl
 
 
--- === BÖLÜM 1: 16. NO-GO Duvarı — Kodaira–Spencer Weil Modüli Engeli (3/4 K) & su(2,2) ===
+-- === SECTION 1: 16th NO-GO Wall — Kodaira–Spencer Weil Moduli Obstruction (3/4 K) & su(2,2) ===
 
 section SixteenthNoGoKSHodgeLocus
 
-/-- `2 · Re(d̄z_a ∧ ι_{∂/∂z_b})` tamsayı `12 × 12` operatörü: `e_{2b} ↦ e_{2a}`,
+/-- Integer `12 × 12` operator `2 · Re(d̄z_a ∧ ι_{∂/∂z_b})`: `e_{2b} ↦ e_{2a}`,
 `e_{2b+1} ↦ -e_{2a+1}`. -/
 def ksRe2Cols (a b : Fin 6) (c : Fin 12) : List (Nat × ℤ) :=
   if c.val == 2 * b.val then [(2 * a.val, 1)]
   else if c.val == 2 * b.val + 1 then [(2 * a.val + 1, -1)]
   else []
 
-/-- `2 · Im(d̄z_a ∧ ι_{∂/∂z_b})` tamsayı `12 × 12` operatörü: `e_{2b} ↦ -e_{2a+1}`,
+/-- Integer `12 × 12` operator `2 · Im(d̄z_a ∧ ι_{∂/∂z_b})`: `e_{2b} ↦ -e_{2a+1}`,
 `e_{2b+1} ↦ -e_{2a}`. -/
 def ksIm2Cols (a b : Fin 6) (c : Fin 12) : List (Nat × ℤ) :=
   if c.val == 2 * b.val then [(2 * a.val + 1, -1)]
   else if c.val == 2 * b.val + 1 then [(2 * a.val, -1)]
   else []
 
-/-- `H^1(B_t, T_{B_t})` temel Kodaira–Spencer türevi `2 · (d̄z_a ⊗ ∂/∂z_b)` (`CohB × CohB`
-üzerinde karmaşık dış-cebir türevi). -/
+/-- Basic Kodaira–Spencer derivation `2 · (d̄z_a ⊗ ∂/∂z_b)` of `H^1(B_t, T_{B_t})` (complex
+exterior-algebra derivation on `CohB × CohB`). -/
 noncomputable def ksDeriv2Pair (a b : Fin 6) (x : CohB × CohB) : CohB × CohB :=
   (extDeriv (opToLin12 (ksRe2Cols a b)) x.1 - extDeriv (opToLin12 (ksIm2Cols a b)) x.2,
    extDeriv (opToLin12 (ksRe2Cols a b)) x.2 + extDeriv (opToLin12 (ksIm2Cols a b)) x.1)
@@ -6379,8 +6378,8 @@ noncomputable def symKSDeriv2Pair (a b : Fin 6) (x : CohB × CohB) : CohB × Coh
   let v := ksDeriv2Pair b a x
   (u.1 + v.1, u.2 + v.2)
 
-/-- **KODAIRA–SPENCER LEİBNİZ KURALI (`ksDeriv2Pair_cmulB`)**:
-`ksDeriv2Pair a b` tam karmaşık dış-cebir türevidir: `D(x ∧ y) = D(x) ∧ y + x ∧ D(y)`. -/
+/-- **KODAIRA–SPENCER LEIBNIZ RULE (`ksDeriv2Pair_cmulB`)**:
+`ksDeriv2Pair a b` is a full complex exterior-algebra derivation: `D(x ∧ y) = D(x) ∧ y + x ∧ D(y)`. -/
 theorem ksDeriv2Pair_cmulB (a b : Fin 6) (x y : CohB × CohB) :
     ksDeriv2Pair a b (cmulB x y) =
       ((cmulB (ksDeriv2Pair a b x) y).1 + (cmulB x (ksDeriv2Pair a b y)).1,
@@ -6396,10 +6395,10 @@ theorem symKSDeriv2Pair_cmulB (a b : Fin 6) (x y : CohB × CohB) :
   rw [ksDeriv2Pair_cmulB a b x y, ksDeriv2Pair_cmulB b a x y]
   ext <;> simp only [cmulB] <;> noncomm_ring
 
-/-- **CHERN KARAKTERİ KODAIRA–SPENCER İZ TÜREV YASASI (`symKSDeriv2Pair_trace_pow`)**:
-Çift-dereceli herhangi bir `4 × 4` eğrilik matrisi `M` için `q ≥ 0` iken
-`ξ ⌟ Tr(M^{q+1}) = (q + 1) · Tr((ξ ⌟ M) ∧ M^q)` — dolayısıyla `ξ(ch_{q+1}) = 0` ise
-`ξ ⌟ M` doğrudan `q`-uncu yarı-düzenlilik çekirdeği `ker σ_q` içine düşer! -/
+/-- **CHERN CHARACTER KODAIRA–SPENCER TRACE DERIVATIVE LAW (`symKSDeriv2Pair_trace_pow`)**:
+For any even-degree `4 × 4` curvature matrix `M` and `q ≥ 0`,
+`ξ ⌟ Tr(M^{q+1}) = (q + 1) · Tr((ξ ⌟ M) ∧ M^q)` — hence if `ξ(ch_{q+1}) = 0`, then
+`ξ ⌟ M` lands directly inside the `q`-th semiregularity kernel `ker σ_q`! -/
 theorem symKSDeriv2Pair_trace_pow (a b : Fin 6)
     (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB)) (q : ℕ) :
     letI : CommRing EvenCohB := evenSubalgebraCommRing 12
@@ -6887,8 +6886,8 @@ private lemma sparseVec225_eval_matches_matC12 (v : List (Nat × ℤ × ℤ))
       exact ih ht
 
 
-/-- `4 · (ξ_r ⌟ M_54A_int)` (`r ∈ {0, 1, 2, 3}`: `(0,2), (1,2), (0,3), (1,3)`) vektörlerinin
-`H^{0,2}(B_t) ⊗ sl₄(ℂ)` içindeki açık koordinatları. -/
+/-- Explicit coordinates in `H^{0,2}(B_t) ⊗ sl₄(ℂ)` of the vectors `4 · (ξ_r ⌟ M_54A_int)`
+(`r ∈ {0, 1, 2, 3}`: `(0,2), (1,2), (0,3), (1,3)`). -/
 noncomputable def ksObstructionVec (r : Fin 4) : Fin 15 × Fin 15 → ℂ :=
   match r with
   | 0 => sparseVecToC55 ksVec4x_0
@@ -7022,8 +7021,8 @@ private lemma semiregFullMap_sparseVec_eq_trace
         ext <;> simp only [cmulB, add_mul] <;> abel
       rw [hdist, extCoordC12_add_55]
 
-/-- `K = ker(semiregFullMap M_54A_int)` çekirdeğinin ilk tam sayı taban vektörü (`k₀ ∈ K`)
-`4 × 4` matris formu. -/
+/-- `4 × 4` matrix form of the first integer basis vector (`k₀ ∈ K`) of the kernel
+`K = ker(semiregFullMap M_54A_int)`. -/
 noncomputable def k54A_basis0_mat (i j : Fin 4) : CohB × CohB :=
   evalBC (vec225ToMatC12 ((k54A_aa_vecs.get ⟨0, by decide⟩).map (fun x ↦ (x.1 + 15, x.2))) i j)
 
@@ -7220,22 +7219,22 @@ private lemma semiregFullMap_sparseVec_zero_of_symKSDeriv
     simp only [extCoordC12, map_smul, Pi.smul_apply, smul_eq_mul]; push_cast; ring
   rw [hpull, hrhs1, hrhs2]; simp [extCoordC12]
 
-/-- **16. NO-GO DUVARI — `M_54A_int` (`221/225, ker = 4`) ÜZERİNDE GERÇEK WEİL MODÜLİ
-KODAIRA–SPENCER ENGELİ (`3/4 K`) & `su(2,2)` SIMETRİ KIRILIMI
+/-- **16TH NO-GO WALL — GENUINE WEIL MODULI KODAIRA–SPENCER OBSTRUCTION (`3/4 K`) & `su(2,2)`
+SYMMETRY BREAKING ON `M_54A_int` (`221/225, ker = 4`)
 (`weilSixfold_sixteenth_nogo_m54a_ks_hodgeLocus_hits_ker`)**:
-1. 4 simetrik Abelyen Weil modüli yönü `(0,2), (1,2), (0,3), (1,3)` tam Hodge lokusundadır:
+1. The 4 symmetric Abelian Weil moduli directions `(0,2), (1,2), (0,3), (1,3)` lie on the exact Hodge locus:
    `symKSDeriv2Pair a b (Tr(M_54A_int^k)) = (0, 0)` (`k = 2, 3, 4`).
-2. `ksObstructionVec r` (`r ∈ Fin 4`) tam olarak `2 · symKSDeriv2Pair (ksPairs r) (M_54A_int)`
-   (`= 4 · (ξ_r ⌟ M_54A_int)`) daraltmasıdır, `ksObstructionVec 3 = ksObstructionVec 0` ve her
-   4'ü doğrudan `LinearMap.ker (semiregFullMap weilSixfold_m54a_int_matrix)` içine düşer!
-3. **`LinearIndependent ℂ ![ksObstructionVec 0, ksObstructionVec 1, ksObstructionVec 2]`** ve
+2. `ksObstructionVec r` (`r ∈ Fin 4`) is exactly the contraction `2 · symKSDeriv2Pair (ksPairs r) (M_54A_int)`
+   (`= 4 · (ξ_r ⌟ M_54A_int)`), `ksObstructionVec 3 = ksObstructionVec 0`, and all
+   4 land directly inside `LinearMap.ker (semiregFullMap weilSixfold_m54a_int_matrix)`!
+3. **`LinearIndependent ℂ ![ksObstructionVec 0, ksObstructionVec 1, ksObstructionVec 2]`** and
    **`3 ≤ finrank ℂ (span {ksObstructionVec 0, 1, 2} ⊓ ker (semiregFullMap M_54A_int))`**
-   (`K`'nın **`3/4`**'ü gerçek Weil modüli deformasyon engelleriyle vurulur — `ker = 4`
-   zararsız değildir!).
-4. `su(2,2)`'nin 15 üretecinin tamamı `ch₁..ch₆(M_54A_int)`'yi sıfırlarken, `M_54A_int`'in
-   kendisini yalnız `1/15` üreteç `u(1)_J` (`g = 0`) sıfırlar (ve `k₀`'ı `ker σ` içinde korur);
-   diğer **`14/15` üreteç (`g ≠ 0`)** hem `D_g(M_54A_int 0 0) ≠ (0, 0)` verir hem de `k₀`'ı
-   `ker σ` dışına taşır (`Tr(D_g(k₀) ∧ M_54A_int) ≠ (0, 0)`)! -/
+   (**`3/4`** of `K` is hit by genuine Weil moduli deformation obstructions — `ker = 4` is not
+   harmless!).
+4. While all 15 generators of `su(2,2)` annihilate `ch₁..ch₆(M_54A_int)`, only `1/15` generator
+   `u(1)_J` (`g = 0`) annihilates `M_54A_int` itself (and preserves `k₀` inside `ker σ`);
+   the other **`14/15` generators (`g ≠ 0`)** both yield `D_g(M_54A_int 0 0) ≠ (0, 0)` and carry `k₀`
+   outside `ker σ` (`Tr(D_g(k₀) ∧ M_54A_int) ≠ (0, 0)`)! -/
 theorem weilSixfold_sixteenth_nogo_m54a_ks_hodgeLocus_hits_ker :
     letI : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := weilSixfold_m54a_int_matrix
@@ -7539,7 +7538,7 @@ theorem weilSixfold_sixteenth_nogo_m54a_ks_hodgeLocus_hits_ker :
 
 end SixteenthNoGoKSHodgeLocus
 
--- === BÖLÜM 2: 17. NO-GO Duvarı — 1. Derece Kesme Hatası vs Doğrusal-Olmayan 221/225 Katılığı ===
+-- === SECTION 2: 17th NO-GO Wall — 1st-Order Truncation Artifact vs Nonlinear 221/225 Rigidity ===
 
 section SeventeenthNoGoPythagoreanRigidity
 
@@ -20408,25 +20407,24 @@ lemma mZw2_12_even : ∀ i j : Fin 4,
       isEven12Bool (mZw2_12 i j).2 = true := by decide +kernel
   exact fun i j ↦ ⟨formEven12_of_bool (h i j).1, formEven12_of_bool (h i j).2⟩
 
-/-- 1. derece teğet kesmesi `M_lin1 = M_54A_int + 2·A₁` (`225/225`, ancak `SU(2,2)` bozulur!). -/
+/-- 1st-order tangent truncation `M_lin1 = M_54A_int + 2·A₁` (`225/225`, but `SU(2,2)` breaks!). -/
 noncomputable def weilSixfold_m54a_lin1_matrix : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB) :=
   evalMatEven12B mLin1_12 mLin1_12_even
 
-/-- Pisagor eğrisi `t² + s² = 1` üzerinde `(t, s) = (3/5, 4/5)` noktasının 30× tam sayı matrisi. -/
+/-- 30× integer matrix of the point `(t, s) = (3/5, 4/5)` on the Pythagorean curve `t² + s² = 1`. -/
 noncomputable def weilSixfold_m54a_exact0_3_5_x30_matrix :
     Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB) :=
   evalMatEven12B mEx0_x30_12 mEx0_x30_12_even
 
-/-- Pisagor eğrisi `(t, s) = (3/5, 4/5)` üzerindeki kesin rasyonel eğrilik matrisi
-`M_exact0_3_5`. -/
+/-- Exact rational curvature matrix `M_exact0_3_5` at `(t, s) = (3/5, 4/5)` on the
+Pythagorean curve. -/
 noncomputable def weilSixfold_m54a_exact0_3_5_matrix :
     Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB) := fun i j ↦
   letI : CommRing EvenCohB := evenSubalgebraCommRing 12
   ((1 / 30 : ℚ) • (weilSixfold_m54a_exact0_3_5_x30_matrix i j).1,
    (1 / 30 : ℚ) • (weilSixfold_m54a_exact0_3_5_x30_matrix i j).2)
 
-/-- İzleri ve `χ` işaretini gerçekten değiştiren (`wA ↦ 2 wA`) `%100 SU(2,2)` tanığı
-`M_54A_zWAx2`. -/
+/-- `%100 SU(2,2)` witness `M_54A_zWAx2` genuinely changing the traces and the sign of `χ` (`wA ↦ 2 wA`). -/
 noncomputable def weilSixfold_m54a_zWAx2_matrix :
     Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB) :=
   letI : CommRing EvenCohB := evenSubalgebraCommRing 12
@@ -20877,7 +20875,7 @@ private lemma evalBC_matTraceProdC12_eq_factored (v : List (Nat × ℤ × ℤ))
       _ = _ := Finset.sum_congr rfl fun a _ ↦ by
           simp only [cmulB, Finset.mul_sum, ← Finset.sum_add_distrib]
 
-/-- Çarpanlı `factoredTraceFast` ile `4` köşegen-pivotlu `AA` çekirdek doğrulaması! -/
+/-- `AA` kernel verification with `4` diagonal pivots via factored `factoredTraceFast`! -/
 private lemma kerAA4_finrank_ge_of_factored (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB))
     (c : ℤ) (MA MA2 MA3 : Fin 4 → Fin 4 → CForm12Z)
     (B2s : Fin 4 → Fin 4 → Fin 4 → CForm12Z) (C2m : Fin 4 → Fin 4 → CForm12Z)
@@ -21989,8 +21987,8 @@ private lemma mLin1_225_breaks_su22 :
     exact hchk77.2.2 (Int.cast_eq_zero.mp hc0)
   exact ⟨hrg_eq, hker_bot, hnot_su22⟩
 
-/-- Pisagor eğrisi tanığı `M_exact0_3_5` (`t=3/5, s=4/5`): özdeş `Tr(M^k)` (`k=1..6`),
-`M' ≠ M_54A_int`, ancak rank tekrar `221/225` (`ker = 4`)! -/
+/-- Pythagorean curve witness `M_exact0_3_5` (`t=3/5, s=4/5`): identical `Tr(M^k)` (`k=1..6`),
+`M' ≠ M_54A_int`, yet the rank is again `221/225` (`ker = 4`)! -/
 private lemma mEx0_exact_traces_and_221 :
     letI : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M' := weilSixfold_m54a_exact0_3_5_matrix
@@ -22144,7 +22142,7 @@ private lemma mEx0_exact_traces_and_221 :
   exact ⟨hne, htr_all, by rw [hrg_eq]; omega, by rw [hker_eq]; omega⟩
 
 /-- `M_54A_zWAx2` (`wA ↦ 2 wA`): `%100 SU(2,2)`, `c₅ = c₆ = 0`, `intB ch₆ = +33664/15 > 0`
-(`χ = +164864/5 > 0`, işaret tersine döner!), ancak rank hâlâ `221/225` (`ker = 4`)! -/
+(`χ = +164864/5 > 0`, sign reverses!), yet the rank is still `221/225` (`ker = 4`)! -/
 private lemma mZw2_su22_chiFlip_and_221 :
     letI : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := weilSixfold_m54a_zWAx2_matrix
@@ -22415,17 +22413,17 @@ private lemma mZw2_su22_chiFlip_and_221 :
      Subalgebra.smul_mem _ ht5_m _, Subalgebra.smul_mem _ ht6_m _⟩,
     hc5_0, hc6_0, hint_ch6, hchi, hrg_eq, hker_eq⟩
 
-/-- **17. NO-GO DUVARI — 1. DERECE TEĞET KESME HATASI vs DOĞRUSAL-OLMAYAN PİSAGOR & `χ`-DEĞİŞTİREN
-`221/225` KATILIĞI (`weilSixfold_seventeenth_nogo_pythagorean_nonlinear_rigidity`)**:
-1. 1. derece teğet kesmesi `M_lin1 = M_54A_int + 2·A₁` yarı-düzenlilik rankını `225/225` (`ker = 0`)
-   yapar, **FAKAT `ch₂ ∉ su22FullHorizontalAlgebra 1`** (2. derecede `SU(2,2)` ihlali — yapay kesme
-   hatası!).
-2. Kesin kapalı Pisagor eğrisi tanığı `M_exact0_3_5` (`t = 3/5, s = 4/5`, `t² + s² = 1`,
-   `M_exact0_3_5 ≠ M_54A_int`) tüm `Tr(M'^k) = Tr(M^k)` (`k = 1..6`, `%100 SU(2,2)`, `c₅ = c₆ = 0`,
-   `χ = -134144`) izlerini geri kurduğunda rank tekrar **`221/225` (`ker = 4`)**'e kilitlenir!
-3. İzleri ve `χ` işaretini gerçekten değiştiren (`intB ch₆ = +33664/15 > 0`, `χ = +164864/5 > 0`,
-   vs `M_54A_int`'in `χ = -134144 < 0`!) `%100 SU(2,2)` + `c₅ = c₆ = 0` tanığı `M_54A_zWAx2` dahi
-   **`221/225` (`ker = 4`)** duvarında kilitli kalır! -/
+/-- **17TH NO-GO WALL — 1ST-ORDER TANGENT TRUNCATION ARTIFACT vs NONLINEAR PYTHAGOREAN & `χ`-CHANGING
+`221/225` RIGIDITY (`weilSixfold_seventeenth_nogo_pythagorean_nonlinear_rigidity`)**:
+1. The 1st-order tangent truncation `M_lin1 = M_54A_int + 2·A₁` raises the semiregularity rank to
+   `225/225` (`ker = 0`), **BUT `ch₂ ∉ su22FullHorizontalAlgebra 1`** (`SU(2,2)` violation in degree 2 —
+   artificial truncation error!).
+2. When the exact closed Pythagorean curve witness `M_exact0_3_5` (`t = 3/5, s = 4/5`, `t² + s² = 1`,
+   `M_exact0_3_5 ≠ M_54A_int`) restores all traces `Tr(M'^k) = Tr(M^k)` (`k = 1..6`, `%100 SU(2,2)`,
+   `c₅ = c₆ = 0`, `χ = -134144`), the rank locks back to **`221/225` (`ker = 4`)**!
+3. Even the `%100 SU(2,2)` + `c₅ = c₆ = 0` witness `M_54A_zWAx2`, which genuinely changes the traces
+   and the sign of `χ` (`intB ch₆ = +33664/15 > 0`, `χ = +164864/5 > 0` vs `M_54A_int`'s
+   `χ = -134144 < 0`!), remains locked at the **`221/225` (`ker = 4`)** wall! -/
 theorem weilSixfold_seventeenth_nogo_pythagorean_nonlinear_rigidity :
     letI : CommRing EvenCohB := evenSubalgebraCommRing 12
     (Module.finrank ℂ (LinearMap.range (semiregFullMap weilSixfold_m54a_lin1_matrix)) = 225 ∧
@@ -22458,7 +22456,7 @@ theorem weilSixfold_seventeenth_nogo_pythagorean_nonlinear_rigidity :
 
 end SeventeenthNoGoPythagoreanRigidity
 
--- === BÖLÜM 3: Eğri ker([Δ,-]) Kaçışı & Mukai (1978) Yarı-Homojen WIT-3 Paradigma Geçişi ===
+-- === SECTION 3: Curved ker([Δ,-]) Escape & Mukai (1978) Semihomogeneous WIT-3 Paradigm Shift ===
 
 section CurvedAdjointAndMukaiWIT3
 
@@ -25296,7 +25294,7 @@ def lu_rot6_AE_U : List (List Nat) := [
     [1946]
   ]
 
--- === 3A: Eğri Dolbeault Komütatör Operatörü [Δ, -] (r = 4 0/225 & r = 6 16/525 + 16/16) ===
+-- === 3A: Curved Dolbeault Commutator Operator [Δ, -] (r = 4 0/225 & r = 6 16/525 + 16/16) ===
 
 def cMat4CommPauli12 (M : Fin 4 → Fin 4 → CForm12Z) (p : Fin 15) (i j : Fin 4) : CForm12Z :=
   let rowL : CForm12Z :=
@@ -25311,7 +25309,7 @@ def cMat4CommPauli12 (M : Fin 4 → Fin 4 → CForm12Z) (p : Fin 15) (i j : Fin 
     cadd12Z (cadd12Z (term 0) (term 1)) (cadd12Z (term 2) (term 3))
   csub12Z rowL rowR
 
-/-- `r = 4` eğri Dolbeault komütatör haritası `[Δ, -] : H^{0,2}(B_t) ⊗ sl₄ → H^{1,3}(B_t) ⊗ sl₄`. -/
+/-- `r = 4` curved Dolbeault commutator map `[Δ, -] : H^{0,2}(B_t) ⊗ sl₄ → H^{1,3}(B_t) ⊗ sl₄`. -/
 noncomputable def adj02Map4 (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB)) :
     (Fin 15 × Fin 15 → ℂ) →ₗ[ℂ] (Fin 4 × Fin 4 × Finset (Fin 12) → ℂ) where
   toFun v := fun ⟨i, j, S⟩ ↦
@@ -25326,7 +25324,7 @@ noncomputable def adj02Map4 (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB)) 
     ext ⟨i, j, S⟩
     simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum, mul_assoc]
 
-/-- `r = 2` `%100 SU(2,2)` bloğu `B₂ = [[wA + eW4, eRe + i eIm], [eRe - i eIm, -(wA + eW4)]]`. -/
+/-- `r = 2` `%100 SU(2,2)` block `B₂ = [[wA + eW4, eRe + i eIm], [eRe - i eIm, -(wA + eW4)]]`. -/
 def b2_12 : Fin 2 → Fin 2 → CForm12Z
   | 0, 0 => (mergeAdd12Z z55_wA z55_eW4, [])
   | 0, 1 => (z55_eRe, z55_eIm)
@@ -25339,7 +25337,7 @@ lemma b2_12_even : ∀ i j : Fin 2, formEven12 (b2_12 i j).1 ∧ formEven12 (b2_
     decide +kernel
   exact fun i j ↦ ⟨formEven12_of_bool (h i j).1, formEven12_of_bool (h i j).2⟩
 
-/-- `r = 2` `%100 SU(2,2)` bloğu `B₂` (`EvenCohB × EvenCohB` matrisi). -/
+/-- `r = 2` `%100 SU(2,2)` block `B₂` (`EvenCohB × EvenCohB` matrix). -/
 noncomputable def weilSixfold_b2_su22_matrix : Matrix (Fin 2) (Fin 2) (EvenCohB × EvenCohB) :=
   fun i j ↦ (evalEvenB (b2_12 i j).1 (b2_12_even i j).1, evalEvenB (b2_12 i j).2 (b2_12_even i j).2)
 
@@ -25347,7 +25345,7 @@ def pauli3C (p : Fin 3) (i j : Fin 2) : ℂ :=
   ((pauli2Entry (p.val + 1) i.val j.val).1 : ℂ) +
     Complex.I * ((pauli2Entry (p.val + 1) i.val j.val).2 : ℂ)
 
-/-- `r = 2` bloğu üzerinde `[B₂, -] : H^{0,2}(B_t) ⊗ sl₂ → H^{1,3}(B_t) ⊗ sl₂`. -/
+/-- `[B₂, -] : H^{0,2}(B_t) ⊗ sl₂ → H^{1,3}(B_t) ⊗ sl₂` on the `r = 2` block. -/
 noncomputable def adj02Map2 (B : Matrix (Fin 2) (Fin 2) (EvenCohB × EvenCohB)) :
     (Fin 15 × Fin 3 → ℂ) →ₗ[ℂ] (Fin 2 × Fin 2 × Finset (Fin 12) → ℂ) where
   toFun v := fun ⟨i, j, S⟩ ↦
@@ -25362,7 +25360,7 @@ noncomputable def adj02Map2 (B : Matrix (Fin 2) (Fin 2) (EvenCohB × EvenCohB)) 
     ext ⟨i, j, S⟩
     simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum, mul_assoc]
 
-/-- `4 × 2` köşegen-dışı blok üzerinde `X ↦ M X - X B₂` (`dim = 120`). -/
+/-- `X ↦ M X - X B₂` on the `4 × 2` off-diagonal block (`dim = 120`). -/
 noncomputable def adj02Map4x2 (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB))
     (B : Matrix (Fin 2) (Fin 2) (EvenCohB × EvenCohB)) :
     (Fin 15 × (Fin 4 × Fin 2) → ℂ) →ₗ[ℂ] (Fin 4 × Fin 2 × Finset (Fin 12) → ℂ) where
@@ -25376,7 +25374,7 @@ noncomputable def adj02Map4x2 (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB)
     ext ⟨i, j, S⟩
     simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum, mul_assoc]
 
-/-- `2 × 4` köşegen-dışı blok üzerinde `Y ↦ B₂ Y - Y M` (`dim = 120`). -/
+/-- `Y ↦ B₂ Y - Y M` on the `2 × 4` off-diagonal block (`dim = 120`). -/
 noncomputable def adj02Map2x4 (B : Matrix (Fin 2) (Fin 2) (EvenCohB × EvenCohB))
     (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB)) :
     (Fin 15 × (Fin 2 × Fin 4) → ℂ) →ₗ[ℂ] (Fin 2 × Fin 4 × Finset (Fin 12) → ℂ) where
@@ -25410,9 +25408,9 @@ def trS3B4_12 (q : Fin 4) : CForm12Z :=
   let bp := b2Pow12 (q.val + 1)
   csub12Z (bp 0 0) (bp 1 1)
 
-/-- `r = 6` `M_54A_int ⊕ B₂` direkt toplamının kesin `16`-boyutlu `ker([Δ₆, -])` tabanı
-(`15` adet `H_6 = diag(1,1,1,1,-2,-2)` + `1` adet `dz̄₄ ∧ dz̄₅ ⊗ (0 ⊕ σ_z)`) üzerinde
-`σ_{1..4}` kısıtlı yarı-düzenlilik haritası! -/
+/-- Semiregularity map `σ_{1..4}` restricted to the exact `16`-dimensional `ker([Δ₆, -])` basis
+(`15` copies of `H_6 = diag(1,1,1,1,-2,-2)` + `1` copy of `dz̄₄ ∧ dz̄₅ ⊗ (0 ⊕ σ_z)`) of the
+`r = 6` direct sum `M_54A_int ⊕ B₂`! -/
 noncomputable def r6DirectSumKer16SigmaMap :
     (Fin 16 → ℂ) →ₗ[ℂ] (Fin 4 × Finset (Fin 12) → ℂ) where
   toFun v := fun ⟨q, S⟩ ↦
@@ -25425,7 +25423,7 @@ noncomputable def r6DirectSumKer16SigmaMap :
     ext ⟨q, S⟩
     simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_add, Finset.mul_sum, mul_assoc]
 
-/-- `B₂` bloğu `%100 SU(2,2)`'dir: `Tr(B₂) = 0` ve `B₂² = scalar • I₂` (`scalar ∈
+/-- The `B₂` block is `%100 SU(2,2)`: `Tr(B₂) = 0` and `B₂² = scalar • I₂` (`scalar ∈
    su22FullHorizontalAlgebra 1`). -/
 private lemma b2_su22_matrix_identities :
     letI : CommRing EvenCohB := evenSubalgebraCommRing 12
@@ -25570,18 +25568,19 @@ private lemma r6_k16_lu_chk :
       lu_r6_k16_U lu_r6_k16_cols 0 lu_r6_k16_L lu_r6_k16_rows = true := by
   decide +kernel
 
-/-- **EĞRİ DOLBEAULT KOMÜTATÖR KAÇIŞI (`weilSixfold_curved_adjoint_kills_ker4_and_r6_below_480`)**:
-1. `M_54A_int` (`r = 4`) için `adj02Map4` tam ranklıdır: **`rank = 225/225`**,
-   **`ker([Δ, -]) = ⊥`**, dolayısıyla **`K ∩ ker([Δ, -]) = ⊥`** ve
-   **`finrank (range (adj02Map4|_K)) = 4`** (4 boyutlu düz çekirdek eğri komütatörde tamamen ölür!).
-2. `%100 SU(2,2)` rank-6 direkt toplamı `M_54A_int ⊕ B₂` için 5-blok ayrışımında:
-   - `4 × 4` bloğu (`225`): `rank = 225`, `ker = 0`;
-   - `2 × 2` bloğu (`45`): `rank = 44`, `ker = 1` (tek çekirdek vektörü `dz̄₄ ∧ dz̄₅ ⊗ σ_z`!);
-   - `4 × 2` bloğu (`120`): `rank = 120`, `ker = 0`;
-   - `2 × 4` bloğu (`120`): `rank = 120`, `ker = 0`;
-   - `H_6 = diag(1,1,1,1,-2,-2)` bloğu (`15`): `ker = 15`.
-   Toplam eğri çekirdek boyutu **`16 < 480`** (düz `525 > 480` 15. NO-GO duvarının altında!) ve
-   bu 16 boyutlu çekirdeğe kısıtlanan `σ_{1..4}` haritası **`16/16` tam ranklıdır (`ker = ⊥`)**! -/
+/-- **CURVED DOLBEAULT COMMUTATOR ESCAPE (`weilSixfold_curved_adjoint_kills_ker4_and_r6_below_480`)**:
+1. For `M_54A_int` (`r = 4`), `adj02Map4` has full rank: **`rank = 225/225`**,
+   **`ker([Δ, -]) = ⊥`**, hence **`K ∩ ker([Δ, -]) = ⊥`** and
+   **`finrank (range (adj02Map4|_K)) = 4`** (the 4-dimensional flat kernel dies completely under the
+   curved commutator!).
+2. For the `%100 SU(2,2)` rank-6 direct sum `M_54A_int ⊕ B₂`, in the 5-block decomposition:
+   - `4 × 4` block (`225`): `rank = 225`, `ker = 0`;
+   - `2 × 2` block (`45`): `rank = 44`, `ker = 1` (unique kernel vector `dz̄₄ ∧ dz̄₅ ⊗ σ_z`!);
+   - `4 × 2` block (`120`): `rank = 120`, `ker = 0`;
+   - `2 × 4` block (`120`): `rank = 120`, `ker = 0`;
+   - `H_6 = diag(1,1,1,1,-2,-2)` block (`15`): `ker = 15`.
+   Total curved kernel dimension **`16 < 480`** (below the flat `525 > 480` 15th NO-GO wall!) and
+   the `σ_{1..4}` map restricted to this 16-dimensional kernel has **`16/16` full rank (`ker = ⊥`)**! -/
 theorem weilSixfold_curved_adjoint_kills_ker4_and_r6_below_480 :
     let M := weilSixfold_m54a_int_matrix
     let B := weilSixfold_b2_su22_matrix
@@ -26299,16 +26298,16 @@ theorem weilSixfold_curved_adjoint_kills_ker4_and_r6_below_480 :
   exact ⟨hM54_rg, hM54_ker, hK_inf, hK_rk4, hB2_rg, hB2_ker, hB2_ker_mem, h42_rg, h42_ker,
     h24_rg, h24_ker, hsum16, hk16_rg, hk16_ker⟩
 
--- === 3B: Soyut Mukai (1978) Yarı-Homojen Ext^q_0 = 0 & Çok-Bloklu WIT-3 (Faz 55B Köprüsü) ===
+-- === 3B: Abstract Mukai (1978) Semi-Homogeneous Ext^q_0 = 0 & Multi-Block WIT-3 (Phase 55B Bridge) ===
 
-/-- **SOYUT MUKAİ (1978) YARI-HOMOJEN `Ext^q_0 = 0` & ÇOK-BLOKLU `WIT-3` TEOREMİ
+/-- **ABSTRACT MUKAI (1978) SEMI-HOMOGENEOUS `Ext^q_0 = 0` & MULTI-BLOCK `WIT-3` THEOREM
 (`mukai_semihomogeneous_ext0_vanishing_and_multiBlock_dim`)**:
-1. Basit yarı-homojen demette (`End₀(E) ≅ ⨁_{a ≠ 0} L_a`, her `a ≠ 0` için `H^q(L_a) = 0`)
-   herhangi bir rank `r ≥ 1` için izsiz `Ext^q_0 = 0` olup Faz 55B'nin
-   `twisted_ext2_subspace_semireg_injective_kills_birth_phantom` teoremi `E_tw = ⊥` ile
-   doğrudan `D.birthPhantomIdempotent = 0` ve `D.deformedAlgebra.phantomSector = ⊥` verir!
-2. Çok-bloklu yarı-homojen `E = ⨁_{i=1}^k E_i` için köşegen-dışı `Ext²(E_i, E_j) = 0` (`WIT-3`)
-   koşulunda gerçek `Ext²₀(E, E)` boyutu `15 * (k - 1)` olup `15 * (k - 1) ≤ 480 ↔ k ≤ 33`! -/
+1. On a simple semi-homogeneous bundle (`End₀(E) ≅ ⨁_{a ≠ 0} L_a`, with `H^q(L_a) = 0` for every `a ≠ 0`),
+   for any rank `r ≥ 1` the traceless `Ext^q_0 = 0`, so Phase 55B's
+   `twisted_ext2_subspace_semireg_injective_kills_birth_phantom` theorem with `E_tw = ⊥`
+   directly yields `D.birthPhantomIdempotent = 0` and `D.deformedAlgebra.phantomSector = ⊥`!
+2. For a multi-block semi-homogeneous `E = ⨁_{i=1}^k E_i`, under the off-diagonal `Ext²(E_i, E_j) = 0` (`WIT-3`)
+   condition, the true dimension of `Ext²₀(E, E)` is `15 * (k - 1)`, with `15 * (k - 1) ≤ 480 ↔ k ≤ 33`! -/
 theorem mukai_semihomogeneous_ext0_vanishing_and_multiBlock_dim
     {ι : Type*} (H : ι → Type*) [∀ i, AddCommGroup (H i)] [∀ i, Module ℚ (H i)]
     (hvan : ∀ i : ι, Subsingleton (H i)) (k r : ℕ) (hk : 1 ≤ k) :
@@ -26332,7 +26331,7 @@ theorem mukai_semihomogeneous_ext0_vanishing_and_multiBlock_dim
     ((Submodule.eq_bot_iff _).mpr fun x _ ↦ Subsingleton.elim x 0)
   exact ⟨h55.2.1, h55.2.2.1, h55.2.2.2.1, h55.2.2.2.2⟩
 
--- === 3C: Kesin Cebirsel Weil (3, 3, 0) Hermisyen İmza Kriteri (Lorentzian H_A ⊕ Pauli H_E) ===
+-- === 3C: Exact Algebraic Weil (3, 3, 0) Hermitian Signature Criterion (Lorentzian H_A ⊕ Pauli H_E) ===
 
 /-- `u₀ X₁ + u₁ Y₁ + u₂ Z₁` reel `(1,1)`-formunun `A_t` üzerindeki kesin `4 × 4` Hermisyen
 matrisi `H_A(u)` (`∑ H_{ab} (i/2) dz_a ∧ dz̄_b`). -/
@@ -26348,15 +26347,14 @@ noncomputable def hermMatE (v0 v1 v2 : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   ![![(v2 : ℂ), -(v1 : ℂ) - Complex.I * v0],
     ![-(v1 : ℂ) + Complex.I * v0, -(v2 : ℂ)]]
 
-/-- **KESİN WEİL `(3, 3, 0)` HERMİSYEN İMZA KRİTERİ (`weilSignature33_of_lorentzA_and_pauliE`)**:
-1. `H_A(u)` saf-sanal ters-simetrik Hermisyen (`H_Aᴴ = H_A`, `H_Aᵀ = -H_A`) olup determinantı
-   **`det H_A(u) = (u₀² + u₁² - u₂²)²`** (Lorentz `(2, 1)` ışık-konisi!).
-   **`u₀² + u₁² ≠ u₂²`** ise `H_A(u)` kesin **`(2, 2, 0)`** özdeğer imzasına sahiptir!
-2. `H_E(v)` izsiz Hermisyen (`H_Eᴴ = H_E`, `Tr H_E = 0`) olup **`det H_E(v) = -(v₀² + v₁² + v₂²)`**;
-   `(v₀, v₁, v₂) ≠ (0, 0, 0)` ise `H_E(v)` kesin **`(1, 1, 0)`** özdeğer imzasına sahiptir!
-3. Birlikte `H_A(u) ⊕ H_E(v)` kesin **Weil imzası `(3, 3, 0)`** (`p = 3, n = 3`, indeks `3 ≠ 2`)
-   verir — bu da Mumford indeks teoremiyle `H^q = 0` (`q ≠ 3`), özellikle `H² = 0` (`WIT-3`)
-   sağlar! -/
+/-- **EXACT WEIL `(3, 3, 0)` HERMITIAN SIGNATURE CRITERION (`weilSignature33_of_lorentzA_and_pauliE`)**:
+1. `H_A(u)` is purely imaginary skew-symmetric Hermitian (`H_Aᴴ = H_A`, `H_Aᵀ = -H_A`) with determinant
+   **`det H_A(u) = (u₀² + u₁² - u₂²)²`** (Lorentz `(2, 1)` light cone!).
+   If **`u₀² + u₁² ≠ u₂²`**, then `H_A(u)` has exact eigenvalue signature **`(2, 2, 0)`**!
+2. `H_E(v)` is traceless Hermitian (`H_Eᴴ = H_E`, `Tr H_E = 0`) with **`det H_E(v) = -(v₀² + v₁² + v₂²)`**;
+   if `(v₀, v₁, v₂) ≠ (0, 0, 0)`, then `H_E(v)` has exact eigenvalue signature **`(1, 1, 0)`**!
+3. Together, `H_A(u) ⊕ H_E(v)` gives the exact **Weil signature `(3, 3, 0)`** (`p = 3, n = 3`, index `3 ≠ 2`)
+   — which by the Mumford index theorem ensures `H^q = 0` (`q ≠ 3`), in particular `H² = 0` (`WIT-3`)! -/
 theorem weilSignature33_of_lorentzA_and_pauliE (u0 u1 u2 v0 v1 v2 : ℝ)
     (hu : u0 ^ 2 + u1 ^ 2 ≠ u2 ^ 2) (hv : v0 ^ 2 + v1 ^ 2 + v2 ^ 2 ≠ 0) :
     let hA : (hermMatA u0 u1 u2).IsHermitian := by
@@ -26603,7 +26601,7 @@ theorem weilSignature33_of_lorentzA_and_pauliE (u0 u1 u2 v0 v1 v2 : ℝ)
       rw [fp, fn]; simp
   exact ⟨hA_skew, hA_det, hpA, hnA, hE_tr, hE_det, hE_sig.1, hE_sig.2, by omega, by omega⟩
 
--- === 3D: Pisagor (3,4)/5-Döndürülmüş 6-Bloklu 75/75 (ker=0) & 18-Bloklu %100 SU(2,2) WIT-3 ===
+-- === 3D: Pythagorean (3,4)/5-Rotated 6-Block 75/75 (ker=0) & 18-Block 100% SU(2,2) WIT-3 ===
 
 def linComb12 (terms : List (ℤ × Form12Z)) : Form12Z :=
   terms.foldr (fun p acc ↦ mergeAdd12Z (scale12Z p.1 p.2) acc) []
@@ -26622,7 +26620,7 @@ def rotE3_12 (ax : Fin 3) : Form12Z :=
   let v := rotAxisVec ax
   linComb12 [(v.1, z55_eRe), (v.2.1, z55_eIm), (v.2.2, z55_eZ)]
 
-/-- `(3, 4)/5`-döndürülmüş `6`-bloklu `WIT-3` eğrilik aileleri (`±(V1r[ax] + E3r[ax])`). -/
+/-- `(3, 4)/5`-rotated `6`-block `WIT-3` curvature families (`±(V1r[ax] + E3r[ax])`). -/
 def rot6Form12 (i : Fin 6) : Form12Z :=
   let ax : Fin 3 := ⟨i.val / 2, by omega⟩
   let sgn : ℤ := if i.val % 2 == 0 then 1 else -1
@@ -26634,7 +26632,7 @@ def rot6UV (i : Fin 6) : (ℤ × ℤ × ℤ) × (ℤ × ℤ × ℤ) :=
   let v := rotAxisVec ax
   ((sgn * v.1, sgn * v.2.1, sgn * v.2.2), (sgn * v.1, sgn * v.2.1, sgn * v.2.2))
 
-/-- `(3, 4)/5`-döndürülmüş `6`-bloklu `WIT-3` köşegen izsiz yarı-düzenlilik haritası
+/-- `(3, 4)/5`-rotated `6`-block `WIT-3` diagonal traceless semiregularity map
 `H^{0,2}(B_t) ⊗ h_6 → ⨁_{q=1}^2 H^{q, q+2}(B_t)` (`dim = 15 × 5 = 75`). -/
 noncomputable def rot6DiagSemiregSectorMap {k : ℕ} (forms : Fin k → CohB × CohB) :
     (Fin k × Fin 5 → ℂ) →ₗ[ℂ] (Fin 2 × Finset (Fin 12) → ℂ) where
@@ -26652,7 +26650,7 @@ noncomputable def rot6DiagSemiregFullMap :
     (Fin 15 × Fin 5 → ℂ) →ₗ[ℂ] (Fin 2 × Finset (Fin 12) → ℂ) :=
   rot6DiagSemiregSectorMap allH02PairB
 
-/-- `(3, 4)/5`-döndürülmüş `18`-bloklu `%100 SU(2,2)` `WIT-3` eğrilik aileleri
+/-- `(3, 4)/5`-rotated `18`-block `100% SU(2,2)` `WIT-3` curvature families
 `F_{ax, (a,b)} = a·V1r[ax] + b·E3r[ax]`, `(a, b) ∈ {±(1,5), ±(2,-4), ±(3,1)}`. -/
 def rot18AB : Fin 6 → ℤ × ℤ := ![(1, 5), (-1, -5), (2, -4), (-2, 4), (3, 1), (-3, -1)]
 
@@ -26699,23 +26697,23 @@ private lemma rot18_sumPow_chk :
     p6_12.all (fun p => p.1 < 4096) = true ∧
     coeff12Z 4095 p6_12 = -9422136000 := by dsimp only; decide +kernel
 
-/-- **MUKAİ `WIT-3` KIRILIMI: PİSAGOR `(3, 4)/5`-DÖNDÜRÜLMÜŞ `6`-BLOKLU `75/75` (`ker = 0`) &
-`18`-BLOKLU `%100 SU(2,2)` `WIT-3` (`dim Ext²₀ = 255 < 480`) TANIKLARI
+/-- **MUKAI `WIT-3` BREAKTHROUGH: PYTHAGOREAN `(3, 4)/5`-ROTATED `6`-BLOCK `75/75` (`ker = 0`) &
+`18`-BLOCK `100% SU(2,2)` `WIT-3` (`dim Ext²₀ = 255 < 480`) WITNESSES
 (`weilSixfold_mukai_wit3_rotated_6block_kerZero_and_18block_su22`)**:
-1. **`6`-bloklu `(3, 4)/5` `WIT-3` tanığı**:
-   - Tüm **`15/15`** farklı çift (`i ≠ j`) Lorentz & Pauli koşulunu sağlar ⇒ **gerçek Weil
-     imzası `(3, 3, 0)`** (`0` kötü çift, `WIT-3`!).
-   - Köşegen izsiz yarı-düzenlilik haritası `rot6DiagSemiregFullMap` (`dim = 75`) tam ranklıdır:
+1. **`6`-block `(3, 4)/5` `WIT-3` witness**:
+   - All **`15/15`** distinct pairs (`i ≠ j`) satisfy the Lorentz & Pauli condition ⇒ **true Weil
+     signature `(3, 3, 0)`** (`0` bad pairs, `WIT-3`!).
+   - The diagonal traceless semiregularity map `rot6DiagSemiregFullMap` (`dim = 75`) has full rank:
      `EE = 5/5, AA = 30/30, AE = 40/40` ⇒ **`75/75`, `ker = ⊥`**!
-2. **`18`-bloklu `(3, 4)/5` `%100 SU(2,2)` `WIT-3` tanığı**:
-   - Tüm **`153/153`** farklı çift (`i ≠ j`) gerçek Weil imzası **`(3, 3, 0)`** (`0` kötü çift!)
-     ⇒ gerçek `dim Ext²₀ = 15 × 17 = 255 < 480` (düz `15 × 323 = 4845 ≫ 480` karşısında!).
-   - Tüm **`6/6` derece `%100 SU(2,2)`**:
+2. **`18`-block `(3, 4)/5` `100% SU(2,2)` `WIT-3` witness**:
+   - All **`153/153`** distinct pairs (`i ≠ j`) have true Weil signature **`(3, 3, 0)`** (`0` bad pairs!)
+     ⇒ true `dim Ext²₀ = 15 × 17 = 255 < 480` (vs. flat `15 × 323 = 4845 ≫ 480`!).
+   - All **`6/6` degrees `100% SU(2,2)`**:
      `∑ F^1 = ∑ F^3 = ∑ F^5 = 0`,
      `∑ F^2 = -1400·wRe + 6300·eIm² - 700·wA² ∈ su22FullHorizontalAlgebra 1`,
      `∑ F^4 = 425124·wIm² - 1470000·eIm²·wRe - 735000·wA²·eIm² ∈ su22FullHorizontalAlgebra 1`,
      `∑ F^6 = 588883500·eIm²·wIm² ∈ su22FullHorizontalAlgebra 1`!
-   - Weil-aktif & sıfırsız Euler karakteristiği:
+   - Weil-active & nonzero Euler characteristic:
      `intB (∑ F^2 · weilRe · volE) = -11200 ≠ 0`, `intB (∑ F^4 · weilRe) = 23520000 ≠ 0`,
      `intB (∑ F^6) = -9422136000 ≠ 0`! -/
 theorem weilSixfold_mukai_wit3_rotated_6block_kerZero_and_18block_su22 :
@@ -27003,26 +27001,25 @@ theorem weilSixfold_mukai_wit3_rotated_6block_kerZero_and_18block_su22 :
       h18_chk.2.2.2.2.2.2.2.2.2.2.2]; norm_num
   exact ⟨hsig6, hrg6, hker6, hsig18, by omega, hs1, hs3, hs5, hs2_m, hs4_m, hs6_m, hw2, hw4, hw6⟩
 
--- === BÖLÜM 4: FAZ 55A ANA SENTEZ TEOREMİ ===
+-- === SECTION 4: PHASE 55A MASTER SYNTHESIS THEOREM ===
 
-/-- **FAZ 55A WEİL 6-KATLI EĞRİ `Ext²₀` PARADİGMA GEÇİŞİ ANA SENTEZİ
+/-- **PHASE 55A WEIL 6-FOLD CURVED `Ext²₀` PARADIGM SHIFT MASTER SYNTHESIS
 (`weilSixfold_phase55_curved_ext2_paradigm_master_synthesis`)**:
-1. **16. NO-GO (`weilSixfold_sixteenth_nogo_m54a_ks_hodgeLocus_hits_ker`)**: `M_54A_int` (`221/225`,
-   `ker = 4`) üzerinde Abelyen Weil modüli Hodge lokusundaki 4 Kodaira–Spencer yönü `K`'nın
-   `3/4`'ünü
-   vurur; `14/15` `su(2,2)` üreteci hem `M`'yi hem `K`'yı kırar.
-2. **17. NO-GO (`weilSixfold_seventeenth_nogo_pythagorean_nonlinear_rigidity`)**: `M_lin1`
+1. **16th NO-GO (`weilSixfold_sixteenth_nogo_m54a_ks_hodgeLocus_hits_ker`)**: On `M_54A_int` (`221/225`,
+   `ker = 4`), the 4 Kodaira–Spencer directions in the Abelian Weil moduli Hodge locus hit
+   `3/4` of `K`; `14/15` `su(2,2)` generators break both `M` and `K`.
+2. **17th NO-GO (`weilSixfold_seventeenth_nogo_pythagorean_nonlinear_rigidity`)**: `M_lin1`
 (`225/225`)
-   `SU(2,2)`'yi bozar; Pisagor eğrisi `M_exact0_3_5` (özdeş izler) ve `M_54A_zWAx2` (`χ` işaret
-   değişimi!)
-   ikisi de `221/225` (`ker = 4`)'te kilitli kalır — düz `15(r² - 1)` modeli kesin olarak kapanır.
-3. **Eğri `ker([Δ,-])` Kaçışı (`weilSixfold_curved_adjoint_kills_ker4_and_r6_below_480`)**:
-   `M_54A_int`'te `ker([Δ,-]) = ⊥` (`0/225`), `%100 SU(2,2)` `r = 6` `M_54A_int ⊕ B₂`'de
-   `dim ker([Δ₆,-]) = 16/525 < 480` ve `ker(σ_{1..4}|_{ker16}) = ⊥` (`16/16`)!
-4. **Mukai `WIT-3` Paradigma Kırılımı
+   breaks `SU(2,2)`; the Pythagorean curve `M_exact0_3_5` (identical traces) and `M_54A_zWAx2` (`χ` sign
+   flip!)
+   both remain locked at `221/225` (`ker = 4`) — the flat `15(r² - 1)` model is definitively closed.
+3. **Curved `ker([Δ,-])` Escape (`weilSixfold_curved_adjoint_kills_ker4_and_r6_below_480`)**:
+   In `M_54A_int`, `ker([Δ,-]) = ⊥` (`0/225`), and in `100% SU(2,2)` `r = 6` `M_54A_int ⊕ B₂`,
+   `dim ker([Δ₆,-]) = 16/525 < 480` and `ker(σ_{1..4}|_{ker16}) = ⊥` (`16/16`)!
+4. **Mukai `WIT-3` Paradigm Breakthrough
 (`weilSixfold_mukai_wit3_rotated_6block_kerZero_and_18block_su22`)**:
-   `(3, 4)/5`-döndürülmüş `6`-bloklu `WIT-3` (`15/15` `(3,3,0)` + **`75/75`, `ker = ⊥`**!) ve
-   `18`-bloklu `%100 SU(2,2)` `WIT-3` (`153/153` `(3,3,0)`, `dim Ext²₀ = 255 < 480`, Weil `-11200 /
+   `(3, 4)/5`-rotated `6`-block `WIT-3` (`15/15` `(3,3,0)` + **`75/75`, `ker = ⊥`**!) and
+   `18`-block `100% SU(2,2)` `WIT-3` (`153/153` `(3,3,0)`, `dim Ext²₀ = 255 < 480`, Weil `-11200 /
    23520000`,
    `intB ∑ F^6 = -9422136000`)! -/
 theorem weilSixfold_phase55_curved_ext2_paradigm_master_synthesis :

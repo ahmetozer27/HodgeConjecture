@@ -7,60 +7,61 @@ module
 public import HodgeConjecture.Research.TwistedDivisorRightCorrAttack
 
 /-!
-# Faz 36: İkinci Chern Sınıfı (`c_2(E)`), Hiperholomorfik Demetler ve Markman Diskriminant Duvarı
+# Phase 36: Second Chern Class (`c_2(E)`), Hyperholomorphic Bundles, and the Markman Discriminant Wall
 
-Bu bağımsız araştırma modülü, Faz 35'in (`TwistedDivisorRightCorrAttack.lean`) bölen/Lefschetz
-duvarını (`c_1`, `Z_{f^k}`) aşan tek bilinen gerçek cebirsel mekanizmaya — **yüksek mertebeden
-vektör demetlerinin ikinci Chern sınıfı `c_2(E)` / Bogomolov diskriminantı `Δ(E)` ve Markman'ın
-hiperholomorfik demet aktarımı** — odaklanır ve bunun **tam olarak hangi aritmetik duvarda
-kırıldığını** (`0 sorry`, `0 axiom`, `0 opaque`) kanıtlar.
+This independent research module focuses on the only known genuine algebraic mechanism bypassing
+the divisor/Lefschetz wall (`c_1`, `Z_{f^k}`) of Phase 35 (`TwistedDivisorRightCorrAttack.lean`) —
+namely **the second Chern class `c_2(E)` / Bogomolov discriminant `Δ(E)` of higher-rank vector
+bundles and Markman's hyperholomorphic bundle transport** — and proves **at which exact arithmetic
+wall it breaks** (`0 sorry`, `0 axiom`, `0 opaque`).
 
-## Bu Modülün Dört Somut Sonucu
+## Four Concrete Results of This Module
 
-1. **Bölüm 1 — `c_2(E)` ve Bogomolov Diskriminantı ile Bölen Duvarından Kaçış**:
-   - `bogomolovDiscriminant_escape_by_lefschetz_shift`: Saf `c_1 = 0, c_2 = -α` demetleri
-     `Δ ⌣ H^2 = 0` nedeniyle Lübke–Bogomolov düzlüğüne zorlanırken, pozitif bir Lefschetz kayması
-     `c_2 ↦ c_2 + α` (`α ∈ P^4(X)`) Bogomolov kararlılık integralini `⟨Δ, H^2⟩` **hiç
-     değiştirmez** — dolayısıyla sıkı pozitif `Δ ⌣ H^2 > 0` ile sıfırdan farklı ilkel/Weil
-     bileşeni tam uyumludur.
-   - `bogomolovDiscriminant_pairing_phantom_eq` & `splitBundle_ch2_c2_blind_to_phantom`: Her
-     pürüzsüz bölen sınıfı için `c_1^2` ve her doğru demeti toplamı (`⨁ L_i`) için `ch_2` ve
-     `c_2` hayalet sınıflara **%100 kördür**; genel bir `r`-ranklı demet için ise
-     `⟨Δ(E), α⟩ = 2r ⟨c_2(E), α⟩ = -2r ⟨ch_2(E), α⟩` tüm `c_1` / Lefschetz kaymalarından
-     bağımsızdır.
-   - `serreTwist_c2_smoothDegeneracySurface_kills_phantom`: 4-katlılar üzerinde Kleiman–Bertini
-     sayımı (`codim(rank ≤ r - 3) = 6 > 4`) gereği `E(k)` bükümünün pürüzsüz bir dejenerelik
-     yüzeyi `i_S : S^2 → X^4` (`[S] = c_2(E(k))`) verdiğinde, büküm terimleri `α ∈ Phantom_4(X)`
-     üzerinde yok olur ve `⟨Δ(E), α⟩ ≠ 0` koşulu **doğrudan `α ∉ Phantom_4(X)`** verir (Faz 35'in
-     `rightCorr` duvarını kırar!).
+1. **Section 1 — Escaping the Divisor Wall via `c_2(E)` and the Bogomolov Discriminant**:
+   - `bogomolovDiscriminant_escape_by_lefschetz_shift`: While pure `c_1 = 0, c_2 = -α` bundles
+     are forced into Lübke–Bogomolov flatness due to `Δ ⌣ H^2 = 0`, a positive Lefschetz shift
+     `c_2 ↦ c_2 + α` (`α ∈ P^4(X)`) **leaves the Bogomolov stability integral `⟨Δ, H^2⟩` completely
+     unchanged** — hence a strictly positive `Δ ⌣ H^2 > 0` is fully compatible with a nonzero
+     primitive/Weil component.
+   - `bogomolovDiscriminant_pairing_phantom_eq` & `splitBundle_ch2_c2_blind_to_phantom`: `c_1^2` for
+     every smooth divisor class, and `ch_2` and `c_2` for every direct sum of line bundles (`⨁ L_i`),
+     are **100% blind** to phantom classes; whereas for a general rank-`r` bundle,
+     `⟨Δ(E), α⟩ = 2r ⟨c_2(E), α⟩ = -2r ⟨ch_2(E), α⟩` is independent of all `c_1` / Lefschetz
+     shifts.
+   - `serreTwist_c2_smoothDegeneracySurface_kills_phantom`: By Kleiman–Bertini counting on 4-folds
+     (`codim(rank ≤ r - 3) = 6 > 4`), when the Serre twist `E(k)` yields a smooth degeneracy
+     surface `i_S : S^2 → X^4` (`[S] = c_2(E(k))`), the twist terms vanish on `α ∈ Phantom_4(X)`
+     and the condition `⟨Δ(E), α⟩ ≠ 0` **directly yields `α ∉ Phantom_4(X)`** (breaking the
+     `rightCorr` wall of Phase 35!).
 
-2. **Bölüm 2 — Hiperholomorfik Demet Deformasyon Aktarımı (Markman Motoru)**:
-   - `hyperholomorphic_deformation_kills_general_weil_phantom`: Özel bir Weil lifi `A_0`'da
-     Weil sınıfı `α_0`'ı yakalayan bir demetin (`⟨Δ(E_0), α_0⟩ ≠ 0`) engelsiz hiperholomorfik
-     deformasyonu genel lif `A_t`'ye taşındığında (`Δ(E_t) = τ(Δ(E_0))`), paralel taşınan
-     `α_t = τ(α_0)` hayalet olamaz ve `c_2(E_t(k))` yüzeyi tarafından doğrudan öldürülür.
+2. **Section 2 — Hyperholomorphic Bundle Deformation Transport (Markman Engine)**:
+   - `hyperholomorphic_deformation_kills_general_weil_phantom`: When an unobstructed hyperholomorphic
+     deformation of a bundle capturing a Weil class `α_0` on a special Weil fiber `A_0`
+     (`⟨Δ(E_0), α_0⟩ ≠ 0`) is transported to a general fiber `A_t` (`Δ(E_t) = τ(Δ(E_0))`), the
+     parallel-transported class `α_t = τ(α_0)` cannot be phantom and is directly killed by the
+     surface `c_2(E_t(k))`.
 
-3. **Bölüm 3 — Diskriminant `δ ∈ ℚ^× / N_{K/ℚ}(K^×)` ve `⋆_h^2 = δ · id` Kesin Aritmetik Duvarı**:
-   - `K = ℚ(√(-d))` üzerinde 6-boyutlu `⋀^2_K K^4` uzayı ve `(2,2)`-imzalı Hermityen form
-     `h = diag(c_0, c_1, c_2, c_3)` için eşlenik-doğrusal Hodge yıldızı `⋆_h` inşa edilir ve
-     tanımlayıcı özdeşlik `η ∧ (⋆_h ξ) = h_{⋀^2}(η, ξ) · ω` (`extTwoWedge_weilHodgeStar`)
-     kanıtlanır.
-   - `scaledWeilHodgeStar_sq` ve `exists_k3DescentInvolution_iff_disc_is_norm`: Ölçeklenmiş
-     `λ ⋆_h` operatörünün `(λ ⋆_h)^2 = (N_d(λ) · δ(h)) · id` sağladığı ve K3/`SO(2,4)` iniş
-     involüsyonunun (`(λ ⋆_h)^2 = id`) **ancak ve ancak** `δ(h) ∈ N_{K/ℚ}(K^×)` olduğunda var
-     olduğu kanıtlanır.
-   - `discOne_k3Descent_signature_2_4`: Diskriminantı `1` olan `h_1 = diag(1, 1, -1, -1)` için
-     (her `d > 0` için!) `⋆_{h_1}` sabit uzayının açık 6-elemanlı dik tabanı ve tam `(2, 4)`
-     imzası (`+2, +2d, -2, -2d, -2, -2d`) kanıtlanır — Markman'ın K3-tipi motorunun cebirsel kalbi.
+3. **Section 3 — Discriminant `δ ∈ ℚ^× / N_{K/ℚ}(K^×)` and the Exact Arithmetic Wall `⋆_h^2 = δ · id`**:
+   - On the 6-dimensional space `⋀^2_K K^4` over `K = ℚ(√(-d))` and Hermitian form
+     `h = diag(c_0, c_1, c_2, c_3)` of signature `(2,2)`, the conjugate-linear Hodge star `⋆_h` is
+     constructed and the defining identity `η ∧ (⋆_h ξ) = h_{⋀^2}(η, ξ) · ω` (`extTwoWedge_weilHodgeStar`)
+     is proved.
+   - `scaledWeilHodgeStar_sq` and `exists_k3DescentInvolution_iff_disc_is_norm`: It is proved that
+     the scaled operator `λ ⋆_h` satisfies `(λ ⋆_h)^2 = (N_d(λ) · δ(h)) · id`, and a K3/`SO(2,4)`
+     descent involution (`(λ ⋆_h)^2 = id`) exists **if and only if** `δ(h) ∈ N_{K/ℚ}(K^×)`.
+   - `discOne_k3Descent_signature_2_4`: For `h_1 = diag(1, 1, -1, -1)` of discriminant `1`
+     (for every `d > 0`!), an explicit 6-element orthogonal basis of the fixed space of `⋆_{h_1}`
+     and its exact signature `(2, 4)` (`+2, +2d, -2, -2d, -2, -2d`) are proved — the algebraic
+     heart of Markman's K3-type engine.
    - `nonSplitWeil_Q_i_disc3_no_k3DescentInvolution` &
-     `nonSplitWeil_Q_sqrtNeg3_disc2_no_k3DescentInvolution`: Somut `K = ℚ(i), δ = 3`
-     (`3 ≠ a^2 + b^2`) ve `K = ℚ(√(-3)), δ = 2` (`2 ≠ a^2 + 3b^2`) örneklerinde K3/`SO(2,4)`
-     iniş involüsyonunun **var olmadığı** ilk ilkelerden tam sayı inişiyle kanıtlanır.
+     `nonSplitWeil_Q_sqrtNeg3_disc2_no_k3DescentInvolution`: In the concrete examples `K = ℚ(i), δ = 3`
+     (`3 ≠ a^2 + b^2`) and `K = ℚ(√(-3)), δ = 2` (`2 ≠ a^2 + 3b^2`), the **non-existence** of a
+     K3/`SO(2,4)` descent involution is proved from first principles by integer descent.
 
-4. **Bölüm 4 — Sentez (`chernTwo_hyperholomorphic_dichotomy`)**:
-   - Bölünmüş demetlerin körlüğü, bölünmemiş `c_2(E)`'nin hayalet öldürmesi, `δ = 1` K3 inişinin
-     varlığı ve `δ = 3` (`ℚ(i)`), `δ = 2` (`ℚ(√(-3))`) aritmetik engelleri tek bir temiz
-     sentezde birleştirilir.
+4. **Section 4 — Synthesis (`chernTwo_hyperholomorphic_dichotomy`)**:
+   - The blindness of split bundles, phantom-killing by unsplit `c_2(E)`, the existence of the
+     `δ = 1` K3 descent, and the arithmetic obstructions `δ = 3` (`ℚ(i)`) and `δ = 2` (`ℚ(√(-3))`)
+     are unified into a single clean synthesis.
 -/
 
 @[expose] public section
@@ -75,7 +76,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Bogomolov Diskriminantı, Bölünmüş Demet Körlüğü ve Serre Bükümü ile Kaçış ===
+-- === SECTION 1: Bogomolov Discriminant, Split Bundle Blindness, and Escape via Serre Twist ===
 
 section ChernTwoAndBogomolovEscape
 
@@ -461,7 +462,7 @@ theorem not_mem_phantom_of_bundle_bogomolov_pairing_ne_zero {X : Scheme.{u}}
 
 end ChernTwoAndBogomolovEscape
 
--- === BÖLÜM 2: Hiperholomorfik Demet Deformasyon Aktarımı (Markman 2025 Motoru) ===
+-- === SECTION 2: Hyperholomorphic Bundle Deformation Transport (Markman 2025 Engine) ===
 
 section HyperholomorphicDeformationTransfer
 
@@ -524,7 +525,7 @@ theorem hyperholomorphic_deformation_kills_general_weil_phantom {A₀ A_t : Sche
 
 end HyperholomorphicDeformationTransfer
 
--- === BÖLÜM 3: Diskriminant δ ∈ ℚ^× / N_{K/ℚ}(K^×) ve ⋆_h^2 = δ · id Kesin Aritmetik Duvarı ===
+-- === SECTION 3: Discriminant δ ∈ ℚ^× / N_{K/ℚ}(K^×) and the Exact Arithmetic Wall ⋆_h^2 = δ · id ===
 
 section WeilDiscriminantAndK3DescentWall
 
@@ -904,7 +905,7 @@ theorem nonSplitWeil_Q_sqrtNeg3_disc2_no_k3DescentInvolution :
 
 end WeilDiscriminantAndK3DescentWall
 
--- === BÖLÜM 4: Faz 36 Sentezi — Bölünmemiş c_2(E) Gücü vs. Diskriminant Aritmetik Duvarı ===
+-- === SECTION 4: Phase 36 Synthesis — Unsplit c_2(E) Power vs. Discriminant Arithmetic Wall ===
 
 section Phase36Synthesis
 

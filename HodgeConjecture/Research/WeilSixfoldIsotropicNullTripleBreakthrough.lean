@@ -9,35 +9,35 @@ public import HodgeConjecture.Research.WeilSixfoldBiChiralWallAndFull225Lift
 public import Mathlib.Data.ZMod.Basic
 
 /-!
-# Faz 54A: Weil 6-Katlısında İzotropik Sıfır-Üçlü `J₃` ile `%100 SU(2,2)` Altında `215 → 221/225`
-# Duvar Kırılımı, Ölçek-1 Tam Sayı `c₁..c₄ ∈ ℤ, χ = -134.144` & 15. Evrensel `r ≥ 6` NO-GO Duvarı
+# Phase 54A: Breaking the `215 → 221/225` Wall under `100% SU(2,2)` on a Weil 6-Fold via
+# Isotropic Null-Triple `J₃`, Scale-1 Integral `c₁..c₄ ∈ ℤ, χ = -134.144` & 15th Universal `r ≥ 6` NO-GO Wall
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, tamamen
-saf çekirdek `decide +kernel` kanıtlarıyla), Faz 53A'nın `215/225` (`ker = 10`) çift-kiral `SU(2,2)`
-duvarını `A_t × E²` üzerinde dört ana bölümde aşar ve yüksek-rank sınırını kapatır:
+This standalone research module, **without defining any new `structure`** (`0 structure`, purely
+with core-kernel `decide +kernel` proofs), breaks Phase 53A's `215/225` (`ker = 10`) chiral-pair `SU(2,2)`
+wall on `A_t × E²` in four main sections and closes the high-rank boundary:
 
-1. **Bölüm 1 — İzotropik Sıfır-Üçlüler (`J₂, J₃, J₄, J₅`) & Evrensel `ch₁..ch₆` Değişmezliği**:
-   - `J_a · J_a = V₁ · J_a = V₂' · J_a = 0` (`a ∈ {2, 3, 4, 5}`) ve `J₂ · J₄ = 0`.
-   - `[X, 2Y, X+Y, 2X-Y] + (a₁, a₂, a₃)` rank-4 Pauli matrisinin tam polimorfik 6 iz formülü
-     (`m54A_exact_six_traces`), ölçek-1 `ℤ`-polinomlu Chern sınıfları (`c₁ = 0, c₂, c₃, c₄`,
-     `c₅ = c₆ = 0`) ve her `t : R` ile her izotropik `J` altında **tüm `ch₁..ch₆` değişmezliği**
+1. **Section 1 — Isotropic Null-Triples (`J₂, J₃, J₄, J₅`) & Universal `ch₁..ch₆` Invariance**:
+   - `J_a · J_a = V₁ · J_a = V₂' · J_a = 0` (`a ∈ {2, 3, 4, 5}`) and `J₂ · J₄ = 0`.
+   - Exact polymorphic 6-trace formula for the rank-4 Pauli matrix `[X, 2Y, X+Y, 2X-Y] + (a₁, a₂, a₃)`
+     (`m54A_exact_six_traces`), scale-1 `ℤ`-polynomial Chern classes (`c₁ = 0, c₂, c₃, c₄`,
+     `c₅ = c₆ = 0`), and **invariance of all `ch₁..ch₆`** for every `t : R` and every isotropic `J`
      (`weilSixfold_isotropic_perturbation_preserves_all_ch`)!
-2. **Bölüm 2 — `M_54A_int` (`t = 1`): `%100 SU(2,2)`, `4/4` Weil, `c₁..c₄ ∈ ℤ` & `χ = -134144`**:
-   - Tüm `6/6` derecede `SU(2,2)`-değişmez (`ch₁ = 0, ch₂..ch₆ ∈ su22FullHorizontalAlgebra 1`),
-   - Tüm 4 Weil eşleşmesi sıfırsız (`-192, 32, -128, 256`),
-   - Ölçek-1 tam sayı koordinatlı rank-4 Chern polinomu (`c₁ = 0`, `c₂, c₃, c₄ ∈ ℤ`, `c₅ = c₆ = 0`),
-   - Ölçek-1 kesin negatif tam sayı HRR Euler karakteristiği **`χ = -134144 ∈ ℤ_{<0}`**!
-3. **Bölüm 3 — Kiral Yok-Edici (`2 → 1`, `β_last`) & Saf Çekirdek `215 → 221/225` (`ker = 4`)**:
-   - `V₁ + J₃` Faz 53A'nın her iki kiral yok-edicisini (`α₁ + α₃`, `α₃ + α₁`) kırar; yalnızca tek
-     `β_last` ortak yok-edicisi kalır.
-   - Saf çekirdek `𝔽₄₉ = (ZMod 7)[i]` seyrek Markowitz LU kaldırması (`2 · E_clean` ayrışımı) ve
-     kesin `ℤ[i]` çekirdek tabanlarıyla:
+2. **Section 2 — `M_54A_int` (`t = 1`): `100% SU(2,2)`, `4/4` Weil, `c₁..c₄ ∈ ℤ` & `χ = -134144`**:
+   - `SU(2,2)`-invariant across all `6/6` degrees (`ch₁ = 0, ch₂..ch₆ ∈ su22FullHorizontalAlgebra 1`),
+   - All 4 Weil pairings nonzero (`-192, 32, -128, 256`),
+   - Scale-1 integral-coordinate rank-4 Chern polynomial (`c₁ = 0`, `c₂, c₃, c₄ ∈ ℤ`, `c₅ = c₆ = 0`),
+   - Scale-1 exact negative integer HRR Euler characteristic **`χ = -134144 ∈ ℤ_{<0}`**!
+3. **Section 3 — Chiral Annihilator (`2 → 1`, `β_last`) & Pure-Kernel `215 → 221/225` (`ker = 4`)**:
+   - `V₁ + J₃` breaks both chiral annihilators (`α₁ + α₃`, `α₃ + α₁`) of Phase 53A; only a single
+     common annihilator `β_last` remains.
+   - Via pure-kernel `𝔽₄₉ = (ZMod 7)[i]` sparse Markowitz LU elimination (`2 · E_clean` decomposition) and
+     exact `ℤ[i]` kernel bases:
      - `t = 0` (`M_54A_base`): **`215/225`** (`EE = 15, AE = 120, AA = 80, ker = 10`),
      - `t = 1` (`M_54A_int`): **`221/225`** (`EE = 15, AE = 120, AA = 86, ker = 4 < 8 = 2n²`)!
-4. **Bölüm 4 — 15. Evrensel NO-GO Teoremi (`∀ r ≥ 6`, `480`-Boyutlu Güvercin Yuvası Duvarı)**:
-   - `∑_{q=1}^4 C(6, q) * C(6, q + 2) = 480` ve `∀ q ≥ 5, C(6, q + 2) = 0`.
-   - Her `r ≥ 6` ve `dim V = 15(r² - 1), dim W ≤ 480` için `dim ker σ ≥ 15(r² - 1) - 480 > 0`
-     (`r = 6 ⇒ ker ≥ 45`, `r = 8 ⇒ ker ≥ 465`, `r = 10 ⇒ ker ≥ 1005` — **`ker = 0` imkânsız!**).
+4. **Section 4 — 15th Universal NO-GO Theorem (`∀ r ≥ 6`, `480`-Dimensional Pigeonhole Wall)**:
+   - `∑_{q=1}^4 C(6, q) * C(6, q + 2) = 480` and `∀ q ≥ 5, C(6, q + 2) = 0`.
+   - For every `r ≥ 6` and `dim V = 15(r² - 1), dim W ≤ 480`, `dim ker σ ≥ 15(r² - 1) - 480 > 0`
+     (`r = 6 ⇒ ker ≥ 45`, `r = 8 ⇒ ker ≥ 465`, `r = 10 ⇒ ker ≥ 1005` — **`ker = 0` is impossible!**).
 -/
 
 @[expose] public section
@@ -47,7 +47,7 @@ namespace HodgeConjecture.Research
 open HodgeConjecture.Cohomology HodgeConjecture.DefectAlgebra
 open scoped BigOperators Matrix
 
--- === YARDIMCI MOTOR: Hesaplanabilir A_t (8-Bit) & B_t (12-Bit) Dış Cebir Köprüsü ===
+-- === HELPER ENGINE: Computable A_t (8-Bit) & B_t (12-Bit) Exterior Algebra Bridge ===
 
 section ComputableExteriorEngine54A
 
@@ -68,7 +68,7 @@ private def wedgeRec : Nat → Nat → Nat → Nat
             let flip := b == 1 && popLen n (m1 / 2) % 2 == 1
             if flip then (if s == 1 then 2 else 1) else s
 
-/-- `8`-bit hızlı dış çarpım (`0`: çakışma, `1`: `+1`, `2`: `-1`). -/
+/-- Fast `8`-bit exterior product (`0`: overlap, `1`: `+1`, `2`: `-1`). -/
 private def wedge8 (m1 m2 : Nat) : Nat :=
   let a0 := m1 % 2; let r1 := m1 / 2
   let a1 := r1 % 2; let r2 := r1 / 2
@@ -364,7 +364,7 @@ private lemma basisA_even_of_even_pop (m : Nat) (he : popLen 8 m % 2 = 0) :
         exact mul_mem (Algebra.subset_adjoin ⟨a, i, rfl⟩) (ih0 (by omega))
   exact (haux [0, 1, 2, 3, 4, 5, 6, 7] m).1 he
 
-/-- `List (Nat × ℤ)` biçimindeki seyrek dış formun `CohA` içindeki kesin değeri. -/
+/-- Exact value in `CohA` of a sparse exterior form of type `List (Nat × ℤ)`. -/
 private noncomputable def evalA (l : List (Nat × ℤ)) : CohA :=
   l.foldr (fun p acc ↦ (p.2 : ℚ) • basisA p.1 + acc) 0
 
@@ -691,7 +691,7 @@ private lemma extCoord8_evalA (l : List (Nat × ℤ)) (hl : formValid8 l) (m : N
     · have hne : mask8 m ≠ mask8 k := fun h ↦ hkm (mask8_inj m k hm hk h).symm
       simp [hkm, hne]
 
--- `A_t` üzerindeki temel 2-form ve 4-formların kesin `List (Nat × ℤ)` temsilcileri!
+-- Exact `List (Nat × ℤ)` representatives of the basic 2-forms and 4-forms on `A_t`!
 private def zWA : List (Nat × ℤ) := [(3, 1), (12, 1), (48, 1), (192, 1)]
 private def zX1 : List (Nat × ℤ) := [(17, 1), (34, 1), (68, 1), (136, 1)]
 private def zY1 : List (Nat × ℤ) := [(20, -1), (40, -1), (65, 1), (130, 1)]
@@ -1139,7 +1139,7 @@ private lemma extCoord12_pullE (b : CohE) (S : Finset (Fin 12)) :
               have := congrArg Fin.val h; dsimp [Fin.castAdd, Fin.natAdd] at this; omega
             simp only [hAer, ite_false, mul_zero]
           · rfl
-      -- Her `x : CohE` için `x * y`'yi soldan `ExteriorAlgebra.induction` ile indüktif açalım!
+      -- Expand `x * y` inductively from the left via `ExteriorAlgebra.induction` for every `x : CohE`!
       refine ExteriorAlgebra.induction (C := fun x ↦ ∀ S : Finset (Fin 12),
           extCoord 12 (pullE (x * y)) S =
             if projA12 S = ∅ then extCoord 4 (x * y) (projE12 S) else 0)
@@ -1165,10 +1165,10 @@ private lemma extCoord12_pullE (b : CohE) (S : Finset (Fin 12)) :
             rw [smul_mul_assoc, map_smul, Pi.smul_apply, smul_eq_mul]
         · exact Finset.sum_const_zero
       · intro a₁ a₂ h₁ h₂ T
-        -- `a₁ * (a₂ * y)` için `h₂` zaten tüm `T`'lerde geçerli!
-        -- `h₁` tüm `y`'ler yerine sabit `y` için verildi; bunu genel `∀ z` ile saralım!
+        -- For `a₁ * (a₂ * y)`, `h₂` already holds for all `T`!
+        -- `h₁` was given for a fixed `y` rather than all `y`; wrap it with a general `∀ z`!
         exact by
-          -- Tekrar iç içe indüksiyon yerine `extCoord12_pullE_mul_left` ile kapatalım:
+          -- Instead of nested induction again, close with `extCoord12_pullE_mul_left`:
           clear h₁ h₂
           have hrec : ∀ a : CohE, ∀ z : CohE,
               (∀ U, extCoord 12 (pullE z) U =
@@ -1221,8 +1221,8 @@ private lemma extCoord12_pullE (b : CohE) (S : Finset (Fin 12)) :
       split_ifs <;> ring
   exact hgen b S
 
-/-- **`B_t = A_t × E²` TAM ÇARPIM KOORDİNAT TEOREMİ (`extCoord12_pullA_mul_pullE`)**:
-Her `a : CohA`, her `b : CohE` ve her `S : Finset (Fin 12)` için işaret ters çevirmeksizin:
+/-- **`B_t = A_t × E²` EXACT PRODUCT COORDINATE THEOREM (`extCoord12_pullA_mul_pullE`)**:
+For every `a : CohA`, every `b : CohE`, and every `S : Finset (Fin 12)`, without sign flip:
 `extCoord 12 (pullA a * pullE b) S = extCoord 8 a (projA12 S) * extCoord 4 b (projE12 S)`! -/
 private lemma extCoord12_pullA_mul_pullE (a : CohA) (b : CohE) (S : Finset (Fin 12)) :
     extCoord 12 (pullA a * pullE b) S = extCoord 8 a (projA12 S) * extCoord 4 b (projE12 S) := by
@@ -1365,11 +1365,11 @@ private lemma extCoord4_eBasis_top :
 
 end ComputableExteriorEngine54A
 
--- === BÖLÜM 1: İzotropik Sıfır-Üçlüler (J₂, J₃, J₄, J₅) & Evrensel ch₁..ch₆ Değişmezliği ===
+-- === SECTION 1: Isotropic Null-Triples (J₂, J₃, J₄, J₅) & Universal ch₁..ch₆ Invariance ===
 
 section IsotropicNullTriplesAndUniversalInvariance
 
-/-- `A_t` üzerinde 4 adet `(1,1)` izotropik sıfır-üçlüsü (`J₂, J₃, J₄, J₅`):
+/-- 4 `(1,1)` isotropic null-triples (`J₂, J₃, J₄, J₅`) on `A_t`:
 `J_a · J_a = V₁ · J_a = V₂' · J_a = 0`! -/
 noncomputable def isoJ2X : CohA := eA 1 * eA 6 - eA 0 * eA 7
 noncomputable def isoJ2Y : CohA := 0
@@ -1441,10 +1441,10 @@ lemma pullA_isoJ3_even :
   rcases isoJ3_even_mem_A with ⟨h1, h2, h3⟩
   exact ⟨hpush _ h1, hpush _ h2, hpush _ h3⟩
 
-/-- **İZOTROPİK SIFIR-ÜÇLÜLERİN (`J₂, J₃, J₄, J₅`) TAM ORTOGONALLİK VE SIFIR-KARE KİMLİKLERİ
+/-- **EXACT ORTHOGONALITY AND SQUARE-ZERO IDENTITIES OF THE ISOTROPIC NULL-TRIPLES (`J₂, J₃, J₄, J₅`)
 (`weilSixfold_isotropic_null_triples_identities`)**:
-Her `J ∈ {J₂, J₃, J₄, J₅}` üçlüsü için `CohA` dış cebirinde:
-`J · J = 0`, `V₁ · J = 0`, `V₂' · J = 0` ve ek olarak `J₂ · J₄ = 0`! -/
+For every triple `J ∈ {J₂, J₃, J₄, J₅}` in the exterior algebra `CohA`:
+`J · J = 0`, `V₁ · J = 0`, `V₂' · J = 0`, and additionally `J₂ · J₄ = 0`! -/
 theorem weilSixfold_isotropic_null_triples_identities :
     (isoJ2X ^ 2 + isoJ2Y ^ 2 + isoJ2Z ^ 2 = 0 ∧
      quatX1A * isoJ2X + quatY1A * isoJ2Y + quatZ1A * isoJ2Z = 0 ∧
@@ -1514,15 +1514,15 @@ theorem weilSixfold_isotropic_null_triples_identities :
     exact hcheck zJ2X [] zJ2Z zJ2Z [] zJ2X v2X v0 v2Z v2Z v0 v2X (by decide +kernel)
 
 set_option maxHeartbeats 800000 in
--- 4×4 polimorfik Pauli matrisi 6. kuvvet iz ve Newton–Chern polinom doğrulaması için bütçe
-/-- **FAZ 54A `[X, 2Y, X+Y, 2X-Y] + (a₁, a₂, a₃)` POLİMORFİK 6 KUVVETLİ TAM İZ & ÖLÇEK-1 `ℤ`-CHERN
-FORMÜLÜ (`m54A_exact_six_traces`)**:
-Her değişmeli `ℚ`-cebiri `R` üzerinde `M = pauliRank4Matrix x1 y1 z1 (2*x2) (2*y2) (2*z2)
-(x1+x2) (y1+y2) (z1+z2) (2*x1-x2) (2*y1-y2) (2*z1-z2) a1 a2 a3` için:
+-- Budget for 6th-power trace and Newton–Chern polynomial verification of the 4×4 polymorphic Pauli matrix
+/-- **PHASE 54A `[X, 2Y, X+Y, 2X-Y] + (a₁, a₂, a₃)` POLYMORPHIC 6-POWER EXACT TRACE & SCALE-1 `ℤ`-CHERN
+FORMULA (`m54A_exact_six_traces`)**:
+Over any commutative `ℚ`-algebra `R`, for `M = pauliRank4Matrix x1 y1 z1 (2*x2) (2*y2) (2*z2)
+(x1+x2) (y1+y2) (z1+z2) (2*x1-x2) (2*y1-y2) (2*z1-z2) a1 a2 a3`:
 1. `tr(M¹) = (0, 0)`,
-2. `tr(M²..M⁶)` YALNIZCA `(s11, s22, s12, a1, a2, a3)` iç-çarpımlarına bağlı kapalı polinomlardır,
-3. Newton–Chern özdeşlikleriyle `c₁ = 0`, `c₂, c₃, c₄` saf `ℤ`-katsayılı polinomlar ve
-   **`c₅ = 0`, `c₆ = 0`** özdeş olarak sıfırdır! -/
+2. `tr(M²..M⁶)` are closed polynomials depending ONLY on the inner products `(s11, s22, s12, a1, a2, a3)`,
+3. By the Newton–Chern identities, `c₁ = 0`, `c₂, c₃, c₄` are pure `ℤ`-coefficient polynomials, and
+   **`c₅ = 0`, `c₆ = 0`** vanish identically! -/
 theorem m54A_exact_six_traces {R : Type*} [CommRing R] [Algebra ℚ R]
     (x1 y1 z1 x2 y2 z2 a1 a2 a3 : R) :
     let M := pauliRank4Matrix x1 y1 z1 (2 * x2) (2 * y2) (2 * z2)
@@ -1834,12 +1834,12 @@ theorem m54A_exact_six_traces {R : Type*} [CommRing R] [Algebra ℚ R]
       _ = 0 := by rw [h24, zero_mul]
   exact ⟨h1, h2, h3, h4, h5, h6, hc2, hc3, hc4, hc5, hc6⟩
 
-/-- **EVRENSEL İZOTROPİK BOZUNUM ALTINDA TÜM `ch₁..ch₆` DEĞİŞMEZLİĞİ TEOREMİ
+/-- **THEOREM ON INVARIANCE OF ALL `ch₁..ch₆` UNDER UNIVERSAL ISOTROPIC PERTURBATION
 (`weilSixfold_isotropic_perturbation_preserves_all_ch`)**:
-Herhangi bir değişmeli `ℚ`-cebiri `R`, herhangi bir `t : R` ve `J·J = X·J = Y·J = 0` koşulunu
-sağlayan herhangi bir izotropik üçlü `J = (jx, jy, jz)` için `X ↦ X + t·J` bozunumu altında
-`M(t) = [X + t·J, 2Y, (X + t·J) + Y, 2(X + t·J) - Y] + (a₁, a₂, a₃)` matrisinin **TÜM 6 kuvvet
-izi `tr(M(t)^k)` (`k = 1..6`) `t`'den tamamen bağımsızdır (`tr(M(t)^k) = tr(M(0)^k)`)!** -/
+For any commutative `ℚ`-algebra `R`, any `t : R`, and any isotropic triple `J = (jx, jy, jz)`
+satisfying `J·J = X·J = Y·J = 0`, under the perturbation `X ↦ X + t·J`, **ALL 6 power traces
+`tr(M(t)^k)` (`k = 1..6`) of `M(t) = [X + t·J, 2Y, (X + t·J) + Y, 2(X + t·J) - Y] + (a₁, a₂, a₃)`
+are completely independent of `t` (`tr(M(t)^k) = tr(M(0)^k)`)!** -/
 theorem weilSixfold_isotropic_perturbation_preserves_all_ch {R : Type*} [CommRing R] [Algebra ℚ R]
     (x1 y1 z1 x2 y2 z2 jx jy jz a1 a2 a3 t : R)
     (hJJ : jx ^ 2 + jy ^ 2 + jz ^ 2 = 0)
@@ -1872,11 +1872,11 @@ theorem weilSixfold_isotropic_perturbation_preserves_all_ch {R : Type*} [CommRin
 
 end IsotropicNullTriplesAndUniversalInvariance
 
--- === BÖLÜM 2: M_54A_int (%100 SU(2,2), 4/4 Weil, Ölçek-1 c₁..c₄ ∈ ℤ & χ = -134.144) ===
+-- === SECTION 2: M_54A_int (100% SU(2,2), 4/4 Weil, Scale-1 c₁..c₄ ∈ ℤ & χ = -134.144) ===
 
 section M54AIntegralChernAndNegEuler
 
-/-- Faz 54A taban (`t = 0`) eğrilik matrisi `[V₁, 2V₂', V₁+V₂', 2V₁-V₂'] + 2·E_clean`. -/
+/-- Phase 54A base (`t = 0`) curvature matrix `[V₁, 2V₂', V₁+V₂', 2V₁-V₂'] + 2·E_clean`. -/
 noncomputable def weilSixfold_m54a_base_matrix : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB) :=
   let : CommRing EvenCohB := evenSubalgebraCommRing 12
   let x1 : EvenCohB := ⟨pullA quatX1A, pullA_quat1_even_51.1⟩
@@ -1890,7 +1890,7 @@ noncomputable def weilSixfold_m54a_base_matrix : Matrix (Fin 4) (Fin 4) (EvenCoh
     (x1 + x2p) (y1 + y2p) (z1 + z2p) (2 * x1 - x2p) (2 * y1 - y2p) (2 * z1 - z2p)
     (2 * (eW4B + eReB + wA)) (2 * (eW5B + eImB)) (2 * (eW4B - eW5B))
 
-/-- Faz 54A izotropik kırılım (`t = 1`, `J₃`) eğrilik matrisi:
+/-- Phase 54A isotropic breaking (`t = 1`, `J₃`) curvature matrix:
 `[V₁ + J₃, 2V₂', V₁ + J₃ + V₂', 2(V₁ + J₃) - V₂'] + 2·E_clean` (`221/225`, `ker = 4`). -/
 noncomputable def weilSixfold_m54a_int_matrix : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB) :=
   let : CommRing EvenCohB := evenSubalgebraCommRing 12
@@ -1991,21 +1991,21 @@ private lemma m54a_int_traces_eq_base :
   simpa only [one_mul] using hinv
 
 set_option maxHeartbeats 800000 in
--- 23-terimli t4, ölçek-1 tam sayı Chern koordinatları ve HRR χ = -134144 açılımı için bütçe
-/-- **FAZ 54A `M_54A_int` (`t = 1`): `%100 SU(2,2)`, `4/4` WEIL, ÖLÇEK-1 `c₁..c₄ ∈ ℤ, c₅ = c₆ = 0`
-VE ÖLÇEK-1 NEGATİF TAM SAYI HRR `χ = -134144`
+-- Budget for 23-term t4, scale-1 integer Chern coordinates, and HRR χ = -134144 expansion
+/-- **PHASE 54A `M_54A_int` (`t = 1`): `100% SU(2,2)`, `4/4` WEIL, SCALE-1 `c₁..c₄ ∈ ℤ, c₅ = c₆ = 0`
+AND SCALE-1 NEGATIVE INTEGER HRR `χ = -134144`
 (`weilSixfold_m54a_int_su22_integral_chern_and_neg_chi`)**:
-`M = weilSixfold_m54a_int_matrix` üzerinde:
-1. `ch₁ = 0` ve `ch₂..ch₆ ∈ su22FullHorizontalAlgebra 1` (`6/6 = %100 SU(2,2)`!),
-2. Tüm 4 Weil eşleşmesi kesin ve sıfırsız:
+On `M = weilSixfold_m54a_int_matrix`:
+1. `ch₁ = 0` and `ch₂..ch₆ ∈ su22FullHorizontalAlgebra 1` (`6/6 = 100% SU(2,2)`!),
+2. All 4 Weil pairings are exact and nonzero:
    - `intB (ch₂ · weilReA · volE) = -192`,
    - `intB (ch₂ · weilImA · volE) = 32`,
    - `intB (ch₃ · weilReA · kahlerE 1) = -128`,
    - `intB (ch₃ · weilImA · reG25E) = 256`,
-3. Ölçek-1 rank-4 Chern sınıfları `c₂ = -ch₂`, `c₃ = 2•ch₃`, `c₄ = (1/2)•ch₂² - 6•ch₄` her
-   `S : Finset (Fin 12)` koordinatında **kesin tam sayıdır (`∈ ℤ`)**, ve Newton yüksek dereceleri
-   **`c₅ = 0`, `c₆ = 0`** özdeş olarak sıfırdır!
-4. Ölçek-1 kesin HRR öz-Euler karakteristiği **`χ = -134144 < 0`**! -/
+3. Scale-1 rank-4 Chern classes `c₂ = -ch₂`, `c₃ = 2•ch₃`, `c₄ = (1/2)•ch₂² - 6•ch₄` are **exact integers
+   (`∈ ℤ`)** in every coordinate `S : Finset (Fin 12)`, and the higher Newton degrees
+   **`c₅ = 0`, `c₆ = 0`** vanish identically!
+4. Scale-1 exact HRR self-Euler characteristic **`χ = -134144 < 0`**! -/
 theorem weilSixfold_m54a_int_su22_integral_chern_and_neg_chi :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := weilSixfold_m54a_int_matrix
@@ -2079,7 +2079,7 @@ theorem weilSixfold_m54a_int_su22_integral_chern_and_neg_chi :
   have ht6p : (cMat4Trace (cMat4Pow M 6)).1 =
       (3 / 4 : ℚ) • (t2 * t4) + (1 / 3 : ℚ) • (t3 ^ 2) - (1 / 8 : ℚ) • (t2 ^ 3) := by
     rw [congrArg Prod.fst (he6.trans ht6), ht2p, ht3p, ht4p]
-  -- 1. `%100 SU(2,2)` (6/6 derece):
+  -- 1. `100% SU(2,2)` (6/6 degrees):
   have ha1_m : a1 ∈ su22FullHorizontalAlgebra 1 :=
     mul_mem (ofNat_mem _ 2) (add_mem (add_mem hw4_m hRe_m) hwA_m)
   have ha2_m : a2 ∈ su22FullHorizontalAlgebra 1 := mul_mem (ofNat_mem _ 2) (add_mem hw5_m hIm_m)
@@ -2129,7 +2129,7 @@ theorem weilSixfold_m54a_int_su22_integral_chern_and_neg_chi :
     exact ⟨Subalgebra.smul_mem _ ht2_m _, Subalgebra.smul_mem _ ht3_m _,
       Subalgebra.smul_mem _ ht4_m _, Subalgebra.smul_mem _ ht5_m _,
       Subalgebra.smul_mem _ ht6_m _⟩
-  -- 2. Sadeleştirilmiş `t2, t3, t4` ve 4 Weil eşleşmesi + HRR `χ = -134144`:
+  -- 2. Simplified `t2, t3, t4` and 4 Weil pairings + HRR `χ = -134144`:
   have hs22p' : s22p = -(wA ^ 2) := hs22p
   have hs12p' : s12p = -⟨pullA weilImA, pullA_weilFormA_mem_even.2⟩ := hs12p
   have hs12_wA : s12p * wA = 0 := by
@@ -2211,7 +2211,7 @@ theorem weilSixfold_m54a_int_su22_integral_chern_and_neg_chi :
     rw [hA2_sq, ha1_sq, ha2_sq, ha3_sq, ha1a2, ha1a3, ha2a3, hs22p']
     linear_combination -128 * hs11_s12 + (96 * wA - 64 * wA - 128 * e4R + 256 * e5I +
       512 * e45) * hs12_wA
-  -- 4 Weil eşleşmesi:
+  -- 4 Weil pairings:
   have hv0_w : ∀ (wF : CohA), pullA wF ∈ evenSubalgebra 12 → ∀ e : EvenCohB, e * vE = 0 →
       intB (e.val * (pullA wF * pullE volE)) = 0 := fun wF hwF e he ↦ by
     have hval : (e * vE).val = 0 := by rw [he]; rfl
@@ -2292,7 +2292,7 @@ theorem weilSixfold_m54a_int_su22_integral_chern_and_neg_chi :
       change (-(192 : CohB) * (s12p.val * vE.val)) * pullA weilImA = _
       rw [Algebra.smul_def, map_neg, map_ofNat, mul_assoc, mul_assoc, hcomm2]
     rw [hst, map_smul, map_smul, hs12_wIm]; simp only [smul_eq_mul]; norm_num
-  -- 3. Ölçek-1 tam sayı koordinatlı `c2, c3, c4 ∈ intSubringCohB` ve Newton `c5 = c6 = 0`:
+  -- 3. Scale-1 integral-coordinate `c2, c3, c4 ∈ intSubringCohB` and Newton `c5 = c6 = 0`:
   have hpeA : ∀ i : Fin 8, pullA (eA i) ∈ intSubringCohB := fun i ↦ by
     rw [pullA_eA]; exact Subring.subset_closure ⟨Fin.castAdd 4 i, rfl⟩
   have hpeE : ∀ j : Fin 4, pullE (eE j) ∈ intSubringCohB := fun j ↦ by
@@ -2434,7 +2434,7 @@ theorem weilSixfold_m54a_int_su22_integral_chern_and_neg_chi :
     dsimp only [c2, c3, ch2, ch3, ch5]; rw [ht5p, ht2p, ht3p]; exact hc5_f
   have hc6_eq : -c4 * t2 + c3 * t3 - c2 * t4 - (720 : ℚ) • ch6 = 0 := by
     dsimp only [c2, c3, c4, ch2, ch3, ch4, ch6]; rw [ht6p, ht2p, ht3p, ht4p]; exact hc6_f
-  -- 4. Kesin ölçek-1 HRR Euler karakteristiği `χ = -134144 < 0`:
+  -- 4. Exact scale-1 HRR Euler characteristic `χ = -134144 < 0`:
   have hint_t3_sq : intB (t3 ^ 2).val = -884736 := by
     rw [ht3_eq]
     have heA : (2 * eW4B - eW5B + eImB) ^ 2 = -6 * vE := by
@@ -2523,7 +2523,7 @@ theorem weilSixfold_m54a_int_su22_integral_chern_and_neg_chi :
 
 end M54AIntegralChernAndNegEuler
 
--- === BÖLÜM 3: Kiral Yok-Edici Düşüşü (2 → 1, β_last) & Saf Çekirdek 215 → 221/225 (ker = 4) ===
+-- === SECTION 3: Chiral Annihilator Drop (2 → 1, β_last) & Pure-Kernel 215 → 221/225 (ker = 4) ===
 
 section ChiralAnnihilatorDropAndSemireg221
 
@@ -2802,7 +2802,7 @@ private lemma semiregSectorAtPow_all_q {k : ℕ} (forms : Fin k → CohB × CohB
       rw [ha, hb, ih (q - 2) (by omega), ih (q - 3) (by omega), ih (q - 4) (by omega)]
       simp
 
--- === 4B: CPair (ZMod 7) LU Determinant Kaldırması & Seyrek Sertifika Doğruluğu ===
+-- === 4B: CPair (ZMod 7) LU Determinant Lifting & Sparse Certificate Soundness ===
 
 private lemma cPair_zero_val {R : Type*} [CommRing R] : (0 : CPair R).val = (0, 0) := rfl
 private lemma cPair_zero_fst {R : Type*} [CommRing R] : ((0 : CPair R).val).1 = 0 := rfl
@@ -3433,7 +3433,7 @@ private def checkStepFn (tab : Nat → Nat → Nat → List Nat) (sec r k : Nat)
   rows.all (· < 12288) && cols.all (· < k * 15) &&
   checkLUShape r 0 L U && checkRowsFn tab sec cols U rows L
 
--- === 4C: E² (Fin 4) Tabanı, ePairs4 Doğruluğu & 3-Sektörlü E²-Hodge Ayrışımı ===
+-- === 4C: E² (Fin 4) Basis, ePairs4 Soundness & 3-Sector E²-Hodge Decomposition ===
 
 private noncomputable def prodBits4 : List (Fin 4) → Nat → CohE
   | [], _ => 1
@@ -3906,7 +3906,7 @@ private lemma ePairs4_sum_sound (_k : Fin 4) (_mE : Fin 16) (f : Fin 6 → CPair
       rw [natToF49_f49Add hce (ePairs4_lookup_lt t.val rest fun x hx ↦ (hrest x hx).2), add_mul]
     · simp only [hst, beq_iff_eq, ite_false, zero_mul, zero_add]
 
--- E²-Hodge türevi operatörü ve 3 sektörlü özdeğer ayrışımı
+-- E²-Hodge derivative operator and 3-sector eigenvalue decomposition
 private noncomputable def e2DerivCoord :
     (Fin 3 × Finset (Fin 12) → ℂ) →ₗ[ℂ] (Fin 3 × Finset (Fin 12) → ℂ) where
   toFun f := fun ⟨q, S⟩ ↦
@@ -4120,7 +4120,7 @@ private lemma three_sector_decoupling_finrank
     rw [Module.finrank_prod, Module.finrank_prod]; omega
   exact ⟨hker, by omega, hker_dim⟩
 
--- === 4D: Birleşik FrmCZ / MatCZ Motoru, B6-Kuvvet Açılımı & Çekirdek Bağımsızlığı ===
+-- === 4D: Unified FrmCZ / MatCZ Engine, B6-Power Expansion & Kernel Independence ===
 
 private abbrev RowCZ := FrmCZ × FrmCZ × FrmCZ × FrmCZ
 private abbrev MatCZ := RowCZ × RowCZ × RowCZ × RowCZ
@@ -4376,7 +4376,7 @@ private lemma matEqCZ_eq {A B : MatCZ} (h : matEqCZ A B = true) : A = B := by
     ⟨⟨⟨r20,r21⟩,r22⟩,r23⟩⟩,⟨⟨⟨r30,r31⟩,r32⟩,r33⟩⟩
   subst r00 r01 r02 r03 r10 r11 r12 r13 r20 r21 r22 r23 r30 r31 r32 r33; rfl
 
--- `evalCZ` ve temel doğruluk lemmaları
+-- `evalCZ` and basic soundness lemmas
 private def formValidCZ (f : FrmCZ) : Prop := ∀ x ∈ f, x.1 < 256
 private def formEvenCZ (f : FrmCZ) : Prop := ∀ x ∈ f, x.1 < 256 ∧ popLen 8 x.1 % 2 = 0
 
@@ -4791,7 +4791,7 @@ private lemma sumPreA_sound (dzZ : FrmCZ) (f : FrmCZ) (mA : Nat) :
           natToF49_f49Mul (zToF49_lt r1 i1) hc_lt, natToF49_zToF49, hcoeff, ih, map_neg, map_mul]
     · rw [sumPreA_cons_gt hle]; simp only [hle, ite_false, map_zero, zero_add]; exact ih
 
--- === 4E: Polimorfik Bölünmüş Eğrilik M^1, M^2, M^3 & MatCZ İz Köprüsü ===
+-- === 4E: Polymorphic Split Curvature M^1, M^2, M^3 & MatCZ Trace Bridge ===
 
 private def mkMat4R {R : Type*} [CommRing R] (K : Matrix (Fin 4) (Fin 4) (ℤ × ℤ)) :
     Matrix (Fin 4) (Fin 4) (CPair R) :=
@@ -4963,7 +4963,7 @@ private lemma splitMat_pow_1_2_3 {R : Type*} [CommRing R]
     abel
   exact ⟨hM2, hM3⟩
 
--- MatCZ indeksleme & `EvenCohB` bağlantısı
+-- MatCZ indexing & `EvenCohB` connection
 private def rowCZGet (r : RowCZ) : Fin 4 → FrmCZ
   | 0 => r.1 | 1 => r.2.1 | 2 => r.2.2.1 | 3 => r.2.2.2
 private def matCZGet (A : MatCZ) : Fin 4 → Fin 4 → FrmCZ
@@ -5234,7 +5234,7 @@ private lemma pauli15C_eq_p15Z (p : Fin 15) (i j : Fin 4) :
   congr 1
   exact cPair_ext (by fin_cases i <;> fin_cases j <;> rfl) (by fin_cases i <;> fin_cases j <;> rfl)
 
--- `trP15CZ` ve `trP15ConstZ` doğruluk köprüleri (tam `ℂ`-koordinatlı Pauli izi!)
+-- `trP15CZ` and `trP15ConstZ` soundness bridges (full `ℂ`-coordinate Pauli trace!)
 private lemma trP15CZ_matches (p : Fin 15) (A : MatCZ) (hA : matEvenCZ A)
     (dzA : CohA × CohA) (S : Finset (Fin 8)) :
     (∑ i : Fin 4, ∑ j : Fin 4, pauli15C p i j *
@@ -5417,7 +5417,7 @@ private lemma toCPairMat_pauliRank4_eq_split2
         show ((2 : EvenCohB) : CohB) = 2 from map_ofNat (evenSubalgebra 12).val 2]
   all_goals noncomm_ring
 
--- Sektör formlarının `pullA * pullE` ayrışımı!
+-- `pullA * pullE` decomposition of sector forms!
 private lemma pullA_mul_pullE_cmulB (a1 a2 : CohA) (b1 b2 : CohE)
     (ha1 : a1 ∈ evenSubalgebra 8) (ha2 : a2 ∈ evenSubalgebra 8)
     (c1 c2 : CohA) (d1 d2 : CohE) :
@@ -5450,7 +5450,7 @@ private lemma extCoordC12_tensor (a : CohA × CohA) (b : CohE × CohE) (S : Fins
     Rat.cast_sub, Rat.cast_add, Rat.cast_mul]
   ring_nf; simp only [Complex.I_sq]; ring
 
--- `dzbarPairB` lerinin `pullA * pullE` ve `dzAAZ / dzAEZ / (1,0)` eşlemeleri
+-- `pullA * pullE` and `dzAAZ / dzAEZ / (1,0)` mappings of `dzbarPairB`
 private lemma dzbarA_evalCZ_eq (a : Fin 4) :
     evalCZ (dzAEZ a.val) = dzbarA a := by
   have h0 : basisA 1 = eA 0 := by simp [basisA, prodBitsA]
@@ -5543,8 +5543,8 @@ private lemma sector_forms_tensor :
         hdzA0, hdzA1, hdzA2, hdzA3, hdzE0, hdzE1]
       ext <;> simp [cmulB, dzEOfKind]
 
-/-- `V₁ + J₃` üzerindeki son kalan ortak kiral yok-edici üçlüsü `β_last ∈ H^{0,2}(A_t, ℂ)³`:
-`β_last = (2i·(α₀+α₅), -(α₂+α₃), -(α₀-α₅) + 2i·(α₁+α₄))` (`α₀..α₅` = 6 temel `AA` `(0,2)`-formu). -/
+/-- Last remaining common chiral annihilator triple `β_last ∈ H^{0,2}(A_t, ℂ)³` on `V₁ + J₃`:
+`β_last = (2i·(α₀+α₅), -(α₂+α₃), -(α₀-α₅) + 2i·(α₁+α₄))` (`α₀..α₅` = 6 basis `AA` `(0,2)`-forms). -/
 noncomputable def betaLast0 : CohA × CohA :=
   let a0 := cmulA (dzbarA 0) (dzbarA 1)
   let a5 := cmulA (dzbarA 2) (dzbarA 3)
@@ -5562,12 +5562,12 @@ noncomputable def betaLast2 : CohA × CohA :=
   let a5 := cmulA (dzbarA 2) (dzbarA 3)
   (-(a0.1 - a5.1), -(a0.2 - a5.2)) + cmulA (0, (2 : ℚ) • 1) (a1 + a4)
 
-/-- **İZOTROPİK `J₃` KİRAL YOK-EDİCİ DÜŞÜŞÜ (`2 → 1`, `β_last`)
+/-- **ISOTROPIC `J₃` CHIRAL ANNIHILATOR DROP (`2 → 1`, `β_last`)
 (`h02AA_isotropic_J3_annihilator_drop`)**:
-1. `V₁ + J₃` Faz 53A'nın her iki hizalı çift-kiral yok-edicisini (`α₁ + α₃` ve `α₃ + α₁`)
-   **kesin olarak kırar** (`≠ (0, 0)`),
-2. Tek kalan ortak yok-edici `β_last ≠ (0, 0)` hem `V₁ + J₃` hem de `V₂'` üçlülerini
-   özdeş olarak sıfırlar (`(V₁ + J₃)·β_last = 0` ve `V₂'·β_last = 0`)! -/
+1. `V₁ + J₃` **strictly breaks** both aligned bi-chiral annihilators of Phase 53A (`α₁ + α₃` and `α₃ + α₁`)
+   (`≠ (0, 0)`),
+2. The single remaining common annihilator `β_last ≠ (0, 0)` identically annihilates both `V₁ + J₃` and `V₂'`
+   triples (`(V₁ + J₃)·β_last = 0` and `V₂'·β_last = 0`)! -/
 theorem h02AA_isotropic_J3_annihilator_drop :
     let X1 := quatX1A + isoJ3X
     let Y1 := quatY1A + isoJ3Y
@@ -5621,7 +5621,7 @@ theorem h02AA_isotropic_J3_annihilator_drop :
     have dc : coeffAZ 89 (mergeAddZ (formMulZ zX1 zA3Re)
         (formMulZ (mergeAddZ zZ1 zJ3Z) zA1Re)) = -1 := by decide +kernel
     rw [dc] at hfst; norm_num at hfst
-  -- `betaLast0, betaLast1, betaLast2` için `evalCZ` eşleşmesi:
+  -- `evalCZ` correspondence for `betaLast0, betaLast1, betaLast2`:
   let fB0 : FrmCZ := scaleCZ 0 2 (mergeAddCZ (dzAAZ 0) (dzAAZ 5))
   let fB1 : FrmCZ := scaleCZ (-1) 0 (mergeAddCZ (dzAAZ 2) (dzAAZ 3))
   let fB2 : FrmCZ := mergeAddCZ
@@ -6175,7 +6175,7 @@ private lemma semiregSectorMap_eq_trTabZ2
     rw [beq_iff_eq.mp (hps ht20 p), beq_iff_eq.mp (hps ht21 p), beq_iff_eq.mp (hps ht22 p),
       beq_iff_eq.mp (hps ht23 p), beq_iff_eq.mp (hps ht24 p), beq_iff_eq.mp (hps ht25 p)]
 
--- Genel `checkStepFn` doğruluk teoremi: `checkStepFn = true → r ≤ finrank (range σ_sec)`!
+-- General `checkStepFn` soundness theorem: `checkStepFn = true → r ≤ finrank (range σ_sec)`!
 private lemma semiregSector_finrank_ge_of_checkStepFn
     (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB))
     (tabZ : Nat → Nat → Nat → FrmCZ) (tab7 : Nat → Nat → Nat → List Nat)
@@ -6374,7 +6374,7 @@ private lemma semiregSector_finrank_ge_of_checkStepFn
       evalRowP (computeARowFn tab7 sec (rows.get ⟨i.val, by omega⟩) cols) j.val
     dsimp only [computeARowFn]
     rw [hevA]
-    -- `cPairZToF49 (A_Z i j) = natToF49 (entryTab ...)` eşleşmesi
+    -- `cPairZToF49 (A_Z i j) = natToF49 (entryTab ...)` correspondence
     dsimp only [A_Z, Matrix.of_apply, entryTab]
     rw [map_sum]
     have hdzA_eq := hdzA7 (colA j)
@@ -6463,7 +6463,7 @@ private lemma semiregSector_finrank_ge_of_checkStepFn
     dsimp only [U_mat, Matrix.of_apply]
     simpa only [zero_add] using (hLUprop i.val (by omega)).2.2.2
 
--- Tam 3-sektörlü `E²`-Hodge ayrışımı teoremi (her `M = MA + E_mat` için!)
+-- Full 3-sector `E²`-Hodge decomposition theorem (for every `M = MA + E_mat`!)
 private lemma semiregFullMap_sector_decoupling_of_tab
     (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB))
     (tabZ : Nat → Nat → Nat → FrmCZ)
@@ -6633,7 +6633,7 @@ private lemma semiregFullMap_sector_decoupling_of_tab
     exact eK.finrank_eq
   rw [hrg_eq, hker_eq]; exact ⟨hrg, hkr⟩
 
--- Kesin `ℤ[i]` AA-çekirdek vektörü doğruluğu ve köşegen doğrusal bağımsızlık!
+-- Exact `ℤ[i]` AA-kernel vector soundness and diagonal linear independence!
 private noncomputable def kerVecToC (vec : List (Nat × ℤ × ℤ)) : Fin 6 × Fin 15 → ℂ := fun ⟨a, p⟩ ↦
   vec.foldr (fun x acc ↦
     if x.1 = a.val * 15 + p.val then cPairZToC (mkCPair (x.2.1, x.2.2)) + acc else acc) 0
@@ -10204,7 +10204,7 @@ private def lu_j3_ae_U : List (List Nat) := [
   [5843]
 ]
 
--- === 3C: Saf Çekirdek (decide +kernel) Doğrulamaları: 215/225 (t=0) & 221/225 (t=1, ker=4) ===
+-- === 3C: Pure Kernel (decide +kernel) Verifications: 215/225 (t=0) & 221/225 (t=1, ker=4) ===
 
 private def zY1J3 : List (Nat × ℤ) := mergeAddZ zY1 zJ3Y
 private def zZ1J3 : List (Nat × ℤ) := mergeAddZ zZ1 zJ3Z
@@ -10409,10 +10409,10 @@ private lemma step54_sector_bounds_and_decoupling
     ⟨hfull_rg, hfull_kr⟩
   exact ⟨hEE_eq, hEE_ker, hAE_eq, hAE_ker, hAA_ge, by omega, by omega, hAA_map⟩
 
-/-- **TABAN (`t = 0`) YARI-DÜZENLİLİK DUVARI: `215/225` (`ker = 10`, TÜM `q : ℕ` STABİLİZE)
+/-- **BASE (`t = 0`) SEMIREGULARITY WALL: `215/225` (`ker = 10`, STABILIZED FOR ALL `q : ℕ`)
 (`weilSixfold_m54a_base_t0_semireg_215`)**:
-`J₃` eklenmeden (`t = 0`) `weilSixfold_m54a_base_matrix` üzerinde gerçek `hodgeOpB` yarı-düzenlilik
-haritası Faz 53A'nın 14. NO-GO tuzağında kalır:
+Without adding `J₃` (`t = 0`), the true `hodgeOpB` semiregularity map on `weilSixfold_m54a_base_matrix`
+remains trapped in Phase 53A's 14th NO-GO wall:
 `EE = 15/15`, `AE = 120/120`, `AA = 80/90` → **`TOTAL = 215/225`, `ker = 10`**! -/
 theorem weilSixfold_m54a_base_t0_semireg_215 :
     let M := weilSixfold_m54a_base_matrix
@@ -10506,12 +10506,12 @@ theorem weilSixfold_m54a_base_t0_semireg_215 :
   exact ⟨hEE, hAE, by omega, by omega, by omega,
     fun v hv q ↦ semiregSectorAtPow_all_q allH02PairB weilSixfold_m54a_base_matrix hTr1_b0 v hv q⟩
 
-/-- **İZOTROPİK `J₃` KIRILIMI (`t = 1`): `%100 SU(2,2)` ALTINDA `221/225` (`ker = 4 < 8 = 2n²`)
+/-- **ISOTROPIC `J₃` BREAKTHROUGH (`t = 1`): `221/225` (`ker = 4 < 8 = 2n²`) UNDER `100% SU(2,2)`
 (`weilSixfold_m54a_int_t1_semireg_221_breakthrough`)**:
-`weilSixfold_m54a_int_matrix` (`X = V₁ + J₃`) üzerinde gerçek `hodgeOpB` yarı-düzenlilik haritası
-Faz 53A'nın `215/225` (`ker ≥ 8 = 2n²`) 14. NO-GO duvarını `%100 SU(2,2)`'yi koruyarak kırar:
-- `EE = 15/15`, `AE = 120/120`, **`AA = 86/90`** → **`TOTAL = 221/225`** (`+6` boyutluk sıçrama!),
-- **`ker = 4 < 8 = 2 · 2²`** (kesin 4-vektörlük `ℤ[i]` çekirdek tabanı + tüm `q : ℕ` kapanışı)! -/
+On `weilSixfold_m54a_int_matrix` (`X = V₁ + J₃`), the true `hodgeOpB` semiregularity map
+breaks Phase 53A's `215/225` (`ker ≥ 8 = 2n²`) 14th NO-GO wall while preserving `100% SU(2,2)`:
+- `EE = 15/15`, `AE = 120/120`, **`AA = 86/90`** → **`TOTAL = 221/225`** (`+6`-dimensional jump!),
+- **`ker = 4 < 8 = 2 · 2²`** (exact 4-vector `ℤ[i]` kernel basis + closure for all `q : ℕ`)! -/
 theorem weilSixfold_m54a_int_t1_semireg_221_breakthrough :
     let M := weilSixfold_m54a_int_matrix
     Module.finrank ℂ (LinearMap.range (semiregSectorMap eePairB M)) = 15 ∧
@@ -10613,20 +10613,20 @@ theorem weilSixfold_m54a_int_t1_semireg_221_breakthrough :
 
 end ChiralAnnihilatorDropAndSemireg221
 
--- === BÖLÜM 4: 15. Evrensel NO-GO Teoremi (r ≥ 6 480-Boyutlu Duvar) & Ana Sentez ===
+-- === SECTION 4: 15th Universal NO-GO Theorem (r ≥ 6 480-Dimensional Wall) & Master Synthesis ===
 
 section FifteenthNoGoPigeonholeWallAndMasterSynthesis
 
-/-- **15. EVRENSEL NO-GO TEOREMİ — ABELYEN 6-KATLI ÜZERİNDE `r ≥ 6` `480`-BOYUTLU GÜVERCİN YUVASI
-DUVARI (`weilSixfold_rank_ge_six_pigeonhole_semireg_wall`)**:
-Herhangi bir 6-boyutlu Abelyen çeşit `B_t` üzerinde (`h^{q, q+2} = C(6, q) · C(6, q+2)`):
-1. Yarı-düzenlilik haritasının değer kümesi `⨁_{q=1}^4 H^{q, q+2}(B_t)` kesin sabit **`480`**
-   boyutludur (`120 + 225 + 120 + 15 = 480`), ve tüm `q ≥ 5` için `C(6, q + 2) = 0`!
-2. **TÜM `r ≥ 6`** için (`SU(2,2)` koşulu bile olmadan!), `dim_ℂ V = 15 * (r^2 - 1)` ve
-   `dim_ℂ W ≤ 480` olan **HER** `ℂ`-doğrusal yarı-düzenlilik haritası `σ : V →ₗ[ℂ] W` için:
-   `15 * (r^2 - 1) - 480 ≤ dim_ℂ (ker σ)`, `0 < dim_ℂ (ker σ)` ve `¬ Function.Injective σ`!
-3. Açık değerler: `r = 6 ⇒ ker ≥ 45` (`525 > 480`), `r = 8 ⇒ ker ≥ 465` (`945 > 480`),
-   `r = 10 ⇒ ker ≥ 1005` (`1485 > 480`) — **`r ≥ 6`'da `ker = 0` kesinlikle imkânsızdır!** -/
+/-- **15TH UNIVERSAL NO-GO THEOREM — `r ≥ 6` `480`-DIMENSIONAL PIGEONHOLE WALL ON AN ABELIAN 6-FOLD
+(`weilSixfold_rank_ge_six_pigeonhole_semireg_wall`)**:
+On any 6-dimensional Abelian variety `B_t` (`h^{q, q+2} = C(6, q) · C(6, q+2)`):
+1. The codomain `⨁_{q=1}^4 H^{q, q+2}(B_t)` of the semiregularity map is strictly fixed at dimension
+   **`480`** (`120 + 225 + 120 + 15 = 480`), and `C(6, q + 2) = 0` for all `q ≥ 5`!
+2. For **ALL `r ≥ 6`** (even without the `SU(2,2)` condition!), for **EVERY** `ℂ`-linear semiregularity map
+   `σ : V →ₗ[ℂ] W` with `dim_ℂ V = 15 * (r^2 - 1)` and `dim_ℂ W ≤ 480`:
+   `15 * (r^2 - 1) - 480 ≤ dim_ℂ (ker σ)`, `0 < dim_ℂ (ker σ)`, and `¬ Function.Injective σ`!
+3. Explicit values: `r = 6 ⇒ ker ≥ 45` (`525 > 480`), `r = 8 ⇒ ker ≥ 465` (`945 > 480`),
+   `r = 10 ⇒ ker ≥ 1005` (`1485 > 480`) — **`ker = 0` at `r ≥ 6` is strictly impossible!** -/
 theorem weilSixfold_rank_ge_six_pigeonhole_semireg_wall :
     (∑ q ∈ Finset.Icc 1 4, Nat.choose 6 q * Nat.choose 6 (q + 2) = 480) ∧
     (∀ q : ℕ, 5 ≤ q → Nat.choose 6 (q + 2) = 0) ∧
@@ -10657,16 +10657,16 @@ theorem weilSixfold_rank_ge_six_pigeonhole_semireg_wall :
     omega
   exact ⟨hker_ge, hker_pos, hnot_inj⟩
 
-/-- **FAZ 54A ANA SENTEZİ: İZOTROPİK `J₃` `%100 SU(2,2)` `221/225` KIRILIMI, ÖLÇEK-1 `c₁..c₄ ∈ ℤ,
-χ = -134.144` & 15. EVRENSEL `r ≥ 6` NO-GO DUVARI
+/-- **PHASE 54A MASTER SYNTHESIS: ISOTROPIC `J₃` `100% SU(2,2)` `221/225` BREAKTHROUGH, SCALE-1 `c₁..c₄ ∈ ℤ,
+χ = -134.144` & 15TH UNIVERSAL `r ≥ 6` NO-GO WALL
 (`weilSixfold_phase54_isotropic_null_triple_master_synthesis`)**:
-Faz 54A'nın tüm dört ana sonucunu tek teoremde birleştirir:
-1. 4 izotropik sıfır-üçlü (`J₂, J₃, J₄, J₅`) ve `t`-evrensel `ch₁..ch₆` değişmezliği,
-2. `M_54A_int` (`t = 1`) üzerinde `%100 SU(2,2)`, `4/4` Weil sıfırsız (`-192, 32, -128, 256`),
-   ölçek-1 tam sayı koordinatlı `c₁..c₄ ∈ ℤ, c₅ = c₆ = 0` ve ölçek-1 **`χ = -134144 < 0`**,
-3. Kiral yok-edici düşüşü (`2 → 1`, `β_last`) ve gerçek `hodgeOpB` altında **`215/225 (ker = 10) →
-   221/225 (ker = 4 < 8 = 2n²)`** duvar kırılımı,
-4. **15. Evrensel NO-GO Duvarı**: tüm `r ≥ 6` için `dim_ℂ ker σ ≥ 15(r² - 1) - 480 > 0`
+Combines all four main results of Phase 54A into a single theorem:
+1. 4 isotropic null-triples (`J₂, J₃, J₄, J₅`) and `t`-universal `ch₁..ch₆` invariance,
+2. On `M_54A_int` (`t = 1`): `100% SU(2,2)`, `4/4` nonzero Weil pairings (`-192, 32, -128, 256`),
+   scale-1 integer coordinates `c₁..c₄ ∈ ℤ, c₅ = c₆ = 0`, and scale-1 **`χ = -134144 < 0`**,
+3. Chiral annihilator drop (`2 → 1`, `β_last`) and wall breakthrough **`215/225 (ker = 10) →
+   221/225 (ker = 4 < 8 = 2n²)`** under the true `hodgeOpB`,
+4. **15th Universal NO-GO Wall**: for all `r ≥ 6`, `dim_ℂ ker σ ≥ 15(r² - 1) - 480 > 0`
    (`r = 6 ⇒ 45`, `r = 8 ⇒ 465`, `r = 10 ⇒ 1005`)! -/
 theorem weilSixfold_phase54_isotropic_null_triple_master_synthesis :
     (isoJ3X ^ 2 + isoJ3Y ^ 2 + isoJ3Z ^ 2 = 0 ∧

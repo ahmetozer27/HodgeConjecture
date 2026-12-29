@@ -48,7 +48,7 @@ universe u
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Düzgün Morfizma Eşdüzey-1 ve Hayalet Hodge Sınıfı Yokluğu Tanımları ===
+-- === SECTION 1: Definitions of Smooth Morphism Coniveau-1 and Absence of Phantom Hodge Classes ===
 
 section SmoothMorphismDefinitions
 
@@ -125,7 +125,7 @@ theorem noClosedImmersionPhantom_implies_noSmoothMorphismPhantom :
 
 end SmoothMorphismDefinitions
 
--- === BÖLÜM 2: Düzgün Morfizma Hayalet-Eşdüzey İkiliği ===
+-- === SECTION 2: Smooth Morphism Phantom-Coniveau Duality ===
 
 section SmoothMorphismDuality
 
@@ -348,7 +348,7 @@ theorem smoothMorphismConiveauOne_iff_no_smoothMorphism_phantom :
 
 end SmoothMorphismDuality
 
--- === BÖLÜM 3: Koşulsuz `p = 0` ve Düzgün Morfizma İleri-İtmesi ile Clay İndirgemesi ===
+-- === SECTION 3: Unconditional `p = 0` and Clay Reduction via Smooth Morphism Pushforward ===
 
 section UnconditionalBaseZeroReduction
 

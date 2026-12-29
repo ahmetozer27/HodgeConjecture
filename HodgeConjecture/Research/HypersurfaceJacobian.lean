@@ -43,7 +43,7 @@ open HodgeConjecture HodgeConjecture.Cycles
 
 universe u
 
--- === BÖLÜM 1: Griffiths Kalıntı Derece Formülü (X_d ⊂ ℙ⁵, d = 3, 4, 5, 6) ===
+-- === SECTION 1: Griffiths Residue Degree Formula (X_d ⊂ ℙ⁵, d = 3, 4, 5, 6) ===
 
 /-- The **Griffiths residue degree** `(q + 1) * d - 6` in the Jacobian ring `R(F)` of a smooth
 degree-`d` hypersurface fourfold `X_d ⊂ ℙ⁵` corresponding to `P^{4 - q, q}(X_d)` (`0 ≤ q ≤ 4`). -/
@@ -95,7 +95,7 @@ theorem griffithsDegree_fourZero_nonneg_iff (d : ℕ) :
   simp only [griffithsFourfoldDegree]
   omega
 
--- === BÖLÜM 2: Sonsuz Küçük Hodge Varyasyonu (IVHS) ve Noether–Lefschetz Katılık Teoremi ===
+-- === SECTION 2: Infinitesimal Variation of Hodge Structure (IVHS) and Noether–Lefschetz Rigidity Theorem ===
 
 /-- **Fourfold IVHS Package**: encodes the Griffiths infinitesimal variation of Hodge structure
 on a smooth projective fourfold `X_d` via the `ℂ`-bilinear Jacobian multiplication pairing
@@ -160,7 +160,7 @@ theorem ivhs_rigidity_of_injective (I : FourfoldIVHSPackage.{u})
   rw [hbot, Submodule.mem_bot] at hmem
   exact hα0 hmem
 
--- === BÖLÜM 3: Somut Beşinci Derece (d = 5) IVHS Katılık Stres Testi ===
+-- === SECTION 3: Concrete Quintic (d = 5) IVHS Rigidity Stress Test ===
 
 /-- Concrete finite-dimensional quintic-degree (`d = 5`) IVHS testbed where `T_def = ℂ²`,
 `P^{2,2} = ℂ²`, `P^{1,3} = ℂ²`, and Jacobian multiplication acts faithfully by diagonal scaling

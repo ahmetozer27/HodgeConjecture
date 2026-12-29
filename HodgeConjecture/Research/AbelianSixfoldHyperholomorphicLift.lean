@@ -8,50 +8,49 @@ module
 public import HodgeConjecture.Research.AbelianFourfoldSemiregularityWall
 
 /-!
-# Faz 50A: Weil 4D/6D Kuaterniyonik–Lorentz Kaldırması, 12D `K`-Yük-0 & `r=2` `χ>0` Duvarları
+# Phase 50A: Weil 4D/6D Quaternionic–Lorentzian Lift, 12D `K`-Charge-0 & `r=2` `χ>0` Walls
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), Faz 49A'nın daralttığı `r ∈ {3, 4, 5}` 6-katlı Weil
-penceresinde hem iki yeni kesin NO-GO duvarını hem de ilk `%100` `SU(2,2)`-değişmez, negatif
-Euler karakteristikli (`χ = -1036/5 < 0`) rank-3 eğrilik kaldırmasını ilk ilkelerden kanıtlar:
+This independent research module proves from first principles—**without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`)—both two new exact NO-GO walls and the first `100%` `SU(2,2)`-invariant
+rank-3 curvature lift with negative Euler characteristic (`χ = -1036/5 < 0`) in the 6-fold Weil window `r ∈ {3, 4, 5}`
+narrowed down by Phase 49A:
 
-1. **Bölüm 1 — 12-Boyutlu `K`-Yük-0 Körlük Duvarı**:
-   - `kChargeZeroH11Subspace`: `H^{1,1}(A_t)^K ⊕ H^{1,1}(E²)` (8D + 4D = **12 boyut**, Faz 49A'nın
-     5D `su22HorH11Subspace`'ini kesin olarak kapsar!).
-   - `kChargeZero_h11_strictly_larger_than_su22Hor`: 5D yatay uzayın kesin genişlemesi.
-   - `kChargeZero_curvature_blind_to_weil`: `ℚ`-türevi `D_K` (`D_K(g_a) = i·g_a`, `D_K|_{E²} = 0`)
-     ve `intB (D_K y) = 0` komütatör kimliğiyle, girdileri 12D `K`-yük-0 uzayında olan **HER**
-     rank-`r` eğrilik `Δ` için tüm `tr(Δ^k)` izlerinin `weilFormB.1, weilFormB.2` ile `intB`
-     eşleşmesi **0** ve `E²`-büzmesinde hiçbir sıfırsız Weil sınıfına erişilemez!
+1. **Section 1 — 12-Dimensional `K`-Charge-0 Blindness Wall**:
+   - `kChargeZeroH11Subspace`: `H^{1,1}(A_t)^K ⊕ H^{1,1}(E²)` (8D + 4D = **12 dimensions**, strictly contains
+     the 5D `su22HorH11Subspace` of Phase 49A!).
+   - `kChargeZero_h11_strictly_larger_than_su22Hor`: strict enlargement of the 5D horizontal space.
+   - `kChargeZero_curvature_blind_to_weil`: via the `ℚ`-derivation `D_K` (`D_K(g_a) = i·g_a`, `D_K|_{E²} = 0`)
+     and the commutator identity `intB (D_K y) = 0`, for **EVERY** rank-`r` curvature `Δ` with entries in
+     the 12D `K`-charge-0 space, the `intB` pairing of all traces `tr(Δ^k)` with `weilFormB.1, weilFormB.2`
+     is **0** and no nonzero Weil class can be reached upon `E²`-contraction!
 
-2. **Bölüm 2 — Evrensel Rank-2 Abelyen 4-Katlı Bogomolov–Mukai Pozitiflik Duvarı**:
-   - `abelianFourfold_sl2_ch4_eq_twelfth_ch2_sq`: Her `Δ ∈ sl₂(EvenCohA)` için
-     `ch₄ = (1/12) ch₂²`.
-   - `abelianFourfold_sl2_euler_positivity_wall`: `ch₂ = a·Ω_A² + b·w_re + c·w_im` (`(a,b,c) ≠ 0`)
-     için `χ(Δ) = 4·intA(ch₄) + intA(ch₂²) = (4/3)(24a² + 8b² + 8c²) > 0` — hiçbir rank-2
-     izsiz eğrilik Abelyen 4-katlıda `χ ≤ 0` sağlayamaz!
+2. **Section 2 — Universal Rank-2 Abelian 4-Fold Bogomolov–Mukai Positivity Wall**:
+   - `abelianFourfold_sl2_ch4_eq_twelfth_ch2_sq`: `ch₄ = (1/12) ch₂²` for every `Δ ∈ sl₂(EvenCohA)`.
+   - `abelianFourfold_sl2_euler_positivity_wall`: for `ch₂ = a·Ω_A² + b·w_re + c·w_im` (`(a,b,c) ≠ 0`),
+     `χ(Δ) = 4·intA(ch₄) + intA(ch₂²) = (4/3)(24a² + 8b² + 8c²) > 0` — no rank-2 traceless
+     curvature on an Abelian 4-fold can achieve `χ ≤ 0`!
 
-3. **Bölüm 3 — Tam `SU(2,2)`-Değişmez Kuaterniyonik `su(2)` Eğrilik Ailesi (`weilReA`/`weilImA`)**:
-   - `weilFourfold_hyperholomorphic_real_weilRe_exact`: `X₁, Y₁, Z₁ ∈ H^{1,1}(A₀, ℚ)` için
-     `X₁² + Y₁² + Z₁² = -Ω_A² - 2·weilReA` (sıfır sızıntı!), `S₁² = (7/3) Ω_A⁴`, `intA(S₁²) = 56`.
-   - `weilFourfold_hyperholomorphic_real_weilIm_exact`: `X₂, Y₂, Z₂ ∈ H^{1,1}(A₀, ℚ)` için
-     `X₂² + Y₂² + Z₂² = -Ω_A² - 2·weilImA` (sıfır sızıntı!), `S₂² = (7/3) Ω_A⁴`, `intA(S₂²) = 56`.
-   - `weilFourfold_hyperholomorphic_spans_full_weilSpace`: İki aile tüm 2D Weil uzayını gerer!
+3. **Section 3 — Fully `SU(2,2)`-Invariant Quaternionic `su(2)` Curvature Family (`weilReA`/`weilImA`)**:
+   - `weilFourfold_hyperholomorphic_real_weilRe_exact`: for `X₁, Y₁, Z₁ ∈ H^{1,1}(A₀, ℚ)`,
+     `X₁² + Y₁² + Z₁² = -Ω_A² - 2·weilReA` (zero leakage!), `S₁² = (7/3) Ω_A⁴`, `intA(S₁²) = 56`.
+   - `weilFourfold_hyperholomorphic_real_weilIm_exact`: for `X₂, Y₂, Z₂ ∈ H^{1,1}(A₀, ℚ)`,
+     `X₂² + Y₂² + Z₂² = -Ω_A² - 2·weilImA` (zero leakage!), `S₂² = (7/3) Ω_A⁴`, `intA(S₂²) = 56`.
+   - `weilFourfold_hyperholomorphic_spans_full_weilSpace`: the two families span the entire 2D Weil space!
 
-4. **Bölüm 4 — Lorentz `(1, 3)` İmzalı Rank-3 6-Katlı Kaldırması `Ω₃` & Negatif `χ = -1036/5`**:
-   - `e2_lorentzian_orthogonal_triple`: `H^{1,1}(E²)` üzerinde `e₁² = e₂² = e₃² = -2·vol_E`,
+4. **Section 4 — Rank-3 6-Fold Lift `Ω₃` with Lorentzian `(1, 3)` Signature & Negative `χ = -1036/5`**:
+   - `e2_lorentzian_orthogonal_triple`: on `H^{1,1}(E²)`, `e₁² = e₂² = e₃² = -2·vol_E`,
      `e_j·e_k = 0`, `ω_E² = 2·vol_E`, `ω_E·e_j = 0`.
    - `weilSixfold_rank3_lorentzian_lift_exact_traces` &
      `weilSixfold_rank3_lorentzian_lift_su22_invariant_and_neg_euler`:
-     Rank-3 Hermitian izsiz `Ω₃` (`r ∈ {3,4,5}` penceresinde!) için `tr(Ω₃¹..Ω₃⁶)` tamamen gerçel,
-     `%100` `SU(2,2)`-değişmez (`su22FullHorizontalAlgebra 1`), `ch₂, ch₃, ch₄` sıfırsız Weil
-     izdüşümlü ve **`χ(Ω₃) = -1036/5 < 0`** (`5•Ω₃` ölçeğinde tam sayı `-3237500 < 0`)!
+     For the rank-3 Hermitian traceless `Ω₃` (in the `r ∈ {3,4,5}` window!), `tr(Ω₃¹..Ω₃⁶)` are completely real,
+     `100%` `SU(2,2)`-invariant (`su22FullHorizontalAlgebra 1`), `ch₂, ch₃, ch₄` have nonzero Weil
+     projections, and **`χ(Ω₃) = -1036/5 < 0`** (integer `-3237500 < 0` at scale `5•Ω₃`)!
 
-5. **Bölüm 5 — Ayrık-Eğrilik `EE`-Doyum Yarı-Düzenlilik Duvarı & Sentez**:
+5. **Section 5 — Split-Curvature `EE`-Saturation Semiregularity Wall & Synthesis**:
    - `splitCurvature_ee_sector_kills_E_part` & `splitCurvature_blockDiag_forces_semireg_kernel`:
-     Karışık `(A_t, E²)` terimi olmayan ve `2+1` bloklu `Ω_A` taşıyan her `Ω₃` için `EE`-sektöründe
-     `dim ker σ ≥ 4` çekirdeği zorunludur.
-   - `abelianSixfold_hyperholomorphic_master_synthesis`: Faz 50A ana sentezi.
+     For any `Ω₃` with no mixed `(A_t, E²)` terms and carrying a `2+1` block `Ω_A`, a kernel
+     `dim ker σ ≥ 4` in the `EE`-sector is forced.
+   - `abelianSixfold_hyperholomorphic_master_synthesis`: Phase 50A master synthesis.
 -/
 
 @[expose] public section
@@ -63,17 +62,17 @@ namespace HodgeConjecture.Research
 open HodgeConjecture.DefectAlgebra
 open scoped BigOperators Matrix
 
--- === BÖLÜM 1: 12-Boyutlu K-Yük-0 Körlük Duvarı (D_K Türevi & Komütatör İzi) ===
+-- === SECTION 1: 12-Dimensional K-Charge-0 Blindness Wall (D_K Derivation & Commutator Trace) ===
 
 section KChargeZeroBlindnessWall
 
-/-- `A_t` üzerindeki temel sınıf integrali `∫_{A_t} : H•(A_t, ℚ) →ₗ[ℚ] ℚ`. -/
+/-- Fundamental class integral `∫_{A_t} : H•(A_t, ℚ) →ₗ[ℚ] ℚ` on `A_t`. -/
 def intA : CohA →ₗ[ℚ] ℚ where
   toFun α := extCoord 8 α Finset.univ
   map_add' x y := by simp
   map_smul' c x := by simp
 
-/-- `A_t` üzerindeki 4 temel `(1,1)`-çifti: `wA50 k = e_{2k} ∧ e_{2k+1}`. -/
+/-- The 4 basic `(1,1)`-pairs on `A_t`: `wA50 k = e_{2k} ∧ e_{2k+1}`. -/
 def wA50 (k : Fin 4) : CohA := eA ⟨2 * k.val, by omega⟩ * eA ⟨2 * k.val + 1, by omega⟩
 
 private lemma wA50_sq_zero (k : Fin 4) : wA50 k * wA50 k = 0 := by
@@ -177,7 +176,7 @@ private lemma intA_kahlerA1_pow_four : intA ((kahlerA 1) ^ 4) = 24 := by
     rw [kahlerA_eq_wA50 1, inv_one, one_smul]; exact hv
   rw [hK4, map_smul, intA_volA, smul_eq_mul, mul_one]
 
-/-- `A_t` özel lifindeki 4 `K`-yük-0 çapraz `(1,1)`-formu: `Re/Im(g₀∧ḡ₁)` ve `Re/Im(g₃∧ḡ₄)`. -/
+/-- The 4 `K`-charge-0 cross `(1,1)`-forms on the special fiber `A_t`: `Re/Im(g₀∧ḡ₁)` and `Re/Im(g₃∧ḡ₄)`. -/
 def kChargeZeroA_eRe : CohA := (cmulA (eA 0, eA 1) (eA 2, -eA 3)).1
 def kChargeZeroA_eIm : CohA := (cmulA (eA 0, eA 1) (eA 2, -eA 3)).2
 def kChargeZeroA_fRe : CohA := (cmulA (eA 4, -eA 5) (eA 6, eA 7)).1
@@ -198,10 +197,10 @@ lemma pullA_kChargeZero_mem_even :
   · dsimp only [kChargeZeroA_fIm, cmulA]; simp only [neg_mul, map_add, map_neg]
     exact add_mem (pullA_eA_mul_mem_even 4 7) (neg_mem (pullA_eA_mul_mem_even 5 6))
 
-/-- **`B_t = A_t × E²` ÜZERİNDEKİ 12-BOYUTLU `K`-YÜK-0 `(1,1)`-ALTUZAYI
+/-- **THE 12-DIMENSIONAL `K`-CHARGE-0 `(1,1)`-SUBSPACE ON `B_t = A_t × E²`
 (`kChargeZeroH11Subspace`)**:
-`H^{1,1}(A_t)^K ⊕ H^{1,1}(E²)` (8D `A_t`-üreteçleri + 4D `E²`-üreteçleri = 12 üreteç),
-Faz 49A'nın 5-boyutlu `su22HorH11Subspace`'ini kesin olarak kapsar. -/
+`H^{1,1}(A_t)^K ⊕ H^{1,1}(E²)` (8D `A_t`-generators + 4D `E²`-generators = 12 generators),
+strictly containing the 5-dimensional `su22HorH11Subspace` of Phase 49A. -/
 def kChargeZeroH11Subspace : Submodule ℚ EvenCohB :=
   Submodule.span ℚ
     { (⟨pullA (wA50 0), pullA_eA_mul_mem_even 0 1⟩ : EvenCohB),
@@ -217,13 +216,13 @@ def kChargeZeroH11Subspace : Submodule ℚ EvenCohB :=
       ⟨pullE reG25E, pullE_reG25E_mem_even⟩,
       ⟨pullE imG25E, pullE_imG25E_mem_even⟩ }
 
-/-- 12-boyutlu `K`-yük-0 altuzayının `EvenCohB` içinde ürettiği altcebir. -/
+/-- Subalgebra generated in `EvenCohB` by the 12-dimensional `K`-charge-0 subspace. -/
 def kChargeZeroH11Algebra : Subalgebra ℚ EvenCohB :=
   Algebra.adjoin ℚ (kChargeZeroH11Subspace : Set EvenCohB)
 
-/-- **`K`-YÜK-0 `U(1)_K` TÜREVİ (`kChargeDerivLinB` & `kChargeDerivB`)**:
-`g₀, g₁, g₃, g₄` üzerinde `+i` ile çarpma (`e₀ ↦ -e₁, e₁ ↦ e₀`, `e₂ ↦ -e₃, e₃ ↦ e₂`,
-`e₄ ↦ e₅, e₅ ↦ -e₄`, `e₆ ↦ e₇, e₇ ↦ -e₆`) ve `E²` (`8..11`) üzerinde `0` olan doğrusal harita. -/
+/-- **`K`-CHARGE-0 `U(1)_K` DERIVATION (`kChargeDerivLinB` & `kChargeDerivB`)**:
+Linear map acting as multiplication by `+i` on `g₀, g₁, g₃, g₄` (`e₀ ↦ -e₁, e₁ ↦ e₀`, `e₂ ↦ -e₃, e₃ ↦ e₂`,
+`e₄ ↦ e₅, e₅ ↦ -e₄`, `e₆ ↦ e₇, e₇ ↦ -e₆`) and as `0` on `E²` (`8..11`). -/
 def kChargeDerivLinB : (Fin 12 → ℚ) →ₗ[ℚ] (Fin 12 → ℚ) where
   toFun v := ![v 1, -v 0, v 3, -v 2, -v 5, v 4, -v 7, v 6, 0, 0, 0, 0]
   map_add' x y := by funext i; fin_cases i <;> simp <;> ring
@@ -248,7 +247,7 @@ lemma kChargeDerivLiftMapB_sq (v : Fin 12 → ℚ) :
 def kChargeDerivAlgB : CohB →ₐ[ℚ] TrivSqZeroExt CohB CohB :=
   ExteriorAlgebra.lift ℚ ⟨kChargeDerivLiftMapB, kChargeDerivLiftMapB_sq⟩
 
-/-- `CohB` üzerinde `U(1)_K` sonsuz-küçük türevi `D_K : CohB →ₗ[ℚ] CohB`
+/-- Infinitesimal `U(1)_K` derivation `D_K : CohB →ₗ[ℚ] CohB` on `CohB`
 (`D_K(x * y) = D_K x * y + x * D_K y`). -/
 def kChargeDerivB : CohB →ₗ[ℚ] CohB where
   toFun x := TrivSqZeroExt.snd (kChargeDerivAlgB x)
@@ -311,8 +310,8 @@ private lemma kChargeDerivB_pullE (β : CohE) : kChargeDerivB (pullE β) = 0 := 
     change v r • kChargeDerivB (pullE (eE r)) = 0
     rw [pullE_eE, kChargeDerivB_eB_explicit.2.2.2.2.2.2.2.2 r, smul_zero]
 
-/-- Komşuluk `(a, b)` (`b = a + 1`) üzerinde `extMulOp` komütatörü `[T_{a,b}, M_a] = M_b`,
-`[T_{a,b}, M_b] = -M_a` üreten koordinat operatörü. -/
+/-- Coordinate operator on an adjacent pair `(a, b)` (`b = a + 1`) generating the `extMulOp` commutator `[T_{a,b}, M_a] = M_b`,
+`[T_{a,b}, M_b] = -M_a`. -/
 private def adjSwapOp (a b : Fin 12) : Module.End ℚ (Finset (Fin 12) → ℚ) where
   toFun F s :=
     if a ∈ s ∧ b ∉ s then -F (insert b (s.erase a))
@@ -555,9 +554,9 @@ private lemma adjSwapOp_comm_ab {a b : Fin 12} (hab : b.val = a.val + 1) :
       simp [ha, hb, ha', hb', hb1]
     · simp [ha, hb]
 
-/-- **`intB (kChargeDerivB y) = 0` EVRENSEL İNTEGRAL YOKOLUŞU**:
-`T_K = -T_{0,1} - T_{2,3} + T_{4,5} + T_{6,7}` operatörünün `extRep 12 y` ile komütatörü tam olarak
-`extRep 12 (kChargeDerivB y)`'ye eşittir ve hem vakumda hem de `Finset.univ`'de sıfırlanır! -/
+/-- **UNIVERSAL INTEGRAL VANISHING `intB (kChargeDerivB y) = 0`**:
+The commutator of `T_K = -T_{0,1} - T_{2,3} + T_{4,5} + T_{6,7}` with `extRep 12 y` equals
+`extRep 12 (kChargeDerivB y)` identically, and vanishes both on the vacuum and on `Finset.univ`! -/
 private lemma intB_kChargeDerivB_eq_zero (y : CohB) : intB (kChargeDerivB y) = 0 := by
   let TK : Module.End ℚ (Finset (Fin 12) → ℚ) :=
     -adjSwapOp 0 1 - adjSwapOp 2 3 + adjSwapOp 4 5 + adjSwapOp 6 7
@@ -816,10 +815,10 @@ private lemma kChargeDerivB_eq_zero_of_mem_kChargeZeroAlg {x : EvenCohB}
   · change kChargeDerivB (u.val * v.val) = 0
     rw [kChargeDerivB_mul, hu, hv, zero_mul, mul_zero, add_zero]
 
-/-- **12-BOYUTLU `K`-YÜK-0 ALTUZAYI FAZ 49A'NIN 5D YATAY UZAYINI KESİN KAPSAR
+/-- **THE 12-DIMENSIONAL `K`-CHARGE-0 SUBSPACE STRICTLY CONTAINS THE 5D HORIZONTAL SPACE OF PHASE 49A
 (`kChargeZero_h11_strictly_larger_than_su22Hor`)**:
-Her `δ ∈ ℚ` için `su22HorH11Subspace δ < kChargeZeroH11Subspace`! Özelde `pullA (wA50 0)`
-12-boyutlu `K`-yük-0 uzayındadır ama 5D `su22HorH11Subspace δ` içinde değildir! -/
+For every `δ ∈ ℚ`, `su22HorH11Subspace δ < kChargeZeroH11Subspace`! In particular, `pullA (wA50 0)`
+lies in the 12-dimensional `K`-charge-0 space but not in the 5D `su22HorH11Subspace δ`! -/
 theorem kChargeZero_h11_strictly_larger_than_su22Hor (δ : ℚ) :
     su22HorH11Subspace δ ≤ kChargeZeroH11Subspace ∧
     (⟨pullA (wA50 0), pullA_eA_mul_mem_even 0 1⟩ : EvenCohB) ∈ kChargeZeroH11Subspace ∧
@@ -960,16 +959,16 @@ theorem kChargeZero_h11_strictly_larger_than_su22Hor (δ : ℚ) :
     rw [h1, h0] at hEq; norm_num at hEq
   exact ⟨hle, hw0, hnot, lt_of_le_of_ne hle fun h ↦ hnot (h ▸ hw0)⟩
 
-/-- **12-BOYUTLU `K`-YÜK-0 EĞRİLİK KÖRLÜĞÜ DUVARI (`kChargeZero_curvature_blind_to_weil`)**:
-Girdileri 12-boyutlu `K`-yük-0 altuzayı `kChargeZeroH11Subspace = H^{1,1}(A_t)^K ⊕ H^{1,1}(E²)`
-içinde olan **HERHANGİ** rank `r` eğrilik matrisi `Δ : Matrix (Fin r) (Fin r) EvenCohB` ve
-**HER `k : ℕ`** için:
-1. `tr(Δ^k) ∈ kChargeZeroH11Algebra` ve `kChargeDerivB (tr(Δ^k)) = 0`,
-2. `intB (tr(Δ^k) * weilFormB.1) = 0` ve `intB (tr(Δ^k) * weilFormB.2) = 0`!
-3. Özelde `intB (tr(Δ^k) * (pullA weilReA * pullE ν)) = 0` ve
-   `intB (tr(Δ^k) * (pullA weilImA * pullE ν)) = 0` — her `ν ∈ CohE` için!
-Dolayısıyla Weil sınıfına erişmek için eğrilik matrisi `Δ`, 12D `K`-yük-0 duvarını **ZORUNLU**
-delip `W ⊗ W` / `W* ⊗ W*` (yük `±2`) bileşenlerini kullanmalıdır! -/
+/-- **12-DIMENSIONAL `K`-CHARGE-0 CURVATURE BLINDNESS WALL (`kChargeZero_curvature_blind_to_weil`)**:
+For **ANY** rank-`r` curvature matrix `Δ : Matrix (Fin r) (Fin r) EvenCohB` whose entries lie in
+the 12-dimensional `K`-charge-0 subspace `kChargeZeroH11Subspace = H^{1,1}(A_t)^K ⊕ H^{1,1}(E²)`,
+and **EVERY `k : ℕ`**:
+1. `tr(Δ^k) ∈ kChargeZeroH11Algebra` and `kChargeDerivB (tr(Δ^k)) = 0`,
+2. `intB (tr(Δ^k) * weilFormB.1) = 0` and `intB (tr(Δ^k) * weilFormB.2) = 0`!
+3. In particular, `intB (tr(Δ^k) * (pullA weilReA * pullE ν)) = 0` and
+   `intB (tr(Δ^k) * (pullA weilImA * pullE ν)) = 0` — for every `ν ∈ CohE`!
+Hence, to reach the Weil class, the curvature matrix `Δ` **MUST** pierce the 12D `K`-charge-0 wall
+and use `W ⊗ W` / `W* ⊗ W*` (charge `±2`) components! -/
 theorem kChargeZero_curvature_blind_to_weil {r : ℕ}
     (Δ : Matrix (Fin r) (Fin r) EvenCohB) (hΔ : ∀ i j, Δ i j ∈ kChargeZeroH11Subspace) (k : ℕ) :
     Matrix.trace (Δ ^ k) ∈ kChargeZeroH11Algebra ∧
@@ -1061,15 +1060,15 @@ theorem kChargeZero_curvature_blind_to_weil {r : ℕ}
 
 end KChargeZeroBlindnessWall
 
--- === BÖLÜM 2: Evrensel Rank-2 Abelyen 4-Katlı Bogomolov–Mukai Pozitiflik Duvarı ===
+-- === SECTION 2: Universal Rank-2 Abelian 4-Fold Bogomolov–Mukai Positivity Wall ===
 
 section AbelianFourfoldRank2EulerWall
 
-/-- **EVRENSEL `sl₂` ABELYEN 4-KATLI `ch₄ = (1/12) ch₂²` YASASI
+/-- **UNIVERSAL `sl₂` ABELIAN 4-FOLD `ch₄ = (1/12) ch₂²` LAW
 (`abelianFourfold_sl2_ch4_eq_twelfth_ch2_sq`)**:
-Değişmeli çift-derece kohomoloji halkası `evenSubalgebra 8` üzerindeki **HER** izsiz rank-2
-eğrilik matrisi `Δ ∈ sl₂(evenSubalgebra 8)` (`tr Δ = 0`) için
-`tr(Δ⁴) = (1/2) (tr(Δ²))²` ve dolayısıyla `ch₄ := (1/24) tr(Δ⁴) = (1/12) ch₂²`! -/
+For **EVERY** traceless rank-2 curvature matrix `Δ ∈ sl₂(evenSubalgebra 8)` (`tr Δ = 0`) over
+the commutative even-degree cohomology ring `evenSubalgebra 8`,
+`tr(Δ⁴) = (1/2) (tr(Δ²))²` and therefore `ch₄ := (1/24) tr(Δ⁴) = (1/12) ch₂²`! -/
 theorem abelianFourfold_sl2_ch4_eq_twelfth_ch2_sq
     (Δ : Matrix (Fin 2) (Fin 2) (evenSubalgebra 8)) (hΔ : Matrix.trace Δ = 0) :
     let ch2 : evenSubalgebra 8 := (1 / 2 : ℚ) • Matrix.trace (Δ ^ 2)
@@ -1096,14 +1095,14 @@ theorem abelianFourfold_sl2_ch4_eq_twelfth_ch2_sq
     rw [htr4]; dsimp only [ch2]; rw [smul_pow, smul_smul]; norm_num
   exact ⟨htr4', hch4⟩
 
-/-- **ABELYEN 4-KATLI RANK-2 BOGOMOLOV–MUKAİ POZİTİFLİK DUVARI
+/-- **ABELIAN 4-FOLD RANK-2 BOGOMOLOV–MUKAI POSITIVITY WALL
 (`abelianFourfold_sl2_euler_positivity_wall`)**:
-Abelyen 4-katlı `A_t` üzerinde `ch₂(Δ) = a · (kahlerA 1)² + b · weilReA + c · weilImA`
-(`SU(2,2)`-değişmez!) olan **HER** rank-2 izsiz eğrilik `Δ ∈ sl₂(evenSubalgebra 8)` için:
-1. HRR öz-Euler karakteristiği tam olarak
+For **EVERY** rank-2 traceless curvature `Δ ∈ sl₂(evenSubalgebra 8)` on the Abelian 4-fold `A_t`
+with `ch₂(Δ) = a · (kahlerA 1)² + b · weilReA + c · weilImA` (`SU(2,2)`-invariant!):
+1. The HRR self-Euler characteristic is exactly
    `χ(Δ) := 4 · intA(ch₄) + intA(ch₂²) = (4 / 3) · (24 a² + 8 b² + 8 c²)`,
-2. `(a, b, c) ≠ (0, 0, 0)` ise **`0 < χ(Δ)`** — yani Abelyen 4-katlı üzerinde hiçbir sıfırsız
-   rank-2 izsiz `SU(2,2)`-değişmez eğrilik `χ ≤ 0` sağlayamaz! -/
+2. If `(a, b, c) ≠ (0, 0, 0)`, then **`0 < χ(Δ)`** — i.e., no nonzero rank-2 traceless
+   `SU(2,2)`-invariant curvature on an Abelian 4-fold can achieve `χ ≤ 0`! -/
 theorem abelianFourfold_sl2_euler_positivity_wall
     (Δ : Matrix (Fin 2) (Fin 2) (evenSubalgebra 8)) (hΔ : Matrix.trace Δ = 0)
     (a b c : ℚ)
@@ -1180,11 +1179,11 @@ theorem abelianFourfold_sl2_euler_positivity_wall
 
 end AbelianFourfoldRank2EulerWall
 
--- === BÖLÜM 3: Tam SU(2,2)-Değişmez Kuaterniyonik su(2) Eğrilik Ailesi (weilReA & weilImA) ===
+-- === SECTION 3: Fully SU(2,2)-Invariant Quaternionic su(2) Curvature Family (weilReA & weilImA) ===
 
 section QuaternionicHyperholomorphicFamily
 
-/-- Özel lif `A₀` üzerinde kuaterniyonik `(1,1)`-üçlüleri (`weilReA` ve `weilImA` ailesi). -/
+/-- Quaternionic `(1,1)`-triples on the special fiber `A₀` (`weilReA` and `weilImA` family). -/
 def quatX1A : CohA := (cmulA (eA 0, eA 1) (eA 4, -eA 5)).1 + (cmulA (eA 2, eA 3) (eA 6, -eA 7)).1
 def quatY1A : CohA := (cmulA (eA 0, eA 1) (eA 6, -eA 7)).1 - (cmulA (eA 2, eA 3) (eA 4, -eA 5)).1
 def quatZ1A : CohA := kChargeZeroA_eRe + kChargeZeroA_fRe
@@ -1263,11 +1262,11 @@ private lemma eA_pair_sq_neg' (i j k l : Fin 8) :
   have heq : eA i * eA l - eA j * eA k = -(eA j * eA k - eA i * eA l) := by abel
   rw [heq, neg_sq]; exact eA_pair_sq_neg i j k l
 
-/-- **TAM `SU(2,2)`-DEĞİŞMEZ KUATERNİYONİK `weilReA` ÖZDEŞLİĞİ
+/-- **EXACT `SU(2,2)`-INVARIANT QUATERNIONIC `weilReA` IDENTITY
 (`weilFourfold_hyperholomorphic_real_weilRe_exact`)**:
-Özel lif `(1,1)`-üçlüsü `(X₁, Y₁, Z₁) = (quatX1A, quatY1A, quatZ1A)` için:
-1. **`X₁² + Y₁² + Z₁² = -((kahlerA 1)²) - 2 • weilReA`** (`%100` `SU(2,2)`-değişmez!),
-2. **`(X₁² + Y₁² + Z₁²)² = (7 / 3) • (kahlerA 1)⁴`** ve **`intA ((X₁² + Y₁² + Z₁²)²) = 56`**! -/
+For the special fiber `(1,1)`-triple `(X₁, Y₁, Z₁) = (quatX1A, quatY1A, quatZ1A)`:
+1. **`X₁² + Y₁² + Z₁² = -((kahlerA 1)²) - 2 • weilReA`** (`100%` `SU(2,2)`-invariant!),
+2. **`(X₁² + Y₁² + Z₁²)² = (7 / 3) • (kahlerA 1)⁴`** and **`intA ((X₁² + Y₁² + Z₁²)²) = 56`**! -/
 theorem weilFourfold_hyperholomorphic_real_weilRe_exact :
     let S₁ : CohA := quatX1A ^ 2 + quatY1A ^ 2 + quatZ1A ^ 2
     S₁ = -((kahlerA 1) ^ 2) - (2 : ℚ) • weilReA ∧
@@ -1348,11 +1347,11 @@ theorem weilFourfold_hyperholomorphic_real_weilRe_exact :
     rw [hS1_sq, map_smul, intA_kahlerA1_pow_four, smul_eq_mul]; norm_num
   exact ⟨hS1, hS1_sq, hint⟩
 
-/-- **TAM `SU(2,2)`-DEĞİŞMEZ KUATERNİYONİK `weilImA` ÖZDEŞLİĞİ
+/-- **EXACT `SU(2,2)`-INVARIANT QUATERNIONIC `weilImA` IDENTITY
 (`weilFourfold_hyperholomorphic_real_weilIm_exact`)**:
-İkinci özel lif `(1,1)`-üçlüsü `(X₂, Y₂, Z₂) = (quatX2A, quatY2A, quatZ2A)` için:
-1. **`X₂² + Y₂² + Z₂² = -((kahlerA 1)²) - 2 • weilImA`** (`%100` `SU(2,2)`-değişmez!),
-2. **`(X₂² + Y₂² + Z₂²)² = (7 / 3) • (kahlerA 1)⁴`** ve **`intA ((X₂² + Y₂² + Z₂²)²) = 56`**! -/
+For the second special fiber `(1,1)`-triple `(X₂, Y₂, Z₂) = (quatX2A, quatY2A, quatZ2A)`:
+1. **`X₂² + Y₂² + Z₂² = -((kahlerA 1)²) - 2 • weilImA`** (`100%` `SU(2,2)`-invariant!),
+2. **`(X₂² + Y₂² + Z₂²)² = (7 / 3) • (kahlerA 1)⁴`** and **`intA ((X₂² + Y₂² + Z₂²)²) = 56`**! -/
 theorem weilFourfold_hyperholomorphic_real_weilIm_exact :
     let S₂ : CohA := quatX2A ^ 2 + quatY2A ^ 2 + quatZ2A ^ 2
     S₂ = -((kahlerA 1) ^ 2) - (2 : ℚ) • weilImA ∧
@@ -1474,10 +1473,10 @@ theorem weilFourfold_hyperholomorphic_real_weilIm_exact :
     rw [hS2_sq, map_smul, intA_kahlerA1_pow_four, smul_eq_mul]; norm_num
   exact ⟨hS2, hS2_sq, hint⟩
 
-/-- **KUATERNİYONİK İKİ AİLE TÜM 2-BOYUTLU WEİL UZAYINI (`weilSpaceA`) GERER
+/-- **THE TWO QUATERNIONIC FAMILIES SPAN THE FULL 2-DIMENSIONAL WEIL SPACE (`weilSpaceA`)
 (`weilFourfold_hyperholomorphic_spans_full_weilSpace`)**:
-`(kahlerA 1)²` ile birlikte `S₁ = X₁² + Y₁² + Z₁²` ve `S₂ = X₂² + Y₂² + Z₂²` toplamları
-tam 2-boyutlu Weil uzayı `weilSpaceA = Span{weilReA, weilImA}`'yı üretir! -/
+Together with `(kahlerA 1)²`, the sums `S₁ = X₁² + Y₁² + Z₁²` and `S₂ = X₂² + Y₂² + Z₂²`
+generate the full 2-dimensional Weil space `weilSpaceA = Span{weilReA, weilImA}`! -/
 theorem weilFourfold_hyperholomorphic_spans_full_weilSpace :
     weilSpaceA ≤ Submodule.span ℚ
       {(kahlerA 1) ^ 2,
@@ -1508,20 +1507,20 @@ theorem weilFourfold_hyperholomorphic_spans_full_weilSpace :
 
 end QuaternionicHyperholomorphicFamily
 
--- === BÖLÜM 4: Lorentz (1, 3) İmzalı Rank-3 6-Katlı Kaldırması Ω₃ & Negatif χ = -1036/5 ===
+-- === SECTION 4: Rank-3 6-Fold Lift Ω₃ with Lorentzian (1, 3) Signature & Negative χ = -1036/5 ===
 
 section LorentzianRank3SixfoldLift
 
-/-- `E²` hacim formu `volE = e₀∧e₁∧e₂∧e₃`, Kähler formu `ω_E` ve Lorentz dik üçlüsü `e₁, e₂, e₃`. -/
+/-- `E²` volume form `volE = e₀∧e₁∧e₂∧e₃`, Kähler form `ω_E`, and Lorentzian orthogonal triple `e₁, e₂, e₃`. -/
 def volE : CohE := eE 0 * eE 1 * eE 2 * eE 3
 def omE : CohE := eE 0 * eE 1 + eE 2 * eE 3
 def lorE1 : CohE := eE 0 * eE 1 - eE 2 * eE 3
 def lorE2 : CohE := reG25E
 def lorE3 : CohE := imG25E
 
-/-- **`E²` LORENTZ `(1, 3)` DİK TABAN ÖZDEŞLİKLERİ (`e2_lorentzian_orthogonal_triple`)**:
-`H^{1,1}(E²)` üzerinde `{omE, lorE1, lorE2, lorE3}` karşılıklı dik Lorentz `(+, -, -, -)`
-tabanıdır: `omE² = 2·volE`, `lorE_k² = -2·volE`, çapraz çarpımlar `0` ve `intE2 volE = 1`! -/
+/-- **`E²` LORENTZIAN `(1, 3)` ORTHOGONAL BASIS IDENTITIES (`e2_lorentzian_orthogonal_triple`)**:
+On `H^{1,1}(E²)`, `{omE, lorE1, lorE2, lorE3}` is a mutually orthogonal Lorentzian `(+, -, -, -)`
+basis: `omE² = 2·volE`, `lorE_k² = -2·volE`, cross products `0`, and `intE2 volE = 1`! -/
 theorem e2_lorentzian_orthogonal_triple :
     omE ^ 2 = (2 : ℚ) • volE ∧
     lorE1 ^ 2 = (-2 : ℚ) • volE ∧
@@ -1637,35 +1636,35 @@ theorem e2_lorentzian_orthogonal_triple :
     have h4 : (eE 1 * eE 3) * (eE 0 * eE 3) = 0 := hrep2 1 3 0
     rw [add_mul, mul_sub, mul_sub, h1, h2, h3, h4]; abel
 
-/-- Karmaşıklaştırılmış `3 × 3` matris çarpımı (`M₁, M₂ : Matrix (Fin 3) (Fin 3) (R × R)`). -/
+/-- Complexified `3 × 3` matrix multiplication (`M₁, M₂ : Matrix (Fin 3) (Fin 3) (R × R)`). -/
 def cMat3Mul {R : Type*} [CommRing R] (M N : Matrix (Fin 3) (Fin 3) (R × R)) :
     Matrix (Fin 3) (Fin 3) (R × R) :=
   fun i j ↦
     (∑ k : Fin 3, ((M i k).1 * (N k j).1 - (M i k).2 * (N k j).2),
      ∑ k : Fin 3, ((M i k).1 * (N k j).2 + (M i k).2 * (N k j).1))
 
-/-- Karmaşıklaştırılmış `3 × 3` matrisin `n`. kuvveti (`cMat3Pow M n`). -/
+/-- `n`-th power of a complexified `3 × 3` matrix (`cMat3Pow M n`). -/
 def cMat3Pow {R : Type*} [CommRing R] (M : Matrix (Fin 3) (Fin 3) (R × R)) :
     ℕ → Matrix (Fin 3) (Fin 3) (R × R)
   | 0 => fun i j ↦ if i = j then (1, 0) else (0, 0)
   | n + 1 => cMat3Mul (cMat3Pow M n) M
 
-/-- Karmaşıklaştırılmış `3 × 3` matris izi (`(Re tr, Im tr)`). -/
+/-- Trace of a complexified `3 × 3` matrix (`(Re tr, Im tr)`). -/
 def cMat3Trace {R : Type*} [CommRing R] (M : Matrix (Fin 3) (Fin 3) (R × R)) : R × R :=
   (∑ i : Fin 3, (M i i).1, ∑ i : Fin 3, (M i i).2)
 
-/-- Soyut değişmeli halka `R` üzerinde rank-3 kuaterniyonik–Lorentz Hermitian matrisi. -/
+/-- Rank-3 quaternionic–Lorentzian Hermitian matrix over an abstract commutative ring `R`. -/
 def rank3LorentzMatrix {R : Type*} [CommRing R] (x y z e1 e2 e3 : R) :
     Matrix (Fin 3) (Fin 3) (R × R) :=
   !![(z + e1, 0),  (x, -y),       (e2, 0);
      (x, y),       (-z + e1, 0),  (e3, 0);
      (e2, 0),      (e3, 0),       (-2 * e1, 0)]
 
-/-- **POLİMORFİK RANK-3 LORENTZ İZ KUVVETLERİ TEOREMİ (`rank3LorentzMatrix_exact_traces`)**:
-Herhangi bir değişmeli `ℚ`-cebiri `R` üzerinde Lorentz ilişkilerini (`e₁² = e₂² = e₃² = -2v`,
-`e_j e_k = 0`, `e_j v = 0`, `v² = 0`) ve `x² + y² + z² = s` sağlayan her `(x, y, z, e₁, e₂, e₃)`
-için `M = rank3LorentzMatrix x y z e₁ e₂ e₃` matrisinin **TÜM 6 İZ KUVVETİ** gerçeldir (`Im = 0`)
-ve tam kapalı formüllere sahiptir:
+/-- **POLYMORPHIC RANK-3 LORENTZIAN POWER-TRACE THEOREM (`rank3LorentzMatrix_exact_traces`)**:
+Over any commutative `ℚ`-algebra `R`, for any `(x, y, z, e₁, e₂, e₃)` satisfying the Lorentzian
+relations (`e₁² = e₂² = e₃² = -2v`, `e_j e_k = 0`, `e_j v = 0`, `v² = 0`) and `x² + y² + z² = s`,
+**ALL 6 POWER TRACES** of `M = rank3LorentzMatrix x y z e₁ e₂ e₃` are real (`Im = 0`)
+and satisfy the exact closed-form formulas:
 `tr(M¹) = 0`, `tr(M²) = 2s - 20v`, `tr(M³) = 6 s e₁`, `tr(M⁴) = 2 s² - 40 s v`,
 `tr(M⁵) = 10 s² e₁`, `tr(M⁶) = 2 s³ - 84 s² v`! -/
 private lemma rank3LorentzMatrix_exact_traces {R : Type*} [CommRing R]
@@ -1687,7 +1686,7 @@ private lemma rank3LorentzMatrix_exact_traces {R : Type*} [CommRing R]
   have hM1 : cMat3Pow M 1 = M := by
     ext i j <;> fin_cases i <;> fin_cases j <;>
       simp [cMat3Pow, cMat3Mul, M, rank3LorentzMatrix, Fin.sum_univ_three]
-  -- Kesin sadeleştirilmiş `M²` matrisi:
+  -- Exact simplified matrix `M²`:
   let M2 : Matrix (Fin 3) (Fin 3) (R × R) :=
     !![(s - 4 * v + 2 * z * e1, 0),   (2 * x * e1, -2 * y * e1),   (z * e2 + x * e3, -y * e3);
        (2 * x * e1, 2 * y * e1),      (s - 4 * v - 2 * z * e1, 0), (x * e2 - z * e3, y * e2);
@@ -1720,7 +1719,7 @@ private lemma rank3LorentzMatrix_exact_traces {R : Type*} [CommRing R]
     · ring
     · linear_combination 4 * he1 + he2 + he3
     · ring
-  -- Kesin sadeleştirilmiş `M³` matrisi:
+  -- Exact simplified matrix `M³`:
   let M3 : Matrix (Fin 3) (Fin 3) (R × R) :=
     !![(z * (s - 10 * v) + 3 * s * e1, 0),  (x * (s - 10 * v), -y * (s - 10 * v)), (s * e2, 0);
        (x * (s - 10 * v), y * (s - 10 * v)), (-z * (s - 10 * v) + 3 * s * e1, 0),  (s * e3, 0);
@@ -1753,7 +1752,7 @@ private lemma rank3LorentzMatrix_exact_traces {R : Type*} [CommRing R]
     · linear_combination -y * h12
     · linear_combination z * he2 - z * he3 + 2 * x * h23 + 24 * hv1
     · ring
-  -- Kesin sadeleştirilmiş `M⁴` matrisi:
+  -- Exact simplified matrix `M⁴`:
   let M4 : Matrix (Fin 3) (Fin 3) (R × R) :=
     !![(s ^ 2 - 18 * s * v + 4 * s * z * e1, 0),
        (4 * s * x * e1, -4 * s * y * e1),
@@ -1792,7 +1791,7 @@ private lemma rank3LorentzMatrix_exact_traces {R : Type*} [CommRing R]
     · ring
     · linear_combination s * he2 + s * he3
     · ring
-  -- Kesin sadeleştirilmiş `M⁵` matrisi (iz için doğrudan `cMat3Mul M4 M`):
+  -- Exact simplified matrix `M⁵` (for the trace, directly `cMat3Mul M4 M`):
   have htr1 : cMat3Trace (cMat3Pow M 1) = (0, 0) := by
     rw [hM1]; ext <;> simp [cMat3Trace, M, rank3LorentzMatrix, Fin.sum_univ_three]; ring
   have htr2 : cMat3Trace (cMat3Pow M 2) = (2 * s - 20 * v, 0) := by
@@ -1854,8 +1853,8 @@ lemma pullE_lor_mem_even :
   · dsimp only [volE]; rw [mul_assoc (eE 0 * eE 1) (eE 2) (eE 3), map_mul]
     exact mul_mem (pullE_eE_mul_mem_even 0 1) (pullE_eE_mul_mem_even 2 3)
 
-/-- **FAZ 50A RANK-3 LORENTZ 6-KATLI EĞRİLİK KALDIRMASI `Ω₃` (`weilSixfoldRank3Omega`)**:
-`B_t = A_t × E²` üzerinde açık Hermitian izsiz `3 × 3` eğrilik matrisi (`r = 3 ∈ {3, 4, 5}`)! -/
+/-- **PHASE 50A RANK-3 LORENTZIAN 6-FOLD CURVATURE LIFT `Ω₃` (`weilSixfoldRank3Omega`)**:
+Explicit Hermitian traceless `3 × 3` curvature matrix on `B_t = A_t × E²` (`r = 3 ∈ {3, 4, 5}`)! -/
 def weilSixfoldRank3Omega : Matrix (Fin 3) (Fin 3) (EvenCohB × EvenCohB) :=
   let : CommRing EvenCohB := evenSubalgebraCommRing 12
   rank3LorentzMatrix
@@ -1986,10 +1985,11 @@ private lemma kahlerA1_pow_five_eq_zero : (kahlerA 1) ^ 5 = 0 := by
   rw [kahlerA_eq_wA50 1]
   simp only [mul_add, mul_smul_comm, hw0, smul_zero, add_zero]
 
-/-- **RANK-3 LORENTZ 6-KATLI `Ω₃` KESİN İZ KUVVETLERİ
+/-- **EXACT POWER TRACES OF THE RANK-3 LORENTZIAN 6-FOLD `Ω₃`
 (`weilSixfold_rank3_lorentzian_lift_exact_traces`)**:
-`B_t = A_t × E²` üzerinde `Ω₃ = weilSixfoldRank3Omega` (`r = 3 ∈ {3, 4, 5}`) için 6 iz kuvvetinin
-sanal kısmı **0**'dır ve gerçel kısımları `S₁ = -Ω_A² - 2·weilReA` ile tam kapalı formülleri sağlar:
+For `Ω₃ = weilSixfoldRank3Omega` (`r = 3 ∈ {3, 4, 5}`) on `B_t = A_t × E²`, the imaginary parts
+of the 6 power traces are **0**, and their real parts satisfy the exact closed-form formulas
+with `S₁ = -Ω_A² - 2·weilReA`:
 - `tr(Ω₃¹) = 0`,
 - `tr(Ω₃²) = 2·pullA(S₁) - 20·pullE(volE)`,
 - `tr(Ω₃³) = 6·pullA(S₁)·pullE(lorE1)`,
@@ -2076,16 +2076,16 @@ theorem weilSixfold_rank3_lorentzian_lift_exact_traces :
   rw [hmain.2.2.2.2.2, hs3, mul_zero, zero_sub]
   congr 1; ring
 
-/-- **`Ω₃` `%100` `SU(2,2)`-DEĞİŞMEZ, WEİL-AKTİF VE NEGATİF EULER KARAKTERİSTİKLİDİR
+/-- **`Ω₃` IS `100%` `SU(2,2)`-INVARIANT, WEIL-ACTIVE, AND HAS NEGATIVE EULER CHARACTERISTIC
 (`weilSixfold_rank3_lorentzian_lift_su22_invariant_and_neg_euler`)**:
-`r = 3` (`r ∈ {3, 4, 5}` açık penceresinde!) rank-3 Lorentz 6-katlı eğrilik kaldırması `Ω₃` için:
-1. Tüm 6 iz kuvvetinin gerçel kısmı **`su22FullHorizontalAlgebra 1`** (`%100` `SU(2,2)`-değişmez!)
-   içindedir ve sanal kısımları `0`'dır,
-2. `ch₂` (`-2•weilReA`), `ch₃` (`-2•weilReA * lorE1`) ve `ch₄` (`(10/3)•weilReA * volE`)
-   sıfırsız Weil bileşeni taşır (`contractE2` ile saf `S₁` ve `intB(ch₂ · pullA(w_re)·volE) = -16`),
-3. HRR Euler karakteristiği **`χ(Ω₃) = 6·intB(ch₆) + 2·intB(ch₂·ch₄) - intB(ch₃²) = -1036 / 5 < 0`**
-   (ve `5 • Ω₃` ölçeğinde tam sayı `-3237500 < 0`) — Faz 50A'nın rank-2 Abelyen 4-katlı `χ > 0`
-   duvarını `r = 3` ve Lorentz `(1, 3)` imzasıyla kırar! -/
+For the rank-3 Lorentzian 6-fold curvature lift `Ω₃` with `r = 3` (in the open window `r ∈ {3, 4, 5}`!):
+1. The real parts of all 6 power traces lie in **`su22FullHorizontalAlgebra 1`** (`100%` `SU(2,2)`-invariant!)
+   and their imaginary parts are `0`,
+2. `ch₂` (`-2•weilReA`), `ch₃` (`-2•weilReA * lorE1`), and `ch₄` (`(10/3)•weilReA * volE`)
+   carry nonzero Weil components (pure `S₁` via `contractE2`, and `intB(ch₂ · pullA(w_re)·volE) = -16`),
+3. The HRR Euler characteristic is **`χ(Ω₃) = 6·intB(ch₆) + 2·intB(ch₂·ch₄) - intB(ch₃²) = -1036 / 5 < 0`**
+   (and integer `-3237500 < 0` at scale `5 • Ω₃`) — breaking Phase 50A's rank-2 Abelian 4-fold `χ > 0`
+   wall via `r = 3` and Lorentzian `(1, 3)` signature! -/
 theorem weilSixfold_rank3_lorentzian_lift_su22_invariant_and_neg_euler :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let ch2 : EvenCohB := (1 / 2 : ℚ) • (cMat3Trace (cMat3Pow weilSixfoldRank3Omega 2)).1
@@ -2120,7 +2120,7 @@ theorem weilSixfold_rank3_lorentzian_lift_su22_invariant_and_neg_euler :
     congrArg Prod.fst htr.2.2.2.2.1
   have htr6 : (cMat3Trace (cMat3Pow weilSixfoldRank3Omega 6)).1 = -84 * s1 ^ 2 * vE :=
     congrArg Prod.fst htr.2.2.2.2.2
-  -- 1) `%100` `SU(2,2)`-değişmezlik: `s1, e1, vE ∈ su22FullHorizontalAlgebra 1`!
+  -- 1) `100%` `SU(2,2)`-invariance: `s1, e1, vE ∈ su22FullHorizontalAlgebra 1`!
   have hs1_mem : s1 ∈ su22FullHorizontalAlgebra 1 := by
     have hk_mem : (⟨pullA (kahlerA 1), pullA_kahlerA_mem_even 1⟩ : EvenCohB) ∈
         su22FullHorizontalAlgebra 1 :=
@@ -2173,7 +2173,7 @@ theorem weilSixfold_rank3_lorentzian_lift_su22_invariant_and_neg_euler :
         (mul_mem (mul_mem (ofNat_mem _ 10) (pow_mem hs1_mem 2)) he1_mem) _
     · exact Subalgebra.smul_mem _
         (mul_mem (mul_mem (neg_mem (ofNat_mem _ 84)) (pow_mem hs1_mem 2)) hvE_mem) _
-  -- 2) Künneth `volE`-büzmesi ve Weil eşleşmesi:
+  -- 2) Künneth `volE`-contraction and Weil pairing:
   have hch2_val : ch2.val = s1.val - (10 : ℚ) • vE.val := by
     change (1 / 2 : ℚ) • (cMat3Trace (cMat3Pow weilSixfoldRank3Omega 2)).1.val = _
     have := congrArg Subtype.val htr2
@@ -2216,7 +2216,7 @@ theorem weilSixfold_rank3_lorentzian_lift_su22_invariant_and_neg_euler :
       kahlerA1_pow_four_eq_24_volA, smul_smul, smul_smul, map_neg, map_smul, neg_mul,
       smul_mul_assoc, volA_mul_volE_eq_volB, map_neg, map_smul, intB_volB50, smul_eq_mul, mul_one]
     norm_num
-  -- 3) Kesin Euler karakteristiği `χ(Ω₃) = -1036 / 5 < 0`:
+  -- 3) Exact Euler characteristic `χ(Ω₃) = -1036 / 5 < 0`:
   have hint6 : intB ch6.val = -196 / 30 := by
     change intB ((1 / 720 : ℚ) • (cMat3Trace (cMat3Pow weilSixfoldRank3Omega 6)).1.val) = _
     rw [congrArg Subtype.val htr6]
@@ -2293,23 +2293,23 @@ theorem weilSixfold_rank3_lorentzian_lift_su22_invariant_and_neg_euler :
 
 end LorentzianRank3SixfoldLift
 
--- === BÖLÜM 5: Ayrık-Eğrilik EE-Doyum Yarı-Düzenlilik Duvarı & Faz 50A Ana Sentezi ===
+-- === SECTION 5: Split-Curvature EE-Saturation Semiregularity Wall & Phase 50A Master Synthesis ===
 
 section SplitCurvatureEESaturationWall
 
-/-- `E²` üzerindeki `(0, 2)`-formu `d\bar{w}_0 ∧ d\bar{w}_1` (`eeBarForm`) gerçel ve sanal kısmı:
+/-- Real and imaginary parts of the `(0, 2)`-form `d\bar{w}_0 ∧ d\bar{w}_1` (`eeBarForm`) on `E²`:
 `Re = e₀e₂ - e₁e₃`, `Im = -(e₀e₃ + e₁e₂)`. -/
 def eeBarForm : CohE × CohE := (eE 0 * eE 2 - eE 1 * eE 3, -(eE 0 * eE 3 + eE 1 * eE 2))
 
-/-- `H^{1,1}(E²)` altuzayı (`Span{e₀e₁, e₂e₃, reG25E, imG25E} ≤ CohE`). -/
+/-- Subspace `H^{1,1}(E²)` (`Span{e₀e₁, e₂e₃, reG25E, imG25E} ≤ CohE`). -/
 def h11SubspaceE : Submodule ℚ CohE :=
   Submodule.span ℚ {eE 0 * eE 1, eE 2 * eE 3, reG25E, imG25E}
 
-/-- **AYRIK-EĞRİLİK `EE`-SEKTÖRÜ `E²`-PARÇASINI ÖZDEŞ OLARAK SIFIRLAR
+/-- **SPLIT-CURVATURE `EE`-SECTOR IDENTICALLY ANNIHILATES THE `E²`-PART
 (`splitCurvature_ee_sector_kills_E_part`)**:
-`H^{1,1}(E²)` içindeki her `ω ∈ h11SubspaceE` için `ω * eeBarForm.1 = 0` ve `ω * eeBarForm.2 = 0`!
-Dolayısıyla karışık `(A_t, E²)` terimi olmayan her ayrık eğrilik `Ω = Ω_A + Ω_E`, `EE`-engel
-sektöründe `Ω_E`'yi tamamen kaybeder! -/
+For every `ω ∈ h11SubspaceE` in `H^{1,1}(E²)`, `ω * eeBarForm.1 = 0` and `ω * eeBarForm.2 = 0`!
+Therefore, every split curvature `Ω = Ω_A + Ω_E` without mixed `(A_t, E²)` terms completely loses
+`Ω_E` in the `EE`-obstruction sector! -/
 theorem splitCurvature_ee_sector_kills_E_part (ω : CohE) (hω : ω ∈ h11SubspaceE) :
     ω * eeBarForm.1 = 0 ∧ ω * eeBarForm.2 = 0 := by
   have heSq : ∀ i : Fin 4, eE i * eE i = 0 := fun i ↦ ExteriorAlgebra.ι_sq_zero _
@@ -2355,15 +2355,15 @@ theorem splitCurvature_ee_sector_kills_E_part (ω : CohE) (hω : ω ∈ h11Subsp
         hrep2 0 3 1]; simp,
       by rw [mul_neg, sub_mul, mul_add, mul_add, hpairSq, hpairSq, heComm 1 2 0 3]; abel⟩
 
-/-- **2+1 BLOK-KÖŞEGEN `Ω_A` AYRIK EĞRİLİKLERDE `EE`-ÇEKİRDEĞİNİ `≥ 4` ZORLAR
+/-- **2+1 BLOCK-DIAGONAL `Ω_A` FORCES `EE`-KERNEL `≥ 4` IN SPLIT CURVATURES
 (`splitCurvature_blockDiag_forces_semireg_kernel`)**:
-Her değişmeli `ℚ`-cebiri `R` üzerinde `2+1` blok-köşegen bir `3 × 3` eğrilik matrisi `Ω_A`
-(`Ω_A 0 2 = Ω_A 1 2 = Ω_A 2 0 = Ω_A 2 1 = 0`, örneğin `Ω₃`'ün `A_t`-parçası!) için,
-`2+1` çapraz bloktaki **4-boyutlu** engel altuzayı
-`W_off := {η ∈ sl₃(ℚ) | η 0 0 = η 0 1 = η 1 0 = η 1 1 = η 2 2 = 0}` içindeki **HER `η ∈ W_off`**
-ve **HER `k : ℕ`** için **`tr(η · Ω_A^k) = 0`** ve `dim_ℚ W_off = 4`!
-Dolayısıyla `EE`-çekirdeğini öldürmek için ya tam `3 × 3` indirgenemez `Ω_A` ya da karışık
-`(A_t, E²)` eğrilik terimleri zorunludur! -/
+For any `2+1` block-diagonal `3 × 3` curvature matrix `Ω_A` over any commutative `ℚ`-algebra `R`
+(`Ω_A 0 2 = Ω_A 1 2 = Ω_A 2 0 = Ω_A 2 1 = 0`, e.g. the `A_t`-part of `Ω₃`!),
+for **EVERY `η ∈ W_off`** in the **4-dimensional** obstruction subspace of the `2+1` off-diagonal block
+`W_off := {η ∈ sl₃(ℚ) | η 0 0 = η 0 1 = η 1 0 = η 1 1 = η 2 2 = 0}`
+and **EVERY `k : ℕ`**, **`tr(η · Ω_A^k) = 0`** and `dim_ℚ W_off = 4`!
+Therefore, killing the `EE`-kernel requires either a full `3 × 3` irreducible `Ω_A` or mixed
+`(A_t, E²)` curvature terms! -/
 theorem splitCurvature_blockDiag_forces_semireg_kernel {R : Type*} [CommRing R] [Algebra ℚ R]
     (ΩA : Matrix (Fin 3) (Fin 3) R)
     (h02 : ΩA 0 2 = 0) (h12 : ΩA 1 2 = 0) (h20 : ΩA 2 0 = 0) (h21 : ΩA 2 1 = 0) :
@@ -2413,16 +2413,16 @@ theorem splitCurvature_blockDiag_forces_semireg_kernel {R : Type*} [CommRing R] 
   exact ⟨hdim, fun η hη ↦ by simp [Matrix.trace, Matrix.diag, Fin.sum_univ_three,
     hη.1, hη.2.2.2.1, hη.2.2.2.2], htr_zero⟩
 
-/-- **FAZ 50A ANA SENTEZİ (`abelianSixfold_hyperholomorphic_master_synthesis`)**:
-1. 12D `K`-yük-0 altuzayı 5D yatay uzayı kesin kapsar ve tüm `Δ ∈ M_r(kChargeZeroH11Subspace)`
-   eğrilikleri Weil sınıflarına tamamen kördür,
-2. Abelyen 4-katlı üzerinde hiçbir sıfırsız rank-2 `SU(2,2)`-değişmez izsiz eğrilik `χ ≤ 0`
-   sağlayamaz (`χ = (4/3)(24a² + 8b² + 8c²) > 0`),
-3. İki özel lif kuaterniyonik üçlüsü (`S₁, S₂`) `%100` `SU(2,2)`-değişmezdir ve tüm 2D Weil
-   uzayını `weilSpaceA` gerer,
-4. `r = 3` (`r ∈ {3, 4, 5}`) Lorentz 6-katlı kaldırması `Ω₃` `%100` `SU(2,2)`-değişmez,
-   Weil-aktif ve **`χ(Ω₃) = -1036 / 5 < 0`** sağlar,
-5. Ayrık-eğrilik `2+1` blok-köşegen `Ω_A` mimarisi `EE`-sektöründe `dim ≥ 4` çekirdek zorlar! -/
+/-- **PHASE 50A MASTER SYNTHESIS (`abelianSixfold_hyperholomorphic_master_synthesis`)**:
+1. The 12D `K`-charge-0 subspace strictly contains the 5D horizontal space, and all curvatures
+   `Δ ∈ M_r(kChargeZeroH11Subspace)` are completely blind to Weil classes,
+2. No nonzero rank-2 `SU(2,2)`-invariant traceless curvature on an abelian 4-fold can satisfy
+   `χ ≤ 0` (`χ = (4/3)(24a² + 8b² + 8c²) > 0`),
+3. Two special fiber quaternionic triples (`S₁, S₂`) are `100%` `SU(2,2)`-invariant and span the
+   entire 2D Weil space `weilSpaceA`,
+4. The `r = 3` (`r ∈ {3, 4, 5}`) Lorentzian 6-fold lift `Ω₃` is `100%` `SU(2,2)`-invariant,
+   Weil-active, and achieves **`χ(Ω₃) = -1036 / 5 < 0`**,
+5. The split-curvature `2+1` block-diagonal `Ω_A` architecture forces a `dim ≥ 4` kernel in the `EE`-sector! -/
 theorem abelianSixfold_hyperholomorphic_master_synthesis :
     (su22HorH11Subspace 1 < kChargeZeroH11Subspace) ∧
     (∀ {r : ℕ} (Δ : Matrix (Fin r) (Fin r) EvenCohB),

@@ -8,35 +8,35 @@ module
 public import HodgeConjecture.Research.FermatMod3InvolutionRationality
 
 /-!
-# Faz 52D: Evrensel Tüm-Derece Mod-3 `V`-Ayrışma Kriteri, 4 Sonsuz `ℙ⁴`-Rasyonel Fermat Ailesi
-# ve `d = 42` #1 Kesin `S₂` İşaret İkiliği
+# Phase 52D: Universal All-Degree Mod-3 `V`-Decoupling Criterion, 4 Infinite `ℙ⁴`-Rational Fermat Families
+# and `d = 42` #1 Exact `S₂` Sign Dichotomy
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), Faz 51D'deki tekil derece (`d = 42, 60, 78`) Mod-3 CRT
-involüsyon yöntemini **TÜM SONSUZ DERECELERE** (`d = 6k`, `3 ∤ k`) yükseltir:
+This standalone research module, **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`), lifts the single-degree (`d = 42, 60, 78`) Mod-3 CRT
+involution method from Phase 51D to **ALL INFINITE DEGREES** (`d = 6k`, `3 ∤ k`):
 
-1. **Bölüm 1 — Evrensel Tüm-Derece Mod-3 `V`-Ayrışma & Doğrusal Hiperdüzlem Teoremi**:
-   - `universal_mod3_crt_linear_V_hyperplane`: Her `ε : Fin 4 → Bool` ağırlık seçimi için
-     `u₀ = 1/y³`, `u₁ = r³/y³`, `u_{k+2} = d_k (U V)^{ε_k}` hiperdüzlemi `V`'de daima **DOĞRUSAL**!
-   - `universal_mod3_crt_V_decoupling_criterion`: `d = 3 m`, `a₁ - a₀ = s m` ve
-     `d ∣ (3 a₀ + ∑_{ε} a_k)` iken `V`, derece-`d` örtüsünden kesin olarak ayrışır!
-2. **Bölüm 2 — 4 Sonsuz `ℙ⁴`-Rasyonel Fermat 4-Katlı Ailesi & `14/16` Mod-3 Sayımı (`d ≤ 156`)**:
+1. **Section 1 — Universal All-Degree Mod-3 `V`-Decoupling & Linear Hyperplane Theorem**:
+   - `universal_mod3_crt_linear_V_hyperplane`: For every weight choice `ε : Fin 4 → Bool`,
+     the hyperplane `u₀ = 1/y³`, `u₁ = r³/y³`, `u_{k+2} = d_k (U V)^{ε_k}` is always **LINEAR** in `V`!
+   - `universal_mod3_crt_V_decoupling_criterion`: When `d = 3 m`, `a₁ - a₀ = s m`, and
+     `d ∣ (3 a₀ + ∑_{ε} a_k)`, `V` decouples cleanly from the degree-`d` cover!
+2. **Section 2 — 4 Infinite `ℙ⁴`-Rational Fermat 4-Fold Families & `14/16` Mod-3 Census (`d ≤ 156`)**:
    - `fermat_infinite_familyA_shioda_mod3_and_P4_rational`: `k = 3q + 2` (`q ≥ 2`),
-     `α_A(k) = (1, 2k+1, k-2, 4k+4, 5k-1, 6k-3)` — tüm sonsuz `q ≥ 2` için kesin Shioda-Hodge +
-     ilkel + karşıt-çiftsiz + `(3+3)`-süz + Mod-3 CRT + kapalı-formlu `ℙ⁴`-rasyonelliği!
+     `α_A(k) = (1, 2k+1, k-2, 4k+4, 5k-1, 6k-3)` — exact Shioda-Hodge +
+     primitive + anti-pair-free + `(3+3)`-free + Mod-3 CRT + closed-form `ℙ⁴`-rationality for all infinite `q ≥ 2`!
    - `fermat_infinite_familyB_shioda_mod3_and_P4_rational`: `k = 3q + 1` (`q ≥ 2`),
-     `α_B(k) = (1, 4k+1, k-1, 2k+4, 5k-2, 6k-3)` — tüm sonsuz `q ≥ 2` için aynı tam sonuç!
-   - `fermat_infinite_familyC_odd_shioda_mod3_and_P4_rational`: Tek `k = 6 m_q + 1` (`m_q ≥ 1`),
+     `α_B(k) = (1, 4k+1, k-1, 2k+4, 5k-2, 6k-3)` — same complete result for all infinite `q ≥ 2`!
+   - `fermat_infinite_familyC_odd_shioda_mod3_and_P4_rational`: Odd `k = 6 m_q + 1` (`m_q ≥ 1`),
      `α_C(k) = (2, 2k+2, k-4, 4k+8, 5k-2, 6k-6)` (`d₂ = s²`) — `d = 42 #2, 78 #4, 114 #2, ...`!
-   - `fermat_infinite_familyD_odd_shioda_mod3_and_P4_rational`: Tek `k = 6 m_q + 5` (`m_q ≥ 1`),
+   - `fermat_infinite_familyD_odd_shioda_mod3_and_P4_rational`: Odd `k = 6 m_q + 5` (`m_q ≥ 1`),
      `α_D(k) = (2, 4k+2, k-2, 2k+8, 5k-4, 6k-6)` (`d₂ = s²`) — `d = 66, 102 #2, 138 #2, ...`!
-   - `fermat_mod3_stubborn_14_of_16_census_le_156`: `36 < d ≤ 156` aralığındaki 16 inatçı Mod-3
-     yörüngesinin tam `14/16`'sının `V`-ayrıştığı ve yalnızca `d = 120`, `d = 150`'nin ayrışmadığı!
-3. **Bölüm 3 — `d = 42` #1 `(1, 1, 15, 32, 38, 39)` Kesin `S₂` İşaret İkiliği & Ana Sentez**:
-   - `fermat_d42_first_s2_quotient_sign_dichotomy`: `z ↦ +z` açık `ℙ⁴`-rasyonelliği
-     (`z = q⁵ y₄³ y₅² / w₃`, profil `(0,0,0,0,0)`) ile `z ↦ -z` kesin çift örtüsü
-     `T² = Q ((A + B w₃³)² - C w₃⁹)` (profil `(0,3,14,3,0)`, 3 `h^{3,1}` sınıfı `k ∈ {3, 7, 9}`)!
-   - `fermat_phase52_universal_mod3_master_synthesis`: Faz 52D ana sentezi.
+   - `fermat_mod3_stubborn_14_of_16_census_le_156`: Exactly `14/16` of the 16 stubborn Mod-3
+     orbits in `36 < d ≤ 156` `V`-decouple, with only `d = 120`, `d = 150` failing to decouple!
+3. **Section 3 — `d = 42` #1 `(1, 1, 15, 32, 38, 39)` Exact `S₂` Sign Dichotomy & Master Synthesis**:
+   - `fermat_d42_first_s2_quotient_sign_dichotomy`: `z ↦ +z` explicit `ℙ⁴`-rationality
+     (`z = q⁵ y₄³ y₅² / w₃`, profile `(0,0,0,0,0)`) versus `z ↦ -z` exact double cover
+     `T² = Q ((A + B w₃³)² - C w₃⁹)` (profile `(0,3,14,3,0)`, 3 `h^{3,1}` classes `k ∈ {3, 7, 9}`)!
+   - `fermat_phase52_universal_mod3_master_synthesis`: Phase 52D master synthesis.
 -/
 
 @[expose] public section
@@ -49,18 +49,18 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Evrensel Tüm-Derece Mod-3 V-Ayrışma & Doğrusal Hiperdüzlem ===
+-- === SECTION 1: Universal All-Degree Mod-3 V-Decoupling & Linear Hyperplane ===
 
 section UniversalMod3VDecoupling
 
-/-- **EVRENSEL MOD-3 DOĞRUSAL-`V` HİPERDÜZLEM TEOREMİ (`universal_mod3_crt_linear_V_hyperplane`)**:
-Her `K` cisminde, her `ε : Fin 4 → Bool` seçimi, `r, y ≠ 0` ve `d : Fin 4 → K` için
-`U = (1 + r)/y`, `V = r/y²`, `u₀ = 1/y³`, `u₁ = r³/y³`,
-`u_{k+2} = if ε k then d k * U * V else d k` alındığında:
-1. Hiperdüzlem toplamı kesin olarak `V`'de **DOĞRUSALDIR**:
+/-- **UNIVERSAL MOD-3 LINEAR-`V` HYPERPLANE THEOREM (`universal_mod3_crt_linear_V_hyperplane`)**:
+Over every field `K`, for every choice `ε : Fin 4 → Bool`, `r, y ≠ 0`, and `d : Fin 4 → K`,
+taking `U = (1 + r)/y`, `V = r/y²`, `u₀ = 1/y³`, `u₁ = r³/y³`,
+`u_{k+2} = if ε k then d k * U * V else d k`:
+1. The hyperplane sum is strictly **LINEAR** in `V`:
    `u₀ + u₁ + ∑ k, u_{k+2} = U³ + S_off + U * (S_on - 3) * V`,
-2. `U ≠ 0` ve `S_on - 3 ≠ 0` iken hiperdüzlem denklemi tam olarak
-   **`V = -(U³ + S_off) / (U * (S_on - 3))`** tekil rasyonel çözümüne denktir! -/
+2. When `U ≠ 0` and `S_on - 3 ≠ 0`, the hyperplane equation is equivalent to the unique
+   rational solution **`V = -(U³ + S_off) / (U * (S_on - 3))`**! -/
 theorem universal_mod3_crt_linear_V_hyperplane {K : Type u} [Field K]
     (ε : Fin 4 → Bool) (r y : K) (hr : r ≠ 0) (hy : y ≠ 0) (d : Fin 4 → K) :
     let U := mod3InvolutionU r y
@@ -96,13 +96,13 @@ theorem universal_mod3_crt_linear_V_hyperplane {K : Type u} [Field K]
     rw [hV, mul_div_cancel₀ _ hden]
     ring
 
-/-- **EVRENSEL MOD-3 `V`-AYRIŞMA KRİTERİ (`universal_mod3_crt_V_decoupling_criterion`)**:
-Her `m : ℕ`, `s : ℕ`, `a₀ a₁ : ℕ` (`a₁ = a₀ + s * m`), `a : Fin 4 → ℕ`, `ε : Fin 4 → Bool` için
-**`(3 * m) ∣ (3 * a₀ + ∑ k, if ε k then a k else 0)`** (`= q * (3 * m)`) sağlanıyorsa,
-her `K` cisminde `r, y ≠ 0` ve `d : Fin 4 → K` için:
+/-- **UNIVERSAL MOD-3 `V`-DECOUPLING CRITERION (`universal_mod3_crt_V_decoupling_criterion`)**:
+For any `m : ℕ`, `s : ℕ`, `a₀ a₁ : ℕ` (`a₁ = a₀ + s * m`), `a : Fin 4 → ℕ`, `ε : Fin 4 → Bool`,
+if **`(3 * m) ∣ (3 * a₀ + ∑ k, if ε k then a k else 0)`** (`= q * (3 * m)`) holds,
+then in every field `K`, for `r, y ≠ 0` and `d : Fin 4 → K`:
 `u₀^{a₀} · u₁^{a₁} · (∏ k, (if ε k then d k * U * V else d k)^{a k}) · U^{3 a₀}
  = ((r / y)^s · (U V)^q)^{3 m} · ∏ k, (d k)^{a k}`!
-Yani `V` değişkeni derece-`3m` örtüsünden **TAMAMEN AYRIŞIR**! -/
+Thus the variable `V` **COMPLETELY DECOUPLES** from the degree-`3m` cover! -/
 theorem universal_mod3_crt_V_decoupling_criterion {K : Type u} [Field K]
     (m s a0 a1 q : ℕ) (ha1 : a1 = a0 + s * m) (a : Fin 4 → ℕ) (ε : Fin 4 → Bool)
     (hdiv : 3 * a0 + (∑ k : Fin 4, if ε k then a k else 0) = q * (3 * m))
@@ -151,7 +151,7 @@ theorem universal_mod3_crt_V_decoupling_criterion {K : Type u} [Field K]
 
 end UniversalMod3VDecoupling
 
--- === BÖLÜM 2: Dört Sonsuz ℙ⁴-Rasyonel Fermat Ailesi & 14/16 Mod-3 Sayımı ===
+-- === SECTION 2: Four Infinite ℙ⁴-Rational Fermat Families & 14/16 Mod-3 Census ===
 
 section InfiniteMod3P4Families
 
@@ -168,7 +168,7 @@ private lemma vec6_4 {α : Type*} (a b c d e f : α) :
 private lemma vec6_5 {α : Type*} (a b c d e f : α) :
     (![a, b, c, d, e, f] : Fin 6 → α) ⟨5, by decide⟩ = f := rfl
 
-/-- Yardımcı: `0 < d`, `x < 3 * d` ve `x ∉ {0, d, 2 * d}` iken `x % d ≠ 0`. -/
+/-- Helper: when `0 < d`, `x < 3 * d`, and `x ∉ {0, d, 2 * d}`, we have `x % d ≠ 0`. -/
 private lemma mod_ne_zero_of_not_eq_mul {x d : ℕ} (hd : 0 < d) (h3 : x < 3 * d)
     (h0 : x ≠ 0) (h1 : x ≠ d) (h2 : x ≠ 2 * d) : x % d ≠ 0 := by
   intro hm
@@ -176,7 +176,7 @@ private lemma mod_ne_zero_of_not_eq_mul {x d : ℕ} (hd : 0 < d) (h3 : x < 3 * d
   have hc3 : c < 3 := by nlinarith
   interval_cases c <;> omega
 
-/-- Yardımcı: `c * (6 * k) ≤ x < (c + 1) * (6 * k)` iken `x % (6 * k) = x - c * (6 * k)`. -/
+/-- Helper: when `c * (6 * k) ≤ x < (c + 1) * (6 * k)`, we have `x % (6 * k) = x - c * (6 * k)`. -/
 private lemma mod_6k_eq_sub (x k c : ℕ)
     (h1 : c * (6 * k) ≤ x) (h2 : x < (c + 1) * (6 * k)) :
     x % (6 * k) = x - c * (6 * k) := by
@@ -187,7 +187,7 @@ private lemma mod_6k_eq_sub (x k c : ℕ)
   conv_lhs => rw [hx]
   rw [Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt hlt]
 
-/-- Yardımcı: `Nat.Coprime u (6 * k)` ve `0 < a < 6 * k` iken `(u * a) % (6 * k) ≠ 0`. -/
+/-- Helper: when `Nat.Coprime u (6 * k)` and `0 < a < 6 * k`, we have `(u * a) % (6 * k) ≠ 0`. -/
 private lemma coprime_mul_mod_ne_zero {u a d : ℕ} (hcop : Nat.Coprime u d)
     (ha0 : 0 < a) (had : a < d) : (u * a) % d ≠ 0 := by
   intro h0
@@ -195,8 +195,8 @@ private lemma coprime_mul_mod_ne_zero {u a d : ℕ} (hcop : Nat.Coprime u d)
   have hda : d ∣ a := hcop.symm.dvd_of_dvd_mul_left hdvd
   exact absurd (Nat.le_of_dvd ha0 hda) (not_le.mpr had)
 
-/-- Yardımcı: `u ↔ d - u` simetrisi — `u % 6 = 1` tüm birimler için Shioda toplamı `3 * d` ise
-tüm `(u, 6 * k) = 1` birimleri (`u % 6 ∈ {1, 5}`) için de Shioda toplamı `3 * d`'dir! -/
+/-- Helper: `u ↔ d - u` symmetry — if the Shioda sum is `3 * d` for all units with `u % 6 = 1`,
+then the Shioda sum is also `3 * d` for all units `(u, 6 * k) = 1` (`u % 6 ∈ {1, 5}`)! -/
 private lemma shioda_sum_of_mod6_eq_one {k : ℕ} (hk : 1 ≤ k) (α : Fin 6 → ℕ)
     (hRange : ∀ i : Fin 6, 0 < α i ∧ α i < 6 * k)
     (hOne : ∀ u : ℕ, 0 < u → u < 6 * k → Nat.Coprime u (6 * k) → u % 6 = 1 →
@@ -257,8 +257,8 @@ private lemma shioda_sum_of_mod6_eq_one {k : ℕ} (hk : 1 ≤ k) (α : Fin 6 →
         _ = 6 * (6 * k) := by simp
     omega
 
-/-- Yardımcı: `Nat.Coprime u (6 * k)` ve `k ≥ 7` iken `2 * u` ve `4 * u` hiçbir `h * k`'ya
-eşit olamaz! -/
+/-- Helper: when `Nat.Coprime u (6 * k)` and `k ≥ 7`, neither `2 * u` nor `4 * u` can equal
+any `h * k`! -/
 private lemma coprime_mul2_mul4_not_dvd_k {u k : ℕ} (hk : 5 ≤ k) (hcop : Nat.Coprime u (6 * k)) :
     (∀ h : ℕ, 2 * u ≠ h * k) ∧ (∀ h : ℕ, 4 * u ≠ h * k) := by
   have hcopk : Nat.Coprime u k := hcop.coprime_dvd_right (dvd_mul_left k 6)
@@ -270,8 +270,8 @@ private lemma coprime_mul2_mul4_not_dvd_k {u k : ℕ} (hk : 5 ≤ k) (hcop : Nat
     have hk4 : k ∣ 4 := hcopk.symm.dvd_of_dvd_mul_right hkdvd
     exact absurd (Nat.le_of_dvd (by omega) hk4) (by omega)
 
-/-- Yardımcı: `u = 6 * s + 1` için `(u * (c * k + b)) % (6 * k)` ve `(u * (c * k - b)) % (6 * k)`
-indirgeme özdeşlikleri (`s`'yi tamamen yok eder!). -/
+/-- Helper: reduction identities for `(u * (c * k + b)) % (6 * k)` and `(u * (c * k - b)) % (6 * k)`
+when `u = 6 * s + 1` (completely eliminates `s`!). -/
 private lemma mod_6k_lin_add {u s k c b : ℕ} (hu : u = 6 * s + 1) :
     (u * (c * k + b)) % (6 * k) = (c * k + b * u) % (6 * k) := by
   have heq : u * (c * k + b) = (c * s) * (6 * k) + (c * k + b * u) := by
@@ -291,7 +291,7 @@ private lemma mod_6k_lin_sub {u s k c b m : ℕ} (hu : u = 6 * s + 1)
     rw [Nat.add_mul_mod_self_right]
   rw [h1, heq, Nat.mul_add_mod_self_right]
 
-/-- Aile A karakter 6-lısı (`k = 3q + 2, q ≥ 2`, `d = 6k`): `(1, 2k+1, k-2, 4k+4, 5k-1, 6k-3)`. -/
+/-- Family A character 6-tuple (`k = 3q + 2, q ≥ 2`, `d = 6k`): `(1, 2k+1, k-2, 4k+4, 5k-1, 6k-3)`. -/
 def fermatFamilyATuple (k : ℕ) : Fin 6 → ℕ :=
   ![1, 2 * k + 1, k - 2, 4 * k + 4, 5 * k - 1, 6 * k - 3]
 
@@ -387,28 +387,28 @@ private lemma fermatFamilyA_noOpp_no33 (q : ℕ) (hq : 2 ≤ q) :
       (simp only [α, d, fermatFamilyATuple, vec6_0, vec6_1, vec6_2, vec6_3, vec6_4, vec6_5];
         exact mod_ne_zero_of_not_eq_mul (by omega) (by omega) (by omega) (by omega) (by omega))
 
-/-- **SONSUZ AİLE A (`k = 3q + 2, q ≥ 2`, `d = 6k`) KESİN SHİODA + MOD-3 + `ℙ⁴`-RASYONELLİĞİ
+/-- **INFINITE FAMILY A (`k = 3q + 2, q ≥ 2`, `d = 6k`) EXACT SHIODA + MOD-3 + `ℙ⁴`-RATIONALITY
 (`fermat_infinite_familyA_shioda_mod3_and_P4_rational`)**:
-Her `q ≥ 2` (`k = 3q + 2`, `d = 6k = 18q + 12`: `d = 48, 66, 84, 102, 120, 138, 156, ...`) için
-`α_A(k) = (1, 2k+1, k-2, 4k+4, 5k-1, 6k-3)`:
-1. Tüm `(u, 6k) = 1` birimleri için kesin Shioda-Hodge (`∑ (u · α_A i) % d = 3 d`), ilkel,
-   karşıt-çiftsiz ve `(3+3)`-süz,
+For every `q ≥ 2` (`k = 3q + 2`, `d = 6k = 18q + 12`: `d = 48, 66, 84, 102, 120, 138, 156, ...`),
+`α_A(k) = (1, 2k+1, k-2, 4k+4, 5k-1, 6k-3)` satisfies:
+1. Exact Shioda-Hodge (`∑ (u · α_A i) % d = 3 d`) for all units `(u, 6k) = 1`, primitive,
+   anti-pair-free, and `(3+3)`-free,
 2. `HasMod3CRTInvolutionSwap (6k) (α_A k) (2k + 1) 0 1`,
-3. Her `K` cisminde kapalı-formlu derece-1 `ℙ⁴`-rasyonelliği
-   (`U = d₂^q d₃^{4q+4} d₅^{6q+3} / w^{2k}`, `z = (r/y) U V w`, `z^{6k} = ∏ u_i^{a_i}` ve
-   kesin `g₂(z) = z^{2k+1} / ∏ u_i^{b_i}`)! -/
+3. Closed-form degree-1 `ℙ⁴`-rationality over every field `K`
+   (`U = d₂^q d₃^{4q+4} d₅^{6q+3} / w^{2k}`, `z = (r/y) U V w`, `z^{6k} = ∏ u_i^{a_i}`, and
+   exact `g₂(z) = z^{2k+1} / ∏ u_i^{b_i}`)! -/
 theorem fermat_infinite_familyA_shioda_mod3_and_P4_rational (q : ℕ) (hq : 2 ≤ q) :
     let k := 3 * q + 2
     let d := 6 * k
     let α := fermatFamilyATuple k
-    -- 1. Kesin tüm-birim Shioda-Hodge, ilkel, karşıt-çiftsiz, (3+3)-süz:
+    -- 1. Exact all-unit Shioda-Hodge, primitive, anti-pair-free, (3+3)-free:
     (∀ u ∈ Finset.Ioo 0 d, Nat.Coprime u d → (∑ i : Fin 6, (u * α i) % d) = 3 * d) ∧
     (Nat.gcd (α 0) d = 1) ∧
     (∀ i j : Fin 6, i < j → (α i + α j) % d ≠ 0) ∧
     (∀ i j l : Fin 6, i < j → j < l → (α i + α j + α l) % d ≠ 0) ∧
-    -- 2. Mod-3 CRT involüsyon takası (`t = 2k + 1`, swap `0 ↔ 1`):
+    -- 2. Mod-3 CRT involution swap (`t = 2k + 1`, swap `0 ↔ 1`):
     HasMod3CRTInvolutionSwap d α (2 * k + 1) 0 1 ∧
-    -- 3. Kapalı-formlu tüm-`q` `ℙ⁴`-rasyonelliği (`z^{6k} = ∏ u_i^{a_i}`, `g₂(z)` & doğrusal-`V`):
+    -- 3. Closed-form all-`q` `ℙ⁴`-rationality (`z^{6k} = ∏ u_i^{a_i}`, `g₂(z)` & linear-`V`):
     (∀ {K : Type u} [Field K] (r d2 d3 d5 w : K),
       r ≠ 0 → 1 + r ≠ 0 → d2 ≠ 0 → d3 ≠ 0 → d5 ≠ 0 → w ≠ 0 → d5 - 3 ≠ 0 →
       let U : K := d2 ^ q * d3 ^ (4 * q + 4) * d5 ^ (6 * q + 3) / w ^ (2 * k)
@@ -428,7 +428,7 @@ theorem fermat_infinite_familyA_shioda_mod3_and_P4_rational (q : ℕ) (hq : 2 �
   have hSh := fermatFamilyA_shioda q hq
   have hPrim : Nat.gcd (α 0) d = 1 := by simp [α, fermatFamilyATuple]
   obtain ⟨hNoOpp, hNo33⟩ := fermatFamilyA_noOpp_no33 q hq
-  -- 2. Mod-3 CRT involüsyon takası (`t = 2 * k + 1`):
+  -- 2. Mod-3 CRT involution swap (`t = 2 * k + 1`):
   have hMod3 : HasMod3CRTInvolutionSwap d α (2 * k + 1) 0 1 := by
     have hcop_t : Nat.Coprime (2 * k + 1) d := by
       have hcop2k : Nat.Coprime (2 * k + 1) (2 * k) := by
@@ -460,7 +460,7 @@ theorem fermat_infinite_familyA_shioda_mod3_and_P4_rational (q : ℕ) (hq : 2 �
         have : 6 * k - 3 = 18 * q + 9 := by omega
         rw [this]; dsimp [d, k]; ring
       rw [heq, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt (by omega)]
-  -- 3. Kapalı-formlu tüm-`q` `ℙ⁴`-rasyonelliği:
+  -- 3. Closed-form all-`q` `ℙ⁴`-rationality:
   refine ⟨hSh, hPrim, hNoOpp, hNo33, hMod3, ?_⟩
   intro K _ r d2 d3 d5 w hr h1r hd2 hd3 hd5 hw hd53 U y V u0 u1 u5 z z2
   have hU0 : U ≠ 0 := by
@@ -557,7 +557,7 @@ theorem fermat_infinite_familyA_shioda_mod3_and_P4_rational (q : ℕ) (hq : 2 �
     simpa only [add_assoc] using hlin'
   exact ⟨hz_eq, hz2_eq, hhyp⟩
 
-/-- Aile B karakter 6-lısı (`k = 3q + 1, q ≥ 2`, `d = 6k`): `(1, 4k+1, k-1, 2k+4, 5k-2, 6k-3)`. -/
+/-- Family B character 6-tuple (`k = 3q + 1, q ≥ 2`, `d = 6k`): `(1, 4k+1, k-1, 2k+4, 5k-2, 6k-3)`. -/
 def fermatFamilyBTuple (k : ℕ) : Fin 6 → ℕ :=
   ![1, 4 * k + 1, k - 1, 2 * k + 4, 5 * k - 2, 6 * k - 3]
 
@@ -652,15 +652,15 @@ private lemma fermatFamilyB_noOpp_no33 (q : ℕ) (hq : 2 ≤ q) :
       (simp only [α, d, fermatFamilyBTuple, vec6_0, vec6_1, vec6_2, vec6_3, vec6_4, vec6_5];
         exact mod_ne_zero_of_not_eq_mul (by omega) (by omega) (by omega) (by omega) (by omega))
 
-/-- **SONSUZ AİLE B (`k = 3q + 1, q ≥ 2`, `d = 6k`) KESİN SHİODA + MOD-3 + `ℙ⁴`-RASYONELLİĞİ
+/-- **INFINITE FAMILY B (`k = 3q + 1, q ≥ 2`, `d = 6k`) EXACT SHIODA + MOD-3 + `ℙ⁴`-RATIONALITY
 (`fermat_infinite_familyB_shioda_mod3_and_P4_rational`)**:
-Her `q ≥ 2` (`k = 3q + 1`, `d = 6k = 18q + 6`: `d = 42, 60, 78, 96, 114, 132, 150, ...`) için
-`α_B(k) = (1, 4k+1, k-1, 2k+4, 5k-2, 6k-3)`:
-1. Tüm `(u, 6k) = 1` birimleri için kesin Shioda-Hodge (`∑ (u · α_B i) % d = 3 d`), ilkel,
-   karşıt-çiftsiz ve `(3+3)`-süz,
+For every `q ≥ 2` (`k = 3q + 1`, `d = 6k = 18q + 6`: `d = 42, 60, 78, 96, 114, 132, 150, ...`),
+`α_B(k) = (1, 4k+1, k-1, 2k+4, 5k-2, 6k-3)` satisfies:
+1. Exact Shioda-Hodge (`∑ (u · α_B i) % d = 3 d`) for all units `(u, 6k) = 1`, primitive,
+   anti-pair-free, and `(3+3)`-free,
 2. `HasMod3CRTInvolutionSwap (6k) (α_B k) (4k + 1) 0 1`,
-3. Kapalı-formlu tüm-`q` `ℙ⁴`-rasyonelliği (`U = d₂^q d₃^{2q+2} d₅^{6q+1} / w^{2k}`,
-   `z = (r/y)² U V w`, `z^{6k} = ∏ u_i^{a_i}` ve kesin `g₂(z) = z^{4k+1} / ∏ u_i^{b_i}`)! -/
+3. Closed-form all-`q` `ℙ⁴`-rationality (`U = d₂^q d₃^{2q+2} d₅^{6q+1} / w^{2k}`,
+   `z = (r/y)² U V w`, `z^{6k} = ∏ u_i^{a_i}`, and exact `g₂(z) = z^{4k+1} / ∏ u_i^{b_i}`)! -/
 theorem fermat_infinite_familyB_shioda_mod3_and_P4_rational (q : ℕ) (hq : 2 ≤ q) :
     let k := 3 * q + 1
     let d := 6 * k
@@ -827,7 +827,7 @@ theorem fermat_infinite_familyB_shioda_mod3_and_P4_rational (q : ℕ) (hq : 2 �
     simpa only [add_assoc] using hlin'
   exact ⟨hz_eq, hz2_eq, hhyp⟩
 
-/-- Aile C karakter 6-lısı (tek `k = 6 m_q + 1`, `d = 6k`):
+/-- Family C character 6-tuple (odd `k = 6 m_q + 1`, `d = 6k`):
 `(2, 2k+2, k-4, 4k+8, 5k-2, 6k-6)`. -/
 def fermatFamilyCTuple (k : ℕ) : Fin 6 → ℕ :=
   ![2, 2 * k + 2, k - 4, 4 * k + 8, 5 * k - 2, 6 * k - 6]
@@ -958,16 +958,16 @@ private lemma fermatFamilyC_noOpp_no33 (mq : ℕ) (hmq : 1 ≤ mq) :
       (simp only [α, d, fermatFamilyCTuple, vec6_0, vec6_1, vec6_2, vec6_3, vec6_4, vec6_5];
         exact mod_ne_zero_of_not_eq_mul (by omega) (by omega) (by omega) (by omega) (by omega))
 
-/-- **SONSUZ AİLE C (TEK `k = 6 m_q + 1, m_q ≥ 1`, `d = 6k`) SHİODA + MOD-3 + `ℙ⁴`-RASYONELLİĞİ
+/-- **INFINITE FAMILY C (ODD `k = 6 m_q + 1, m_q ≥ 1`, `d = 6k`) SHIODA + MOD-3 + `ℙ⁴`-RATIONALITY
 (`fermat_infinite_familyC_odd_shioda_mod3_and_P4_rational`)**:
-Her `m_q ≥ 1` (`k = 6 m_q + 1`, `d = 36 m_q + 6`: `d = 42 #2, 78 #4, 114 #2, 150, 186, ...`) için
-`α_C(k) = (2, 2k+2, k-4, 4k+8, 5k-2, 6k-6)`:
-1. Tüm `(u, 6k) = 1` birimleri için kesin Shioda-Hodge (`∑ (u · α_C i) % d = 3 d`), ilkel
-   (`gcd(2, k-4) = 1`), karşıt-çiftsiz ve `(3+3)`-süz,
+For every `m_q ≥ 1` (`k = 6 m_q + 1`, `d = 36 m_q + 6`: `d = 42 #2, 78 #4, 114 #2, 150, 186, ...`),
+`α_C(k) = (2, 2k+2, k-4, 4k+8, 5k-2, 6k-6)` satisfies:
+1. Exact Shioda-Hodge (`∑ (u · α_C i) % d = 3 d`) for all units `(u, 6k) = 1`, primitive
+   (`gcd(2, k-4) = 1`), anti-pair-free, and `(3+3)`-free,
 2. `HasMod3CRTInvolutionSwap (6k) (α_C k) (4k + 1) 0 1`,
-3. `d₂ = s²` ile kapalı-formlu tüm-`m_q` `ℙ⁴`-rasyonelliği
+3. Closed-form all-`m_q` `ℙ⁴`-rationality with `d₂ = s²`
    (`U = s^{2 m_q - 1} d₃^{4 m_q + 2} d₅^{6 m_q} / w^k`, `z = (r/y) U V w`,
-   `z^{6k} = ∏ u_i^{a_i}` ve kesin `g₂(z) = z^{4k+1} / ∏ u_i^{b_i}`)! -/
+   `z^{6k} = ∏ u_i^{a_i}`, and exact `g₂(z) = z^{4k+1} / ∏ u_i^{b_i}`)! -/
 theorem fermat_infinite_familyC_odd_shioda_mod3_and_P4_rational (mq : ℕ) (hmq : 1 ≤ mq) :
     let k := 6 * mq + 1
     let d := 6 * k
@@ -1149,7 +1149,7 @@ theorem fermat_infinite_familyC_odd_shioda_mod3_and_P4_rational (mq : ℕ) (hmq 
     simpa only [add_assoc] using hlin'
   exact ⟨hz_eq, hz2_eq, hhyp⟩
 
-/-- Aile D karakter 6-lısı (tek `k = 6 m_q + 5`, `d = 6k`):
+/-- Family D character 6-tuple (odd `k = 6 m_q + 5`, `d = 6k`):
 `(2, 4k+2, k-2, 2k+8, 5k-4, 6k-6)`. -/
 def fermatFamilyDTuple (k : ℕ) : Fin 6 → ℕ :=
   ![2, 4 * k + 2, k - 2, 2 * k + 8, 5 * k - 4, 6 * k - 6]
@@ -1280,16 +1280,16 @@ private lemma fermatFamilyD_noOpp_no33 (mq : ℕ) (hmq : 1 ≤ mq) :
       (simp only [α, d, fermatFamilyDTuple, vec6_0, vec6_1, vec6_2, vec6_3, vec6_4, vec6_5];
         exact mod_ne_zero_of_not_eq_mul (by omega) (by omega) (by omega) (by omega) (by omega))
 
-/-- **SONSUZ AİLE D (TEK `k = 6 m_q + 5, m_q ≥ 1`, `d = 6k`) SHİODA + MOD-3 + `ℙ⁴`-RASYONELLİĞİ
+/-- **INFINITE FAMILY D (ODD `k = 6 m_q + 5, m_q ≥ 1`, `d = 6k`) SHIODA + MOD-3 + `ℙ⁴`-RATIONALITY
 (`fermat_infinite_familyD_odd_shioda_mod3_and_P4_rational`)**:
-Her `m_q ≥ 1` (`k = 6 m_q + 5`, `d = 36 m_q + 30`: `d = 66, 102 #2, 138 #2, 174, 210, ...`) için
-`α_D(k) = (2, 4k+2, k-2, 2k+8, 5k-4, 6k-6)`:
-1. Tüm `(u, 6k) = 1` birimleri için kesin Shioda-Hodge (`∑ (u · α_D i) % d = 3 d`), ilkel
-   (`gcd(2, k-2) = 1`), karşıt-çiftsiz ve `(3+3)`-süz,
+For every `m_q ≥ 1` (`k = 6 m_q + 5`, `d = 36 m_q + 30`: `d = 66, 102 #2, 138 #2, 174, 210, ...`),
+`α_D(k) = (2, 4k+2, k-2, 2k+8, 5k-4, 6k-6)` satisfies:
+1. Exact Shioda-Hodge (`∑ (u · α_D i) % d = 3 d`) for all units `(u, 6k) = 1`, primitive
+   (`gcd(2, k-2) = 1`), anti-pair-free, and `(3+3)`-free,
 2. `HasMod3CRTInvolutionSwap (6k) (α_D k) (2k + 1) 0 1`,
-3. `d₂ = s²` ile kapalı-formlu tüm-`m_q` `ℙ⁴`-rasyonelliği
+3. Closed-form all-`m_q` `ℙ⁴`-rationality with `d₂ = s²`
    (`U = s^{2 m_q + 1} d₃^{2 m_q + 3} d₅^{6 m_q + 4} / w^k`, `z = (r/y)² U V w`,
-   `z^{6k} = ∏ u_i^{a_i}` ve kesin `g₂(z) = z^{2k+1} / ∏ u_i^{b_i}`)! -/
+   `z^{6k} = ∏ u_i^{a_i}`, and exact `g₂(z) = z^{2k+1} / ∏ u_i^{b_i}`)! -/
 theorem fermat_infinite_familyD_odd_shioda_mod3_and_P4_rational (mq : ℕ) (hmq : 1 ≤ mq) :
     let k := 6 * mq + 5
     let d := 6 * k
@@ -1465,8 +1465,8 @@ theorem fermat_infinite_familyD_odd_shioda_mod3_and_P4_rational (mq : ℕ) (hmq 
     simpa only [add_assoc] using hlin'
   exact ⟨hz_eq, hz2_eq, hhyp⟩
 
-/-- Evrensel Mod-3 `V`-ayrışma karar vericisi (`d ∣ (3 * p₀ + ∑_{ε} a_k)` bir `(u, d) = 1`
-ölçeklemesi ve sabit indeks altkümesi için sağlanıyor mu?). -/
+/-- Universal Mod-3 `V`-decoupling decider (does `d ∣ (3 * p₀ + ∑_{ε} a_k)` hold for some
+`(u, d) = 1` scaling and fixed index subset?). -/
 def hasMod3VDecouplingWitness (d : ℕ) (α : Fin 6 → ℕ) (i j : Fin 6) : Prop :=
   ∃ u ∈ Finset.Ioo 0 d, Nat.Coprime u d ∧
     ∃ S : Finset (Fin 6), i ∉ S ∧ j ∉ S ∧
@@ -1477,15 +1477,15 @@ instance (d : ℕ) (α : Fin 6 → ℕ) (i j : Fin 6) :
     Decidable (hasMod3VDecouplingWitness d α i j) := by
   unfold hasMod3VDecouplingWitness; infer_instance
 
-/-- **`36 < d ≤ 156` 16 İNATÇI MOD-3 YÖRÜNGESİNİN `14/16` `V`-AYRIŞMA SAYIMI
+/-- **`14/16` `V`-DECOUPLING CENSUS OF THE 16 STUBBORN MOD-3 ORBITS IN `36 < d ≤ 156`
 (`fermat_mod3_stubborn_14_of_16_census_le_156`)**:
-`36 < d ≤ 156` aralığındaki tüm 16 Mod-3 CRT inatçı yörüngenin:
-- **14/16**'sı (`d = 42, 60, 66×2, 78×2, 102×2, 114×2, 132, 138×2, 156`) hem
-  `HasMod3CRTInvolutionSwap` hem de `hasMod3VDecouplingWitness` sağlar,
-- Yalnızca **2/16**'sı (`d = 120` `(5,6,72,85,90,102)` ve `d = 150` `(1,39,66,101,120,123)`)
-  `HasMod3CRTInvolutionSwap` sağladığı hâlde `¬ hasMod3VDecouplingWitness` verir! -/
+Among all 16 Mod-3 CRT stubborn orbits in `36 < d ≤ 156`:
+- **14/16** (`d = 42, 60, 66×2, 78×2, 102×2, 114×2, 132, 138×2, 156`) satisfy both
+  `HasMod3CRTInvolutionSwap` and `hasMod3VDecouplingWitness`,
+- Only **2/16** (`d = 120` `(5,6,72,85,90,102)` and `d = 150` `(1,39,66,101,120,123)`)
+  satisfy `HasMod3CRTInvolutionSwap` yet yield `¬ hasMod3VDecouplingWitness`! -/
 theorem fermat_mod3_stubborn_14_of_16_census_le_156 :
-    -- 14 V-ayrışan Mod-3 inatçı yörünge:
+    -- 14 V-decoupling Mod-3 stubborn orbits:
     (HasMod3CRTInvolutionSwap 42 ![2, 3, 16, 33, 36, 36] 29 0 2 ∧
       hasMod3VDecouplingWitness 42 ![2, 3, 16, 33, 36, 36] 0 2) ∧
     (HasMod3CRTInvolutionSwap 60 ![3, 4, 30, 44, 48, 51] 41 1 3 ∧
@@ -1514,7 +1514,7 @@ theorem fermat_mod3_stubborn_14_of_16_census_le_156 :
       hasMod3VDecouplingWitness 138 ![2, 21, 54, 94, 111, 132] 0 3) ∧
     (HasMod3CRTInvolutionSwap 156 ![1, 24, 53, 108, 129, 153] 53 0 2 ∧
       hasMod3VDecouplingWitness 156 ![1, 24, 53, 108, 129, 153] 0 2) ∧
-    -- Yalnızca 2 V-ayrışmayan Mod-3 inatçı yörünge (`d = 120` ve `d = 150`):
+    -- Only 2 non-V-decoupling Mod-3 stubborn orbits (`d = 120` and `d = 150`):
     (HasMod3CRTInvolutionSwap 120 ![5, 6, 72, 85, 90, 102] 41 0 3 ∧
       ¬ hasMod3VDecouplingWitness 120 ![5, 6, 72, 85, 90, 102] 0 3) ∧
     (HasMod3CRTInvolutionSwap 150 ![1, 39, 66, 101, 120, 123] 101 0 3 ∧
@@ -1576,36 +1576,36 @@ theorem fermat_mod3_stubborn_14_of_16_census_le_156 :
 
 end InfiniteMod3P4Families
 
--- === BÖLÜM 3: d = 42 #1 Kesin S₂ İşaret İkiliği & Faz 52D Ana Sentezi ===
+-- === SECTION 3: d = 42 #1 Exact S₂ Sign Dichotomy & Phase 52D Master Synthesis ===
 
 section D42FirstS2SignDichotomyAndSynthesis
 
-/-- `d = 42` #1 (`α₁ = (1, 1, 15, 32, 38, 39)`) karakter 6-lısı. -/
+/-- `d = 42` #1 (`α₁ = (1, 1, 15, 32, 38, 39)`) character 6-tuple. -/
 def fermatD42FirstTuple : Fin 6 → ℕ :=
   ![1, 1, 15, 32, 38, 39]
 
-/-- `S₂`-bölüm (`x₀ ↔ x₁`, `z ↦ ε z`, `ε = ±1`) karakter ağırlık sayımı:
-`x₀ ↔ x₁` 4-forma `-1` işareti verdiğinden `ε = +1` için hayatta kalan yoktur,
-`ε = -1` için yalnızca tek `k` (`k % 2 = 1`) karakterleri hayatta kalır! -/
+/-- `S₂`-quotient (`x₀ ↔ x₁`, `z ↦ ε z`, `ε = ±1`) character weight census:
+since `x₀ ↔ x₁` gives sign `-1` to the 4-form, there are no survivors for `ε = +1`,
+while for `ε = -1` only odd `k` (`k % 2 = 1`) characters survive! -/
 def d42FirstS2WeightCount (oddOnly : Bool) (w : ℕ) : ℕ :=
   ((Finset.Ioo 0 42).filter fun k ↦
     (if oddOnly then k % 2 = 1 else False) ∧
     (∀ i : Fin 6, (k * fermatD42FirstTuple i) % 42 ≠ 0) ∧
     (∑ i : Fin 6, (k * fermatD42FirstTuple i) % 42) = w * 42).card
 
-/-- **`d = 42` #1 `(1, 1, 15, 32, 38, 39)` KESİN `S₂` İŞARET İKİLİĞİ & ÇİFT ÖRTÜ TEOREMİ
+/-- **`d = 42` #1 `(1, 1, 15, 32, 38, 39)` EXACT `S₂` SIGN DICHOTOMY & DOUBLE COVER THEOREM
 (`fermat_d42_first_s2_quotient_sign_dichotomy`)**:
-1. **`z ↦ +z` bölümü (`Y_max(α₁) / ⟨g⟩`) açıkça `ℙ⁴`-rasyoneldir**:
-   `p = w₃³ / (y₃² y₄²)`, `y₂ = q¹⁴ y₄⁶ y₅³ / (w₃³ y₃²)`, `z = q⁵ y₄³ y₅² / w₃` kesin olarak
-   **`z⁴² = p · y₂¹⁵ · y₃³² · y₄³⁸ · y₅³⁹`** sağlar ve Hodge profili **`(0, 0, 0, 0, 0)`**'dır!
-2. **`ω_{α₁}`'i koruyan `g' : (y₀, y₁, z) ↦ (y₁, y₀, -z)` involüsyonu** `q ↦ -q` ile etkir:
-   `Q = q²` ile `p, y₂` sabit kalır, `z ↦ -z` olur ve `T = q (y₀ - y₁) w₃³ y₃² y₄` kesin olarak
-   **`T² = Q ((A + B w₃³)² - C w₃⁹)`** (`A = Q⁷ y₄⁷ y₅³`, `B = y₃² y₄ (y₃ + y₄ + y₅)`, `C = 4 y₃²`)
-   çift örtüsünü verir!
-3. **`g'`-bölümü Hodge profili tam olarak `(0, 3, 14, 3, 0)`** olup tüm 3 `h^{3,1}` sınıfı
-   **ilkel-olmayan `k ∈ {3, 7, 9}`** (`gcd(k, 42) ∈ {3, 7}`) karakterlerinden gelir! -/
+1. **The `z ↦ +z` quotient (`Y_max(α₁) / ⟨g⟩`) is explicitly `ℙ⁴`-rational**:
+   `p = w₃³ / (y₃² y₄²)`, `y₂ = q¹⁴ y₄⁶ y₅³ / (w₃³ y₃²)`, `z = q⁵ y₄³ y₅² / w₃` satisfy
+   **`z⁴² = p · y₂¹⁵ · y₃³² · y₄³⁸ · y₅³⁹`** identically, and its Hodge profile is **`(0, 0, 0, 0, 0)`**!
+2. **The `ω_{α₁}`-preserving involution `g' : (y₀, y₁, z) ↦ (y₁, y₀, -z)`** acts via `q ↦ -q`:
+   with `Q = q²`, `p, y₂` remain fixed, `z ↦ -z`, and `T = q (y₀ - y₁) w₃³ y₃² y₄` gives the exact
+   double cover
+   **`T² = Q ((A + B w₃³)² - C w₃⁹)`** (`A = Q⁷ y₄⁷ y₅³`, `B = y₃² y₄ (y₃ + y₄ + y₅)`, `C = 4 y₃²`)!
+3. **The `g'`-quotient Hodge profile is exactly `(0, 3, 14, 3, 0)`**, and all 3 `h^{3,1}` classes
+   arise from **non-primitive characters `k ∈ {3, 7, 9}`** (`gcd(k, 42) ∈ {3, 7}`)! -/
 theorem fermat_d42_first_s2_quotient_sign_dichotomy :
-    -- 1. `z ↦ +z` açık `ℙ⁴`-rasyonelliği & `q ↦ -q` altında `z ↦ -z` ve kesin çift örtü:
+    -- 1. `z ↦ +z` explicit `ℙ⁴`-rationality & `z ↦ -z` under `q ↦ -q` and exact double cover:
     (∀ {K : Type u} [Field K] (q y3 y4 y5 w3 y0 y1 : K),
       y3 ≠ 0 → y4 ≠ 0 → w3 ≠ 0 →
       let p : K := w3 ^ 3 / (y3 ^ 2 * y4 ^ 2)
@@ -1615,22 +1615,22 @@ theorem fermat_d42_first_s2_quotient_sign_dichotomy :
       let A : K := Q ^ 7 * y4 ^ 7 * y5 ^ 3
       let B : K := y3 ^ 2 * y4 * (y3 + y4 + y5)
       let C : K := 4 * y3 ^ 2
-      -- (a) Kesin derece-42 `ℙ⁴` kimliği:
+      -- (a) Exact degree-42 `ℙ⁴` identity:
       z ^ 42 = p * y2 ^ 15 * y3 ^ 32 * y4 ^ 38 * y5 ^ 39 ∧
       -- (b) `q ↦ -q` involüsyonu `y₂`'yi sabit tutar, `z`'yi `-z` yapar:
       ((-q) ^ 14 * y4 ^ 6 * y5 ^ 3 / (w3 ^ 3 * y3 ^ 2) = y2 ∧
        (-q) ^ 5 * y4 ^ 3 * y5 ^ 2 / w3 = -z) ∧
-      -- (c) `y₀ + y₁ + y₂ + y₃ + y₄ + y₅ = 0` ve `y₀ * y₁ = p` ⇒ kesin çift örtü denklemi:
+      -- (c) `y₀ + y₁ + y₂ + y₃ + y₄ + y₅ = 0` and `y₀ * y₁ = p` ⇒ exact double cover equation:
       (y0 + y1 + y2 + y3 + y4 + y5 = 0 → y0 * y1 = p →
         (q * (y0 - y1) * w3 ^ 3 * y3 ^ 2 * y4) ^ 2 = Q * ((A + B * w3 ^ 3) ^ 2 - C * w3 ^ 9))) ∧
-    -- 2. Kesin `S₂` işaret ikiliği Hodge profilleri: `(0,0,0,0,0)` vs `(0,3,14,3,0)`:
+    -- 2. Exact `S₂` sign dichotomy Hodge profiles: `(0,0,0,0,0)` vs `(0,3,14,3,0)`:
     (d42FirstS2WeightCount false 1 = 0 ∧ d42FirstS2WeightCount false 2 = 0 ∧
      d42FirstS2WeightCount false 3 = 0 ∧ d42FirstS2WeightCount false 4 = 0 ∧
      d42FirstS2WeightCount false 5 = 0) ∧
     (d42FirstS2WeightCount true 1 = 0 ∧ d42FirstS2WeightCount true 2 = 3 ∧
      d42FirstS2WeightCount true 3 = 14 ∧ d42FirstS2WeightCount true 4 = 3 ∧
      d42FirstS2WeightCount true 5 = 0) ∧
-    -- 3. Tüm 3 `h^{3,1}` karakteri kesin olarak `{3, 7, 9}` (tümü ilkel-olmayan!):
+    -- 3. All 3 `h^{3,1}` characters are exactly `{3, 7, 9}` (all non-primitive!):
     ((Finset.Ioo 0 42).filter (fun k ↦
       k % 2 = 1 ∧ (∀ i : Fin 6, (k * fermatD42FirstTuple i) % 42 ≠ 0) ∧
       (∑ i : Fin 6, (k * fermatD42FirstTuple i) % 42) = 2 * 42) = {3, 7, 9}) := by
@@ -1655,16 +1655,16 @@ theorem fermat_d42_first_s2_quotient_sign_dichotomy :
           field_simp [hy3, hy4, hw3]
           ring
 
-/-- **FAZ 52D EVRENSEL MOD-3 SONSUZ `ℙ⁴`-RASYONELLİK ANA SENTEZİ
+/-- **PHASE 52D UNIVERSAL MOD-3 INFINITE `ℙ⁴`-RATIONALITY MASTER SYNTHESIS
 (`fermat_phase52_universal_mod3_master_synthesis`)**:
-1. Tüm 4 sonsuz aile (`FamA, FamB, FamC, FamD`) her sonsuz derecede (`q ≥ 2`, `m_q ≥ 1`) kesin
-   Shioda-Hodge + Mod-3 CRT + kapalı-formlu `ℙ⁴`-rasyonelliği sağlar,
-2. `36 < d ≤ 156` aralığındaki 16 Mod-3 inatçı yörüngenin tam `14/16`'sı evrensel `V`-ayrışma
-   kriterini sağlar (yalnız `d = 120` ve `d = 150` ayrışmaz),
-3. `d = 42` #1 `(1, 1, 15, 32, 38, 39)` kesin `S₂` işaret ikiliği (`ℙ⁴` vs `(0, 3, 14, 3, 0)`
-   çift örtü),
-4. Her rasyonel bölüm modeli `Ỹ → U ← B × ℙ¹` için resmi Clay Hodge & `DefectAlgebra = 0` +
-   `ℚ[G]`-indirgenemez yörünge çöküş köprüsü! -/
+1. All 4 infinite families (`FamA, FamB, FamC, FamD`) satisfy exact Shioda-Hodge + Mod-3 CRT +
+   closed-form `ℙ⁴`-rationality in every infinite degree (`q ≥ 2`, `m_q ≥ 1`),
+2. Exactly `14/16` of the 16 Mod-3 stubborn orbits in `36 < d ≤ 156` satisfy the universal
+   `V`-decoupling criterion (only `d = 120` and `d = 150` do not decouple),
+3. `d = 42` #1 `(1, 1, 15, 32, 38, 39)` exact `S₂` sign dichotomy (`ℙ⁴` vs `(0, 3, 14, 3, 0)`
+   double cover),
+4. Formal Clay Hodge & `DefectAlgebra = 0` + `ℚ[G]`-irreducible orbit collapse bridge
+   for every rational quotient model `Ỹ → U ← B × ℙ¹`! -/
 theorem fermat_phase52_universal_mod3_master_synthesis :
     (∀ q : ℕ, 2 ≤ q →
       HasMod3CRTInvolutionSwap (6 * (3 * q + 2)) (fermatFamilyATuple (3 * q + 2))

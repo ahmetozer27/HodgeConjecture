@@ -39,7 +39,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Somut Kübik 4-Katlı (d = 3, h^{3,1} = 1) Hassett Bölen Modeli ===
+-- === SECTION 1: Concrete Cubic 4-Fold (d = 3, h^{3,1} = 1) Hassett Divisor Model ===
 
 /-- Concrete cubic fourfold (`d = 3`) IVHS testbed where `T_def = ℂ²`, `P^{2,2} = ℂ`,
 `P^{1,3} = ℂ` (`dim_ℂ P^{1,3} = 1`, K3-type!), and `ivhs α (v₁, v₂) = α * v₁`. -/
@@ -87,7 +87,7 @@ theorem cubicIVHSTestbed_unit_codim_eq_one :
     (hodgeLocus_codim_sandwich_of_ivhs_inj cubicIVHSTestbed hinj one_ne_zero).1
   omega
 
--- === BÖLÜM 2: Beşinci Derece (d = 5) 4-Katlıda Eşboyut-2 Tanığı ve Keskin Kübik–Beşli Ayrımı ===
+-- === SECTION 2: Codimension-2 Witness on a Quintic (d = 5) 4-Fold and Sharp Cubic–Quintic Separation ===
 
 /-- In `quinticIVHSTestbed` (`d = 5`, `T_def = ℂ²`, `P^{1,3} = ℂ²`), the diagonal primitive `(2, 2)`
 class `α_diag = (1, 1)` induces the identity map `ivhs (1, 1) = id : ℂ² →ₗ[ℂ] ℂ²`, so its

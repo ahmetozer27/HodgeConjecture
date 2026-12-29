@@ -41,7 +41,7 @@ open HodgeConjecture
 
 universe u
 
--- === BÖLÜM 1: Griffiths–Voisin Hodge Loci Eşboyut Üst Sınırı (codim T_α ≤ dim P^{1,3}) ===
+-- === SECTION 1: Griffiths–Voisin Hodge Loci Codimension Upper Bound (codim T_α ≤ dim P^{1,3}) ===
 
 /-- **Fundamental Infinitesimal Hodge Locus Codimension Bound**:
 For ANY finite-dimensional fourfold IVHS package `I` and ANY primitive `(2, 2)` class `α ∈ P^{2,2}`,
@@ -87,7 +87,7 @@ theorem hodgeLocus_codim_sandwich_of_ivhs_inj (I : FourfoldIVHSPackage.{u})
   have hadd := Submodule.finrank_quotient_add_finrank (I.hodgeLocusTangent α)
   omega
 
--- === BÖLÜM 2: Çoklu Hodge Loci Kesişimi İçin Eşboyut Alt-Toplamsallığı ===
+-- === SECTION 2: Codimension Subadditivity for Intersection of Multiple Hodge Loci ===
 
 /-- **Hodge Locus Intersection Codimension Subadditivity**:
 For any two primitive `(2, 2)` classes `α, β ∈ P^{2,2}`, the codimension of the simultaneous

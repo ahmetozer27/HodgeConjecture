@@ -8,54 +8,54 @@ module
 public import HodgeConjecture.Research.NormalFunctionAttack
 
 /-!
-# Faz 31: `X × X` Öz-Kaldırma (`α ⊠ α`), Köşegen-Odaklı Kusur ve Egzotik Yazışma Ayrımı
+# Phase 31: `X × X` Self-Lift (`α ⊠ α`), Diagonal-Centered Defect, and Exotic Correspondence Dichotomy
 # (`ProductDiagonalAttack`)
 
-Bu bağımsız araştırma modülü, Faz 27–30 dosyalarının hiçbirine dokunmadan **Fikir 1**'i
-(`α ⊠ α` öz-kaldırması ile `X × X` üzerinde köşegen `Δ_X` merkezli saldırı) baştan sona
-biçimselleştirir:
+Without touching any of the Phase 27–30 files, this standalone research module formalizes
+**Idea 1** (the diagonal `Δ_X`-centered attack on `X × X` via the `α ⊠ α` self-lift) from
+start to finish:
 
-1. **Çarpım İlkelliği ve Köşegen-İçeren Hiperyüzeylerde Koşulsuz Kusur (`BÖLÜM 1`)**:
-   - Segre / çarpım polarizasyonu (`IsProductPolarization`: `H_{X×X} = pr₁^* H_X + pr₂^* H_X`)
-     altında her `u, v ∈ P^{2m}(X, ℚ)` için `u ⊠ v ∈ P^{4m}(X × X, ℚ)` olduğu koşulsuz
-     kanıtlanır (`externalProd_mem_primitive_of_primitive`).
-   - Her sıfırdan farklı `α ∈ Phantom_{2m}(X, e_X)` için `α ⊠ α ∈ P^{4m}(X × X) ∩ Hdg^{2m}(X × X)`
-     olup `Δ_X` tarafından yakalandığından `X × X` üzerinde **asla hayalet değildir**
+1. **Product Primitivity and Unconditional Defect on Diagonal-Containing Hypersurfaces (`SECTION 1`)**:
+   - Under the Segre / product polarization (`IsProductPolarization`: `H_{X×X} = pr₁^* H_X + pr₂^* H_X`),
+     it is proved unconditionally that `u ⊠ v ∈ P^{4m}(X × X, ℚ)` for every
+     `u, v ∈ P^{2m}(X, ℚ)` (`externalProd_mem_primitive_of_primitive`).
+   - For every nonzero `α ∈ Phantom_{2m}(X, e_X)`, `α ⊠ α ∈ P^{4m}(X × X) ∩ Hdg^{2m}(X × X)`
+     is detected by `Δ_X` and is therefore **never phantom** on `X × X`
      (`phantom_selfExternalProd_not_phantom_on_product`).
-   - **Köşegeni içeren HER düzgün hiperyüzey** `i_Z : Z^{4m-1} ⟶ X × X` (`j_Δ ≫ i_Z = Δ_X`)
-     `α ⊠ α`'yı tespit eder (`i_Z^*(α ⊠ α) ≠ 0`), `(i_Z)_*(1_Z) = k • H_{X×X}` sağlandığında
-     **koşulsuz olarak önemsiz-olmayan global `ℚ`-faktöriyellik kusuruna** sahiptir
-     (`diagonalContainingHypersurface_detects_selfLift_and_forces_defect`), ve
-     `Bl_{Δ_X}(X × X)` patlatmasının istisnai böleni `E = ℙ(T_X)` üzerinde de
-     `p_E^*(α ⌣ α) ≠ 0` gerçekleşir (`diagonalBlowupExceptional_detects_selfLift`).
-2. **Çift-Baskınlık Katılığı ve Hodge–Riemann Cauchy–Schwarz Sınırı (`BÖLÜM 2`)**:
-   - Her düzgün projektif `2m`-katlı yazışması `g : Y^{2m} ⟶ X × X` (izdüşümleri `p₁, p₂ : Y → X`)
-     için kesin eşleşme kimliği kanıtlanır (`correspondence_pushforward_pairing_externalProd`):
+   - **EVERY smooth hypersurface containing the diagonal** `i_Z : Z^{4m-1} ⟶ X × X` (`j_Δ ≫ i_Z = Δ_X`)
+     detects `α ⊠ α` (`i_Z^*(α ⊠ α) ≠ 0`), has **unconditionally nontrivial global `ℚ`-factoriality
+     defect** whenever `(i_Z)_*(1_Z) = k • H_{X×X}`
+     (`diagonalContainingHypersurface_detects_selfLift_and_forces_defect`), and
+     `p_E^*(α ⌣ α) ≠ 0` also holds on the exceptional divisor `E = ℙ(T_X)` of the blowup
+     `Bl_{Δ_X}(X × X)` (`diagonalBlowupExceptional_detects_selfLift`).
+2. **Bi-Dominance Rigidity and Hodge–Riemann Cauchy–Schwarz Bound (`SECTION 2`)**:
+   - For every smooth projective `2m`-fold correspondence `g : Y^{2m} ⟶ X × X` (with projections
+     `p₁, p₂ : Y → X`), an exact pairing identity is proved (`correspondence_pushforward_pairing_externalProd`):
      `⟨g_*(1_Y), u ⊠ v⟩_{X × X} = ⟨p₁^* u, p₂^* v⟩_Y`.
-   - **Çift-Baskınlık Katılığı (`phantom_selfLift_ortho_nonDominant_correspondence`)**:
-     `p₁` veya `p₂` baskın değilse (`(p₁)_*(1_Y) = 0` veya `(p₂)_*(1_Y) = 0`),
+   - **Bi-Dominance Rigidity (`phantom_selfLift_ortho_nonDominant_correspondence`)**:
+     If `p₁` or `p₂` is not dominant (`(p₁)_*(1_Y) = 0` or `(p₂)_*(1_Y) = 0`), then
      `⟨g_*(1_Y), α ⊠ α⟩_{X×X} = 0`!
-   - **Hodge–Riemann Cauchy–Schwarz ve Pozitif Derece Teoremi
+   - **Hodge–Riemann Cauchy–Schwarz and Positive Degree Theorem
      (`phantom_selfLift_correspondence_cauchySchwarz_and_posDegrees`)**:
-     `(p₁)_*(1_Y) = d₁ • 1_X` ve `(p₂)_*(1_Y) = d₂ • 1_X` için
-     `⟨g_*(1_Y), α ⊠ α⟩_{X×X}^2 ≤ d₁ * d₂ * ⟨α, α⟩_X^2` ve eşleşme sıfırdan farklıysa
-     zorunlu olarak `0 < d₁` ve `0 < d₂`!
-3. **`H^{2m, 0}(X) ≠ 0` Bariyerini Müttefike Çevirme (`BÖLÜM 3`)**:
+     For `(p₁)_*(1_Y) = d₁ • 1_X` and `(p₂)_*(1_Y) = d₂ • 1_X`,
+     `⟨g_*(1_Y), α ⊠ α⟩_{X×X}^2 ≤ d₁ * d₂ * ⟨α, α⟩_X^2`, and if the pairing is nonzero,
+     necessarily `0 < d₁` and `0 < d₂`!
+3. **Turning the `H^{2m, 0}(X) ≠ 0` Barrier into an Ally (`SECTION 3`)**:
    - `H^{2m, 0}(X) ≠ ⊥ → T_{tr}(X) ≠ ⊥` (`pureTranscendental_nontrivial_of_topHolomorphic_ne_bot`).
-   - **`phantom_eq_zero_of_selfLift_in_diag_add_split`**: `T_{tr}(X) ≠ ⊥` olan (dolayısıyla
-     `H^{2m, 0}(X) ≠ 0` sağlayan **HER**) indirgenemez `2m`-katlıda `α ⊠ α` sınıfının orta
-     kohomoloji üzerindeki etkisi `ℚ • [Δ_X] + (Left ⊔ Right)` içindeyse **`α = 0` koşulsuzdur**!
-   - **`phantomProjector_eq_zero_of_irreducible_pullbackKernel`**: `K(X)` indirgenemez bir Hodge
-     alt-yapısıysa ve `T_{tr}(X) ≠ ⊥` ise `(Π_{Phantom})_* = 0` koşulsuzdur (ve bu tür bir
-     `W^{2m}` tarafından baskılanan her `X^{2m}` üzerinde de `(Π_{Phantom})_* = 0` düşer!).
-   - **`phantomProjector_eq_zero_of_scalar_algCorr_on_kernel`**: Her cebirsel yazışma `K(X)`
-     üzerinde `N^1_sm` modülünde skaler etki ediyorsa ve `α ⊠ α ∈ Alg^{2m}(X × X)` ise `α = 0`!
-4. **Kesin İkili Çatal Teoremi (`BÖLÜM 4`)**:
-   - **`phantom_forces_exotic_correspondence_or_product_counterexample`**: `H^{2m, 0}(X) ≠ 0`
-     sağlayan her `2m`-katlıda sıfırdan farklı herhangi bir `α ∈ Phantom_{2m}(X, e_X)` zorunlu
-     olarak ya (A) `X × X` üzerinde **hayalet-olmayan** ilkel Hodge sınıfı `α ⊠ α`'nın cebirsel
-     olmamasına (`¬ SatisfiesClayHodgeConjectureAt (4*m) (X × X) (2*m)`), ya da (B) `K(X)`'i
-     parçalayan **egzotik bir cebirsel öz-yazışmanın** varlığına yol açar!
+   - **`phantom_eq_zero_of_selfLift_in_diag_add_split`**: On **EVERY** irreducible `2m`-fold
+     with `T_{tr}(X) ≠ ⊥` (hence satisfying `H^{2m, 0}(X) ≠ 0`), if the action of `α ⊠ α` on
+     middle cohomology lies in `ℚ • [Δ_X] + (Left ⊔ Right)`, then **`α = 0` is unconditional**!
+   - **`phantomProjector_eq_zero_of_irreducible_pullbackKernel`**: If `K(X)` is an irreducible Hodge
+     substructure and `T_{tr}(X) ≠ ⊥`, then `(Π_{Phantom})_* = 0` is unconditional (and
+     `(Π_{Phantom})_* = 0` also descends to every `X^{2m}` dominated by such a `W^{2m}`!).
+   - **`phantomProjector_eq_zero_of_scalar_algCorr_on_kernel`**: If every algebraic correspondence
+     acts as a scalar modulo `N^1_sm` on `K(X)` and `α ⊠ α ∈ Alg^{2m}(X × X)`, then `α = 0`!
+4. **Exact Binary Fork Theorem (`SECTION 4`)**:
+   - **`phantom_forces_exotic_correspondence_or_product_counterexample`**: On every `2m`-fold
+     satisfying `H^{2m, 0}(X) ≠ 0`, any nonzero `α ∈ Phantom_{2m}(X, e_X)` necessarily forces
+     either (A) the **non-phantom** primitive Hodge class `α ⊠ α` on `X × X` to be non-algebraic
+     (`¬ SatisfiesClayHodgeConjectureAt (4*m) (X × X) (2*m)`), or (B) the existence of an **exotic
+     algebraic self-correspondence** splitting `K(X)`!
 -/
 
 @[expose] public section
@@ -70,7 +70,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === YEREL YARDIMCILAR (Simetri, Çarpım Eşleşmesi ve HR Cauchy–Schwarz) ===
+-- === LOCAL HELPERS (Symmetry, Product Pairing, and HR Cauchy–Schwarz) ===
 
 section LocalProductHelpers
 
@@ -194,7 +194,7 @@ private lemma pda_primitive_hodge_cauchySchwarz {Y : Scheme.{u}} {m : ℕ}
 
 end LocalProductHelpers
 
--- === BÖLÜM 1: Çarpım İlkelliği ve Köşegen-İçeren Hiperyüzeylerde Koşulsuz Kusur ===
+-- === SECTION 1: Product Primitivity and Unconditional Defect on Diagonal-Containing Hypersurfaces ===
 
 section ProductPrimitivityAndDiagonalDefect
 
@@ -511,7 +511,7 @@ theorem diagonalBlowupExceptional_detects_selfLift {X E : Scheme.{u}} {m : ℕ}
 
 end ProductPrimitivityAndDiagonalDefect
 
--- === BÖLÜM 2: Çift-Baskınlık Katılığı ve Hodge–Riemann Cauchy–Schwarz Sınırı ===
+-- === SECTION 2: Bi-Dominance Rigidity and Hodge–Riemann Cauchy–Schwarz Bound ===
 
 section DoubleDominanceAndCauchySchwarz
 
@@ -718,7 +718,7 @@ theorem phantom_selfLift_correspondence_cauchySchwarz_and_posDegrees {X Y : Sche
 
 end DoubleDominanceAndCauchySchwarz
 
--- === BÖLÜM 3: H^{2m, 0}(X) ≠ 0 Bariyerini Müttefike Çevirme ===
+-- === SECTION 3: Turning the H^{2m, 0}(X) ≠ 0 Barrier into an Ally ===
 
 section TurningTopHolomorphicIntoAnAlly
 
@@ -1002,7 +1002,7 @@ theorem phantom_eq_zero_of_scalar_action_on_kernel {X : Scheme.{u}} {m : ℕ} (h
 
 end TurningTopHolomorphicIntoAnAlly
 
--- === BÖLÜM 4: Kesin İkili Çatal Teoremi (Ürün Karşıt Örneği vs. Egzotik Öz-Yazışma) ===
+-- === SECTION 4: Exact Binary Fork Theorem (Product Counterexample vs. Exotic Self-Correspondence) ===
 
 section ProductCounterexampleOrExoticCorrespondenceDichotomy
 

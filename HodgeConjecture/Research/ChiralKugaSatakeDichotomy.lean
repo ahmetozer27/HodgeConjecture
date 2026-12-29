@@ -48,7 +48,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Tamamlayıcı İdempotent P_-, Kompleks Operatör J_- ve Cl⁺(V ⊕ V) = M_+ ⊕ M_- ===
+-- === SECTION 1: Complementary Idempotent P_-, Complex Operator J_-, and Cl⁺(V ⊕ V) = M_+ ⊕ M_- ===
 
 /-- The **minus-chirality (complementary) idempotent**
 `P_- := (1/2) • (1 + J₁ * J₂) ∈ Cl⁺(V ⊕ V)`. -/
@@ -200,7 +200,7 @@ theorem doubledJMinus_sq_and_absorption {k : ℤ} {V : PolarizedHodgeStructure k
       zero_mul, mul_zero]
   exact ⟨hsq, habs1, habs2, hortho1, hortho2⟩
 
--- === BÖLÜM 2: K Elemanının M_- İçine Yerelleşmesi ve K * J_- = -J_- * K Ters-Değişmesi ===
+-- === SECTION 2: Localization of K into M_- and the Anticommutation K * J_- = -J_- * K ===
 
 /-- **Minus-Chirality Localization of `K`**:
 Because `K * P_+ = 0 = P_+ * K` and `P_- = 1 - P_+`, the linear cross-bivector
@@ -327,7 +327,7 @@ theorem doubledB1B2_mul_minusIdempotent_and_JMinus {k : ℤ} {V : PolarizedHodge
   · rw [hB, sub_mul, Algebra.smul_mul_assoc, hPJ1, smul_zero, one_mul, zero_sub]
   · rw [hB, mul_sub, Algebra.mul_smul_comm, hPJ2, smul_zero, mul_one, zero_sub]
 
--- === BÖLÜM 3: 3. ÖZGÜN TEOREM — Kiral Cayley–Spin İkiliği ve Eşlenik-Örgüleme Teoremi ===
+-- === SECTION 3: 3RD ORIGINAL THEOREM — Chiral Cayley–Spin Duality and Conjugate-Intertwining Theorem ===
 
 /-- **THE CHIRAL CAYLEY–SPIN DICHOTOMY THEOREM (`[NOVEL-THEOREM]`)**:
 Across the chiral direct-sum decomposition `Cl⁺(V ⊕ V) = M_+ ⊕ M_-`, the 4-plane Cayley–Spin rotor

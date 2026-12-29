@@ -10,62 +10,61 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
-# Faz 54D: Shioda (1979) İki-Çiftli Koni-Birleşimi Tümevarımı, `78 #2 / 78 #5 / 150 / d = 60 /
-# X₁₀₂⁴ / X₁₀₄⁴ / X₁₁₂⁴` Tam Kapanışları, `d = 70 #3*` Kubert–Aoki Engeli & Sonsuz Mod-5 `ξ_{5k}`
+# Phase 54D: Shioda (1979) Two-Pair Cone-Join Induction, Complete Closures of `78 #2 / 78 #5 / 150 / d = 60 /
+# X₁₀₂⁴ / X₁₀₄⁴ / X₁₁₂⁴`, `d = 70 #3*` Kubert–Aoki Obstruction & Infinite Mod-5 `ξ_{5k}`
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, saf çekirdek `decide +kernel`), Faz 53D'nin Fermat
-4-katlı sınırını **tam kapanışlara** yükseltir:
+This standalone research module **defines no new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, pure kernel `decide +kernel`), and upgrades the Fermat
+4-fold frontier of Phase 53D to **complete closures**:
 
-1. **Bölüm 1 — Evrensel Shioda (1979) İki-Çiftli Koni-Birleşimi Motoru & Resmi Clay Köprüsü**:
+1. **Section 1 — Universal Shioda (1979) Two-Pair Cone-Join Engine & Formal Clay Bridge**:
    - `IsPure11FermatSurface`, `IsShiodaTwoPairStep`, `ClosesToPure33ByTwoPairSteps`:
-     `α ∪ (c₁, d-c₁) ∪ (c₂, d-c₂) = β ∪ v₄` çoklu-küme kimliğiyle saf `(1,1)` Fermat yüzeyleri
-     üzerinden `k`-adımlı tümevarımlı kapanış.
+     `k`-step inductive closure via pure `(1,1)` Fermat surfaces using the multiset identity
+     `α ∪ (c₁, d-c₁) ∪ (c₂, d-c₂) = β ∪ v₄`.
    - `shioda_two_pair_step_preserves_hodge_fourfold` &
-     `shioda_two_pair_cone_join_rational_map_identities`: `X_d⁴ × X_d² × ℙ¹ → X_d⁸` koni-birleşimi
-     ve `X_d⁴ × X_d⁰ × X_d⁰ → X_d⁸` iki-çift gömülmesi + resmi Clay Lefschetz `(1,1)` aktarımı.
-2. **Bölüm 2 — Faz 53D'nin TÜM 3 İnatçı Sınırının (`78 #2`, `78 #5`, `150` — `16/16` Mod-3 `%100`!)
-   ve `d = 60` (`400/400`) Tam Kapanışı**:
-   - `fermat_d78_second_and_fifth_closed_by_pure_two_pair_surfaces`: Hem `d = 78 #2` hem `d = 78 #5`
-     2 adımda yalnızca saf `(1,1)` Lefschetz yüzeyleriyle Shioda `3+3`'e kapanır!
-   - `fermat_d150_closed_to_xi25_and_16_of_16_mod3_complete`: `d = 150` 3 adımda `6 · ξ₂₅`
-     (`X₂₅⁴`, asal-kuvvet `5²`) yörüngesine kapanır + ikili K3-CM `X₅₀²` indirgemesi + işaretli-`V`
-     çift örtüsü `(d₂ - 3) W² + (U³ + d₀ + d₁) W + d₃ = 0`!
-   - `fermat_d60_all_six_survivors_closed_one_hop_400_of_400`: `d = 60` tüm `6/6` kalıntı 1 adımda
-     saf `3+3`'e kapanır (`400/400 = %100`)!
-3. **Bölüm 3 — Eylül 2026 `m ≤ 100` Eşiği Üstü Çift Bileşik Fermat 4-Katlıları (`X₁₀₂⁴`, `X₁₀₄⁴`,
-   `X₁₁₂⁴`) Tam Sertifikaları**:
-   - `fermat_d104_complete_two_witness_closure`: `X₁₀₄⁴` (`104 = 2³·13`, `76/76` yörünge) için
-     tüm `2/2` non-`3+3` yörünge (`d = 52` ve `d = 104`) 1 adımda saf `3+3`'e kapanır!
-   - `fermat_d112_complete_eight_witness_closure`: `X₁₁₂⁴` (`112 = 2⁴·7`, `128/128` yörünge) için
-     tüm `8/8` non-`3+3` yörünge (`d = 56` ve `d = 112`) 1 adımda saf `3+3`'e kapanır!
-   - `fermat_d102_complete_twentyfive_witness_closure`: `X₁₀₂⁴` (`102 = 2·3·17`, 3 farklı asal,
-     `95/95` yörünge!) için tüm `25/25` non-`3+3` yörünge (`≤ 2` adımda saf `3+3`) kapanır!
-4. **Bölüm 4 — `d = 70 #3*` (`14 ∣ x`) & `d = 78 #5` Mod-2 Kubert–Aoki/Yamamoto Engelleri +
-   Sonsuz Mod-5 `ξ_{5k}` Ailesi (`∀ k ≥ 3`)**:
-   - `fermat_d70_thirty_of_thirtyone_closed_and_unique_open_mod2_obstruction`: Rinaldi (Eylül 2026)
-     tek açık `d = 70` yörüngesi `(1, 20, 24, 42, 61, 62)` için 4 elemanlı `supp = {14, 28, 42, 56}`
-     kesin mod-2 Kubert–Aoki parite kanıtı + `#1, #4, #5` yörüngelerinin `Aoki-Mod5`'e kapanışı!
-   - `fermat_d78_fifth_yamamoto_mod2_obstruction_yet_pure_surface_closed`: `d = 78 #5` üzerinde
-     12 elemanlı gerçek Mod-2 Yamamoto engeli (`¬ InIntegralHDLattice`) ile saf `(1,1)` kapanışın
-     birlikteliği.
-   - `fermat_infinite_mod5_xi_universal_shioda_hodge_and_hd`: **TÜM `k ≥ 3`** için `ξ_{5k}`
-     evrensel Shioda-Hodge + 4 terimli tam sayılı `HD(5, 1)` + `det = -5k` döngüsel örtü özdeşliği!
+     `shioda_two_pair_cone_join_rational_map_identities`: `X_d⁴ × X_d² × ℙ¹ → X_d⁸` cone-join
+     and `X_d⁴ × X_d⁰ × X_d⁰ → X_d⁸` two-pair embedding + formal Clay Lefschetz `(1,1)` transfer.
+2. **Section 2 — Complete Closure of ALL 3 Stubborn Frontiers of Phase 53D (`78 #2`, `78 #5`, `150` — `16/16` Mod-3 `100%`!)
+   and `d = 60` (`400/400`)**:
+   - `fermat_d78_second_and_fifth_closed_by_pure_two_pair_surfaces`: Both `d = 78 #2` and `d = 78 #5`
+     close to Shioda `3+3` in 2 steps using only pure `(1,1)` Lefschetz surfaces!
+   - `fermat_d150_closed_to_xi25_and_16_of_16_mod3_complete`: `d = 150` closes in 3 steps to the `6 · ξ₂₅`
+     (`X₂₅⁴`, prime-power `5²`) orbit + dual K3-CM `X₅₀²` reduction + signed-`V`
+     double cover `(d₂ - 3) W² + (U³ + d₀ + d₁) W + d₃ = 0`!
+   - `fermat_d60_all_six_survivors_closed_one_hop_400_of_400`: `d = 60` closes all `6/6` survivors in 1 step
+     to pure `3+3` (`400/400 = 100%`)!
+3. **Section 3 — Complete Certificates for Even Composite Fermat 4-Folds Above the September 2026 `m ≤ 100` Threshold (`X₁₀₂⁴`, `X₁₀₄⁴`,
+   `X₁₁₂⁴`)**:
+   - `fermat_d104_complete_two_witness_closure`: For `X₁₀₄⁴` (`104 = 2³·13`, `76/76` orbits),
+     all `2/2` non-`3+3` orbits (`d = 52` and `d = 104`) close to pure `3+3` in 1 step!
+   - `fermat_d112_complete_eight_witness_closure`: For `X₁₁₂⁴` (`112 = 2⁴·7`, `128/128` orbits),
+     all `8/8` non-`3+3` orbits (`d = 56` and `d = 112`) close to pure `3+3` in 1 step!
+   - `fermat_d102_complete_twentyfive_witness_closure`: For `X₁₀₂⁴` (`102 = 2·3·17`, 3 distinct primes,
+     `95/95` orbits!), all `25/25` non-`3+3` orbits close (to pure `3+3` in `≤ 2` steps)!
+4. **Section 4 — `d = 70 #3*` (`14 ∣ x`) & `d = 78 #5` Mod-2 Kubert–Aoki/Yamamoto Obstructions +
+   Infinite Mod-5 `ξ_{5k}` Family (`∀ k ≥ 3`)**:
+   - `fermat_d70_thirty_of_thirtyone_closed_and_unique_open_mod2_obstruction`: For Rinaldi's (September 2026)
+     unique open `d = 70` orbit `(1, 20, 24, 42, 61, 62)`, exact 4-element `supp = {14, 28, 42, 56}`
+     mod-2 Kubert–Aoki parity proof + closure of orbits `#1, #4, #5` to `Aoki-Mod5`!
+   - `fermat_d78_fifth_yamamoto_mod2_obstruction_yet_pure_surface_closed`: Coexistence on `d = 78 #5`
+     of a genuine 12-element Mod-2 Yamamoto obstruction (`¬ InIntegralHDLattice`) and pure `(1,1)` closure.
+   - `fermat_infinite_mod5_xi_universal_shioda_hodge_and_hd`: For **ALL `k ≥ 3`**, `ξ_{5k}`
+     universal Shioda–Hodge + 4-term integral `HD(5, 1)` + `det = -5k` cyclic cover identity!
 
-## Hakem-Şeffaf Kapsam Ayrımı
-- **Lean 4 çekirdeğinde koşulsuz kanıtlananlar**:
-  1. Bu dosyada sabitlenmiş `6 / 2 / 8 / 25` kalıntı tanığının saf `(1,1)` iki-çiftli koni-birleşimi
-     adımlarıyla `HasShioda33SurfaceJoin`'e kapanışı, `d = 70` / `d = 78` mod-2 parite engelleri,
-     sonsuz `ξ_{5k}` özdeşlikleri, afin koni-birleşimi denklemleri ve soyut `Y⁴ × S² ⟶ X⁸` Clay
-     Lefschetz/Gysin adımı (`shioda_two_pair_clay_lefschetz_gysin_bridge`).
-  2. İlgili derecelerdeki **tüm** ilkel ve ilkel-olmayan karşıt-çiftsiz Shioda–Hodge 6-lıları için
-     evrensel `∀ α : Fin 6 → ℕ` eksiksizlik kanıtı tamamlayıcı
-     `FermatTwoPairExhaustiveCompleteness.lean` modülünde Python'a sıfır bağımlılıkla verilmiştir.
-- **Literatür köprüsü (Shioda 1979)**:
-  - `ClosesToPure33ByTwoPairSteps k d α` kombinatoryal kapanışlarının somut Fermat 4-katlısı
-    `X_d⁴ ⊂ ℙ⁵` üzerindeki geometrik cebirselliğe (`α ∈ Alg²(X_d⁴)`) aktarımı klasik Shioda (1979)
-    koni-birleşimi + iptal (*cancellation*) teoremine dayanır; somut `X_d⁴` şeması üzerinde bu iptal
-    köprüsü repoda ayrıca biçimselleştirilmemiştir ve hiçbir sahte/gizli hipotez eklenmemiştir.
+## Referee-Transparent Scope Separation
+- **Proven unconditionally in the Lean 4 kernel**:
+  1. Closure of the `6 / 2 / 8 / 25` survivor witnesses fixed in this file via pure `(1,1)` two-pair cone-join
+     steps to `HasShioda33SurfaceJoin`, `d = 70` / `d = 78` mod-2 parity obstructions,
+     infinite `ξ_{5k}` identities, affine cone-join equations, and the abstract `Y⁴ × S² ⟶ X⁸` Clay
+     Lefschetz/Gysin step (`shioda_two_pair_clay_lefschetz_gysin_bridge`).
+  2. The universal `∀ α : Fin 6 → ℕ` completeness proof for **all** primitive and non-primitive
+     opposite-pair-free Shioda–Hodge 6-tuples in the respective degrees is provided in the companion
+     `FermatTwoPairExhaustiveCompleteness.lean` module with zero Python dependency.
+- **Literature bridge (Shioda 1979)**:
+  - The transfer of combinatorial closures `ClosesToPure33ByTwoPairSteps k d α` to geometric algebraicity
+    (`α ∈ Alg²(X_d⁴)`) on the concrete Fermat 4-fold `X_d⁴ ⊂ ℙ⁵` relies on the classical Shioda (1979)
+    cone-join + *cancellation* theorem; on the concrete `X_d⁴` scheme, this cancellation bridge is not
+    separately formalized in the repository, and no fake or hidden hypotheses have been added.
 -/
 
 @[expose] public section
@@ -78,11 +77,11 @@ open scoped BigOperators Matrix
 
 universe u
 
--- === BÖLÜM 1: Evrensel Shioda (1979) İki-Çiftli Koni-Birleşimi Motoru & Resmi Clay Köprüsü ===
+-- === SECTION 1: Universal Shioda (1979) Two-Pair Cone-Join Engine & Formal Clay Bridge ===
 
 section ShiodaTwoPairConeJoinEngine
 
-/-- Bir Fermat yüzeyi karakter 4-lüsünün tüm `t ∈ (ℤ/dℤ)^×` için saf `(1,1)` (`2 * d`) olması. -/
+/-- Property that a Fermat surface character 4-tuple is pure `(1,1)` (`2 * d`) for all `t ∈ (ℤ/dℤ)^×`. -/
 def IsPure11FermatSurface (d : ℕ) (v : Fin 4 → ℕ) : Prop :=
   (∀ i : Fin 4, 1 ≤ v i ∧ v i ≤ d - 1) ∧
   (∀ t ∈ Finset.Ioo 0 d, Nat.Coprime t d → (∑ i : Fin 4, (t * v i) % d) = 2 * d)
@@ -90,9 +89,9 @@ def IsPure11FermatSurface (d : ℕ) (v : Fin 4 → ℕ) : Prop :=
 instance (d : ℕ) (v : Fin 4 → ℕ) : Decidable (IsPure11FermatSurface d v) := by
   unfold IsPure11FermatSurface; infer_instance
 
-/-- Evrensel Shioda (1979) iki-çiftli koni-birleşimi tek-adım tanığı:
-`α ∪ (c₁, d - c₁) ∪ (c₂, d - c₂)` ile `β ∪ v` 10-lu listeleri aynı çoklu-kümeyi verir ve
-`v : Fin 4 → ℕ` bir saf `(1,1)` Fermat yüzeyi karakteridir! -/
+/-- Universal Shioda (1979) two-pair cone-join single-step witness:
+the 10-tuples `α ∪ (c₁, d - c₁) ∪ (c₂, d - c₂)` and `β ∪ v` yield the same multiset, and
+`v : Fin 4 → ℕ` is a pure `(1,1)` Fermat surface character! -/
 def IsShiodaTwoPairStep (d : ℕ) (α β : Fin 6 → ℕ) (v : Fin 4 → ℕ) (c₁ c₂ : ℕ) : Prop :=
   1 ≤ c₁ ∧ c₁ < d ∧ 1 ≤ c₂ ∧ c₂ < d ∧
   (∀ i : Fin 6, 1 ≤ α i ∧ α i ≤ d - 1) ∧
@@ -105,14 +104,14 @@ instance (d : ℕ) (α β : Fin 6 → ℕ) (v : Fin 4 → ℕ) (c₁ c₂ : ℕ)
     Decidable (IsShiodaTwoPairStep d α β v c₁ c₂) := by
   unfold IsShiodaTwoPairStep; infer_instance
 
-/-- Saf `(1,1)` Fermat yüzeyleriyle `k` adımda saf Shioda `3+3` birleşimine kapanma koşulu. -/
+/-- Condition for closing to a pure Shioda `3+3` join in `k` steps via pure `(1,1)` Fermat surfaces. -/
 def ClosesToPure33ByTwoPairSteps : ℕ → ℕ → (Fin 6 → ℕ) → Prop
   | 0, d, α => HasShioda33SurfaceJoin d α
   | n + 1, d, α =>
       ∃ (β : Fin 6 → ℕ) (v : Fin 4 → ℕ) (c₁ c₂ : ℕ),
         IsShiodaTwoPairStep d α β v c₁ c₂ ∧ ClosesToPure33ByTwoPairSteps n d β
 
-/-- Yardımcı: `1 ≤ c < d` ve `Nat.Coprime t d` iken `(t * c) % d + (t * (d - c)) % d = d`. -/
+/-- Helper: `(t * c) % d + (t * (d - c)) % d = d` when `1 ≤ c < d` and `Nat.Coprime t d`. -/
 private lemma s54_mul_mod_compl {d t c : ℕ} (hc1 : 1 ≤ c) (hcd : c < d)
     (hcop : Nat.Coprime t d) : (t * c) % d + (t * (d - c)) % d = d := by
   have hd : 0 < d := by omega
@@ -132,7 +131,7 @@ private lemma s54_mul_mod_compl {d t c : ℕ} (hc1 : 1 ≤ c) (hcd : c < d)
     nlinarith
   rw [hk1, mul_one] at hk; exact hk
 
-/-- Yardımcı: `∀ x ∈ l₁ ++ l₂, l₁.count x = l₂.count x → List.Perm l₁ l₂`. -/
+/-- Helper: `∀ x ∈ l₁ ++ l₂, l₁.count x = l₂.count x → List.Perm l₁ l₂`. -/
 private lemma list_perm_of_count_eq_union {l₁ l₂ : List ℕ}
     (h : ∀ x ∈ l₁ ++ l₂, l₁.count x = l₂.count x) : List.Perm l₁ l₂ := by
   rw [List.perm_iff_count]
@@ -142,11 +141,11 @@ private lemma list_perm_of_count_eq_union {l₁ l₂ : List ℕ}
   · rw [List.mem_append, not_or] at ha
     rw [List.count_eq_zero.mpr ha.1, List.count_eq_zero.mpr ha.2]
 
-/-- **EVRENSEL SHIODA İKİ-ÇİFTLİ ADIM HODGE KORUNUMU
+/-- **UNIVERSAL SHIODA TWO-PAIR STEP HODGE PRESERVATION
 (`shioda_two_pair_step_preserves_hodge_fourfold`)**:
-Her `d ≥ 2`, `α, β, v, c₁, c₂` için `IsShiodaTwoPairStep d α β v c₁ c₂` ve
-`IsShiodaHodgeGeneral 2 d β` sağlanıyorsa **`IsShiodaHodgeGeneral 2 d α`** koşulsuz sağlanır;
-tümevarımla `ClosesToPure33ByTwoPairSteps k d α → IsShiodaHodgeGeneral 2 d α`! -/
+For every `d ≥ 2` and `α, β, v, c₁, c₂`, if `IsShiodaTwoPairStep d α β v c₁ c₂` and
+`IsShiodaHodgeGeneral 2 d β` hold, then **`IsShiodaHodgeGeneral 2 d α`** holds unconditionally;
+by induction, `ClosesToPure33ByTwoPairSteps k d α → IsShiodaHodgeGeneral 2 d α`! -/
 theorem shioda_two_pair_step_preserves_hodge_fourfold {d : ℕ} {α β : Fin 6 → ℕ}
     {v : Fin 4 → ℕ} {c₁ c₂ : ℕ}
     (hStep : IsShiodaTwoPairStep d α β v c₁ c₂)
@@ -168,7 +167,7 @@ theorem shioda_two_pair_step_preserves_hodge_fourfold {d : ℕ} {α β : Fin 6 �
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hsum_eq
   omega
 
-/-- Tümevarımlı kapanıştan otomatik 4-katlı Shioda-Hodge sonucu. -/
+/-- Automatic 4-fold Shioda–Hodge corollary from inductive closure. -/
 theorem closesToPure33_implies_hodge_fourfold :
     ∀ {k d : ℕ} {α : Fin 6 → ℕ}, ClosesToPure33ByTwoPairSteps k d α →
       IsShiodaHodgeGeneral 2 d α
@@ -177,17 +176,17 @@ theorem closesToPure33_implies_hodge_fourfold :
       shioda_two_pair_step_preserves_hodge_fourfold hStep
         (closesToPure33_implies_hodge_fourfold hRest)
 
-/-- **SHIODA (1979) İKİ-ÇİFTLİ KONİ-BİRLEŞİMİ RASYONEL HARİTA & RESMİ CLAY LEFSCHETZ KÖPRÜSÜ
+/-- **SHIODA (1979) TWO-PAIR CONE-JOIN RATIONAL MAP & FORMAL CLAY LEFSCHETZ BRIDGE
 (`shioda_two_pair_cone_join_rational_map_identities`)**:
-Her `K` cisminde:
-1. Fermat koni-birleşimi `X_d⁴ × X_d² × ℙ¹ → X_d⁸`: `(u·x₀..u·x₅, v·z₀..v·z₃)` kesin olarak
-   `X_d⁸` üzerindedir (`∑ (u x_i)^d + ∑ (v z_j)^d = 0`),
-2. İki-karşıt-çift gömülmesi `X_d⁴ × X_d⁰ × X_d⁰ → X_d⁸`: `w₁^d + w₂^d = 0` ve `w₃^d + w₄^d = 0`
-   iken `(u·x₀..u·x₅, v₁·w₁, v₁·w₂, v₂·w₃, v₂·w₄)` kesin olarak `X_d⁸` üzerindedir!
-3. Resmi Clay hedefinde herhangi bir düzgün projektif 4-katlı `Y⁴` üzerindeki cebirsel sınıf
-   `α ∈ Alg²(Y⁴)` ile herhangi bir düzgün projektif yüzey `S²` üzerindeki saf Hodge sınıfı
-   `β ∈ Hdg¹(S²)` dış çarpımı `α ⊠ β` (Lefschetz `(1,1)` ile!) koşulsuz olarak `Alg³(Y⁴ × S²)`
-   içindedir ve her morfizma `f : Y⁴ × S² ⟶ X⁸` altındaki Gysin ileri-itimi `Alg⁴(X⁸)` içindedir! -/
+Over any field `K`:
+1. Fermat cone-join `X_d⁴ × X_d² × ℙ¹ → X_d⁸`: `(u·x₀..u·x₅, v·z₀..v·z₃)` lies strictly on
+   `X_d⁸` (`∑ (u x_i)^d + ∑ (v z_j)^d = 0`),
+2. Two-opposite-pair embedding `X_d⁴ × X_d⁰ × X_d⁰ → X_d⁸`: when `w₁^d + w₂^d = 0` and `w₃^d + w₄^d = 0`,
+   `(u·x₀..u·x₅, v₁·w₁, v₁·w₂, v₂·w₃, v₂·w₄)` lies strictly on `X_d⁸`!
+3. In the formal Clay target, for any algebraic class `α ∈ Alg²(Y⁴)` on any smooth projective 4-fold `Y⁴`
+   and any pure Hodge class `β ∈ Hdg¹(S²)` on any smooth projective surface `S²`, the exterior product
+   `α ⊠ β` (via Lefschetz `(1,1)`!) lies unconditionally in `Alg³(Y⁴ × S²)`, and its Gysin pushforward
+   under any morphism `f : Y⁴ × S² ⟶ X⁸` lies in `Alg⁴(X⁸)`! -/
 theorem shioda_two_pair_cone_join_rational_map_identities {K : Type u} [Field K] (d : ℕ)
     (x : Fin 6 → K) (z : Fin 4 → K) (w₁ w₂ w₃ w₄ u v v₁ v₂ : K)
     (hX4 : ∑ i : Fin 6, x i ^ d = 0)
@@ -209,9 +208,9 @@ theorem shioda_two_pair_cone_join_rational_map_identities {K : Type u} [Field K]
     rw [mul_pow, mul_pow, ← mul_add, hW2, mul_zero]
   rw [hw1, hw2, add_zero]
 
-/-- Soyut resmi Clay `Y⁴ × S² ⟶ X⁸` dış çarpım + Lefschetz `(1,1)` Gysin ileri-itim adımı
-(somut Fermat hiperyüzeyi `X_d⁴` üzerindeki geometrik iptal aktarımı Shioda 1979 literatür
-köprüsüdür; bu teorem keyfî düzgün projektif `Y⁴, S², X⁸` şemaları için koşulsuzdur). -/
+/-- Abstract formal Clay `Y⁴ × S² ⟶ X⁸` exterior product + Lefschetz `(1,1)` Gysin pushforward step
+(the geometric cancellation transfer on the concrete Fermat hypersurface `X_d⁴` is the Shioda 1979
+literature bridge; this theorem is unconditional for arbitrary smooth projective schemes `Y⁴, S², X⁸`). -/
 theorem shioda_two_pair_clay_lefschetz_gysin_bridge
     {Y S X : Scheme.{u}}
     (toSpecY : Y ⟶ SpecComplex.{u}) (toSpecS : S ⟶ SpecComplex.{u})
@@ -249,7 +248,7 @@ theorem shioda_two_pair_clay_lefschetz_gysin_bridge
   exact smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses_of_morphism
     (d_Y := 4 + 2) (d_X := 8) (q := 3) (p_X := 5) f hf (by omega) (by omega) (by omega) hab
 
-/-- Yardımcı: Tek-adımlı kapanış kısayolu (`1`-adım + `IsShioda33SurfaceJoinSubset`). -/
+/-- Helper: Single-step closure shortcut (`1`-step + `IsShioda33SurfaceJoinSubset`). -/
 private lemma close_one_hop {d : ℕ} {α β : Fin 6 → ℕ} {v : Fin 4 → ℕ} {c₁ c₂ : ℕ}
     {S₁ : Finset (Fin 6)}
     (h1 : IsShiodaTwoPairStep d α β v c₁ c₂)
@@ -257,7 +256,7 @@ private lemma close_one_hop {d : ℕ} {α β : Fin 6 → ℕ} {v : Fin 4 → ℕ
     ClosesToPure33ByTwoPairSteps 1 d α :=
   ⟨β, v, c₁, c₂, h1, ⟨S₁, h33⟩⟩
 
-/-- Yardımcı: İki-adımlı kapanış kısayolu (`2`-adım + `IsShioda33SurfaceJoinSubset`). -/
+/-- Helper: Two-step closure shortcut (`2`-step + `IsShioda33SurfaceJoinSubset`). -/
 private lemma close_two_hop {d : ℕ} {α β₁ β₂ : Fin 6 → ℕ} {v₁ v₂ : Fin 4 → ℕ}
     {c₁ c₂ c₃ c₄ : ℕ} {S₁ : Finset (Fin 6)}
     (h1 : IsShiodaTwoPairStep d α β₁ v₁ c₁ c₂)
@@ -268,14 +267,14 @@ private lemma close_two_hop {d : ℕ} {α β₁ β₂ : Fin 6 → ℕ} {v₁ v�
 
 end ShiodaTwoPairConeJoinEngine
 
--- === BÖLÜM 2: Faz 53D İnatçı Sınırları (78 #2, 78 #5, 150) & d = 60 Tam Kapanışı ===
+-- === SECTION 2: Phase 53D Stubborn Frontiers (78 #2, 78 #5, 150) & Complete Closure of d = 60 ===
 
 section FrontierCompleteClosures
 
-/-- **FAZ 53D'NİN İKİ `d = 78` İNATÇI SINIRI (`78 #2` VE `78 #5`) SAF LEFSCHETZ YÜZEYLERİYLE
-TAMAMEN KAPANDI (`fermat_d78_second_and_fifth_closed_by_pure_two_pair_surfaces`)**:
-Her iki `¬ HasShioda33SurfaceJoin` sınır yörüngesi yalnızca **2 adımda** saf `(1,1)` Fermat
-yüzeyleri üzerinden saf Shioda `3+3` birleşimine kapanır:
+/-- **BOTH `d = 78` STUBBORN FRONTIERS OF PHASE 53D (`78 #2` AND `78 #5`) COMPLETELY CLOSED BY PURE
+LEFSCHETZ SURFACES (`fermat_d78_second_and_fifth_closed_by_pure_two_pair_surfaces`)**:
+Both `¬ HasShioda33SurfaceJoin` frontier orbits close to a pure Shioda `3+3` join in just **2 steps**
+via pure `(1,1)` Fermat surfaces:
 1. `d = 78 #2 (1, 28, 42, 45, 54, 64)` → `(1, 6, 42, 45, 64, 76)` → `(6, 38, 39, 42, 45, 64)`,
 2. `d = 78 #5 (1, 12, 43, 55, 60, 63)` → `(12, 17, 39, 43, 60, 63)` → `(17, 24, 27, 43, 60, 63)`! -/
 theorem fermat_d78_second_and_fifth_closed_by_pure_two_pair_surfaces :
@@ -288,17 +287,16 @@ theorem fermat_d78_second_and_fifth_closed_by_pure_two_pair_surfaces :
       (v₁ := ![1, 55, 39, 61]) (v₂ := ![12, 39, 51, 54]) (c₁ := 39) (c₂ := 61) (c₃ := 51) (c₄ := 54)
       (S₁ := {0, 2, 3}) (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩
 
-/-- **`d = 150` TAM KAPANIŞI (`3` ADIMDA `6 · ξ₂₅ ⊂ X₂₅⁴`) + İKİLİ K3-CM `X₅₀²` & İŞARETLİ-`V`
-ÇİFT ÖRTÜSÜ (`fermat_d150_closed_to_xi25_and_16_of_16_mod3_complete`)**:
-`36 < d ≤ 156` Mod-3 sayımının son açık yörüngesi `d = 150 (1, 39, 66, 101, 120, 123)`:
-1. **3 adımda saf `(1,1)` Fermat yüzeyleriyle** `(6, 36, 66, 96, 120, 126) = 6 · ξ₂₅`
-   (`(1, 6, 11, 16, 20, 21)` on `X₂₅⁴`, asal-kuvvet `5²`!) yörüngesine kapanır (`16/16` Mod-3!),
-2. `HD(3, 1)` indirgemesiyle **iki kesin ikili K3-tipi (`h^{2,0} = 1`) CM yüzeyine**
-   `X₅₀²(1, 33, 41, 25)` (`H^{2,0} = {11}`) ve `X₅₀²(13, 22, 40, 25)` (`H^{2,0} = {39} = {-11}`)
-   bağlanır,
-3. İşaretli-`V` ayrışması `β = (0, 0, +1, -1)` (`3·1 + 120 - 123 = 0`) ile her `K` cisminde `V`
-   derece-150 örtüsünden tam ayrışır ve hiperdüzlem açık 2. derece çift örtüye
-   `(d₂ - 3) W² + (U³ + d₀ + d₁) W + d₃ = 0` çöker! -/
+/-- **COMPLETE CLOSURE OF `d = 150` (`6 · ξ₂₅ ⊂ X₂₅⁴` IN `3` STEPS) + DUAL K3-CM `X₅₀²` & SIGNED-`V`
+DOUBLE COVER (`fermat_d150_closed_to_xi25_and_16_of_16_mod3_complete`)**:
+The final open orbit `d = 150 (1, 39, 66, 101, 120, 123)` of the `36 < d ≤ 156` Mod-3 enumeration:
+1. **Closes in 3 steps via pure `(1,1)` Fermat surfaces** to `(6, 36, 66, 96, 120, 126) = 6 · ξ₂₅`
+   (`(1, 6, 11, 16, 20, 21)` on `X₂₅⁴`, prime-power `5²`!) (`16/16` Mod-3!),
+2. Connects via `HD(3, 1)` reduction to **two exact dual K3-type (`h^{2,0} = 1`) CM surfaces**
+   `X₅₀²(1, 33, 41, 25)` (`H^{2,0} = {11}`) and `X₅₀²(13, 22, 40, 25)` (`H^{2,0} = {39} = {-11}`),
+3. Under the signed-`V` decoupling `β = (0, 0, +1, -1)` (`3·1 + 120 - 123 = 0`) over any field `K`, `V`
+   decouples completely from the degree-150 cover and the hyperplane collapses to the explicit degree-2
+   double cover `(d₂ - 3) W² + (U³ + d₀ + d₁) W + d₃ = 0`! -/
 theorem fermat_d150_closed_to_xi25_and_16_of_16_mod3_complete :
     IsShiodaTwoPairStep 150 ![1, 39, 66, 101, 120, 123] ![3, 39, 66, 99, 120, 123]
       ![1, 101, 51, 147] 51 147 ∧
@@ -319,13 +317,13 @@ theorem fermat_d150_closed_to_xi25_and_16_of_16_mod3_complete :
    ⟨by decide +kernel, by decide +kernel, by decide +kernel,
     by decide +kernel, by decide +kernel, by decide +kernel⟩⟩
 
-/-- **`d = 150` İŞARETLİ-`V` AYRIŞMA & AÇIK 2. DERECE ÇİFT ÖRTÜ KİMLİĞİ
+/-- **`d = 150` SIGNED-`V` DECOUPLING & EXPLICIT DEGREE-2 DOUBLE COVER IDENTITY
 (`fermat_d150_signed_V_decoupling_double_cover`)**:
-Her `K` cisminde `r, y ≠ 0`, `U = (1 + r)/y`, `V = r/y²`, `W = U · V ≠ 0` için
-`u₀ = 1/y³`, `u₁ = r³/y³`, `u₂ = d₀`, `u₃ = d₁`, `u₄ = d₂ W`, `u₅ = d₃ / W` alındığında:
-1. `V` değişkeni derece-150 örtüsünden tam ayrışır (`3·1 + 120 - 123 = 0`):
+Over any field `K` with `r, y ≠ 0`, `U = (1 + r)/y`, `V = r/y²`, `W = U · V ≠ 0`, setting
+`u₀ = 1/y³`, `u₁ = r³/y³`, `u₂ = d₀`, `u₃ = d₁`, `u₄ = d₂ W`, `u₅ = d₃ / W` gives:
+1. The variable `V` decouples completely from the degree-150 cover (`3·1 + 120 - 123 = 0`):
    `u₀¹ · u₁¹⁰¹ · u₂³⁹ · u₃⁶⁶ · u₄¹²⁰ · u₅¹²³ · U³ = ((r/y)²)¹⁵⁰ · d₀³⁹ d₁⁶⁶ d₂¹²⁰ d₃¹²³`,
-2. Hiperdüzlem denklemi tam olarak 2. derece çift örtüye eşittir:
+2. The hyperplane equation equals the degree-2 double cover identically:
    `W · (u₀ + u₁ + u₂ + u₃ + u₄ + u₅) = (d₂ - 3) W² + (U³ + d₀ + d₁) W + d₃`! -/
 theorem fermat_d150_signed_V_decoupling_double_cover {K : Type u} [Field K]
     (r y d₀ d₁ d₂ d₃ : K) (hr : r ≠ 0) (hy : y ≠ 0)
@@ -358,11 +356,11 @@ theorem fermat_d150_signed_V_decoupling_double_cover {K : Type u} [Field K]
     field_simp [hW]
     ring
 
-/-- **`d = 60` SABİT `6/6` BİRİM KALINTI TANIĞININ `1`-ADIMLI SAF `3+3` KAPANIŞI
+/-- **`1`-STEP PURE `3+3` CLOSURE OF THE FIXED `6/6` UNIT SURVIVOR WITNESSES AT `d = 60`
 (`fermat_d60_all_six_survivors_closed_one_hop_400_of_400`)**:
-`d = 60` derecesindeki 6 sabit non-`3+3` birim yörünge tanığının her birini 1 adımda saf `(1,1)`
-yüzeyiyle `HasShioda33SurfaceJoin`'e kapatır; `d = 60` (tüm bölenler dâhil) evrensel `∀ α`
-eksiksizlik kanıtı `FermatTwoPairExhaustiveCompleteness.lean` modülündedir. -/
+Closes each of the 6 fixed non-`3+3` unit orbit witnesses in degree `d = 60` to `HasShioda33SurfaceJoin`
+in 1 step via a pure `(1,1)` surface; the universal `∀ α` completeness proof at `d = 60` (including all
+divisors) is in the `FermatTwoPairExhaustiveCompleteness.lean` module. -/
 theorem fermat_d60_all_six_survivors_closed_one_hop_400_of_400 :
     ClosesToPure33ByTwoPairSteps 1 60 ![1, 3, 32, 44, 49, 51] ∧
     ClosesToPure33ByTwoPairSteps 1 60 ![1, 7, 32, 41, 47, 52] ∧
@@ -385,16 +383,15 @@ theorem fermat_d60_all_six_survivors_closed_one_hop_400_of_400 :
 
 end FrontierCompleteClosures
 
--- === BÖLÜM 3: Eylül 2026 Eşiği Üstü Çift Fermat 4-Katlıları (X₁₀₄⁴, X₁₁₂⁴, X₁₀₂⁴) ===
+-- === SECTION 3: Even Fermat 4-Folds Above the September 2026 Threshold (X₁₀₄⁴, X₁₁₂⁴, X₁₀₂⁴) ===
 
 section EvenDegreeAbove100Closures
 
-/-- **`X₁₀₄⁴` (`104 = 2³ · 13`, `> 100` ÇİFT!) `2` NON-`3+3` TANIK SERTİFİKASI
+/-- **`X₁₀₄⁴` (`104 = 2³ · 13`, `> 100` EVEN!) `2` NON-`3+3` WITNESS CERTIFICATE
 (`fermat_d104_complete_two_witness_closure`)**:
-`d = 52` ve `d = 104` için 2 non-`3+3` yörünge tanığının evrensel `(1, 1 + m, m, 2m - 2)` saf
-`(1,1)` yüzeyiyle **1 adımda saf `3+3`'e** kapanışını doğrular; tüm `{4, 8, 13, 26, 52, 104}`
-bölenleri üzerinden evrensel `∀ α` eksiksizlik kanıtı `FermatTwoPairExhaustiveCompleteness.lean`
-modülündedir. -/
+Verifies the **1-step closure to pure `3+3`** via the universal `(1, 1 + m, m, 2m - 2)` pure `(1,1)`
+surface for the 2 non-`3+3` orbit witnesses at `d = 52` and `d = 104`; the universal `∀ α` completeness
+proof across all divisors `{4, 8, 13, 26, 52, 104}` is in `FermatTwoPairExhaustiveCompleteness.lean`. -/
 theorem fermat_d104_complete_two_witness_closure :
     ClosesToPure33ByTwoPairSteps 1 52 ![1, 14, 27, 30, 40, 44] ∧
     ClosesToPure33ByTwoPairSteps 1 104 ![1, 27, 53, 56, 79, 96] :=
@@ -403,11 +400,11 @@ theorem fermat_d104_complete_two_witness_closure :
    close_one_hop (β := ![2, 27, 52, 56, 79, 96]) (v := ![1, 53, 52, 102]) (c₁ := 52) (c₂ := 102)
       (S₁ := {0, 1, 4}) (by decide +kernel) (by decide +kernel)⟩
 
-/-- **`X₁₁₂⁴` (`112 = 2⁴ · 7`, `> 100` ÇİFT!) `8` NON-`3+3` TANIK SERTİFİKASI
+/-- **`X₁₁₂⁴` (`112 = 2⁴ · 7`, `> 100` EVEN!) `8` NON-`3+3` WITNESS CERTIFICATE
 (`fermat_d112_complete_eight_witness_closure`)**:
-`d = 56` (`7` tanık) ve `d = 112` (`1` tanık) non-`3+3` yörüngelerinin **1 adımda saf `3+3`'e**
-kapanışını doğrular; tüm `{4, 7, 8, 14, 16, 28, 56, 112}` bölenleri üzerinden evrensel `∀ α`
-eksiksizlik kanıtı `FermatTwoPairExhaustiveCompleteness.lean` modülündedir. -/
+Verifies the **1-step closure to pure `3+3`** for the non-`3+3` orbits at `d = 56` (`7` witnesses) and
+`d = 112` (`1` witness); the universal `∀ α` completeness proof across all divisors
+`{4, 7, 8, 14, 16, 28, 56, 112}` is in `FermatTwoPairExhaustiveCompleteness.lean`. -/
 theorem fermat_d112_complete_eight_witness_closure :
     ClosesToPure33ByTwoPairSteps 1 56 ![1, 9, 29, 37, 42, 50] ∧
     ClosesToPure33ByTwoPairSteps 1 56 ![1, 10, 29, 36, 42, 50] ∧
@@ -434,7 +431,7 @@ theorem fermat_d112_complete_eight_witness_closure :
    close_one_hop (β := ![2, 29, 56, 60, 85, 104]) (v := ![1, 57, 56, 110]) (c₁ := 56) (c₂ := 110)
       (S₁ := {0, 1, 4}) (by decide +kernel) (by decide +kernel)⟩
 
-/-- Yardımcı (Grup A — `d = 102` ilk 13 non-`3+3` yörünge sertifikası). -/
+/-- Helper (Group A — first 13 non-`3+3` orbit certificates at `d = 102`). -/
 private lemma d102_non33_partA :
     ClosesToPure33ByTwoPairSteps 1 102 ![1, 6, 16, 84, 99, 100] ∧
     ClosesToPure33ByTwoPairSteps 1 102 ![1, 8, 54, 59, 84, 100] ∧
@@ -480,7 +477,7 @@ private lemma d102_non33_partA :
    close_one_hop (β := ![32, 35, 50, 51, 54, 84]) (v := ![1, 100, 51, 52]) (c₁ := 51) (c₂ := 52)
       (S₁ := {0, 1, 3}) (by decide +kernel) (by decide +kernel)⟩
 
-/-- Yardımcı (Grup B — `d = 102` son 12 non-`3+3` yörünge sertifikası). -/
+/-- Helper (Group B — last 12 non-`3+3` orbit certificates at `d = 102`). -/
 private lemma d102_non33_partB :
     ClosesToPure33ByTwoPairSteps 1 102 ![1, 35, 36, 52, 86, 96] ∧
     ClosesToPure33ByTwoPairSteps 1 102 ![1, 35, 36, 54, 84, 96] ∧
@@ -523,12 +520,12 @@ private lemma d102_non33_partB :
    close_one_hop (β := ![6, 40, 51, 66, 69, 74]) (v := ![2, 70, 36, 96]) (c₁ := 36) (c₂ := 96)
       (S₁ := {0, 1, 5}) (by decide +kernel) (by decide +kernel)⟩
 
-/-- **`X₁₀₂⁴` (`102 = 2 · 3 · 17`, 3 FARKLI ASAL, `> 100` ÇİFT!) `25` NON-`3+3` TANIK SERTİFİKASI
+/-- **`X₁₀₂⁴` (`102 = 2 · 3 · 17`, 3 DISTINCT PRIMES, `> 100` EVEN!) `25` NON-`3+3` WITNESS CERTIFICATE
 (`fermat_d102_complete_twentyfive_witness_closure`)**:
-`d = 102` üzerindeki 25 sabit non-`3+3` yörünge tanığının (`21` tek-adım + `4` iki-adım, birim ve
-birim-dışı) saf `(1,1)` Fermat yüzeyleriyle `HasShioda33SurfaceJoin`'e kapanışını doğrular; tüm
-`{3, 6, 17, 34, 51, 102}` bölenleri üzerinden evrensel `∀ α` eksiksizlik
-`FermatTwoPairExhaustiveCompleteness.lean` modülündedir. -/
+Verifies the closure of the 25 fixed non-`3+3` orbit witnesses at `d = 102` (`21` one-step + `4` two-step,
+unit and non-unit) to `HasShioda33SurfaceJoin` via pure `(1,1)` Fermat surfaces; the universal `∀ α`
+completeness across all divisors `{3, 6, 17, 34, 51, 102}` is in
+`FermatTwoPairExhaustiveCompleteness.lean`. -/
 theorem fermat_d102_complete_twentyfive_witness_closure :
     (ClosesToPure33ByTwoPairSteps 1 102 ![1, 6, 16, 84, 99, 100] ∧
      ClosesToPure33ByTwoPairSteps 1 102 ![1, 8, 54, 59, 84, 100] ∧
@@ -559,45 +556,45 @@ theorem fermat_d102_complete_twentyfive_witness_closure :
 
 end EvenDegreeAbove100Closures
 
--- === BÖLÜM 4: d = 70 #3* & d = 78 #5 Mod-2 Engelleri + Sonsuz Mod-5 ξ_{5k} Ailesi ===
+-- === SECTION 4: d = 70 #3* & d = 78 #5 Mod-2 Obstructions + Infinite Mod-5 ξ_{5k} Family ===
 
 section Mod2ObstructionsAndInfiniteMod5Family
 
-/-- Bir `φ : ℕ → ZMod 2` altında Yansıma bağıntısının (`[a] + [d - a]`) mod-2 değeri. -/
+/-- Mod-2 value of the Reflection relation (`[a] + [d - a]`) under `φ : ℕ → ZMod 2`. -/
 def reflMod2Eval (φ : ℕ → ZMod 2) (d a : ℕ) : ZMod 2 :=
   φ a + φ (d - a)
 
-/-- Bir `φ : ℕ → ZMod 2` altında `q`-böleni Hasse–Davenport bağıntısının mod-2 değeri:
+/-- Mod-2 value of the `q`-divisor Hasse–Davenport relation under `φ : ℕ → ZMod 2`:
 `∑_{j<q} φ(a + j*(d/q)) + (if (q*a)%d = 0 then 0 else φ((q*a)%d)) + ∑_{1≤j<q} φ(j*(d/q))`. -/
 def hdMod2Eval (φ : ℕ → ZMod 2) (d q a : ℕ) : ZMod 2 :=
   (∑ j ∈ Finset.range q, φ (a + j * (d / q))) +
   (if (q * a) % d = 0 then 0 else φ ((q * a) % d)) +
   (∑ j ∈ Finset.Ico 1 q, φ (j * (d / q)))
 
-/-- Bir 6-lı karakterin `φ : ℕ → ZMod 2` altındaki mod-2 parite değeri. -/
+/-- Mod-2 parity value of a 6-tuple character under `φ : ℕ → ZMod 2`. -/
 def tupleMod2Eval (φ : ℕ → ZMod 2) (α : Fin 6 → ℕ) : ZMod 2 :=
   ∑ i : Fin 6, φ (α i)
 
-/-- `d = 70 #3*` (`(1, 20, 24, 42, 61, 62)`) 4-elemanlı Kubert–Aoki `14 ∣ x` fonksiyoneli. -/
+/-- 4-element Kubert–Aoki `14 ∣ x` functional for `d = 70 #3*` (`(1, 20, 24, 42, 61, 62)`). -/
 def kubertAokiMod2Phi70 (x : ℕ) : ZMod 2 :=
   if x ∈ ({14, 28, 42, 56} : Finset ℕ) then 1 else 0
 
-/-- `d = 78 #5` (`(1, 12, 43, 55, 60, 63)`) için 12 elemanlı Yamamoto mod-2 parite fonksiyoneli. -/
+/-- 12-element Yamamoto mod-2 parity functional for `d = 78 #5` (`(1, 12, 43, 55, 60, 63)`). -/
 def yamamotoMod2Phi78 (x : ℕ) : ZMod 2 :=
   if x ∈ ({7, 19, 20, 23, 29, 32, 46, 49, 55, 58, 59, 71} : Finset ℕ) then 1 else 0
 
-/-- **`d = 70`: `30/31` KAPANIŞ & RİNALDİ (EYLÜL 2026) TEK AÇIK YÖRÜNGESİ `(1, 20, 24, 42, 61, 62)`
-ÜZERİNDE 4 ELEMANLI `14 ∣ x` MOD-2 KUBERT–AOKİ ENGELİ
+/-- **`d = 70`: `30/31` CLOSURE & 4-ELEMENT `14 ∣ x` MOD-2 KUBERT–AOKI OBSTRUCTION ON
+RINALDI'S (SEPTEMBER 2026) UNIQUE OPEN ORBIT `(1, 20, 24, 42, 61, 62)`
 (`fermat_d70_thirty_of_thirtyone_closed_and_unique_open_mod2_obstruction`)**:
-1. `d = 70`'te `#4 (1, 20, 29, 43, 57, 60)` ve `#5 (1, 29, 35, 43, 45, 57)` **1 adımda**,
-   `#1 (1, 6, 43, 45, 57, 58)` **2 adımda** saf `(1,1)` yüzeyleriyle `Aoki-Mod5` yörüngesi
-   `(1, 15, 29, 43, 57, 65)`'e kapanır (`30/31` birim yörünge kapalı!),
-2. Kalan tek açık yörünge `#3* (1, 20, 24, 42, 61, 62)` için `kubertAokiMod2Phi70`
-   (`supp = {14, 28, 42, 56}`):
-   - **TÜM** `Refl(a, 70 - a)` ve **TÜM** `HD(2, a)`, `HD(5, a)`, `HD(7, a)` üzerinde `0 (mod 2)`,
-   - `#1, #2, #4, #5` üzerinde `0 (mod 2)`,
-   - **Yalnızca `#3* (1, 20, 24, 42, 61, 62)` üzerinde `1 ≠ 0 (mod 2)`** (`42` tek `14`-katı!) —
-     dolayısıyla `#3*` tam sayılı Hasse–Davenport + Yansıma kafesinde **ASLA** yer alamaz! -/
+1. At `d = 70`, `#4 (1, 20, 29, 43, 57, 60)` and `#5 (1, 29, 35, 43, 45, 57)` close in **1 step**,
+   and `#1 (1, 6, 43, 45, 57, 58)` in **2 steps**, via pure `(1,1)` surfaces to the `Aoki-Mod5` orbit
+   `(1, 15, 29, 43, 57, 65)` (`30/31` unit orbits closed!),
+2. For the sole remaining open orbit `#3* (1, 20, 24, 42, 61, 62)`, `kubertAokiMod2Phi70`
+   (`supp = {14, 28, 42, 56}`) is:
+   - `0 (mod 2)` on **ALL** `Refl(a, 70 - a)` and **ALL** `HD(2, a)`, `HD(5, a)`, `HD(7, a)`,
+   - `0 (mod 2)` on `#1, #2, #4, #5`,
+   - **`1 ≠ 0 (mod 2)` ONLY on `#3* (1, 20, 24, 42, 61, 62)`** (`42` is the sole multiple of `14`!) —
+     hence `#3*` can **NEVER** lie in the integral Hasse–Davenport + Reflection lattice! -/
 theorem fermat_d70_thirty_of_thirtyone_closed_and_unique_open_mod2_obstruction :
     IsShiodaTwoPairStep 70 ![1, 20, 29, 43, 57, 60] ![1, 15, 29, 43, 57, 65]
       ![20, 60, 5, 55] 5 55 ∧
@@ -615,13 +612,13 @@ theorem fermat_d70_thirty_of_thirtyone_closed_and_unique_open_mod2_obstruction :
    by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
    by decide +kernel, by decide +kernel⟩
 
-/-- **`d = 78 #5` GERÇEK MOD-2 YAMAMOTO ENGELİNE RAĞMEN SAF `(1,1)` YÜZEYLERLE KAPANIŞ
+/-- **CLOSURE BY PURE `(1,1)` SURFACES DESPITE GENUINE MOD-2 YAMAMOTO OBSTRUCTION ON `d = 78 #5`
 (`fermat_d78_fifth_yamamoto_mod2_obstruction_yet_pure_surface_closed`)**:
-12 elemanlı `yamamotoMod2Phi78` fonksiyoneli `d = 78`'deki tüm `Refl`, `HD(2)`, `HD(3)` ve
-`HD(13)` bağıntılarında özdeş `0 (mod 2)` olup `d = 78 #5` üzerinde `1 (mod 2)` verir (gerçek
-Yamamoto 2-burulma engeli — `HD+Refl` kafesinde tam sayılı çözümsüzlük!), buna karşın
-`fermat_d78_second_and_fifth_closed_by_pure_two_pair_surfaces` ile `d = 78 #5` yine de 2 adımda
-saf `(1,1)` Lefschetz yüzeyleriyle tamamen kapanır! -/
+The 12-element functional `yamamotoMod2Phi78` is identically `0 (mod 2)` on all `Refl`, `HD(2)`, `HD(3)`, and
+`HD(13)` relations at `d = 78` while evaluating to `1 (mod 2)` on `d = 78 #5` (a genuine Yamamoto
+2-torsion obstruction — unsolvable integrally in the `HD+Refl` lattice!), yet via
+`fermat_d78_second_and_fifth_closed_by_pure_two_pair_surfaces`, `d = 78 #5` nonetheless closes
+completely in 2 steps via pure `(1,1)` Lefschetz surfaces! -/
 theorem fermat_d78_fifth_yamamoto_mod2_obstruction_yet_pure_surface_closed :
     (∀ a ∈ Finset.Icc 1 39, reflMod2Eval yamamotoMod2Phi78 78 a = 0) ∧
     (∀ a ∈ Finset.Ioo 0 39, hdMod2Eval yamamotoMod2Phi78 78 2 a = 0) ∧
@@ -634,11 +631,11 @@ theorem fermat_d78_fifth_yamamoto_mod2_obstruction_yet_pure_surface_closed :
    by decide +kernel, by decide +kernel,
    fermat_d78_second_and_fifth_closed_by_pure_two_pair_surfaces.2⟩
 
-/-- Evrensel sonsuz Mod-5 Aoki–Shioda 6-lısı: `ξ_{5k} = (1, 1+k, 1+2k, 1+3k, 1+4k, 5k - 5)`. -/
+/-- Universal infinite Mod-5 Aoki–Shioda 6-tuple: `ξ_{5k} = (1, 1+k, 1+2k, 1+3k, 1+4k, 5k - 5)`. -/
 def fermatMod5XiTuple (k : ℕ) : Fin 6 → ℕ :=
   ![1, 1 + k, 1 + 2 * k, 1 + 3 * k, 1 + 4 * k, 5 * k - 5]
 
-/-- Yardımcı: `Nat.Coprime t 5` iken `j ↦ (a + t * j) % 5` bijeksiyondur (`Fin 5 → Fin 5`). -/
+/-- Helper: `j ↦ (a + t * j) % 5` is a bijection (`Fin 5 → Fin 5`) when `Nat.Coprime t 5`. -/
 private lemma mod5_affine_bij {t a : ℕ} (hcop : Nat.Coprime t 5) :
     Function.Bijective
       (fun j : Fin 5 ↦ (⟨(a + t * j.val) % 5, Nat.mod_lt _ (by omega)⟩ : Fin 5)) := by
@@ -685,15 +682,15 @@ private lemma det_mod5_xi_matrix (k : ℤ) (M : Matrix (Fin 5) (Fin 5) ℤ)
     simp [L, U, Fin.prod_univ_five]
   exact Int.cast_injective (by simpa only [Int.coe_castRingHom] using hdetQ)
 
-/-- **EVRENSEL SONSUZ MOD-5 AOKİ–SHİODA AİLESİ `ξ_{5k}` (`∀ k ≥ 3`)
+/-- **UNIVERSAL INFINITE MOD-5 AOKI–SHIODA FAMILY `ξ_{5k}` (`∀ k ≥ 3`)
 (`fermat_infinite_mod5_xi_universal_shioda_hodge_and_hd`)**:
-**TÜM `k ≥ 3`** (`d = 5k`, `d = 15, 20, 25, 30, 35, 45, 70 = ξ₃₅, ...`) için:
-1. `IsShiodaHodgeGeneral 2 (5 * k) (fermatMod5XiTuple k)` (tüm sonsuz `k ≥ 3`'te saf `(2,2)`!),
-2. Evrensel 4 terimli tam sayılı `HD(5, 1)` + 3 Yansıma ağırlık özdeşliği
-   `(1 + (1+k) + (1+2k) + (1+3k) + (1+4k)) + (5k - 5) = 3 * (5k)` ve her `φ : ℕ → ℤ` için
+For **ALL `k ≥ 3`** (`d = 5k`, `d = 15, 20, 25, 30, 35, 45, 70 = ξ₃₅, ...`):
+1. `IsShiodaHodgeGeneral 2 (5 * k) (fermatMod5XiTuple k)` (pure `(2,2)` for all infinite `k ≥ 3`!),
+2. Universal 4-term integral `HD(5, 1)` + 3 Reflection weight identity
+   `(1 + (1+k) + (1+2k) + (1+3k) + (1+4k)) + (5k - 5) = 3 * (5k)` and for any `φ : ℕ → ℤ`,
    `∑ φ(ξ_{5k}) = HD(5,1)(φ) + Refl(5, 5k-5)(φ) + Refl(k, 4k)(φ) + Refl(2k, 3k)(φ)`,
-3. Tek-modüler kafes determinantı `det(e₁, e₂, e₃, e_u, e₄) = -(5 * k)` ve her `K` cisminde
-   `W^5 * (1 + U^k + ...) + U^4 = 0` derece-5 döngüsel örtü özdeşliği! -/
+3. Unimodular lattice determinant `det(e₁, e₂, e₃, e_u, e₄) = -(5 * k)` and over any field `K`,
+   the degree-5 cyclic cover identity `W^5 * (1 + U^k + ...) + U^4 = 0`! -/
 theorem fermat_infinite_mod5_xi_universal_shioda_hodge_and_hd (k : ℕ) (hk : 3 ≤ k) :
     IsShiodaHodgeGeneral 2 (5 * k) (fermatMod5XiTuple k) ∧
     (∀ φ : ℕ → ℤ,
@@ -724,7 +721,7 @@ theorem fermat_infinite_mod5_xi_universal_shioda_hodge_and_hd (k : ℕ) (hk : 3 
       rw [hcopk] at h1
       have hle := Nat.le_of_dvd (by omega) h1
       omega
-    -- Her j : Fin 5 için `(t * (1 + j * k)) % (5 * k) = r + ((q + t * j) % 5) * k`!
+    -- For every j : Fin 5, `(t * (1 + j * k)) % (5 * k) = r + ((q + t * j) % 5) * k`!
     have hterm : ∀ j : Fin 5,
         (t * (1 + j.val * k)) % (5 * k) = r + ((q + t * j.val) % 5) * k := by
       intro j
@@ -741,7 +738,7 @@ theorem fermat_infinite_mod5_xi_universal_shioda_hodge_and_hd (k : ℕ) (hk : 3 
       rw [hrew, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt]
       have hm5 : m % 5 ≤ 4 := by have := Nat.mod_lt m (by omega : 0 < 5); omega
       nlinarith
-    -- İlk 5 terimin toplamı `5 * r + 10 * k`:
+    -- Sum of the first 5 terms is `5 * r + 10 * k`:
     let σ : Fin 5 ≃ Fin 5 := Equiv.ofBijective _ (mod5_affine_bij (t := t) (a := q) hcop5)
     have hsum5 : (∑ j : Fin 5, (t * (1 + j.val * k)) % (5 * k)) = 5 * r + 10 * k := by
       calc (∑ j : Fin 5, (t * (1 + j.val * k)) % (5 * k))
@@ -778,21 +775,21 @@ theorem fermat_infinite_mod5_xi_universal_shioda_hodge_and_hd (k : ℕ) (hk : 3 
     rw [hr5, hi4]; ring
   · exact det_mod5_xi_matrix (k : ℤ) _ rfl
 
-/-- **FAZ 54D ANA SENTEZİ: SHIODA İKİ-ÇİFTLİ KONİ-BİRLEŞİMİ TAM KAPANIŞLARI (`78 #2`, `78 #5`,
-`150`, `d = 60`, `X₁₀₄⁴`, `X₁₁₂⁴`, `X₁₀₂⁴`), `d = 70 #3*` KUBERT–AOKİ & SONSUZ `ξ_{5k}`
+/-- **PHASE 54D MASTER SYNTHESIS: SHIODA TWO-PAIR CONE-JOIN COMPLETE CLOSURES (`78 #2`, `78 #5`,
+`150`, `d = 60`, `X₁₀₄⁴`, `X₁₁₂⁴`, `X₁₀₂⁴`), `d = 70 #3*` KUBERT–AOKI & INFINITE `ξ_{5k}`
 (`fermat_phase54_two_pair_closure_and_frontier_master_synthesis`)**:
-Faz 54D'nin tüm dört büyük kazanımını tek teoremde toplar! -/
+Combines all four major achievements of Phase 54D into a single theorem! -/
 theorem fermat_phase54_two_pair_closure_and_frontier_master_synthesis :
-    -- 1. Faz 53D sınırları (`78 #2`, `78 #5`) saf `(1,1)` kapalı + `d = 150` → `6·ξ₂₅`:
+    -- 1. Phase 53D frontiers (`78 #2`, `78 #5`) pure `(1,1)` closed + `d = 150` → `6·ξ₂₅`:
     (ClosesToPure33ByTwoPairSteps 2 78 ![1, 28, 42, 45, 54, 64] ∧
      ClosesToPure33ByTwoPairSteps 2 78 ![1, 12, 43, 55, 60, 63] ∧
      IsShiodaTwoPairStep 150 ![1, 39, 66, 101, 120, 123] ![3, 39, 66, 99, 120, 123]
        ![1, 101, 51, 147] 51 147) ∧
-    -- 2. Eylül 2026 `m ≤ 100` eşiği üstü `X₁₀₄⁴` (`2/2`), `X₁₁₂⁴` (`8/8`), `X₁₀₂⁴` (`25/25`):
+    -- 2. Above the September 2026 `m ≤ 100` threshold: `X₁₀₄⁴` (`2/2`), `X₁₁₂⁴` (`8/8`), `X₁₀₂⁴` (`25/25`):
     (ClosesToPure33ByTwoPairSteps 1 104 ![1, 27, 53, 56, 79, 96] ∧
      ClosesToPure33ByTwoPairSteps 1 112 ![1, 29, 57, 60, 85, 104] ∧
      ClosesToPure33ByTwoPairSteps 2 102 ![1, 14, 16, 82, 93, 100]) ∧
-    -- 3. `d = 70 #3*` 4-elemanlı `14 ∣ x` Kubert–Aoki & `d = 78 #5` 12-elemanlı Yamamoto engeli:
+    -- 3. `d = 70 #3*` 4-element `14 ∣ x` Kubert–Aoki & `d = 78 #5` 12-element Yamamoto obstruction:
     (tupleMod2Eval kubertAokiMod2Phi70 ![1, 20, 24, 42, 61, 62] = 1 ∧
      tupleMod2Eval yamamotoMod2Phi78 ![1, 12, 43, 55, 60, 63] = 1) ∧
     -- 4. Sonsuz Mod-5 `ξ_{5k}` ailesi (`∀ k ≥ 3`):

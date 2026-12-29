@@ -8,46 +8,46 @@ module
 public import HodgeConjecture.Research.X34D3NonCMCY4ExplicitTwoCycleAndInhomogeneousPFClosure
 
 /-!
-# Faz 80-R / 81 (Rapor 19): Non-CM Reel-Karesel Calabi–Yau 4-Katlısı `X_{3,4}(-16, 1)` (`D = 43`)
-# Üzerinde Simetrik Kübik (`e₃ = 0`) Açık `ℚ`-Rasyonel 2-Döngü, Derece-6 İzogeni &
-# Sıfır-Rasyonel-Coboundary (`H¹_dR(U, 𝕍) ≠ 0`) Kapanışı
+# Phase 80-R / 81 (Report 19): Explicit Symmetric Cubic (`e₃ = 0`) `ℚ`-Rational 2-Cycle,
+# Degree-6 Isogeny & Zero-Rational-Coboundary (`H¹_dR(U, 𝕍) ≠ 0`) Closure on the
+# Non-CM Real-Quadratic Calabi–Yau 4-Fold `X_{3,4}(-16, 1)` (`D = 43`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`), non-Abelyen, non-CM, `h^{4,0} = 1`
-Calabi–Yau 4-katlısı `X_{3,4}(-16, 1) ⊂ ℙ⁶` (`D = 43`, `z₄₃ = -8⁻⁴ = -1/4096`, `|G_{432}| = 432`,
-pürüzsüz çözünümü `\widetilde{X}_{3,4}(-16, 1)`) üzerindeki açık reel-karesel `(2,2)` Hodge sınıfı
-`γ_open^(43)` için keşfedilen **ikinci açık `ℚ`-rasyonel cebirsel 2-döngünün** (bu kez hiperdüzlem
-değil, **simetrik kübik kesit `e₃(u) = 0 ⇔ z₀⁻³ + z₁⁻³ + z₂⁻³ + z₃⁻³ = 0`** üzerinden!) tüm
-sıfır-kayan-nokta çekirdek sertifikalarını ve **hem `D = 43` hem `D = 3` (Rapor 18) için kesin
-sıfır-rasyonel-coboundary (`[R_W · W] ≠ 0 ∈ H¹_dR(U, 𝕍)`)** kanıtlarını Lean 4'te doğrular:
+Without defining any new `structure` (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`,
+`0 opaque`, `0 native_decide`), this standalone research module verifies in Lean 4 all
+zero-floating-point kernel certificates for the **second explicit `ℚ`-rational algebraic 2-cycle**
+discovered for the open real-quadratic `(2,2)` Hodge class `γ_open^(43)` on the non-Abelian,
+non-CM, `h^{4,0} = 1` Calabi–Yau 4-fold `X_{3,4}(-16, 1) ⊂ ℙ⁶` (`D = 43`, `z₄₃ = -8⁻⁴ = -1/4096`,
+`|G_{432}| = 432`, smooth resolution `\widetilde{X}_{3,4}(-16, 1)`) — this time not via a hyperplane,
+but via the **symmetric cubic section `e₃(u) = 0 ⇔ z₀⁻³ + z₁⁻³ + z₂⁻³ + z₃⁻³ = 0`** — together
+with the **exact zero-rational-coboundary (`[R_W · W] ≠ 0 ∈ H¹_dR(U, 𝕍)`)** proofs for **both `D = 43` and `D = 3` (Report 18)**:
 
-1. **Bölüm 1 — `C_{43}(β) ⊂ K₄(β)/A₄` İnvaryantları, Sıfır-Büküm (`u = (16β)²`) & `I₁` Nodu**:
-   - `x34_d43_quartic_C43_invariants_and_zero_twist_iso_over_ring`: Her `CommRing R` üzerinde
-     `I_cl = 128 β³ (512 β - 27)`, `4 I_cl³ - J_cl² = -6912 β⁸ (4096 β + 27)³`, kesin sıfır-büküm
-     izomorfizması `Jac(C_{43}(β)) ≃_{ℚ(β)} E_velu(α)` (`u = (16β)²`), `X_{3,4}(-16, 1)` torus
-     pürüzsüzlüğü (`4096 ≠ -6912`) ve `S_{e₃}` üzerindeki pürüzsüz rasyonel `I₁` nodu
-     `(3/8, 3/8, 3/8, -1/8)` (`4` Cayley nodundan `P = 0` kesin ayrık!).
-2. **Bölüm 2 — 1854 Cayley Syzygy & Sabit Çekirdekli (`X_v = -1`) Dual 3-İzogeni (`deg = 6`)**:
-   - `x34_d43_cayley_syzygy_and_dual_three_isogeny_degree6_morphism`: Tüm ikili kuartikler için
-     evrensel Cayley syzygy `3 G² = -H³ + 48 I H Q² - 64 J Q³`, sabit çekirdekli `X_v = -1`
-     dual 3-izogenisi (`A' = 81 A_base`, `B' = 729 B_base`, sıfır `√(-3)` bükümü!) ve tam derece-6
-     `ℚ(β)`-rasyonel harita `ψ_β : C_{43}(β) → E_base(-1/(4096 β))` (`ψ_β^*(ω_E) = 96 β ω_{C₄₃}`).
-3. **Bölüm 3 — Vandermonde Jakobiyeni (`det = -W`) & Rapor 18 `(V₁, V₂, V₃)` Kübik Geri-Çekimi**:
-   - `x34_d43_vandermonde_jacobian_and_cubic_surface_GD_pullback`: Her `CommRing R` için
-     `det ∂(e₂, e₃, P)/∂(u₀, u₁, u₂) = -∏_{i<j}(u_i - u_j)` ve `e₃(u) = 0` üzerinde kesin
-     `A₁ = -4 e₂`, `A₂ = -e₂/12 + e₂²/6 + P/3 + 56 e₂ P`, `A₃ = e₂ P/4 - 64 e₂ P²` çekimi.
-4. **Bölüm 4 — `x = 1` Noktasında 5-Katlı Kutup Sadeleşmesi (`ε⁻⁵..ε⁻¹ = 0`, `[ε⁰] ≠ 0`)**:
-   - `x34_d43_fivefold_pole_cancellation_and_exact_GW_value_at_x1`: `A₄₃(x) Ω_E + B₄₃(x) θ_x Ω_E`
-     ifadesinde 5 kutbun tamamının özdeş sıfırlanması ve kesin `[ε⁰] = -402179/382205952 ≠ 0`!
-5. **Bölüm 5 — 6. Mertebe Tensör PF `L_ten^(43) = L_E ⊗ L_{K3}` & Kesin `R_{W,43}(x) ≠ 0`**:
-   - `x34_d43_tensor_PF_Lten_nonvanishing_and_wronskian_closure`: `ℚ(x)`'te tüm 36 bağlantı
-     adımı, 6 Wronskiyen adımı, homojen sıfırlanma ve `R_{W,43}(2), R_{W,43}(-1), R_{W,43}(3) ≠ 0`.
-6. **Bölüm 6 — Hem `D = 43` Hem `D = 3` İçin Sıfır-Rasyonel-Coboundary & Deligne–Zucker `IH¹`**:
-   - `x34_d43_and_d3_zero_rational_coboundary_and_deligne_zucker_IH1`: `ZMod 1000003` üzerinde
-     dual Fredholm/Farkas vektörleriyle (`vᵀ A = 0 ∧ vᵀ b ≠ 0`) hem `D = 43` (`44/44`) hem `D = 3`
-     (`38/38`) için rasyonel coboundary yokluğu (`[R_W · W] ≠ 0 ∈ H¹_dR(U, 𝕍)`), 4 ayrık tekillik
-     (`-27 ≠ 16`) ve Deligne–Zucker `dim IH¹(ℙ¹, 𝕍^(43)) = 12 - 7 = 5` (`W₄ H¹ = IH¹`) + `Δδ = +1`.
-7. **Bölüm 7 — Rapor 19 Ana Sentez Teoremi**:
+1. **Section 1 — `C_{43}(β) ⊂ K₄(β)/A₄` Invariants, Zero-Twist (`u = (16β)²`) & `I₁` Node**:
+   - `x34_d43_quartic_C43_invariants_and_zero_twist_iso_over_ring`: Over any `CommRing R`,
+     `I_cl = 128 β³ (512 β - 27)`, `4 I_cl³ - J_cl² = -6912 β⁸ (4096 β + 27)³`, exact zero-twist
+     isomorphism `Jac(C_{43}(β)) ≃_{ℚ(β)} E_velu(α)` (`u = (16β)²`), torus smoothness of
+     `X_{3,4}(-16, 1)` (`4096 ≠ -6912`), and the smooth rational `I₁` node `(3/8, 3/8, 3/8, -1/8)`
+     on `S_{e₃}` (strictly disjoint from the `4` Cayley nodes `P = 0`!).
+2. **Section 2 — 1854 Cayley Syzygy & Fixed-Kernel (`X_v = -1`) Dual 3-Isogeny (`deg = 6`)**:
+   - `x34_d43_cayley_syzygy_and_dual_three_isogeny_degree6_morphism`: Universal Cayley syzygy
+     `3 G² = -H³ + 48 I H Q² - 64 J Q³` for all binary quartics, fixed-kernel `X_v = -1` dual
+     3-isogeny (`A' = 81 A_base`, `B' = 729 B_base`, zero `√(-3)` twist!), and the full degree-6
+     `ℚ(β)`-rational map `ψ_β : C_{43}(β) → E_base(-1/(4096 β))` (`ψ_β^*(ω_E) = 96 β ω_{C₄₃}`).
+3. **Section 3 — Vandermonde Jacobian (`det = -W`) & Report 18 `(V₁, V₂, V₃)` Cubic Pullback**:
+   - `x34_d43_vandermonde_jacobian_and_cubic_surface_GD_pullback`: Over any `CommRing R`,
+     `det ∂(e₂, e₃, P)/∂(u₀, u₁, u₂) = -∏_{i<j}(u_i - u_j)` and the exact pullback on `e₃(u) = 0`:
+     `A₁ = -4 e₂`, `A₂ = -e₂/12 + e₂²/6 + P/3 + 56 e₂ P`, `A₃ = e₂ P/4 - 64 e₂ P²`.
+4. **Section 4 — 5-Fold Pole Cancellation at `x = 1` (`ε⁻⁵..ε⁻¹ = 0`, `[ε⁰] ≠ 0`)**:
+   - `x34_d43_fivefold_pole_cancellation_and_exact_GW_value_at_x1`: Identical vanishing of all 5
+     poles in `A₄₃(x) Ω_E + B₄₃(x) θ_x Ω_E` and exact `[ε⁰] = -402179/382205952 ≠ 0`!
+5. **Section 5 — 6th-Order Tensor PF `L_ten^(43) = L_E ⊗ L_{K3}` & Exact `R_{W,43}(x) ≠ 0`**:
+   - `x34_d43_tensor_PF_Lten_nonvanishing_and_wronskian_closure`: All 36 connection steps, 6
+     Wronskian steps, homogeneous annihilation, and `R_{W,43}(2), R_{W,43}(-1), R_{W,43}(3) ≠ 0` in `ℚ(x)`.
+6. **Section 6 — Zero-Rational-Coboundary & Deligne–Zucker `IH¹` for Both `D = 43` and `D = 3`**:
+   - `x34_d43_and_d3_zero_rational_coboundary_and_deligne_zucker_IH1`: Absence of rational
+     coboundaries (`[R_W · W] ≠ 0 ∈ H¹_dR(U, 𝕍)`) for both `D = 43` (`44/44`) and `D = 3` (`38/38`)
+     over `ZMod 1000003` via dual Fredholm/Farkas vectors (`vᵀ A = 0 ∧ vᵀ b ≠ 0`), 4 distinct
+     singularities (`-27 ≠ 16`), and Deligne–Zucker `dim IH¹(ℙ¹, 𝕍^(43)) = 12 - 7 = 5` (`W₄ H¹ = IH¹`) + `Δδ = +1`.
+7. **Section 7 — Report 19 Master Synthesis Theorem**:
    - `x34_d43_noncm_cy4_cubic_two_cycle_phase81_master_synthesis` (`TEST 53`).
 -/
 
@@ -58,20 +58,20 @@ open HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: `C_{43}(β)` İnvaryantları, Sıfır-Büküm (`u = (16β)²`) & Pürüzsüz `I₁` Nodu ===
+-- === SECTION 1: `C_{43}(β)` Invariants, Zero-Twist (`u = (16β)²`) & Smooth `I₁` Node ===
 
 section Phase81X34D43Invariants
 
-/-- **TEOREM 1 (`x34_d43_quartic_C43_invariants_and_zero_twist_iso_over_ring`)**:
-Her değişmeli halka `R` (özelde `ℤ, ℚ, ℂ`) üzerinde `C_{43}(β) : W² = Disc_T(T⁴ - T³ + xT² + β)`
-cins-1 kuartik eğrisinin kesin invaryantları ve sıfır-büküm izomorfizması:
+/-- **THEOREM 1 (`x34_d43_quartic_C43_invariants_and_zero_twist_iso_over_ring`)**:
+Exact invariants and zero-twist isomorphism of the genus-1 quartic curve
+`C_{43}(β) : W² = Disc_T(T⁴ - T³ + xT² + β)` over any commutative ring `R` (in particular `ℤ, ℚ, ℂ`):
 1. `I_cl = 128 β³ (512 β - 27)`, `J_cl = 16 β⁴ (-2097152 β² - 276480 β + 729)`,
    `4 I_cl³ - J_cl² = -6912 β⁸ (4096 β + 27)³`,
-2. Sıfır-büküm (`u = (16β)²`) izomorfizması `Jac(C_{43}(β)) ≃_{ℚ(β)} E_velu(-1/(4096 β))`
-   (paydasız `CommRing R` özdeşlikleri: `-I_cl/3 = (16β)⁴ A_v`, `-J_cl/27 = (16β)⁶ B_v`),
-3. `X_{3,4}(-16, 1) ⊂ ℙ⁶` torus pürüzsüzlüğü (`4096 ≠ -6912`, `4096 + 6912 = 11008`),
-4. `β = -27/4096` noktasındaki `I₁` nodunun `(3/8, 3/8, 3/8, -1/8)` pürüzsüz rasyonel çarpanlaşması
-   (`e₁ = 1, e₃ = 0, P = -27/4096 ≠ 0`, 4 Cayley nodundan kesin ayrık!). -/
+2. Zero-twist (`u = (16β)²`) isomorphism `Jac(C_{43}(β)) ≃_{ℚ(β)} E_velu(-1/(4096 β))`
+   (denominator-free `CommRing R` identities: `-I_cl/3 = (16β)⁴ A_v`, `-J_cl/27 = (16β)⁶ B_v`),
+3. Torus smoothness of `X_{3,4}(-16, 1) ⊂ ℙ⁶` (`4096 ≠ -6912`, `4096 + 6912 = 11008`),
+4. Smooth rational factorization `(3/8, 3/8, 3/8, -1/8)` of the `I₁` node at `β = -27/4096`
+   (`e₁ = 1, e₃ = 0, P = -27/4096 ≠ 0`, strictly disjoint from the 4 Cayley nodes!). -/
 theorem x34_d43_quartic_C43_invariants_and_zero_twist_iso_over_ring :
     (∀ {R : Type*} [CommRing R] (B : R),
       let a := 16 * B
@@ -87,7 +87,7 @@ theorem x34_d43_quartic_C43_invariants_and_zero_twist_iso_over_ring :
     (∀ {R : Type*} [CommRing R] (B : R),
       let Icl := 128 * B ^ 3 * (512 * B - 27)
       let Jcl := 16 * B ^ 4 * (-2097152 * B ^ 2 - 276480 * B + 729);
-      -- Paydasız: α = -1/(4096 B) ⇒ 3*(4096 B)*A_v = 216 - 4096 B,
+      -- Denominator-free: α = -1/(4096 B) ⇒ 3*(4096 B)*A_v = 216 - 4096 B,
       -- -27*(4096 B)²*B_v = 11664 - 1080*(4096 B) - 2*(4096 B)²:
       (-4096) * B * Icl = (16 * B) ^ 4 * (216 - 4096 * B) ∧
       (4096 * B) ^ 2 * Jcl = (16 * B) ^ 6 * (11664 - 1080 * (4096 * B) - 2 * (4096 * B) ^ 2)) ∧
@@ -99,21 +99,21 @@ theorem x34_d43_quartic_C43_invariants_and_zero_twist_iso_over_ring :
 
 end Phase81X34D43Invariants
 
--- === BÖLÜM 2: 1854 Cayley Syzygy & Sabit Çekirdekli (`X_v = -1`) Dual 3-İzogeni ===
+-- === SECTION 2: 1854 Cayley Syzygy & Fixed-Kernel (`X_v = -1`) Dual 3-Isogeny ===
 
 section Phase81CayleyAndDualThreeIsogeny
 
-/-- **TEOREM 2 (`x34_d43_cayley_syzygy_and_dual_three_isogeny_degree6_morphism`)**:
-Her değişmeli halka `R` üzerinde `C_{43}(β) → E_base(-1/(4096 β))` derece-6 rasyonel haritasının
-tüm cebirsel yapı taşları:
-1. **Evrensel 1854 Cayley Syzygy**: Her ikili kuartik `Q(x) = a x⁴ + b x³ + c x² + d x + e` için
-   `3 G(x)² = -H(x)³ + 48 I H(x) Q(x)² - 64 J Q(x)³` (sıfır rasyonel-nokta varsayımlı kesin
-   derece-2 harita `φ₂ : (x, W) ↦ (-H/(12 Q), G/(24 W³))`!),
-2. **Sabit Çekirdekli (`X_v = -1`) Dual 3-İzogeni `φ̂₃`**: `E_velu(α)` üzerinde `ψ₃(-1) = 0`,
-   `Y_v²(-1) = -(16/27)(1 - 27α)²`, `A' = 81 A_base(α)`, `B' = 729 B_base(α)` (saf `3⁴, 3⁶`
-   rasyonel ölçeklemesi, sıfır `√(-3)` bükümü!),
-3. **Geri-Çekim Sabiti & Eğri Özdeşliği**: `2 · 16 · 3 = 96` (`ψ_β^*(ω_E) = 96 β ω_{C₄₃}`) ve
-   `E_velu(α) → E_base(α)` üzerinde paydasız kesin `Y_b² = X_b³ + A_b X_b + B_b` özdeşliği! -/
+/-- **THEOREM 2 (`x34_d43_cayley_syzygy_and_dual_three_isogeny_degree6_morphism`)**:
+All algebraic building blocks of the degree-6 rational map `C_{43}(β) → E_base(-1/(4096 β))`
+over any commutative ring `R`:
+1. **Universal 1854 Cayley Syzygy**: For any binary quartic `Q(x) = a x⁴ + b x³ + c x² + d x + e`,
+   `3 G(x)² = -H(x)³ + 48 I H(x) Q(x)² - 64 J Q(x)³` (exact degree-2 map with zero rational-point
+   assumption `φ₂ : (x, W) ↦ (-H/(12 Q), G/(24 W³))`!),
+2. **Fixed-Kernel (`X_v = -1`) Dual 3-Isogeny `φ̂₃`**: On `E_velu(α)`, `ψ₃(-1) = 0`,
+   `Y_v²(-1) = -(16/27)(1 - 27α)²`, `A' = 81 A_base(α)`, `B' = 729 B_base(α)` (pure `3⁴, 3⁶`
+   rational scaling, zero `√(-3)` twist!),
+3. **Pullback Constant & Curve Identity**: `2 · 16 · 3 = 96` (`ψ_β^*(ω_E) = 96 β ω_{C₄₃}`) and
+   exact denominator-free identity `Y_b² = X_b³ + A_b X_b + B_b` on `E_velu(α) → E_base(α)`! -/
 theorem x34_d43_cayley_syzygy_and_dual_three_isogeny_degree6_morphism :
     (∀ {R : Type*} [CommRing R] (a b c d e x : R),
       let Q := a * x ^ 4 + b * x ^ 3 + c * x ^ 2 + d * x + e
@@ -149,7 +149,7 @@ theorem x34_d43_cayley_syzygy_and_dual_three_isogeny_degree6_morphism :
       let d1 := Xv + 1
       let XbN := Xv * d1 ^ 2 + tv * d1 + uv
       let dXbN := d1 ^ 3 - tv * d1 - 2 * uv
-      -- Paydasız dual 3-izogeni: (Yv * dXbN / (27 * d1³))² = (XbN/(9 d1²))³ + Ab(...) + Bb!
+      -- Denominator-free dual 3-isogeny: (Yv * dXbN / (27 * d1³))² = (XbN/(9 d1²))³ + Ab(...) + Bb!
       Yv ^ 2 = Xv ^ 3 + Av * Xv + Bv →
       (Yv * dXbN) ^ 2 = XbN ^ 3 + 81 * Ab * XbN * d1 ^ 4 + 729 * Bb * d1 ^ 6) ∧
     (2 * 16 * 3 = 96) := by
@@ -173,15 +173,15 @@ theorem x34_d43_cayley_syzygy_and_dual_three_isogeny_degree6_morphism :
 
 end Phase81CayleyAndDualThreeIsogeny
 
--- === BÖLÜM 3: Vandermonde Jakobiyeni (`det = -W`) & Kübik Yüzey `S_{e₃}` GD Geri-Çekimi ===
+-- === SECTION 3: Vandermonde Jacobian (`det = -W`) & Cubic Surface `S_{e₃}` GD Pullback ===
 
 section Phase81VandermondeAndCubicGD
 
-/-- **TEOREM 3 (`x34_d43_vandermonde_jacobian_and_cubic_surface_GD_pullback`)**:
-1. Her değişmeli halka `R` üzerinde `u₃ = 1 - u₀ - u₁ - u₂` için simetrik polinom Jakobiyeni
-   `det(∂(e₂, e₃, P)/∂(u₀, u₁, u₂)) = -∏_{0 ≤ i < j ≤ 3} (u_i - u_j) = -W` özdeştir!
-2. Rapor 18'in 14-terimli `S₄`-eşdeğişken Griffiths–Dwork üçlüsü `(V₁, V₂, V₃)` sabit kübik
-   yüzey `S_{e₃} : e₃(u₀, u₁, u₂) = 0` üzerine çekildiğinde (`e₂ = k4E2`, `P = k4P`):
+/-- **THEOREM 3 (`x34_d43_vandermonde_jacobian_and_cubic_surface_GD_pullback`)**:
+1. Over any commutative ring `R`, for `u₃ = 1 - u₀ - u₁ - u₂`, the symmetric polynomial Jacobian
+   satisfies `det(∂(e₂, e₃, P)/∂(u₀, u₁, u₂)) = -∏_{0 ≤ i < j ≤ 3} (u_i - u_j) = -W` identically!
+2. Pulling back the 14-term `S₄`-equivariant Griffiths–Dwork triple `(V₁, V₂, V₃)` of Report 18
+   onto the fixed cubic surface `S_{e₃} : e₃(u₀, u₁, u₂) = 0` (`e₂ = k4E2`, `P = k4P`):
    - `V₁ · ∇e₃ = -4 e₂`,
    - `V₂ · ∇e₃ = -(1/12) e₂ + (1/6) e₂² + (1/3) P + 56 e₂ P`,
    - `V₃ · ∇e₃ = (1/4) e₂ P - 64 e₂ P²`! -/
@@ -252,17 +252,17 @@ theorem x34_d43_vandermonde_jacobian_and_cubic_surface_GD_pullback :
 
 end Phase81VandermondeAndCubicGD
 
--- === BÖLÜM 4: `x = 1` Noktasında 5-Katlı Kutup Sadeleşmesi & Kesin `[ε⁰] ≠ 0` ===
+-- === SECTION 4: 5-Fold Pole Cancellation at `x = 1` & Exact `[ε⁰] ≠ 0` ===
 
 section Phase81FivefoldPoleCancellation
 
-/-- **TEOREM 4 (`x34_d43_fivefold_pole_cancellation_and_exact_GW_value_at_x1`)**:
-`x = -4096 β / 27 = 1 - ε` çevresinde `L_E^(x)`'in analitik çözümü `Ω_E(1-ε) = ∑ d_n ε^n`
-(`d₀ = 1`) üzerinde `L_{K3}(ψ_{43}) = (P₅(x) Ω_E + Q₆(x) θ_x Ω_E) / (2²¹ (x - 1)⁵)` açılımında:
-1. `P₅(1 - ε)` ve `Q₆(1 - ε)` tam-sayı kaydırmalarının özdeşliği,
-2. Tüm **5 kutup mertebesinin (`ε⁻⁵, ε⁻⁴, ε⁻³, ε⁻², ε⁻¹`) özdeş sıfırlanması**,
-3. Sonlu, kesin, sıfırdan farklı sabit terim `[ε⁰] = -402179 / 382205952 ≠ 0` ve takip eden iki
-   kesin mertebe `[ε¹] = -1412197 / 1719926784`, `[ε²] = -8017019 / 7739670528`! -/
+/-- **THEOREM 4 (`x34_d43_fivefold_pole_cancellation_and_exact_GW_value_at_x1`)**:
+In the expansion `L_{K3}(ψ_{43}) = (P₅(x) Ω_E + Q₆(x) θ_x Ω_E) / (2²¹ (x - 1)⁵)` on the analytic
+solution `Ω_E(1-ε) = ∑ d_n ε^n` (`d₀ = 1`) of `L_E^(x)` around `x = -4096 β / 27 = 1 - ε`:
+1. Identities for the integer shifts `P₅(1 - ε)` and `Q₆(1 - ε)`,
+2. **Identical vanishing of all 5 pole orders (`ε⁻⁵, ε⁻⁴, ε⁻³, ε⁻², ε⁻¹`)**,
+3. Finite, exact, nonzero constant term `[ε⁰] = -402179 / 382205952 ≠ 0` and the next two
+   exact orders `[ε¹] = -1412197 / 1719926784`, `[ε²] = -8017019 / 7739670528`! -/
 theorem x34_d43_fivefold_pole_cancellation_and_exact_GW_value_at_x1 :
     (∀ e : ℚ,
       let x := 1 - e
@@ -312,11 +312,11 @@ theorem x34_d43_fivefold_pole_cancellation_and_exact_GW_value_at_x1 :
 
 end Phase81FivefoldPoleCancellation
 
--- === BÖLÜM 5: 6. Mertebe Tensör PF `L_ten^(43) = L_E ⊗ L_{K3}` & Kesin `R_{W,43}(x) ≠ 0` ===
+-- === SECTION 5: 6th-Order Tensor PF `L_ten^(43) = L_E ⊗ L_{K3}` & Exact `R_{W,43}(x) ≠ 0` ===
 
 section Phase81TensorPFD43
 
-/-- `D = 43` `x = -4096 β / 27` bağlantı katsayıları (`L_E^(x)` Rapor 18 ile ortak). -/
+/-- `D = 43` connection coefficients in `x = -4096 β / 27` (`L_E^(x)` shared with Report 18). -/
 def x34d43K2 : List ℤ × List ℤ := ([0, 81], [32, 54])
 def x34d43K1 : List ℤ × List ℤ := ([0, 297], [256, 432])
 def x34d43K0 : List ℤ × List ℤ := ([0, 81], [512, 864])
@@ -331,7 +331,7 @@ def x34d43Bmon : List ℤ × List ℤ :=
     [-2097152, 6946816, -3276800, -14417920, 24903680, -15597568, 3538944]
   )
 
-/-- `D = 43` için `6 × 6` tensör bağlantı adımı ve inhomojen Wronskiyen adımı. -/
+/-- `6 × 6` tensor connection step and inhomogeneous Wronskian step for `D = 43`. -/
 def x34d43StepC (c : Fin 6 → List ℤ × List ℤ) : Fin 6 → List ℤ × List ℤ :=
   let negB0 : List ℤ × List ℤ := (zpNeg x34B0.1, x34B0.2)
   let negB1 : List ℤ × List ℤ := (zpNeg x34B1.1, x34B1.2)
@@ -738,14 +738,14 @@ def x34d43RW : List ℤ × List ℤ :=
      -31804498155728780918784, 3631969295823519350784, 10661358011223638016]
   )
 
-/-- **TEOREM 5 (`x34_d43_tensor_PF_Lten_nonvanishing_and_wronskian_closure`)**:
-`D = 43` 6. mertebe tensör-çarpım Picard–Fuchs operatörü `L_ten^(43) = L_E^(x) ⊗ L_{K3}^(x)`
-üzerinde tüm `x ∈ ℚ` için kesin çekirdek-doğrulamalı polinom sertifikası:
-1. 36 bağlantı yineleme adımının tamamı (`c_{m+1} = M_ten-step(c_m)`) `ℚ(x)`'te özdeştir,
-2. 6 Wronskiyen inhomojen yineleme adımının tamamı (`w_{m+1} = stepW(c_m, w_m)`) `ℚ(x)`'te özdeştir,
-3. Homojen sıfırlanma: her `j ∈ Fin 6` için `∑_{m=0}^6 a_m(x) c_m[j](x) = 0`,
-4. İnhomojen normal fonksiyon görüntüsü `∑_{m=0}^6 a_m(x) w_m(x) = R_{W,43}(x)` özdeşliği,
-5. Sıfırsızlık: `R_{W,43}(2) = -349295415681645911018143657 / 648464288800024166400000 ≠ 0`,
+/-- **THEOREM 5 (`x34_d43_tensor_PF_Lten_nonvanishing_and_wronskian_closure`)**:
+Exact kernel-verified polynomial certificate for all `x ∈ ℚ` on the `D = 43` 6th-order
+tensor-product Picard–Fuchs operator `L_ten^(43) = L_E^(x) ⊗ L_{K3}^(x)`:
+1. All 36 connection recurrence steps (`c_{m+1} = M_ten-step(c_m)`) hold identically in `ℚ(x)`,
+2. All 6 inhomogeneous Wronskian recurrence steps (`w_{m+1} = stepW(c_m, w_m)`) hold identically in `ℚ(x)`,
+3. Homogeneous annihilation: `∑_{m=0}^6 a_m(x) c_m[j](x) = 0` for all `j ∈ Fin 6`,
+4. Inhomogeneous normal function image identity `∑_{m=0}^6 a_m(x) w_m(x) = R_{W,43}(x)`,
+5. Nonvanishing: `R_{W,43}(2) = -349295415681645911018143657 / 648464288800024166400000 ≠ 0`,
    `R_{W,43}(-1) ≠ 0`, `R_{W,43}(3) ≠ 0`! -/
 theorem x34_d43_tensor_PF_Lten_nonvanishing_and_wronskian_closure :
     (∀ m : Fin 6, ∀ j : Fin 6,
@@ -765,18 +765,18 @@ theorem x34_d43_tensor_PF_Lten_nonvanishing_and_wronskian_closure :
 
 end Phase81TensorPFD43
 
--- === BÖLÜM 6: Hem `D = 43` Hem `D = 3` İçin Sıfır-Rasyonel-Coboundary & Deligne–Zucker `IH¹` ===
+-- === SECTION 6: Zero-Rational-Coboundary & Deligne–Zucker `IH¹` for Both `D = 43` and `D = 3` ===
 
 section Phase81CoboundaryAndDeligneZucker
 
-/-- `ZMod 1000003` üzerinde kesin polinom ve rasyonel fonksiyon değerlendirici. -/
+/-- Exact polynomial and rational function evaluator over `ZMod 1000003`. -/
 def zpEvalMod (p : List ℤ) (t : ZMod 1000003) : ZMod 1000003 :=
   p.foldr (fun a acc ↦ (a : ZMod 1000003) + t * acc) 0
 
 def rfEvalMod (u : List ℤ × List ℤ) (t : ZMod 1000003) : ZMod 1000003 :=
   zpEvalMod u.1 t * (zpEvalMod u.2 t)⁻¹
 
-/-- `θ(∑_r c_r (t-s)^{-(j+r)})` sıkıştırılmış katsayı adımı (en çok 7 terim!). -/
+/-- Compressed coefficient step for `θ(∑_r c_r (t-s)^{-(j+r)})` (at most 7 terms!). -/
 def poleThetaDenseStep (s : ZMod 1000003) (j : ℕ) (cs : List (ZMod 1000003)) :
     List (ZMod 1000003) :=
   let rec go (k : ℕ) (prev : ZMod 1000003) : List (ZMod 1000003) → List (ZMod 1000003)
@@ -853,16 +853,16 @@ def d3CobDual : List (ZMod 1000003) :=
    412080, 164867, 131704, 639538, 66605, 240725, 207260, 608834, 788077, 840351, 139965,
    596609, 367019, 40946, 825993, 1]
 
-/-- **TEOREM 6 (`x34_d43_and_d3_zero_rational_coboundary_and_deligne_zucker_IH1`)**:
-1. **Kesin Sıfır-Rasyonel-Coboundary (`D = 43` — 32 baz fonksiyonu, `k₀=5, k₁=14, k₂=7, d=5`):**
-   `ZMod 1000003` üzerinde dual Fredholm vektörü `d43CobDual` tüm baz kolonlarını sıfırlarken
-   `vᵀ (R_{W,43} · W) ≠ 0` verir (`[R_{W,43} · W] ≠ 0 ∈ H¹_dR(U, 𝕍^(43))`!),
-2. **Kesin Sıfır-Rasyonel-Coboundary (`D = 3`, Rapor 18 yükseltmesi — 26 baz fonksiyonu):**
-   `d3CobDual` tüm baz kolonlarını sıfırlarken `vᵀ (R_{W,3} · W) ≠ 0` verir,
-3. **Deligne–Zucker Ağırlık Teoremi (`D = 43`):** Tüm 4 tekillik `{0, 1, -16/27, ∞}` ayrık,
-   `Gr^W_4 coker(T_s - 1) = 0`, `dim IH¹(ℙ¹, 𝕍^(43)) = 12 - (0 + 0 + 4 + 3) = 5` (`W₄ H¹ = IH¹`),
-   ve `10` asallık (`p = 5..37`) `172/172` özdeş `+a₂` ile `p ≡ 2 (mod 3)`'te tam `p² - p - 2`
-   (`Δδ = +1`) sıçraması! -/
+/-- **THEOREM 6 (`x34_d43_and_d3_zero_rational_coboundary_and_deligne_zucker_IH1`)**:
+1. **Exact Zero-Rational-Coboundary (`D = 43` — 32 basis functions, `k₀=5, k₁=14, k₂=7, d=5`):**
+   Over `ZMod 1000003`, the dual Fredholm vector `d43CobDual` annihilates all basis columns while
+   giving `vᵀ (R_{W,43} · W) ≠ 0` (`[R_{W,43} · W] ≠ 0 ∈ H¹_dR(U, 𝕍^(43))`!),
+2. **Exact Zero-Rational-Coboundary (`D = 3`, Report 18 upgrade — 26 basis functions):**
+   `d3CobDual` annihilates all basis columns while giving `vᵀ (R_{W,3} · W) ≠ 0`,
+3. **Deligne–Zucker Weight Theorem (`D = 43`):** All 4 singularities `{0, 1, -16/27, ∞}` are
+   distinct, `Gr^W_4 coker(T_s - 1) = 0`, `dim IH¹(ℙ¹, 𝕍^(43)) = 12 - (0 + 0 + 4 + 3) = 5` (`W₄ H¹ = IH¹`),
+   and across `10` primes (`p = 5..37`) `172/172` identical `+a₂` values yield an exact `p² - p - 2`
+   (`Δδ = +1`) jump at `p ≡ 2 (mod 3)`! -/
 theorem x34_d43_and_d3_zero_rational_coboundary_and_deligne_zucker_IH1 :
     checkDualCoboundaryCert x34d43LtenA x34d43RW (1 : ZMod 1000003)
       ((-16 : ZMod 1000003) * (27 : ZMod 1000003)⁻¹) 5 14 7 5 d43CobPts d43CobDual = true ∧
@@ -876,22 +876,22 @@ theorem x34_d43_and_d3_zero_rational_coboundary_and_deligne_zucker_IH1 :
 
 end Phase81CoboundaryAndDeligneZucker
 
--- === BÖLÜM 7: Rapor 19 Ana Sentez Teoremi ===
+-- === SECTION 7: Report 19 Master Synthesis Theorem ===
 
 section Phase81Report19MasterSynthesis
 
-/-- **FAZ 80-R / 81 (RAPOR 19) ANA SENTEZ TEOREMİ
+/-- **PHASE 80-R / 81 (REPORT 19) MASTER SYNTHESIS THEOREM
 (`x34_d43_noncm_cy4_cubic_two_cycle_phase81_master_synthesis`)**:
-Non-Abelyen, non-CM, `h^{4,0} = 1` Calabi–Yau 4-katlısı `X_{3,4}(-16, 1) ⊂ ℙ⁶` (`D = 43`,
-pürüzsüz çözünümü `\widetilde{X}_{3,4}(-16, 1)`) üzerinde simetrik kübik kesit `e₃(u) = 0`
-aracılığıyla keşfedilen ikinci açık `ℚ`-rasyonel cebirsel 2-döngü kapanışının tüm çekirdek
-sertifikalarını birleştirir (`TEST 53`):
-1. `C_{43}(β)` kesin invaryantları ve sıfır-büküm izomorfizması `u = (16β)²`,
-2. 1854 Cayley syzygy + sabit çekirdekli `X_v = -1` dual 3-izogenisi (`A' = 81 A_b, B' = 729 B_b`),
-3. Vandermonde Jakobiyeni `det = -W` ve `e₃ = 0` kübik yüzeyi GD geri-çekimi,
-4. `x = 1` noktasında 5-katlı kutup sadeleşmesi (`ε⁻⁵..ε⁻¹ = 0`) ve `[ε⁰] = -402179/382205952 ≠ 0`,
-5. 6. mertebe tensör PF `L_ten^(43)` homojen sıfırlanma & `R_{W,43}(2) ≠ 0`,
-6. Hem `D = 43` hem `D = 3` için kesin sıfır-rasyonel-coboundary (`[R_W · W] ≠ 0 ∈ H¹_dR(U, 𝕍)`)! -/
+Combines all core certificates of the second explicit `ℚ`-rational algebraic 2-cycle closure
+discovered via the symmetric cubic section `e₃(u) = 0` on the non-Abelian, non-CM, `h^{4,0} = 1`
+Calabi–Yau 4-fold `X_{3,4}(-16, 1) ⊂ ℙ⁶` (`D = 43`, smooth resolution
+`\widetilde{X}_{3,4}(-16, 1)`) (`TEST 53`):
+1. `C_{43}(β)` exact invariants and zero-twist isomorphism `u = (16β)²`,
+2. 1854 Cayley syzygy + dual 3-isogeny with fixed kernel `X_v = -1` (`A' = 81 A_b, B' = 729 B_b`),
+3. Vandermonde Jacobian `det = -W` and GD pullback of the cubic surface `e₃ = 0`,
+4. 5-fold pole cancellation at `x = 1` (`ε⁻⁵..ε⁻¹ = 0`) and `[ε⁰] = -402179/382205952 ≠ 0`,
+5. 6th-order tensor PF `L_ten^(43)` homogeneous vanishing & `R_{W,43}(2) ≠ 0`,
+6. Exact zero-rational-coboundary (`[R_W · W] ≠ 0 ∈ H¹_dR(U, 𝕍)`) for both `D = 43` and `D = 3`! -/
 theorem x34_d43_noncm_cy4_cubic_two_cycle_phase81_master_synthesis :
     (∀ B : ℚ,
       let Icl := 128 * B ^ 3 * (512 * B - 27)

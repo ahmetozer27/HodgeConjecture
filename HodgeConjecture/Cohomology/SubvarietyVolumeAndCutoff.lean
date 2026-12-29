@@ -51,7 +51,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Çok Değişkenli Polinom Sıfır Kümesi & Türetme Genişletmesiyle Lif Sınırı ===
+-- === SECTION 1: Multivariate Polynomial Zero Locus & Fiber Bound via Derivation Extension ===
 
 section MeasureZeroAndFiberBound
 
@@ -1286,7 +1286,7 @@ theorem subvariety_coordProj_dichotomy {X : Scheme.{u}} {d p : ℕ}
 
 end MeasureZeroAndFiberBound
 
--- === BÖLÜM 2A: Noktasal Kähler Hacim Baskınlığı ve Z_reg Holomorfik Daldırması ===
+-- === SECTION 2A: Pointwise Kähler Volume Domination and Z_reg Holomorphic Immersion ===
 
 section PointwiseKahlerDomination
 
@@ -2643,7 +2643,7 @@ theorem subvarietySmooth_pullback_pointwise_bound {X : Scheme.{u}} {d p : ℕ}
 
 end PointwiseKahlerDomination
 
--- === BÖLÜM 2B: İçsel L¹ İntegrali, Baskın Yakınsama ve Sonlu Fubini–Study Hacmi ===
+-- === SECTION 2B: Intrinsic L¹ Integral, Dominated Convergence and Finite Fubini–Study Volume ===
 
 section IntrinsicL1IntegralAndFiniteVolume
 
@@ -4119,7 +4119,7 @@ theorem subvarietySmoothIntegral_sub {X : Scheme.{u}} {d p : ℕ}
 
 end IntrinsicL1IntegralAndFiniteVolume
 
--- === BÖLÜM 3: Dışbükey-Logaritmik PSH Kesme, Stokes Enerji Sınırı ve dξ Yok Oluşu ===
+-- === SECTION 3: Convex-Logarithmic PSH Cutoff, Stokes Energy Bound and Vanishing of dξ ===
 
 section ConvexLogCutoffAndDirichletDecay
 

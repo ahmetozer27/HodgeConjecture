@@ -8,57 +8,57 @@ module
 public import HodgeConjecture.Research.GlobalStokesHKRA5DAGRigidityPrymSym3NonSplitWeil4AndRank7NonShimura
 
 /-!
-# Faz 133 (Rapor 43): Çift-Yönlü `Ext¹` Eşboyut Teoremi, Lefschetz–HR & Kähler–Bianchi
-# Özdeşlikleri, Kapalı Kutu `B₁(n)` & `Case C2` Engeli, `2·orb(1,1,-1,-1)` Çokluk Eşiği,
-# Bölünmemiş `δ = 3` / `δ = 2` Weil 4-Katlısı Rank-2 Küresi ve `X_{2,2,2}` / `X_{3,3}`
+# Phase 133 (Report 43): Bidirectional `Ext¹` Codimension Theorem, Lefschetz–HR & Kähler–Bianchi
+# Identities, Closed Box `B₁(n)` & `Case C2` Obstruction, `2·orb(1,1,-1,-1)` Multiplicity Threshold,
+# Non-split `δ = 3` / `δ = 2` Weil 4-Fold Rank-2 Sphere, and `X_{2,2,2}` / `X_{3,3}`
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 133'te kanıtlanan altı evrensel teoremi Lean 4'te biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in Lean 4 the six universal theorems proved in Phase 133:
 
-## Ana Teoremler
+## Main Theorems
 
 1. `phase133_a5_bidirectional_ext1_codimension_ge4_and_elem_mod_nogo` (`133-THM-1`):
-   - (i) **Evrensel Çift-Yönlü `Ext¹` Eşboyut Teoremi:** `n`-boyutlu abelyen varyete üzerinde farklı
-     bükümlü (`t₁ ≠ t₂`) iki FM alt-varyete demeti için çift-yönlü `Ext¹` koşulu `n - 1 ≤ d₁` ve
-     `n - 1 ≤ d₂` zorlar; `n = 5` için `4 ≤ d₁ ∧ 4 ≤ d₂` olup `E_C` (`d=1`), `E_V` (`d=2`),
-     `E_{W₃}` (`d=3`) elenir.
-   - (ii) **`E_C` Temel-Modifikasyon `D < 0` İmkansızlığı:** `P_k = 0` (`k ≥ 2`) için
-     `f(k) = P_k + c(a^k - b^k)` (`c ≠ 0, a ≠ b, a ≠ 0, b ≠ 0`) kuadratik rekuransı
-     `u = -(a+b), v = a b` ve `u² - 4 v = (a - b)² > 0` zorlar (`Sec₂(𝕊₅⁺)` `D < 0` imkansız).
-   - (iii) **`E_V` Temel-Modifikasyon Aynı-İşaret & Lineerlik Yasası:** `D = u² - 4 v < 0` iken
-     derece-3 denklemi `a * b > 0` ve `(a⁵ - b⁵) + u(a⁴ - b⁴) + v(a³ - b³) = 0` zorlar.
+   - (i) **Universal Bidirectional `Ext¹` Codimension Theorem:** For two FM subvariety sheaves with
+     distinct twists (`t₁ ≠ t₂`) on an `n`-dimensional abelian variety, the bidirectional `Ext¹` condition
+     forces `n - 1 ≤ d₁` and `n - 1 ≤ d₂`; for `n = 5`, `4 ≤ d₁ ∧ 4 ≤ d₂`, ruling out `E_C` (`d=1`),
+     `E_V` (`d=2`), and `E_{W₃}` (`d=3`).
+   - (ii) **`E_C` Elementary-Modification `D < 0` Impossibility:** For `P_k = 0` (`k ≥ 2`), the
+     quadratic recurrence of `f(k) = P_k + c(a^k - b^k)` (`c ≠ 0, a ≠ b, a ≠ 0, b ≠ 0`) forces
+     `u = -(a+b), v = a b` and `u² - 4 v = (a - b)² > 0` (`Sec₂(𝕊₅⁺)` `D < 0` impossible).
+   - (iii) **`E_V` Elementary-Modification Same-Sign & Linearity Law:** When `D = u² - 4 v < 0`,
+     the degree-3 equation forces `a * b > 0` and `(a⁵ - b⁵) + u(a⁴ - b⁴) + v(a³ - b³) = 0`.
 2. `phase133_exact_dimension_independent_lefschetz_hr_identity` (`133-THM-2`):
-   - (i) **Tüm `n ≥ 1, r ≥ 1` için Tam Frobenius Pisagor Ayrışımı:** `Φ₀ = ∑_a L_{aa}` ve
-     `B₁_{ab} = L_{ab} - (δ_{ab}/n) Φ₀` için
+   - (i) **Exact Frobenius Pythagorean Decomposition for All `n ≥ 1, r ≥ 1`:** For `Φ₀ = ∑_a L_{aa}` and
+     `B₁_{ab} = L_{ab} - (δ_{ab}/n) Φ₀`,
      `∑_{a,b} ‖L_{ab}‖_F² = ∑_{a,b} ‖B₁_{ab}‖_F² + (1/n) ‖Φ₀‖_F²`.
-   - (ii) **Boyuttan Bağımsız Lefschetz–HR Geçiş Özdeşliği:**
-     `‖Φ‖² - ‖L‖² + (1/4)‖Φ₀‖² = ‖Φ‖² - ‖B₁‖² + (1/4 - 1/n)‖Φ₀‖²`; `n = 4` (Markman 2023)
-     katsayısı `0`, `n = 5` (genel 15B `A₅`) katsayısı `+1/20 > 0`.
+   - (ii) **Dimension-Independent Lefschetz–HR Transition Identity:**
+     `‖Φ‖² - ‖L‖² + (1/4)‖Φ₀‖² = ‖Φ‖² - ‖B₁‖² + (1/4 - 1/n)‖Φ₀‖²`; for `n = 4` (Markman 2023)
+     the coefficient is `0`, and for `n = 5` (generic 15D `A₅`) the coefficient is `+1/20 > 0`.
 3. `phase133_exact_flat_torus_kahler_bianchi_identity_all_n_r` (`133-THM-3`):
-   - **Tüm `n, r : ℕ` ve tüm sabit-olmayan HYM 1-jetleri `(M, dM)`** (`dM c a b = dM a c b` Bianchi
-     ve `∑_b dM c b b = 0` HYM-1-jet) için hem ham hem de izsiz (`End₀`) biçimde kesin:
+   - Exact for **all `n, r : ℕ` and all non-constant HYM 1-jets `(M, dM)`** (`dM c a b = dM a c b` Bianchi
+     and `∑_b dM c b b = 0` HYM-1-jet) in both raw and traceless (`End₀`) form:
      `-∑_b ∇_b P⁰_{pq;bd} + (∇_p L⁰_{qd} - ∇_q L⁰_{pd}) = 0`.
 4. `phase133_closed_box_b1_cosines_case_c2_invertibility_and_m2_a4` (`133-THM-4`):
-   - (i) Kapalı kutular `B₁(4)` (`R = 216`, `ch = 216 cos(√(1/6) Θ)`) ve `B₁(5)` (`R = 600`,
-     `ch = 600 cos(√(1/10) Θ)`) için kesin `R · ch₄ = ch₂²`.
-   - (ii) **Evrensel Tüm-Çokluk `Case C2` Tersinirlik Engeli (`∀ m₁ m₂, ∀ K`):**
-     `c ≠ 0 ∧ B * C = c • I ∧ A * B = 0 → A = 0` (tüm açık `Case C2` kenarlarını çokluktan bağımsız
-     sıfırlar).
-   - (iii) `2 · orb(1, 1, -1, -1)` (rank `12`, genel 10B `A₄` üzerinde `O(t²)`, `O(t³)`,
-     köşegen+karşıt `O(t⁴)` engelsiz, HYM-stabil ve basit) için kesin `6 r ch₄ - ch₂² = +32 > 0`
-     ve tam HRR `1296 - 2·480 + 2·24 = 384 = 12·12·2 + 24·2²`.
+   - (i) Exact `R · ch₄ = ch₂²` for closed boxes `B₁(4)` (`R = 216`, `ch = 216 cos(√(1/6) Θ)`) and
+     `B₁(5)` (`R = 600`, `ch = 600 cos(√(1/10) Θ)`).
+   - (ii) **Universal All-Multiplicity `Case C2` Invertibility Obstruction (`∀ m₁ m₂, ∀ K`):**
+     `c ≠ 0 ∧ B * C = c • I ∧ A * B = 0 → A = 0` (forces all open `Case C2` edges to zero
+     regardless of multiplicity).
+   - (iii) Exact `6 r ch₄ - ch₂² = +32 > 0` and exact HRR `1296 - 2·480 + 2·24 = 384 = 12·12·2 + 24·2²`
+     for `2 · orb(1, 1, -1, -1)` (rank `12`, unobstructed at `O(t²)`, `O(t³)`, and diagonal+opposite
+     `O(t⁴)` on generic 10D `A₄`, HYM-stable and simple).
 5. `phase133_nonsplit_delta3_weil4_rank2_sphere_exotic_class_theorem` (`133-THM-5`):
-   - (i) **Evrensel Rank-2 Atiyah Ayrılabilirlik Özdeşliği (`∀ μ u v`):**
+   - (i) **Universal Rank-2 Atiyah Separability Identity (`∀ μ u v`):**
      `At(μ, u u† - v v†) = ((μ u) ∧ ū) - ((μ v) ∧ v̄)`.
-   - (ii) **Bölünmemiş `δ = 3` (`H = diag(1,1,1,3)`, `ℚ(i)`) Rank-2 Küresi `3K = 7`:** Üç yörüngeli
-     `(1, 4, 16)` pozitif eğim-0 toplamı tam `ch₂ = 16 Θ_H² + 16 Re(W_+)` (`W_+ = 16 ≠ 0`,
-     `1:1:3:3`) verir; ayrıca `3 ∉ Nm(ℚ(i)×)` ve `2 ∉ Nm(ℚ(√-3)×)` mod-3 inişiyle kanıtlanır.
+   - (ii) **Non-split `δ = 3` (`H = diag(1,1,1,3)`, `ℚ(i)`) Rank-2 Sphere `3K = 7`:** The three-orbit
+     `(1, 4, 16)` positive slope-0 sum yields exact `ch₂ = 16 Θ_H² + 16 Re(W_+)` (`W_+ = 16 ≠ 0`,
+     `1:1:3:3`); moreover, `3 ∉ Nm(ℚ(i)×)` and `2 ∉ Nm(ℚ(√-3)×)` are proved by mod-3 descent.
 6. `phase133_cicy4_x222_lefschetz_reduction_and_x33_no_rank67_theorem` (`133-THM-6`):
-   - (i) `X_{2,2,2} ⊂ ℙ⁷` çift-düzlem Lefschetz indirgemesi (`15 + 28 = 43`, `C(8,2) = 28`).
-   - (ii) **Evrensel `X_{3,3} ⊂ ℙ⁶` Sıfır-`(0, 2, k < 6, 2, 0)` Alt-Grup Teoremi:** `(ℤ/3)⁷` içinde
-     herhangi iki farklı `(1, 6, 0)` vektörünün toplamı `v_i + v_j` kesin `(0, 2, 5)` tipinde ve
-     `-(v_i + v_j)` kesin `(0, 5, 2)` tipindedir; dolayısıyla her `(0, 5, 2)/(0, 2, 5)` veya çift
-     `(1, 6, 0)` içeren alt-grup `h^{2,2} ≥ 3 + 3 = 6` zorlar (rank 6 ve rank 7 kesin kapalı!).
+   - (i) `X_{2,2,2} ⊂ ℙ⁷` double-plane Lefschetz reduction (`15 + 28 = 43`, `C(8,2) = 28`).
+   - (ii) **Universal `X_{3,3} ⊂ ℙ⁶` Zero-`(0, 2, k < 6, 2, 0)` Subgroup Theorem:** In `(ℤ/3)⁷`, the sum
+     `v_i + v_j` of any two distinct `(1, 6, 0)` vectors is strictly of type `(0, 2, 5)` and
+     `-(v_i + v_j)` is strictly of type `(0, 5, 2)`; hence any subgroup containing `(0, 5, 2)/(0, 2, 5)`
+     or a pair of `(1, 6, 0)` forces `h^{2,2} ≥ 3 + 3 = 6` (rank 6 and rank 7 are strictly closed!).
 -/
 
 open scoped BigOperators
@@ -68,11 +68,11 @@ namespace HodgeConjecture.Research
 
 -- === YARDIMCI TANIMLAR: FROBENIUS NORMU, KÄHLER-BIANCHI, RANK-2 ATIYAH & `X_{3,3}` ===
 
-/-- `r × r` karmaşık matrisin kare Frobenius normu `‖A‖_F² = ∑_{i,j} |A_{ij}|²`. -/
+/-- Squared Frobenius norm of an `r × r` complex matrix `‖A‖_F² = ∑_{i,j} |A_{ij}|²`. -/
 @[expose] public def p133FrobSq {r : ℕ} (A : Matrix (Fin r) (Fin r) ℂ) : ℝ :=
   ∑ i : Fin r, ∑ j : Fin r, Complex.normSq (A i j)
 
-/-- `r × r` karmaşık matrisin izsiz (`End₀`) izdüşümü `A₀ = A - (tr(A)/r) · I_r`. -/
+/-- Traceless (`End₀`) projection of an `r × r` complex matrix `A₀ = A - (tr(A)/r) · I_r`. -/
 @[expose] public noncomputable def p133Traceless {r : ℕ}
     (A : Matrix (Fin r) (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ :=
   A - (Matrix.trace A / (r : ℂ)) • (1 : Matrix (Fin r) (Fin r) ℂ)
@@ -86,8 +86,8 @@ namespace HodgeConjecture.Research
   -((dM c p b * M q d + M p b * dM c q d + dM c q d * M p b + M q d * dM c p b) -
     (dM c p d * M q b + M p d * dM c q b + dM c q b * M p d + M q b * dM c p d))
 
-/-- Büzülmüş eğrilik karesi `L_{qd} = ∑_k {M_{qk}, M_{kd}}` için ham kovaryant türev
-`∇_c L_{qd}`. -/
+/-- Raw covariant derivative `∇_c L_{qd}` for the contracted curvature square
+`L_{qd} = ∑_k {M_{qk}, M_{kd}}`. -/
 @[expose] public def p133dLRaw {n r : ℕ}
     (M : Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ)
     (dM : Fin n → Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ)
@@ -95,27 +95,27 @@ namespace HodgeConjecture.Research
   ∑ k : Fin n,
     (dM c q k * M k d + M q k * dM c k d + dM c k d * M q k + M k d * dM c q k)
 
-/-- Rank-2 küre eğrilik matrisi `M_{u,v} = u u† - v v†` (`4 × 4` karmaşık Hermitian matris). -/
+/-- Rank-2 sphere curvature matrix `M_{u,v} = u u† - v v†` (`4 × 4` complex Hermitian matrix). -/
 @[expose] public def p133Rank2Mat (u v : Fin 4 → ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   fun a b => u a * starRingEnd ℂ (u b) - v a * starRingEnd ℂ (v b)
 
-/-- Bir `4 × 4` Beltrami matrisi `μ` ve eğrilik matrisi `M` için antisimetrik Atiyah 2-formu
-`At(μ, M)_{pq} = (μ M)_{pq} - (μ M)_{qp}`. -/
+/-- Antisymmetric Atiyah 2-form `At(μ, M)_{pq} = (μ M)_{pq} - (μ M)_{qp}` for a `4 × 4` Beltrami
+matrix `μ` and curvature matrix `M`. -/
 @[expose] public def p133Atiyah2 (μ M : Matrix (Fin 4) (Fin 4) ℂ) (p q : Fin 4) : ℂ :=
   (∑ k : Fin 4, μ p k * M k q) - (∑ k : Fin 4, μ q k * M k p)
 
-/-- `X_{3,3} ⊂ ℙ⁶` için 7 adet `(1, 6, 0)` karakter vektörü `v_i`
-(`i`'de `0`, diğerlerinde `1`). -/
+/-- The 7 `(1, 6, 0)` character vectors `v_i` for `X_{3,3} ⊂ ℙ⁶`
+(`0` at `i`, `1` elsewhere). -/
 @[expose] public def p133X33Vec (i : Fin 7) : Fin 7 → ZMod 3 :=
   fun k => if k = i then 0 else 1
 
-/-- `(ℤ/3)⁷` karakter vektörünün `(sıfır, bir, iki)` sayı üçlüsü. -/
+/-- `(zero, one, two)` count triple of a `(ℤ/3)⁷` character vector. -/
 @[expose] public def p133X33Type (v : Fin 7 → ZMod 3) : ℕ × ℕ × ℕ :=
   ((Finset.univ.filter fun k : Fin 7 => v k = 0).card,
    (Finset.univ.filter fun k : Fin 7 => v k = 1).card,
    (Finset.univ.filter fun k : Fin 7 => v k = 2).card)
 
-/-- `X_{3,3} ⊂ ℙ⁶` tam Jacobian karakter tablosundan `(h^{3,1}, h^{2,2}, h^{1,3})` katkısı. -/
+/-- `(h^{3,1}, h^{2,2}, h^{1,3})` contribution from the full Jacobian character table of `X_{3,3} ⊂ ℙ⁶`. -/
 @[expose] public def p133X33Hodge (v : Fin 7 → ZMod 3) : ℕ × ℕ × ℕ :=
   match p133X33Type v with
   | (0, 5, 2) => (2, 3, 0)
@@ -280,18 +280,18 @@ private lemma no_int_sq_add_three_sq_eq_two_sq_nat :
       have hz'0 : z' = 0 := ih p' q' z' hz'_lt hEq'
       rw [hz', hz'0]; ring
 
--- === 133-THM-1: ÇİFT-YÖNLÜ `Ext¹` EŞBOYUT TEOREMİ & TEMEL MODİFİKASYON NO-GO ===
+-- === 133-THM-1: BIDIRECTIONAL `Ext¹` CODIMENSION THEOREM & ELEMENTARY MODIFICATION NO-GO ===
 
-/-- **133-THM-1 (Evrensel Çift-Yönlü `Ext¹` Eşboyut Teoremi & Temel-Modifikasyon `D < 0` Engeli):**
-1. Herhangi `n ≥ 1` boyutlu abelyen varyete üzerinde farklı bükümlü (`t₁ ≠ t₂`) iki FM alt-varyete
-   demetinin çift-yönlü `Ext¹` destek koşulu (`n - d₁ ≤ 1 ∧ n - d₂ ≤ 1`) `n - 1 ≤ d₁ ∧ n - 1 ≤ d₂`
-   zorlar; `n = 5` için `4 ≤ d₁ ∧ 4 ≤ d₂` olup `E_C` (`d=1`), `E_V` (`d=2`), `E_{W₃}` (`d=3`)
-   koşulsuz elenir.
-2. `E_C` temel modifikasyonu (`P_k = 0`, `k ≥ 2`): `c ≠ 0, a ≠ b, a ≠ 0, b ≠ 0` için derece 2–5
-   kuadratik rekuransı kesin `u = -(a + b), v = a b` ve `u² - 4 v = (a - b)² > 0` zorlar (`Sec₂`
-   `D < 0` imkansız!).
-3. `E_V` temel modifikasyonu (`P_k = 0`, `k ≥ 3`): `D = u² - 4 v < 0` iken derece-3 denklemi
-   `a * b > 0` ve `(a⁵ - b⁵) + u (a⁴ - b⁴) + v (a³ - b³) = 0` zorlar. -/
+/-- **133-THM-1 (Universal Bidirectional `Ext¹` Codimension Theorem & Elementary-Modification `D < 0` Obstruction):**
+1. The bidirectional `Ext¹` support condition (`n - d₁ ≤ 1 ∧ n - d₂ ≤ 1`) for two FM subvariety
+   sheaves with distinct twists (`t₁ ≠ t₂`) on any `n ≥ 1`-dimensional abelian variety forces
+   `n - 1 ≤ d₁ ∧ n - 1 ≤ d₂`; for `n = 5`, `4 ≤ d₁ ∧ 4 ≤ d₂`, unconditionally ruling out
+   `E_C` (`d=1`), `E_V` (`d=2`), and `E_{W₃}` (`d=3`).
+2. `E_C` elementary modification (`P_k = 0`, `k ≥ 2`): for `c ≠ 0, a ≠ b, a ≠ 0, b ≠ 0`, the degree 2–5
+   quadratic recurrence forces exact `u = -(a + b), v = a b` and `u² - 4 v = (a - b)² > 0` (`Sec₂`
+   `D < 0` impossible!).
+3. `E_V` elementary modification (`P_k = 0`, `k ≥ 3`): when `D = u² - 4 v < 0`, the degree-3 equation
+   forces `a * b > 0` and `(a⁵ - b⁵) + u (a⁴ - b⁴) + v (a³ - b³) = 0`. -/
 public theorem phase133_a5_bidirectional_ext1_codimension_ge4_and_elem_mod_nogo :
     (∀ (n d1 d2 : ℕ), 1 ≤ n → d1 ≤ n → d2 ≤ n → n - d1 ≤ 1 → n - d2 ≤ 1 →
       n - 1 ≤ d1 ∧ n - 1 ≤ d2) ∧
@@ -358,16 +358,16 @@ public theorem phase133_a5_bidirectional_ext1_codimension_ge4_and_elem_mod_nogo 
       nlinarith
     exact ⟨hab_pos, by linarith⟩
 
--- === 133-THM-2: EVRENSEL BOYUTTAN BAĞIMSIZ LEFSCHETZ–HR ÖZDEŞLİĞİ (`n = 4` vs `n = 5`) ===
+-- === 133-THM-2: UNIVERSAL DIMENSION-INDEPENDENT LEFSCHETZ–HR IDENTITY (`n = 4` vs `n = 5`) ===
 
-/-- **133-THM-2 (Evrensel Frobenius Pisagor Ayrışımı & Lefschetz–HR Boyut Geçiş Özdeşliği):**
-1. **Tüm `n ≥ 1`, `r ≥ 1` ve her `L : Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ`** için
-   `Φ₀ = ∑_a L_{aa}` ve `B₁_{ab} = L_{ab} - (δ_{ab}/n) Φ₀` olmak üzere tam Pisagor özdeşliği:
+/-- **133-THM-2 (Universal Frobenius Pythagorean Decomposition & Lefschetz–HR Dimension Transition Identity):**
+1. **For all `n ≥ 1`, `r ≥ 1`, and every `L : Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ`**, with
+   `Φ₀ = ∑_a L_{aa}` and `B₁_{ab} = L_{ab} - (δ_{ab}/n) Φ₀`, the exact Pythagorean identity holds:
    `∑_{a,b} ‖L_{ab}‖_F² = ∑_{a,b} ‖B₁_{ab}‖_F² + (1/n) ‖Φ₀‖_F²`.
-2. Evrensel Lefschetz–HR geçiş özdeşliği:
+2. Universal Lefschetz–HR transition identity:
    `‖Φ‖² - ‖L‖² + (1/4) ‖Φ₀‖² = ‖Φ‖² - ‖B₁‖² + (1/4 - 1/n) ‖Φ₀‖²`.
-   - `n = 4` (Markman 2023): `1/4 - 1/4 = 0` (`Φ₀` terimi özdeşçe yok olur!).
-   - `n = 5` (genel 15B `A₅`): `1/4 - 1/5 = +1/20 > 0` (kesin pozitif!). -/
+   - `n = 4` (Markman 2023): `1/4 - 1/4 = 0` (the `Φ₀` term vanishes identically!).
+   - `n = 5` (generic 15D `A₅`): `1/4 - 1/5 = +1/20 > 0` (strictly positive!). -/
 public theorem phase133_exact_dimension_independent_lefschetz_hr_identity :
     (∀ (n r : ℕ) (_hn : 0 < n) (L : Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ),
       let Φ0 : Matrix (Fin r) (Fin r) ℂ := ∑ a : Fin n, L a a
@@ -382,7 +382,7 @@ public theorem phase133_exact_dimension_independent_lefschetz_hr_identity :
     ((1 / 4 : ℝ) - 1 / (4 : ℝ) = 0 ∧ (1 / 4 : ℝ) - 1 / (5 : ℝ) = 1 / 20) := by
   refine ⟨?_, fun n Φsq Lsq B1sq Φ0sq hL => by rw [hL]; ring, by norm_num⟩
   intro n r hn L Φ0 B1
-  -- Köşegen (`a = b`) ve köşegen-dışı (`a ≠ b`) toplamları ayır:
+  -- Separate the diagonal (`a = b`) and off-diagonal (`a ≠ b`) sums:
   have hsplit : ∀ (g : Fin n → Fin n → ℝ),
       ∑ a : Fin n, ∑ b : Fin n, g a b =
         (∑ a : Fin n, g a a) + ∑ a : Fin n, ∑ b ∈ Finset.univ.erase a, g a b := by
@@ -433,15 +433,15 @@ public theorem phase133_exact_dimension_independent_lefschetz_hr_identity :
       hoff, hdiag]
   ring
 
--- === 133-THM-3: DÜZ TORUS KÄHLER–BIANCHI ÖZDEŞLİĞİ (TÜM `n, r` & SABİT-OLMAYAN HYM) ===
+-- === 133-THM-3: FLAT TORUS KÄHLER–BIANCHI IDENTITY (ALL `n, r` & NON-CONSTANT HYM) ===
 
-/-- **133-THM-3 (Evrensel Düz-Torus Kähler–Bianchi Özdeşliği, Tüm `n, r : ℕ`):**
-Bianchi simetrisi (`∀ c a b, dM c a b = dM a c b`) ve HYM 1-jet koşulu (`∀ c, ∑_b dM c b b = 0`)
-sağlayan **HERHANGİ** `M, dM` matris aileleri ve her `p, q, d : Fin n` için:
-1. Ham özdeşlik: `-∑_b ∇_b P_{pq;bd} + (∇_p L_{qd} - ∇_q L_{pd}) = 0`,
-2. İzsiz (`End₀`) özdeşlik: `-∑_b (∇_b P_{pq;bd})₀ + ((∇_p L_{qd})₀ - (∇_q L_{pd})₀) = 0`.
-(Bu özdeşlik `∂̄_A^* η⁰_{pq} = -(∇_p L⁰_q - ∇_q L⁰_p)` yasasının tüm `n, r` için eksiksiz
-sembolik kanıtıdır!) -/
+/-- **133-THM-3 (Universal Flat-Torus Kähler–Bianchi Identity, All `n, r : ℕ`):**
+For **ANY** matrix families `M, dM` satisfying Bianchi symmetry (`∀ c a b, dM c a b = dM a c b`)
+and the HYM 1-jet condition (`∀ c, ∑_b dM c b b = 0`), and for all `p, q, d : Fin n`:
+1. Raw identity: `-∑_b ∇_b P_{pq;bd} + (∇_p L_{qd} - ∇_q L_{pd}) = 0`,
+2. Traceless (`End₀`) identity: `-∑_b (∇_b P_{pq;bd})₀ + ((∇_p L_{qd})₀ - (∇_q L_{pd})₀) = 0`.
+(This identity is the complete symbolic proof of the law `∂̄_A^* η⁰_{pq} = -(∇_p L⁰_q - ∇_q L⁰_p)`
+for all `n, r`!) -/
 public theorem phase133_exact_flat_torus_kahler_bianchi_identity_all_n_r
     {n r : ℕ}
     (M : Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ)
@@ -518,19 +518,19 @@ public theorem phase133_exact_flat_torus_kahler_bianchi_identity_all_n_r
       p133Traceless_zero] at htr
   exact htr
 
--- === 133-THM-4: KAPALI KUTU `B₁(n)` KOSİNÜSLERİ, `Case C2` TERSİNİRLİK & `2·orb(1,1,-1,-1)` ===
+-- === 133-THM-4: CLOSED BOX `B₁(n)` COSINES, `Case C2` INVERTIBILITY & `2·orb(1,1,-1,-1)` ===
 
-/-- **133-THM-4 (Kapalı Kutu `B₁(4)`/`B₁(5)` Kosinüsleri, Evrensel `Case C2` Tersinirlik Engeli ve
-`2 · orb(1, 1, -1, -1)` Genel 10B `A₄` Rank-12 Demeti):**
-1. Kapalı kutular `B₁(4)` (`R = 216`, `1·6 + 17·12 + 6·1 = 216`, `216·6 = (-36)²`) ve `B₁(5)`
-   (`R = 600`, `1·30 + 27·20 + 30·1 = 600`, `600·6 = (-60)²`) kesin `R cos(b Θ)` Chern karakterine
-   sahiptir.
-2. **Evrensel Tüm-Çokluk `Case C2` Tersinirlik Engeli:** Her `K` cismi, her `m₁, m₂ : ℕ`, her
-   `A : Matrix (Fin m₁) (Fin m₂) K`, `B, C : Matrix (Fin m₂) (Fin m₂) K` ve `c ≠ 0` için
-   `B * C = c • I` ve `A * B = 0` zorunlu olarak `A = 0` verir (açık `Case C2` kenarları tüm
-   çokluklarda sıfırlanır).
-3. Genel 10B `A₄` üzerinde `2 · orb(1, 1, -1, -1)` (rank `12`, `ch = (12, 0, -2 Θ², 0, (1/2) Θ⁴)`):
-   `6 r ch₄ - ch₂² = +32 > 0` (projektif-düz olmayan) ve tam Hirzebruch–Riemann–Roch özdeşliği
+/-- **133-THM-4 (Closed Box `B₁(4)`/`B₁(5)` Cosines, Universal `Case C2` Invertibility Obstruction, and
+`2 · orb(1, 1, -1, -1)` Generic 10D `A₄` Rank-12 Bundle):**
+1. Closed boxes `B₁(4)` (`R = 216`, `1·6 + 17·12 + 6·1 = 216`, `216·6 = (-36)²`) and `B₁(5)`
+   (`R = 600`, `1·30 + 27·20 + 30·1 = 600`, `600·6 = (-60)²`) have exact `R cos(b Θ)` Chern
+   character.
+2. **Universal All-Multiplicity `Case C2` Invertibility Obstruction:** For every field `K`, every `m₁, m₂ : ℕ`,
+   every `A : Matrix (Fin m₁) (Fin m₂) K`, `B, C : Matrix (Fin m₂) (Fin m₂) K`, and `c ≠ 0`,
+   `B * C = c • I` and `A * B = 0` necessarily yield `A = 0` (open `Case C2` edges vanish at all
+   multiplicities).
+3. `2 · orb(1, 1, -1, -1)` on generic 10D `A₄` (rank `12`, `ch = (12, 0, -2 Θ², 0, (1/2) Θ⁴)`):
+   `6 r ch₄ - ch₂² = +32 > 0` (non-projectively-flat) and exact Hirzebruch–Riemann–Roch identity
    `h² - 2 h¹ + 2 h⁰ = 1296 - 2·480 + 2·24 = 384 = 12·12·2 + 24·2²`. -/
 public theorem phase133_closed_box_b1_cosines_case_c2_invertibility_and_m2_a4 :
     ((1 * 6 + 17 * 12 + 6 * 1 = (216 : ℚ) ∧ 216 * 6 - (-36 : ℚ) ^ 2 = 0) ∧
@@ -552,17 +552,17 @@ public theorem phase133_closed_box_b1_cosines_case_c2_invertibility_and_m2_a4 :
       _ = 0 := by rw [hAB, Matrix.zero_mul]
   exact (smul_eq_zero.mp h).resolve_left hc
 
--- === 133-THM-5: BÖLÜNMEMİŞ `δ = 3` / `δ = 2` WEİL 4-KATLISI RANK-2 KÜRESİ & EGZOTİK `W_+` ===
+-- === 133-THM-5: NON-SPLIT `δ = 3` / `δ = 2` WEIL 4-FOLD RANK-2 SPHERE & EXOTIC `W_+` ===
 
-/-- **133-THM-5 (Bölünmemiş `δ = 3` ve `δ = 2` Weil 4-Katlıları — Rank-2 Küresi & `W_+ ≠ 0`):**
-1. **Evrensel Rank-2 Atiyah Ayrılabilirliği (`∀ μ u v`):** `M_{u,v} = u u† - v v†` için
-   `At(μ, M_{u,v})_{pq} = ((μ u)_p ū_q - (μ u)_q ū_p) - ((μ v)_p v̄_q - (μ v)_q v̄_p)` özdeştir.
-2. **Bölünmemiş `δ = 3` (`H = diag(1, 1, 1, 3)` üzerinde `E_i⁴`) `3K = 7` Rank-2 Küresi:**
-   Beş temel vektörün tamamı `3 w₀² + 3 w₁² + 3 w₂² + w₃² = 7` eşit-eğim küresinde yer alır ve
-   `(1, 4, 16)` pozitif yörünge ağırlıkları kesin `1 : 1 : 3 : 3` polarizasyon oranı ile
-   `ch₂ = 16 Θ_H² + 16 Re(W_+)` (**sıfırdan farklı egzotik Weil sınıfı `W_+ = 16 ≠ 0`!**) üretir.
-3. **Çift Bölünmemişlik Norm Engelleri:** Hem `δ = 3 ∉ Nm(ℚ(i)×)` (`∀ x y : ℚ, x² + y² ≠ 3`) hem
-   de `δ = 2 ∉ Nm(ℚ(√-3)×)` (`∀ x y : ℚ, x² + 3 y² ≠ 2`) tam olarak kanıtlanmıştır. -/
+/-- **133-THM-5 (Non-split `δ = 3` and `δ = 2` Weil 4-Folds — Rank-2 Sphere & `W_+ ≠ 0`):**
+1. **Universal Rank-2 Atiyah Separability (`∀ μ u v`):** For `M_{u,v} = u u† - v v†`,
+   `At(μ, M_{u,v})_{pq} = ((μ u)_p ū_q - (μ u)_q ū_p) - ((μ v)_p v̄_q - (μ v)_q v̄_p)` holds identically.
+2. **Non-split `δ = 3` (`E_i⁴` over `H = diag(1, 1, 1, 3)`) `3K = 7` Rank-2 Sphere:**
+   All five basis vectors lie on the equal-slope sphere `3 w₀² + 3 w₁² + 3 w₂² + w₃² = 7`, and
+   `(1, 4, 16)` positive orbit weights produce `ch₂ = 16 Θ_H² + 16 Re(W_+)` (**nonzero exotic
+   Weil class `W_+ = 16 ≠ 0`!**) with exact `1 : 1 : 3 : 3` polarization ratio.
+3. **Dual Non-splitting Norm Obstructions:** Both `δ = 3 ∉ Nm(ℚ(i)×)` (`∀ x y : ℚ, x² + y² ≠ 3`) and
+   `δ = 2 ∉ Nm(ℚ(√-3)×)` (`∀ x y : ℚ, x² + 3 y² ≠ 2`) are completely proved. -/
 public theorem phase133_nonsplit_delta3_weil4_rank2_sphere_exotic_class_theorem :
     (∀ (μ : Matrix (Fin 4) (Fin 4) ℂ) (u v : Fin 4 → ℂ) (p q : Fin 4),
       p133Atiyah2 μ (p133Rank2Mat u v) p q =
@@ -618,7 +618,7 @@ public theorem phase133_nonsplit_delta3_weil4_rank2_sphere_exotic_class_theorem 
       mul_ne_zero (Int.natCast_ne_zero.mpr x.den_nz) (Int.natCast_ne_zero.mpr y.den_nz)
     exact hmul_ne hz0
 
--- === 133-THM-6: CICY4 NON-SHIMURA KAPANIŞI — `X_{2,2,2}` LEFSCHETZ & `X_{3,3}` NO-RANK-6/7 ===
+-- === 133-THM-6: CICY4 NON-SHIMURA CLOSURE — `X_{2,2,2}` LEFSCHETZ & `X_{3,3}` NO-RANK-6/7 ===
 
 private lemma x33_pair_sum_types :
     ∀ i j : Fin 7, i ≠ j →
@@ -675,17 +675,16 @@ private lemma x33_neg_type_swap :
     rw [← heq, h] at htype
     exact absurd htype (by decide)
 
-/-- **133-THM-6 (Evrensel CICY4 Non-Shimura Kapanışı: `X_{2,2,2}` & `X_{3,3}` Sıfır-Rank-6/7):**
-1. **`X_{2,2,2} ⊂ ℙ⁷` Lefschetz Çift-Düzlem İndirgemesi:** `(ℤ/2)⁸` tablosu
-   `1·(0, 3, 9, 3, 0) + 28·(0, 0, 1, 0, 0) = (0, 3, 37, 3, 0)` (`C(8,2) = 28`), transandantal
-   rank `15 = h²(S₈)` (8 doğru üzerinde dallı çift düzlem → Hodge Varsayımı otomatik!).
-2. **`X_{3,3} ⊂ ℙ⁶` Tam Jacobian Toplamı:** `(49, 266, 49)` (`21 + 21 + 7 + 7 + 140`).
-3. **Evrensel `X_{3,3}` Sıfır-`(0, 2, k < 6, 2, 0)` Alt-Grup Teoremi:** `(ℤ/3)⁷` içindeki
-   **HERHANGİ** bir `H` alt-grubu `(0, 5, 2)` / `(0, 2, 5)` tipinde bir eleman **VEYA** iki farklı
-   `(1, 6, 0)` karakteri `v_i, v_j` (`i ≠ j`) içeriyorsa, `H` içinde hem `(0, 5, 2)` hem de
-   `(0, 2, 5)` tipinde iki farklı eleman `w₁ ≠ w₂` bulunur; her biri `h^{2,2}`'ye `3` katkı
-   yaptığından `h^{2,2}(H) ≥ 3 + 3 = 6` zorlanır (rank-6 ve rank-7 `(0, 2, k < 6, 2, 0)`
-   bölümleri evrensel olarak imkansızdır!). -/
+/-- **133-THM-6 (Universal CICY4 Non-Shimura Closure: `X_{2,2,2}` & `X_{3,3}` Zero-Rank-6/7):**
+1. **`X_{2,2,2} ⊂ ℙ⁷` Lefschetz Double-Plane Reduction:** The `(ℤ/2)⁸` table gives
+   `1·(0, 3, 9, 3, 0) + 28·(0, 0, 1, 0, 0) = (0, 3, 37, 3, 0)` (`C(8,2) = 28`), transcendental
+   rank `15 = h²(S₈)` (double plane branched over 8 lines → Hodge Conjecture automatic!).
+2. **`X_{3,3} ⊂ ℙ⁶` Full Jacobian Sum:** `(49, 266, 49)` (`21 + 21 + 7 + 7 + 140`).
+3. **Universal `X_{3,3}` Zero-`(0, 2, k < 6, 2, 0)` Subgroup Theorem:** If **ANY** subgroup `H`
+   in `(ℤ/3)⁷` contains an element of type `(0, 5, 2)` / `(0, 2, 5)` **OR** two distinct `(1, 6, 0)`
+   characters `v_i, v_j` (`i ≠ j`), then `H` contains two distinct elements `w₁ ≠ w₂` of types
+   `(0, 5, 2)` and `(0, 2, 5)`; since each contributes `3` to `h^{2,2}`, `h^{2,2}(H) ≥ 3 + 3 = 6`
+   is forced (rank-6 and rank-7 `(0, 2, k < 6, 2, 0)` partitions are universally impossible!). -/
 public theorem phase133_cicy4_x222_lefschetz_reduction_and_x33_no_rank67_theorem :
     (Nat.choose 8 2 = 28 ∧ 1 * 9 + 28 * 1 = 37 ∧ 3 + 9 + 3 = 15 ∧ 3 + 37 + 3 = 43) ∧
     (21 * 2 + 7 * 1 = 49 ∧ 21 * 3 + 21 * 3 + 140 * 1 = 266 ∧ 21 * 2 + 7 * 1 = 49) ∧
@@ -714,21 +713,21 @@ public theorem phase133_cicy4_x222_lefschetz_reduction_and_x33_no_rank67_theorem
     exact ⟨-(p133X33Vec i + p133X33Vec j), p133X33Vec i + p133X33Vec j,
       hnegsum, hsum, hpair.2.2.symm, hpair.2.1, hpair.1, hcalc _ _ hpair.2.1 hpair.1⟩
 
--- === FAZ 133 ANA SENTEZ TEOREMİ ===
+-- === PHASE 133 MAIN SYNTHESIS THEOREM ===
 
-/-- **Faz 133 (Rapor 43) Ana Sentez Teoremi:**
-1. `133-THM-1`: `A₅` çift-yönlü `Ext¹` `d₁, d₂ ≥ 4` eşboyut teoremi + `E_C` temel-modifikasyon
+/-- **Phase 133 (Report 43) Main Synthesis Theorem:**
+1. `133-THM-1`: `A₅` bidirectional `Ext¹` `d₁, d₂ ≥ 4` codimension theorem + `E_C` elementary-modification
    `D = (a - b)² > 0` No-Go,
-2. `133-THM-2`: Tüm `n ≥ 1, r ≥ 1` için tam Frobenius Pisagor ayrışımı & `n = 4` (`0`) vs `n = 5`
-   (`+1/20`) Lefschetz–HR geçiş özdeşliği,
-3. `133-THM-3`: Tüm `n, r : ℕ` ve sabit-olmayan HYM 1-jetleri için düz-torus Kähler–Bianchi
-   özdeşliği `-∑_b ∇_b P⁰_{pq;bd} + (∇_p L⁰_{qd} - ∇_q L⁰_{pd}) = 0`,
-4. `133-THM-4`: Kapalı kutular `B₁(4)` (`216`) / `B₁(5)` (`600`) kosinüsleri, evrensel tüm-çokluk
-   `Case C2` tersinirlik engeli (`B*C = c•I ∧ A*B = 0 → A = 0`) ve `2·orb(1,1,-1,-1)` HRR `384`,
-5. `133-THM-5`: Evrensel rank-2 Atiyah ayrılabilirliği, bölünmemiş `δ = 3` (`H = diag(1,1,1,3)`)
-   `3K = 7` küresi `ch₂ = 16 Θ_H² + 16 Re(W_+)` (`W_+ = 16 ≠ 0`) ve `δ = 3, 2` norm engelleri,
-6. `133-THM-6`: `X_{2,2,2}` Lefschetz `15 + 28 = 43` indirgemesi ve `X_{3,3}` evrensel
-   `(ℤ/3)⁷` sıfır-`(0, 2, k < 6, 2, 0)` alt-grup teoremi. -/
+2. `133-THM-2`: Exact Frobenius Pythagorean decomposition for all `n ≥ 1, r ≥ 1` & `n = 4` (`0`) vs `n = 5`
+   (`+1/20`) Lefschetz–HR transition identity,
+3. `133-THM-3`: Flat-torus Kähler–Bianchi identity `-∑_b ∇_b P⁰_{pq;bd} + (∇_p L⁰_{qd} - ∇_q L⁰_{pd}) = 0`
+   for all `n, r : ℕ` and non-constant HYM 1-jets,
+4. `133-THM-4`: Closed boxes `B₁(4)` (`216`) / `B₁(5)` (`600`) cosines, universal all-multiplicity
+   `Case C2` invertibility obstruction (`B*C = c•I ∧ A*B = 0 → A = 0`), and `2·orb(1,1,-1,-1)` HRR `384`,
+5. `133-THM-5`: Universal rank-2 Atiyah separability, non-split `δ = 3` (`H = diag(1,1,1,3)`)
+   `3K = 7` sphere `ch₂ = 16 Θ_H² + 16 Re(W_+)` (`W_+ = 16 ≠ 0`), and `δ = 3, 2` norm obstructions,
+6. `133-THM-6`: `X_{2,2,2}` Lefschetz `15 + 28 = 43` reduction and `X_{3,3}` universal
+   `(ℤ/3)⁷` zero-`(0, 2, k < 6, 2, 0)` subgroup theorem. -/
 public theorem
     phase133_bidirectional_ext1_kahler_bianchi_hr_closedbox_delta3_weil_and_cicy4_master :
     (∀ (d1 d2 : ℕ), d1 ≤ 5 → d2 ≤ 5 → 5 - d1 ≤ 1 → 5 - d2 ≤ 1 → 4 ≤ d1 ∧ 4 ≤ d2) ∧

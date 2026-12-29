@@ -49,7 +49,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Soyut ℚ-Cebirlerinde Tek-Düzlem ve İki-Düzlem Spin Konjugasyon Motoru ===
+-- === SECTION 1: Single-Plane and Two-Plane Spin Conjugation Engine in Abstract ℚ-Algebras ===
 
 /-- Product of two elements that both anticommute with `z` commutes with `z`. -/
 lemma mul_comm_of_anticomm_both {R : Type*} [Ring R] (x y z : R)
@@ -216,7 +216,7 @@ lemma twoPlane_factored_rotor_conj {R : Type*} [Ring R] [Algebra ℚ R]
       _ = (1 + μ ^ 2) • ((1 - μ ^ 2) • w - (2 * μ) • u) := by
         rw [h1w, smul_smul, hq12]
 
--- === BÖLÜM 2: 6. ÖZGÜN TEOREM — Cl(V ⊕ V) İçinde 4-Düzlem Cayley–Spin Vektör Rotasyonu ===
+-- === SECTION 2: 6TH ORIGINAL THEOREM — 4-Plane Cayley–Spin Vector Rotation in Cl(V ⊕ V) ===
 
 /-- Factored product expansion of the conjugate rotor `Σ̄(μ)` in both orders:
 `Σ̄(μ) = (q₁ • 1 + μ • B₁) * (q₂ • 1 + μ • B₂) = (q₂ • 1 + μ • B₂) * (q₁ • 1 + μ • B₁)`. -/

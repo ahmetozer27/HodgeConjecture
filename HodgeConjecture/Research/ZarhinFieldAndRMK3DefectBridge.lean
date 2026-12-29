@@ -11,50 +11,50 @@ public import HodgeConjecture.DefectAlgebra.GeometricBridgeAndKunnethMixing
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
-# Faz 49B: Resmi Clay Zarhin Cisim Teoremi, Asal-Dereceli `S × S` & RM K3 `DefectAlgebra` Duvarı
+# Phase 49B: Official Clay Zarhin Field Theorem, Prime-Degree `S × S` & RM K3 `DefectAlgebra` Wall
 
-Bu bağımsız modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`,
-`0 axiom`, `0 opaque`), Faz 47D'nin resmi Clay aşkın basitlik motorunu
-(`surface_transcendental_simple_of_h20_eq_one`), `K3CMvsRM` Rosati/Cayley dikotomisini ve
-Faz 48C'nin çapraz-sektör karıştırıcı teorisini (`GeometricBridgeAndKunnethMixing`) birleştirir:
+This standalone module, **without defining any new `structure`** (`0 structure`, `0 sorry`, `0 admit`,
+`0 axiom`, `0 opaque`), combines Phase 47D's official Clay transcendental simplicity engine
+(`surface_transcendental_simple_of_h20_eq_one`), the `K3CMvsRM` Rosati/Cayley dichotomy, and
+Phase 48C's cross-sector mixer theory (`GeometricBridgeAndKunnethMixing`):
 
-1. **Bölüm 1 — Resmi Clay Zarhin Cisim Teoremi (`End_HS(T(S))`)**:
-   - `surface_endT_eigenvalueHom_injective`: `dim_ℂ H^{2,0}(S) = 1` olan her düzgün kompleks
-     projektif yüzey `S² / Spec ℂ` için `H^{2,0}(S)` özdeğer haritası
-     `λ : End_HS(T(S)) →ₐ[ℚ] ℂ` enjektiftir.
-   - `surface_endT_field_and_comm_of_h20_eq_one`: Resmi Clay `E(S) := End_HS(T(S))` cebiri
-     değişmelidir, bir cisimdir (`∀ f ≠ 0, ∃ g, f * g = 1 ∧ g * f = 1`) ve
-     `dim_ℚ E(S) ∣ dim_ℚ T(S)` bölünebilirliğini sağlar.
-   - `surface_endT_subalgebra_finrank_dvd`: Her `ℚ`-altcebiri `A ≤ E(S)` ters-kapalıdır ve
-     `dim_ℚ A ∣ dim_ℚ E(S)` sağlar.
-   - `surface_transcendentalHodge_finrank_le_endT_finrank`: Poincaré yazışma eylemi
-     `TrH(S × S) := (T(S) ⊠ T(S)) ∩ Hdg²(S × S)` altuzayını `E(S)` içine enjektif gömer,
-     dolayısıyla `dim_ℚ TrH(S × S) ≤ dim_ℚ E(S)`.
+1. **Section 1 — Official Clay Zarhin Field Theorem (`End_HS(T(S))`)**:
+   - `surface_endT_eigenvalueHom_injective`: For every smooth complex projective surface
+     `S² / Spec ℂ` with `dim_ℂ H^{2,0}(S) = 1`, the `H^{2,0}(S)` eigenvalue map
+     `λ : End_HS(T(S)) →ₐ[ℚ] ℂ` is injective.
+   - `surface_endT_field_and_comm_of_h20_eq_one`: The official Clay algebra `E(S) := End_HS(T(S))`
+     is commutative, is a field (`∀ f ≠ 0, ∃ g, f * g = 1 ∧ g * f = 1`), and satisfies the
+     divisibility `dim_ℚ E(S) ∣ dim_ℚ T(S)`.
+   - `surface_endT_subalgebra_finrank_dvd`: Every `ℚ`-subalgebra `A ≤ E(S)` is inverse-closed
+     and satisfies `dim_ℚ A ∣ dim_ℚ E(S)`.
+   - `surface_transcendentalHodge_finrank_le_endT_finrank`: The Poincaré correspondence action
+     injectively embeds the subspace `TrH(S × S) := (T(S) ⊠ T(S)) ∩ Hdg²(S × S)` into `E(S)`,
+     hence `dim_ℚ TrH(S × S) ≤ dim_ℚ E(S)`.
 
-2. **Bölüm 2 — Asal-Dereceli Eşit-Picard `S × S` Koşulsuz Clay Hodge & `DefectAlgebra = 0`**:
-   - `surface_selfProd_clayHodge_of_prime_endT_dim_and_nonscalar_mor`: `dim_ℂ H^{2,0}(S) = 1`,
-     `Nat.Prime (dim_ℚ E(S))` (`p = 2, 3, 5, 7, ...`, keyfî `dim_ℚ T(S)`!) ve `T(S)` üzerinde
-     skaler-olmayan tek bir `σ : S ⟶ S` morfizması varsa, `S × S` koşulsuz tam 4-katlı Clay
-     Hodge, `H^{4,0} ≠ ⊥`, `¬ HasCohomologicalDiagonalDecomposition` ve (`Hdg¹(S) ≤ N¹_sm`
-     altında) `DefectAlgebra(S × S, e) = 0` sağlar!
-   - `surface_selfProd_clayHodge_of_prime_endT_and_alg_subalgebra`: Genel cebirsel altcebir
-     versiyonu (`A ≤ E(S)` cebirsel yazışmaların görüntüsünde ve `1 < dim_ℚ A`).
-   - `primeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge`: Tüm `S × S × T_HT`,
-     `T_HT × (S × S)` yüksek boyutlu kaldırmaları, patlatma zincirleri ve `ClayHodgeCenter`!
+2. **Section 2 — Prime-Degree Equal-Picard `S × S` Unconditional Clay Hodge & `DefectAlgebra = 0`**:
+   - `surface_selfProd_clayHodge_of_prime_endT_dim_and_nonscalar_mor`: If `dim_ℂ H^{2,0}(S) = 1`,
+     `Nat.Prime (dim_ℚ E(S))` (`p = 2, 3, 5, 7, ...`, arbitrary `dim_ℚ T(S)`!), and there exists a
+     single morphism `σ : S ⟶ S` that is non-scalar on `T(S)`, then `S × S` unconditionally
+     satisfies full 4-fold Clay Hodge, `H^{4,0} ≠ ⊥`, `¬ HasCohomologicalDiagonalDecomposition`,
+     and (under `Hdg¹(S) ≤ N¹_sm`) `DefectAlgebra(S × S, e) = 0`!
+   - `surface_selfProd_clayHodge_of_prime_endT_and_alg_subalgebra`: General algebraic subalgebra
+     version (`A ≤ E(S)` in the image of algebraic correspondences and `1 < dim_ℚ A`).
+   - `primeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge`: All `S × S × T_HT`,
+     `T_HT × (S × S)` higher-dimensional lifts, blowup chains, and `ClayHodgeCenter`!
 
-3. **Bölüm 3 — CM Buskin–Cayley vs. RM Saf Merkezî Hayalet & Değişmeli-Olmayan Ortam Zorunluluğu**:
-   - `cm_hodgeEnd_isometry_subalgebra_defect_zero`: CM K3 (`α₀† = -α₀`) altında Buskin
-     izometrilerini içeren her altcebir tamdır (`A = ⊤`) ve `ConiveauStarAlgebra` kusuru = 0!
-   - `rm_isometry_collapse_and_commutative_pure_central_phantom`: Değişmeli her
-     `ConiveauStarAlgebra`'da (özelde Zarhin cismi `E(S)` üzerinde!) `e_br = 0`, `z_Ph = e_Ph`,
-     `peirce12 = ⊥` — tüm hayalet %100 saf merkezîdir; RM durumunda izometriler `{±1}`'e çöker!
-   - `commutative_phantom_escape_forces_noncomm_ambient_mixer`: **ÖZGÜN FAZ 49B TEOREMİ**:
-     Değişmeli bir `ConiveauStarAlgebra A`'dan (örn. RM K3 Zarhin cismi `E(S)`) herhangi bir
-     ortam `B`'ye giden `IsConiveauStarHom A B f` altında (`e_con(B) * zB = 0`), merkezî
-     hayaletin kaçması (`z_Ph(B) * zB ≠ zB`, eşdeğeri `e_br(B) * zB ≠ 0`) **ZORUNLU OLARAK**
-     hem çapraz-sektör karıştırıcı `T` varlığını hem de **`B.hdgSub`'ın DEĞİŞMELİ OLMAMASINI**
-     (`∃ x y : B.hdgSub, x * y ≠ y * x`) gerektirir!
-   - `zarhin_field_and_rm_k3_defect_master_synthesis`: Faz 49B ana sentezi.
+3. **Section 3 — CM Buskin–Cayley vs. RM Pure Central Phantom & Non-Commutative Ambient Necessity**:
+   - `cm_hodgeEnd_isometry_subalgebra_defect_zero`: Under CM K3 (`α₀† = -α₀`), every subalgebra
+     containing the Buskin isometries is full (`A = ⊤`) and gives `ConiveauStarAlgebra` defect = 0!
+   - `rm_isometry_collapse_and_commutative_pure_central_phantom`: In every commutative
+     `ConiveauStarAlgebra` (in particular over the Zarhin field `E(S)`!), `e_br = 0`, `z_Ph = e_Ph`,
+     `peirce12 = ⊥` — all phantom is 100% pure central; in the RM case, isometries collapse to `{±1}`!
+   - `commutative_phantom_escape_forces_noncomm_ambient_mixer`: **ORIGINAL PHASE 49B THEOREM**:
+     Under any `IsConiveauStarHom A B f` from a commutative `ConiveauStarAlgebra A` (e.g. RM K3
+     Zarhin field `E(S)`) into any ambient `B` (`e_con(B) * zB = 0`), the escape of the central
+     phantom (`z_Ph(B) * zB ≠ zB`, equivalently `e_br(B) * zB ≠ 0`) **NECESSARILY** requires both
+     the existence of a cross-sector mixer `T` and that **`B.hdgSub` IS NON-COMMUTATIVE**
+     (`∃ x y : B.hdgSub, x * y ≠ y * x`)!
+   - `zarhin_field_and_rm_k3_defect_master_synthesis`: Phase 49B master synthesis.
 -/
 
 @[expose] public section
@@ -69,14 +69,14 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Resmi Clay Zarhin Cisim Teoremi (`End_HS(T(S))`) ===
+-- === SECTION 1: Official Clay Zarhin Field Theorem (`End_HS(T(S))`) ===
 
 section OfficialClayZarhinField
 
 variable {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
   [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
 
-/-- Yardımcı: `H²(S, ℚ)` üzerinde `NS(S)` ve `T(S)` izdüşümlerinin temel özellikleri. -/
+/-- Helper: Basic properties of the `NS(S)` and `T(S)` projections on `H²(S, ℚ)`. -/
 lemma zf_proj_props :
     let H2 := RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2
     let NS : Submodule ℚ H2 :=
@@ -120,7 +120,7 @@ lemma zf_proj_props :
     exact htop (Submodule.mem_top (x := x))
   exact ⟨h1, h2, h3, h4, h5⟩
 
-/-- Yardımcı: Yüzeyde karmaşık Poincaré çiftlemesi `H²(S, ℂ) × H²(S, ℂ) → ℂ`. -/
+/-- Helper: Complex Poincaré pairing `H²(S, ℂ) × H²(S, ℂ) → ℂ` on the surface. -/
 private def zfComplexPoincare :
     Complexification (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) →ₗ[ℂ]
     Complexification (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) →ₗ[ℂ]
@@ -444,8 +444,8 @@ private lemma zf_proj_preserves_hodgePiece (r : ℤ)
     rw [hzT]
     exact ⟨Submodule.zero_mem _, hz⟩
 
-/-- `T(S)` üzerindeki her doğrusal endomorfizmanın `NS(S)` üzerinde `0` olacak şekilde
-`H²(S, ℚ)` üzerine kanonik genişlemesi `fExt : End_ℚ(H²(S, ℚ))`. -/
+/-- Canonical extension `fExt : End_ℚ(H²(S, ℚ))` of any linear endomorphism on `T(S)` to
+`H²(S, ℚ)` by setting it to `0` on `NS(S)`. -/
 def surfaceTranscendentalEndExt
     (f : Module.End ℚ (surfaceTranscendentalSubspace toSpecS)) :
     Module.End ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) :=
@@ -494,9 +494,9 @@ lemma surfaceTranscendentalEndExt_smul (q : ℚ)
     surfaceTranscendentalEndExt toSpecS (q • f) = q • surfaceTranscendentalEndExt toSpecS f := by
   apply LinearMap.ext; intro x; rfl
 
-/-- **RESMİ CLAY AŞKIN HODGE ENDOMORFİZMA CEBİRİ (`surfaceTranscendentalHodgeEndAlg`)**:
-`T(S)` üzerindeki, `H²(S, ℂ) = H^{2,0} ⊕ H^{1,1} ⊕ H^{0,2}` Hodge parçalarını koruyan
-tüm `ℚ`-endomorfizmalarının altcebiri `E(S) := End_HS(T(S)) ≤ End_ℚ(T(S))` (`0 structure`). -/
+/-- **OFFICIAL CLAY TRANSCENDENTAL HODGE ENDOMORPHISM ALGEBRA (`surfaceTranscendentalHodgeEndAlg`)**:
+The subalgebra `E(S) := End_HS(T(S)) ≤ End_ℚ(T(S))` of all `ℚ`-endomorphisms on `T(S)`
+preserving the Hodge components `H²(S, ℂ) = H^{2,0} ⊕ H^{1,1} ⊕ H^{0,2}` (`0 structure`). -/
 def surfaceTranscendentalHodgeEndAlg :
     Subalgebra ℚ (Module.End ℚ (surfaceTranscendentalSubspace toSpecS)) where
   carrier := { f | ∀ (r : ℤ)
@@ -608,7 +608,7 @@ private lemma zf_h20_le_T_complex (z : Complexification
   refine ⟨LinearMap.baseChange ℂ pT_onto z, ?_⟩
   rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp, ← hcomp, hfix]
 
-/-- `dim_ℂ H^{2,0}(S) = 1` altında `E(S) →ₐ[ℚ] ℂ` özdeğer cebir homomorfizması (`f ↦ λ(f)`). -/
+/-- Eigenvalue algebra homomorphism `E(S) →ₐ[ℚ] ℂ` (`f ↦ λ(f)`) under `dim_ℂ H^{2,0}(S) = 1`. -/
 def surfaceEndTEigenvalueHom (h20 : Module.finrank ℂ
     ((smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS)
       2).hodgePiece 2) = 1) :
@@ -920,9 +920,9 @@ private lemma zf_ker_hodge_split (f : surfaceTranscendentalHodgeEndAlg toSpecS) 
   · exact Submodule.mem_sup_left (Submodule.mem_sup_right ⟨(hKC_eq z₁).mpr ⟨hz₁T, hfz₁0⟩, hz₁⟩)
   · exact Submodule.mem_sup_right ⟨(hKC_eq z₀).mpr ⟨hz₀T, hfz₀0⟩, hz₀⟩
 
-/-- **RESMİ CLAY ZARHİN ÖZDEĞER ENJEKTİFLİĞİ (`surface_endT_eigenvalueHom_injective`)**:
-`dim_ℂ H^{2,0}(S) = 1` olan her pürüzsüz projektif yüzey `S² / Spec ℂ` için özdeğer haritası
-`surfaceEndTEigenvalueHom : E(S) →ₐ[ℚ] ℂ` **ENJEKTİFTİR**! -/
+/-- **OFFICIAL CLAY ZARHIN EIGENVALUE INJECTIVITY (`surface_endT_eigenvalueHom_injective`)**:
+For every smooth projective surface `S² / Spec ℂ` with `dim_ℂ H^{2,0}(S) = 1`, the eigenvalue map
+`surfaceEndTEigenvalueHom : E(S) →ₐ[ℚ] ℂ` is **INJECTIVE**! -/
 theorem surface_endT_eigenvalueHom_injective (h20 : Module.finrank ℂ
     ((smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS)
       2).hodgePiece 2) = 1) :
@@ -962,8 +962,8 @@ theorem surface_endT_eigenvalueHom_injective (h20 : Module.finrank ℂ
   rw [surfaceTranscendentalEndExt_apply_mem] at h0
   exact h0
 
-/-- Yardımcı: Bölme halkası özelliğine sahip sonlu boyutlu `ℚ`-cebiri `K`, sonlu boyutlu bir
-`ℚ`-vektör uzayı `V` üzerine birim koruyarak etkiyorsa `dim_ℚ K ∣ dim_ℚ V` (`Field` elması yok!). -/
+/-- Helper: If a finite-dimensional `ℚ`-algebra `K` with the division ring property acts unitally on a
+finite-dimensional `ℚ`-vector space `V`, then `dim_ℚ K ∣ dim_ℚ V` (no `Field` diamond!). -/
 private lemma zf_finrank_dvd_of_field_action {K V : Type u}
     [Ring K] [Algebra ℚ K] [Module.Finite ℚ K]
     [AddCommGroup V] [Module ℚ V] [Module.Finite ℚ V]
@@ -1038,13 +1038,13 @@ private lemma zf_finrank_dvd_of_field_action {K V : Type u}
       exact ih (Module.finrank ℚ V - Module.finrank ℚ W') hlt W' hW'_inv rfl
         (hfin_W' ▸ dvd_add hdvdW (dvd_refl _))
 
-/-- **RESMİ CLAY ZARHİN CİSİM & BÖLÜNEBİLİRLİK TEOREMİ
+/-- **OFFICIAL CLAY ZARHIN FIELD & DIVISIBILITY THEOREM
 (`surface_endT_field_and_comm_of_h20_eq_one`)**:
-`dim_ℂ H^{2,0}(S) = 1` olan her pürüzsüz projektif yüzey `S² / Spec ℂ` için
+For every smooth projective surface `S² / Spec ℂ` with `dim_ℂ H^{2,0}(S) = 1`,
 `E(S) := surfaceTranscendentalHodgeEndAlg toSpecS`:
-1. **Değişmelidir**: `∀ f g : E(S), f * g = g * f`,
-2. **Cisimdir**: `∀ f : E(S), f ≠ 0 → ∃ g : E(S), f * g = 1 ∧ g * f = 1`,
-3. **`dim_ℚ E(S) ∣ dim_ℚ T(S)`** bölünebilirliğini sağlar! -/
+1. **Is commutative**: `∀ f g : E(S), f * g = g * f`,
+2. **Is a field**: `∀ f : E(S), f ≠ 0 → ∃ g : E(S), f * g = 1 ∧ g * f = 1`,
+3. Satisfies the divisibility **`dim_ℚ E(S) ∣ dim_ℚ T(S)`**! -/
 theorem surface_endT_field_and_comm_of_h20_eq_one (h20 : Module.finrank ℂ
     ((smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS)
       2).hodgePiece 2) = 1) :
@@ -1097,9 +1097,9 @@ theorem surface_endT_field_and_comm_of_h20_eq_one (h20 : Module.finrank ℂ
     zf_finrank_dvd_of_field_action h1ne hinv actT (fun _ ↦ rfl) (fun _ _ _ ↦ rfl)
   exact ⟨hcomm, hinv, hdvd⟩
 
-/-- **ALT-CİSİM BÖLÜNEBİLİRLİĞİ (`surface_endT_subalgebra_finrank_dvd`)**:
-`dim_ℂ H^{2,0}(S) = 1` iken `E(S)` içindeki **HER** `ℚ`-altcebiri `A ≤ E(S)` ters-kapalı bir
-alt-cisimdir ve **`dim_ℚ A ∣ dim_ℚ E(S)`** sağlar! -/
+/-- **SUBFIELD DIVISIBILITY (`surface_endT_subalgebra_finrank_dvd`)**:
+When `dim_ℂ H^{2,0}(S) = 1`, **EVERY** `ℚ`-subalgebra `A ≤ E(S)` inside `E(S)` is an
+inverse-closed subfield and satisfies **`dim_ℚ A ∣ dim_ℚ E(S)`**! -/
 theorem surface_endT_subalgebra_finrank_dvd (h20 : Module.finrank ℂ
     ((smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS)
       2).hodgePiece 2) = 1)
@@ -1160,7 +1160,7 @@ theorem surface_endT_subalgebra_finrank_dvd (h20 : Module.finrank ℂ
       (fun a b x ↦ Subtype.ext (mul_assoc a.val b.val x.val))
   exact ⟨hAinv, hdvd⟩
 
-/-- Yardımcı: `S × S` üzerinde `correspondenceAction (u ⊠ v) x = P(u, x) • v`. -/
+/-- Helper: `correspondenceAction (u ⊠ v) x = P(u, x) • v` on `S × S`. -/
 private lemma zf_correspondenceAction_externalProd
     (u v x : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) :
     correspondenceAction (d := 2) (toSpecX := toSpecS) (k := 2) (by omega)
@@ -1441,7 +1441,7 @@ lemma zf_correspondenceAction_transcendental_props
     exact hle hα.2
   exact ⟨hran, hNS, hinj, hHodge⟩
 
-/-- Yardımcı: `α ∈ TrH(S × S)` için `T(S)` üzerindeki doğrusal yazışma endomorfizması. -/
+/-- Helper: Linear correspondence endomorphism on `T(S)` for `α ∈ TrH(S × S)`. -/
 def surfaceTranscendentalHodgeToEndFun
     (α : surfaceProdTranscendentalHodge toSpecS toSpecS) :
     Module.End ℚ (surfaceTranscendentalSubspace toSpecS) where
@@ -1474,7 +1474,7 @@ lemma surfaceTranscendentalHodgeToEndFun_mem
   rw [hfExt]
   exact h.2.2.2 r z hz
 
-/-- `TrH(S × S) →ₗ[ℚ] E(S)` kanonik Poincaré yazışma gömülmesi. -/
+/-- Canonical Poincaré correspondence embedding `TrH(S × S) →ₗ[ℚ] E(S)`. -/
 def surfaceTranscendentalHodgeToEnd :
     surfaceProdTranscendentalHodge toSpecS toSpecS →ₗ[ℚ]
     surfaceTranscendentalHodgeEndAlg toSpecS where
@@ -1491,10 +1491,10 @@ def surfaceTranscendentalHodgeToEnd :
     exact LinearMap.congr_fun (correspondenceAction_smul (d := 2) (toSpecX := toSpecS) (k := 2)
       (by omega) q α.val) v.val))
 
-/-- **AŞKIN HODGE SINIFLARININ `E(S)` İÇİNE ENJEKTİF GÖMÜLMESİ
+/-- **INJECTIVE EMBEDDING OF TRANSCENDENTAL HODGE CLASSES INTO `E(S)`
 (`surface_transcendentalHodge_finrank_le_endT_finrank`)**:
-1. `surfaceTranscendentalHodgeToEnd : TrH(S × S) →ₗ[ℚ] E(S)` enjektiftir,
-2. Dolayısıyla `dim_ℚ ((T(S) ⊠ T(S)) ∩ Hdg²(S × S)) ≤ dim_ℚ E(S)`! -/
+1. `surfaceTranscendentalHodgeToEnd : TrH(S × S) →ₗ[ℚ] E(S)` is injective,
+2. Consequently `dim_ℚ ((T(S) ⊠ T(S)) ∩ Hdg²(S × S)) ≤ dim_ℚ E(S)`! -/
 theorem surface_transcendentalHodge_finrank_le_endT_finrank :
     Function.Injective (surfaceTranscendentalHodgeToEnd toSpecS) ∧
     Module.finrank ℚ (surfaceProdTranscendentalHodge toSpecS toSpecS) ≤
@@ -1513,7 +1513,7 @@ theorem surface_transcendentalHodge_finrank_le_endT_finrank :
 
 end OfficialClayZarhinField
 
--- === BÖLÜM 2: Asal-Dereceli Eşit-Picard `S × S` Koşulsuz Clay Hodge & `DefectAlgebra = 0` ===
+-- === SECTION 2: Prime-Degree Equal-Picard `S × S` Unconditional Clay Hodge & `DefectAlgebra = 0` ===
 
 section PrimeDegreeSelfProductClayHodge
 
@@ -1645,12 +1645,12 @@ private lemma zf_selfProd_h40_ne_bot {S : Scheme.{u}} (toSpecS : S ⟶ SpecCompl
     (instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 2))
     (instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 2)) ⟨h40, hnd⟩
 
-/-- **ASAL-DERECELİ `E(S)` + CEBİRSEL SKALER-OLMAYAN ALTCEBİR → TAM CLAY HODGE
+/-- **PRIME-DEGREE `E(S)` + ALGEBRAIC NON-SCALAR SUBALGEBRA → FULL CLAY HODGE
 (`surface_selfProd_clayHodge_of_prime_endT_and_alg_subalgebra`)**:
-`dim_ℂ H^{2,0}(S) = 1` ve `Nat.Prime (dim_ℚ E(S))` olan herhangi bir yüzey `S² / Spec ℂ` için:
-eğer `E(S)` içinde skaler-olmayan bir eleman içeren (`1 < dim_ℚ A`) herhangi bir `ℚ`-altcebiri
-`A ≤ E(S)` tümüyle cebirsel `TrH(S × S) ∩ Alg²(S × S)` sınıflarının yazışma görüntüsünde ise,
-`S × S` koşulsuz tam 4-katlı `SatisfiesClayHodgeConjecture 4 (S × S)` sağlar! -/
+For any surface `S² / Spec ℂ` with `dim_ℂ H^{2,0}(S) = 1` and `Nat.Prime (dim_ℚ E(S))`:
+if any `ℚ`-subalgebra `A ≤ E(S)` containing a non-scalar element (`1 < dim_ℚ A`) lies entirely
+in the correspondence image of algebraic classes `TrH(S × S) ∩ Alg²(S × S)`, then
+`S × S` unconditionally satisfies full 4-fold `SatisfiesClayHodgeConjecture 4 (S × S)`! -/
 theorem surface_selfProd_clayHodge_of_prime_endT_and_alg_subalgebra {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -1697,22 +1697,22 @@ theorem surface_selfProd_clayHodge_of_prime_endT_and_alg_subalgebra {S : Scheme.
   exact ⟨(surface_prod_clayHodge_iff_transcendental_algebraic toSpecS toSpecS).mpr hTrAlg,
     h40.1, h40.2⟩
 
-/-- Yardımcı: Şema endomorfizmasının `n`-katlı bileşkesi `σ^[n] : S ⟶ S`. -/
+/-- Helper: `n`-fold composition `σ^[n] : S ⟶ S` of a scheme endomorphism. -/
 private def iterateSurfaceEnd {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
     (σ : S ⟶ S) (hσ : σ ≫ toSpecS = toSpecS) : ℕ → { g : S ⟶ S // g ≫ toSpecS = toSpecS }
   | 0 => ⟨𝟙 S, Category.id_comp toSpecS⟩
   | n + 1 => ⟨σ ≫ (iterateSurfaceEnd toSpecS σ hσ n).val, by
       rw [Category.assoc, (iterateSurfaceEnd toSpecS σ hσ n).property, hσ]⟩
 
-/-- **ASAL-DERECELİ EŞİT-PICARD `S × S` + SKALER-OLMAYAN MORFİZMA → KOŞULSUZ CLAY HODGE &
+/-- **PRIME-DEGREE EQUAL-PICARD `S × S` + NON-SCALAR MORPHISM → UNCONDITIONAL CLAY HODGE &
 `DefectAlgebra = 0` (`surface_selfProd_clayHodge_of_prime_endT_dim_and_nonscalar_mor`)**:
-**KEYFÎ `dim_ℚ T(S)` VE TÜM ASAL ENDOMORFİZMA DERECELERİ `p = 2, 3, 5, 7, ...` İÇİN**:
-`dim_ℂ H^{2,0}(S) = 1`, `Nat.Prime (dim_ℚ E(S))` ve `T(S)` üzerinde skaler-olmayan tek bir
-`σ : S ⟶ S` morfizması (`¬ ∃ q : ℚ, ∀ v ∈ T(S), σ^* v = q • v`) sağlayan **HER** pürüzsüz
-projektif yüzey `S² / Spec ℂ` için:
-1. Koşulsuz tam 4-katlı `SatisfiesClayHodgeConjecture 4 (S × S)` (`H^{4,0} ≠ ⊥`,
+**FOR ARBITRARY `dim_ℚ T(S)` AND ALL PRIME ENDOMORPHISM DEGREES `p = 2, 3, 5, 7, ...`**:
+For **EVERY** smooth projective surface `S² / Spec ℂ` with `dim_ℂ H^{2,0}(S) = 1`,
+`Nat.Prime (dim_ℚ E(S))`, and a single morphism `σ : S ⟶ S` that is non-scalar on `T(S)`
+(`¬ ∃ q : ℚ, ∀ v ∈ T(S), σ^* v = q • v`):
+1. Unconditional full 4-fold `SatisfiesClayHodgeConjecture 4 (S × S)` (`H^{4,0} ≠ ⊥`,
    `¬ HasCohomologicalDiagonalDecomposition`!),
-2. `Hdg¹(S) ≤ N¹_sm H²(S)` altında **HER gömülme `e` için `DefectAlgebra(S × S, e) = 0`**! -/
+2. Under `Hdg¹(S) ≤ N¹_sm H²(S)`, **`DefectAlgebra(S × S, e) = 0` for EVERY embedding `e`**! -/
 theorem surface_selfProd_clayHodge_of_prime_endT_dim_and_nonscalar_mor {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -1900,13 +1900,13 @@ theorem surface_selfProd_clayHodge_of_prime_endT_dim_and_nonscalar_mor {S : Sche
   have h40 := zf_selfProd_h40_ne_bot toSpecS h20
   exact ⟨hmain.1, h40.1, h40.2, hmain.2⟩
 
-/-- **ASAL-DERECELİ `S × S` HODGE–TATE MONOİDİ, PATLATMA ZİNCİRİ VE `ClayHodgeCenter` KALDIRMASI
+/-- **PRIME-DEGREE `S × S` HODGE–TATE MONOID, BLOWUP CHAIN AND `ClayHodgeCenter` LIFTING
 (`primeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge`)**:
-`surface_selfProd_clayHodge_of_prime_endT_dim_and_nonscalar_mor` kapsamındaki her yüzey `S` ve
-her Hodge–Tate çeşidi `T_HT^{d_T}` için:
-1. `(S × S) × T_HT` ve `T_HT × (S × S)` tüm boyutlarda (`4 + d_T`) tam Clay Hodge sağlar,
-2. `S × S`'ye sonlu `SmoothBlowupChainGeneral 4` ile bağlı her 4-katlı tam Clay Hodge sağlar,
-3. `S × S` koşulsuz olarak `ClayHodgeCenter` üyesidir! -/
+For every surface `S` within the scope of `surface_selfProd_clayHodge_of_prime_endT_dim_and_nonscalar_mor`
+and every Hodge–Tate variety `T_HT^{d_T}`:
+1. `(S × S) × T_HT` and `T_HT × (S × S)` satisfy full Clay Hodge in all dimensions (`4 + d_T`),
+2. Every 4-fold connected to `S × S` by a finite `SmoothBlowupChainGeneral 4` satisfies full Clay Hodge,
+3. `S × S` is unconditionally a member of `ClayHodgeCenter`! -/
 theorem primeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge {S T : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -1940,16 +1940,16 @@ theorem primeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge {S T : Sc
 
 end PrimeDegreeSelfProductClayHodge
 
--- === BÖLÜM 3: CM Buskin–Cayley vs. RM Saf Merkezî Hayalet & Değişmeli-Olmayan Ortam Duvarı ===
+-- === SECTION 3: CM Buskin–Cayley vs. RM Pure Central Phantom & Non-Commutative Ambient Wall ===
 
 section CMRMDefectAlgebraBridge
 
-/-- **CM BUSKİN–CAYLEY `DefectAlgebra = 0` KÖPRÜSÜ
+/-- **CM BUSKIN–CAYLEY `DefectAlgebra = 0` BRIDGE
 (`cm_hodgeEnd_isometry_subalgebra_defect_zero`)**:
-Basit polarize Hodge yapısı `V` üzerinde değişmeli `End_HS(V)` ve sıfırsız Rosati ters-eşlenikli
-CM elemanı `α₀† = -α₀` varsa: tüm Hodge izometrilerini içeren herhangi bir altcebir `A ≤ End_HS(V)`
-(`A = ⊤`), `rightIdeal` olarak herhangi bir `ConiveauStarAlgebra`'ya aktarıldığında `e_Ph = 0`
-zorlar! -/
+If `End_HS(V)` is commutative on a simple polarized Hodge structure `V` and there is a
+nonzero Rosati skew-adjoint CM element `α₀† = -α₀`: any subalgebra `A ≤ End_HS(V)` containing
+all Hodge isometries (`A = ⊤`), when transferred as a `rightIdeal` into any `ConiveauStarAlgebra`,
+forces `e_Ph = 0`! -/
 theorem cm_hodgeEnd_isometry_subalgebra_defect_zero {k : ℤ} (V : PolarizedHodgeStructure k)
     [Module.Finite ℚ V.toPureHodgeStructure.carrier]
     (hV : PureHodgeStructure.IsSimple V.toPureHodgeStructure)
@@ -1972,14 +1972,14 @@ theorem cm_hodgeEnd_isometry_subalgebra_defect_zero {k : ℤ} (V : PolarizedHodg
   have hp0 : C.phantomIdempotent = 0 := C.phantomSector_eq_bot_iff.2.2.1.mpr h1R
   exact ⟨hAtop, hp0, C.phantomSector_eq_bot_iff.1.mpr hp0⟩
 
-/-- **DEĞİŞMELİ `ConiveauStarAlgebra` SAF MERKEZÎ HAYALET & RM İZOMETRİ ÇÖKÜŞÜ
+/-- **COMMUTATIVE `ConiveauStarAlgebra` PURE CENTRAL PHANTOM & RM ISOMETRY COLLAPSE
 (`rm_isometry_collapse_and_commutative_pure_central_phantom`)**:
-1. `hdgSub`'ı değişmeli olan **HER** `ConiveauStarAlgebra C`'de (özelde Zarhin cismi `E(S)`
-   üzerinde!) köprülenebilir hayalet **ÖZDEŞ OLARAK SIFIRDIR**:
-   `e_br(C) = 0`, `z_Ph(C) = e_Ph(C)`, `C.peirce12 = ⊥` ve `C.peirce21 = ⊥`!
-2. Önemsiz Rosati involüsyonlu RM polarize Hodge yapısında (`∀ φ, φ† = φ`) tüm Hodge
-   izometrilerinin ürettiği altcebir `⊥ = ℚ · 1`'e çöker; bu nedenle `1 ∉ C.rightIdeal`
-   olduğunda `z_Ph(C) ≠ 0` saf merkezî hayaleti kalıcıdır! -/
+1. In **EVERY** `ConiveauStarAlgebra C` whose `hdgSub` is commutative (in particular over the
+   Zarhin field `E(S)`!), the bridgeable phantom is **IDENTICALLY ZERO**:
+   `e_br(C) = 0`, `z_Ph(C) = e_Ph(C)`, `C.peirce12 = ⊥`, and `C.peirce21 = ⊥`!
+2. In an RM polarized Hodge structure with trivial Rosati involution (`∀ φ, φ† = φ`), the
+   subalgebra generated by all Hodge isometries collapses to `⊥ = ℚ · 1`; therefore, when
+   `1 ∉ C.rightIdeal`, its pure central phantom `z_Ph(C) ≠ 0` persists! -/
 theorem rm_isometry_collapse_and_commutative_pure_central_phantom {k : ℤ}
     (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHodgeStructure.carrier]
     (hV : PureHodgeStructure.IsSimple V.toPureHodgeStructure)
@@ -2033,17 +2033,17 @@ theorem rm_isometry_collapse_and_commutative_pure_central_phantom {k : ℤ}
     exact hnot (C.phantomSector_eq_bot_iff.2.2.1.mp hz0)
   exact ⟨hIsoBot, hbr0, hzEq, hp12, hp21, hne⟩
 
-/-- **ÖZGÜN FAZ 49B TEOREMİ — DEĞİŞMELİ HAYALET KAÇIŞI DEĞİŞMELİ-OLMAYAN ORTAM ZORLAR
+/-- **ORIGINAL PHASE 49B THEOREM — COMMUTATIVE PHANTOM ESCAPE FORCES NON-COMMUTATIVE AMBIENT
 (`commutative_phantom_escape_forces_noncomm_ambient_mixer`)**:
-Değişmeli herhangi bir `ConiveauStarAlgebra A` (özelde RM K3 Zarhin cismi `E(S)`!) için:
-1. `A` içinde `e_br(A) = 0` ve `z_Ph(A) = e_Ph(A)` — içsel köprüleme imkânsızdır;
-2. `A`'dan daha büyük herhangi bir ortam `ConiveauStarAlgebra B`'ye giden her
-   `IsConiveauStarHom A B f` altında (`zB := pushCentralPhantom f hf`, `e_con(B) * zB = 0`):
+For any commutative `ConiveauStarAlgebra A` (in particular the RM K3 Zarhin field `E(S)`!):
+1. Inside `A`, `e_br(A) = 0` and `z_Ph(A) = e_Ph(A)` — intrinsic bridging is impossible;
+2. Under any `IsConiveauStarHom A B f` into any larger ambient `ConiveauStarAlgebra B`
+   (`zB := pushCentralPhantom f hf`, `e_con(B) * zB = 0`):
    - `z_Ph(B) * zB ≠ zB ↔ e_br(B) * zB ≠ 0 ↔ ∃ T : B.hdgSub, e_con(B) * T * zB ≠ 0`,
-   - VE eğer bu kaçış gerçekleşirse (`z_Ph(B) * zB ≠ zB`), **`B.hdgSub` ZORUNLU OLARAK DEĞİŞMELİ
-     OLAMAZ** (`∃ x y : B.hdgSub, x * y ≠ y * x`)!
-Yani RM K3 hayaleti hiçbir değişmeli ortamda köprülenemez — zorunlu olarak değişmeli-olmayan
-yüksek boyutlu ortam (çapraz-sektör karıştırıcı `T`) gerekir! -/
+   - AND if this escape occurs (`z_Ph(B) * zB ≠ zB`), **`B.hdgSub` CANNOT BE COMMUTATIVE**
+     (`∃ x y : B.hdgSub, x * y ≠ y * x`)!
+That is, the RM K3 phantom cannot be bridged in any commutative ambient — a non-commutative
+higher-dimensional ambient (cross-sector mixer `T`) is necessarily required! -/
 theorem commutative_phantom_escape_forces_noncomm_ambient_mixer
     (A B : ConiveauStarAlgebra.{u})
     (hCommA : ∀ x y : A.hdgSub, x * y = y * x)
@@ -2074,15 +2074,15 @@ theorem commutative_phantom_escape_forces_noncomm_ambient_mixer
     rw [hcomm, mul_assoc, hOrtho, mul_zero]
   exact ⟨hbrA, hzA, hesc, htobr, hnoncomm⟩
 
-/-- **FAZ 49B ANA SENTEZİ (`zarhin_field_and_rm_k3_defect_master_synthesis`)**:
-Resmi Clay yüzeyi `S² / Spec ℂ` (`h^{2,0}(S) = 1`) üzerinde:
-1. `E(S) := surfaceTranscendentalHodgeEndAlg toSpecS` değişmeli bir cisimdir ve
-   `dim_ℚ TrH(S × S) ≤ dim_ℚ E(S) ∣ dim_ℚ T(S)` sağlar,
-2. `Nat.Prime (dim_ℚ E(S))` ve `T(S)` üzerinde skaler-olmayan `σ : S ⟶ S` varsa, `S × S`
-   koşulsuz tam 4-katlı Clay Hodge (`H^{4,0} ≠ ⊥`, köşegen ayrışımı yok!) ve `DefectAlgebra = 0`
-   sağlar,
-3. Değişmeli herhangi bir `ConiveauStarAlgebra A`'da hayalet %100 saf merkezîdir (`e_br = 0`)
-   ve ortam `B`'de kaçış için değişmeli-olmayan çapraz-sektör karıştırıcısı zorunludur! -/
+/-- **PHASE 49B MASTER SYNTHESIS (`zarhin_field_and_rm_k3_defect_master_synthesis`)**:
+On an official Clay surface `S² / Spec ℂ` (`h^{2,0}(S) = 1`):
+1. `E(S) := surfaceTranscendentalHodgeEndAlg toSpecS` is a commutative field and satisfies
+   `dim_ℚ TrH(S × S) ≤ dim_ℚ E(S) ∣ dim_ℚ T(S)`,
+2. If `Nat.Prime (dim_ℚ E(S))` and there is a non-scalar `σ : S ⟶ S` on `T(S)`, then `S × S`
+   satisfies unconditional full 4-fold Clay Hodge (`H^{4,0} ≠ ⊥`, no diagonal decomposition!)
+   and `DefectAlgebra = 0`,
+3. In any commutative `ConiveauStarAlgebra A`, the phantom is 100% pure central (`e_br = 0`),
+   and a non-commutative cross-sector mixer is forced for escape in an ambient `B`! -/
 theorem zarhin_field_and_rm_k3_defect_master_synthesis {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]

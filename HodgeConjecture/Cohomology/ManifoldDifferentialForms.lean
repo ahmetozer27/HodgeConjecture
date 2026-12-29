@@ -54,7 +54,7 @@ open scoped Manifold ContDiff
 
 universe u
 
--- === BÖLÜM 1: Holomorfik Geçiş Haritalarının Gerçel Pürüzsüzlüğü ve ℂ-Lineer Türevi ===
+-- === SECTION 1: Real Smoothness and ℂ-Linear Derivative of Holomorphic Transition Maps ===
 
 /-- Any holomorphic chart transition on an `IsManifold (𝓘(ℂ, Fin N → ℂ)) ω M` is `ContDiffOn ℂ ω`
 on its open source. -/
@@ -94,7 +94,7 @@ lemma chartTransition_fderiv_real_I_smul {M : Type*} {N : ℕ}
   rw [hhasR.fderiv]
   exact (fderiv ℂ (e₁.symm.trans e₂) w).map_smul Complex.I v
 
--- === BÖLÜM 2: Kompleks Manifoldlar Üzerinde Global Pürüzsüz Diferansiyel k-Formlar ===
+-- === SECTION 2: Global Smooth Differential k-Forms on Complex Manifolds ===
 
 /-- **Global Smooth Complex-Valued Differential `k`-Form** on a complex manifold
 `M` (`IsManifold (𝓘(ℂ, Fin N → ℂ)) ω M`), given by a `ContDiffOn ℝ ω` alternating `k`-form on
@@ -231,7 +231,7 @@ lemma inChart_smul {k : ℕ} (c : ℂ) (α : SmoothDifferentialForm N M k)
 
 end SmoothDifferentialForm
 
--- === BÖLÜM 3: Global Dış Türev d (extDeriv_pullback) ve d² = 0 (extDeriv_extDeriv) ===
+-- === SECTION 3: Global Exterior Derivative d (extDeriv_pullback) and d² = 0 (extDeriv_extDeriv) ===
 
 /-- Helper: `extDeriv` is `ℂ`-linear in scalar multiplication on the codomain `ℂ` (for any
 differentiable form over `ℝ`). -/
@@ -356,7 +356,7 @@ theorem globalExtDeriv_sq {N : ℕ} {M : Type*}
   · rw [(globalExtDeriv N M (k + 1) (globalExtDeriv N M k α)).zero_outside e he w hw]
     simp
 
--- === BÖLÜM 4: Kompleks Yapı J, (1,0) ⊕ (0,1) Ayrışımı, d = ∂ + ∂̄ ve (1,1)-Formlar ===
+-- === SECTION 4: Complex Structure J, (1,0) ⊕ (0,1) Decomposition, d = ∂ + ∂̄, and (1,1)-Forms ===
 
 /-- Pointwise multiplication by `Complex.I` as a continuous `ℝ`-linear map on `Fin N → ℂ`. -/
 def complexStructCLM (N : ℕ) : (Fin N → ℂ) →L[ℝ] (Fin N → ℂ) :=
@@ -614,7 +614,7 @@ def OneOneForms (N : ℕ) (M : Type*)
     simp only [SmoothDifferentialForm.inChart_smul, ContinuousAlternatingMap.smul_apply,
       hα e he w u v]
 
--- === BÖLÜM 5: ℙ^N_ℂ(ℂ) Üzerinde Global Kapalı Fubini–Study Kähler (1,1)-Formu ===
+-- === SECTION 5: Global Closed Fubini–Study Kähler (1,1)-Form on ℙ^N_ℂ(ℂ) ===
 
 /-- Constant coordinate 1-form `dz_k : (Fin N → ℂ) [⋀^Fin 1]→L[ℝ] ℂ` (`v ↦ v 0 k`). -/
 def coordOneForm {N : ℕ} (k : Fin N) : (Fin N → ℂ) [⋀^Fin 1]→L[ℝ] ℂ :=

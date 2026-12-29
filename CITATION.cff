@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "Özer"
     given-names: "Ahmet"
+    orcid: "https://orcid.org/0009-0000-0059-8071"
 repository-code: "https://github.com/ahmetozer27/HodgeConjecture"
 url: "https://github.com/ahmetozer27/HodgeConjecture"
 license: Apache-2.0
@@ -22,5 +23,5 @@ abstract: >-
   Clay Millennium Hodge Conjecture statement together with its complex-analytic,
   Kahler harmonic, elliptic Hodge, rational Poincare duality, local-cohomology
   cycle-class, Hard Lefschetz, Hodge-Riemann, and Coniveau-1/Phantom-Hodge-Class
-  infrastructure, accompanied by 58 technical reports and cross-platform executable
+  infrastructure, accompanied by 59 technical reports and cross-platform executable
   verification suites for sextic fourfolds and symmetry-free core obstructions.

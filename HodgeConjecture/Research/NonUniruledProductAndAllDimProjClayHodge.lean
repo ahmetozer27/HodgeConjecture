@@ -13,42 +13,41 @@ public import HodgeConjecture.Cohomology.CanonicalExamples
 public import HodgeConjecture.DefectAlgebra.SymmetryCommutantAndBicommutant
 
 /-!
-# Faz 45C-1: Tüm Boyutlarda `B × ℙ^r ↔ B`, İlk Tek-Yönlü-Olmayan (`h^{4,0} > 0`) 4-Katlılar ve
-# `DefectAlgebra` Sıfırlanması
+# Phase 45C-1: `B × ℙ^r ↔ B` in All Dimensions, First Non-Uniruled (`h^{4,0} > 0`) 4-Folds, and
+# `DefectAlgebra` Vanishing
 
-Bu modül Faz 45B'deki koşulsuz rasyonel Künneth izomorfizması (`smoothProjective_kunneth_equiv`),
-Hodge bidegree uyumu (`smoothProjective_kunneth_hodgePiece_eq`) ve dış cebirsel döngü çarpımı
-(`externalProd_mem_canonicalAlgebraicClasses`) üzerine üç temel geometrik-cebirsel kırılım kurar:
+This module builds three fundamental geometric-algebraic breakthroughs upon the unconditional rational Künneth isomorphism (`smoothProjective_kunneth_equiv`),
+Hodge bidegree compatibility (`smoothProjective_kunneth_hodgePiece_eq`), and external algebraic cycle product
+(`externalProd_mem_canonicalAlgebraicClasses`) from Phase 45B:
 
-1. **BÖLÜM 1 — Tüm Boyutlu Hodge–Tate & `B × ℙ^r ↔ B` (`d_B ≤ 3` Kısıtının Tam Kaldırılması)**:
-   - `hodgeTate_prod_clayHodge_of_base` ve `hodgeTate_left_prod_clayHodge_of_base`: Bir çarpanı
-     Hodge–Tate olan (tüm tek kohomolojileri sıfır, tüm çift kohomolojileri saf `(q, q)`-Hodge
-     ve cebirsel olan) her çarpımda `HC(X) → HC(X × Y)`.
-   - `prod_projSpace_clayHodge_of_base` & `prod_projSpace_clayHodge_iff`: **TÜM boyutlarda**
-     `d_B, r : ℕ` için `SatisfiesClayHodgeConjecture d_B B ↔ SatisfiesClayHodgeConjecture (d_B+r)
-     (B × ℙ^r)` (`d_B ≤ 3` kısıtı tamamen kaldırılır!).
-   - `uniruled_fourfold_prod_projSpace_clayHodge` ve somut çoklu-projektif 5- ve 6-katlı tanıkları.
-2. **BÖLÜM 2 — İlk Koşulsuz Tek-Yönlü-Olmayan (`h^{4,0} > 0` Dahil!) 4-Katlılar**:
-   - `prod_clayHodge_of_pure_kunneth_hodge`: Saf Künneth Hodge çarpımları için genel teorem.
-   - `surface_prod_clayHodge_of_no_transcendental_hodge`: İki pürüzsüz projektif yüzey `S₁ × S₂`
-     (transandantal izometrisiz `K3₁ × K3₂` gibi `h^{4,0} > 0` tek-yönlü-olmayan 4-katlılar dahil!)
-     için koşulsuz tam `SatisfiesClayHodgeConjecture 4`.
-   - `surface_prod_clayHodge_of_zero_b1_and_transcendental`: `b₁(S₁) = 0` ve `H²(S₁) = Hdg¹(S₁)`
-     (Enriques, Del Pezzo, Godeaux, `ℙ²`) × **herhangi** yüzey `S₂` (K3 `X₄²` dahil) tam 4-katlı
+1. **SECTION 1 — All-Dimensional Hodge–Tate & `B × ℙ^r ↔ B` (Complete Removal of the `d_B ≤ 3` Restriction)**:
+   - `hodgeTate_prod_clayHodge_of_base` and `hodgeTate_left_prod_clayHodge_of_base`: `HC(X) → HC(X × Y)`
+     for any product in which one factor is Hodge–Tate (all odd cohomologies zero, all even
+     cohomologies pure `(q, q)`-Hodge and algebraic).
+   - `prod_projSpace_clayHodge_of_base` & `prod_projSpace_clayHodge_iff`: **In ALL dimensions**
+     `d_B, r : ℕ`, `SatisfiesClayHodgeConjecture d_B B ↔ SatisfiesClayHodgeConjecture (d_B+r)
+     (B × ℙ^r)` (the `d_B ≤ 3` restriction is completely removed!).
+   - `uniruled_fourfold_prod_projSpace_clayHodge` and concrete multi-projective 5- and 6-fold witnesses.
+2. **SECTION 2 — First Unconditional Non-Uniruled (Including `h^{4,0} > 0`!) 4-Folds**:
+   - `prod_clayHodge_of_pure_kunneth_hodge`: General theorem for pure Künneth Hodge products.
+   - `surface_prod_clayHodge_of_no_transcendental_hodge`: Unconditional full `SatisfiesClayHodgeConjecture 4`
+     for two smooth projective surfaces `S₁ × S₂` (including `h^{4,0} > 0` non-uniruled 4-folds
+     such as `K3₁ × K3₂` without transcendental isometry!).
+   - `surface_prod_clayHodge_of_zero_b1_and_transcendental`: `b₁(S₁) = 0` and `H²(S₁) = Hdg¹(S₁)`
+     (Enriques, Del Pezzo, Godeaux, `ℙ²`) × **any** surface `S₂` (including K3 `X₄²`) gives full 4-fold
      Clay Hodge!
-   - `curve_prod_threefold_clayHodge_of_no_h1_h3_hodge` ve
+   - `curve_prod_threefold_clayHodge_of_no_h1_h3_hodge` and
      `curve_prod_threefold_clayHodge_of_zero_b3`:
-     Herhangi eğri `C¹` (`g ≥ 1` tek-yönlü-olmayan dahil!) × 3-katlı `Y³` için koşulsuz tam 4-katlı
-     Clay Hodge!
-3. **BÖLÜM 3 — Dış Çarpım Koniveau Kararlılığı & Tek-Yönlü-Olmayan (`h^{4,0} > 0`) `e_Ph = 0`**:
+     Unconditional full 4-fold Clay Hodge for any curve `C¹` (including `g ≥ 1` non-uniruled!) × 3-fold `Y³`!
+3. **SECTION 3 — External Product Coniveau Stability & Non-Uniruled (`h^{4,0} > 0`) `e_Ph = 0`**:
    - `externalProd_mem_smoothConiveau_left` / `right`: `N^c_sm(X) ⊠ H^{2q}(Y) ≤ N^c_sm(X × Y)`.
-   - `geometric_defectAlgebra_zero_of_hodge_le_coniveauOne`: `N¹_sm = ⊤` gerekmeden yalnızca
-     `Hdg^m(X) ≤ N¹_sm H^{2m}(X)` varsayımıyla tüm `DefectAlgebra` hayaletlerinin (`e_Ph, z_Ph,
-     e_br, tr(e_Ph)`) sıfırlanması!
-   - `nonUniruled_surface_prod_geometric_defectAlgebra_zero`: Tek-yönlü-olmayan (`h^{4,0} > 0`,
-     `N¹_sm ≠ ⊤`) `S₁ × S₂` 4-katlılarında `e_Ph = 0, z_Ph = 0, e_br = 0, e_ind = 0, e_alg = 1`!
+   - `geometric_defectAlgebra_zero_of_hodge_le_coniveauOne`: Vanishing of all `DefectAlgebra` phantoms
+     (`e_Ph, z_Ph, e_br, tr(e_Ph)`) solely under the assumption `Hdg^m(X) ≤ N¹_sm H^{2m}(X)`,
+     without requiring `N¹_sm = ⊤`!
+   - `nonUniruled_surface_prod_geometric_defectAlgebra_zero`: On non-uniruled (`h^{4,0} > 0`,
+     `N¹_sm ≠ ⊤`) `S₁ × S₂` 4-folds, `e_Ph = 0, z_Ph = 0, e_br = 0, e_ind = 0, e_alg = 1`!
 
-Sıfır yeni `structure`, sıfır özel `axiom`, sıfır `sorry`.
+Zero new `structure`s, zero custom `axiom`s, zero `sorry`s.
 -/
 
 @[expose] public section
@@ -66,12 +65,12 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Tüm Boyutlu Hodge–Tate & Evrensel `B × ℙ^r ↔ B` Clay Hodge ===
+-- === SECTION 1: All-Dimensional Hodge–Tate & Universal `B × ℙ^r ↔ B` Clay Hodge ===
 
 section HodgeTateAndAllDimProjProduct
 
-/-- Yardımcı: `V.hodgeClasses = ⊤` olan çift ağırlıklı saf Hodge yapısında `r ≠ q` için
-`V.hodgePiece r = ⊥`. -/
+/-- Helper: In a pure Hodge structure of even weight with `V.hodgeClasses = ⊤`, `V.hodgePiece r = ⊥`
+for `r ≠ q`. -/
 private lemma hodgePiece_eq_bot_of_ne_of_hodgeClasses_eq_top {q : ℕ}
     (V : PureHodgeStructure.{u} (2 * (q : ℤ))) (hTop : V.hodgeClasses = ⊤)
     {r : ℤ} (hne : r ≠ (q : ℤ)) : V.hodgePiece r = ⊥ := by
@@ -97,8 +96,8 @@ private lemma hodgePiece_eq_bot_of_ne_of_hodgeClasses_eq_top {q : ℕ}
   rw [hqTop, disjoint_top] at hdisj
   exact hdisj
 
-/-- Yardımcı: `smoothProjective_canonicalPureHodgeStructureEven` ile
-`smoothProjective_canonicalPureHodgeStructure (2 * q)` Hodge parçaları aynıdır. -/
+/-- Helper: `smoothProjective_canonicalPureHodgeStructureEven` and
+`smoothProjective_canonicalPureHodgeStructure (2 * q)` have the same Hodge pieces. -/
 private lemma smoothProjective_hodgeClasses_top_implies_piece_bot {Z : Scheme.{u}} {d q : ℕ}
     {toSpecZ : Z ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension d toSpecZ]
     [IsProjectiveOverSpecC toSpecZ]
@@ -110,9 +109,8 @@ private lemma smoothProjective_hodgeClasses_top_implies_piece_bot {Z : Scheme.{u
   hodgePiece_eq_bot_of_ne_of_hodgeClasses_eq_top
     (smoothProjective_canonicalPureHodgeStructureEven (d := d) (toSpecC := toSpecZ) q) hTop hne
 
-/-- Yardımcı: `complexificationMap _ (smoothProjective_externalProd a b x y)` ile
-`smoothProjective_complexExternalProd a b (complexificationMap _ x) (complexificationMap _ y)`
-aynıdır. -/
+/-- Helper: `complexificationMap _ (smoothProjective_externalProd a b x y)` equals
+`smoothProjective_complexExternalProd a b (complexificationMap _ x) (complexificationMap _ y)`. -/
 private lemma complexificationMap_externalProd {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -136,9 +134,9 @@ private lemma complexificationMap_externalProd {X Y : Scheme.{u}} {d₁ d₂ : �
   change (1 : ℂ) ⊗ₜ[ℚ] _ = (1 * 1 : ℂ) ⊗ₜ[ℚ] _
   rw [one_mul]
 
-/-- Yardımcı: `LinearMap.baseChange ℂ (smoothProjective_kunneth_equiv k).symm` altında
-`baseChange ℂ (cohomCast _) (complexExternalProd a' (k - a') x' y')` tek bir `a'` bileşenine gider
-(`a ≠ a'` için `0`, `a = a'` için `x' ⊗ y'`). -/
+/-- Helper: Under `LinearMap.baseChange ℂ (smoothProjective_kunneth_equiv k).symm`,
+`baseChange ℂ (cohomCast _) (complexExternalProd a' (k - a') x' y')` maps to a single `a'` component
+(`0` for `a ≠ a'`, `x' ⊗ y'` for `a = a'`). -/
 private lemma baseChange_kunneth_proj_complexExternalProd {X Y : Scheme.{u}} {d₁ d₂ k : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -226,12 +224,12 @@ private lemma baseChange_kunneth_proj_complexExternalProd {X Y : Scheme.{u}} {d�
         congr 1; ring
       · simp only [h, ↓reduceDIte, Pi.single_eq_of_ne (Ne.symm h), map_zero, smul_zero]
 
-/-- **SAĞ HODGE–TATE ÇARPANI İLE TÜM BOYUTLARDA CLAY HODGE
+/-- **CLAY HODGE IN ALL DIMENSIONS WITH A RIGHT HODGE–TATE FACTOR
 (`hodgeTate_prod_clayHodge_of_base`)**:
-Her `X^{d₁}, Y^{d₂}` için eğer `Y` Hodge–Tate ise (tüm tek kohomolojileri sıfır, tüm çift
-kohomolojileri saf `(q, q)`-Hodge ve cebirsel — örn. `ℙ^r`, bayrak/torik varyeteler, `b₁ = p_g = 0`
-yüzeyler!), o zaman `SatisfiesClayHodgeConjecture d₁ toSpecX` koşulsuz olarak
-`SatisfiesClayHodgeConjecture (d₁ + d₂) (X × Y)` verir! -/
+For any `X^{d₁}, Y^{d₂}`, if `Y` is Hodge–Tate (all odd cohomologies zero, all even
+cohomologies pure `(q, q)`-Hodge and algebraic — e.g., `ℙ^r`, flag/toric varieties, `b₁ = p_g = 0`
+surfaces!), then `SatisfiesClayHodgeConjecture d₁ toSpecX` unconditionally yields
+`SatisfiesClayHodgeConjecture (d₁ + d₂) (X × Y)`! -/
 theorem hodgeTate_prod_clayHodge_of_base {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -410,8 +408,8 @@ theorem hodgeTate_prod_clayHodge_of_base {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     rw [hu0, map_zero, map_zero]
     exact Submodule.zero_mem _
 
-/-- Yardımcı: `baseChange_kunneth_proj_complexExternalProd` sol çarpan simetriği (`H^a(X)` üzerine
-çift-baz projeksiyonu ile `H^{k - a}(Y)` bileşenini çeker). -/
+/-- Helper: Left-factor symmetric counterpart of `baseChange_kunneth_proj_complexExternalProd` (extracts the `H^{k - a}(Y)` component
+via dual-basis projection onto `H^a(X)`). -/
 private lemma baseChange_kunneth_projRight_complexExternalProd {X Y : Scheme.{u}} {d₁ d₂ k : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -500,10 +498,10 @@ private lemma baseChange_kunneth_projRight_complexExternalProd {X Y : Scheme.{u}
         congr 1; ring
       · simp only [h, ↓reduceDIte, Pi.single_eq_of_ne (Ne.symm h), map_zero, smul_zero]
 
-/-- **SOL HODGE–TATE ÇARPANI İLE TÜM BOYUTLARDA CLAY HODGE
+/-- **CLAY HODGE IN ALL DIMENSIONS WITH A LEFT HODGE–TATE FACTOR
 (`hodgeTate_left_prod_clayHodge_of_base`)**:
-Sol çarpan `X^{d₁}` Hodge–Tate ise ve sağ çarpan `Y^{d₂}` Clay Hodge sağlıyorsa,
-`X × Y` **tüm boyutlarda koşulsuz tam Clay Hodge** sağlar! -/
+If the left factor `X^{d₁}` is Hodge–Tate and the right factor `Y^{d₂}` satisfies Clay Hodge,
+then `X × Y` **unconditionally satisfies full Clay Hodge in all dimensions**! -/
 theorem hodgeTate_left_prod_clayHodge_of_base {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -685,8 +683,8 @@ theorem hodgeTate_left_prod_clayHodge_of_base {X Y : Scheme.{u}} {d₁ d₂ : �
     rw [hu0, map_zero, map_zero]
     exact Submodule.zero_mem _
 
-/-- **PROJEKTİF UZAY HODGE–TATE ÖZELLİĞİ (`projSpace_hodgeTate_odd_subsingleton`)**:
-Her `r, m : ℕ` için `H^{2m + 1}(ℙ^r_ℂ, ℚ) = 0` (`Subsingleton`). -/
+/-- **PROJECTIVE SPACE HODGE–TATE PROPERTY (`projSpace_hodgeTate_odd_subsingleton`)**:
+For every `r, m : ℕ`, `H^{2m + 1}(ℙ^r_ℂ, ℚ) = 0` (`Subsingleton`). -/
 theorem projSpace_hodgeTate_odd_subsingleton (r m : ℕ) :
     Subsingleton (RationalSingularCohomology
       (TopCat.of (ComplexPoints (projSpaceToSpecC.{u} r))) (2 * m + 1)) := by
@@ -700,8 +698,8 @@ theorem projSpace_hodgeTate_odd_subsingleton (r m : ℕ) :
     simp
   exact Module.finrank_zero_iff.mp hfin
 
-/-- **PROJEKTİF UZAY ÇİFT HODGE TAMLIĞI (`projSpace_hodgeTate_even_hodgeClasses_eq_top`)**:
-Her `r, q : ℕ` için `Hdg^q(ℙ^r_ℂ) = ⊤`! -/
+/-- **PROJECTIVE SPACE EVEN HODGE COMPLETENESS (`projSpace_hodgeTate_even_hodgeClasses_eq_top`)**:
+For every `r, q : ℕ`, `Hdg^q(ℙ^r_ℂ) = ⊤`! -/
 theorem projSpace_hodgeTate_even_hodgeClasses_eq_top (r q : ℕ) :
     (smoothProjective_canonicalPureHodgeStructureEven (d := r)
       (toSpecC := projSpaceToSpecC.{u} r) q).hodgeClasses = ⊤ := by
@@ -727,16 +725,16 @@ theorem projSpace_hodgeTate_even_hodgeClasses_eq_top (r q : ℕ) :
     rw [hsub.elim α 0]
     exact Submodule.zero_mem _
 
-/-- **KOŞULSUZ PROJEKTİF UZAY CLAY HODGE (`projSpace_clayHodge_unconditional`)**:
-Her boyut `r : ℕ` için `ℙ^r_ℂ` resmi tam `SatisfiesClayHodgeConjecture r` sağlar. -/
+/-- **UNCONDITIONAL PROJECTIVE SPACE CLAY HODGE (`projSpace_clayHodge_unconditional`)**:
+For every dimension `r : ℕ`, `ℙ^r_ℂ` formally satisfies full `SatisfiesClayHodgeConjecture r`. -/
 theorem projSpace_clayHodge_unconditional (r : ℕ) :
     SatisfiesClayHodgeConjecture r (projSpaceToSpecC.{u} r) :=
   satisfiesClayHodgeConjecture_projSpace.{u} r
 
-/-- **TÜM BOYUTLARDA `B → B × ℙ^r` CLAY HODGE (`prod_projSpace_clayHodge_of_base`)**:
-**`d_B ≤ 3` KISITI TAMAMEN KALDIRILDI!** **HER** boyut `d_B : ℕ`, **HER** `r : ℕ` ve tam Clay
-Hodge sağlayan **HER** pürüzsüz projektif `B^{d_B}` için `B × ℙ^r` koşulsuz tam
-`SatisfiesClayHodgeConjecture (d_B + r)` sağlar! -/
+/-- **`B → B × ℙ^r` CLAY HODGE IN ALL DIMENSIONS (`prod_projSpace_clayHodge_of_base`)**:
+**THE `d_B ≤ 3` RESTRICTION IS COMPLETELY REMOVED!** For **EVERY** dimension `d_B : ℕ`, **EVERY** `r : ℕ`, and **EVERY**
+smooth projective `B^{d_B}` satisfying full Clay Hodge, `B × ℙ^r` unconditionally satisfies full
+`SatisfiesClayHodgeConjecture (d_B + r)`! -/
 theorem prod_projSpace_clayHodge_of_base {B : Scheme.{u}} {d_B : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
     [IsProjectiveOverSpecC toSpecB] (r : ℕ)
@@ -748,8 +746,8 @@ theorem prod_projSpace_clayHodge_of_base {B : Scheme.{u}} {d_B : ℕ}
     (projSpace_hodgeTate_even_hodgeClasses_eq_top.{u} r)
     hB (projSpace_clayHodge_unconditional.{u} r)
 
-/-- **TÜM BOYUTLARDA EVRENSEL `B × ℙ^r ↔ B` DENKLİĞİ (`prod_projSpace_clayHodge_iff`)**:
-**HER** boyut `d_B : ℕ`, **HER** `r : ℕ` ve **HER** pürüzsüz projektif `B^{d_B}` için:
+/-- **UNIVERSAL `B × ℙ^r ↔ B` EQUIVALENCE IN ALL DIMENSIONS (`prod_projSpace_clayHodge_iff`)**:
+For **EVERY** dimension `d_B : ℕ`, **EVERY** `r : ℕ`, and **EVERY** smooth projective `B^{d_B}`:
 `SatisfiesClayHodgeConjecture d_B toSpecB ↔ SatisfiesClayHodgeConjecture (d_B + r) (B × ℙ^r)`! -/
 theorem prod_projSpace_clayHodge_iff {B : Scheme.{u}} {d_B : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
@@ -821,11 +819,11 @@ theorem prod_projSpace_clayHodge_iff {B : Scheme.{u}} {d_B : ℕ}
       rwa [hpush_eq] at hpush_alg'
     · exact satisfiesClayHodgeConjectureAt_of_gt_dim d_B toSpecB (by omega) α hα
 
-/-- **TEK-YÖNLÜ 4-KATLI × `ℙ^r` TÜM BOYUTLU CLAY HODGE
+/-- **UNIRULED 4-FOLD × `ℙ^r` ALL-DIMENSIONAL CLAY HODGE
 (`uniruled_fourfold_prod_projSpace_clayHodge`)**:
-`B^{d_B} × ℙ^{4 - d_B}` (`d_B ≤ 3`) tarafından baskınlanan **HER** tek-yönlü 4-katlı `X⁴` ve
-**HER** `r : ℕ` için `(4 + r)`-katlı `X⁴ × ℙ^r` koşulsuz tam
-`SatisfiesClayHodgeConjecture (4 + r)` sağlar! -/
+For **EVERY** uniruled 4-fold `X⁴` dominated by `B^{d_B} × ℙ^{4 - d_B}` (`d_B ≤ 3`) and
+**EVERY** `r : ℕ`, the `(4 + r)`-fold `X⁴ × ℙ^r` unconditionally satisfies full
+`SatisfiesClayHodgeConjecture (4 + r)`! -/
 theorem uniruled_fourfold_prod_projSpace_clayHodge {B X : Scheme.{u}} {d_B r₀ : ℕ}
     (hd : d_B ≤ 3) (hdim : d_B + r₀ = 4)
     {toSpecB : B ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -854,9 +852,9 @@ theorem uniruled_fourfold_prod_projSpace_clayHodge {B X : Scheme.{u}} {d_B r₀ 
     exact hcast hdim hX'
   exact prod_projSpace_clayHodge_of_base toSpecX r hX
 
-/-- **SOMUT SIFIR-VARSAYIMLI ÇOKLU-PROJEKTİF 5-KATLI TANIĞI (`(X₄² × ℙ¹) × ℙ²`, `d = 5`)**:
-Fermat kuartik K3 yüzeyi üzerine çoklu-projektif 5-katlı `(X₄² × ℙ¹) × ℙ²` sıfır ek hipotezle
-tam `SatisfiesClayHodgeConjecture 5` sağlar! -/
+/-- **CONCRETE ZERO-ASSUMPTION MULTI-PROJECTIVE 5-FOLD WITNESS (`(X₄² × ℙ¹) × ℙ²`, `d = 5`)**:
+The multi-projective 5-fold `(X₄² × ℙ¹) × ℙ²` over the Fermat quartic K3 surface satisfies
+full `SatisfiesClayHodgeConjecture 5` with zero extra hypotheses! -/
 theorem fermatQuartic_prod_projLine_prod_projPlane_clayHodge :
     let toSpec3 := fiberProdToSpecC fermatQuarticToSpecC.{u} (projSpaceToSpecC.{u} 1)
     let toSpec5 := fiberProdToSpecC toSpec3 (projSpaceToSpecC.{u} 2)
@@ -868,9 +866,9 @@ theorem fermatQuartic_prod_projLine_prod_projPlane_clayHodge :
     prod_projSpace_clayHodge_of_dim_le_three (d_B := 2) (by omega) fermatQuarticToSpecC.{u} 1
   exact prod_projSpace_clayHodge_of_base (d_B := 2 + 1) toSpec3 2 h3
 
-/-- **SOMUT SIFIR-VARSAYIMLI ÇOKLU-PROJEKTİF 6-KATLI TANIĞI (`(X₄² × ℙ²) × ℙ²`, `d = 6`)**:
-Fermat kuartik K3 4-katlısı `X₄² × ℙ²` (`d_B = 4 > 3`!) ile `ℙ²` çarpımı `(X₄² × ℙ²) × ℙ²`
-(`d = 6`) sıfır ek hipotezle tam `SatisfiesClayHodgeConjecture 6` sağlar! -/
+/-- **CONCRETE ZERO-ASSUMPTION MULTI-PROJECTIVE 6-FOLD WITNESS (`(X₄² × ℙ²) × ℙ²`, `d = 6`)**:
+The product `(X₄² × ℙ²) × ℙ²` (`d = 6`) of the Fermat quartic K3 4-fold `X₄² × ℙ²` (`d_B = 4 > 3`!) with `ℙ²`
+satisfies full `SatisfiesClayHodgeConjecture 6` with zero extra hypotheses! -/
 theorem fermatQuartic_prod_projPlane_prod_projPlane_clayHodge :
     let toSpec4 := fiberProdToSpecC fermatQuarticToSpecC.{u} (projSpaceToSpecC.{u} 2)
     let toSpec6 := fiberProdToSpecC toSpec4 (projSpaceToSpecC.{u} 2)
@@ -884,13 +882,13 @@ theorem fermatQuartic_prod_projPlane_prod_projPlane_clayHodge :
 
 end HodgeTateAndAllDimProjProduct
 
--- === BÖLÜM 2: İlk Koşulsuz Tek-Yönlü-Olmayan (`h^{4,0} > 0`) 4-Katlılar ===
+-- === SECTION 2: First Unconditional Non-Uniruled (`h^{4,0} > 0`) 4-Folds ===
 
 section NonUniruledProducts
 
-/-- Saf Künneth Hodge dış çarpım üreteçleri altuzayı (`pureKunnethHodgeSpan`):
-`H^{2p}(X × Y, ℚ)` içinde `a + b = p`, `x ∈ Hdg^a(X)`, `y ∈ Hdg^b(Y)` için
-`cohomCast _ (x ⊠ y)` sınıflarının gerdiği `ℚ`-altuzayı. -/
+/-- Subspace of pure Künneth Hodge external product generators (`pureKunnethHodgeSpan`):
+The `ℚ`-subspace in `H^{2p}(X × Y, ℚ)` spanned by classes `cohomCast _ (x ⊠ y)` for
+`a + b = p`, `x ∈ Hdg^a(X)`, `y ∈ Hdg^b(Y)`. -/
 def pureKunnethHodgeSpan {X Y : Scheme.{u}} (d₁ d₂ : ℕ)
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -909,7 +907,7 @@ def pureKunnethHodgeSpan {X Y : Scheme.{u}} (d₁ d₂ : ℕ)
         (smoothProjective_externalProd (d₁ := d₁) (d₂ := d₂)
           (toSpecX := toSpecX) (toSpecY := toSpecY) (2 * a) (2 * b) x y)}
 
-/-- Yardımcı: `X` ve `Y` Clay Hodge sağlıyorsa `pureKunnethHodgeSpan d₁ d₂ p ≤ Alg^p(X × Y)`. -/
+/-- Helper: If `X` and `Y` satisfy Clay Hodge, then `pureKunnethHodgeSpan d₁ d₂ p ≤ Alg^p(X × Y)`. -/
 private lemma pureKunnethHodgeSpan_le_algebraic {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -934,10 +932,10 @@ private lemma pureKunnethHodgeSpan_le_algebraic {X Y : Scheme.{u}} {d₁ d₂ : 
   have hmem := hcast hab _ hprod
   rwa [cohomCast_comp] at hmem
 
-/-- **GENEL SAF KÜNNETH HODGE ÇARPIM TEOREMİ (`prod_clayHodge_of_pure_kunneth_hodge`)**:
-Her `X^{d₁}, Y^{d₂}` Clay Hodge sağlıyorsa ve her `p ≤ d₁ + d₂` için
-`Hdg^p(X × Y) ≤ pureKunnethHodgeSpan d₁ d₂ X Y p` sağlanıyorsa, `X × Y` **koşulsuz tam**
-`SatisfiesClayHodgeConjecture (d₁ + d₂)` sağlar! -/
+/-- **GENERAL PURE KÜNNETH HODGE PRODUCT THEOREM (`prod_clayHodge_of_pure_kunneth_hodge`)**:
+If `X^{d₁}, Y^{d₂}` satisfy Clay Hodge and for every `p ≤ d₁ + d₂`
+`Hdg^p(X × Y) ≤ pureKunnethHodgeSpan d₁ d₂ X Y p` holds, then `X × Y` **unconditionally satisfies full**
+`SatisfiesClayHodgeConjecture (d₁ + d₂)`! -/
 theorem prod_clayHodge_of_pure_kunneth_hodge {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -955,12 +953,12 @@ theorem prod_clayHodge_of_pure_kunneth_hodge {X Y : Scheme.{u}} {d₁ d₂ : ℕ
   · exact satisfiesClayHodgeConjectureAt_of_gt_dim (d₁ + d₂)
       (fiberProdToSpecC toSpecX toSpecY) (by omega) α hα
 
-/-- **İLK KOŞULSUZ TEK-YÖNLÜ-OLMAYAN (`h^{4,0} > 0` DAHİL!) 4-KATLILAR: YÜZEY ÇARPIMI TEOREMİ
+/-- **FIRST UNCONDITIONAL NON-UNIRULED (INCLUDING `h^{4,0} > 0`!) 4-FOLDS: SURFACE PRODUCT THEOREM
 (`surface_prod_clayHodge_of_no_transcendental_hodge`)**:
-İki pürüzsüz projektif yüzey `S₁², S₂²` (örneğin `h^{4,0}(K3₁ × K3₂) = 1 > 0` olan tek-yönlü
-olmayan K3 yüzey çarpımları veya genel tip yüzey çarpımları!) için orta eşboyut Hodge sınıfları
-`Hdg²(S₁ × S₂) ≤ pureKunnethHodgeSpan 2 2 S₁ S₂ 2` (yani çapraz transandantal / `H¹ ⊠ H³` Hodge
-sınıfı yok) sağlanıyorsa, **`S₁ × S₂` koşulsuz tam 4-katlı Clay Hodge Varsayımını sağlar!** -/
+For two smooth projective surfaces `S₁², S₂²` (for instance, non-uniruled K3 surface products with
+`h^{4,0}(K3₁ × K3₂) = 1 > 0` or products of surfaces of general type!), if the middle-codimension Hodge classes satisfy
+`Hdg²(S₁ × S₂) ≤ pureKunnethHodgeSpan 2 2 S₁ S₂ 2` (i.e., no cross-transcendental / `H¹ ⊠ H³` Hodge
+classes), then **`S₁ × S₂` unconditionally satisfies the full 4-fold Clay Hodge Conjecture!** -/
 theorem surface_prod_clayHodge_of_no_transcendental_hodge {S₁ S₂ : Scheme.{u}}
     {toSpecS₁ : S₁ ⟶ SpecComplex.{u}} {toSpecS₂ : S₂ ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -999,7 +997,7 @@ theorem surface_prod_clayHodge_of_no_transcendental_hodge {S₁ S₂ : Scheme.{u
         (fiberProdToSpecC toSpecS₁ toSpecS₂) (by omega)
   exact h22
 
-/-- Yardımcı: Her `Z^d` için `Hdg⁰(Z) = ⊤` ve `Hdg^d(Z) = ⊤` koşulsuzdur! -/
+/-- Helper: For every `Z^d`, `Hdg⁰(Z) = ⊤` and `Hdg^d(Z) = ⊤` hold unconditionally! -/
 private lemma smoothProjective_hodgeClasses_zero_eq_top {Z : Scheme.{u}} {d : ℕ}
     (toSpecZ : Z ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecZ]
     [IsProjectiveOverSpecC toSpecZ] :
@@ -1036,7 +1034,7 @@ private lemma smoothProjective_hodgeClasses_zero_eq_top {Z : Scheme.{u}} {d : �
   change complexificationMap _ v ∈ V.hodgePiece 0
   rw [hpiece0]; trivial
 
-/-- Yardımcı: Her `Z^d` için `Hdg^d(Z) = ⊤` koşulsuzdur! -/
+/-- Helper: For every `Z^d`, `Hdg^d(Z) = ⊤` holds unconditionally! -/
 private lemma smoothProjective_hodgeClasses_dim_eq_top {Z : Scheme.{u}} {d : ℕ}
     (toSpecZ : Z ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecZ]
     [IsProjectiveOverSpecC toSpecZ] :
@@ -1078,12 +1076,12 @@ private lemma smoothProjective_hodgeClasses_dim_eq_top {Z : Scheme.{u}} {d : ℕ
   change complexificationMap _ v ∈ V.hodgePiece (d : ℤ)
   rw [hpiece]; trivial
 
-/-- **`b₁ = 0, p_g = 0` YÜZEY × HERHANGİ YÜZEY (K3 DAHİL!) 4-KATLI CLAY HODGE
+/-- **`b₁ = 0, p_g = 0` SURFACE × ANY SURFACE (INCLUDING K3!) 4-FOLD CLAY HODGE
 (`surface_prod_clayHodge_of_zero_b1_and_transcendental`)**:
-`b₁(S₁) = 0` (`Subsingleton H¹(S₁)`) ve `H²(S₁) = Hdg¹(S₁)` sağlayan **HER** pürüzsüz projektif
-yüzey `S₁²` (Enriques, Del Pezzo, Godeaux, `ℙ²`) ile **HER** pürüzsüz projektif yüzey `S₂²`
-(Fermat kuartik K3 yüzeyi `X₄²` dahil!) çarpımı `S₁ × S₂` **koşulsuz tam 4-katlı Clay Hodge
-Varsayımını sağlar!** -/
+For **ANY** smooth projective surface `S₁²` satisfying `b₁(S₁) = 0` (`Subsingleton H¹(S₁)`) and `H²(S₁) = Hdg¹(S₁)`
+(Enriques, Del Pezzo, Godeaux, `ℙ²`) and **ANY** smooth projective surface `S₂²`
+(including the Fermat quartic K3 surface `X₄²`!), the product `S₁ × S₂` **unconditionally satisfies the full 4-fold Clay Hodge
+Conjecture!** -/
 theorem surface_prod_clayHodge_of_zero_b1_and_transcendental {S₁ S₂ : Scheme.{u}}
     {toSpecS₁ : S₁ ⟶ SpecComplex.{u}} {toSpecS₂ : S₂ ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -1126,11 +1124,11 @@ theorem surface_prod_clayHodge_of_zero_b1_and_transcendental {S₁ S₂ : Scheme
     (clayHodgeConjecture_of_dim_le_three_unconditional 2 toSpecS₁ (by omega))
     (clayHodgeConjecture_of_dim_le_three_unconditional 2 toSpecS₂ (by omega))
 
-/-- **EĞRİ × 3-KATLI (`C¹ × Y³`, `g ≥ 1` TEK-YÖNLÜ-OLMAYAN DAHİL!) 4-KATLI CLAY HODGE
+/-- **CURVE × 3-FOLD (`C¹ × Y³`, INCLUDING `g ≥ 1` NON-UNIRULED!) 4-FOLD CLAY HODGE
 (`curve_prod_threefold_clayHodge_of_no_h1_h3_hodge`)**:
-Herhangi bir pürüzsüz projektif eğri `C¹` (`g ≥ 1` tek-yönlü olmayan dahil!) ve herhangi bir
-3-katlı `Y³` için `Hdg²(C × Y) ≤ pureKunnethHodgeSpan 1 3 C Y 2` sağlanıyorsa, `C × Y` koşulsuz tam
-4-katlı Clay Hodge Varsayımını sağlar! -/
+For any smooth projective curve `C¹` (including `g ≥ 1` non-uniruled!) and any
+3-fold `Y³`, if `Hdg²(C × Y) ≤ pureKunnethHodgeSpan 1 3 C Y 2` holds, then `C × Y` unconditionally satisfies the full
+4-fold Clay Hodge Conjecture! -/
 theorem curve_prod_threefold_clayHodge_of_no_h1_h3_hodge {C Y : Scheme.{u}}
     {toSpecC : C ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 1 toSpecC] [SmoothOfRelativeDimension 3 toSpecY]
@@ -1169,11 +1167,11 @@ theorem curve_prod_threefold_clayHodge_of_no_h1_h3_hodge {C Y : Scheme.{u}}
         (fiberProdToSpecC toSpecC toSpecY) (by omega)
   exact h13
 
-/-- **HER CİNSTEN EĞRİ `C_g` × `b₃ = 0` 3-KATLI (`C¹ × Y³`) KOŞULSUZ 4-KATLI CLAY HODGE
+/-- **CURVE OF ANY GENUS `C_g` × `b₃ = 0` 3-FOLD (`C¹ × Y³`) UNCONDITIONAL 4-FOLD CLAY HODGE
 (`curve_prod_threefold_clayHodge_of_zero_b3`)**:
-**HER** pürüzsüz projektif eğri `C¹` (`g = 0, 1, 2, ...` tek-yönlü olmayan her cins!) ve `b₃(Y) = 0`
-(`Subsingleton H³(Y)`) sağlayan **HER** pürüzsüz projektif 3-katlı `Y³` için `C × Y` **ek Hodge
-varsayımı olmadan koşulsuz tam 4-katlı Clay Hodge Varsayımını sağlar!** -/
+For **ANY** smooth projective curve `C¹` (`g = 0, 1, 2, ...` any non-uniruled genus!) and **ANY** smooth projective 3-fold `Y³` satisfying `b₃(Y) = 0`
+(`Subsingleton H³(Y)`), `C × Y` **unconditionally satisfies the full 4-fold Clay Hodge Conjecture without extra Hodge
+hypotheses!** -/
 theorem curve_prod_threefold_clayHodge_of_zero_b3 {C Y : Scheme.{u}}
     {toSpecC : C ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 1 toSpecC] [SmoothOfRelativeDimension 3 toSpecY]
@@ -1359,11 +1357,11 @@ theorem curve_prod_threefold_clayHodge_of_zero_b3 {C Y : Scheme.{u}}
 
 end NonUniruledProducts
 
--- === BÖLÜM 3: Dış Çarpım Koniveau Kararlılığı & Tek-Yönlü-Olmayan `DefectAlgebra` Yokoluşu ===
+-- === SECTION 3: External Product Coniveau Stability & Non-Uniruled `DefectAlgebra` Vanishing ===
 
 section NonUniruledConiveauAndDefectAlgebra
 
-/-- Yardımcı: `(f × 𝟙 Y)^*(u ⊠ v) = (f^* u) ⊠ v`. -/
+/-- Helper: `(f × 𝟙 Y)^*(u ⊠ v) = (f^* u) ⊠ v`. -/
 private lemma pullback_fiberProdMapLeft_externalProd {W X Y : Scheme.{u}} {d_W d₁ d₂ a b : ℕ}
     {toSpecW : W ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -1414,8 +1412,8 @@ private lemma pullback_fiberProdMapLeft_externalProd {W X Y : Scheme.{u}} {d_W d
       rintro g₁ _ rfl hc₁ hc₂; rfl
     exact haux hcomm2 _ _
 
-/-- **SOL ÇARPIM GYSİN İTME KİMLİĞİ (`gysinPushforward_prodMapLeft_externalProd`)**:
-Her `f : W^{d_W} ⟶ X^{d₁}` ve her `γ ∈ H^{2 q₁}(W)`, `δ ∈ H^{2 q₂}(Y)` için:
+/-- **LEFT PRODUCT GYSIN PUSHFORWARD IDENTITY (`gysinPushforward_prodMapLeft_externalProd`)**:
+For every `f : W^{d_W} ⟶ X^{d₁}` and every `γ ∈ H^{2 q₁}(W)`, `δ ∈ H^{2 q₂}(Y)`:
 `(f × 𝟙 Y)_*(γ ⊠ δ) = (f_* γ) ⊠ δ`! -/
 theorem gysinPushforward_prodMapLeft_externalProd {W X Y : Scheme.{u}} {d_W d₁ d₂ p q : ℕ}
     {toSpecW : W ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -1837,8 +1835,8 @@ theorem gysinPushforward_prodMapLeft_externalProd {W X Y : Scheme.{u}} {d_W d₁
           exact htr
       rw [hzeroL, hzeroR]
 
-/-- **SOL DIŞ ÇARPIM KONİVEAU KARARLILIĞI (`externalProd_mem_smoothConiveau_left`)**:
-`α ∈ N^c_sm H^{2p}(X^{d₁})` ve `β ∈ H^{2q}(Y^{d₂})` (`q ≤ d₂`) ise
+/-- **LEFT EXTERNAL PRODUCT CONIVEAU STABILITY (`externalProd_mem_smoothConiveau_left`)**:
+If `α ∈ N^c_sm H^{2p}(X^{d₁})` and `β ∈ H^{2q}(Y^{d₂})` (`q ≤ d₂`), then
 `cohomCast _ (α ⊠ β) ∈ N^c_sm H^{2(p+q)}(X × Y)`! -/
 theorem externalProd_mem_smoothConiveau_left {X Y : Scheme.{u}} {c d₁ d₂ p q : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -1897,7 +1895,7 @@ theorem externalProd_mem_smoothConiveau_left {X Y : Scheme.{u}} {c d₁ d₂ p q
     exact haux (by omega) (by omega) (by omega) (by omega) (by omega) _
   exact hle hα
 
-/-- Yardımcı: `(X × Y ⟶ Y × X)` yer değiştirme morfizması `spFiberProdSwap`. -/
+/-- Helper: Swap morphism `spFiberProdSwap` (`X × Y ⟶ Y × X`). -/
 private def spFiberProdSwap {X Y : Scheme.{u}}
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u}) :
     fiberProdSpecComplex toSpecX toSpecY ⟶ fiberProdSpecComplex toSpecY toSpecX :=
@@ -1921,8 +1919,8 @@ private lemma spFiberProdSwap_inv {X Y : Scheme.{u}}
     rw [Category.assoc, pullback.lift_snd, pullback.lift_fst, Category.id_comp]
 
 set_option maxHeartbeats 400000 in
--- Künneth tensörleri üzerinde yer değiştirme izomorfizması iz karşılaştırması.
-/-- Yardımcı: Yer değiştirme izomorfizması `swap : Y × X ⟶ X × Y` için `swap_*(1) = 1`. -/
+-- Trace comparison of the swap isomorphism on Künneth tensors.
+/-- Helper: For the swap isomorphism `swap : Y × X ⟶ X × Y`, `swap_*(1) = 1`. -/
 private lemma spFiberProdSwap_gysinPushforward_one {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -2220,8 +2218,8 @@ private lemma spFiberProdSwap_gysinPushforward_one {X Y : Scheme.{u}} {d₁ d₂
           rw [hsub.elim u 0, map_zero, LinearMap.zero_apply, map_zero]
       rw [hzero, map_zero, map_zero, map_zero, map_zero]
 
-/-- **SAĞ DIŞ ÇARPIM KONİVEAU KARARLILIĞI (`externalProd_mem_smoothConiveau_right`)**:
-`α ∈ H^{2p}(X^{d₁})` (`p ≤ d₁`) ve `β ∈ N^c_sm H^{2q}(Y^{d₂})` ise
+/-- **RIGHT EXTERNAL PRODUCT CONIVEAU STABILITY (`externalProd_mem_smoothConiveau_right`)**:
+If `α ∈ H^{2p}(X^{d₁})` (`p ≤ d₁`) and `β ∈ N^c_sm H^{2q}(Y^{d₂})`, then
 `cohomCast _ (α ⊠ β) ∈ N^c_sm H^{2(p+q)}(X × Y)`! -/
 theorem externalProd_mem_smoothConiveau_right {X Y : Scheme.{u}} {c d₁ d₂ p q : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -2333,10 +2331,10 @@ theorem externalProd_mem_smoothConiveau_right {X Y : Scheme.{u}} {c d₁ d₂ p 
   rw [one_smul, hpb_eq] at hpush_pb
   rwa [← hpush_pb]
 
-/-- **POZİTİF BOYUTLU İNDİRGENEMEZ VARYETEDE ÜST KOHOMOLOJİ KONİVEAU-1 TAMLIĞI
+/-- **TOP COHOMOLOGY CONIVEAU-1 COMPLETENESS ON POSITIVE-DIMENSIONAL IRREDUCIBLE VARIETIES
 (`topCohom_eq_smoothConiveauOne_of_irreducible`)**:
-`d ≥ 1` boyutlu her indirgenemez pürüzsüz projektif `Z^d` için `N¹_sm H^{2d}(Z^d, ℚ) = ⊤`!
-(Kanıt: Zor Lefschetz + Bertini hiperdüzlem kesiti + İzdüşüm Formülü.) -/
+For every irreducible smooth projective `Z^d` of dimension `d ≥ 1`, `N¹_sm H^{2d}(Z^d, ℚ) = ⊤`!
+(Proof: Hard Lefschetz + Bertini hyperplane section + Projection Formula.) -/
 theorem topCohom_eq_smoothConiveauOne_of_irreducible {Z : Scheme.{u}} {d : ℕ} (hd : 1 ≤ d)
     (toSpecZ : Z ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecZ]
     [hproj : IsProjectiveOverSpecC toSpecZ] [IrreducibleSpace Z] :
@@ -2427,12 +2425,12 @@ theorem topCohom_eq_smoothConiveauOne_of_irreducible {Z : Scheme.{u}} {d : ℕ} 
   exact Submodule.subset_span ⟨Y, d', i ≫ toSpecZ, hsmY, hprojY, i, rfl, by omega, by omega,
     le_rfl, _, rfl⟩
 
-/-- **GENEL `Hdg^m(X) ≤ N¹_sm → DefectAlgebra = 0` TEOREMİ
+/-- **GENERAL `Hdg^m(X) ≤ N¹_sm → DefectAlgebra = 0` THEOREM
 (`geometric_defectAlgebra_zero_of_hodge_le_coniveauOne`)**:
-**`N¹_sm = ⊤` OLMADAN (örneğin `h^{2m, 0} > 0` olan tek-yönlü olmayan varyetelerde!)**:
-Her `2m`-katlı `X^{2m}` ve her gömülme `e` için yalnızca `Hdg^m(X) ≤ N¹_sm H^{2m}(X)` koşulu
-`geometricConiveauStarAlgebra e` üzerindeki tüm hayalet değişmezlerini (`e_Ph, z_Ph, e_br,
-phantomSector, tr(e_Ph)`) sıfırlar ve `A.rightIdeal = ⊤` verir! -/
+**WITHOUT `N¹_sm = ⊤` (e.g., on non-uniruled varieties with `h^{2m, 0} > 0`!)**:
+For every `2m`-fold `X^{2m}` and every embedding `e`, the sole condition `Hdg^m(X) ≤ N¹_sm H^{2m}(X)`
+annihilates all phantom invariants (`e_Ph, z_Ph, e_br,
+phantomSector, tr(e_Ph)`) on `geometricConiveauStarAlgebra e` and yields `A.rightIdeal = ⊤`! -/
 theorem geometric_defectAlgebra_zero_of_hodge_le_coniveauOne {X : Scheme.{u}} {m : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -2457,11 +2455,11 @@ theorem geometric_defectAlgebra_zero_of_hodge_le_coniveauOne {X : Scheme.{u}} {m
   have hzb := A.central_and_bridgeable_phantom_decomp.2.2.2.2.2.2.2.mp he0
   exact ⟨he0, hzb.1, hzb.2, hbot.1.mpr he0, hbot.2.1.mp he0, hbot.2.2.2.1.mp h1R⟩
 
-/-- **TEK-YÖNLÜ-OLMAYAN (`h^{4,0} > 0`) YÜZEY ÇARPIMINDA `Hdg²(S₁ × S₂) ≤ N¹_sm H⁴`
+/-- **Hdg²(S₁ × S₂) ≤ N¹_sm H⁴ ON NON-UNIRULED (`h^{4,0} > 0`) SURFACE PRODUCTS
 (`nonUniruled_surface_prod_hodge_le_coniveauOne`)**:
-İndirgenemez iki pürüzsüz projektif yüzey `S₁², S₂²` (ör. `h^{4,0} = 1 > 0` olan `K3₁ × K3₂`!)
-için `Hdg²(S₁ × S₂) ≤ pureKunnethHodgeSpan S₁ S₂ 2` ve `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` (özelde
-Picard sayısı 1 olan çok genel K3 yüzeyi!) sağlanıyorsa,
+For two irreducible smooth projective surfaces `S₁², S₂²` (e.g., `K3₁ × K3₂` with `h^{4,0} = 1 > 0`!),
+if `Hdg²(S₁ × S₂) ≤ pureKunnethHodgeSpan S₁ S₂ 2` and `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` (in particular,
+a very general K3 surface of Picard number 1!) hold, then
 `Hdg²(S₁ × S₂) ≤ smoothConiveauSubspace 1 4 2 (S₁ × S₂)`! -/
 theorem nonUniruled_surface_prod_hodge_le_coniveauOne {S₁ S₂ : Scheme.{u}}
     {toSpecS₁ : S₁ ⟶ SpecComplex.{u}} {toSpecS₂ : S₂ ⟶ SpecComplex.{u}}
@@ -2496,8 +2494,8 @@ theorem nonUniruled_surface_prod_hodge_le_coniveauOne {S₁ S₂ : Scheme.{u}}
     exact externalProd_mem_smoothConiveau_left (c := 1) (d₁ := 2) (d₂ := 2) (p := 2) (q := 0)
       (by omega) hx_con y
 
-/-- Yardımcı: `a = b` boyut eşitliği boyunca `Hdg^p ≤ N^c_sm` taşımak (çekirdek defeq patlamasını
-önlemek için bağımsız teorem). -/
+/-- Helper: Transporting `Hdg^p ≤ N^c_sm` along dimension equality `a = b` (standalone theorem to avoid
+kernel defeq blowup). -/
 private lemma hodge_le_coniveau_cast_dim {X : Scheme.{u}} {a b c p : ℕ} (hab : a = b)
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension a toSpecX] [SmoothOfRelativeDimension b toSpecX]
@@ -2508,12 +2506,12 @@ private lemma hodge_le_coniveau_cast_dim {X : Scheme.{u}} {a b c p : ℕ} (hab :
       (toSpecC := toSpecX) p).hodgeClasses ≤ smoothConiveauSubspace c b p toSpecX := by
   subst hab; exact h
 
-/-- **İLK TEK-YÖNLÜ-OLMAYAN (`h^{4,0} > 0`, `N¹_sm ≠ ⊤`) GEOMETRİK `DefectAlgebra` YOKOLUŞU
+/-- **FIRST NON-UNIRULED (`h^{4,0} > 0`, `N¹_sm ≠ ⊤`) GEOMETRIC `DefectAlgebra` VANISHING
 (`nonUniruled_surface_prod_geometric_defectAlgebra_zero`)**:
-Tek-yönlü olmayan `S₁ × S₂` (ör. çok genel `K3₁ × K3₂`, `h^{4,0} = 1 > 0`!) üzerinde
-`Hdg²(S₁ × S₂) ≤ pureKunnethHodgeSpan S₁ S₂ 2` ve `Hdg¹(S₁) ≤ ℚ · e₁.hyperplaneClass` (Picard
-sayısı 1, Bertini hiperdüzlem kesitiyle koşulsuz `N¹_sm`!) varsayımları altında **HER** gömülme `e`
-için hem `e_Ph = z_Ph = e_br = 0` hem de 2-katmanlı `e_ind = 0, e_alg = 1`! -/
+On non-uniruled `S₁ × S₂` (e.g., very general `K3₁ × K3₂`, `h^{4,0} = 1 > 0`!),
+under the assumptions `Hdg²(S₁ × S₂) ≤ pureKunnethHodgeSpan S₁ S₂ 2` and `Hdg¹(S₁) ≤ ℚ · e₁.hyperplaneClass` (Picard
+number 1, unconditional `N¹_sm` via Bertini hyperplane section!), for **EVERY** embedding `e`,
+both `e_Ph = z_Ph = e_br = 0` and 2-tiered `e_ind = 0, e_alg = 1`! -/
 theorem nonUniruled_surface_prod_geometric_defectAlgebra_zero {S₁ S₂ : Scheme.{u}}
     {toSpecS₁ : S₁ ⟶ SpecComplex.{u}} {toSpecS₂ : S₂ ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]

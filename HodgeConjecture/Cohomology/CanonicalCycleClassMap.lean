@@ -98,7 +98,7 @@ private lemma ccm_complexificationMap_injective {V : Type*} [AddCommGroup V] [Mo
   rw [hbase] at hzero
   exact Rat.cast_injective (α := ℂ) (hzero.trans Rat.cast_zero.symm)
 
--- === BÖLÜM 1: Küresel Poincaré Eşleşmesi `⟨cl_p([Z]), [α]⟩ = ∫_{Z_reg} ι^* α` ===
+-- === SECTION 1: Global Poincaré Pairing `⟨cl_p([Z]), [α]⟩ = ∫_{Z_reg} ι^* α` ===
 
 section GlobalPairingIdentity
 
@@ -367,7 +367,7 @@ theorem irreducibleCycleClass_pairing_eq_integral {X : Scheme.{u}} {d p : ℕ}
 
 end GlobalPairingIdentity
 
--- === BÖLÜM 2: Kanonik `ℚ`-Doğrusal Döngü Sınıfı Dönüşümü `cl_p` ve Hodge `(p, p)`-Tipi ===
+-- === SECTION 2: Canonical `ℚ`-Linear Cycle Class Map `cl_p` and Hodge `(p, p)`-Type ===
 
 section CanonicalCycleClassMapAndHodgeType
 
@@ -752,7 +752,7 @@ theorem smoothProjective_canonicalCycleClassMap_mem_hodgeClasses
 
 end CanonicalCycleClassMapAndHodgeType
 
--- === BÖLÜM 3: Kähler Pozitifliği & Evrensel Sıfırdan Farklılık (`cl_p([Z]) ≠ 0`) ===
+-- === SECTION 3: Kähler Positivity & Universal Non-Vanishing (`cl_p([Z]) ≠ 0`) ===
 
 section KahlerPositivityAndNonVanishing
 
@@ -1385,7 +1385,7 @@ theorem irreducibleCycleClass_lefschetz_traceTop_pos {X : Scheme.{u}} {d p : ℕ
 
 end KahlerPositivityAndNonVanishing
 
--- === BÖLÜM 4: Üst Derece Kalibrasyonu (`p = d`), Eşboyut-0 (`p = 0`) & Paket Sarmalayıcıları ===
+-- === SECTION 4: Top-Degree Calibration (`p = d`), Codimension-0 (`p = 0`) & Package Wrappers ===
 
 section TopCalibrationAndZeroCodimension
 

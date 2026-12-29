@@ -8,42 +8,42 @@ module
 public import HodgeConjecture.DefectAlgebra.DoubleCommutantAndMoritaDefect
 
 /-!
-# Faz 47A: Genel Morita İdeal Denkliği, Künneth Merkezî/Köprülenebilir Ayrışımı & Çok-Katmanlı
-# Geometrik Coniveau Spektral Kulesi
+# Phase 47A: General Morita Ideal Equivalence, Künneth Central/Bridgeable Decomposition & Multi-Layer
+# Geometric Coniveau Spectral Tower
 
-Bu modül, `HodgeConjecture/DefectAlgebra/` soyut yıldız-cebir teorisini hiçbir yeni `structure`
-eklemeden (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`) üç derin yapısal
-teoremle genişletir:
+This module extends the abstract star-algebra theory in `HodgeConjecture/DefectAlgebra/` without adding
+any new `structure` (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`) via three deep
+structural theorems:
 
-1. **Bölüm 1 — İki-Yanlılık Şartsız Genel Tam-Köşe Morita Teoremi**:
-   - Her tam `⋆`-idempotent `p ∈ A.hdgSub` (`A.centralSupport p = 1`, yani `1 ∈ A · p · A`) için
-     `J ↦ cornerTwoSidedIdeal p J` (`p J p`) ve `K ↦ liftCornerTwoSidedIdeal p K` (`A K A`)
-     eşlemeleri `A.hdgSub` ile `(A.corner p).hdgSub`'ın iki-yanlı idealleri arasında sıra-koruyan
-     kesin bir bijeksiyondur (`fullCorner_twoSidedIdeal_bijection`).
-   - Merkezî `⋆`-idempotentler (`z ↦ p z p`) ve minimal merkezî `⋆`-idempotentler (Artin–Wedderburn
-     basit çarpanları) tam köşede birebir korunur (`fullCorner_centralIdempotent_bijection`,
+1. **Section 1 — General Full-Corner Morita Theorem Without Two-Sidedness Hypotheses**:
+   - For every full `⋆`-idempotent `p ∈ A.hdgSub` (`A.centralSupport p = 1`, i.e., `1 ∈ A · p · A`),
+     the maps `J ↦ cornerTwoSidedIdeal p J` (`p J p`) and `K ↦ liftCornerTwoSidedIdeal p K` (`A K A`)
+     form an order-preserving exact bijection between two-sided ideals of `A.hdgSub` and `(A.corner p).hdgSub`
+     (`fullCorner_twoSidedIdeal_bijection`).
+   - Central `⋆`-idempotents (`z ↦ p z p`) and minimal central `⋆`-idempotents (Artin–Wedderburn
+     simple factors) are preserved bijectively in the full corner (`fullCorner_centralIdempotent_bijection`,
      `fullCorner_minimalCentralIdempotent_iff`).
-   - Genel (iki-yanlı-olmayan!) `R` için tam köşede `p * z_Ph(A) * p ≤ z_Ph(p A p)` her zaman
-     geçerlidir; kesin eşitlik `z_Ph(p A p) = p * z_Ph(A) * p` **ancak ve ancak**
-     `A · (p R p) · A = A · R · A` olduğunda sağlanır
+   - For a general (non-two-sided!) `R`, `p * z_Ph(A) * p ≤ z_Ph(p A p)` always holds in the full corner;
+     exact equality `z_Ph(p A p) = p * z_Ph(A) * p` holds **if and only if**
+     `A · (p R p) · A = A · R · A`
      (`fullCorner_centralPhantom_eq_iff_fullSupport`).
-2. **Bölüm 2 — Künneth Tensör Çarpımı `A ⊗_ℚ B` Merkezî vs. Köprülenebilir Ayrışımı**:
-   - `tensorProd_centralPhantomIdempotent_eq`: `z_Ph(A ⊗ B) = z_Ph(A) ⊗ z_Ph(B)` ve
+2. **Section 2 — Künneth Tensor Product `A ⊗_ℚ B` Central vs. Bridgeable Decomposition**:
+   - `tensorProd_centralPhantomIdempotent_eq`: `z_Ph(A ⊗ B) = z_Ph(A) ⊗ z_Ph(B)` and
      `tr(z_Ph(A ⊗ B)) = tr(z_Ph(A)) · tr(z_Ph(B))`.
    - `tensorProd_centralPhantom_iff`: `z_Ph(A ⊗ B) = 0 ↔ z_Ph(A) = 0 ∨ z_Ph(B) = 0`.
    - `tensorProd_bridgeablePhantom_eq`:
      `e_br(A ⊗ B) = e_br(A) ⊗ z_Ph(B) + z_Ph(A) ⊗ e_br(B) + e_br(A) ⊗ e_br(B)`.
-   - `matrix2_tensor_purePhantom_bridgeable_witness`: Somut `M₂(ℚ) ⊗ ℚ_Ph` modelinde
-     `z_Ph = 0`, `e_br = e_Ph ≠ 0`, `tr(e_br) = 1` (merkezî hayalet × saf köprülenebilir hayalet
-     = saf köprülenebilir hayalet!).
-3. **Bölüm 3 — Keyfî `m`-Katmanlı Geometrik Coniveau Spektral Kulesi**:
-   - `geomConiveauLevelRightIdeal e c`: Gerçek `2m`-katlı `geometricConiveauStarAlgebra e` içinde
-     `smoothConiveauSubspace c (2 * m) m` sağ idealleri (`c = 0` için `⊤`, `c = 1` için
-     `A.rightIdeal`, `c ≥ m - 1` için `≤ primConiveauAlgRightIdeal e`).
-   - `geometric_multiLayer_coniveau_spectral_decomp`: Çift-çift dik `⋆`-projektörleri
+   - `matrix2_tensor_purePhantom_bridgeable_witness`: In the concrete `M₂(ℚ) ⊗ ℚ_Ph` model,
+     `z_Ph = 0`, `e_br = e_Ph ≠ 0`, `tr(e_br) = 1` (central phantom × pure bridgeable phantom
+     = pure bridgeable phantom!).
+3. **Section 3 — Arbitrary `m`-Layer Geometric Coniveau Spectral Tower**:
+   - `geomConiveauLevelRightIdeal e c`: The right ideals `smoothConiveauSubspace c (2 * m) m`
+     inside the genuine `2m`-fold `geometricConiveauStarAlgebra e` (`⊤` for `c = 0`,
+     `A.rightIdeal` for `c = 1`, `≤ primConiveauAlgRightIdeal e` for `c ≥ m - 1`).
+   - `geometric_multiLayer_coniveau_spectral_decomp`: Pairwise orthogonal `⋆`-projectors
      `Δ_0, …, Δ_{m-1}, p_m` (`Δ_0 = e_Ph`, `(∑ j, Δ_j) + p_m = 1`, `tr(1) = (∑ tr Δ_j) + tr p_m`).
    - `geometric_multiLayer_trace_decomposition` & `geometric_starPositive_phantom_trace_bound`:
-     Öz-eşlenik operatörlerde spektral iz ayrışımı ve `⋆`-pozitif operatörlerde hayalet iz sınırı.
+     Spectral trace decomposition for self-adjoint operators and phantom trace bound for `⋆`-positive operators.
 -/
 
 @[expose] public section
@@ -58,7 +58,7 @@ open scoped BigOperators Matrix TensorProduct
 
 universe u
 
--- === BÖLÜM 1: İki-Yanlılık Şartsız Genel Tam-Köşe Morita İdeal & Wedderburn Denkliği ===
+-- === SECTION 1: General Full-Corner Morita Ideal & Wedderburn Equivalence Without Two-Sidedness ===
 
 namespace ConiveauStarAlgebra
 
@@ -66,7 +66,7 @@ section GeneralFullCornerMorita
 
 variable (A : ConiveauStarAlgebra.{u})
 
-/-- `A.hdgSub` içindeki `J` altmodülünün `p A p` köşesine kısıtlaması (`{x ∈ pAp | x ∈ J}`). -/
+/-- Restriction of a submodule `J` of `A.hdgSub` to the corner `p A p` (`{x ∈ pAp | x ∈ J}`). -/
 def cornerIdeal (p : A.hdgSub) (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
     (J : Submodule ℚ A.hdgSub) : Submodule ℚ (A.corner p hp_sq hp_star).hdgSub where
   carrier := {x | (⟨x.val.val, x.prop⟩ : A.hdgSub) ∈ J}
@@ -74,14 +74,14 @@ def cornerIdeal (p : A.hdgSub) (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
   zero_mem' := Submodule.zero_mem J
   smul_mem' q {_} hx := Submodule.smul_mem J q hx
 
-/-- `p A p` içindeki `K` altmodülünün `A.hdgSub`'da ürettiği iki-yanlı ideal `A · K · A`. -/
+/-- Two-sided ideal `A · K · A` generated in `A.hdgSub` by a submodule `K` of `p A p`. -/
 def liftCornerTwoSidedIdeal (p : A.hdgSub) (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
     (K : Submodule ℚ (A.corner p hp_sq hp_star).hdgSub) : Submodule ℚ A.hdgSub :=
   Submodule.span ℚ
     {y : A.hdgSub | ∃ (a b : A.hdgSub) (k : (A.corner p hp_sq hp_star).hdgSub),
       k ∈ K ∧ y = a * ⟨k.val.val, k.prop⟩ * b}
 
-/-- `a ∈ A.hdgSub` elemanını `p * a * p ∈ (A.corner p).hdgSub` köşesine sıkıştırır. -/
+/-- Compresses an element `a ∈ A.hdgSub` into the corner `p * a * p ∈ (A.corner p).hdgSub`. -/
 def cornerCompress (p : A.hdgSub) (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
     (a : A.hdgSub) : (A.corner p hp_sq hp_star).hdgSub :=
   ⟨⟨(p * a * p).val, by
@@ -149,11 +149,11 @@ lemma liftCornerTwoSidedIdeal_mul_left (p : A.hdgSub) (hp_sq : p * p = p)
   · intro u v _ _ hu hv; rw [mul_add]; exact Submodule.add_mem _ hu hv
   · intro q u _ hu; rw [mul_smul_comm]; exact Submodule.smul_mem _ q hu
 
-/-- **TAM-KÖŞE İKİ-YANLI İDEAL MORİTA BİJEKSİYONU (`fullCorner_twoSidedIdeal_bijection`)**:
-İki-yanlılık varsayımı OLMADAN her tam `⋆`-idempotent `p` (`A.centralSupport p = 1`) için:
-1. `J` iki-yanlı ideal ise `cornerIdeal p J` de `p A p`'de iki-yanlı idealdir ve `A (p J p) A = J`;
-2. `K` `p A p`'de iki-yanlı ideal ise `p (A K A) p = K`;
-3. `J ↦ p J p` ve `K ↦ A K A` sıra-koruyan karşılıklı ters bijeksiyonlardır! -/
+/-- **FULL-CORNER TWO-SIDED IDEAL MORITA BIJECTION (`fullCorner_twoSidedIdeal_bijection`)**:
+WITHOUT any two-sidedness assumption, for every full `⋆`-idempotent `p` (`A.centralSupport p = 1`):
+1. If `J` is a two-sided ideal, then `cornerIdeal p J` is a two-sided ideal in `p A p` and `A (p J p) A = J`;
+2. If `K` is a two-sided ideal in `p A p`, then `p (A K A) p = K`;
+3. `J ↦ p J p` and `K ↦ A K A` are order-preserving mutually inverse bijections! -/
 theorem fullCorner_twoSidedIdeal_bijection (p : A.hdgSub)
     (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
     (hfull : A.centralSupport p = 1) :
@@ -270,12 +270,12 @@ theorem fullCorner_twoSidedIdeal_bijection (p : A.hdgSub)
       change (⟨x.val.val, x.prop⟩ : A.hdgSub) ∈ A.liftCornerTwoSidedIdeal p hp_sq hp_star K
       exact Submodule.subset_span ⟨1, 1, x, hx, by simp⟩
 
-/-- **TAM-KÖŞE MERKEZÎ `⋆`-İDEMPOTENT & WEDDERBURN BİJEKSİYONU
+/-- **FULL-CORNER CENTRAL `⋆`-IDEMPOTENT & WEDDERBURN BIJECTION
 (`fullCorner_centralIdempotent_bijection`)**:
-Her tam `⋆`-idempotent `p` (`A.centralSupport p = 1`) için `z ↦ p * z * p`:
-1. `A`'daki her merkezî `⋆`-idempotenti `p A p`'de merkezî `⋆`-idempotente gönderir;
-2. `0, 1`, çarpım ve dikliği korur;
-3. Birebir ve örtendir (`p A p`'deki her merkezî `⋆`-idempotent tekil bir `z`'den gelir)! -/
+For every full `⋆`-idempotent `p` (`A.centralSupport p = 1`), `z ↦ p * z * p`:
+1. Sends every central `⋆`-idempotent in `A` to a central `⋆`-idempotent in `p A p`;
+2. Preserves `0, 1`, multiplication, and orthogonality;
+3. Is injective and surjective (every central `⋆`-idempotent in `p A p` arises from a unique `z`)! -/
 theorem fullCorner_centralIdempotent_bijection (p : A.hdgSub)
     (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
     (hfull : A.centralSupport p = 1) :
@@ -422,9 +422,9 @@ theorem fullCorner_centralIdempotent_bijection (p : A.hdgSub)
     exact ⟨z, hz, huniq.trans hw_eq⟩
   exact ⟨hmap, hmul, hinj, hsurj⟩
 
-/-- **ARTİN–WEDDERBURN BASİT ÇARPAN KORUNUMU (`fullCorner_minimalCentralIdempotent_iff`)**:
-Her tam `⋆`-idempotent `p` (`A.centralSupport p = 1`) ve her merkezî `⋆`-idempotent `z` için:
-`z` `A`'da minimal merkezî `⋆`-idempotent ⇔ `p * z * p` `p A p`'de minimaldir! -/
+/-- **ARTIN–WEDDERBURN SIMPLE FACTOR PRESERVATION (`fullCorner_minimalCentralIdempotent_iff`)**:
+For every full `⋆`-idempotent `p` (`A.centralSupport p = 1`) and every central `⋆`-idempotent `z`:
+`z` is a minimal central `⋆`-idempotent in `A` ⇔ `p * z * p` is minimal in `p A p`! -/
 theorem fullCorner_minimalCentralIdempotent_iff (p : A.hdgSub)
     (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
     (hfull : A.centralSupport p = 1) (z : A.hdgSub) (hz : A.IsCentralStarIdempotent z) :
@@ -463,10 +463,9 @@ theorem fullCorner_minimalCentralIdempotent_iff (p : A.hdgSub)
     · exact Or.inl (hcb.2.2.1 u 0 hu_c h0_cent (h0.trans hφ0.symm))
     · exact Or.inr (hcb.2.2.1 u z hu_c hz hEq)
 
-/-- **TAM-KÖŞE ARTİN–WEDDERBURN AKTARIMI (`fullCorner_wedderburn_transfer`)**:
-`A`'daki her Artin–Wedderburn merkezî ayrışımı `(z_i)` (`∑ z_i = 1`), tam köşe `p A p`'ye
-`w_i = p * z_i * p` minimal merkezî `⋆`-idempotent ayrışımı (`∑ w_i = 1`, `w_i * w_j = 0`) olarak
-birebir aktarılır! -/
+/-- **FULL-CORNER ARTIN–WEDDERBURN TRANSFER (`fullCorner_wedderburn_transfer`)**:
+Every Artin–Wedderburn central decomposition `(z_i)` (`∑ z_i = 1`) in `A` transfers bijectively to the full
+corner `p A p` as a minimal central `⋆`-idempotent decomposition `w_i = p * z_i * p` (`∑ w_i = 1`, `w_i * w_j = 0`)! -/
 theorem fullCorner_wedderburn_transfer (p : A.hdgSub)
     (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
     (hfull : A.centralSupport p = 1) {k : ℕ} (z : Fin k → A.hdgSub)
@@ -508,13 +507,13 @@ theorem fullCorner_wedderburn_transfer (p : A.hdgSub)
         rw [Finset.sum_insert ha, Finset.sum_insert ha, ih]; rfl
     rw [hval_sum Finset.univ (fun i ↦ p * z i * p), h]
 
-/-- **GENEL (İKİ-YANLI-OLMAYAN!) TAM-KÖŞE MERKEZÎ HAYALET KESİN EŞİTLİK KRİTERİ
+/-- **GENERAL (NON-TWO-SIDED!) FULL-CORNER CENTRAL PHANTOM EXACT EQUALITY CRITERION
 (`fullCorner_centralPhantom_eq_iff_fullSupport`)**:
-Her tam `⋆`-idempotent `p` (`A.centralSupport p = 1`) için:
-1. `p * z_Ph(A) * p` her zaman `z_Ph(p A p)`'nin alt-projektörüdür;
-2. `z_Ph(p A p) = p * z_Ph(A) * p` kesin eşitliği **ANCAK VE ANCAK**
-   `A · (p A p).twoSidedConiveauIdeal · A = A.twoSidedConiveauIdeal` olduğunda geçerlidir!
-3. Bu tam-destek koşulu altında `z_Ph(p A p) = 0 ↔ z_Ph(A) = 0` çift yönlü sağlanır! -/
+For every full `⋆`-idempotent `p` (`A.centralSupport p = 1`):
+1. `p * z_Ph(A) * p` is always a sub-projector of `z_Ph(p A p)`;
+2. Exact equality `z_Ph(p A p) = p * z_Ph(A) * p` holds **IF AND ONLY IF**
+   `A · (p A p).twoSidedConiveauIdeal · A = A.twoSidedConiveauIdeal`!
+3. Under this full-support condition, `z_Ph(p A p) = 0 ↔ z_Ph(A) = 0` holds bidirectionally! -/
 theorem fullCorner_centralPhantom_eq_iff_fullSupport (p : A.hdgSub)
     (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
     (hfull : A.centralSupport p = 1) :
@@ -650,12 +649,12 @@ theorem fullCorner_centralPhantom_eq_iff_fullSupport (p : A.hdgSub)
 
 end GeneralFullCornerMorita
 
--- === BÖLÜM 2: Künneth Tensör Çarpımı `A ⊗_ℚ B` Merkezî vs. Köprülenebilir Ayrışımı ===
+-- === SECTION 2: Künneth Tensor Product `A ⊗_ℚ B` Central vs. Bridgeable Decomposition ===
 
 section TensorProdCentralAndBridgeable
 
-/-- **KÜNNETH İKİ-YANLI İDEAL AYRİŞIMI (`tensorProd_twoSidedConiveauIdeal_eq`)**:
-`(A ⊗ B).twoSidedConiveauIdeal` tam olarak `(J_A ⊗ Hdg_B) ⊔ (Hdg_A ⊗ J_B)` ile gerilir! -/
+/-- **KÜNNETH TWO-SIDED IDEAL DECOMPOSITION (`tensorProd_twoSidedConiveauIdeal_eq`)**:
+`(A ⊗ B).twoSidedConiveauIdeal` is spanned exactly by `(J_A ⊗ Hdg_B) ⊔ (Hdg_A ⊗ J_B)`! -/
 theorem tensorProd_twoSidedConiveauIdeal_eq (A B : ConiveauStarAlgebra.{u}) :
     let AB := ConiveauStarAlgebra.tensorProd A B
     AB.twoSidedConiveauIdeal =
@@ -793,8 +792,8 @@ theorem tensorProd_twoSidedConiveauIdeal_eq (A B : ConiveauStarAlgebra.{u}) :
       have hz_eq : z = ⟨a.val ⊗ₜ[ℚ] j.val, htmul_mem_AB a j⟩ := Subtype.ext hz
       rw [hz_eq]; exact hmem_gen j hj
 
-/-- **KÜNNETH MERKEZÎ HAYALET ÇARPIMSALLIĞI (`tensorProd_centralPhantomIdempotent_eq`)**:
-Her iki `ConiveauStarAlgebra` `A, B` için:
+/-- **KÜNNETH CENTRAL PHANTOM MULTIPLICATIVITY (`tensorProd_centralPhantomIdempotent_eq`)**:
+For any two `ConiveauStarAlgebra`s `A, B`:
 1. `z_Ph(A ⊗ B) = z_Ph(A) ⊗ z_Ph(B)`,
 2. `tr(z_Ph(A ⊗ B)) = tr(z_Ph(A)) · tr(z_Ph(B))`! -/
 theorem tensorProd_centralPhantomIdempotent_eq (A B : ConiveauStarAlgebra.{u}) :
@@ -923,7 +922,7 @@ theorem tensorProd_centralPhantomIdempotent_eq (A B : ConiveauStarAlgebra.{u}) :
   rw [hzPh_eq]
   exact tensorProdTr_tmul A B A.centralPhantomIdempotent.val B.centralPhantomIdempotent.val
 
-/-- **KÜNNETH MERKEZÎ HAYALET YOKOLUŞ YASASI (`tensorProd_centralPhantom_iff`)**:
+/-- **KÜNNETH CENTRAL PHANTOM VANISHING LAW (`tensorProd_centralPhantom_iff`)**:
 `z_Ph(A ⊗ B) = 0 ↔ z_Ph(A) = 0 ∨ z_Ph(B) = 0`! -/
 theorem tensorProd_centralPhantom_iff (A B : ConiveauStarAlgebra.{u}) :
     let AB := ConiveauStarAlgebra.tensorProd A B
@@ -942,8 +941,8 @@ theorem tensorProd_centralPhantom_iff (A B : ConiveauStarAlgebra.{u}) :
   rw [htr_zero AB, htr_zero A, htr_zero B, (tensorProd_centralPhantomIdempotent_eq A B).2,
     mul_eq_zero]
 
-/-- **KÜNNETH KÖPRÜLENEBİLİR HAYALET FORMÜLÜ (`tensorProd_bridgeablePhantom_eq`)**:
-`e_br(A ⊗ B) = e_br(A) ⊗ z_Ph(B) + z_Ph(A) ⊗ e_br(B) + e_br(A) ⊗ e_br(B)` ve
+/-- **KÜNNETH BRIDGEABLE PHANTOM FORMULA (`tensorProd_bridgeablePhantom_eq`)**:
+`e_br(A ⊗ B) = e_br(A) ⊗ z_Ph(B) + z_Ph(A) ⊗ e_br(B) + e_br(A) ⊗ e_br(B)` and
 `tr(e_br(A ⊗ B)) = tr(e_br(A)) tr(z_Ph(B)) + tr(z_Ph(A)) tr(e_br(B)) + tr(e_br(A)) tr(e_br(B))`! -/
 theorem tensorProd_bridgeablePhantom_eq (A B : ConiveauStarAlgebra.{u}) :
     let AB := ConiveauStarAlgebra.tensorProd A B
@@ -981,13 +980,13 @@ end TensorProdCentralAndBridgeable
 
 end ConiveauStarAlgebra
 
-/-- **SOMUT `M₂(ℚ) ⊗ ℚ_Ph` SAF KÖPRÜLENEBİLİR TENSÖR TANIĞI
+/-- **CONCRETE `M₂(ℚ) ⊗ ℚ_Ph` PURE BRIDGEABLE TENSOR WITNESS
 (`matrix2_tensor_purePhantom_bridgeable_witness`)**:
-Saf köprülenebilir `M₂(ℚ)` (`z_Ph = 0, e_br ≠ 0, tr = 1`) ile saf merkezî hayalet `ℚ_Ph`
-(`z_Ph = 1, e_br = 0, tr = 1`) cebirlerinin Künneth tensör çarpımı `M₂(ℚ) ⊗ ℚ_Ph`:
-1. Merkezî hayaleti SIFIRDIR (`z_Ph = 0`, `tr(z_Ph) = 0`),
-2. Köprülenebilir hayaleti SIFIRDAN FARKLIDIR (`e_br = e_Ph ≠ 0`, `tr(e_br) = 1`),
-3. Hayalet sektörü sıfırdan farklıdır (`P(M₂ ⊗ ℚ_Ph) ≠ ⊥`)! -/
+The Künneth tensor product `M₂(ℚ) ⊗ ℚ_Ph` of the pure bridgeable algebra `M₂(ℚ)` (`z_Ph = 0, e_br ≠ 0, tr = 1`)
+and the pure central phantom algebra `ℚ_Ph` (`z_Ph = 1, e_br = 0, tr = 1`):
+1. Has ZERO central phantom (`z_Ph = 0`, `tr(z_Ph) = 0`),
+2. Has NONZERO bridgeable phantom (`e_br = e_Ph ≠ 0`, `tr(e_br) = 1`),
+3. Has nonzero phantom sector (`P(M₂ ⊗ ℚ_Ph) ≠ ⊥`)! -/
 theorem matrix2_tensor_purePhantom_bridgeable_witness :
     let T := ConiveauStarAlgebra.tensorProd matrix2BridgeableModel purePhantomScalarModel
     T.centralPhantomIdempotent = 0 ∧
@@ -1016,11 +1015,11 @@ theorem matrix2_tensor_purePhantom_bridgeable_witness :
     hT_br_ne (hT_br_eq.trans (T.phantomSector_eq_bot_iff.1.mp hbot))
   exact ⟨hT_z0, hT_br_eq, hT_br_ne, hT_tr, hT_P_ne⟩
 
--- === BÖLÜM 3: Keyfî `m`-Katmanlı Geometrik Coniveau Spektral Kulesi ===
+-- === SECTION 3: Arbitrary `m`-Layer Geometric Coniveau Spectral Tower ===
 
 section GeometricMultiLayerSpectralTower
 
-/-- `geometricConiveauStarAlgebra e` içindeki `c`-inci geometrik coniveau sağ ideali:
+/-- The `c`-th geometric coniveau right ideal inside `geometricConiveauStarAlgebra e`:
 `R_c(e) := {f ∈ Hdg | ∀ v, (f v).val ∈ smoothConiveauSubspace c (2 * m) m toSpecX}`. -/
 def geomConiveauLevelRightIdeal {X : Scheme.{u}} {m : ℕ} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -1049,7 +1048,7 @@ lemma geomConiveauLevelRightIdeal_antitone {X : Scheme.{u}} {m : ℕ}
     geomConiveauLevelRightIdeal (m := m) e c₂ ≤ geomConiveauLevelRightIdeal (m := m) e c₁ :=
   fun _ hf v ↦ smoothConiveauSubspace_antitone hc toSpecX (hf v)
 
-/-- `c = 0` katmanında `geomConiveauLevelRightIdeal e 0 = ⊤`! -/
+/-- At level `c = 0`, `geomConiveauLevelRightIdeal e 0 = ⊤`! -/
 theorem geomConiveauLevelRightIdeal_zero_eq_top {X : Scheme.{u}} {m : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -1073,7 +1072,7 @@ theorem geomConiveauLevelRightIdeal_zero_eq_top {X : Scheme.{u}} {m : ℕ}
       exact smoothProjective_gysinPushforward_id h1 α
     exact haux (2 * (m - (2 * m - 2 * m))) (by omega) _ _ _ (geomEndOf (m := m) e f v).val
 
-/-- `c = 1` katmanında `geomConiveauLevelRightIdeal e 1` tam olarak `A.rightIdeal`'dir! -/
+/-- At level `c = 1`, `geomConiveauLevelRightIdeal e 1` is identically `A.rightIdeal`! -/
 theorem geomConiveauLevelRightIdeal_one_eq_rightIdeal {X : Scheme.{u}} {m : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -1085,7 +1084,7 @@ theorem geomConiveauLevelRightIdeal_one_eq_rightIdeal {X : Scheme.{u}} {m : ℕ}
     (∀ v, (geomEndOf (m := m) e f v).val ∈ smoothConiveauOneMiddleSubspace m toSpecX)
   rw [smoothConiveauSubspace_one_middle_eq (m := m) toSpecX]
 
-/-- `m ≥ 1` için `c = m - 1` (ve dolayısıyla `c = m`) katmanı koşulsuz cebirseldir:
+/-- For `m ≥ 1`, level `c = m - 1` (and hence `c = m`) is unconditionally algebraic:
 `geomConiveauLevelRightIdeal e (m - 1) ≤ primConiveauAlgRightIdeal e`! -/
 theorem geomConiveauLevelRightIdeal_pred_le_alg {X : Scheme.{u}} {m : ℕ} (hm : 2 ≤ m)
     {toSpecX : X ⟶ SpecComplex.{u}}
@@ -1105,13 +1104,13 @@ theorem geomConiveauLevelRightIdeal_pred_le_alg {X : Scheme.{u}} {m : ℕ} (hm :
         · rw [h1]; exact clay_lefschetz_one_one_unconditional d_Y toSpecY)
       (geomEndOf (m := m) e f v).prop.2 (hf v)
 
-/-- **KEYFÎ `m`-KATMANLI GEOMETRİK CONİVEAU SPEKTRAL KULESİ
+/-- **ARBITRARY `m`-LAYER GEOMETRIC CONIVEAU SPECTRAL TOWER
 (`geometric_multiLayer_coniveau_spectral_decomp`)**:
-Her `m ≥ 1`, her pürüzsüz projektif `2m`-katlı `X^{2m}` ve her projektif gömülme `e` için:
-`N^m_sm ≤ N^{m-1}_sm ≤ … ≤ N¹_sm ≤ N⁰_sm = ⊤` filtrasyonunun dik projektörleri `p_0, …, p_m` ve
-katman farkları `Δ_j = p_j - p_{j+1}` (`j : Fin m`):
-1. `p 0 = 1`, `p ⟨1, _⟩ = A.coniveauIdempotent` ve **`Δ 0 = A.phantomIdempotent`**;
-2. Tüm `Δ_j` ve `p_m` çift-çift dik `⋆`-idempotentlerdir (`tr ≥ 0`);
+For every `m ≥ 1`, every smooth projective `2m`-fold `X^{2m}`, and every projective embedding `e`:
+The orthogonal projectors `p_0, …, p_m` and layer differences `Δ_j = p_j - p_{j+1}` (`j : Fin m`)
+of the filtration `N^m_sm ≤ N^{m-1}_sm ≤ … ≤ N¹_sm ≤ N⁰_sm = ⊤` satisfy:
+1. `p 0 = 1`, `p ⟨1, _⟩ = A.coniveauIdempotent`, and **`Δ 0 = A.phantomIdempotent`**;
+2. All `Δ_j` and `p_m` are pairwise orthogonal `⋆`-idempotents (`tr ≥ 0`);
 3. `(∑ j : Fin m, Δ j) + p (Fin.last m) = 1`;
 4. `tr(1) = (∑ j : Fin m, tr(Δ j)) + tr(p (Fin.last m))`;
 5. `Δ 0 = 0 ↔ A.phantomSector = ⊥`! -/
@@ -1178,9 +1177,9 @@ theorem geometric_multiLayer_coniveau_spectral_decomp {X : Scheme.{u}} {m : ℕ}
   exact ⟨hp0, hp1, hΔ0, htower.1, htower.2.1, htower.2.2.1, hsum1, htr1,
     htower.2.2.2.2.2, hΔ0_iff⟩
 
-/-- **SPEKTRAL İZ AYRİŞIMI (`geometric_multiLayer_trace_decomposition`)**:
-Her `x ∈ A.hdgSub` için iz, `m`-katmanlı coniveau spektral projektörleri boyunca kesin olarak
-ayrışır: `tr(x) = (∑ j : Fin m, tr(Δ_j * x * Δ_j)) + tr(p_m * x * p_m)`! -/
+/-- **SPECTRAL TRACE DECOMPOSITION (`geometric_multiLayer_trace_decomposition`)**:
+For every `x ∈ A.hdgSub`, the trace decomposes exactly along the `m`-layer coniveau spectral
+projectors: `tr(x) = (∑ j : Fin m, tr(Δ_j * x * Δ_j)) + tr(p_m * x * p_m)`! -/
 theorem geometric_multiLayer_trace_decomposition {X : Scheme.{u}} {m : ℕ} (hm : 1 ≤ m)
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -1214,8 +1213,8 @@ theorem geometric_multiLayer_trace_decomposition {X : Scheme.{u}} {m : ℕ} (hm 
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   exact (htr_idemp (Δ j) (hspec.2.2.2.1 j).2).symm
 
-/-- **`⋆`-POZİTİF OPERATÖR HAYALET İZ SINIRI (`geometric_starPositive_phantom_trace_bound`)**:
-Her `y ∈ A.hdgSub` (`⋆`-pozitif operatör `y⋆ * y`) için:
+/-- **`⋆`-POSITIVE OPERATOR PHANTOM TRACE BOUND (`geometric_starPositive_phantom_trace_bound`)**:
+For every `y ∈ A.hdgSub` (`⋆`-positive operator `y⋆ * y`):
 1. `0 ≤ tr(e_Ph * (y⋆ * y)) ≤ tr(y⋆ * y)`,
 2. `tr(e_Ph * (y⋆ * y)) = tr(y⋆ * y) ↔ y * e_con = 0`,
 3. `tr(e_Ph * (y⋆ * y)) = 0 ↔ y * e_Ph = 0`! -/

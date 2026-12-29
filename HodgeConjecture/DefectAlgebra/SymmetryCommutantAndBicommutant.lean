@@ -8,35 +8,35 @@ module
 public import HodgeConjecture.DefectAlgebra.WedderburnAndFiltrationTower
 
 /-!
-# Faz 45A-2: Simetri-Komütant `ConiveauStarAlgebra` & Çift-Komütant İkiliği
+# Phase 45A-2: Symmetry-Commutant `ConiveauStarAlgebra` & Double-Commutant Duality
 
-Bu modül, `HodgeConjecture/DefectAlgebra/` teorisine **hiçbir yeni `structure` eklemeden**
-(`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`) simetri-komütant cebirlerini
-ve sonlu boyutlu `⋆`-komütant ikiliğini ekler:
+Without adding any new `structure` to the `HodgeConjecture/DefectAlgebra/` theory (`0 structure`,
+`0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`), this module adds symmetry-commutant
+algebras and finite-dimensional `⋆`-commutant duality:
 
-1. **Bölüm 1 — Soyut Komütant `ConiveauStarAlgebra` & Ana Hayalet Korunumu**:
-   - `commutantConiveauStarAlgebra A S`: `S ⊆ A.hdgSub` (`⋆`-kapalı) simetri kümesinin
-     komütantı `𝒜_S := {x ∈ Hdg | ∀ s ∈ S, x * s = s * x}` üzerinde `ConiveauStarAlgebra`.
-   - `orthogonalProj_mem_commutant_iff_invariant`: Her sağ ideal `I` için
+1. **Section 1 — Abstract Commutant `ConiveauStarAlgebra` & Master Phantom Preservation**:
+   - `commutantConiveauStarAlgebra A S`: `ConiveauStarAlgebra` on the commutant
+     `𝒜_S := {x ∈ Hdg | ∀ s ∈ S, x * s = s * x}` of a `⋆`-closed symmetry set `S ⊆ A.hdgSub`.
+   - `orthogonalProj_mem_commutant_iff_invariant`: For every right ideal `I`,
      `∀ s ∈ S, s · I ≤ I ↔ ∀ s ∈ S, p_I * s = s * p_I`.
-   - `commutant_phantomIdempotent_eq` (**Ana Hayalet Korunumu**):
-     `S` sağ ideali soldan koruduğunda `e_Ph(𝒜_S) = e_Ph(A)` ve `tr(e_Ph(𝒜_S)) = tr(e_Ph(A))`!
-   - `commutant_monotone_centralPhantom` (**Simetri İnceltme Monotonluğu**):
-     `S₁ ⊆ S₂` ise `tr(z_Ph(𝒜_{S₁})) ≤ tr(z_Ph(𝒜_{S₂}))` ve
-     `tr(e_br(𝒜_{S₂})) ≤ tr(e_br(𝒜_{S₁}))` (simetri arttıkça köprülenebilir hayalet merkezî
-     izotipik hayalete dönüşür!).
-2. **Bölüm 2 — Geometrik Simetri-Komütant Cebiri `𝒜_S(X, e)` & Katlılıksız Çöküş**:
-   - `geometricSymmetryConiveauStarAlgebra e S`: Gerçek `primitiveMiddleHodgeSubspace e` üzerinde
-     simetri-komütant cebiri.
-   - `geometricSymmetry_phantomIdempotent_eq`: Gerçek geometrik hayalet idempotenti korunur ve
-     4-katlılarda `z_Ph(𝒜_S) = 0 ∧ e_br(𝒜_S) = 0 → SatisfiesClayHodgeConjecture 4`.
-   - `geometricSymmetry_multiplicityFree_allPhantomCentral`: Katlılıksız (değişmeli komütantlı,
-     ör. Fermat diagonal grubu / Weil CM cismi `K`) temsillerde `e_br = 0`, `e_Ph = z_Ph` ve her
-     minimal merkezî yörünge için **ya hep ya hiç** yasası geçerlidir!
-3. **Bölüm 3 — Somut `M_4(ℚ)` 3-Aşamalı Simetri İnceltme Tanığı (`(0, 2) → (1, 1) → (2, 0)`)**:
-   - `matrix4SymmetryRefinementWitness`: Aynı `e_Ph = E₂₂ + E₃₃` (`tr = 2`) üzerinde simetri
-     zinciri `S₀ ⊆ S₁ ⊆ S₂` ile `(tr z_Ph, tr e_br)` çiftinin `(0, 2) → (1, 1) → (2, 0)` olarak
-     kesin biçimde merkezîleştiğini kanıtlar!
+   - `commutant_phantomIdempotent_eq` (**Master Phantom Preservation**):
+     When `S` preserves the right ideal from the left, `e_Ph(𝒜_S) = e_Ph(A)` and `tr(e_Ph(𝒜_S)) = tr(e_Ph(A))`!
+   - `commutant_monotone_centralPhantom` (**Symmetry Refinement Monotonicity**):
+     If `S₁ ⊆ S₂`, then `tr(z_Ph(𝒜_{S₁})) ≤ tr(z_Ph(𝒜_{S₂}))` and
+     `tr(e_br(𝒜_{S₂})) ≤ tr(e_br(𝒜_{S₁}))` (as symmetry increases, the bridgeable phantom converts into
+     central isotypic phantom!).
+2. **Section 2 — Geometric Symmetry-Commutant Algebra `𝒜_S(X, e)` & Multiplicity-Free Collapse**:
+   - `geometricSymmetryConiveauStarAlgebra e S`: Symmetry-commutant algebra on the actual
+     `primitiveMiddleHodgeSubspace e`.
+   - `geometricSymmetry_phantomIdempotent_eq`: The actual geometric phantom idempotent is preserved, and
+     on 4-folds `z_Ph(𝒜_S) = 0 ∧ e_br(𝒜_S) = 0 → SatisfiesClayHodgeConjecture 4`.
+   - `geometricSymmetry_multiplicityFree_allPhantomCentral`: In multiplicity-free representations (with
+     abelian commutant, e.g. Fermat diagonal group / Weil CM field `K`), `e_br = 0`, `e_Ph = z_Ph`, and an
+     **all-or-nothing** law holds for every minimal central orbit!
+3. **Section 3 — Concrete `M_4(ℚ)` 3-Stage Symmetry Refinement Witness (`(0, 2) → (1, 1) → (2, 0)`)**:
+   - `matrix4SymmetryRefinementWitness`: Over the same `e_Ph = E₂₂ + E₃₃` (`tr = 2`), proves that
+     with the symmetry chain `S₀ ⊆ S₁ ⊆ S₂`, the pair `(tr z_Ph, tr e_br)` strictly centralizes as
+     `(0, 2) → (1, 1) → (2, 0)`!
 -/
 
 @[expose] public section
@@ -55,11 +55,11 @@ namespace ConiveauStarAlgebra
 
 variable (A : ConiveauStarAlgebra.{u})
 
--- === BÖLÜM 1: Soyut Komütant ConiveauStarAlgebra, Korunum ve Monotonluk ===
+-- === SECTION 1: Abstract Commutant ConiveauStarAlgebra, Preservation, and Monotonicity ===
 
 section AbstractCommutant
 
-/-- `A.hdgSub` içinde `S` kümesiyle değişmeli elemanların `ℚ`-alt-cebiri (`centralizer S`). -/
+/-- `ℚ`-subalgebra of elements in `A.hdgSub` commuting with the set `S` (`centralizer S`). -/
 def commutantSubalgebra (S : Set A.hdgSub) : Subalgebra ℚ A.carrier where
   carrier := {x : A.carrier | x ∈ A.hdgSub ∧ ∀ s ∈ S, x * s.val = s.val * x}
   mul_mem' {x y} hx hy :=
@@ -77,8 +77,8 @@ lemma commutantSubalgebra_le_hdgSub (S : Set A.hdgSub) :
     A.commutantSubalgebra S ≤ A.hdgSub :=
   fun _ hx ↦ hx.1
 
-/-- **SİMETRİ-KOMÜTANT `ConiveauStarAlgebra` (`commutantConiveauStarAlgebra`)**:
-`S ⊆ A.hdgSub` (`⋆`-kapalı) için `hdgSub := commutantSubalgebra A S` ve
+/-- **SYMMETRY-COMMUTANT `ConiveauStarAlgebra` (`commutantConiveauStarAlgebra`)**:
+For `S ⊆ A.hdgSub` (`⋆`-closed), `hdgSub := commutantSubalgebra A S` and
 `rightIdeal := {x ∈ 𝒜_S | x ∈ A.rightIdeal}`. -/
 def commutantConiveauStarAlgebra (S : Set A.hdgSub)
     (hS_star : ∀ s ∈ S, A.hdgStar s ∈ S) : ConiveauStarAlgebra.{u} where
@@ -105,8 +105,8 @@ def commutantConiveauStarAlgebra (S : Set A.hdgSub)
   rightIdeal_mul_right := fun {r} a hr ↦
     A.rightIdeal_mul_right ⟨a.val, a.prop.1⟩ hr
 
-/-- **DİK İZDÜŞÜMÜN KOMÜTANT İKİLİĞİ (`orthogonalProj_mem_commutant_iff_invariant`)**:
-Her sağ ideal `I ≤ A.hdgSub` ve `⋆`-kapalı `S ⊆ A.hdgSub` için:
+/-- **COMMUTANT DUALITY OF ORTHOGONAL PROJECTION (`orthogonalProj_mem_commutant_iff_invariant`)**:
+For every right ideal `I ≤ A.hdgSub` and `⋆`-closed `S ⊆ A.hdgSub`:
 `(∀ s ∈ S, ∀ r ∈ I, s * r ∈ I) ↔ (∀ s ∈ S, p_I * s = s * p_I)`! -/
 theorem orthogonalProj_mem_commutant_iff_invariant
     (I : Submodule ℚ A.hdgSub)
@@ -129,9 +129,9 @@ theorem orthogonalProj_mem_commutant_iff_invariant
     rw [hr_eq, ← mul_assoc, ← hcomm s hsS, mul_assoc]
     exact hI (s * r) hs.2.2.1
 
-/-- **ANA HAYALET KORUNUM TEOREMİ (`commutant_phantomIdempotent_eq`)**:
-`⋆`-kapalı `S ⊆ A.hdgSub` kümesi `A.rightIdeal`'i soldan koruduğunda
-`B := A.commutantConiveauStarAlgebra S hS_star` için:
+/-- **MAIN PHANTOM CONSERVATION THEOREM (`commutant_phantomIdempotent_eq`)**:
+When a `⋆`-closed set `S ⊆ A.hdgSub` preserves `A.rightIdeal` on the left,
+for `B := A.commutantConiveauStarAlgebra S hS_star`:
 1. `B.coniveauIdempotent.val = A.coniveauIdempotent.val`,
 2. `B.phantomIdempotent.val = A.phantomIdempotent.val`,
 3. `B.hdgTr B.phantomIdempotent = A.hdgTr A.phantomIdempotent`,
@@ -198,15 +198,15 @@ theorem commutant_phantomIdempotent_eq (S : Set A.hdgSub)
       B.phantomSector_eq_bot_iff.2.1, A.phantomSector_eq_bot_iff.2.1, htr]
   exact ⟨hc_val, hp_val, htr, hbot⟩
 
-/-- **SİMETRİ İNCELTME MONOTONLUĞU TEOREMİ (`commutant_monotone_centralPhantom`)**:
-`S₁ ⊆ S₂ ⊆ A.hdgSub` (`⋆`-kapalı, `A.rightIdeal`'i soldan koruyan) simetri kümeleri ve
-`B₁ := 𝒜_{S₁}`, `B₂ := 𝒜_{S₂}` için:
-1. `B₂.phantomIdempotent.val = B₁.phantomIdempotent.val` (toplam hayalet sabit!),
+/-- **SYMMETRY REFINEMENT MONOTONICITY THEOREM (`commutant_monotone_centralPhantom`)**:
+For symmetry sets `S₁ ⊆ S₂ ⊆ A.hdgSub` (`⋆`-closed, preserving `A.rightIdeal` on the left) and
+`B₁ := 𝒜_{S₁}`, `B₂ := 𝒜_{S₂}`:
+1. `B₂.phantomIdempotent.val = B₁.phantomIdempotent.val` (total phantom is invariant!),
 2. `B₁.centralConiveauIdempotent.val * B₂.centralConiveauIdempotent.val =
     B₂.centralConiveauIdempotent.val`,
-3. `tr(z_Ph(B₁)) ≤ tr(z_Ph(B₂))` (simetri arttıkça merkezî hayalet BÜYÜR!),
-4. `tr(e_br(B₂)) ≤ tr(e_br(B₁))` (simetri arttıkça köprülenebilir hayalet KÜÇÜLÜR!),
-5. `z_Ph(B₂) = 0 → z_Ph(B₁) = 0` ve `e_br(B₁) = 0 → e_br(B₂) = 0`! -/
+3. `tr(z_Ph(B₁)) ≤ tr(z_Ph(B₂))` (as symmetry increases, central phantom GROWS!),
+4. `tr(e_br(B₂)) ≤ tr(e_br(B₁))` (as symmetry increases, bridgeable phantom SHRINKS!),
+5. `z_Ph(B₂) = 0 → z_Ph(B₁) = 0` and `e_br(B₁) = 0 → e_br(B₂) = 0`! -/
 theorem commutant_monotone_centralPhantom (S₁ S₂ : Set A.hdgSub)
     (hSub : S₁ ⊆ S₂)
     (hS₁_star : ∀ s ∈ S₁, A.hdgStar s ∈ S₁)
@@ -326,12 +326,12 @@ end AbstractCommutant
 
 end ConiveauStarAlgebra
 
--- === BÖLÜM 2: Geometrik Simetri-Komütant Cebiri 𝒜_S(X, e) & Katlılıksız Çöküş ===
+-- === SECTION 2: Geometric Symmetry-Commutant Algebra 𝒜_S(X, e) & Multiplicity-Free Collapse ===
 
 section GeometricSymmetryCommutant
 
-/-- **GEOMETRİK SİMETRİ-KOMÜTANT CEBİRİ (`geometricSymmetryConiveauStarAlgebra`)**:
-`geometricConiveauStarAlgebra e` içinde `⋆`-kapalı `S` simetri kümesinin komütantı. -/
+/-- **GEOMETRIC SYMMETRY-COMMUTANT ALGEBRA (`geometricSymmetryConiveauStarAlgebra`)**:
+The commutant of the `⋆`-closed symmetry set `S` inside `geometricConiveauStarAlgebra e`. -/
 def geometricSymmetryConiveauStarAlgebra {X : Scheme.{u}} {m : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -341,11 +341,11 @@ def geometricSymmetryConiveauStarAlgebra {X : Scheme.{u}} {m : ℕ}
     ConiveauStarAlgebra.{u} :=
   (geometricConiveauStarAlgebra (m := m) e).commutantConiveauStarAlgebra S hS_star
 
-/-- **GEOMETRİK SİMETRİ-KOMÜTANT HAYALET KORUNUMU & 4-KATLI CLAY HODGE KÖPRÜSÜ
+/-- **GEOMETRIC SYMMETRY-COMMUTANT PHANTOM CONSERVATION & 4-FOLD CLAY HODGE BRIDGE
 (`geometricSymmetry_phantomIdempotent_eq`)**:
-`coniveauOnePrimitiveHodge e`'yi koruyan herhangi bir `⋆`-kapalı `S` simetri kümesi için:
+For any `⋆`-closed symmetry set `S` preserving `coniveauOnePrimitiveHodge e`:
 1. `B.phantomIdempotent.val = A.phantomIdempotent.val`, `B.phantomSector = ⊥ ↔ A.phantomSector = ⊥`;
-2. `m = 2` (4-katlılar, `[IrreducibleSpace X]`) için `B.centralPhantomIdempotent = 0 ∧
+2. For `m = 2` (4-folds, `[IrreducibleSpace X]`), `B.centralPhantomIdempotent = 0 ∧
    B.bridgeablePhantomIdempotent = 0 → SatisfiesClayHodgeConjecture 4 toSpecX`! -/
 theorem geometricSymmetry_phantomIdempotent_eq {X : Scheme.{u}} {m : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
@@ -367,9 +367,9 @@ theorem geometricSymmetry_phantomIdempotent_eq {X : Scheme.{u}} {m : ℕ}
   have h := A.commutant_phantomIdempotent_eq S hS_star hpres
   exact ⟨h.2.1, h.2.2.1, h.2.2.2⟩
 
-/-- **4-KATLIDA SİMETRİ-KOMÜTANT İKİ-PARÇALI CLAY HODGE KAPATMASI
+/-- **TWO-PIECE SYMMETRY-COMMUTANT CLAY HODGE CLOSURE ON 4-FOLDS
 (`fourfold_clayHodge_of_symmetryCommutant_zero`)**:
-İndirgenemez 4-katlıda `z_Ph(𝒜_S) = 0 ∧ e_br(𝒜_S) = 0 → SatisfiesClayHodgeConjecture 4`! -/
+On an irreducible 4-fold, `z_Ph(𝒜_S) = 0 ∧ e_br(𝒜_S) = 0 → SatisfiesClayHodgeConjecture 4`! -/
 theorem fourfold_clayHodge_of_symmetryCommutant_zero {X : Scheme.{u}}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -393,15 +393,15 @@ theorem fourfold_clayHodge_of_symmetryCommutant_zero {X : Scheme.{u}}
   have hAe0 : A.phantomIdempotent = 0 := A.phantomSector_eq_bot_iff.1.mp hAbot
   exact fourfold_clayHodge_of_geometric_phantomIdempotent_zero e hAe0
 
-/-- **KATLILIKSIZ (DEĞİŞMELİ KOMÜTANTLI) TEMSİLDE "YA HEP YA HİÇ" MERKEZÎ YASA
+/-- **"ALL OR NOTHING" CENTRAL LAW IN MULTIPLICITY-FREE (COMMUTATIVE-COMMUTANT) REPRESENTATIONS
 (`geometricSymmetry_multiplicityFree_allPhantomCentral`)**:
-Fermat diagonal grubu veya Weil CM cismi `K` gibi simetri komütantı `B := 𝒜_S(X, e)` değişmeli
-olan her durumda:
-1. Köprülenebilir hayalet **ÖZDEŞ SIFIRDIR** (`B.bridgeablePhantomIdempotent = 0`,
+In every case where the symmetry commutant `B := 𝒜_S(X, e)` is commutative, such as the Fermat
+diagonal group or a Weil CM field `K`:
+1. The bridgeable phantom is **IDENTICALLY ZERO** (`B.bridgeablePhantomIdempotent = 0`,
    `B.phantomIdempotent = B.centralPhantomIdempotent`);
-2. Her minimal merkezî `⋆`-idempotent `z` (her indirgenemez `S`-yörüngesi!) için ya
-   **tamamen coniveau** (`z * e_Ph = 0, z ∈ B.rightIdeal`) ya da **tamamen merkezî hayalet**
-   (`z * e_Ph = z, ∀ r ∈ B.rightIdeal, z * r = 0`) geçerlidir — kısmi karma durum İMKÂNSIZDIR! -/
+2. For every minimal central `⋆`-idempotent `z` (every irreducible `S`-orbit!), either
+   **purely coniveau** (`z * e_Ph = 0, z ∈ B.rightIdeal`) or **purely central phantom**
+   (`z * e_Ph = z, ∀ r ∈ B.rightIdeal, z * r = 0`) holds — a partially mixed state is IMPOSSIBLE! -/
 theorem geometricSymmetry_multiplicityFree_allPhantomCentral {X : Scheme.{u}} {m : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -429,16 +429,16 @@ theorem geometricSymmetry_multiplicityFree_allPhantomCentral {X : Scheme.{u}} {m
 
 end GeometricSymmetryCommutant
 
--- === BÖLÜM 3: Somut M_4(ℚ) 3-Aşamalı Simetri İnceltme Tanığı ((0, 2) → (1, 1) → (2, 0)) ===
+-- === SECTION 3: Concrete M_4(ℚ) 3-Stage Symmetry Refinement Witness ((0, 2) → (1, 1) → (2, 0)) ===
 
 section Matrix4SymmetryRefinement
 
-/-- `M_4(ℚ)` üzerinde standart matris birimleri `E_{ij}`. -/
+/-- Standard matrix units `E_{ij}` on `M_4(ℚ)`. -/
 def stdMat4E (i j : Fin 4) : Matrix (Fin 4) (Fin 4) ℚ :=
   Matrix.of fun r c ↦ if r = i ∧ c = j then (1 : ℚ) else 0
 
-/-- `M_4(ℚ)` üzerinde `R = {M | 2. ve 3. satırlar sıfır}` (`e_con = E₀₀ + E₁₁`,
-`e_Ph = E₂₂ + E₃₃`, `tr(e_Ph) = 2`) modeli. -/
+/-- Model on `M_4(ℚ)` with `R = {M | rows 2 and 3 are zero}` (`e_con = E₀₀ + E₁₁`,
+`e_Ph = E₂₂ + E₃₃`, `tr(e_Ph) = 2`). -/
 def matrix4Model : ConiveauStarAlgebra.{0} where
   carrier := Matrix (Fin 4) (Fin 4) ℚ
   finiteDim := Module.Finite.of_injective
@@ -492,19 +492,19 @@ def matrix4Model : ConiveauStarAlgebra.{0} where
       rw [Matrix.mul_apply]
       exact Finset.sum_eq_zero fun k _ ↦ by rw [(hM k).2, zero_mul]
 
-/-- `matrix4Model.hdgSub` içindeki matris birimleri `E_{ij}`. -/
+/-- Matrix units `E_{ij}` inside `matrix4Model.hdgSub`. -/
 def mat4E (i j : Fin 4) : matrix4Model.hdgSub := ⟨stdMat4E i j, trivial⟩
 
 /-- Blok simetri operatörü `D_blk := E₀₀ + E₁₁ + E₂₂ = diag(1, 1, 1, 0)`. -/
 def mat4BlockSym : matrix4Model.hdgSub := mat4E 0 0 + mat4E 1 1 + mat4E 2 2
 
-/-- Aşama 0 simetri kümesi: `S₀ = ∅` (komütant `= M_4(ℚ)`). -/
+/-- Stage 0 symmetry set: `S₀ = ∅` (commutant `= M_4(ℚ)`). -/
 def mat4Sym0 : Set matrix4Model.hdgSub := ∅
 
-/-- Aşama 1 simetri kümesi: `S₁ = {D_blk}` (komütant `= M_3(ℚ) × ℚ`). -/
+/-- Stage 1 symmetry set: `S₁ = {D_blk}` (commutant `= M_3(ℚ) × ℚ`). -/
 def mat4Sym1 : Set matrix4Model.hdgSub := {mat4BlockSym}
 
-/-- Aşama 2 simetri kümesi: `S₂ = {D_blk, E₀₀, E₁₁, E₂₂}` (komütant `= ℚ⁴`). -/
+/-- Stage 2 symmetry set: `S₂ = {D_blk, E₀₀, E₁₁, E₂₂}` (commutant `= ℚ⁴`). -/
 def mat4Sym2 : Set matrix4Model.hdgSub := {mat4BlockSym, mat4E 0 0, mat4E 1 1, mat4E 2 2}
 
 private lemma mat4E_star (i j : Fin 4) : matrix4Model.hdgStar (mat4E i j) = mat4E j i := by
@@ -579,11 +579,11 @@ private lemma mat4Sym2_pres :
   · exact mat4E_diag_pres_right 1
   · exact mat4E_diag_pres_right 2
 
-/-- **SOMUT `M_4(ℚ)` 3-AŞAMALI SİMETRİ İNCELTME TANIĞI (`matrix4SymmetryRefinementWitness`)**:
-Aynı `e_Ph = E₂₂ + E₃₃` (`tr(e_Ph) = 2`) üzerinde `S₀ ⊆ S₁ ⊆ S₂` simetri zinciriyle:
-- **Aşama 0 (`M_4(ℚ)`)**: `tr(z_Ph) = 0`, `tr(e_br) = 2`;
-- **Aşama 1 (`M_3(ℚ) × ℚ`)**: `tr(z_Ph) = 1`, `tr(e_br) = 1`;
-- **Aşama 2 (`ℚ⁴`)**: `tr(z_Ph) = 2`, `tr(e_br) = 0`! -/
+/-- **CONCRETE `M_4(ℚ)` 3-STAGE SYMMETRY REFINEMENT WITNESS (`matrix4SymmetryRefinementWitness`)**:
+On the same `e_Ph = E₂₂ + E₃₃` (`tr(e_Ph) = 2`) with the symmetry chain `S₀ ⊆ S₁ ⊆ S₂`:
+- **Stage 0 (`M_4(ℚ)`)**: `tr(z_Ph) = 0`, `tr(e_br) = 2`;
+- **Stage 1 (`M_3(ℚ) × ℚ`)**: `tr(z_Ph) = 1`, `tr(e_br) = 1`;
+- **Stage 2 (`ℚ⁴`)**: `tr(z_Ph) = 2`, `tr(e_br) = 0`! -/
 theorem matrix4SymmetryRefinementWitness :
     let B₀ := matrix4Model.commutantConiveauStarAlgebra mat4Sym0 mat4Sym0_star
     let B₁ := matrix4Model.commutantConiveauStarAlgebra mat4Sym1 mat4Sym1_star

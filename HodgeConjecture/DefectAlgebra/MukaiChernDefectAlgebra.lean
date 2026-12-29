@@ -10,44 +10,48 @@ public import HodgeConjecture.Cohomology.CanonicalHardLefschetz
 public import HodgeConjecture.Cohomology.ProductFubiniTrace
 
 /-!
-# Faz 48B: Çok-Dereceli `MukaiChernDefectAlgebra` — Adams–Vandermonde Kaldırma, Mukai Negatif
-# Euler İşaret Yasası (`χ < 0`), Karşıt-Örnek Kalkanları & Resmi Clay Gerçeklemesi
+# Phase 48B: Multi-Graded `MukaiChernDefectAlgebra` — Adams–Vandermonde Extraction, Mukai Negative
+# Euler Sign Law (`χ < 0`), Counterexample Shields & Formal Clay Realization
 
-Bu modül, tek-dereceli `ConiveauStarAlgebra`'nın kör kaldığı `purePhantomScalarModel` engelini
-projektiflik (`ampleL`), çok-dereceli cup çarpımı (`H^{2•}`), Adams operatörü (`ψ^k`) ve
-`ℤ`-değerli Mukai/HRR eşleşmesiyle kıran asgari çok-dereceli yapı **`MukaiChernDefectAlgebra`**'yı
-kurar (`1` minimal `structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`):
+This module constructs the minimal multi-graded structure **`MukaiChernDefectAlgebra`**, which
+breaks the `purePhantomScalarModel` obstruction to which the single-graded `ConiveauStarAlgebra`
+was blind via projectivity (`ampleL`), the multi-graded cup product (`H^{2•}`), the Adams operator
+(`ψ^k`), and the `ℤ`-valued Mukai/HRR pairing (`1` minimal `structure`, `0 sorry`, `0 admit`,
+`0` custom `axiom`, `0 opaque`):
 
-1. **Bölüm 1 — `MukaiChernDefectAlgebra` Yapısı, Adams Operatörü & Mukai Eşleşmesi**:
-   - `dim : ℕ`, sonlu boyutlu `ℚ`-vektör uzayı `carrier` üzerinde değişmeli, birleşmeli, birimli
-     çift-doğrusal cup çarpımı `cup`, karşılıklı dik derece projektörleri `gradeProj`, üst derece
-     izi `topTrace`, projektiflik hiperdüzlem sınıfı `ampleL` (`isProjective : Prop`), `hdgSub`,
-     `ψ^2`-kapalı `algChernSub` ve `ℤ`-değerli Mukai eşleşmesine sahip tamsayı K-kafesi `kLattice`.
-   - Mukai involüsyonu `v^∨ := ∑_p (-1)^p gradeProj p v` ve Mukai eşleşmesi
+1. **Section 1 — `MukaiChernDefectAlgebra` Structure, Adams Operator & Mukai Pairing**:
+   - `dim : ℕ`, a commutative, associative, unital bilinear cup product `cup` on a
+     finite-dimensional `ℚ`-vector space `carrier`, mutually orthogonal degree projectors `gradeProj`,
+     top-degree trace `topTrace`, projectivity hyperplane class `ampleL` (`isProjective : Prop`),
+     `hdgSub`, `ψ^2`-closed `algChernSub`, and an integral K-lattice `kLattice` with a `ℤ`-valued
+     Mukai pairing.
+   - The Mukai involution `v^∨ := ∑_p (-1)^p gradeProj p v` and Mukai pairing
      `⟨v, w⟩_Mukai := topTrace(cup v^∨ w)`.
-2. **Bölüm 2 — Çözümden Tersine Ana Teoremler**:
-   - **`adams_vandermonde_degree_extraction`**: Faz 26C'nin `adamsLagrangePoly` polinomlarıyla
-     `algChernSub` otomatik derecelidir (`v ∈ algChernSub ↔ ∀ p, gradeProj p v ∈ algChernSub`) ve
-     bir saf `p`-dereceli sınıfın cebirselliği, `p`-bileşeni o sınıf olan **herhangi bir toplam
-     Chern vektörünün** `v ∈ algChernSub` varlığına birebir denktir!
-   - **`lefschetz_tower_le_algChernSub`**: Projektif + `L`-kapalı her `MukaiChernDefectAlgebra`'da
-     tüm Lefschetz kulesi `L^r` (`r : ℕ`) otomatik olarak `algChernSub` içindedir!
+2. **Section 2 — Main Theorems from Solution to Converse**:
+   - **`adams_vandermonde_degree_extraction`**: Via the `adamsLagrangePoly` polynomials of Phase 26C,
+     `algChernSub` is automatically graded (`v ∈ algChernSub ↔ ∀ p, gradeProj p v ∈ algChernSub`), and
+     the algebraicity of a pure degree-`p` class is strictly equivalent to the existence of **any
+     total Chern vector** `v ∈ algChernSub` whose `p`-component is that class!
+   - **`lefschetz_tower_le_algChernSub`**: In every projective + `L`-closed `MukaiChernDefectAlgebra`,
+     the entire Lefschetz tower `L^r` (`r : ℕ`) automatically lies in `algChernSub`!
    - **`mukai_evenDim_neg_euler_forces_cross_degree_coupling`**,
-     **`mukai_fourfold_neg_euler_forces_top_bottom_coupling`** ve
+     **`mukai_fourfold_neg_euler_forces_top_bottom_coupling`**, and
      **`mukai_sixfold_neg_euler_forces_ch2_ch4_or_top_coupling`**:
-     Çift boyutlu `2m`-katlılarda ilkel orta Hodge–Riemann işareti `0 ≤ (-1)^m topTrace(v_m²)`
-     altında `χ(v, v) = ⟨v, v⟩_Mukai < 0` elde etmek için **çapraz-derece eşleşmesi**
-     (`p < m` için `v_p ≠ 0 ∧ v_{2m - p} ≠ 0`) zorunludur! Özelde 6-katlıda `v₁ = 0` iken saf
-     `ch₃` asla `χ < 0` veremez (`Hodge Hunter` Weil motorunun `ch₂ ≠ 0, χ < 0` yasası!).
-3. **Bölüm 3 — Karşıt-Örnek Kalkanları (`Voisin` Non-Projektif Kähler & `ℤ`-Payda Bariyeri)**:
-   - `voisin_nonProjective_mukai_phantom_witness`: `isProjective = False`, `ampleL = 0` ve tam-rank
-     `ℤ`-kafesli 4-katlı modelde `algChernSub < hdgSub` + `χ(v, v) = -3 < 0` somut tanığı.
-   - `mukai_adams_extraction_requires_rational_coeffs`: Faz 26C `adamsLagrangePoly_not_integral`
-     üzerinden `d ≥ 2` için `ℚ` katsayılarının zorunluluğu.
-4. **Bölüm 4 — Resmi Clay Geometrik Gerçeklemesi (`geometricMukaiChernDefectAlgebra`)**:
-   - Her düzgün projektif `X^d / Spec ℂ` için `TotalEvenRationalCohomology d toSpecC` üzerinde
-     koşulsuz değişmeli-birleşmeli cup çarpımı ve **`geometricMukaiChernDefectAlgebra`** inşa
-     edilir; **`geometricMukai_defect_zero_iff_clayHodge`**:
+     On even-dimensional `2m`-folds under the primitive middle Hodge–Riemann sign
+     `0 ≤ (-1)^m topTrace(v_m²)`, obtaining `χ(v, v) = ⟨v, v⟩_Mukai < 0` forces **cross-degree
+     coupling** (`v_p ≠ 0 ∧ v_{2m - p} ≠ 0` for some `p < m`)! In particular, on a 6-fold with
+     `v₁ = 0`, pure `ch₃` can never yield `χ < 0` (the `ch₂ ≠ 0, χ < 0` law of the `Hodge Hunter`
+     Weil engine!).
+3. **Section 3 — Counterexample Shields (`Voisin` Non-Projective Kähler & `ℤ`-Denominator Barrier)**:
+   - `voisin_nonProjective_mukai_phantom_witness`: A concrete witness of `algChernSub < hdgSub` +
+     `χ(v, v) = -3 < 0` in a 4-fold model with `isProjective = False`, `ampleL = 0`, and a full-rank
+     `ℤ`-lattice.
+   - `mukai_adams_extraction_requires_rational_coeffs`: Necessity of `ℚ` coefficients for `d ≥ 2`
+     via `adamsLagrangePoly_not_integral` from Phase 26C.
+4. **Section 4 — Formal Clay Geometric Realization (`geometricMukaiChernDefectAlgebra`)**:
+   - For every smooth projective `X^d / Spec ℂ`, an unconditional commutative-associative cup
+     product and **`geometricMukaiChernDefectAlgebra`** are constructed on
+     `TotalEvenRationalCohomology d toSpecC`; **`geometricMukai_defect_zero_iff_clayHodge`**:
      `algChernSub = hdgSub ↔ SatisfiesClayHodgeConjecture d toSpecX`!
 -/
 
@@ -63,12 +67,12 @@ open scoped BigOperators Polynomial
 
 universe u
 
--- === BÖLÜM 1: MukaiChernDefectAlgebra Yapısı, Adams Operatörü & Mukai Eşleşmesi ===
+-- === SECTION 1: MukaiChernDefectAlgebra Structure, Adams Operator & Mukai Pairing ===
 
-/-- **Çok-Dereceli Mukai–Chern Kusur Cebiri (`MukaiChernDefectAlgebra`)**:
-Dereceli değişmeli-birleşmeli-birimli `ℚ`-kohomoloji halkası `(carrier, cup, unit)`, projektiflik
-hiperdüzlem sınıfı `ampleL`, üst derece izi `topTrace`, Adams-kapalı cebirsel Chern altmodülü
-`algChernSub ≤ hdgSub` ve `ℤ`-değerli Mukai/HRR eşleşmesine sahip tamsayı K-kafesi `kLattice`. -/
+/-- **Multi-Graded Mukai–Chern Defect Algebra (`MukaiChernDefectAlgebra`)**:
+Graded commutative-associative-unital `ℚ`-cohomology ring `(carrier, cup, unit)`, projectivity
+hyperplane class `ampleL`, top-degree trace `topTrace`, Adams-closed algebraic Chern submodule
+`algChernSub ≤ hdgSub`, and integral K-lattice `kLattice` equipped with a `ℤ`-valued Mukai/HRR pairing. -/
 structure MukaiChernDefectAlgebra where
   dim : ℕ
   carrier : Type u
@@ -119,12 +123,12 @@ namespace MukaiChernDefectAlgebra
 
 variable (M : MukaiChernDefectAlgebra.{u})
 
-/-- Tekrarlı Lefschetz çarpımı: `lefschetzPow 0 = unit`, `lefschetzPow (r + 1) = ampleL ⌣ L^r`. -/
+/-- Iterated Lefschetz multiplication: `lefschetzPow 0 = unit`, `lefschetzPow (r + 1) = ampleL ⌣ L^r`. -/
 def lefschetzPow (M : MukaiChernDefectAlgebra.{u}) : ℕ → M.carrier
   | 0 => M.unit
   | r + 1 => M.cup M.ampleL (lefschetzPow M r)
 
-/-- Derece-`p` kohomolojik Adams operatörü `ψ^k(x) := ∑_p k^p • gradeProj p x`. -/
+/-- Degree-`p` cohomological Adams operator `ψ^k(x) := ∑_p k^p • gradeProj p x`. -/
 def adamsOp (k : ℕ) : Module.End ℚ M.carrier where
   toFun x := ∑ p : Fin (M.dim + 1), ((k : ℚ) ^ p.val) • M.gradeProj p x
   map_add' x y := by
@@ -135,7 +139,7 @@ def adamsOp (k : ℕ) : Module.End ℚ M.carrier where
     refine Finset.sum_congr rfl fun p _ ↦ ?_
     rw [map_smul, smul_comm]
 
-/-- Mukai işaretleme involüsyonu `v^∨ := ∑_p (-1)^p • gradeProj p v`. -/
+/-- Mukai sign involution `v^∨ := ∑_p (-1)^p • gradeProj p v`. -/
 def mukaiDual : Module.End ℚ M.carrier where
   toFun x := ∑ p : Fin (M.dim + 1), ((-1 : ℚ) ^ p.val) • M.gradeProj p x
   map_add' x y := by
@@ -146,11 +150,11 @@ def mukaiDual : Module.End ℚ M.carrier where
     refine Finset.sum_congr rfl fun p _ ↦ ?_
     rw [map_smul, smul_comm]
 
-/-- Mukai / HRR çift-doğrusal eşleşmesi `⟨v, w⟩_Mukai := topTrace(cup v^∨ w)`. -/
+/-- Mukai / HRR bilinear pairing `⟨v, w⟩_Mukai := topTrace(cup v^∨ w)`. -/
 def mukaiPairing (v w : M.carrier) : ℚ :=
   M.topTrace (M.cup (M.mukaiDual v) w)
 
-/-- Derece-`p` saf Hodge altuzayı: `{x ∈ hdgSub | gradeProj p x = x}`. -/
+/-- Pure degree-`p` Hodge subspace: `{x ∈ hdgSub | gradeProj p x = x}`. -/
 def hdgDegree (p : Fin (M.dim + 1)) : Submodule ℚ M.carrier where
   carrier := {x | x ∈ M.hdgSub ∧ M.gradeProj p x = x}
   add_mem' {_ _} hx hy :=
@@ -159,7 +163,7 @@ def hdgDegree (p : Fin (M.dim + 1)) : Submodule ℚ M.carrier where
   smul_mem' q {_} hx :=
     ⟨Submodule.smul_mem M.hdgSub q hx.1, by rw [map_smul, hx.2]⟩
 
-/-- Derece-`p` saf cebirsel Chern altuzayı: `{x ∈ algChernSub | gradeProj p x = x}`. -/
+/-- Pure degree-`p` algebraic Chern subspace: `{x ∈ algChernSub | gradeProj p x = x}`. -/
 def algDegree (p : Fin (M.dim + 1)) : Submodule ℚ M.carrier where
   carrier := {x | x ∈ M.algChernSub ∧ M.gradeProj p x = x}
   add_mem' {_ _} hx hy :=
@@ -184,9 +188,9 @@ lemma aeval_adamsOp_apply (k : ℕ) (P : ℚ[X]) (x : M.carrier) :
   refine Finset.sum_congr rfl fun p _ ↦ ?_
   exact aeval_end_apply_of_eigenvector (M.adamsOp k) P (M.adamsOp_apply_gradeProj k p x)
 
--- === BÖLÜM 2: Çözümden Tersine Ana Teoremler (Adams Kaldırma, Lefschetz & χ < 0) ===
+-- === SECTION 2: Main Theorems from Solution to Converse (Adams Extraction, Lefschetz & χ < 0) ===
 
-/-- `adamsEigenvalueProjector M.dim k p (M.adamsOp k)` tam olarak `M.gradeProj p`'ye eşittir! -/
+/-- `adamsEigenvalueProjector M.dim k p (M.adamsOp k)` is identically equal to `M.gradeProj p`! -/
 theorem adamsEigenvalueProjector_eq_gradeProj {k : ℕ} (hk : 2 ≤ k) (p : Fin (M.dim + 1)) :
     adamsEigenvalueProjector M.dim k p (M.adamsOp k) = M.gradeProj p := by
   ext x
@@ -219,13 +223,13 @@ private lemma aeval_adamsTwo_mem_alg (P : ℚ[X]) {x : M.carrier} (hx : x ∈ M.
       LinearMap.smul_apply]
     exact Submodule.smul_mem M.algChernSub a (hpow n)
 
-/-- **ADAMS–VANDERMONDE DERECE ÇIKARMA & ÇOK-DERECELİ KALDIRMA DENKLİĞİ
+/-- **ADAMS–VANDERMONDE DEGREE EXTRACTION & MULTI-GRADED LIFTING EQUIVALENCE
 (`adams_vandermonde_degree_extraction`)**:
-Her `MukaiChernDefectAlgebra M` için:
-1. `algChernSub` otomatik olarak derecelidir (`x ∈ algChernSub ↔ ∀ p, gradeProj p x ∈ algChernSub`),
-2. **Çözümden Tersine Toplam Chern Kaldırma Denkliği**: Derece-`p` saf bir Hodge sınıfı
-   `γ ∈ hdgDegree p` cebirseldir (`γ ∈ algDegree p`) **ANCAK VE ANCAK** `p`-bileşeni `γ` olan
-   *herhangi* bir çok-dereceli toplam Chern vektörü `v ∈ algChernSub` (`gradeProj p v = γ`) varsa!
+For every `MukaiChernDefectAlgebra M`:
+1. `algChernSub` is automatically graded (`x ∈ algChernSub ↔ ∀ p, gradeProj p x ∈ algChernSub`),
+2. **Total Chern Lifting Equivalence from Solution to Converse**: A pure degree-`p` Hodge class
+   `γ ∈ hdgDegree p` is algebraic (`γ ∈ algDegree p`) **IF AND ONLY IF** there exists *any*
+   multi-graded total Chern vector `v ∈ algChernSub` whose `p`-component is `γ` (`gradeProj p v = γ`)!
 3. `algChernSub = hdgSub ↔ ∀ p, algDegree p = hdgDegree p`! -/
 theorem adams_vandermonde_degree_extraction :
     (∀ x : M.carrier, x ∈ M.algChernSub ↔
@@ -266,10 +270,10 @@ theorem adams_vandermonde_degree_extraction :
       exact hgp.1
   exact ⟨hgrade, hlift, heq⟩
 
-/-- **PROJEKTİFLİK & LEFSCHETZ KULESİ (`purePhantomScalarModel` Kırılımı)
+/-- **PROJECTIVITY & LEFSCHETZ TOWER (`purePhantomScalarModel` Breakthrough)
 (`lefschetz_tower_le_algChernSub`)**:
-1. `isProjective` altında `unit ∈ algDegree 0` ve `1 ≤ dim` ise `ampleL ∈ algDegree 1`,
-2. `algChernSub` `cup ampleL` altında kapalı ise her `r : ℕ` için
+1. Under `isProjective`, `unit ∈ algDegree 0`, and if `1 ≤ dim` then `ampleL ∈ algDegree 1`,
+2. If `algChernSub` is closed under `cup ampleL`, then for every `r : ℕ`,
    `lefschetzPow r ∈ algChernSub`! -/
 theorem lefschetz_tower_le_algChernSub (hProj : M.isProjective) :
     M.unit ∈ M.algDegree ⟨0, Nat.zero_lt_succ M.dim⟩ ∧
@@ -282,7 +286,7 @@ theorem lefschetz_tower_le_algChernSub (hProj : M.isProjective) :
   | zero => exact M.alg_unit
   | succ r ih => exact hLmul _ ih
 
-/-- Çift dereceli üst-iz açılımı:
+/-- Even-degree top-trace expansion:
 `⟨v, w⟩_Mukai = ∑_p (-1)^p * topTrace(cup (gradeProj p v) (gradeProj (dim - p) w))`. -/
 theorem mukaiPairing_eq_sum (v w : M.carrier) :
     M.mukaiPairing v w =
@@ -307,12 +311,12 @@ theorem mukaiPairing_eq_sum (v w : M.carrier) :
     simp [hne]
   · intro hmem; exact absurd (Finset.mem_univ q0) hmem
 
-/-- **GENEL ÇİFT-BOYUTLU MUKAİ NEGATİF EULER İŞARET YASASI
+/-- **GENERAL EVEN-DIMENSIONAL MUKAI NEGATIVE EULER SIGN LAW
 (`mukai_evenDim_neg_euler_forces_cross_degree_coupling`)**:
-Her çift boyut `dim = 2 * m` için, ilkel orta-derece Hodge–Riemann pozitifliği
-`0 ≤ (-1)^m * topTrace(cup v_m v_m)` sağlanırken:
-**`⟨v, v⟩_Mukai < 0` ZORUNLU OLARAK `p < m` olan bir çapraz-derece çiftinde
-`gradeProj p v ≠ 0 ∧ gradeProj (2m - p) v ≠ 0` gerektirir**! -/
+For any even dimension `dim = 2 * m`, provided primitive middle-degree Hodge–Riemann positivity
+`0 ≤ (-1)^m * topTrace(cup v_m v_m)` holds:
+**`⟨v, v⟩_Mukai < 0` NECESSARILY requires `gradeProj p v ≠ 0 ∧ gradeProj (2m - p) v ≠ 0`
+for some cross-degree pair with `p < m`**! -/
 theorem mukai_evenDim_neg_euler_forces_cross_degree_coupling {m : ℕ} (hdim : M.dim = 2 * m)
     (v : M.carrier)
     (hMid : 0 ≤ ((-1 : ℚ) ^ m) *
@@ -351,10 +355,10 @@ theorem mukai_evenDim_neg_euler_forces_cross_degree_coupling {m : ℕ} (hdim : M
     rw [hzero_off p hp_val, mul_zero]
   · intro hmem; exact absurd (Finset.mem_univ pm) hmem
 
-/-- **4-KATLI (`d = 4`) MUKAİ `χ < 0` ÜST–ALT EŞLEŞME YASASI
+/-- **4-FOLD (`d = 4`) MUKAI `χ < 0` TOP–BOTTOM COUPLING LAW
 (`mukai_fourfold_neg_euler_forces_top_bottom_coupling`)**:
-`dim = 4`, `v₁ = 0` ve ilkel orta işaret `0 ≤ topTrace(cup v₂ v₂)` iken:
-`⟨v, v⟩_Mukai = 2 * topTrace(cup v₀ v₄) + topTrace(cup v₂ v₂)` olup
+When `dim = 4`, `v₁ = 0`, and the primitive middle sign `0 ≤ topTrace(cup v₂ v₂)` holds:
+`⟨v, v⟩_Mukai = 2 * topTrace(cup v₀ v₄) + topTrace(cup v₂ v₂)`, so
 **`⟨v, v⟩_Mukai < 0 → topTrace(cup v₀ v₄) < 0 ∧ v₀ ≠ 0 ∧ v₄ ≠ 0`**! -/
 theorem mukai_fourfold_neg_euler_forces_top_bottom_coupling (hdim : M.dim = 4) (v : M.carrier)
     (hv1 : M.gradeProj ⟨1, by omega⟩ v = 0)
@@ -397,12 +401,12 @@ theorem mukai_fourfold_neg_euler_forces_top_bottom_coupling (hdim : M.dim = 4) (
     intro h4z; rw [h4z, map_zero, map_zero] at htr; linarith
   exact ⟨htr, hv0, hv4⟩
 
-/-- **6-KATLI (`d = 6`) MUKAİ `χ < 0` VE `ch₂ ≠ 0` KAÇIŞ YASASI (`Hodge Hunter` Weil Yasası)
+/-- **6-FOLD (`d = 6`) MUKAI `χ < 0` AND `ch₂ ≠ 0` ESCAPE LAW (`Hodge Hunter` Weil Law)
 (`mukai_sixfold_neg_euler_forces_ch2_ch4_or_top_coupling`)**:
-`dim = 6`, `v₁ = 0` (`ch₁ = 0`), ilkel `(3,3)` işareti `0 ≤ -topTrace(cup v₃ v₃)` iken:
+When `dim = 6`, `v₁ = 0` (`ch₁ = 0`), and the primitive `(3,3)` sign `0 ≤ -topTrace(cup v₃ v₃)` holds:
 `⟨v, v⟩_Mukai = 2 * (topTrace(cup v₀ v₆) + topTrace(cup v₂ v₄)) - topTrace(cup v₃ v₃)`;
-dolayısıyla **`⟨v, v⟩_Mukai < 0 → topTrace(cup v₀ v₆) + topTrace(cup v₂ v₄) < 0`**,
-ve üst/alt terim sıfırsa (`v₀ = 0 ∨ v₆ = 0`) zorunlu olarak **`v₂ ≠ 0 ∧ v₄ ≠ 0`** (`ch₂ ≠ 0`)! -/
+hence **`⟨v, v⟩_Mukai < 0 → topTrace(cup v₀ v₆) + topTrace(cup v₂ v₄) < 0`**,
+and if the top/bottom term vanishes (`v₀ = 0 ∨ v₆ = 0`), then necessarily **`v₂ ≠ 0 ∧ v₄ ≠ 0`** (`ch₂ ≠ 0`)! -/
 theorem mukai_sixfold_neg_euler_forces_ch2_ch4_or_top_coupling (hdim : M.dim = 6) (v : M.carrier)
     (hv1 : M.gradeProj ⟨1, by omega⟩ v = 0)
     (hMid : 0 ≤ -M.topTrace (M.cup (M.gradeProj ⟨3, by omega⟩ v) (M.gradeProj ⟨3, by omega⟩ v)))
@@ -459,14 +463,14 @@ theorem mukai_sixfold_neg_euler_forces_ch2_ch4_or_top_coupling (hdim : M.dim = 6
 
 end MukaiChernDefectAlgebra
 
--- === BÖLÜM 3: Karşıt-Örnek Kalkanları (`Voisin` Non-Projektif Kähler & `ℤ`-Payda Bariyeri) ===
+-- === SECTION 3: Counterexample Shields (`Voisin` Non-Projective Kähler & `ℤ`-Denominator Barrier) ===
 
 section CounterexampleShields
 
-/-- 4-katlı kesilmiş dereceli kohomoloji taşıyıcısı (`Fin 5 → ℚ`). -/
+/-- 4-fold truncated graded cohomology carrier (`Fin 5 → ℚ`). -/
 abbrev TruncFourCoh : Type := Fin 5 → ℚ
 
-/-- `TruncFourCoh` üzerinde dereceli cup çarpımı (çift-doğrusal). -/
+/-- Graded cup product on `TruncFourCoh` (bilinear). -/
 def truncFourCup : TruncFourCoh →ₗ[ℚ] TruncFourCoh →ₗ[ℚ] TruncFourCoh where
   toFun x :=
     { toFun := fun y r ↦ ∑ p : Fin 5, ∑ q : Fin 5, if p.val + q.val = r.val then x p * y q else 0
@@ -479,12 +483,12 @@ def truncFourCup : TruncFourCoh →ₗ[ℚ] TruncFourCoh →ₗ[ℚ] TruncFourCo
   map_smul' c x := by
     ext y r; fin_cases r <;> simp [Fin.sum_univ_five] <;> ring
 
-/-- `TruncFourCoh` derece-0 birimi. -/
+/-- Degree-0 unit of `TruncFourCoh`. -/
 def truncFourUnit : TruncFourCoh := fun p ↦ if p = 0 then 1 else 0
 
-/-- Voisin (2002) projektif-olmayan Kähler 4-katlısı soyut `MukaiChernDefectAlgebra` modeli:
-`isProjective = False`, `ampleL = 0`, `hdgSub` = derece `{0, 2, 4}`, `algChernSub` = derece `{0}`,
-tam-rank `ℤ`-kafesi `kLattice`! -/
+/-- Abstract `MukaiChernDefectAlgebra` model of the Voisin (2002) non-projective Kähler 4-fold:
+`isProjective = False`, `ampleL = 0`, `hdgSub` = degrees `{0, 2, 4}`, `algChernSub` = degree `{0}`,
+with full-rank `ℤ`-lattice `kLattice`! -/
 def voisinNonProjectiveMukaiModel : MukaiChernDefectAlgebra.{0} where
   dim := 4
   carrier := TruncFourCoh
@@ -603,13 +607,13 @@ def voisinNonProjectiveMukaiModel : MukaiChernDefectAlgebra.{0} where
     norm_num
     ring
 
-/-- **VOİSİN NON-PROJEKTİF KÄHLER AYRIMI & NEGATİF EULER TANIĞI
+/-- **VOISIN NON-PROJECTIVE KÄHLER SEPARATION & NEGATIVE EULER WITNESS
 (`voisin_nonProjective_mukai_phantom_witness`)**:
-Projektiflik kaldırıldığında (`isProjective = False`, `ampleL = 0`):
-1. `algChernSub ≠ hdgSub` (`e₂` saf orta Hodge sınıfı `hdgSub` içindedir ama `algChernSub`
-   dışındadır!),
-2. `kLattice` içinde `v = (1, 0, 1, 0, -2)` vektörü **`χ(v, v) = 2(1)(-2) + 1² = -3 < 0`**
-   sağlar ve `mukai_fourfold_neg_euler_forces_top_bottom_coupling` şartını canlı doğrular! -/
+When projectivity is dropped (`isProjective = False`, `ampleL = 0`):
+1. `algChernSub ≠ hdgSub` (the pure middle Hodge class `e₂` lies in `hdgSub` but outside
+   `algChernSub`!),
+2. The vector `v = (1, 0, 1, 0, -2)` in `kLattice` satisfies **`χ(v, v) = 2(1)(-2) + 1² = -3 < 0`**
+   and directly verifies the hypothesis of `mukai_fourfold_neg_euler_forces_top_bottom_coupling`! -/
 theorem voisin_nonProjective_mukai_phantom_witness :
     let M := voisinNonProjectiveMukaiModel
     ¬ M.isProjective ∧
@@ -641,10 +645,10 @@ theorem voisin_nonProjective_mukai_phantom_witness :
     norm_num
   exact ⟨id, hne, ⟨γ, hγ_hdg, hγ_not_alg⟩, ⟨v, hv_lat, hv_chi, by linarith⟩⟩
 
-/-- **TAMSAYI (`ℤ`) PAYDA BARİYERİ (`mukai_adams_extraction_requires_rational_coeffs`)**:
-Faz 26C'nin `adamsLagrangePoly_not_integral` teoremiyle, `d ≥ 2`, `k ≥ 2` ve HER `p : Fin (d + 1)`
-için çok-dereceli Chern vektöründen `p`-derecesini çıkaran Adams–Lagrange projektör polinomu
-**ASLA tamsayı katsayılı değildir** (`ℚ`-katsayıları zorunludur!). -/
+/-- **INTEGRAL (`ℤ`) DENOMINATOR BARRIER (`mukai_adams_extraction_requires_rational_coeffs`)**:
+By the `adamsLagrangePoly_not_integral` theorem of Phase 26C, for `d ≥ 2`, `k ≥ 2`, and EVERY
+`p : Fin (d + 1)`, the Adams–Lagrange projector polynomial extracting degree `p` from a multi-graded
+Chern vector **NEVER has integer coefficients** (`ℚ`-coefficients are mandatory!). -/
 theorem mukai_adams_extraction_requires_rational_coeffs {d k : ℕ} (hd : 2 ≤ d) (hk : 2 ≤ k)
     (p : Fin (d + 1)) :
     ¬ ∃ Q : ℤ[X], Q.map (Int.castRingHom ℚ) = adamsLagrangePoly d k p :=
@@ -652,14 +656,14 @@ theorem mukai_adams_extraction_requires_rational_coeffs {d k : ℕ} (hd : 2 ≤ 
 
 end CounterexampleShields
 
--- === BÖLÜM 4: Resmi Clay Hedefi Üzerinde Koşulsuz `geometricMukaiChernDefectAlgebra` ===
+-- === SECTION 4: Unconditional `geometricMukaiChernDefectAlgebra` on the Formal Clay Target ===
 
 section GeometricMukaiRealization
 
 variable {X : Scheme.{u}} {d : ℕ} (toSpecC : X ⟶ SpecComplex.{u})
   [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
 
-/-- `TotalEvenRationalCohomology` bileşenleri arasında dereceli cup çarpımı. -/
+/-- Graded cup product between components of `TotalEvenRationalCohomology`. -/
 def evenCohGradeCup (p q r : Fin (d + 1)) (h : p.val + q.val = r.val)
     (x : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * p.val))
     (y : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * q.val)) :
@@ -685,7 +689,7 @@ private lemma evenCohGradeCup_comm (p q r : Fin (d + 1)) (h : p.val + q.val = r.
   rw [hcomp] at h1
   exact h1
 
-/-- `TotalEvenRationalCohomology d toSpecC` üzerinde çift-doğrusal dereceli cup çarpımı. -/
+/-- Bilinear graded cup product on `TotalEvenRationalCohomology d toSpecC`. -/
 def totalEvenCup :
     TotalEvenRationalCohomology d toSpecC →ₗ[ℚ]
       TotalEvenRationalCohomology d toSpecC →ₗ[ℚ]
@@ -743,7 +747,7 @@ def totalEvenCup :
     · dsimp only [evenCohGradeCup]; rw [map_smul, LinearMap.smul_apply, map_smul]
     · rw [smul_zero]
 
-/-- `TotalEvenRationalCohomology d toSpecC` derece-0 birimi `1_X`. -/
+/-- Degree-0 unit `1_X` of `TotalEvenRationalCohomology d toSpecC`. -/
 def totalEvenUnit : TotalEvenRationalCohomology d toSpecC :=
   totalCohomSingle d toSpecC ⟨0, Nat.zero_lt_succ d⟩
     (rationalSingularCupUnit (TopCat.of (ComplexPoints toSpecC)))
@@ -940,7 +944,7 @@ lemma totalEvenCup_assoc (x y z : TotalEvenRationalCohomology d toSpecC) :
   · exact evenCohGradeCup_assoc toSpecC p q s r (by omega) (by omega) h (x p) (y q) (z s)
   · rfl
 
-/-- `e.hyperplaneClass` vektörü derece-1 bileşeninde (`1 ≤ d` ise). -/
+/-- The `e.hyperplaneClass` vector in the degree-1 component (when `1 ≤ d`). -/
 def geomAmpleVec (e : ProjectiveEmbedding toSpecC) :
     TotalEvenRationalCohomology d toSpecC :=
   if h1 : 1 ≤ d then
@@ -969,7 +973,7 @@ lemma totalEvenUnit_mem_alg :
     exact rationalSingularCupUnit_mem_canonicalAlgebraicClasses (d := d) (toSpecC := toSpecC)
   · rw [Pi.single_eq_of_ne hp]; exact Submodule.zero_mem _
 
-/-- Derece-`p` projektörü `TotalEvenRationalCohomology` üzerinde (`x ↦ Pi.single p (x p)`). -/
+/-- Degree-`p` projector on `TotalEvenRationalCohomology` (`x ↦ Pi.single p (x p)`). -/
 def totalEvenGradeProj (p : Fin (d + 1)) :
     Module.End ℚ (TotalEvenRationalCohomology d toSpecC) :=
   (totalCohomSingle d toSpecC p).comp
@@ -980,17 +984,17 @@ omit [SmoothOfRelativeDimension d toSpecC] in
 lemma totalEvenGradeProj_apply (p : Fin (d + 1)) (x : TotalEvenRationalCohomology d toSpecC) :
     totalEvenGradeProj toSpecC p x = Pi.single p (x p) := rfl
 
-/-- Üst derece izi `TotalEvenRationalCohomology d toSpecC →ₗ[ℚ] ℚ`. -/
+/-- Top-degree trace `TotalEvenRationalCohomology d toSpecC →ₗ[ℚ] ℚ`. -/
 def totalEvenTopTrace : TotalEvenRationalCohomology d toSpecC →ₗ[ℚ] ℚ :=
   (smoothProjective_canonicalTraceTop (d := d) (toSpecC := toSpecC)).comp
     (LinearMap.proj (R := ℚ) (φ := fun q : Fin (d + 1) ↦
       RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * q.val))
       ⟨d, Nat.lt_succ_self d⟩)
 
-/-- **RESMİ CLAY HEDEFİ ÜZERİNDE KOŞULSUZ `geometricMukaiChernDefectAlgebra`**:
-Her düzgün kompleks projektif `d`-katlı `X / Spec ℂ` ve her projektif gömülme `e` üzerinde
-sıfır serbest alanla, Lefschetz `(1,1)` (`clay_lefschetz_one_one_unconditional`), rasyonel
-cup çarpımı ve kanonik üst izle kurulan tam `MukaiChernDefectAlgebra`! -/
+/-- **UNCONDITIONAL `geometricMukaiChernDefectAlgebra` ON THE FORMAL CLAY TARGET**:
+The full `MukaiChernDefectAlgebra` constructed on every smooth complex projective `d`-fold `X / Spec ℂ`
+and every projective embedding `e` with zero free fields, using Lefschetz `(1,1)`
+(`clay_lefschetz_one_one_unconditional`), the rational cup product, and the canonical top trace! -/
 def geometricMukaiChernDefectAlgebra (e : ProjectiveEmbedding toSpecC) :
     MukaiChernDefectAlgebra.{u} where
   dim := d
@@ -1094,12 +1098,12 @@ def geometricMukaiChernDefectAlgebra (e : ProjectiveEmbedding toSpecC) :
     refine ⟨0, ?_⟩
     simp only [Int.cast_zero, map_zero, smul_zero, Finset.sum_const_zero]
 
-/-- **RESMİ CLAY HODGE DENKLİĞİ (`geometricMukai_defect_zero_iff_clayHodge`)**:
-Her düzgün kompleks projektif `d`-katlı `X / Spec ℂ` ve her gömülme `e` için:
+/-- **FORMAL CLAY HODGE EQUIVALENCE (`geometricMukai_defect_zero_iff_clayHodge`)**:
+For every smooth complex projective `d`-fold `X / Spec ℂ` and every embedding `e`:
 1. `(geometricMukaiChernDefectAlgebra toSpecC e).algChernSub = hdgSub ↔
    SatisfiesClayHodgeConjecture d toSpecC`,
-2. Her `p ≤ d` için `algDegree p = hdgDegree p → SatisfiesClayHodgeConjectureAt d toSpecC p`,
-3. `d ≤ 3` için `geometricMukaiChernDefectAlgebra` kusuru koşulsuz olarak sıfırdır! -/
+2. If `algDegree p = hdgDegree p` for all `p ≤ d`, then `SatisfiesClayHodgeConjectureAt d toSpecC p`,
+3. For `d ≤ 3`, the defect of `geometricMukaiChernDefectAlgebra` vanishes unconditionally! -/
 theorem geometricMukai_defect_zero_iff_clayHodge (e : ProjectiveEmbedding toSpecC) :
     let M := geometricMukaiChernDefectAlgebra toSpecC e
     (M.algChernSub = M.hdgSub ↔ SatisfiesClayHodgeConjecture d toSpecC) ∧

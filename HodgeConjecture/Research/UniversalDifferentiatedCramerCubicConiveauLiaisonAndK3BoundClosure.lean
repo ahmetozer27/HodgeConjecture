@@ -8,36 +8,35 @@ module
 public import HodgeConjecture.Research.UniversalDeRhamQuadraticObstructionAndResidueTransferClosure
 
 /-!
-# Faz 98–99 (Rapor 24): Evrensel Türevlenmiş Cramer Teoremi (Kübik 4-Katlı Coniveau-1),
-# Kapalı-Form `CI(a,b,c) ⊂ X_d` Liaison Özdeşliği, Keskin 2-Çarpanlı K3 Sınırı,
-# Macaulay–Gorenstein Sıkıştırması & Genel `K3 × K3` `dim J² = 12 dim B + 9` Yasası
+# Phase 98–99 (Report 24): Universal Differentiated Cramer Theorem (Cubic 4-Fold Coniveau-1),
+# Closed-Form `CI(a,b,c) ⊂ X_d` Liaison Identity, Sharp 2-Factor K3 Threshold,
+# Macaulay–Gorenstein Compression & General `K3 × K3` `dim J² = 12 dim B + 9` Law
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`), Faz 98-CoreB (Kapı 26B) ve
-Faz 99-CoreA (Kapı 27A) sırasında keşfedilen **yalnızca pozitif evrensel Bölüm-2 yapısal
-teoremlerini** (sıfır iskele, sıfır No-Go/duvar) Lean 4 çekirdeğinde koşulsuz biçimselleştirir:
+This standalone research module unconditionally formalizes in the Lean 4 kernel **without defining any new `structure`**
+(`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`),
+**only the positive universal Part-2 structural theorems** discovered during Phase 98-CoreB (Gate 26B) and
+Phase 99-CoreA (Gate 27A) (zero scaffolding, zero No-Go/walls):
 
-1. **Bölüm 1 — Evrensel Türevlenmiş Cramer & Kübik 4-Katlı Coniveau-1 (`∀ CommRing R`):**
-   - `differentiated_cramer_three_step_witness_over_ring`: Her `(R, n)` için 1. mertebe türevlenmiş
-     Cramer çifti `(P₀, Q)` ve `(G, D)` verildiğinde `P₂ = A P₀`, `P₁ = D P₀ - G Q` doğrudan
-     `R[x]` üzerinde Rapor 20'nin 3-adımlı `(I')–(III')` sistemini `H = 0` (`Φ₂(G; P₁) = 0`) ile
-     özdeş sağlar.
-   - `cubic_fourfold_conic_bundle_cramer_base_over_ring`: `L = {x₀ = x₁ = x₂ = x₃ = 0}` içeren
-     her kübik 4-katlı `F₃` için konik demeti diskriminantı `Δ_L` ve Cramer vektör alanı `P₀`
-     doğrudan `R[x]`'te (sıfır bölme, her karakteristikte!) `P₀ · ∇F₃ = 6 Δ_L`,
-     `div(P₀) = 10 c₃₃`, `P₀ · ∇Δ_L = 10 c₃₃ Δ_L` ve `Φ₁(Δ_L; P₀) = 0` sağlar.
-   - `cubic_fourfold_conic_bundle_perturbed_three_step_witness`: Herhangi bir doğrusal pertürbasyon
-     `A ∈ I_L(3)` için yönlü türev `(D_A, Q_A)` ile `2(P₂ · ∇F₃) = Δ_L(12 A)`,
-     `P₁ · ∇F₃ = Φ₁(Δ_L; P₂)` ve `Φ₂(Δ_L; P₁) = 0` doğrudan `R[x]`'te sağlanır!
-2. **Bölüm 2 — Kapalı-Form `CI(a,b,c) ⊂ X_d` Öz-Kesişim & Liaison Özdeşliği (`∀ R, ℚ`):**
-   - `ci_surface_self_intersection_and_noether_over_ring` ve
+1. **Section 1 — Universal Differentiated Cramer & Cubic 4-Fold Coniveau-1 (`∀ CommRing R`):**
+   - `differentiated_cramer_three_step_witness_over_ring`: For every `(R, n)`, given a 1st-order differentiated
+     Cramer pair `(P₀, Q)` and `(G, D)`, setting `P₂ = A P₀`, `P₁ = D P₀ - G Q` directly satisfies
+     Report 20's 3-step `(I')–(III')` system on `R[x]` identically with `H = 0` (`Φ₂(G; P₁) = 0`).
+   - `cubic_fourfold_conic_bundle_cramer_base_over_ring`: For every cubic 4-fold `F₃` containing
+     `L = {x₀ = x₁ = x₂ = x₃ = 0}`, the conic bundle discriminant `Δ_L` and Cramer vector field `P₀`
+     satisfy directly in `R[x]` (zero division, in every characteristic!) `P₀ · ∇F₃ = 6 Δ_L`,
+     `div(P₀) = 10 c₃₃`, `P₀ · ∇Δ_L = 10 c₃₃ Δ_L`, and `Φ₁(Δ_L; P₀) = 0`.
+   - `cubic_fourfold_conic_bundle_perturbed_three_step_witness`: For any linear perturbation
+     `A ∈ I_L(3)` with directional derivative `(D_A, Q_A)`, `2(P₂ · ∇F₃) = Δ_L(12 A)`,
+     `P₁ · ∇F₃ = Φ₁(Δ_L; P₂)`, and `Φ₂(Δ_L; P₁) = 0` hold directly in `R[x]`!
+2. **Section 2 — Closed-Form `CI(a,b,c) ⊂ X_d` Self-Intersection & Liaison Identity (`∀ R, ℚ`):**
+   - `ci_surface_self_intersection_and_noether_over_ring` and
      `ci_surface_prim_self_intersection_liaison_invariance`: `γ_prim² = abc(d-a)(d-b)(d-c)/d`,
-     `a ↔ d - a` liaison değişmezliği ve `a = d ⇒ 0`.
-3. **Bölüm 3 — Keskin 2-Çarpanlı K3 Konivo-1 Sınırı (`∀ N ≥ 2`):**
-   - `k3_rr_sharp_threshold` & `k3_rank_two_coniveau_exact_two_mul_rr`: `m₀ ≥ 2 m_RR(N)` ve
-     tam eşitlik `m₀ = 2 m_RR(N)`.
-4. **Bölüm 4 — Macaulay–Gorenstein Yarı-Sokel Sıkıştırması, Genel `K3 × K3` `12 dim B + 9`
-   Yasası (tüm polarizasyon dereceleri `(2 d₁, 2 d₂)`!) & Doğru-Diskriminant Derecesi:**
+     `a ↔ d - a` liaison invariance, and `a = d ⇒ 0`.
+3. **Section 3 — Sharp 2-Factor K3 Coniveau-1 Threshold (`∀ N ≥ 2`):**
+   - `k3_rr_sharp_threshold` & `k3_rank_two_coniveau_exact_two_mul_rr`: `m₀ ≥ 2 m_RR(N)` and
+     exact equality `m₀ = 2 m_RR(N)`.
+4. **Section 4 — Macaulay–Gorenstein Half-Socle Compression, General `K3 × K3` `12 dim B + 9`
+   Law (all polarization degrees `(2 d₁, 2 d₂)`!) & Line-Projection Discriminant Degree:**
    - `macaulay_gorenstein_half_socle_compression`,
      `k3xk3_all_polarizations_j2_eq_twelve_dim_add_nine`,
      `line_projection_discriminant_and_genus_unique_cubic`.
@@ -50,21 +49,21 @@ open MvPolynomial
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Evrensel Türevlenmiş Cramer & Kübik 4-Katlı Coniveau-1 Teoremi ===
+-- === SECTION 1: Universal Differentiated Cramer & Cubic 4-Fold Coniveau-1 Theorem ===
 
 section DifferentiatedCramer
 
 variable {R : Type*} [CommRing R]
 
-/-- **TEOREM 1 (`differentiated_cramer_three_step_witness_over_ring`)**:
-Her değişmeli halka `R` ve her boyut `n` için:
+/-- **THEOREM 1 (`differentiated_cramer_three_step_witness_over_ring`)**:
+For every commutative ring `R` and every dimension `n`,
+for any `(F, G, A, D, c, P₀, Q)` satisfying:
 1. `P₀ · ∇F = c · G`,
 2. `Φ₁(G; P₀) = 0`,
 3. `Q · ∇F + P₀ · ∇A = c · D`,
-4. `D · div(P₀) + G · div(Q) - Q · ∇G - P₀ · ∇D = 0`
-koşullarını sağlayan her `(F, G, A, D, c, P₀, Q)` için `P₂ = A · P₀` ve `P₁ = D · P₀ - G · Q`
-doğrudan `MvPolynomial (Fin n) R` içinde Rapor 20'nin 3-adımlı `(I')–(III')` sistemini `H = 0`
-ile özdeş sağlar! -/
+4. `D · div(P₀) + G · div(Q) - Q · ∇G - P₀ · ∇D = 0`,
+`P₂ = A · P₀` and `P₁ = D · P₀ - G · Q` directly satisfy Report 20's 3-step `(I')–(III')` system
+in `MvPolynomial (Fin n) R` identically with `H = 0`! -/
 theorem differentiated_cramer_three_step_witness_over_ring {n : ℕ}
     (F G A D c : MvPolynomial (Fin n) R)
     (P₀ Q : Fin n → MvPolynomial (Fin n) R)
@@ -137,30 +136,30 @@ theorem differentiated_cramer_three_step_witness_over_ring {n : ℕ}
     rw [hphi, h2, h4]
     ring
 
-/-- Doğru `L = {x₀ = x₁ = x₂ = x₃ = 0}` içeren kübik 4-katlı polinomu:
+/-- Cubic 4-fold polynomial containing the line `L = {x₀ = x₁ = x₂ = x₃ = 0}`:
 `F₃ = x₄² L₀ + x₄ x₅ L₁ + x₅² L₂ + x₄ Q₀ + x₅ Q₁ + C₀`. -/
 noncomputable def cubicWithLine (L₀ L₁ L₂ Q₀ Q₁ C₀ : MvPolynomial (Fin 6) R) :
     MvPolynomial (Fin 6) R :=
   X 4 ^ 2 * L₀ + X 4 * X 5 * L₁ + X 5 ^ 2 * L₂ + X 4 * Q₀ + X 5 * Q₁ + C₀
 
-/-- Konik demeti `3 × 3` simetrik matrisinin 3. satır kofaktörü `c₃₁ = L₁ Q₁ - 2 L₂ Q₀`. -/
+/-- 3rd-row cofactor `c₃₁ = L₁ Q₁ - 2 L₂ Q₀` of the conic bundle `3 × 3` symmetric matrix. -/
 noncomputable def conicCof31 (L₁ L₂ Q₀ Q₁ : MvPolynomial (Fin 6) R) : MvPolynomial (Fin 6) R :=
   L₁ * Q₁ - 2 * L₂ * Q₀
 
-/-- Konik demeti `3 × 3` simetrik matrisinin 3. satır kofaktörü `c₃₂ = L₁ Q₀ - 2 L₀ Q₁`. -/
+/-- 3rd-row cofactor `c₃₂ = L₁ Q₀ - 2 L₀ Q₁` of the conic bundle `3 × 3` symmetric matrix. -/
 noncomputable def conicCof32 (L₀ L₁ Q₀ Q₁ : MvPolynomial (Fin 6) R) : MvPolynomial (Fin 6) R :=
   L₁ * Q₀ - 2 * L₀ * Q₁
 
-/-- Konik demeti `3 × 3` simetrik matrisinin 3. satır kofaktörü `c₃₃ = 4 L₀ L₂ - L₁²`. -/
+/-- 3rd-row cofactor `c₃₃ = 4 L₀ L₂ - L₁²` of the conic bundle `3 × 3` symmetric matrix. -/
 noncomputable def conicCof33 (L₀ L₁ L₂ : MvPolynomial (Fin 6) R) : MvPolynomial (Fin 6) R :=
   4 * L₀ * L₂ - L₁ ^ 2
 
-/-- Konik demeti diskriminant kuintiği `Δ_L ∈ S⁵(x₀..x₃)`. -/
+/-- Conic bundle discriminant quintic `Δ_L ∈ S⁵(x₀..x₃)`. -/
 noncomputable def conicDisc (L₀ L₁ L₂ Q₀ Q₁ C₀ : MvPolynomial (Fin 6) R) :
     MvPolynomial (Fin 6) R :=
   (4 * L₀ * L₂ - L₁ ^ 2) * C₀ - L₀ * Q₁ ^ 2 - L₂ * Q₀ ^ 2 + L₁ * Q₀ * Q₁
 
-/-- Kübik 4-katlı için kapalı-form Cramer vektör alanı `P₀`. -/
+/-- Closed-form Cramer vector field `P₀` for the cubic 4-fold. -/
 noncomputable def conicCramerVec (L₀ L₁ L₂ Q₀ Q₁ : MvPolynomial (Fin 6) R) :
     Fin 6 → MvPolynomial (Fin 6) R :=
   let c31 := conicCof31 L₁ L₂ Q₀ Q₁
@@ -169,8 +168,8 @@ noncomputable def conicCramerVec (L₀ L₁ L₂ Q₀ Q₁ : MvPolynomial (Fin 6
   ![2 * c33 * X 0, 2 * c33 * X 1, 2 * c33 * X 2, 2 * c33 * X 3,
     3 * c31 - c33 * X 4, 3 * c32 - c33 * X 5]
 
-/-- Yardımcı kısaltma: `f` yalnızca `x₀, x₁, x₂, x₃`'e bağlı ve bu 4 değişkende derece `k`
-Euler-homojendir. -/
+/-- Helper shorthand: `f` depends only on `x₀, x₁, x₂, x₃` and is Euler-homogeneous of degree `k`
+in these 4 variables. -/
 private def IsBaseHom4 (k : ℕ) (f : MvPolynomial (Fin 6) R) : Prop :=
   pderiv 4 f = 0 ∧ pderiv 5 f = 0 ∧
   X 0 * pderiv 0 f + X 1 * pderiv 1 f + X 2 * pderiv 2 f + X 3 * pderiv 3 f =
@@ -278,10 +277,10 @@ private lemma baseCramer_div_and_dot (c31 c32 c33 : MvPolynomial (Fin 6) R)
     norm_num
     ring
 
-/-- **TEOREM 2 (`cubic_fourfold_conic_bundle_cramer_base_over_ring`)**:
-Her değişmeli halka `R` (her karakteristik, sıfır bölme!) ve `L = {x₀ = x₁ = x₂ = x₃ = 0}` içeren
-her kübik 4-katlı `F₃ = x₄² L₀ + x₄ x₅ L₁ + x₅² L₂ + x₄ Q₀ + x₅ Q₁ + C₀` üzerinde (`L_i` derece
-`1`, `Q_i` derece `2`, `C₀` derece `3`, yalnız `x₀..x₃`'e bağlı):
+/-- **THEOREM 2 (`cubic_fourfold_conic_bundle_cramer_base_over_ring`)**:
+Over every commutative ring `R` (every characteristic, zero division!) and every cubic 4-fold
+`F₃ = x₄² L₀ + x₄ x₅ L₁ + x₅² L₂ + x₄ Q₀ + x₅ Q₁ + C₀` containing `L = {x₀ = x₁ = x₂ = x₃ = 0}` (`L_i` of degree
+`1`, `Q_i` of degree `2`, `C₀` of degree `3`, depending only on `x₀..x₃`):
 1. `P₀ · ∇F₃ = 6 · Δ_L`,
 2. `div(P₀) = 10 · c₃₃`,
 3. `P₀ · ∇Δ_L = 10 · c₃₃ · Δ_L`,
@@ -381,7 +380,7 @@ theorem cubic_fourfold_conic_bundle_cramer_base_over_ring
   rw [phiOp, hdd.1, hdd.2 Δ bΔ, Nat.cast_one, one_mul]
   ring
 
-/-- Konik demeti diskriminantı `Δ_L`'nin `(δL₀, δL₁, δL₂, δQ₀, δQ₁, δC₀)` yönündeki türevi `D_A`. -/
+/-- Directional derivative `D_A` of the conic bundle discriminant `Δ_L` along `(δL₀, δL₁, δL₂, δQ₀, δQ₁, δC₀)`. -/
 noncomputable def conicDiscDeriv (L₀ L₁ L₂ Q₀ Q₁ C₀ δL₀ δL₁ δL₂ δQ₀ δQ₁ δC₀ :
     MvPolynomial (Fin 6) R) : MvPolynomial (Fin 6) R :=
   (4 * δL₀ * L₂ + 4 * L₀ * δL₂ - 2 * L₁ * δL₁) * C₀ +
@@ -390,7 +389,7 @@ noncomputable def conicDiscDeriv (L₀ L₁ L₂ Q₀ Q₁ C₀ δL₀ δL₁ δ
   δL₂ * Q₀ ^ 2 - 2 * L₂ * Q₀ * δQ₀ +
   δL₁ * Q₀ * Q₁ + L₁ * δQ₀ * Q₁ + L₁ * Q₀ * δQ₁
 
-/-- Cramer vektör alanı `P₀`'ın `(δL₀, δL₁, δL₂, δQ₀, δQ₁)` yönündeki türevi `Q_A`. -/
+/-- Directional derivative `Q_A` of the Cramer vector field `P₀` along `(δL₀, δL₁, δL₂, δQ₀, δQ₁)`. -/
 noncomputable def conicCramerDeriv (L₀ L₁ L₂ Q₀ Q₁ δL₀ δL₁ δL₂ δQ₀ δQ₁ :
     MvPolynomial (Fin 6) R) : Fin 6 → MvPolynomial (Fin 6) R :=
   let dc31 := δL₁ * Q₁ + L₁ * δQ₁ - 2 * δL₂ * Q₀ - 2 * L₂ * δQ₀
@@ -399,12 +398,12 @@ noncomputable def conicCramerDeriv (L₀ L₁ L₂ Q₀ Q₁ δL₀ δL₁ δL�
   ![2 * dc33 * X 0, 2 * dc33 * X 1, 2 * dc33 * X 2, 2 * dc33 * X 3,
     3 * dc31 - dc33 * X 4, 3 * dc32 - dc33 * X 5]
 
-/-- **TEOREM 3 (`cubic_fourfold_conic_bundle_perturbed_three_step_witness`)**:
-Her değişmeli halka `R`, `L = {x₀ = x₁ = x₂ = x₃ = 0}` içeren her kübik 4-katlı `F₃` ve
-`A = x₄² δL₀ + x₄ x₅ δL₁ + x₅² δL₂ + x₄ δQ₀ + x₅ δQ₁ + δC₀ ∈ I_L(3)` için,
-`P₂ = A · P₀` ve `P₁ = D_A · P₀ - Δ_L · Q_A` doğrudan `R[x]` üzerinde Rapor 20'nin
-3-adımlı `(I')–(III')` sistemini `H = 0` ile özdeş sağlar (tüm kübik 4-katlılar için
-sıfır-bölümlü açık Bloch–Srinivas / Zucker coniveau-1 tanığı)! -/
+/-- **THEOREM 3 (`cubic_fourfold_conic_bundle_perturbed_three_step_witness`)**:
+For every commutative ring `R`, every cubic 4-fold `F₃` containing `L = {x₀ = x₁ = x₂ = x₃ = 0}`, and
+`A = x₄² δL₀ + x₄ x₅ δL₁ + x₅² δL₂ + x₄ δQ₀ + x₅ δQ₁ + δC₀ ∈ I_L(3)`,
+`P₂ = A · P₀` and `P₁ = D_A · P₀ - Δ_L · Q_A` directly satisfy Report 20's 3-step `(I')–(III')` system
+on `R[x]` identically with `H = 0` (division-free explicit Bloch–Srinivas / Zucker coniveau-1 witness
+for all cubic 4-folds)! -/
 theorem cubic_fourfold_conic_bundle_perturbed_three_step_witness
     (L₀ L₁ L₂ Q₀ Q₁ C₀ δL₀ δL₁ δL₂ δQ₀ δQ₁ δC₀ : MvPolynomial (Fin 6) R)
     (hL0 : pderiv 4 L₀ = 0 ∧ pderiv 5 L₀ = 0 ∧
@@ -593,18 +592,18 @@ theorem cubic_fourfold_conic_bundle_perturbed_three_step_witness
 
 end DifferentiatedCramer
 
--- === BÖLÜM 2: Kapalı-Form `CI(a,b,c) ⊂ X_d` Öz-Kesişim & Liaison Değişmezliği ===
+-- === SECTION 2: Closed-Form `CI(a,b,c) ⊂ X_d` Self-Intersection & Liaison Invariance ===
 
 section CISurfaceLiaison
 
-/-- Düzgün `Z = CI(a, b, c) ⊂ X_d ⊂ ℙ⁵` yüzeyinin öz-kesişimi `Z²`. -/
+/-- Self-intersection `Z²` of a smooth surface `Z = CI(a, b, c) ⊂ X_d ⊂ ℙ⁵`. -/
 def ciSelfInt {R : Type*} [CommRing R] (d a b c : R) : R :=
   a * b * c * (d ^ 2 - d * (a + b + c) + (a * b + b * c + c * a))
 
-/-- **TEOREM 4 (`ci_surface_self_intersection_and_noether_over_ring`)**:
-Her değişmeli halka `R` ve her `d, a, b, c : R` için:
-1. Kanonik-sınıf & Noether formülü `ciSelfInt d a b c` ile özdeştir
-   (`+(6 - d)(K_Z · H)` işaretiyle!),
+/-- **THEOREM 4 (`ci_surface_self_intersection_and_noether_over_ring`)**:
+For every commutative ring `R` and all `d, a, b, c : R`:
+1. The canonical-class & Noether formula is identical to `ciSelfInt d a b c`
+   (with the sign `+(6 - d)(K_Z · H)`!),
 2. `d · Z² - (abc)² = abc(d - a)(d - b)(d - c)`. -/
 theorem ci_surface_self_intersection_and_noether_over_ring {R : Type*} [CommRing R]
     (d a b c : R) :
@@ -619,12 +618,12 @@ theorem ci_surface_self_intersection_and_noether_over_ring {R : Type*} [CommRing
   simp only [ciSelfInt]
   constructor <;> ring
 
-/-- **TEOREM 5 (`ci_surface_prim_self_intersection_liaison_invariance`)**:
-`ℚ` üzerinde `d ≠ 0` için ilkel öz-kesişim `γ_prim² = Z² - e²/d = abc(d-a)(d-b)(d-c)/d`:
-1. `a ↔ d - a`, `b ↔ d - b`, `c ↔ d - c` liaison dönüşümleri altında özdeş değişmezdir,
-2. `a = d` olduğunda özdeş `0`'dır,
-3. Somut düzlem/CI değerlerini (`X₄`: `27/4, 9, 12, 16`; `X₅`: `64/5, 96/5, 216/5`;
-   `X₆`: `125/6, 100/3, 256/3, 243/2`) sağlar! -/
+/-- **THEOREM 5 (`ci_surface_prim_self_intersection_liaison_invariance`)**:
+Over `ℚ`, for `d ≠ 0`, the primitive self-intersection `γ_prim² = Z² - e²/d = abc(d-a)(d-b)(d-c)/d`:
+1. is identically invariant under the liaison involutions `a ↔ d - a`, `b ↔ d - b`, `c ↔ d - c`,
+2. is identically `0` when `a = d`,
+3. satisfies the concrete plane/CI values (`X₄`: `27/4, 9, 12, 16`; `X₅`: `64/5, 96/5, 216/5`;
+   `X₆`: `125/6, 100/3, 256/3, 243/2`)! -/
 theorem ci_surface_prim_self_intersection_liaison_invariance :
     (∀ d a b c : ℚ, d ≠ 0 →
       ciSelfInt d a b c - (a * b * c) ^ 2 / d =
@@ -651,18 +650,18 @@ theorem ci_surface_prim_self_intersection_liaison_invariance :
 
 end CISurfaceLiaison
 
--- === BÖLÜM 3: Keskin 2-Çarpanlı K3 Konivo-1 Sınırı ===
+-- === SECTION 3: Sharp 2-Factor K3 Coniveau-1 Threshold ===
 
 section K3SharpConiveauBound
 
-/-- Kuartik K3 yüzeyinde (`H² = 4`) `γ² = -2N` için Riemann–Roch eşiği
-`m_RR(N) = ⌈√((N - 1) / 2)⌉` (`2 m² ≥ N - 1` sağlayan en küçük doğal sayı). -/
+/-- Riemann–Roch threshold `m_RR(N) = ⌈√((N - 1) / 2)⌉` for `γ² = -2N` on a quartic K3 surface (`H² = 4`)
+(the smallest natural number satisfying `2 m² ≥ N - 1`). -/
 def k3MinRR (N : ℕ) : ℕ :=
   let r := Nat.sqrt ((N - 1) / 2)
   if N - 1 ≤ 2 * r ^ 2 then r else r + 1
 
-/-- **TEOREM 6 (`k3_rr_sharp_threshold`)**:
-Her `N ≥ 2` ve her `m : ℕ` için `1 ≤ 2 + 2 m² - N ↔ k3MinRR N ≤ m`. -/
+/-- **THEOREM 6 (`k3_rr_sharp_threshold`)**:
+For every `N ≥ 2` and every `m : ℕ`, `1 ≤ 2 + 2 m² - N ↔ k3MinRR N ≤ m`. -/
 theorem k3_rr_sharp_threshold (N m : ℕ) :
     (1 : ℤ) ≤ 2 + 2 * (m : ℤ) ^ 2 - (N : ℤ) ↔ k3MinRR N ≤ m := by
   set r := Nat.sqrt ((N - 1) / 2)
@@ -700,13 +699,13 @@ theorem k3_rr_sharp_threshold (N m : ℕ) :
       have hsq : (r + 1) ^ 2 ≤ m ^ 2 := Nat.pow_le_pow_left hm 2
       omega
 
-/-- **TEOREM 7 (`k3_rank_two_coniveau_exact_two_mul_rr`)**:
-Her `N ≥ 2` için:
-1. Dik rank-2 kafeste `D_+ ∈ |a₁ H + b γ|` (`b ≠ 0`) ve `D_- ∈ |a₂ H - b γ|` için
-   `(4 a₁² - 2 N b² ≥ -2)` ve `(4 a₂² - 2 N b² ≥ -2)` sağlanıyorsa `2 * k3MinRR N ≤ a₁ + a₂`,
-2. Eşitlik `a₁ = a₂ = k3MinRR N`, `b = 1` ile tam olarak elde edilir,
-3. Somut karşıt örneklerde (`N ∈ {2, 3, 4, 9, 12}`): `2 * k3MinRR N` değerleri `2, 2, 4, 4, 6`
-   olup naif `k3MinRR N` (`1, 1, 2, 2, 3`)'nin kesin 2 katıdır! -/
+/-- **THEOREM 7 (`k3_rank_two_coniveau_exact_two_mul_rr`)**:
+For every `N ≥ 2`:
+1. In the orthogonal rank-2 lattice, if `D_+ ∈ |a₁ H + b γ|` (`b ≠ 0`) and `D_- ∈ |a₂ H - b γ|` satisfy
+   `(4 a₁² - 2 N b² ≥ -2)` and `(4 a₂² - 2 N b² ≥ -2)`, then `2 * k3MinRR N ≤ a₁ + a₂`,
+2. Equality is achieved exactly with `a₁ = a₂ = k3MinRR N`, `b = 1`,
+3. In the concrete counterexamples (`N ∈ {2, 3, 4, 9, 12}`), the values `2 * k3MinRR N` are `2, 2, 4, 4, 6`,
+   which is strictly twice the naive `k3MinRR N` (`1, 1, 2, 2, 3`)! -/
 theorem k3_rank_two_coniveau_exact_two_mul_rr :
     (∀ (N a₁ a₂ : ℕ) (b : ℤ), b ≠ 0 →
       (-2 : ℤ) ≤ 4 * (a₁ : ℤ) ^ 2 - 2 * (N : ℤ) * b ^ 2 →
@@ -736,14 +735,14 @@ theorem k3_rank_two_coniveau_exact_two_mul_rr :
 
 end K3SharpConiveauBound
 
--- === BÖLÜM 4: Macaulay–Gorenstein Sıkıştırması, `K3 × K3` `12 B + 9` & Doğru-Diskriminant ===
+-- === SECTION 4: Macaulay–Gorenstein Compression, `K3 × K3` `12 B + 9` & Line-Discriminant ===
 
 section CompressionAndK3xK3
 
-/-- **TEOREM 8 (`macaulay_gorenstein_half_socle_compression`)**:
-Sokel derecesi `t` olan her palindromik Hilbert fonksiyonu `h` (`h(t - m) = h(m)`),
-alt yarıda `2 m ≤ t` iken `h(m) = r(m)` ve `r(m) ≤ r(t - m)` sağlıyorsa, **tüm** `m ≤ t` için
-kesin maksimum sıkıştırılmış Hilbert fonksiyonu `h(m) = min (r m) (r (t - m))`'ye eşittir! -/
+/-- **THEOREM 8 (`macaulay_gorenstein_half_socle_compression`)**:
+Every palindromic Hilbert function `h` (`h(t - m) = h(m)`) of socle degree `t`
+satisfying `h(m) = r(m)` and `r(m) ≤ r(t - m)` on the lower half `2 m ≤ t` equals the
+exact maximally compressed Hilbert function `h(m) = min (r m) (r (t - m))` for **all** `m ≤ t`! -/
 theorem macaulay_gorenstein_half_socle_compression (t : ℕ) (h r : ℕ → ℕ)
     (hpal : ∀ m ≤ t, h (t - m) = h m)
     (hhalf : ∀ m, 2 * m ≤ t → h m = r m)
@@ -759,13 +758,13 @@ theorem macaulay_gorenstein_half_socle_compression (t : ℕ) (h r : ℕ → ℕ)
     rw [hsub] at hle
     exact (min_eq_right hle).symm
 
-/-- **TEOREM 9 (`k3xk3_all_polarizations_j2_eq_twelve_dim_add_nine`)**:
-**Herhangi** iki polarize K3 yüzeyi `(S₁, H₁)` (`H₁² = 2 d₁`) ve `(S₂, H₂)` (`H₂² = 2 d₂`) ve
-**her** `a, b ≥ 1` için düzgün ample bölen `D ∈ |𝒪(a, b)|` üzerinde:
+/-- **THEOREM 9 (`k3xk3_all_polarizations_j2_eq_twelve_dim_add_nine`)**:
+For **any** two polarized K3 surfaces `(S₁, H₁)` (`H₁² = 2 d₁`) and `(S₂, H₂)` (`H₂² = 2 d₂`) and
+**every** `a, b ≥ 1`, on a smooth ample divisor `D ∈ |𝒪(a, b)|`, from the identities:
 `dim B_{a,b} = (d₁ a² + 2)(d₂ b² + 2) - 1`,
 `χ_top(D) = -24 d₁ d₂ a² b² - 48 d₁ a² - 48 d₂ b²`,
-`2 · dim J²(D) = 90 - χ_top(D)` özdeşliklerinden **sıfır alt-öncü sapma ile**:
-`dim J²(D) = 12 · dim B_{a,b} + 9` ve `h^{2,1}(D) = 11 · dim B_{a,b} + 9`! -/
+`2 · dim J²(D) = 90 - χ_top(D)`, **with zero subleading deviation**:
+`dim J²(D) = 12 · dim B_{a,b} + 9` and `h^{2,1}(D) = 11 · dim B_{a,b} + 9`! -/
 theorem k3xk3_all_polarizations_j2_eq_twelve_dim_add_nine (d₁ d₂ a b : ℤ) :
     let dimB := (d₁ * a ^ 2 + 2) * (d₂ * b ^ 2 + 2) - 1
     let chiTop := -(24 * d₁ * d₂ * a ^ 2 * b ^ 2 + 48 * d₁ * a ^ 2 + 48 * d₂ * b ^ 2)
@@ -775,10 +774,10 @@ theorem k3xk3_all_polarizations_j2_eq_twelve_dim_add_nine (d₁ d₂ a b : ℤ) 
   dsimp only
   constructor <;> ring
 
-/-- **TEOREM 10 (`line_projection_discriminant_and_genus_unique_cubic`)**:
-Doğru izdüşümü `Bl_L(X_d) → ℙ³` (`d ≥ 3`) için lif cinsi `g(d) = (d - 2)(d - 3) / 2` ve
-diskriminant derecesi `δ(d) = (d - 2)² (d + 2)`:
-`g(d) = 0 ↔ d = 3` (yalnızca kübik 4-katlılar rasyonel konik demetidir!), `d ≥ 4 ⇒ 1 ≤ g(d)` ve
+/-- **THEOREM 10 (`line_projection_discriminant_and_genus_unique_cubic`)**:
+For the line projection `Bl_L(X_d) → ℙ³` (`d ≥ 3`), the fiber genus is `g(d) = (d - 2)(d - 3) / 2` and
+the discriminant degree is `δ(d) = (d - 2)² (d + 2)`:
+`g(d) = 0 ↔ d = 3` (only cubic 4-folds are rational conic bundles!), `d ≥ 4 ⇒ 1 ≤ g(d)`, and
 `δ(3..6) = 5, 24, 63, 128`, `g(3..6) = 0, 1, 3, 6`! -/
 theorem line_projection_discriminant_and_genus_unique_cubic :
     (∀ d : ℕ, 3 ≤ d → ((d - 2) * (d - 3) / 2 = 0 ↔ d = 3)) ∧
@@ -794,9 +793,9 @@ theorem line_projection_discriminant_and_genus_unique_cubic :
     nlinarith
   omega
 
--- === BÖLÜM 5: Rapor 24 Ana Sentez Teoremi ===
+-- === SECTION 5: Report 24 Master Synthesis Theorem ===
 
-/-- **TEOREM 11**: Faz 98–99 (Rapor 24) pozitif evrensel Bölüm-2 teoremlerinin tek çatı sentezi
+/-- **THEOREM 11**: Unified synthesis of the Phase 98–99 (Report 24) positive universal Section-2 theorems
 (`0 structure`, `0 sorry`, `0 native_decide`, `[propext, Classical.choice, Quot.sound]`). -/
 theorem universal_cramer_cubic_liaison_k3_phase99_master_synthesis :
     (∀ {n : ℕ} (F G A D c : MvPolynomial (Fin n) ℚ)

@@ -44,7 +44,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
 
 universe u
 
--- === BÖLÜM 1: Tam Sayı Hodge Varsayımı Karşıt Örneği (Kollár Bölünebilirlik Engeli) ===
+-- === SECTION 1: Integral Hodge Conjecture Counterexample (Kollár Divisibility Obstruction) ===
 
 /-- Minimal abstract witness for comparing the Integral (`ℤ`) vs. Rational (`ℚ`) Hodge Conjecture:
 an integral cycle class map `clZ : CyclesZ →+ H2pZ` and its rationalization `clQ`. -/
@@ -99,7 +99,7 @@ theorem kollarDivisibility_holds_rational {m : ℕ} (hm : 2 ≤ m) :
   change (m : ℚ) * ((m : ℚ)⁻¹ * q) = q
   rw [← mul_assoc, mul_inv_cancel₀ hmQ, one_mul]
 
--- === BÖLÜM 2: Projektif Olmayan Kähler Karşıt Örneği (Yerel Bağımsız CompactKahlerModel) ===
+-- === SECTION 2: Non-Projective Kähler Counterexample (Local Independent CompactKahlerModel) ===
 
 /-- Local self-contained model of a **compact Kähler manifold** (not assumed projective) used
 exclusively for formalizing Zucker/Voisin non-projective Kähler counterexamples cleanly separated
@@ -155,7 +155,7 @@ theorem not_satisfiesKahlerHodge_nonProjectiveTorus :
     ¬ SatisfiesKahlerHodge nonProjectiveTorusModel :=
   fun h ↦ not_satisfiesKahlerHodgeAt_nonProjectiveTorus (h 1)
 
--- === BÖLÜM 3: Sıfır-Serbest-Alan Projektif Ayrımı ve Karşıt Örnek Daraltma ===
+-- === SECTION 3: Zero-Free-Region Projective Separation and Counterexample Narrowing ===
 
 /-- **Zero-Free-Field Projective Non-Vanishing Guarantee**:
 Unlike `nonProjectiveTorusModel` (where `cycleClassMap 1 = 0`), on EVERY smooth complex projective

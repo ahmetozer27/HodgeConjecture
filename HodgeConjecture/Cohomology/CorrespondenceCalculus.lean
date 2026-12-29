@@ -14,7 +14,7 @@ public import HodgeConjecture.Cohomology.ProductFubiniTrace
 This module delivers two foundational, zero-free-field pillars of the general Hodge Conjecture
 highway on smooth complex projective varieties over `Spec ℂ`:
 
-1. **Master General Equivalence (`BÖLÜM 1`)**:
+1. **Master General Equivalence (`SECTION 1`)**:
    - Defines `EvenDimMiddleHodgeConjecture.{u}`: the Clay Hodge Conjecture restricted solely to
      **even-dimensional** smooth complex projective varieties `X^{2m}` in **middle codimension `m`**
      with `m ≥ 2` (`d = 4, p = 2`, `d = 6, p = 3`, `d = 8, p = 4`, ...).
@@ -26,18 +26,18 @@ highway on smooth complex projective varieties over `Spec ℂ`:
      unconditional `d ≤ 3` Hodge to establish the **EXACT MASTER EQUIVALENCE**:
      **`clayMillennium_iff_evenDim_middleCodim`**:
      `ClayMillenniumHodgeConjecture.{u} ↔ EvenDimMiddleHodgeConjecture.{u}`!
-2. **Pullback & Gysin Pushforward Functoriality (`BÖLÜM 2`)**:
+2. **Pullback & Gysin Pushforward Functoriality (`SECTION 2`)**:
    - Proves `smoothProjective_pullback_id`, `smoothProjective_pullback_comp`,
      `smoothProjective_gysinPushforward_id`, and `smoothProjective_gysinPushforward_comp`
      (`(f ≫ g)_* = g_* ∘ f_*`).
-3. **Canonical Correspondence Calculus on `X ×_{Spec ℂ} X` (`BÖLÜM 3`)**:
+3. **Canonical Correspondence Calculus on `X ×_{Spec ℂ} X` (`SECTION 3`)**:
    - Defines `correspondenceAction Γ α := (π₂)_*(π₁^* α ⌣ Γ)` and
      `diagonalClass X := (Δ_X)_*(1_X) ∈ Alg^d(X × X)`.
    - Proves **`diagonalClass_correspondenceAction_eq_id`** (`[Δ_X]_* = id`),
      `correspondenceAction_poincare_pairing`, `correspondenceAction_mem_hodgeClasses`, and
      the Künneth-free **Rank-1 External Product Action**
      **`externalProdClass_correspondenceAction`**: `(u ⊠ v)_*(α) = ⟨α, u⟩_X • v`!
-4. **Left- & Right-Supported Gysin Correspondences (`BÖLÜM 4`)**:
+4. **Left- & Right-Supported Gysin Correspondences (`SECTION 4`)**:
    - Defines `leftGysinCorr (f : Z ⟶ X) Γ̃ := (f × id_X)_*(Γ̃)` and
      `rightGysinCorr (g : W ⟶ X) Γ̃ := (id_X × g)_*(Γ̃)`.
    - Proves both the rational and complexified vanishing/factoring laws:
@@ -62,7 +62,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Genel Ana Denklik (Clay Milenyum ↔ Çift Boyutlu Orta Eşboyut) ===
+-- === SECTION 1: General Master Equivalence (Clay Millennium ↔ Even-Dimensional Middle Codimension) ===
 
 section MasterEvenDimMiddleEquivalence
 
@@ -229,7 +229,7 @@ theorem codimTwo_allDims_of_evenMiddle {X : Scheme.{u}} {d : ℕ}
 
 end MasterEvenDimMiddleEquivalence
 
--- === BÖLÜM 2: Geri-Çekim ve Gysin İtişinin Funktoriyelliği (`id`, `comp`) ===
+-- === SECTION 2: Functoriality of Pullback and Gysin Pushforward (`id`, `comp`) ===
 
 section PullbackAndGysinFunctoriality
 
@@ -415,7 +415,7 @@ lemma smoothProjective_gysinPushforward_congr {X Y : Scheme.{u}} {d₁ d₂ k₁
 
 end PullbackAndGysinFunctoriality
 
--- === BÖLÜM 3: Kanonik Yazışma Hesabı (`Γ_*`, `[Δ_X]_* = id`, Dış Çarpım Etkisi) ===
+-- === SECTION 3: Canonical Correspondence Calculus (`Γ_*`, `[Δ_X]_* = id`, External Product Action) ===
 
 section CanonicalCorrespondenceCalculus
 
@@ -816,7 +816,7 @@ theorem externalProdClass_correspondenceAction {X : Scheme.{u}} {m : ℕ}
 
 end CanonicalCorrespondenceCalculus
 
--- === BÖLÜM 4: Sol ve Sağ Gysin-Destekli Yazışmalar ve Ortogonallik / Çarpanlama ===
+-- === SECTION 4: Left- and Right-Gysin-Supported Correspondences and Orthogonality / Factoring ===
 
 section LeftAndRightGysinCorrespondences
 

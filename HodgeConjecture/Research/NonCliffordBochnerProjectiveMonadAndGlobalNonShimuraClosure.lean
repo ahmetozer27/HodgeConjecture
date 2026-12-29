@@ -8,57 +8,57 @@ module
 public import HodgeConjecture.Research.CoreCracksRank3ChernSignChangeAndNonShimuraX5Closure
 
 /-!
-# Faz 130 (Rapor 40): Clifford-Dışı Bochner `T₁ + T₂ = 0` Yasası, `n = 5` Tam 5-Chern
-# BPST-Çarpım Kaçışı (`B₁ ≠ 0`), Tüm-`M` Yarı-Homojen Projektif Engel / BF Çekirdeği
-# ve Küresel Non-Shimura `X₅(U₁, U₂)/G_M` / 3-Parametreli `X₄/G` Kapanışı
+# Phase 130 (Report 40): Non-Clifford Bochner `T₁ + T₂ = 0` Law, `n = 5` Full 5-Chern
+# BPST-Product Escape (`B₁ ≠ 0`), All-`M` Semi-Homogeneous Projective Obstruction / BF Kernel
+# and Global Non-Shimura `X₅(U₁, U₂)/G_M` / 3-Parameter `X₄/G` Closure
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 129'un ardından kalan son iki stratejik çekirdek hamlesini
-(**Hamle 1 — Pozitif Çekirdek `n = 5` `su(6)/su(8)` & Yarı-Homojen Kompleksler** ve
-**Hamle 2 — Negatif Çekirdek Küresel $\mathbb{F}_p$ Frobenius & 3-Parametreli Non-Shimura
-$(0, 3, *, 3, 0)$**) üzerinde kanıtlanan beş evrensel teoremi Lean 4 çekirdeğinde
-biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in the Lean 4 kernel five universal theorems proved on the final two
+strategic core moves remaining after Phase 129
+(**Move 1 — Positive Core `n = 5` `su(6)/su(8)` & Semi-Homogeneous Complexes** and
+**Move 2 — Negative Core Global $\mathbb{F}_p$ Frobenius & 3-Parameter Non-Shimura
+$(0, 3, *, 3, 0)$**):
 
-## Ana Teoremler
+## Main Theorems
 
-1. `phase130_universal_nonclifford_bochner_sum_zero` (`130-THM-1`, Hamle 1A):
-   - **Sıfır Clifford varsayımı** ve **tüm `n, r : ℕ`** için: `∑ k, M k k = 0` (HYM) ve
-     noktasal `F₀ ∧ F₀ = -ω² I_r` denklemini sağlayan her matris ailesinde:
-     (i) evrensel Casimir daralması `∑ k, (M i k * M k j + M k j * M i k) = 2(n - 1) δ_{ij} I_r`,
-     (ii) evrensel Bochner kübik-iz eşleşmesi `T₁ + T₂ = 0` ve `T₁ - T₂ = 2 T₁`.
-2. `phase130_exact_bpst_product_5chern_bochner_escape_at_n5` (`130-THM-2`, Hamle 1A'):
-   - `n = 5` üzerinde kesin tam-sayı `BPST(0,1)` (rank 2) ve `BPST(0,1) ⊠ BPST(2,3)` (rank 4)
-     yapı taşları (`c₂ = -12, -24`, `c₄ = 0, +864`, tek Chern'ler `0`, `T₁ - T₂ = +48, +192`)
-     aracılığıyla `B₁ ≠ 0` uzayında **tüm 5 Chern formunu (`324 cos ω`) kesin olarak sağlayan**
-     ve **`T₁ - T₂ = +112320 > 0`** veren tam-sayısal noktasal kaçış + evrensel Hodge–Riemann
-     iptali (`tr((F₀² + ω² I)²) = 0`).
+1. `phase130_universal_nonclifford_bochner_sum_zero` (`130-THM-1`, Move 1A):
+   - With **zero Clifford assumptions** and for **all `n, r : ℕ`**: in every matrix family
+     satisfying `∑ k, M k k = 0` (HYM) and the pointwise equation `F₀ ∧ F₀ = -ω² I_r`:
+     (i) universal Casimir contraction `∑ k, (M i k * M k j + M k j * M i k) = 2(n - 1) δ_{ij} I_r`,
+     (ii) universal Bochner cubic-trace identity `T₁ + T₂ = 0` and `T₁ - T₂ = 2 T₁`.
+2. `phase130_exact_bpst_product_5chern_bochner_escape_at_n5` (`130-THM-2`, Move 1A'):
+   - On `n = 5`, via exact integer `BPST(0,1)` (rank 2) and `BPST(0,1) ⊠ BPST(2,3)` (rank 4)
+     building blocks (`c₂ = -12, -24`, `c₄ = 0, +864`, odd Chern forms `0`, `T₁ - T₂ = +48, +192`),
+     an exact-integer pointwise escape in the `B₁ ≠ 0` space **precisely satisfying all 5 Chern forms
+     (`324 cos ω`)** and yielding **`T₁ - T₂ = +112320 > 0`** + universal Hodge–Riemann
+     cancellation (`tr((F₀² + ω² I)²) = 0`).
 3. `phase130_universal_semihom_monad_projective_obstruction_and_bf_kernel`
-   (`130-THM-3`, Hamle 1B):
-   - Her `M : ℕ`, her ikili-ayrık reel eğim `a : Fin M → ℝ` ve `Sec₂(𝕊₅⁺)` (`D < 0`) içinde
-     sıfır-dışı her ağırlık `c : Fin M → ℝ` için (hem doğru demetleri hem Mukai rank-`q_j⁵`
-     basit yarı-homojen demetler!):
-     (i) `5 ≤ M` zorunludur,
-     (ii) her skaler `B`-alanı bükümü `b : ℝ` için en az `M - 1 ≥ 4` bileşen `a j - b ≠ 0`
-          olduğundan **tüm 10 non-`Θ` Markman yönünde 1. mertebeden projektif engel** doğar,
-     (iii) 4-bileşenli Atiyah haritası `Φ : (Fin M → ℝ) →ₗ[ℝ] (Fin 4 → ℝ)` için
-           `1 ≤ M - 4 ≤ finrank ℝ (LinearMap.ker Φ)` ve her çokluk `m_j ≥ 1` için
-           Buchweitz–Flenner yarı-düzenlilik çekirdeği `10 (∑ m_j² - 4) ≥ 10 > 0`.
+   (`130-THM-3`, Move 1B):
+   - For every `M : ℕ`, every pairwise-distinct real slopes `a : Fin M → ℝ`, and every non-zero
+     weight `c : Fin M → ℝ` in `Sec₂(𝕊₅⁺)` (`D < 0`) (both line bundles and Mukai rank-`q_j⁵`
+     simple semi-homogeneous bundles!):
+     (i) `5 ≤ M` is forced,
+     (ii) for every scalar `B`-field twist `b : ℝ`, at least `M - 1 ≥ 4` components satisfy `a j - b ≠ 0`,
+          generating a **1st-order projective obstruction in all 10 non-`Θ` Markman directions**,
+     (iii) for the 4-component Atiyah map `Φ : (Fin M → ℝ) →ₗ[ℝ] (Fin 4 → ℝ)`,
+           `1 ≤ M - 4 ≤ finrank ℝ (LinearMap.ker Φ)` and for every multiplicity `m_j ≥ 1`, the
+           Buchweitz–Flenner semi-regularity kernel satisfies `10 (∑ m_j² - 4) ≥ 10 > 0`.
 4. `phase130_x5_exact_conifold_locus_and_frobenius_character_vanishing`
-   (`130-THM-4`, Hamle 2A):
-   - Minimal non-Shimura `(0, 2, 4, 2, 0)` beşlik `X₅(U₁, U₂)/G_M` için herhangi bir cisim `K`
-     (`char K ≠ 2, 5`) üzerinde kapalı-biçimli parametrik konifold yeri
+   (`130-THM-4`, Move 2A):
+   - Closed-form parametric conifold locus for the minimal non-Shimura `(0, 2, 4, 2, 0)` fivefold
+     `X₅(U₁, U₂)/G_M` over any field `K` (`char K ≠ 2, 5`):
      `U₁ = 3125 / ((1 + r)(1 + 2 r))`, `U₂ = 3125 r³ / (4 (1 + r)(1 + 2 r)²)`,
-   - Evrensel `p ≢ 1 (mod 5)` Frobenius karakter-permütasyon teoremi: her `0 ≠ v ∈ (ZMod 5)⁶`
-     için `p • v ≠ v`, dolayısıyla `Tr(Frob_p | H⁴_prim(X₅)) = Tr(Frob_p | H⁴_8(X₅)^{G_M})`,
-   - `|G_M| = 125` ve kesin Hodge vektörü `[0, 2, 4, 2, 0]` (`dim = 8`) çekirdek doğrulaması.
+   - Universal `p ≢ 1 (mod 5)` Frobenius character-permutation theorem: for every `0 ≠ v ∈ (ZMod 5)⁶`,
+     `p • v ≠ v`, hence `Tr(Frob_p | H⁴_prim(X₅)) = Tr(Frob_p | H⁴_8(X₅)^{G_M})`,
+   - Kernel verification of `|G_M| = 125` and the exact Hodge vector `[0, 2, 4, 2, 0]` (`dim = 8`).
 5. `phase130_x4_3param_conic_bundle_collapse_and_nonconic_031030_reduction`
-   (`130-THM-5`, Hamle 2B):
-   - Minimal 3-parametreli `X4_3pA/G` (`|G| = 32`, `Hodge = [0, 3, 7, 3, 0]`) için herhangi bir
-     cisim `K` üzerinde `u_k = P_k² w_k` ile `(ℙ¹)³` üzeri 2. derece **konik demet çöküşü**
-     (Conte–Murre / Voisin ⇒ Hodge Varsayımı otomatik!),
-   - Konik-demetsiz minimal 3-parametreli non-Shimura `X4_3pE/G` (`|G| = 16`,
-     `Hodge = [0, 3, 10, 3, 0]`, `MT = SO(6, 10)`) için kesin açık-torus kuadratik indirgemesi
-     ve her iki Hodge vektörünün `(ZMod 4)⁶` karakter grubundan çekirdek doğrulaması.
+   (`130-THM-5`, Move 2B):
+   - Degree-2 **conic bundle collapse** over `(ℙ¹)³` via `u_k = P_k² w_k` over any field `K` for the
+     minimal 3-parameter `X4_3pA/G` (`|G| = 32`, `Hodge = [0, 3, 7, 3, 0]`)
+     (Conte–Murre / Voisin ⇒ Hodge Conjecture automatic!),
+   - Explicit open-torus quadratic reduction for the conic-bundle-free minimal 3-parameter non-Shimura
+     `X4_3pE/G` (`|G| = 16`, `Hodge = [0, 3, 10, 3, 0]`, `MT = SO(6, 10)`) and kernel verification of
+     both Hodge vectors from the `(ZMod 4)⁶` character group.
 -/
 
 namespace HodgeConjecture.Research
@@ -66,15 +66,15 @@ namespace HodgeConjecture.Research
 open scoped BigOperators
 open Matrix
 
--- === 1. HAMLE 1A (130-THM-1): CLIFFORD-DIŞI EVRENSEL BOCHNER T₁ + T₂ = 0 YASASI ===
+-- === 1. MOVE 1A (130-THM-1): NON-CLIFFORD UNIVERSAL BOCHNER T₁ + T₂ = 0 LAW ===
 
-/-- **130-THM-1 (Sıfır-Clifford Evrensel Casimir Daralması ve `T₁ + T₂ = 0` Yasası):**
-Her `n, r : ℕ` ve `∑ k, M k k = 0` (HYM) ile noktasal `F₀ ∧ F₀ = -ω² I_r` denklemini sağlayan
-**keyfî** (Clifford veya Hermityen varsayımı olmadan!)
-`M : Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ` matris ailesi için:
+/-- **130-THM-1 (Zero-Clifford Universal Casimir Contraction and `T₁ + T₂ = 0` Law):**
+For all `n, r : ℕ` and any **arbitrary** (with no Clifford or Hermitian assumption!)
+`M : Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ` matrix family satisfying `∑ k, M k k = 0` (HYM)
+and the pointwise equation `F₀ ∧ F₀ = -ω² I_r`:
 1. `∑ k, (M i k * M k j + M k j * M i k) = (2 * ((n : ℂ) - 1)) • (if i = j then 1 else 0)`
-   (evrensel kuadratik Casimir özdeşliği),
-2. `T₁ + T₂ = 0` ve dolayısıyla `T₁ - T₂ = 2 * T₁`. -/
+   (universal quadratic Casimir identity),
+2. `T₁ + T₂ = 0` and hence `T₁ - T₂ = 2 * T₁`. -/
 public theorem phase130_universal_nonclifford_bochner_sum_zero
     (n r : ℕ) (M : Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ)
     (hHYM : ∑ k : Fin n, M k k = 0)
@@ -204,9 +204,9 @@ public theorem phase130_universal_nonclifford_bochner_sum_zero
   refine ⟨hCas, hTsum, ?_⟩
   linear_combination -hTsum
 
--- === 2. HAMLE 1A' (130-THM-2): n = 5 TAM 5-CHERN BPST-ÇARPIM BOCHNER KAÇIŞI ===
+-- === 2. MOVE 1A' (130-THM-2): n = 5 FULL 5-CHERN BPST-PRODUCT BOCHNER ESCAPE ===
 
-/-- `ℂ⁵` içindeki `(0, 1)` düzlemine yerleşik kesin `SU(2)` BPST eğrilik matrisleri (`rk = 2`). -/
+/-- Exact `SU(2)` BPST curvature matrices embedded in the `(0, 1)` plane in `ℂ⁵` (`rk = 2`). -/
 @[expose] public def p130Bpst01 : Fin 5 → Fin 5 → Matrix (Fin 2) (Fin 2) ℤ
   | 0, 0 => !![-1, 0; 0, 1]
   | 1, 1 => !![1, 0; 0, -1]
@@ -214,7 +214,7 @@ public theorem phase130_universal_nonclifford_bochner_sum_zero
   | 1, 0 => !![0, -2; 0, 0]
   | _, _ => 0
 
-/-- `ℂ⁵` içindeki `(0, 1) × (2, 3)` tensör çarpımı `BPST(0,1) ⊠ BPST(2,3)` (`rk = 4`). -/
+/-- Tensor product `BPST(0,1) ⊠ BPST(2,3)` in `(0, 1) × (2, 3)` inside `ℂ⁵` (`rk = 4`). -/
 @[expose] public def p130BpstProd0123 : Fin 5 → Fin 5 → Matrix (Fin 4) (Fin 4) ℤ
   | 0, 0 => !![-1, 0, 0, 0; 0, -1, 0, 0; 0, 0, 1, 0; 0, 0, 0, 1]
   | 1, 1 => !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1]
@@ -226,7 +226,7 @@ public theorem phase130_universal_nonclifford_bochner_sum_zero
   | 3, 2 => !![0, -2, 0, 0; 0, 0, 0, 0; 0, 0, 0, -2; 0, 0, 0, 0]
   | _, _ => 0
 
-/-- İkili `(i, k)` ve `(j, l)` dış-kare eğrilik matrisi `{M_ij, M_kl} - {M_il, M_kj}`. -/
+/-- Pairwise `(i, k)` and `(j, l)` exterior-square curvature matrix `{M_ij, M_kl} - {M_il, M_kj}`. -/
 @[expose] public def p130F2 {r : ℕ} (M : Fin 5 → Fin 5 → Matrix (Fin r) (Fin r) ℤ)
     (i k j l : Fin 5) : Matrix (Fin r) (Fin r) ℤ :=
   (M i j * M k l + M k l * M i j) - (M i l * M k j + M k j * M i l)
@@ -254,17 +254,17 @@ private theorem p130_bpst_building_blocks_exact :
       192) := by
   decide +kernel
 
-/-- **130-THM-2 (`n = 5` Tam 5-Chern BPST-Çarpım Bochner–Weitzenböck Kaçışı, `B₁ ≠ 0`):**
-1. Kesin tam-sayı `BPST(0,1)` (`rk = 2`) ve `BPST(0,1) ⊠ BPST(2,3)` (`rk = 4`) yapı taşları
-   Hermityen, izsiz, HYM olup `c₂ = -12, -24`, `(0,1)(2,3)` dörtlü `c₄`-katkısı `+864`
-   (`3 × 288`), `T₁ - T₂ = +48` ve `+192` verir.
-2. `S₅`-simetrik `45` çarpım BPST (`rk = 180`, ölçek `1`) + `10` tek-düzlem BPST (`rk = 20`,
-   ölçek `6`) + `124` düz trivial blok (`rk = 124`) toplamı **rank `R = 324`** üzerinde
-   **tüm beş Chern formunu (`ch = 324 cos ω`) kesin olarak sağlar** (`-648 = -2·324`,
-   `+7776 = +24·324`, tek Chern'ler `0`) ve **`T₁ - T₂ = +112320 > 0`** ile `128-THM-5`
-   Clifford duvarını noktasal `B₁ ≠ 0` uzayında tam-sayısal olarak kırar.
-3. Evrensel Hodge–Riemann özdeşliği: `tr(F₀⁴) = +r ω⁴` ve `tr(F₀²) = -r ω²` iken
-   `tr((F₀² + ω² I_r)²) = r - 2 r + r = 0` otomatik sağlanır. -/
+/-- **130-THM-2 (`n = 5` Full 5-Chern BPST-Product Bochner–Weitzenböck Escape, `B₁ ≠ 0`):**
+1. Exact integer `BPST(0,1)` (`rk = 2`) and `BPST(0,1) ⊠ BPST(2,3)` (`rk = 4`) building blocks are
+   Hermitian, traceless, HYM, giving `c₂ = -12, -24`, `(0,1)(2,3)` quadruple `c₄`-contribution
+   `+864` (`3 × 288`), and `T₁ - T₂ = +48` and `+192`.
+2. The `S₅`-symmetric sum of `45` product BPSTs (`rk = 180`, scale `1`) + `10` single-plane BPSTs
+   (`rk = 20`, scale `6`) + `124` flat trivial blocks (`rk = 124`) on **rank `R = 324`**
+   **precisely satisfies all five Chern forms (`ch = 324 cos ω`)** (`-648 = -2·324`,
+   `+7776 = +24·324`, odd Chern forms `0`) and breaks the `128-THM-5` Clifford wall in the
+   pointwise `B₁ ≠ 0` space with exact integer **`T₁ - T₂ = +112320 > 0`**.
+3. Universal Hodge–Riemann identity: when `tr(F₀⁴) = +r ω⁴` and `tr(F₀²) = -r ω²`,
+   `tr((F₀² + ω² I_r)²) = r - 2 r + r = 0` holds automatically. -/
 public theorem phase130_exact_bpst_product_5chern_bochner_escape_at_n5 :
     (Matrix.trace (p130F2 p130Bpst01 0 1 0 1) = -12 ∧
      Matrix.trace (p130F2 p130BpstProd0123 0 1 0 1) = -24 ∧
@@ -294,9 +294,9 @@ public theorem phase130_exact_bpst_product_5chern_bochner_escape_at_n5 :
     ⟨p130_bpst_building_blocks_exact.2.2.2.1, p130_bpst_building_blocks_exact.2.2.2.2.2.2.2.2⟩,
     by norm_num, fun r => by ring⟩
 
--- === 3. HAMLE 1B (130-THM-3): TÜM-M YARI-HOMOJEN PROJEKTİF ENGEL & BF ÇEKİRDEĞİ ===
+-- === 3. MOVE 1B (130-THM-3): ALL-M SEMI-HOMOGENEOUS PROJECTIVE OBSTRUCTION & BF KERNEL ===
 
-/-- `E₁^{0, 2}` üzerindeki 4-bileşenli Buchweitz–Flenner Atiyah lineer haritası
+/-- 4-component Buchweitz–Flenner Atiyah linear map on `E₁^{0, 2}`:
 `Φ(λ)_p = ∑ j, λ_j c_j a_j^p` (`p = 0, 1, 2, 3`). -/
 @[expose] public noncomputable def p130AtiyahMap (M : ℕ) (a c : Fin M → ℝ) :
     (Fin M → ℝ) →ₗ[ℝ] (Fin 4 → ℝ) where
@@ -308,17 +308,17 @@ public theorem phase130_exact_bpst_product_5chern_bochner_escape_at_n5 :
     ext p
     simp [Finset.mul_sum, mul_assoc]
 
-/-- **130-THM-3 (Tüm-`M` Yarı-Homojen 3-Terimli Monad Projektif Engeli & BF Çekirdeği):**
-Her `M : ℕ`, her ikili-ayrık reel eğim `a : Fin M → ℝ`, `D = u² - 4v < 0` ve `Sec₂(𝕊₅⁺)`
-reküransını sağlayan her sıfır-dışı ağırlık dizisi `c : Fin M → ℝ` (ister doğru demeti ister
-Mukai rank-`q_j⁵` basit yarı-homojen vektör demeti!) için:
-1. **`5 ≤ M` zorunludur** (`M ≤ 4` için Lagrange derece-`≤ 3` ayırıcısı `c ≡ 0` zorlar).
-2. **Evrensel Projektif / `B`-Alanı 1. Mertebe Engeli:** Her skaler büküm `b : ℝ` için
-   `a j - b ≠ 0` sağlayan en az `M - 1 ≥ 4` indis vardır — hiçbir skaler `B`-alanı kaydırması
-   10 non-`Θ` Markman yönündeki 1. mertebe `E₁^{0, 2}` engelini yok edemez!
-3. **Evrensel Buchweitz–Flenner Yarı-Düzenlilik Çekirdeği:**
-   `1 ≤ M - 4 ≤ Module.finrank ℝ (LinearMap.ker (p130AtiyahMap M a c))` ve her çokluk
-   `m : Fin M → ℕ` (`∀ j, 1 ≤ m j`) için `10 ≤ 10 * ((∑ j, m j ^ 2) - 4)`. -/
+/-- **130-THM-3 (All-`M` Semi-Homogeneous 3-Term Monad Projective Obstruction & BF Kernel):**
+For every `M : ℕ`, every pairwise-distinct real slopes `a : Fin M → ℝ`, and every non-zero weight
+sequence `c : Fin M → ℝ` satisfying `D = u² - 4v < 0` and the `Sec₂(𝕊₅⁺)` recurrence (whether
+line bundles or Mukai rank-`q_j⁵` simple semi-homogeneous vector bundles!):
+1. **`5 ≤ M` is forced** (for `M ≤ 4`, the Lagrange degree-`≤ 3` separator forces `c ≡ 0`).
+2. **Universal Projective / `B`-Field 1st-Order Obstruction:** For every scalar twist `b : ℝ`,
+   there are at least `M - 1 ≥ 4` indices satisfying `a j - b ≠ 0` — no scalar `B`-field shift
+   can annihilate the 1st-order `E₁^{0, 2}` obstruction in the 10 non-`Θ` Markman directions!
+3. **Universal Buchweitz–Flenner Semi-Regularity Kernel:**
+   `1 ≤ M - 4 ≤ Module.finrank ℝ (LinearMap.ker (p130AtiyahMap M a c))` and for every
+   multiplicity `m : Fin M → ℕ` (`∀ j, 1 ≤ m j`), `10 ≤ 10 * ((∑ j, m j ^ 2) - 4)`. -/
 public theorem phase130_universal_semihom_monad_projective_obstruction_and_bf_kernel
     (M : ℕ) (a c : Fin M → ℝ) (u v : ℝ)
     (hinj : Function.Injective a)
@@ -440,10 +440,10 @@ public theorem phase130_universal_semihom_monad_projective_obstruction_and_bf_ke
             have hj := hm j; nlinarith
     omega
 
--- === 4. HAMLE 2A (130-THM-4): X₅(U₁, U₂)/G_M KONİFOLD & p ≢ 1 (mod 5) FROBENIUS ===
+-- === 4. MOVE 2A (130-THM-4): X₅(U₁, U₂)/G_M CONIFOLD & p ≢ 1 (mod 5) FROBENIUS ===
 
-/-- `X₅(t₁, t₂)/G_M` üzerindeki `G_M` grubu (`|G_M| = 125`) ile değişmez Griffiths
-karakterlerinin `k = 1..5` Hodge dağılımını hesaplar. -/
+/-- Computes the `k = 1..5` Hodge distribution of Griffiths characters invariant under
+the group `G_M` (`|G_M| = 125`) on `X₅(t₁, t₂)/G_M`. -/
 @[expose] public def p130X5HodgeCounts : List ℕ :=
   let gm : List (Fin 5 × Fin 5 × Fin 5 × Fin 5 × Fin 5) :=
     (List.finRange 5).flatMap fun a0 =>
@@ -477,17 +477,17 @@ karakterlerinin `k = 1..5` Hodge dağılımını hesaplar. -/
 private theorem p130X5HodgeCounts_exact : p130X5HodgeCounts = [125, 0, 2, 4, 2, 0] := by
   decide +kernel
 
-/-- **130-THM-4 (Minimal Non-Shimura `X₅(U₁, U₂)/G_M` Kapalı-Biçimli Konifold Yeri ve
-Evrensel `p ≢ 1 (mod 5)` Frobenius Karakter-Permütasyon Teoremi):**
-1. Her cisim `K` (`(2 : K) ≠ 0`) ve `1 + r ≠ 0, 1 + 2 r ≠ 0` için
-   `U₁ = 3125 / ((1 + r)(1 + 2 r))`, `U₂ = 3125 r³ / (4 (1 + r)(1 + 2 r)²)` parametrik
-   eğrisi, `B = r A` ile kesin Jacobian tekillik sistemini
-   `3125 A² = U₁(A + B)(A + 2 B)` ve `3125 B³ = 4 U₂(A + B)(A + 2 B)²` özdeş olarak çözer;
-   `r = 0` sınırında `(3125, 0)` verir ve `16 · (3125 / 16) = 3125` sınırına bağlanır.
-2. **Evrensel `p ≢ 1 (mod 5)` Frobenius Karakter-Permütasyonu:** `p % 5 ≠ 1` olan her `p : ℕ`
-   ve her `0 ≠ v : Fin 6 → ZMod 5` için `(p : ZMod 5) • v ≠ v` (hiçbir aşikâr-olmayan
-   `G_M`-karakteri sabit kalmaz ⇒ `Tr(Frob_p | H⁴_prim(X₅)) = Tr(Frob_p | H⁴_8(X₅)^{G_M})`).
-3. `|G_M| = 125` ve kesin Hodge vektörü `[0, 2, 4, 2, 0]`. -/
+/-- **130-THM-4 (Minimal Non-Shimura `X₅(U₁, U₂)/G_M` Closed-Form Conifold Locus and
+Universal `p ≢ 1 (mod 5)` Frobenius Character-Permutation Theorem):**
+1. For every field `K` (`(2 : K) ≠ 0`) and `1 + r ≠ 0, 1 + 2 r ≠ 0`, the parametric curve
+   `U₁ = 3125 / ((1 + r)(1 + 2 r))`, `U₂ = 3125 r³ / (4 (1 + r)(1 + 2 r)²)`
+   identically solves the exact Jacobian singularity system with `B = r A`,
+   `3125 A² = U₁(A + B)(A + 2 B)` and `3125 B³ = 4 U₂(A + B)(A + 2 B)²`;
+   at the boundary `r = 0` it yields `(3125, 0)` and connects to the boundary `16 · (3125 / 16) = 3125`.
+2. **Universal `p ≢ 1 (mod 5)` Frobenius Character Permutation:** For every `p : ℕ` with `p % 5 ≠ 1`
+   and every `0 ≠ v : Fin 6 → ZMod 5`, `(p : ZMod 5) • v ≠ v` (no nontrivial
+   `G_M`-character remains fixed ⇒ `Tr(Frob_p | H⁴_prim(X₅)) = Tr(Frob_p | H⁴_8(X₅)^{G_M})`).
+3. `|G_M| = 125` and exact Hodge vector `[0, 2, 4, 2, 0]`. -/
 public theorem phase130_x5_exact_conifold_locus_and_frobenius_character_vanishing :
     (∀ {K : Type*} [Field K] (A r : K),
       (2 : K) ≠ 0 → 1 + r ≠ 0 → 1 + 2 * r ≠ 0 →
@@ -535,10 +535,10 @@ public theorem phase130_x5_exact_conifold_locus_and_frobenius_character_vanishin
     have : Fact (Nat.Prime 5) := ⟨by decide⟩
     exact mul_ne_zero hp1 hvi hi
 
--- === 5. HAMLE 2B (130-THM-5): 3-PARAMETRELİ X₄/G KONİK DEMET ÇÖKÜŞÜ & (0, 3, 10, 3, 0) ===
+-- === 5. MOVE 2B (130-THM-5): 3-PARAMETER X₄/G CONIC BUNDLE COLLAPSE & (0, 3, 10, 3, 0) ===
 
-/-- 3-parametreli kuartik 4-katlılar `X4_3pA/G` ve `X4_3pE/G` için `(|G|, h^{3,1}, h^{2,2},
-h^{1,3})` Hodge sayımını `(ZMod 4)⁶` karakter grubundan kesin hesaplar. -/
+/-- Computes the exact `(|G|, h^{3,1}, h^{2,2},
+h^{1,3})` Hodge counts for the 3-parameter quartic 4-folds `X4_3pA/G` and `X4_3pE/G` from the `(ZMod 4)⁶` character group. -/
 @[expose] public def p130X4HodgeCounts
     (m1 m2 m3 : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) : List ℕ :=
   let g4 : List (ℕ × ℕ × ℕ × ℕ × ℕ) :=
@@ -573,16 +573,16 @@ private theorem p130X4HodgeCounts_exact :
       [16, 3, 10, 3] := by
   decide +kernel
 
-/-- **130-THM-5 (Minimal 3-Parametreli `(0, 3, *, 3, 0)` Kuartik Dikotomisi — `X4_3pA/G`
-Konik Demet Çöküşü ve Konik-Demetsiz Non-Shimura `X4_3pE/G` Kuadratik İndirgemesi):**
-1. `X4_3pA/G` (`|G| = 32`, `Hodge = [0, 3, 7, 3, 0]`): Her cisim `K` üzerinde `u_k = P_k² w_k`
-   dönüşümü altında `∑ (u_k + P_k⁴ / u_k) = t₁ P₁ P₂ + t₂ P₂ P₃ + t₃ P₁ P₃` denklemi
-   `(ℙ¹)³` üzerinde `(P₁ : P₂ : P₃)` cinsinden 2. derece homojen bir **konik demete** çöker
-   (Conte–Murre / Voisin ⇒ Hodge Varsayımı otomatik!).
-2. `X4_3pE/G` (`|G| = 16`, `Hodge = [0, 3, 10, 3, 0]`, `MT = SO(6, 10)`): Her cisim `K`
-   üzerinde açık-torus kuadratik indirgemesi
+/-- **130-THM-5 (Minimal 3-Parameter `(0, 3, *, 3, 0)` Quartic Dichotomy — `X4_3pA/G`
+Conic Bundle Collapse and Conic-Bundle-Free Non-Shimura `X4_3pE/G` Quadratic Reduction):**
+1. `X4_3pA/G` (`|G| = 32`, `Hodge = [0, 3, 7, 3, 0]`): Over every field `K`, under the change of variables
+   `u_k = P_k² w_k`, the equation `∑ (u_k + P_k⁴ / u_k) = t₁ P₁ P₂ + t₂ P₂ P₃ + t₃ P₁ P₃`
+   collapses to a **conic bundle** homogeneous of degree 2 in `(P₁ : P₂ : P₃)` over `(ℙ¹)³`
+   (Conte–Murre / Voisin ⇒ Hodge Conjecture automatic!).
+2. `X4_3pE/G` (`|G| = 16`, `Hodge = [0, 3, 10, 3, 0]`, `MT = SO(6, 10)`): Over every field `K`,
+   open-torus quadratic reduction
    `y₁² + (m₃⁴/y₄ + m₂⁴/y₄² + y₄ + 1 - t₁ m₁ - t₂ m₂ - t₃ m₃) y₁ + m₁⁴ y₄³/(m₂⁴ m₃⁴) = 0`.
-3. Her iki Hodge vektörünün `(ZMod 4)⁶` karakter grubundan çekirdek doğrulaması. -/
+3. Kernel verification of both Hodge vectors from the `(ZMod 4)⁶` character group. -/
 public theorem phase130_x4_3param_conic_bundle_collapse_and_nonconic_031030_reduction :
     (∀ {K : Type*} [Field K] (P1 P2 P3 w1 w2 w3 t1 t2 t3 : K),
       P1 ≠ 0 → P2 ≠ 0 → P3 ≠ 0 → w1 ≠ 0 → w2 ≠ 0 → w3 ≠ 0 →
@@ -628,14 +628,14 @@ public theorem phase130_x4_3param_conic_bundle_collapse_and_nonconic_031030_redu
         rw [hrel, h]
       exact (mul_eq_zero.mp hmul).resolve_left hy1
 
--- === 6. FAZ 130 (RAPOR 40) ANA SENTEZ TEOREMİ ===
+-- === 6. PHASE 130 (REPORT 40) MASTER SYNTHESIS THEOREM ===
 
-/-- **Faz 130 (Rapor 40) Ana Sentez Teoremi:**
-Clifford-dışı evrensel Bochner `T₁ + T₂ = 0` yasası (`130-THM-1`), `n = 5` tam-sayısal 5-Chern
-BPST-çarpım kaçışı (`130-THM-2`), tüm-`M` yarı-homojen monad projektif engeli & BF çekirdeği
-(`130-THM-3`), `X₅/G_M` konifold + `p ≢ 1 (mod 5)` Frobenius karakter-permütasyonu (`130-THM-4`)
-ve 3-parametreli kuartik konik-demet dikotomisi (`130-THM-5`) tek bir sıfır-`sorry` pakette
-birleşir. -/
+/-- **Phase 130 (Report 40) Master Synthesis Theorem:**
+The non-Clifford universal Bochner `T₁ + T₂ = 0` law (`130-THM-1`), `n = 5` integral 5-Chern
+BPST-product avoidance (`130-THM-2`), all-`M` semihomogeneous monad projective obstruction & BF kernel
+(`130-THM-3`), `X₅/G_M` conifold + `p ≢ 1 (mod 5)` Frobenius character permutation (`130-THM-4`),
+and 3-parameter quartic conic-bundle dichotomy (`130-THM-5`) combine into a single zero-`sorry`
+package. -/
 public theorem phase130_nonclifford_bochner_projective_monad_and_nonshimura_master_synthesis :
     (∀ (n r : ℕ) (M : Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ),
       ∑ k : Fin n, M k k = 0 →

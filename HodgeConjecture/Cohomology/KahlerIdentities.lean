@@ -57,7 +57,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Noktasal ve Global Lefschetz Operatörleri (L ve Λ) ===
+-- === SECTION 1: Pointwise and Global Lefschetz Operators (L and Λ) ===
 
 /-- Helper: `altDomCast` composition of two degree equalities. -/
 private lemma altDomCast_trans {n a b c : ℕ} (h1 : a = b) (h2 : b = c)
@@ -772,7 +772,7 @@ theorem globalDualLefschetz_delStar {n k : ℕ} {M : Type*}
     globalDualLefschetz_conj g, ← hconj_delStar k, conjForm_involutive] at h
   exact h
 
--- === BÖLÜM 2: ℂⁿ Üzerinde Noktasal ve Düz-Uzay Kähler Özdeşliği ===
+-- === SECTION 2: Pointwise and Flat-Space Kähler Identity on ℂⁿ ===
 
 /-- Constant coordinate `(1, 0)`-form `dz_j : (Fin n → ℂ) [⋀^Fin 1]→L[ℝ] ℂ` (`![v] ↦ v j`). -/
 def dzForm (n : ℕ) (j : Fin n) : (Fin n → ℂ) [⋀^Fin 1]→L[ℝ] ℂ :=
@@ -1906,7 +1906,7 @@ theorem flat_kahler_identity_dbar_succ {n m : ℕ}
       (by omega : 2 * n - (m + 1) ≤ 2 * n), altDomCast_trans]
   · simp [localDelStarStd, hm]
 
--- === BÖLÜM 3: Holomorfik Karesel Kähler Normal Koordinatları & Global Kähler Özdeşlikleri ===
+-- === SECTION 3: Holomorphic Quadratic Kähler Normal Coordinates & Global Kähler Identities ===
 
 /-- Helper: an alternating form-valued map has zero Fréchet derivative at `z₀` iff every vector
 evaluation `z ↦ f z v` has zero Fréchet derivative at `z₀`. -/
@@ -3893,7 +3893,7 @@ theorem global_kahler_identity_del_succ {n m : ℕ} {M : Type*}
     conjForm_smul_complex, conjForm_delStar, conjForm_involutive] at h
   simpa using h
 
--- === BÖLÜM 4: Kähler Laplasyen Özdeşlikleri (Δ_d = 2 Δ_{∂̄} = 2 Δ_∂) & Lefschetz Komütasyonu ===
+-- === SECTION 4: Kähler Laplacian Identities (Δ_d = 2 Δ_{∂̄} = 2 Δ_∂) & Lefschetz Commutation ===
 
 /-- **First Kähler Cross-Vanishing Identity at Degree `0`**: `∂* (∂̄ α) = 0` for every `0`-form! -/
 theorem globalDbar_delStar_anticomm_zero {n : ℕ} {M : Type*}
@@ -4534,7 +4534,7 @@ theorem globalDualLefschetz_mem_harmonicDeRham {n k : ℕ} {M : Type*}
   rw [HarmonicDeRhamForms, LinearMap.mem_ker, ← globalLaplacianDeRham_comm_dualLefschetz g α,
     show globalLaplacianDeRham g (k + 2) α = 0 from hα, map_zero]
 
--- === BÖLÜM 5: Somut KahlerLaplacianPackage, BigradedKahlerHarmonicPackage & Harmonik Hodge ===
+-- === SECTION 5: Concrete KahlerLaplacianPackage, BigradedKahlerHarmonicPackage & Harmonic Hodge ===
 
 /-- Total graded `∂*` operator on `TotalSmoothForms n M = ⨁_k Ω^k(M)`. -/
 def totalDelStar {n : ℕ} {M : Type u}

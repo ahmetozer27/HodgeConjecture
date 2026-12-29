@@ -72,7 +72,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Standart Reel Baz, Holomorfik Yön Korunumu ve Determinant Yasası ===
+-- === SECTION 1: Standard Real Basis, Holomorphic Orientation Preservation, and Determinant Law ===
 
 /-- Canonical bijection `Fin (2 * N) ≃ Fin N × Fin 2` pairing real and imaginary coordinates
 `2 * j ↦ (j, 0)` and `2 * j + 1 ↦ (j, 1)`. -/
@@ -534,7 +534,7 @@ theorem topAlt_compCLM_stdRealBasis {N : ℕ}
   · simpa [μRe] using hreal μRe
   · simpa [μIm] using hreal μIm
 
--- === BÖLÜM 2: C^∞ Diferansiyel Formlar ve Kompakt Birlik Bölünmeleri ===
+-- === SECTION 2: C^∞ Differential Forms and Compact Partitions of Unity ===
 
 /-- A `C^∞` complex-valued differential `k`-form on a complex `N`-manifold `M`
 (identical to `SmoothDifferentialForm` except `ContDiffOn ℝ ∞` so smooth partitions of unity
@@ -963,7 +963,7 @@ theorem exists_finiteChartPartitionOfUnity (N : ℕ) (M : Type*)
       rw [hfin_eq]
       exact f.sum_eq_one (Set.mem_univ y) }⟩
 
--- === BÖLÜM 3: Yönlü Manifold İntegrali, Atlas Bağımsızlığı ve Sıkı Pozitiflik ===
+-- === SECTION 3: Oriented Manifold Integration, Atlas Independence, and Strict Positivity ===
 
 /-- Helper: finite sums of integrable functions on a set are integrable. -/
 private lemma integrableOn_finset_sum_helper {E F ι : Type*} [MeasurableSpace E]
@@ -1530,7 +1530,7 @@ lemma smoothManifoldIntegral_pos_of_pos {N : ℕ} {M : Type*}
     0 < (smoothManifoldIntegral N M α).re :=
   manifoldIntegral_pos_of_pos (SmoothDifferentialForm.toCInf (2 * N) α) hnonneg he₀ hw₀ hpos
 
--- === BÖLÜM 4: Öklid ve Global Manifold Stokes Teoremi (∫_M dη = 0) ===
+-- === SECTION 4: Euclidean and Global Manifold Stokes' Theorem (∫_M dη = 0) ===
 
 /-- Helper: exterior derivative of the constant zero form vanishes everywhere. -/
 private lemma extDeriv_zero_at {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1855,7 +1855,7 @@ theorem smoothManifoldIntegral_extDeriv_eq_zero {N : ℕ} (hN : 1 ≤ N) {M : Ty
   rw [hcast]
   exact manifoldIntegral_cinfExtDeriv_eq_zero hN (SmoothDifferentialForm.toCInf (2 * N - 1) η)
 
--- === BÖLÜM 5: Kanonik de Rham Kohomolojisi, deRhamTraceTop & Projektif Hacim Pozitifliği ===
+-- === SECTION 5: Canonical de Rham Cohomology, deRhamTraceTop & Projective Volume Positivity ===
 
 /-- Closed smooth differential `k`-forms `Z^k_{dR}(M) = ker(d_k)` on a complex manifold `M`. -/
 def ClosedSmoothForms (N : ℕ) (M : Type*)

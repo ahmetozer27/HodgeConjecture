@@ -8,45 +8,48 @@ public import HodgeConjecture.Research.WeilIrreducibilityAndSixfoldLift
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
 /-!
-# Faz 39: 6-Katlı `B_t = A_t × E²` Üzerindeki `Ω₂₀(δ)` ve `W_K(A_t)` Geri Kazanımı
+# Phase 39: `Ω₂₀(δ)` on the 6-Fold `B_t = A_t × E²` and Recovery of `W_K(A_t)`
 
-Bu bağımsız modül **tek bir yeni `structure` dahi tanımlamadan** (`0 structure`), Faz 38'de
-kurulan 20-boyutlu Calabi–Yau 3-katlı tipi alt uzay `W₂₀⁺(δ) = sixfoldCY3Subspace δ ⊂ H³(B_t, ℚ)`
-üzerinden 4-katlı `A_t` üzerindeki 2-boyutlu `W_K(A_t) ⊂ H⁴(A_t, ℚ)` Weil sınıflarının Künneth
-büzmesiyle **tam ve saf olarak geri kazanıldığını** her `δ ≠ 0` için (özellikle norm-dışı `δ = 3`
-ve `δ = 2`!) ilk ilkelerden koşulsuz kanıtlar (`0 sorry`, `0 axiom`, `0 opaque`):
+Without defining **even a single new `structure`** (`0 structure`), this standalone module
+unconditionally proves from first principles (`0 sorry`, `0 axiom`, `0 opaque`) that for every
+`δ ≠ 0` (in particular the non-norm `δ = 3` and `δ = 2`!), the 2-dimensional Weil classes
+`W_K(A_t) ⊂ H⁴(A_t, ℚ)` on the 4-fold `A_t` are **exactly and purely recovered** via Künneth
+contraction from the 20-dimensional Calabi–Yau 3-fold-type subspace
+`W₂₀⁺(δ) = sixfoldCY3Subspace δ ⊂ H³(B_t, ℚ)` constructed in Phase 38:
 
-1. **Bölüm 1 — `K`-Genliği `B`, `Re B = 0` ve Tam Ranklı Simplektik Polarizasyon `M = Im B`**:
+1. **Section 1 — `K`-Amplitude `B`, `Re B = 0`, and Full-Rank Symplectic Polarization `M = Im B`**:
    - `sixfoldWedgeAmp_skew`: `B(ξ, η) = -B(η, ξ)`.
-   - `sixfoldWedgeAmp_re_eq_zero_on_CY3`: Her `δ ≠ 0` için `W₂₀⁺(δ)` üzerinde `Re B = 0` özdeş
-     olarak sıfırdır.
-   - `sixfoldSympMatrix_skew_and_inv` ve `sixfoldSympForm_nondegenerate`: `M = Im B` matrisi
-     `W₂₀⁺(δ)` üzerinde ters-simetrik, blok-köşegen `2 × 2` yapılı ve **tam ranklı (`rank = 20`)**
-     bir simplektik polarizasyondur (`M * M⁻¹ = 1`, `M⁻¹ * M = 1`).
+   - `sixfoldWedgeAmp_re_eq_zero_on_CY3`: For every `δ ≠ 0`, `Re B = 0` vanishes identically on
+     `W₂₀⁺(δ)`.
+   - `sixfoldSympMatrix_skew_and_inv` and `sixfoldSympForm_nondegenerate`: The matrix `M = Im B`
+     is a skew-symmetric, block-diagonal `2 × 2`-structured, and **full-rank (`rank = 20`)**
+     symplectic polarization on `W₂₀⁺(δ)` (`M * M⁻¹ = 1`, `M⁻¹ * M = 1`).
 
-2. **Bölüm 2 — Gerçek Dış Cebirler `H•(B_t), H•(A_t), H•(E²)` ve Lif İntegrali / İzdüşüm Formülü**:
-   - Mathlib'in `ExteriorAlgebra ℚ` yapısı üzerinde `CohB`, `CohA`, `CohE`, geri çekmeler
-     `pullA`, `pullE`, temel sınıf integrali `intE2` ve lif itmesi `pushforwardA` kurulur.
-   - `pushforwardA_pullA_mul_pullE`: Her `α : CohA`, `β : CohE` için
-     `π₁*(π₁* α ∧ π₂* β) = (∫_{E²} β) · α` tam izdüşüm formülü kanıtlanır.
+2. **Section 2 — Real Exterior Algebras `H•(B_t), H•(A_t), H•(E²)` and Fiber Integral / Projection Formula**:
+   - Over Mathlib's `ExteriorAlgebra ℚ`, `CohB`, `CohA`, `CohE`, the pullbacks `pullA`, `pullE`,
+     the fundamental class integral `intE2`, and the fiber pushforward `pushforwardA` are
+     constructed.
+   - `pushforwardA_pullA_mul_pullE`: For all `α : CohA`, `β : CohE`, the exact projection formula
+     `π₁*(π₁* α ∧ π₂* β) = (∫_{E²} β) · α` is proved.
 
-3. **Bölüm 3 — Kanonik Casimir `(3,3)`-Sınıfı `Ω₂₀(δ)` ve Evrensel Parçalanma Kimliği**:
+3. **Section 3 — Canonical Casimir `(3,3)`-Class `Ω₂₀(δ)` and Universal Decomposition Identity**:
    - `Ω₂₀(δ) := (1/2) ∑_{p,q} (M⁻¹)_{pq} · φ(w_p) ∧ φ(w_q) ∈ ⋀² W₂₀⁺(δ) ⊂ H⁶(B_t, ℚ)`.
-   - `omega20_exact_decomposition`: **Her `δ ≠ 0` için**
+   - `omega20_exact_decomposition`: **For every `δ ≠ 0`**,
      `Ω₂₀(δ) = -(4δ/3) · Ω_{6,inv}(δ)³ + 20 · Im(g₀ ∧ g₁ ∧ g₂ ∧ g₃ ∧ g₄ ∧ g₅)`.
 
-4. **Bölüm 4 — Tam 35-Boyutlu `su(h₆(δ))`-Değişmezlik, Saf Hodge `(3,3)` ve `E²` Üzerinde `(1,1)`**:
-   - `TrivSqZeroExt` türevi `extDeriv` ile `omega20_suH6_invariant` (tüm `su(h₆(δ))` cebiri için),
-     `omega20_is_pure_hodge33` (`D_{J_B} Ω₂₀ = 0`) ve `e2_contraction_classes_are_hodge11`
-     (`Re(g₂∧g₅)`, `Im(g₂∧g₅)`, `Ω_{E,inv}` sınıflarının `E²` üzerinde `(1,1)` olduğu) kanıtlanır.
+4. **Section 4 — Full 35-Dimensional `su(h₆(δ))`-Invariance, Pure Hodge `(3,3)`, and `(1,1)` on `E²`**:
+   - Via the `TrivSqZeroExt` derivation `extDeriv`, `omega20_suH6_invariant` (for the full
+     `su(h₆(δ))` algebra), `omega20_is_pure_hodge33` (`D_{J_B} Ω₂₀ = 0`), and
+     `e2_contraction_classes_are_hodge11` (that the classes `Re(g₂∧g₅)`, `Im(g₂∧g₅)`, `Ω_{E,inv}`
+     are `(1,1)` on `E²`) are proved.
 
-5. **Bölüm 5 — Saf Künneth Büzmesi, Doğrusal Bağımsızlık ve Cebirsellik Denkliği**:
-   - `omega20_exact_kunneth_contractions`: Her `δ ≠ 0` için `Ω₂₀(δ)`'nın `E²` üzerindeki `(1,1)`
-     sınıflarla büzmeleri sıfır bulaşmayla saf Weil ve polarizasyon sınıflarını verir:
+5. **Section 5 — Pure Künneth Contraction, Linear Independence, and Algebraicity Equivalence**:
+   - `omega20_exact_kunneth_contractions`: For every `δ ≠ 0`, contractions of `Ω₂₀(δ)` with
+     `(1,1)` classes on `E²` yield pure Weil and polarization classes with zero contamination:
      `⟨Ω₂₀(δ), Im(g₂∧g₅)⟩ = -40 · w_re`, `⟨Ω₂₀(δ), Re(g₂∧g₅)⟩ = -40 · w_im`,
      `⟨Ω₂₀(δ), Ω_{E,inv}(δ)⟩ = -8 · Ω_{A,inv}(δ)²`.
-   - `suInvariantsA_linearIndependent` ve `weilSpaceA_finrank_eq_two`: `{Ω_{A,inv}², w_re, w_im}`
-     doğrusal bağımsız (`dim = 3`), `W_K(A_t)` tam 2-boyutludur.
+   - `suInvariantsA_linearIndependent` and `weilSpaceA_finrank_eq_two`: `{Ω_{A,inv}², w_re, w_im}`
+     is linearly independent (`dim = 3`), and `W_K(A_t)` is strictly 2-dimensional.
    - `sixfold_omega20_algebraicity_equiv` & `phase39_sixfold_casimir_weil_recovery_synthesis`.
 -/
 
@@ -58,30 +61,30 @@ namespace HodgeConjecture.Research
 
 open scoped BigOperators Matrix
 
--- === BÖLÜM 1: K-Genliği B(ξ, η), Re B = 0 ve Tam Ranklı Simplektik Polarizasyon Im B ===
+-- === SECTION 1: K-Amplitude B(ξ, η), Re B = 0, and Full-Rank Symplectic Polarization Im B ===
 
 section SixfoldSymplecticPolarization
 
-/-- `{0..5}` kümesinin sözlük sırasındaki 20 adet 3-elemanlı altkümesi (`j ↔ j.rev = 19 - j`
-tümleyen çiftleridir). -/
+/-- The 20 lexicographically ordered 3-element subsets of `{0..5}` (`j ↔ j.rev = 19 - j`
+are complementary pairs). -/
 def triple6 : Fin 20 → Fin 6 × Fin 6 × Fin 6 :=
   ![(0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 1, 5), (0, 2, 3),
     (0, 2, 4), (0, 2, 5), (0, 3, 4), (0, 3, 5), (0, 4, 5),
     (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5),
     (1, 4, 5), (2, 3, 4), (2, 3, 5), (2, 4, 5), (3, 4, 5)]
 
-/-- `g_{I_j} ∧ g_{I_j^c} = ε_j · g_{012345}` birleştirme işareti (`ε_{19-j} = -ε_j`). -/
+/-- The joining sign in `g_{I_j} ∧ g_{I_j^c} = ε_j · g_{012345}` (`ε_{19-j} = -ε_j`). -/
 def tripleMergeSign : Fin 20 → ℚ :=
   ![1, -1, 1, -1, 1, -1, 1, 1, -1, 1,
     -1, 1, -1, -1, 1, -1, 1, -1, 1, -1]
 
-/-- `h₆(δ) = diag(1, 1, 1, -1, -δ, -δ)` köşegen girişleri. -/
+/-- Diagonal entries of `h₆(δ) = diag(1, 1, 1, -1, -δ, -δ)`. -/
 def sixfoldDiag (δ : ℚ) : Fin 6 → ℚ := ![1, 1, 1, -1, -δ, -δ]
 
-/-- `V⁺` taban elemanlarının `J`-işareti (`+1` `(1,0)` için, `-1` `(0,1)` için). -/
+/-- The `J`-sign of the basis elements of `V⁺` (`+1` for `(1,0)`, `-1` for `(0,1)`). -/
 def sixfoldGSign : Fin 6 → ℚ := ![1, 1, 1, -1, -1, -1]
 
-/-- Kontravaryant Kähler ağırlıkları `|c_a|⁻¹ = (1, 1, 1, 1, δ⁻¹, δ⁻¹)`. -/
+/-- Contravariant Kähler weights `|c_a|⁻¹ = (1, 1, 1, 1, δ⁻¹, δ⁻¹)`. -/
 def sixfoldInvWeight (δ : ℚ) : Fin 6 → ℚ := ![1, 1, 1, 1, δ⁻¹, δ⁻¹]
 
 lemma tripleMergeSign_rev (j : Fin 20) : tripleMergeSign j.rev = -tripleMergeSign j := by
@@ -97,7 +100,7 @@ lemma sixfoldStarCoeff_ne_zero {δ : ℚ} (hδ : δ ≠ 0) (j : Fin 20) :
     sixfoldStarCoeff δ j ≠ 0 := by
   fin_cases j <;> simp [sixfoldStarCoeff, hδ]
 
-/-- `ExtThreeK6 = ⋀³_K K⁶` üzerinde kanonik `K`-çiftdoğrusal dış çarpım genliği:
+/-- Canonical `K`-bilinear wedge-product amplitude on `ExtThreeK6 = ⋀³_K K⁶`:
 `B(ξ, η) = ∑_{j=0}^{19} ε_j · ξ_j · η_{19-j} ∈ K = ℚ(i)`. -/
 def sixfoldWedgeAmp (ξ η : ExtThreeK6) : ℚ × ℚ :=
   (∑ j : Fin 20, tripleMergeSign j * (qmul 1 (ξ j) (η j.rev)).1,
@@ -130,8 +133,8 @@ private lemma sum_fin20_eq_pairs {M : Type*} [AddCommMonoid M] (f : Fin 20 → M
     (f 5 + f 14) + (f 6 + f 13) + (f 7 + f 12) + (f 8 + f 11) + (f 9 + f 10)
   ac_rfl
 
-/-- **`B(ξ, η)` TERS-SİMETRİKTİR (`sixfoldWedgeAmp_skew`)**:
-`(-1)^{3·3} = -1` işareti nedeniyle her `ξ, η ∈ ExtThreeK6` için `B(ξ, η) = -B(η, ξ)`. -/
+/-- **`B(ξ, η)` IS SKEW-SYMMETRIC (`sixfoldWedgeAmp_skew`)**:
+Due to the sign `(-1)^{3·3} = -1`, `B(ξ, η) = -B(η, ξ)` for all `ξ, η ∈ ExtThreeK6`. -/
 theorem sixfoldWedgeAmp_skew (ξ η : ExtThreeK6) :
     sixfoldWedgeAmp ξ η = -(sixfoldWedgeAmp η ξ) := by
   ext
@@ -148,8 +151,8 @@ theorem sixfoldWedgeAmp_skew (ξ η : ExtThreeK6) :
     simp only [Fin.revPerm_apply, Fin.rev_rev, tripleMergeSign_rev, qmul]
     ring
 
-/-- **`Re B|_{W₂₀⁺} = 0` ÖZDEŞ SIFIRLANMASI (`sixfoldWedgeAmp_re_eq_zero_on_CY3`)**:
-Her `δ ≠ 0` için `W₂₀⁺(δ)` üzerindeki iki vektörün `K`-genliğinin gerçel kısmı özdeş sıfırdır! -/
+/-- **IDENTICAL VANISHING `Re B|_{W₂₀⁺} = 0` (`sixfoldWedgeAmp_re_eq_zero_on_CY3`)**:
+For every `δ ≠ 0`, the real part of the `K`-amplitude of any two vectors in `W₂₀⁺(δ)` vanishes identically! -/
 theorem sixfoldWedgeAmp_re_eq_zero_on_CY3 (δ : ℚ) (u v : sixfoldCY3Subspace δ) :
     (sixfoldWedgeAmp u.val v.val).1 = 0 := by
   change ∑ j : Fin 20, tripleMergeSign j * (qmul 1 (u.val j) (v.val j.rev)).1 = 0
@@ -164,14 +167,14 @@ theorem sixfoldWedgeAmp_re_eq_zero_on_CY3 (δ : ℚ) (u v : sixfoldCY3Subspace �
   dsimp only [qmul]
   ring
 
-/-- `W₂₀⁺(δ)` üzerindeki `20` elemanlı kanonik `ℚ`-tabanının `u_o` (gerçel) yarı-ailesi. -/
+/-- The `u_o` (real) half-family of the `20`-element canonical `ℚ`-basis on `W₂₀⁺(δ)`. -/
 def sixfoldBasisURaw (δ : ℚ) (o : Fin 10) : ExtThreeK6 := fun j ↦
   if j = ⟨o.val, by omega⟩ then (1, 0)
   else if j = (⟨o.val, by omega⟩ : Fin 20).rev then
     (δ⁻¹ * sixfoldStarCoeff δ (⟨o.val, by omega⟩ : Fin 20).rev, 0)
   else (0, 0)
 
-/-- `W₂₀⁺(δ)` üzerindeki `20` elemanlı kanonik `ℚ`-tabanının `v_o` (sanal) yarı-ailesi. -/
+/-- The `v_o` (imaginary) half-family of the `20`-element canonical `ℚ`-basis on `W₂₀⁺(δ)`. -/
 def sixfoldBasisVRaw (δ : ℚ) (o : Fin 10) : ExtThreeK6 := fun j ↦
   if j = ⟨o.val, by omega⟩ then (0, 1)
   else if j = (⟨o.val, by omega⟩ : Fin 20).rev then
@@ -244,15 +247,15 @@ lemma sixfoldBasisVRaw_fixed (δ : ℚ) (hδ : δ ≠ 0) (o : Fin 10) :
       simp only [h1, h2, hr1, hr2, ↓reduceIte]
       ext <;> ring
 
-/-- `W₂₀⁺(δ)` içindeki `u_o` (`o : Fin 10`) kanonik taban vektörü. -/
+/-- The canonical basis vector `u_o` (`o : Fin 10`) in `W₂₀⁺(δ)`. -/
 def sixfoldCY3BasisU (δ : ℚ) (hδ : δ ≠ 0) (o : Fin 10) : sixfoldCY3Subspace δ :=
   ⟨sixfoldBasisURaw δ o, sixfoldBasisURaw_fixed δ hδ o⟩
 
-/-- `W₂₀⁺(δ)` içindeki `v_o` (`o : Fin 10`) kanonik taban vektörü. -/
+/-- The canonical basis vector `v_o` (`o : Fin 10`) in `W₂₀⁺(δ)`. -/
 def sixfoldCY3BasisV (δ : ℚ) (hδ : δ ≠ 0) (o : Fin 10) : sixfoldCY3Subspace δ :=
   ⟨sixfoldBasisVRaw δ o, sixfoldBasisVRaw_fixed δ hδ o⟩
 
-/-- `W₂₀⁺(δ)` için 20 elemanlı kanonik `ℚ`-tabanı: `2o ↦ u_o`, `2o+1 ↦ v_o`. -/
+/-- The 20-element canonical `ℚ`-basis for `W₂₀⁺(δ)`: `2o ↦ u_o`, `2o+1 ↦ v_o`. -/
 def sixfoldCY3Basis (δ : ℚ) (hδ : δ ≠ 0) (p : Fin 20) : sixfoldCY3Subspace δ :=
   if p.val % 2 = 0 then sixfoldCY3BasisU δ hδ ⟨p.val / 2, by omega⟩
   else sixfoldCY3BasisV δ hδ ⟨p.val / 2, by omega⟩
@@ -261,7 +264,7 @@ def sixfoldCY3Basis (δ : ℚ) (hδ : δ ≠ 0) (p : Fin 20) : sixfoldCY3Subspac
 def sixfoldSympForm (δ : ℚ) (u v : sixfoldCY3Subspace δ) : ℚ :=
   (sixfoldWedgeAmp u.val v.val).2
 
-/-- Her `(o, o.rev)` bloğunun simplektik girişi:
+/-- Symplectic entry of each `(o, o.rev)` block:
 `m_o(δ) := -2 · ε_o · (δ⁻¹ · cf_{19-o}(δ))`. -/
 def sixfoldSympBlockEntry (δ : ℚ) (o : Fin 10) : ℚ :=
   let j : Fin 20 := ⟨o.val, by omega⟩
@@ -321,11 +324,11 @@ private lemma sixfoldCY3BasisV_val_lt (δ : ℚ) (hδ : δ ≠ 0) (o k : Fin 10)
       intro h; apply hko; exact Fin.ext (congrArg (Fin.val : Fin 20 → ℕ) h)
     simp [hko, hne, hne_rev]
 
-/-- `M = Im B` simplektik Gram matrisi (`20 × 20`) `sixfoldCY3Basis` tabanında. -/
+/-- The symplectic Gram matrix `M = Im B` (`20 × 20`) in the basis `sixfoldCY3Basis`. -/
 def sixfoldSympMatrix (δ : ℚ) (hδ : δ ≠ 0) : Matrix (Fin 20) (Fin 20) ℚ :=
   fun p q ↦ sixfoldSympForm δ (sixfoldCY3Basis δ hδ p) (sixfoldCY3Basis δ hδ q)
 
-/-- `M⁻¹` açık blok-köşegen ters matrisi (`(2o, 2o+1) ↦ -m_o⁻¹`, `(2o+1, 2o) ↦ +m_o⁻¹`). -/
+/-- Explicit block-diagonal inverse matrix `M⁻¹` (`(2o, 2o+1) ↦ -m_o⁻¹`, `(2o+1, 2o) ↦ +m_o⁻¹`). -/
 def sixfoldSympMatrixInv (δ : ℚ) : Matrix (Fin 20) (Fin 20) ℚ :=
   fun p q ↦
     if p.val / 2 = q.val / 2 then
@@ -393,9 +396,9 @@ lemma sixfoldSympMatrix_apply (δ : ℚ) (hδ : δ ≠ 0) (p q : Fin 20) :
     refine Finset.sum_eq_zero fun k _ ↦ ?_
     split_ifs <;> simp
 
-/-- **`M = Im B` TAM RANKLI (`rank = 20`) TERS-SİMETRİK SİMPLEKTİK MATRİSTİR
+/-- **`M = Im B` IS A FULL-RANK (`rank = 20`) SKEW-SYMMETRIC SYMPLECTIC MATRIX
 (`sixfoldSympMatrix_skew_and_inv`)**:
-Her `δ ≠ 0` için `Mᵀ = -M`, `M * M⁻¹ = 1` ve `M⁻¹ * M = 1`. -/
+For every `δ ≠ 0`, `Mᵀ = -M`, `M * M⁻¹ = 1`, and `M⁻¹ * M = 1`. -/
 theorem sixfoldSympMatrix_skew_and_inv (δ : ℚ) (hδ : δ ≠ 0) :
     (sixfoldSympMatrix δ hδ)ᵀ = -sixfoldSympMatrix δ hδ ∧
     sixfoldSympMatrix δ hδ * sixfoldSympMatrixInv δ = 1 ∧
@@ -535,8 +538,8 @@ theorem sixfoldSympMatrix_skew_and_inv (δ : ℚ) (hδ : δ ≠ 0) :
         · simp [hdiv]
       · intro h; exact absurd (Finset.mem_univ r) h
 
-/-- **`Im B` YÖZDEĞERSİZ (NONDEGENERATE) SİMPLEKTİK FORMDUR (`sixfoldSympForm_nondegenerate`)**:
-Her `δ ≠ 0` için `W₂₀⁺(δ)` içinde her `v` ile eşleşmesi sıfır olan tek vektör `0`'dır. -/
+/-- **`Im B` IS A NONDEGENERATE SYMPLECTIC FORM (`sixfoldSympForm_nondegenerate`)**:
+For every `δ ≠ 0`, the only vector in `W₂₀⁺(δ)` whose pairing with every `v` vanishes is `0`. -/
 theorem sixfoldSympForm_nondegenerate (δ : ℚ) (hδ : δ ≠ 0) (u : sixfoldCY3Subspace δ)
     (hu : ∀ v : sixfoldCY3Subspace δ, sixfoldSympForm δ u v = 0) :
     u = 0 := by
@@ -577,7 +580,7 @@ theorem sixfoldSympForm_nondegenerate (δ : ℚ) (hδ : δ ≠ 0) (u : sixfoldCY
 
 end SixfoldSymplecticPolarization
 
--- === BÖLÜM 2: Gerçek Dış Cebirler, Lif İntegrali intE2 ve İzdüşüm Formülü π₁* ===
+-- === SECTION 2: Real Exterior Algebras, Fiber Integral intE2, and Projection Formula π₁* ===
 
 section ExteriorAlgebraPushforward
 
@@ -590,13 +593,13 @@ abbrev CohA : Type := ExteriorAlgebra ℚ (Fin 8 → ℚ)
 /-- `H•(E², ℚ) = ⋀• ℚ⁴`. -/
 abbrev CohE : Type := ExteriorAlgebra ℚ (Fin 4 → ℚ)
 
-/-- `CohB` üreteç 1-formları `e_0, ..., e_{11}`. -/
+/-- Generator 1-forms `e_0, ..., e_{11}` of `CohB`. -/
 def eB (k : Fin 12) : CohB := ExteriorAlgebra.ι ℚ (Pi.single k 1)
 
-/-- `CohA` üreteç 1-formları `e_0, ..., e_7`. -/
+/-- Generator 1-forms `e_0, ..., e_7` of `CohA`. -/
 def eA (k : Fin 8) : CohA := ExteriorAlgebra.ι ℚ (Pi.single k 1)
 
-/-- `CohE` üreteç 1-formları `e_0, ..., e_3` (`B_t` üzerinde `e_8, ..., e_{11}`). -/
+/-- Generator 1-forms `e_0, ..., e_3` of `CohE` (`e_8, ..., e_{11}` on `B_t`). -/
 def eE (k : Fin 4) : CohE := ExteriorAlgebra.ι ℚ (Pi.single k 1)
 
 /-- `H¹(A_t, ℚ) ↪ H¹(B_t, ℚ)` gömülmesi (`k ↦ k`). -/
@@ -611,10 +614,10 @@ def inclE : (Fin 4 → ℚ) →ₗ[ℚ] (Fin 12 → ℚ) where
   map_add' x y := by funext j; by_cases hj : 8 ≤ j.val <;> simp [hj]
   map_smul' c x := by funext j; by_cases hj : 8 ≤ j.val <;> simp [hj]
 
-/-- İzdüşüm geri çekmesi `π₁* : H•(A_t, ℚ) →ₐ[ℚ] H•(B_t, ℚ)`. -/
+/-- Projection pullback `π₁* : H•(A_t, ℚ) →ₐ[ℚ] H•(B_t, ℚ)`. -/
 def pullA : CohA →ₐ[ℚ] CohB := ExteriorAlgebra.map inclA
 
-/-- İzdüşüm geri çekmesi `π₂* : H•(E², ℚ) →ₐ[ℚ] H•(B_t, ℚ)`. -/
+/-- Projection pullback `π₂* : H•(E², ℚ) →ₐ[ℚ] H•(B_t, ℚ)`. -/
 def pullE : CohE →ₐ[ℚ] CohB := ExteriorAlgebra.map inclE
 
 lemma pullA_eA (k : Fin 8) : pullA (eA k) = eB (Fin.castAdd 4 k) := by
@@ -657,7 +660,7 @@ lemma ι_anticomm {V : Type*} [AddCommGroup V] [Module ℚ V] (x y : V) :
       -(ExteriorAlgebra.ι ℚ y * ExteriorAlgebra.ι ℚ x) :=
   eq_neg_of_add_eq_zero_left (ExteriorAlgebra.ι_add_mul_swap x y)
 
-/-- `CohA` üzerindeki derece parite otomorfizması (`(-1)^deg`). -/
+/-- Degree parity automorphism on `CohA` (`(-1)^deg`). -/
 def parityA : CohA →ₐ[ℚ] CohA := ExteriorAlgebra.map (-LinearMap.id)
 
 lemma parityA_eA (k : Fin 8) : parityA (eA k) = -eA k := by
@@ -688,8 +691,8 @@ private lemma finset_filter_lt_erase_of_gt {n : ℕ} (s : Finset (Fin n)) (a b :
   · exact fun ⟨⟨_, hx⟩, hlt⟩ ↦ ⟨hx, hlt⟩
   · exact fun ⟨hx, hlt⟩ ↦ ⟨⟨ne_of_lt (lt_trans hlt h), hx⟩, hlt⟩
 
-/-- `ExteriorAlgebra ℚ (Fin n → ℚ)`'nın `Finset (Fin n) → ℚ` koordinat uzayı üzerindeki
-sol çarpma operatörü `extMulOp n k`. -/
+/-- Left-multiplication operator `extMulOp n k` of `ExteriorAlgebra ℚ (Fin n → ℚ)` on the
+coordinate space `Finset (Fin n) → ℚ`. -/
 def extMulOp (n : ℕ) (k : Fin n) : Module.End ℚ (Finset (Fin n) → ℚ) where
   toFun F s :=
     if k ∈ s then ((-1 : ℚ) ^ (s.filter (· < k)).card) * F (s.erase k) else 0
@@ -757,11 +760,11 @@ lemma extRepLin_sq (n : ℕ) (v : Fin n → ℚ) :
   have h2ne : (2 : ℚ) ≠ 0 := by norm_num
   exact (smul_eq_zero.mp h2).resolve_left h2ne
 
-/-- `ExteriorAlgebra ℚ (Fin n → ℚ)`'nın tam koordinat temsili. -/
+/-- Full coordinate representation of `ExteriorAlgebra ℚ (Fin n → ℚ)`. -/
 def extRep (n : ℕ) : ExteriorAlgebra ℚ (Fin n → ℚ) →ₐ[ℚ] Module.End ℚ (Finset (Fin n) → ℚ) :=
   ExteriorAlgebra.lift ℚ ⟨extRepLin n, extRepLin_sq n⟩
 
-/-- `ExteriorAlgebra ℚ (Fin n → ℚ)` elemanının `Finset (Fin n)` tabanındaki katsayı haritası. -/
+/-- Coefficient map of an element of `ExteriorAlgebra ℚ (Fin n → ℚ)` in the `Finset (Fin n)` basis. -/
 def extCoord (n : ℕ) : ExteriorAlgebra ℚ (Fin n → ℚ) →ₗ[ℚ] (Finset (Fin n) → ℚ) where
   toFun x := extRep n x (fun s ↦ if s = ∅ then 1 else 0)
   map_add' x y := by simp
@@ -777,13 +780,13 @@ private lemma extRep_ι_single (n : ℕ) (k : Fin n) :
   · intro j _ hjk; simp [Pi.single_eq_of_ne hjk]
   · intro h; exact absurd (Finset.mem_univ k) h
 
-/-- `E²` üzerindeki temel sınıf integrali `∫_{E²} : H•(E², ℚ) →ₗ[ℚ] ℚ` (`e₀∧e₁∧e₂∧e₃` katsayısı). -/
+/-- Fundamental class integral on `E²`, `∫_{E²} : H•(E², ℚ) →ₗ[ℚ] ℚ` (coefficient of `e₀∧e₁∧e₂∧e₃`). -/
 def intE2 : CohE →ₗ[ℚ] ℚ where
   toFun β := extCoord 4 β Finset.univ
   map_add' x y := by simp
   map_smul' c x := by simp
 
-/-- `CohB`'nin `Finset (Fin 4) → CohA` Künneth katman uzayı üzerindeki sol çarpma operatörü. -/
+/-- Left-multiplication operator of `CohB` on the Künneth graded space `Finset (Fin 4) → CohA`. -/
 def splitOp (k : Fin 12) : Module.End ℚ (Finset (Fin 4) → CohA) where
   toFun F s :=
     if hk : k.val < 8 then eA ⟨k.val, hk⟩ * F s
@@ -888,7 +891,7 @@ lemma splitLin_sq (v : Fin 12 → ℚ) : splitLin v * splitLin v = 0 := by
   have h2ne : (2 : ℚ) ≠ 0 := by norm_num
   exact (smul_eq_zero.mp h2).resolve_left h2ne
 
-/-- `CohB →ₐ[ℚ] End(Finset (Fin 4) → CohA)` Künneth parçalama temsili. -/
+/-- Künneth decomposition representation `CohB →ₐ[ℚ] End(Finset (Fin 4) → CohA)`. -/
 def splitAlg : CohB →ₐ[ℚ] Module.End ℚ (Finset (Fin 4) → CohA) :=
   ExteriorAlgebra.lift ℚ ⟨splitLin, splitLin_sq⟩
 
@@ -901,14 +904,14 @@ private lemma splitAlg_eB (k : Fin 12) : splitAlg (eB k) = splitOp k := by
   · intro j _ hjk; simp [Pi.single_eq_of_ne hjk]
   · intro h; exact absurd (Finset.mem_univ k) h
 
-/-- **TAM LİF İTMESİ `π₁* : H•(A_t × E², ℚ) →ₗ[ℚ] H^{•-4}(A_t, ℚ)`**:
-`e₈ ∧ e₉ ∧ e₁₀ ∧ e₁₁` katsayısını `CohA` içine çeker. -/
+/-- **EXACT FIBER PUSHFORWARD `π₁* : H•(A_t × E², ℚ) →ₗ[ℚ] H^{•-4}(A_t, ℚ)`**:
+Extracts the coefficient of `e₈ ∧ e₉ ∧ e₁₀ ∧ e₁₁` into `CohA`. -/
 def pushforwardA : CohB →ₗ[ℚ] CohA where
   toFun x := splitAlg x (fun s ↦ if s = ∅ then 1 else 0) Finset.univ
   map_add' x y := by simp
   map_smul' c x := by simp
 
-/-- **TAM KÜNNETH / POINCARÉ BÜZMESİ `contractE2`**:
+/-- **EXACT KÜNNETH / POINCARÉ CONTRACTION `contractE2`**:
 `⟨α, ν⟩_{E²} := π₁*(α ∧ π₂* ν) ∈ H•(A_t, ℚ)`. -/
 def contractE2 (α : CohB) (ν : CohE) : CohA :=
   pushforwardA (α * pullE ν)
@@ -978,8 +981,8 @@ private lemma splitAlg_pullE_apply (β : CohE) (f : Finset (Fin 4) → ℚ) (s :
       algebraMap ℚ CohA (extRep 4 x f s + extRep 4 y f s)
     rw [ihx, ihy, map_add]
 
-/-- **TAM İZDÜŞÜM FORMÜLÜ (`pushforwardA_pullA_mul_pullE`)**:
-Her `α ∈ H•(A_t, ℚ)` ve `β ∈ H•(E², ℚ)` için `π₁*(π₁* α ∧ π₂* β) = (∫_{E²} β) · α`. -/
+/-- **EXACT PROJECTION FORMULA (`pushforwardA_pullA_mul_pullE`)**:
+For all `α ∈ H•(A_t, ℚ)` and `β ∈ H•(E², ℚ)`, `π₁*(π₁* α ∧ π₂* β) = (∫_{E²} β) · α`. -/
 theorem pushforwardA_pullA_mul_pullE (α : CohA) (β : CohE) :
     pushforwardA (pullA α * pullE β) = intE2 β • α := by
   dsimp only [pushforwardA, intE2, extCoord, LinearMap.coe_mk, AddHom.coe_mk]
@@ -991,7 +994,7 @@ theorem pushforwardA_pullA_mul_pullE (α : CohA) (β : CohE) :
   rw [hunit, splitAlg_pullA_apply, splitAlg_pullE_apply, Algebra.smul_def, Algebra.commutes]
   rfl
 
-/-- Büzme için izdüşüm formülü: `⟨π₁* α ∧ π₂* β, ν⟩_{E²} = (∫_{E²} β ∧ ν) · α`. -/
+/-- Projection formula for contraction: `⟨π₁* α ∧ π₂* β, ν⟩_{E²} = (∫_{E²} β ∧ ν) · α`. -/
 theorem contractE2_pullA_mul_pullE (α : CohA) (β ν : CohE) :
     contractE2 (pullA α * pullE β) ν = intE2 (β * ν) • α := by
   dsimp only [contractE2]
@@ -999,19 +1002,19 @@ theorem contractE2_pullA_mul_pullE (α : CohA) (β ν : CohE) :
 
 end ExteriorAlgebraPushforward
 
--- === BÖLÜM 3: W₂₀⁺(δ) ↪ H³(B_t), Kanonik Ω₂₀(δ) Sınıfı ve Evrensel Parçalanma ===
+-- === SECTION 3: W₂₀⁺(δ) ↪ H³(B_t), Canonical Class Ω₂₀(δ), and Universal Decomposition ===
 
 section CanonicalOmega20Decomposition
 
-/-- `CohB ⊗_ℚ ℚ(i)` çarpımı `(a, b) ⋆ (c, d) = (ac - bd, ad + bc)`. -/
+/-- Product on `CohB ⊗_ℚ ℚ(i)`: `(a, b) ⋆ (c, d) = (ac - bd, ad + bc)`. -/
 def cmulB (x y : CohB × CohB) : CohB × CohB :=
   (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
 
-/-- `CohA ⊗_ℚ ℚ(i)` çarpımı. -/
+/-- Product on `CohA ⊗_ℚ ℚ(i)`. -/
 def cmulA (x y : CohA × CohA) : CohA × CohA :=
   (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
 
-/-- Karmaşık eşlenik `CohB ⊗_ℚ ℚ(i)` üzerinde. -/
+/-- Complex conjugation on `CohB ⊗_ℚ ℚ(i)`. -/
 def cconjB (x : CohB × CohB) : CohB × CohB := (x.1, -x.2)
 
 private lemma cmulB_assoc (x y z : CohB × CohB) :
@@ -1034,7 +1037,7 @@ private lemma cmulB_smul_right (c : ℚ) (x y : CohB × CohB) :
   ext <;> dsimp only [cmulB, Prod.smul_fst, Prod.smul_snd] <;>
     simp only [mul_smul_comm, smul_sub, smul_add]
 
-/-- `V⁺ ⊂ H¹(B_t, ℂ)` taban 1-formları `g₀, ..., g₅` (Faz 38 sırası:
+/-- Basis 1-forms `g₀, ..., g₅` of `V⁺ ⊂ H¹(B_t, ℂ)` (Phase 38 ordering:
 `dz₀, dz₁, dz₄, d̄z₂, d̄z₃, d̄z₅`). -/
 def gVec : Fin 6 → CohB × CohB
   | 0 => (eB 0, eB 1)
@@ -1044,7 +1047,7 @@ def gVec : Fin 6 → CohB × CohB
   | 4 => (eB 6, -eB 7)
   | 5 => (eB 10, -eB 11)
 
-/-- `6` adet köşegen 2-formu `ω_0..ω_5`: `e₀e₁, e₂e₃, e₈e₉, e₄e₅, e₆e₇, e₁₀e₁₁`. -/
+/-- The `6` diagonal 2-forms `ω_0..ω_5`: `e₀e₁, e₂e₃, e₈e₉, e₄e₅, e₆e₇, e₁₀e₁₁`. -/
 def omegaPair : Fin 6 → CohB
   | 0 => eB 0 * eB 1
   | 1 => eB 2 * eB 3
@@ -1058,7 +1061,7 @@ def gTriple (j : Fin 20) : CohB × CohB :=
   let t := triple6 j
   cmulB (cmulB (gVec t.1) (gVec t.2.1)) (gVec t.2.2)
 
-/-- `⋀³_K K⁶ ↪ H³(B_t, ℚ)` kanonik gerçel gömülmesi:
+/-- Canonical real embedding `⋀³_K K⁶ ↪ H³(B_t, ℚ)`:
 `φ(ξ) = ∑_j (ξ_j g_j + ξ̄_j ḡ_j) = 2 Re(∑ ξ_j g_j)`. -/
 def sixfoldEmbed : ExtThreeK6 →ₗ[ℚ] CohB where
   toFun ξ := ∑ j : Fin 20, (2 : ℚ) • ((ξ j).1 • (gTriple j).1 - (ξ j).2 • (gTriple j).2)
@@ -1073,51 +1076,51 @@ def sixfoldEmbed : ExtThreeK6 →ₗ[ℚ] CohB where
     change (2 : ℚ) • ((c * (x j).1) • (gTriple j).1 - (c * (x j).2) • (gTriple j).2) = _
     simp only [mul_smul, smul_sub, smul_comm c (2 : ℚ)]
 
-/-- **KANONİK SİMPLEKTİK CASİMİR `(3,3)`-SINIFI `Ω₂₀(δ) ∈ ⋀² W₂₀⁺(δ) ⊂ H⁶(B_t, ℚ)`**:
-Tam ranklı `M = Im B` matrisinin tersiyle kurulan
+/-- **CANONICAL SYMPLECTIC CASIMIR `(3,3)`-CLASS `Ω₂₀(δ) ∈ ⋀² W₂₀⁺(δ) ⊂ H⁶(B_t, ℚ)`**:
+Constructed from the inverse of the full-rank matrix `M = Im B`:
 `Ω₂₀(δ) := (1/2) ∑_{p,q} (M⁻¹)_{pq} · φ(w_p) ∧ φ(w_q)`. -/
 def omega20 (δ : ℚ) (hδ : δ ≠ 0) : CohB :=
   (1 / 2 : ℚ) • ∑ p : Fin 20, ∑ q : Fin 20,
     sixfoldSympMatrixInv δ p q •
       (sixfoldEmbed (sixfoldCY3Basis δ hδ p).val * sixfoldEmbed (sixfoldCY3Basis δ hδ q).val)
 
-/-- `A_t` üzerindeki kontravaryant `su(h_δ)`-değişmez Kähler 2-formu `Ω_{A,inv}(δ)`. -/
+/-- Contravariant `su(h_δ)`-invariant Kähler 2-form `Ω_{A,inv}(δ)` on `A_t`. -/
 def kahlerA (δ : ℚ) : CohA :=
   eA 0 * eA 1 + eA 2 * eA 3 + eA 4 * eA 5 + δ⁻¹ • (eA 6 * eA 7)
 
-/-- `E²` üzerindeki kontravaryant `su(h_E)`-değişmez Kähler 2-formu `Ω_{E,inv}(δ)`. -/
+/-- Contravariant `su(h_E)`-invariant Kähler 2-form `Ω_{E,inv}(δ)` on `E²`. -/
 def kahlerE (δ : ℚ) : CohE :=
   eE 0 * eE 1 + δ⁻¹ • (eE 2 * eE 3)
 
-/-- `B_t = A_t × E²` üzerindeki `su(h₆(δ))`-değişmez Kähler 2-formu `Ω_{6,inv}(δ)`. -/
+/-- `su(h₆(δ))`-invariant Kähler 2-form `Ω_{6,inv}(δ)` on `B_t = A_t × E²`. -/
 def kahlerB (δ : ℚ) : CohB :=
   pullA (kahlerA δ) + pullE (kahlerE δ)
 
-/-- `E²` üzerindeki `(1,1)`-bölen sınıfı `Re(g₂ ∧ g₅) = e₀e₂ + e₁e₃`. -/
+/-- `(1,1)`-divisor class `Re(g₂ ∧ g₅) = e₀e₂ + e₁e₃` on `E²`. -/
 def reG25E : CohE := eE 0 * eE 2 + eE 1 * eE 3
 
-/-- `E²` üzerindeki `(1,1)`-bölen sınıfı `Im(g₂ ∧ g₅) = e₁e₂ - e₀e₃`. -/
+/-- `(1,1)`-divisor class `Im(g₂ ∧ g₅) = e₁e₂ - e₀e₃` on `E²`. -/
 def imG25E : CohE := eE 1 * eE 2 - eE 0 * eE 3
 
-/-- `A_t` üzerindeki karmaşık Weil 4-formu `w_K(A_t) = g₀ ∧ g₁ ∧ g₃ ∧ g₄`. -/
+/-- Complex Weil 4-form `w_K(A_t) = g₀ ∧ g₁ ∧ g₃ ∧ g₄` on `A_t`. -/
 def weilFormA : CohA × CohA :=
   cmulA (cmulA (cmulA (eA 0, eA 1) (eA 2, eA 3)) (eA 4, -eA 5)) (eA 6, -eA 7)
 
-/-- `A_t` üzerindeki gerçel Weil 4-sınıfı `w_re ∈ H⁴(A_t, ℚ)`. -/
+/-- Real Weil 4-class `w_re ∈ H⁴(A_t, ℚ)` on `A_t`. -/
 def weilReA : CohA := weilFormA.1
 
-/-- `A_t` üzerindeki sanal Weil 4-sınıfı `w_im ∈ H⁴(A_t, ℚ)`. -/
+/-- Imaginary Weil 4-class `w_im ∈ H⁴(A_t, ℚ)` on `A_t`. -/
 def weilImA : CohA := weilFormA.2
 
-/-- `B_t` üzerindeki karmaşık Weil 6-formu `g₀ ∧ g₁ ∧ g₂ ∧ g₃ ∧ g₄ ∧ g₅`. -/
+/-- Complex Weil 6-form `g₀ ∧ g₁ ∧ g₂ ∧ g₃ ∧ g₄ ∧ g₅` on `B_t`. -/
 def weilFormB : CohB × CohB :=
   cmulB (cmulB (cmulB (cmulB (cmulB (gVec 0) (gVec 1)) (gVec 2)) (gVec 3)) (gVec 4)) (gVec 5)
 
-/-- `W₂₀⁺(δ) ∧ W₂₀⁺(δ)` dış çarpım germesi `H⁶(B_t, ℚ)` içinde. -/
+/-- Exterior-product span `W₂₀⁺(δ) ∧ W₂₀⁺(δ)` inside `H⁶(B_t, ℚ)`. -/
 def sixfoldWedgeSpan (δ : ℚ) : Submodule ℚ CohB :=
   Submodule.span ℚ {x | ∃ u v : sixfoldCY3Subspace δ, x = sixfoldEmbed u.val * sixfoldEmbed v.val}
 
-/-- `Ω₂₀(δ)` tanımı gereği `W₂₀⁺(δ) ∧ W₂₀⁺(δ)` alt uzayının elemanıdır. -/
+/-- By definition, `Ω₂₀(δ)` belongs to the subspace `W₂₀⁺(δ) ∧ W₂₀⁺(δ)`. -/
 theorem omega20_mem_wedgeSpan (δ : ℚ) (hδ : δ ≠ 0) :
     omega20 δ hδ ∈ sixfoldWedgeSpan δ := by
   dsimp only [omega20]
@@ -1125,7 +1128,7 @@ theorem omega20_mem_wedgeSpan (δ : ℚ) (hδ : δ ≠ 0) :
   refine Submodule.smul_mem _ _ (Submodule.subset_span ?_)
   exact ⟨sixfoldCY3Basis δ hδ p, sixfoldCY3Basis δ hδ q, rfl⟩
 
--- --- Yardımcı derece-1 / derece-2 / derece-3 dış cebir kimlikleri ---
+-- --- Helper degree-1 / degree-2 / degree-3 exterior algebra identities ---
 
 private lemma eB_sq_zero (k : Fin 12) : eB k * eB k = 0 :=
   ExteriorAlgebra.ι_sq_zero _
@@ -1222,7 +1225,7 @@ private lemma omegaPair_sq_zero (a : Fin 6) : omegaPair a * omegaPair a = 0 := b
       _ = 0 := by rw [eB_sq_zero, zero_mul, neg_zero]
   fin_cases a <;> exact h2 _ _
 
-/-- Derece-3 formların ters-değişmeliliği: `gTriple` bileşenleri birbirleriyle ters değişir. -/
+/-- Anticommutativity of degree-3 forms: `gTriple` components anticommute with one another. -/
 private lemma deg3_anticomm_pair {x y : CohB}
     (hx : ∀ z ∈ LinearMap.range (ExteriorAlgebra.ι ℚ : (Fin 12 → ℚ) →ₗ[ℚ] CohB), x * z = -(z * x))
     (hy : y ∈ Submodule.span ℚ {p : CohB | ∃ u v w,
@@ -1296,7 +1299,7 @@ private lemma sixfoldEmbed_mem_deg3 (ξ : ExtThreeK6) : sixfoldEmbed ξ ∈ deg3
   exact sub_mem (Submodule.smul_mem _ _ (gTriple_mem_deg3 j).1)
     (Submodule.smul_mem _ _ (gTriple_mem_deg3 j).2)
 
-/-- `Ω₂₀(δ)`'nın 10 kanonik `(u_o, v_o)` çifti üzerindeki tam açılımı. -/
+/-- Exact expansion of `Ω₂₀(δ)` over the 10 canonical `(u_o, v_o)` pairs. -/
 private lemma omega20_eq_sum_pairs (δ : ℚ) (hδ : δ ≠ 0) :
     omega20 δ hδ =
       ∑ o : Fin 10, (-(sixfoldSympBlockEntry δ o)⁻¹) •
@@ -1417,7 +1420,7 @@ private lemma pair_wedge_identity {a b : CohB × CohB} (γ : ℚ)
   simp only [add_mul, mul_add, mul_neg, smul_mul_assoc, mul_smul_comm, ha12, hb12, hab]
   module
 
-/-- 3-katlı karmaşık eşlenik çarpımı: `(g_a g_b g_c) ⋆ (ḡ_a ḡ_b ḡ_c)` sanal kısmı. -/
+/-- 3-fold complex conjugate product: imaginary part of `(g_a g_b g_c) ⋆ (ḡ_a ḡ_b ḡ_c)`. -/
 private lemma cmulB_triple_conj (a b c : Fin 6) :
     (cmulB (cmulB (cmulB (gVec a) (gVec b)) (gVec c))
       (cconjB (cmulB (cmulB (gVec a) (gVec b)) (gVec c)))).2 =
@@ -1472,7 +1475,7 @@ private lemma gTriple_mul_rev_clean (o : Fin 10) :
       tripleMergeSign ⟨o.val, by omega⟩ • weilFormB.2 := by
   rw [gTriple_mul_rev o]; rfl
 
-/-- `sixfoldStarCoeff δ (19 - o)` ile `tripleMergeSign o` ve `sixfoldInvWeight δ` ilişkisi. -/
+/-- Relation between `sixfoldStarCoeff δ (19 - o)`, `tripleMergeSign o`, and `sixfoldInvWeight δ`. -/
 private lemma coeff_identities (δ : ℚ) (hδ : δ ≠ 0) (o : Fin 10) :
     let j : Fin 20 := ⟨o.val, by omega⟩
     let t1 := triple6 j
@@ -1684,11 +1687,10 @@ private lemma kahlerB_cube_eq (δ : ℚ) :
   simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
   congr 1; ring
 
-/-- **EVRENSEL `Ω₂₀(δ)` PARÇALANMA KİMLİĞİ (`omega20_exact_decomposition`)**:
-**Her `δ ≠ 0` için** (özellikle norm-dışı `δ = 3` ve `δ = 2`!), 20-boyutlu `W₂₀⁺(δ)` üzerindeki
-simplektik Casimir `(3,3)`-sınıfı tam olarak
-`Ω₂₀(δ) = -(4δ/3) · Ω_{6,inv}(δ)³ + 20 · Im(g₀ ∧ g₁ ∧ g₂ ∧ g₃ ∧ g₄ ∧ g₅)`
-özdeşliğini sağlar! -/
+/-- **UNIVERSAL `Ω₂₀(δ)` DECOMPOSITION IDENTITY (`omega20_exact_decomposition`)**:
+**For every `δ ≠ 0`** (in particular non-norm `δ = 3` and `δ = 2`!), the symplectic Casimir `(3,3)`-class
+on the 20-dimensional `W₂₀⁺(δ)` satisfies the exact identity
+`Ω₂₀(δ) = -(4δ/3) · Ω_{6,inv}(δ)³ + 20 · Im(g₀ ∧ g₁ ∧ g₂ ∧ g₃ ∧ g₄ ∧ g₅)`! -/
 theorem omega20_exact_decomposition (δ : ℚ) (hδ : δ ≠ 0) :
     omega20 δ hδ =
       (-(4 * δ / 3)) • (kahlerB δ) ^ 3 + (20 : ℚ) • weilFormB.2 := by
@@ -1731,7 +1733,7 @@ theorem omega20_exact_decomposition (δ : ℚ) (hδ : δ ≠ 0) :
     rw [← hi3]; ring
   rw [hc_a, hc_b, hc_c]
 
-/-- `weilFormB`'nin Künneth çarpanlarına ayrılışı:
+/-- Künneth factorization of `weilFormB`:
 `g₀∧g₁∧g₂∧g₃∧g₄∧g₅ = +(g₀∧g₁∧g₃∧g₄) ∧ (g₂∧g₅)`. -/
 theorem weilFormB_eq_kunneth :
     weilFormB = cmulB (pullA weilReA, pullA weilImA) (pullE reG25E, pullE imG25E) := by
@@ -1774,12 +1776,12 @@ theorem weilFormB_im_eq_kunneth :
 
 end CanonicalOmega20Decomposition
 
--- === BÖLÜM 4: Tam 35-Boyutlu su(h₆(δ))-Değişmezlik, Saf Hodge (3,3) ve (1,1) ===
+-- === SECTION 4: Full 35-Dimensional su(h₆(δ))-Invariance, Pure Hodge (3,3) and (1,1) ===
 
 section LieDerivationAndHodgeTypes
 
-/-- Herhangi bir `M : V →ₗ[ℚ] V` doğrusal operatörünün `ExteriorAlgebra ℚ V` üzerindeki
-tekil dereceli türevi (`TrivSqZeroExt` kaldırması ile): `D_M(ι v) = ι(M v)` ve
+/-- Unique graded derivation of any linear operator `M : V →ₗ[ℚ] V` on `ExteriorAlgebra ℚ V`
+(via `TrivSqZeroExt` lifting): `D_M(ι v) = ι(M v)` and
 `D_M(x * y) = x * D_M y + D_M x * y`. -/
 def extDerivLin {V : Type*} [AddCommGroup V] [Module ℚ V] (M : V →ₗ[ℚ] V) :
     V →ₗ[ℚ] TrivSqZeroExt (ExteriorAlgebra ℚ V) (ExteriorAlgebra ℚ V) where
@@ -1802,12 +1804,12 @@ lemma extDerivLin_sq {V : Type*} [AddCommGroup V] [Module ℚ V] (M : V →ₗ[�
       TrivSqZeroExt.snd_inl, TrivSqZeroExt.snd_inr, TrivSqZeroExt.snd_zero, add_zero, zero_add]
     exact ExteriorAlgebra.ι_add_mul_swap v (M v)
 
-/-- `TrivSqZeroExt` cebir kaldırması. -/
+/-- `TrivSqZeroExt` algebra lifting. -/
 def extDerivAlg {V : Type*} [AddCommGroup V] [Module ℚ V] (M : V →ₗ[ℚ] V) :
     ExteriorAlgebra ℚ V →ₐ[ℚ] TrivSqZeroExt (ExteriorAlgebra ℚ V) (ExteriorAlgebra ℚ V) :=
   ExteriorAlgebra.lift ℚ ⟨extDerivLin M, extDerivLin_sq M⟩
 
-/-- **DIŞ CEBİR TÜREVİ `extDeriv M`**: `D_M(ι v) = ι(M v)` ve tam Leibniz kuralı. -/
+/-- **EXTERIOR ALGEBRA DERIVATION `extDeriv M`**: `D_M(ι v) = ι(M v)` and full Leibniz rule. -/
 def extDeriv {V : Type*} [AddCommGroup V] [Module ℚ V] (M : V →ₗ[ℚ] V) :
     ExteriorAlgebra ℚ V →ₗ[ℚ] ExteriorAlgebra ℚ V where
   toFun x := (extDerivAlg M x).snd
@@ -1840,19 +1842,19 @@ lemma extDeriv_pow_three {V : Type*} [AddCommGroup V] [Module ℚ V] (M : V →�
     extDeriv M (x ^ 3) = 0 := by
   simp [pow_succ, extDeriv_mul, hx]
 
-/-- `V⁺` indeksinin `B_t = A_t × E²` koordinat yuvasına eşlemesi: `0,1,4,2,3,5`. -/
+/-- Map from `V⁺` index to coordinate slot of `B_t = A_t × E²`: `0,1,4,2,3,5`. -/
 def slotOfG : Fin 6 → Fin 6 := ![0, 1, 4, 2, 3, 5]
 
-/-- Ters eşleme: `0,1,3,4,2,5` (`slotOfG (gOfSlot k) = k`). -/
+/-- Inverse map: `0,1,3,4,2,5` (`slotOfG (gOfSlot k) = k`). -/
 def gOfSlot : Fin 6 → Fin 6 := ![0, 1, 3, 4, 2, 5]
 
-/-- `su(h₆(δ))` Lie cebiri üyeliği: `tr X = 0` ve `X^* H₆(δ) + H₆(δ) X = 0`. -/
+/-- Lie algebra `su(h₆(δ))` membership: `tr X = 0` and `X^* H₆(δ) + H₆(δ) X = 0`. -/
 def IsSuH6 (δ : ℚ) (X : Matrix (Fin 6) (Fin 6) (ℚ × ℚ)) : Prop :=
   (∑ a : Fin 6, X a a = (0, 0)) ∧
   ∀ a b : Fin 6,
     qsmul (sixfoldDiag δ a) (X a b) + qsmul (sixfoldDiag δ b) (qconj (X b a)) = (0, 0)
 
-/-- `X ∈ su(h₆(δ))` matrisinin `H¹(B_t, ℚ) = ℚ¹²` üzerindeki gerçel doğrusal operatörü:
+/-- Real linear operator of the matrix `X ∈ su(h₆(δ))` on `H¹(B_t, ℚ) = ℚ¹²`:
 `D_X(g_b) = ∑_a X_{a,b} · g_a`. -/
 def suH6RealOp (X : Matrix (Fin 6) (Fin 6) (ℚ × ℚ)) : (Fin 12 → ℚ) →ₗ[ℚ] (Fin 12 → ℚ) where
   toFun v j :=
@@ -2245,8 +2247,8 @@ private lemma suH6_annihilates_weilFormB (δ : ℚ)
   rw [hsnd, Prod.snd_sum, Finset.sum_add_distrib, ← Finset.sum_smul, ← Finset.sum_smul,
     htr2, htr1, zero_smul, zero_smul, add_zero]
 
-/-- **TAM 35-BOYUTLU `su(h₆(δ))`-DEĞİŞMEZLİK (`omega20_suH6_invariant`)**:
-Her `δ ≠ 0` ve her `X ∈ su(h₆(δ))` için `D_X(Ω₂₀(δ)) = 0`! -/
+/-- **FULL 35-DIMENSIONAL `su(h₆(δ))`-INVARIANCE (`omega20_suH6_invariant`)**:
+For every `δ ≠ 0` and every `X ∈ su(h₆(δ))`, `D_X(Ω₂₀(δ)) = 0`! -/
 theorem omega20_suH6_invariant (δ : ℚ) (hδ : δ ≠ 0)
     (X : Matrix (Fin 6) (Fin 6) (ℚ × ℚ)) (hX : IsSuH6 δ X) :
     extDeriv (suH6RealOp X) (omega20 δ hδ) = 0 := by
@@ -2254,15 +2256,15 @@ theorem omega20_suH6_invariant (δ : ℚ) (hδ : δ ≠ 0)
     extDeriv_pow_three _ (suH6_annihilates_kahlerB δ hδ X hX),
     suH6_annihilates_weilFormB δ X hX, smul_zero, smul_zero, add_zero]
 
-/-- `B_t = A_t × E²` üzerindeki karmaşık yapı `J_B` (`x_k ↦ -y_k`, `y_k ↦ +x_k`),
-tam olarak `su(h₆(δ))` içindeki köşegen `diag(i, i, i, -i, -i, -i)` operatörüdür! -/
+/-- The complex structure `J_B` on `B_t = A_t × E²` (`x_k ↦ -y_k`, `y_k ↦ +x_k`)
+is precisely the diagonal operator `diag(i, i, i, -i, -i, -i)` inside `su(h₆(δ))`! -/
 def hodgeMatrixB : Matrix (Fin 6) (Fin 6) (ℚ × ℚ) :=
   Matrix.diagonal fun a ↦ (0, sixfoldGSign a)
 
-/-- `B_t` üzerindeki karmaşık yapı operatörü `J_B : H¹(B_t, ℚ) →ₗ[ℚ] H¹(B_t, ℚ)`. -/
+/-- Complex structure operator on `B_t`, `J_B : H¹(B_t, ℚ) →ₗ[ℚ] H¹(B_t, ℚ)`. -/
 def hodgeOpB : (Fin 12 → ℚ) →ₗ[ℚ] (Fin 12 → ℚ) := suH6RealOp hodgeMatrixB
 
-/-- `E²` üzerindeki karmaşık yapı operatörü `J_E : H¹(E², ℚ) →ₗ[ℚ] H¹(E², ℚ)`
+/-- Complex structure operator on `E²`, `J_E : H¹(E², ℚ) →ₗ[ℚ] H¹(E², ℚ)`
 (`e₀ ↦ -e₁, e₁ ↦ e₀, e₂ ↦ -e₃, e₃ ↦ e₂`). -/
 def hodgeOpE : (Fin 4 → ℚ) →ₗ[ℚ] (Fin 4 → ℚ) where
   toFun v
@@ -2279,8 +2281,8 @@ def hodgeOpE : (Fin 4 → ℚ) →ₗ[ℚ] (Fin 4 → ℚ) where
     · dsimp; ring
   map_smul' c x := by funext i; fin_cases i <;> simp
 
-/-- **`Ω₂₀(δ)` SAF HODGE `(3,3)`-SINIFIDIR (`omega20_is_pure_hodge33`)**:
-Her `δ ≠ 0` için `D_{J_B}(Ω₂₀(δ)) = 0`. -/
+/-- **`Ω₂₀(δ)` IS A PURE HODGE `(3,3)`-CLASS (`omega20_is_pure_hodge33`)**:
+For every `δ ≠ 0`, `D_{J_B}(Ω₂₀(δ)) = 0`. -/
 theorem omega20_is_pure_hodge33 (δ : ℚ) (hδ : δ ≠ 0) :
     extDeriv hodgeOpB (omega20 δ hδ) = 0 := by
   refine omega20_suH6_invariant δ hδ hodgeMatrixB ⟨?_, ?_⟩
@@ -2290,9 +2292,9 @@ theorem omega20_is_pure_hodge33 (δ : ℚ) (hδ : δ ≠ 0) :
     · subst hab; ext <;> simp [hodgeMatrixB, qsmul, qconj]
     · ext <;> simp [hodgeMatrixB, hab, Ne.symm hab, qsmul, qconj]
 
-/-- **`E²` ÜZERİNDEKİ BÜZME SINIFLARI SAF HODGE `(1,1)`-BÖLEN SINIFLARIDIR
+/-- **CONTRACTION CLASSES ON `E²` ARE PURE HODGE `(1,1)`-DIVISOR CLASSES
 (`e2_contraction_classes_are_hodge11`)**:
-`Re(g₂∧g₅)`, `Im(g₂∧g₅)` ve `Ω_{E,inv}(δ)` sınıflarının her biri `D_{J_E} = 0` sağlar. -/
+Each of the classes `Re(g₂∧g₅)`, `Im(g₂∧g₅)`, and `Ω_{E,inv}(δ)` satisfies `D_{J_E} = 0`. -/
 theorem e2_contraction_classes_are_hodge11 (δ : ℚ) :
     extDeriv hodgeOpE reG25E = 0 ∧
     extDeriv hodgeOpE imG25E = 0 ∧
@@ -2321,7 +2323,7 @@ theorem e2_contraction_classes_are_hodge11 (δ : ℚ) :
       eE_sq_zero, neg_zero, add_zero, smul_zero]
 end LieDerivationAndHodgeTypes
 
--- === BÖLÜM 5: Saf Künneth Büzmesiyle W_K(A_t) Geri Kazanımı ve Cebirsellik Denkliği ===
+-- === SECTION 5: Recovery of W_K(A_t) via Pure Künneth Contraction and Algebraicity Equivalence ===
 
 section KunnethRecoveryAndEquivalence
 
@@ -2412,7 +2414,7 @@ private lemma extCoord_e4_sorted {n : ℕ} {a b c d : Fin n}
     Finset.mem_insert, Finset.mem_singleton, true_or, ↓reduceIte, Finset.card_empty, pow_zero,
     one_mul]
 
--- `E²` üzerindeki temel sınıf integralleri (Poincaré eşleşmesi)
+-- Fundamental class integrals on `E²` (Poincaré pairing)
 private lemma intE2_e0123 : intE2 (eE 0 * eE 1 * eE 2 * eE 3) = 1 := by
   rw [intE2_apply, show (Finset.univ : Finset (Fin 4)) = {0, 1, 2, 3} by decide]
   exact extCoord_e4_sorted (by decide) (by decide) (by decide)
@@ -2677,10 +2679,10 @@ private lemma intE2_one_mul (δ : ℚ) (ν : CohE)
       intE2_eq_zero_of_deg_ne_four _ (Or.inr ⟨0, 1, rfl⟩),
       intE2_eq_zero_of_deg_ne_four _ (Or.inr ⟨2, 3, rfl⟩), smul_zero, add_zero]
 
-/-- **TAM KÜNNETH BÜZMESİYLE SAF WEIL GERİ KAZANIMI (`omega20_exact_kunneth_contractions`)**:
-**Her `δ ≠ 0` için** (özellikle norm-dışı `δ = 3` ve `δ = 2`!), tekil kanonik `(3,3)`-sınıfı
-`Ω₂₀(δ) ∈ ⋀² W₂₀⁺(δ) ⊂ H⁶(A_t × E², ℚ)` sınıfının `E²` üzerindeki `(1,1)`-bölen sınıflarıyla
-büzmeleri **sıfır bulaşmayla saf olarak** `w_re`, `w_im` ve `Ω_{A,inv}(δ)²` sınıflarını verir:
+/-- **PURE WEIL RECOVERY VIA EXACT KÜNNETH CONTRACTION (`omega20_exact_kunneth_contractions`)**:
+**For every `δ ≠ 0`** (in particular non-norm `δ = 3` and `δ = 2`!), the contractions of the unique canonical `(3,3)`-class
+`Ω₂₀(δ) ∈ ⋀² W₂₀⁺(δ) ⊂ H⁶(A_t × E², ℚ)` with `(1,1)`-divisor classes on `E²`
+**purely with zero contamination** yield the classes `w_re`, `w_im`, and `Ω_{A,inv}(δ)²`:
 1. `⟨Ω₂₀(δ), Im(g₂∧g₅)⟩ = -40 · w_re`,
 2. `⟨Ω₂₀(δ), Re(g₂∧g₅)⟩ = -40 · w_im`,
 3. `⟨Ω₂₀(δ), Ω_{E,inv}(δ)⟩ = -8 · Ω_{A,inv}(δ)²`. -/
@@ -2719,7 +2721,7 @@ theorem omega20_exact_kunneth_contractions (δ : ℚ) (hδ : δ ≠ 0) :
     simp only [zero_smul, smul_zero, add_zero, zero_add, smul_smul]
     congr 1; field_simp [hδ]; ring
 
--- --- A_t üzerindeki Weil ve Kähler sınıflarının doğrusal bağımsızlığı ---
+-- --- Linear independence of Weil and Kähler classes on A_t ---
 
 private lemma extCoord8_eA4 (a b c d : Fin 8) (s : Finset (Fin 8)) :
     extCoord 8 (eA a * eA b * eA c * eA d) s =
@@ -2749,9 +2751,9 @@ private lemma extCoord8_eA4_sorted {a b c d : Fin 8} (hab : a < b) (hbc : b < c)
     extCoord 8 (eA a * eA b * eA c * eA d) ({a, b, c, d} : Finset (Fin 8)) = 1 :=
   extCoord_e4_sorted hab hbc hcd
 
-/-- **`{Ω_{A,inv}(δ)², w_re, w_im}` DOĞRUSAL BAĞIMSIZDIR (`suInvariantsA_linearIndependent`)**:
-`H⁴(A_t, ℚ)` içindeki 3 `su(h_δ)`-değişmez sınıf (`Ω_{A,inv}(δ)²`, `w_re`, `w_im`) her `δ` için
-doğrusal bağımsızdır (dolayısıyla `W_K(A_t)` tam 2-boyutludur!). -/
+/-- **`{Ω_{A,inv}(δ)², w_re, w_im}` IS LINEARLY INDEPENDENT (`suInvariantsA_linearIndependent`)**:
+The 3 `su(h_δ)`-invariant classes in `H⁴(A_t, ℚ)` (`Ω_{A,inv}(δ)²`, `w_re`, `w_im`) are linearly independent
+for every `δ` (hence `W_K(A_t)` is strictly 2-dimensional!). -/
 theorem suInvariantsA_linearIndependent (δ : ℚ) :
     LinearIndependent ℚ ![(kahlerA δ) ^ 2, weilReA, weilImA] := by
   let s0 : Finset (Fin 8) := {0, 1, 2, 3}
@@ -2833,7 +2835,7 @@ theorem suInvariantsA_linearIndependent (δ : ℚ) :
   rw [hK2, hRe2, hIm2] at e2
   intro i; fin_cases i <;> (dsimp at *; linarith)
 
-/-- `A_t` üzerindeki 2-boyutlu Weil alt uzayı `W_K(A_t) = span_ℚ{w_re, w_im} ⊂ H⁴(A_t, ℚ)`. -/
+/-- The 2-dimensional Weil subspace on `A_t`, `W_K(A_t) = span_ℚ{w_re, w_im} ⊂ H⁴(A_t, ℚ)`. -/
 def weilSpaceA : Submodule ℚ CohA := Submodule.span ℚ {weilReA, weilImA}
 
 /-- **`W_K(A_t)` TAM 2-BOYUTLUDUR (`weilSpaceA_finrank_eq_two`)**. -/
@@ -2850,16 +2852,16 @@ theorem weilSpaceA_finrank_eq_two : Module.finrank ℚ weilSpaceA = 2 := by
     constructor <;> rintro (rfl | rfl) <;> simp
   rw [← hspan, finrank_span_eq_card hli2, Fintype.card_fin]
 
-/-- `E²` üzerindeki `(1,1)`-bölen sınıflarıyla `W₂₀⁺(δ) ∧ W₂₀⁺(δ)` büzme görüntüsü
-(`H⁴(A_t, ℚ)` içinde). -/
+/-- Contraction image of `W₂₀⁺(δ) ∧ W₂₀⁺(δ)` with `(1,1)`-divisor classes on `E²`
+(in `H⁴(A_t, ℚ)`). -/
 def sixfoldHodge11ContractionImage (δ : ℚ) : Submodule ℚ CohA :=
   Submodule.span ℚ
     {y | ∃ α ∈ sixfoldWedgeSpan δ, ∃ ν : CohE, extDeriv hodgeOpE ν = 0 ∧ y = contractE2 α ν}
 
-/-- **KOŞULSUZ TAM WEIL GERİ KAZANIMI (`sixfold_omega20_recovers_full_weilSpace`)**:
-Her `δ ≠ 0` için (özellikle norm-dışı `δ = 3` ve `δ = 2`!), `W₂₀⁺(δ) ∧ W₂₀⁺(δ)` sınıflarının
-`E²` üzerindeki `(1,1)`-bölen sınıflarıyla büzmeleri **tüm 2-boyutlu Weil uzayı `W_K(A_t)`'yi**
-ve `(Ω_{A,inv}(δ))²` polarizasyon karesini eksiksiz kapsar! -/
+/-- **UNCONDITIONAL FULL WEIL RECOVERY (`sixfold_omega20_recovers_full_weilSpace`)**:
+For every `δ ≠ 0` (in particular non-norm `δ = 3` and `δ = 2`!), the contractions of classes in
+`W₂₀⁺(δ) ∧ W₂₀⁺(δ)` with `(1,1)`-divisor classes on `E²` completely span **the entire 2-dimensional Weil space `W_K(A_t)`**
+and the polarization square `(Ω_{A,inv}(δ))²`! -/
 theorem sixfold_omega20_recovers_full_weilSpace (δ : ℚ) (hδ : δ ≠ 0) :
     weilSpaceA ≤ sixfoldHodge11ContractionImage δ ∧
     (kahlerA δ) ^ 2 ∈ sixfoldHodge11ContractionImage δ := by
@@ -2890,11 +2892,11 @@ theorem sixfold_omega20_recovers_full_weilSpace (δ : ℚ) (hδ : δ ≠ 0) :
   · exact hwre
   · exact hwim
 
-/-- **CEBİRSELLİK DENKLİĞİ (`sixfold_omega20_algebraicity_equiv`)**:
-`H•(B_t, ℚ)` ve `H•(A_t, ℚ)` içindeki cebirsel döngü alt uzayları `AlgB, AlgA` için
-(`(1,1)`-bölen çarpımı / lif itmesi altında kapalı ve `Ω_{6,inv}(δ)³ ∈ AlgB`):
+/-- **ALGEBRAICITY EQUIVALENCE (`sixfold_omega20_algebraicity_equiv`)**:
+For algebraic cycle subspaces `AlgB, AlgA` in `H•(B_t, ℚ)` and `H•(A_t, ℚ)`
+(closed under `(1,1)`-divisor cup product / fiber pushforward and with `Ω_{6,inv}(δ)³ ∈ AlgB`):
 `Ω₂₀(δ) ∈ AlgB  ↔  W_K(A_t) ≤ AlgA`!
-(Hiçbir koşullu `structure` kullanmadan, doğrudan alt uzay denkliği olarak!) -/
+(Directly as a subspace equivalence, without using any conditional `structure`!) -/
 theorem sixfold_omega20_algebraicity_equiv (δ : ℚ) (hδ : δ ≠ 0)
     (AlgB : Submodule ℚ CohB) (AlgA : Submodule ℚ CohA)
     (hPush : ∀ α ∈ AlgB, ∀ ν : CohE, extDeriv hodgeOpE ν = 0 → contractE2 α ν ∈ AlgA)
@@ -2920,17 +2922,17 @@ theorem sixfold_omega20_algebraicity_equiv (δ : ℚ) (hδ : δ ≠ 0)
     exact AlgB.add_mem (AlgB.smul_mem _ hKah)
       (AlgB.smul_mem _ (AlgB.add_mem (hProd _ hwre imG25E h11_im) (hProd _ hwim reG25E h11_re)))
 
-/-- **FAZ 39 TAM KOŞULSUZ SENTEZİ (`phase39_sixfold_casimir_weil_recovery_synthesis`)**:
-Norm-dışı `δ = 3` (`K = ℚ(i)`) dahil **her `δ ≠ 0`** için, sıfır `structure` ile:
-1. 4-katlı `A_t` (`δ = 3`) üzerinde `V₁₂` indirgenemez olup K3 inişi imkânsızdır (Faz 38);
-2. 6-katlı `B_t = A_t × E²` üzerinde `W₂₀⁺(δ)` (`dim = 20`, CY3 `(1,9,9,1)`) üzerindeki
-   `K`-genliğinde `Re B = 0` ve `M = Im B` tam ranklı (`rank = 20`, `M * M⁻¹ = 1`) simplektik
-   polarizasyondur;
-3. Kanonik Casimir `(3,3)`-sınıfı `Ω₂₀(δ) ∈ ⋀² W₂₀⁺(δ)` tam 35-boyutlu `su(h₆(δ))`-değişmez
-   ve saf Hodge `(3,3)`-sınıfı olup `-(4δ/3) Ω_{6,inv}(δ)³ + 20 Im(g₀∧…∧g₅)` açılımını sağlar;
-4. `Ω₂₀(δ)`'nın `E²` üzerindeki `(1,1)`-bölen sınıflarıyla Künneth büzmeleri sıfır bulaşmayla
-   `-40 · w_re`, `-40 · w_im` ve `-8 · Ω_{A,inv}(δ)²` vererek tüm 2-boyutlu `W_K(A_t)` Weil
-   uzayını eksiksiz geri kazanır! -/
+/-- **PHASE 39 FULL UNCONDITIONAL SYNTHESIS (`phase39_sixfold_casimir_weil_recovery_synthesis`)**:
+For **every `δ ≠ 0`** including non-norm `δ = 3` (`K = ℚ(i)`), with zero `structure`s:
+1. On the 4-fold `A_t` (`δ = 3`), `V₁₂` is irreducible and K3 descent is impossible (Phase 38);
+2. On the 6-fold `B_t = A_t × E²`, in the `K`-amplitude on `W₂₀⁺(δ)` (`dim = 20`, CY3 `(1,9,9,1)`),
+   `Re B = 0` and `M = Im B` is a full-rank (`rank = 20`, `M * M⁻¹ = 1`) symplectic
+   polarization;
+3. The canonical Casimir `(3,3)`-class `Ω₂₀(δ) ∈ ⋀² W₂₀⁺(δ)` is fully 35-dimensional `su(h₆(δ))`-invariant
+   and a pure Hodge `(3,3)`-class, satisfying the expansion `-(4δ/3) Ω_{6,inv}(δ)³ + 20 Im(g₀∧…∧g₅)`;
+4. Künneth contractions of `Ω₂₀(δ)` with `(1,1)`-divisor classes on `E²` yield, with zero contamination,
+   `-40 · w_re`, `-40 · w_im`, and `-8 · Ω_{A,inv}(δ)²`, completely recovering the entire 2-dimensional
+   Weil space `W_K(A_t)`! -/
 theorem phase39_sixfold_casimir_weil_recovery_synthesis (δ : ℚ) (hδ : δ ≠ 0) :
     (∀ U : Submodule ℚ ExtTwoK4, IsSuInvariant 3 U → U = ⊥ ∨ U = ⊤) ∧
     (∀ u v : sixfoldCY3Subspace δ, (sixfoldWedgeAmp u.val v.val).1 = 0) ∧

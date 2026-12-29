@@ -1,0 +1,30 @@
+# Ownership and mandatory review gates for security-critical and formal-soundness files.
+# All changes touching the official Clay Millennium statement, axiom/solution harness,
+# build toolchain, CI/CD pipelines, or executable scripts require explicit maintainer approval.
+
+# Default repository maintainer
+*                                                   @ahmetozer27
+
+# Official Clay Millennium Statement & Verification Gates (Soundness-Critical)
+/HodgeConjecture/Statement/                         @ahmetozer27
+/HodgeConjecture.lean                               @ahmetozer27
+/Tests/                                             @ahmetozer27
+/Tests.lean                                         @ahmetozer27
+
+# Toolchain, Dependencies, Licensing & Governance
+/lean-toolchain                                     @ahmetozer27
+/lakefile.toml                                      @ahmetozer27
+/lake-manifest.json                                 @ahmetozer27
+/LICENSE                                            @ahmetozer27
+/NOTICE                                             @ahmetozer27
+/CITATION.cff                                       @ahmetozer27
+/SECURITY.md                                        @ahmetozer27
+/CONTRIBUTING.md                                    @ahmetozer27
+/AUDIT_REPORT.md                                    @ahmetozer27
+
+# CI/CD Workflows, Supply-Chain Scripts, Container & Build Infrastructure
+/.github/                                           @ahmetozer27
+/scripts/                                           @ahmetozer27
+/Dockerfile                                         @ahmetozer27
+/Makefile                                           @ahmetozer27
+/requirements.txt                                   @ahmetozer27

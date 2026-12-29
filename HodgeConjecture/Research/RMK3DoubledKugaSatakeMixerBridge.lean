@@ -9,51 +9,51 @@ public import HodgeConjecture.Research.ZarhinFieldAndRMK3DefectBridge
 public import HodgeConjecture.Research.DoubledKugaSatake
 
 /-!
-# Faz 50C: RM K3 İkilenmiş Kuga–Satake Karıştırıcısı & Keyfî Bileşik Dereceli `S × S`
+# Phase 50C: RM K3 Doubled Kuga–Satake Mixer & Arbitrary Composite-Degree `S × S`
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), Faz 49B'nin değişmeli RM K3 `DefectAlgebra` duvarını
-Faz 6–8'in ikilenmiş Kuga–Satake (`V ⊕ V`, `SO_HS`, `Cl⁺(V ⊕ V)`) motoruna kilitler ve resmi
-sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture` hedefini **keyfî bileşik endomorfizma
-derecelerine** (`m = dim_ℚ E(S) ∈ {1, 2, 3, 4, 6, 8, ...}`) genişletir:
+This standalone research module, **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`), locks Phase 49B's commutative RM K3 `DefectAlgebra` wall
+into Phase 6–8's doubled Kuga–Satake (`V ⊕ V`, `SO_HS`, `Cl⁺(V ⊕ V)`) engine and extends the official
+zero-free-field `ClayMillenniumHodgeConjecture` target to **arbitrary composite endomorphism
+degrees** (`m = dim_ℚ E(S) ∈ {1, 2, 3, 4, 6, 8, ...}`):
 
-1. **Bölüm 1 — Keyfî (Bileşik Dâhil!) Derece `m = dim_ℚ E(S)` İçin Resmi Clay `S × S`**:
-   - `surface_selfProd_clayHodge_of_alg_subalgebra_eq_top`: Asallık varsayımı OLMADAN,
-     `dim_ℚ A = dim_ℚ E(S)` sağlayan cebirsel yazışma altcebiri `A ≤ E(S)` koşulsuz tam 4-katlı
-     `SatisfiesClayHodgeConjecture 4 (S × S)` verir!
-   - `surface_selfProd_clayHodge_of_primitive_mor`: `T(S)` üzerinde ilkel tek bir endomorfizma
-     `σ : S ⟶ S` (`dim_ℚ ℚ[σ^*|_T] = dim_ℚ E(S)` — tüm bileşik dereceler `m = 4, 6, 8, 9, ...`
-     dâhil!) koşulsuz tam `SatisfiesClayHodgeConjecture 4 (S × S)` ve `DefectAlgebra(S × S, e) = 0`
-     verir!
-   - `surface_selfProd_clayHodge_of_generating_mors`: Sonlu üreteç endomorfizma ailesi
-     `σ₁, ..., σ_k : S ⟶ S` (`ℚ[σ₁^*|_T, ..., σ_k^*|_T] = E(S)`) için aynı tam sonuç!
-   - `compositeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge`: Tüm boyutlarda
-     `(S × S) × T_HT`, `T_HT × (S × S)`, `SmoothBlowupChainGeneral 4` ve `ClayHodgeCenter`.
+1. **Section 1 — Official Clay `S × S` for Arbitrary (Including Composite!) Degree `m = dim_ℚ E(S)`**:
+   - `surface_selfProd_clayHodge_of_alg_subalgebra_eq_top`: WITHOUT any primality assumption,
+     an algebraic correspondence subalgebra `A ≤ E(S)` satisfying `dim_ℚ A = dim_ℚ E(S)` unconditionally
+     yields full 4-fold `SatisfiesClayHodgeConjecture 4 (S × S)`!
+   - `surface_selfProd_clayHodge_of_primitive_mor`: A single primitive endomorphism
+     `σ : S ⟶ S` on `T(S)` (`dim_ℚ ℚ[σ^*|_T] = dim_ℚ E(S)` — including all composite degrees
+     `m = 4, 6, 8, 9, ...`!) unconditionally yields full `SatisfiesClayHodgeConjecture 4 (S × S)`
+     and `DefectAlgebra(S × S, e) = 0`!
+   - `surface_selfProd_clayHodge_of_generating_mors`: The same full result for a finite generating
+     endomorphism family `σ₁, ..., σ_k : S ⟶ S` (`ℚ[σ₁^*|_T, ..., σ_k^*|_T] = E(S)`)!
+   - `compositeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge`: `(S × S) × T_HT`,
+     `T_HT × (S × S)`, `SmoothBlowupChainGeneral 4`, and `ClayHodgeCenter` in all dimensions.
 
-2. **Bölüm 2 — Minimal Değişmeli-Olmayan Ortam `End_HS(V ⊕ V)` & Cayley İkileme Karıştırıcısı**:
-   - `doubledProj1`, `doubledProj2`: `V ⊕ V` üzerindeki dik `⋆`-idempotent projektörler `p₁, p₂`.
-   - `rm_cayley_doubling_is_cross_sector_mixer`: Her sıfırsız `φ ∈ End_HS(V)` için Faz 6–7
-     `SO_HS(V ⊕ V)` Cayley ikileme izometrisi `U(φ)` kesin bir **çapraz-sektör karıştırıcısıdır**:
-     `p₁ * U(φ) * p₂ ≠ 0`, `p₂ * U(φ) * p₁ ≠ 0` ve `p₁ * U(φ) ≠ U(φ) * p₁` (değişmeli-olmayan
-     ortam zorunluluğunun açık geometrik gerçekleşmesi)!
-   - `rm_doubled_isometries_generate_all_rm_corner_endomorphisms`: `DoubledKugaSatakeRMConjecture`
-     altında `-(p₁ * S(φ) * S(1)) = diag(φ, 0)` kimliğiyle tüm RM endomorfizma cebiri `End_HS(V)`
-     köşede üretilir!
-   - `rm_cayley_mixer_lifts_to_doubled_kugaSatake_summand`: Aynı çapraz-sektör karıştırıcısı
-     `U(φ)` (`p₁ * U * p₂ ≠ 0`, `det U = 1`), `Cl⁺(U(φ))` olarak `P_+`, `J_+`'yi sabitleyip
-     `M_+` ikilenmiş Kuga–Satake ağırlık-1 bileşenine kalkar!
+2. **Section 2 — Minimal Noncommutative Ambient `End_HS(V ⊕ V)` & Cayley Doubling Mixer**:
+   - `doubledProj1`, `doubledProj2`: Orthogonal `⋆`-idempotent projectors `p₁, p₂` on `V ⊕ V`.
+   - `rm_cayley_doubling_is_cross_sector_mixer`: For every nonzero `φ ∈ End_HS(V)`, the Phase 6–7
+     `SO_HS(V ⊕ V)` Cayley doubling isometry `U(φ)` is a strict **cross-sector mixer**:
+     `p₁ * U(φ) * p₂ ≠ 0`, `p₂ * U(φ) * p₁ ≠ 0`, and `p₁ * U(φ) ≠ U(φ) * p₁` (an explicit geometric
+     realization of the noncommutative ambient necessity)!
+   - `rm_doubled_isometries_generate_all_rm_corner_endomorphisms`: Under `DoubledKugaSatakeRMConjecture`,
+     the entire RM endomorphism algebra `End_HS(V)` is generated in the corner via the identity
+     `-(p₁ * S(φ) * S(1)) = diag(φ, 0)`!
+   - `rm_cayley_mixer_lifts_to_doubled_kugaSatake_summand`: The same cross-sector mixer
+     `U(φ)` (`p₁ * U * p₂ ≠ 0`, `det U = 1`) fixes `P_+`, `J_+` as `Cl⁺(U(φ))` and lifts to the
+     doubled Kuga–Satake weight-1 summand `M_+`!
 
-3. **Bölüm 3 — `M₂(A)` Minimal Değişmeli-Olmayan `ConiveauStarAlgebra` Kaçışı & Sentez**:
-   - `doubledRMAmbient A`: Her `ConiveauStarAlgebra A` üzerine minimal `2 × 2` ortam cebiri
+3. **Section 3 — `M₂(A)` Minimal Noncommutative `ConiveauStarAlgebra` Escape & Synthesis**:
+   - `doubledRMAmbient A`: Minimal `2 × 2` ambient algebra over any `ConiveauStarAlgebra A`
      (`e_con = E₀₀`, `e_Ph = E₁₁`, `z_Ph = 0`, `e_br = E₁₁`)!
-   - `rm_doubled_coniveauStar_breaks_central_phantom`: Değişmeli saf merkezî hayaletli
-     `A` (`A.rightIdeal = ⊥`, `z_Ph(A) = 1`) üzerine `f : A →ₐ M₂(A)` (`a ↦ diag(a, a)`) bir
-     `IsConiveauStarHom` verir; `z_Ph(B) = 0`, `e_br(B) ≠ 0`, ve her sıfırsız öz-eşlenik RM
-     `φ ∈ A.hdgSub` için hem `S(φ)` hem terslenebilir `1 + φ²` ile Cayley izometrisi `U(φ)`
-     açık çapraz-sektör karıştırıcısı olarak merkezî hayaleti kırar!
-   - `rm_surface_selfProd_clayHodge_of_doubled_isometry_descent`: İkilenmiş `SO_HS` izometri
-     inişinden keyfî RM derecesi için resmi Clay `S × S` & `DefectAlgebra = 0` köprüsü.
-   - `rm_k3_doubled_kugaSatake_mixer_master_synthesis`: Faz 50C ana sentezi.
+   - `rm_doubled_coniveauStar_breaks_central_phantom`: On a commutative pure central-phantom
+     `A` (`A.rightIdeal = ⊥`, `z_Ph(A) = 1`), `f : A →ₐ M₂(A)` (`a ↦ diag(a, a)`) yields an
+     `IsConiveauStarHom`; `z_Ph(B) = 0`, `e_br(B) ≠ 0`, and for every nonzero self-adjoint RM
+     `φ ∈ A.hdgSub`, both `S(φ)` and the Cayley isometry `U(φ)` (via invertible `1 + φ²`)
+     break the central phantom as explicit cross-sector mixers!
+   - `rm_surface_selfProd_clayHodge_of_doubled_isometry_descent`: Official Clay `S × S` &
+     `DefectAlgebra = 0` bridge for arbitrary RM degree from doubled `SO_HS` isometry descent.
+   - `rm_k3_doubled_kugaSatake_mixer_master_synthesis`: Phase 50C master synthesis.
 -/
 
 @[expose] public section
@@ -68,11 +68,11 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Keyfî Bileşik Derece m = dim_ℚ E(S) İçin Resmi Clay S × S & DefectAlgebra = 0 ===
+-- === SECTION 1: Official Clay S × S & DefectAlgebra = 0 for Arbitrary Composite Degree m = dim_ℚ E(S) ===
 
 section CompositeDegreeSelfProductClayHodge
 
-/-- Yardımcı: Şema endomorfizması `σ : S ⟶ S`'nin `T(S)` üzerindeki Hodge endomorfizması. -/
+/-- Helper: The Hodge endomorphism on `T(S)` induced by a scheme endomorphism `σ : S ⟶ S`. -/
 def surfaceMorToTranscendentalEnd {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
     (σ : S ⟶ S) (hσ : σ ≫ toSpecS = toSpecS) :
@@ -128,13 +128,13 @@ lemma surfaceMorToTranscendentalEnd_comp {S : Scheme.{u}} (toSpecS : S ⟶ SpecC
   exact smoothProjective_pullback_comp (d₁ := 2) (d₂ := 2) (d₃ := 2) σ hσ τ hτ
     (by rw [Category.assoc, hτ, hσ]) 2 v.val
 
-/-- **KEYFÎ (BİLEŞİK DÂHİL!) DERECE `E(S)` CEBİRSEL ALTCEBİR → TAM CLAY HODGE
+/-- **ARBITRARY (INCLUDING COMPOSITE!) DEGREE `E(S)` ALGEBRAIC SUBALGEBRA → FULL CLAY HODGE
 (`surface_selfProd_clayHodge_of_alg_subalgebra_eq_top`)**:
-Asallık koşulu OLMADAN (tüm bileşik dereceler `m = 4, 6, 8, 9, ...` dâhil!), `E(S)` içinde
-`dim_ℚ A = dim_ℚ E(S)` (yani `A = E(S)`) sağlayan bir `ℚ`-altcebiri `A ≤ E(S)` tamamen
-cebirsel `TrH(S × S) ∩ Alg²(S × S)` yazışma görüntüsünde ise:
+WITHOUT any primality condition (including all composite degrees `m = 4, 6, 8, 9, ...`!), if a
+`ℚ`-subalgebra `A ≤ E(S)` satisfying `dim_ℚ A = dim_ℚ E(S)` (i.e., `A = E(S)`) lies completely
+in the algebraic correspondence image `TrH(S × S) ∩ Alg²(S × S)`, then:
 1. `TrH(S × S) ≤ canonicalAlgebraicClasses 4 (S × S) 2`,
-2. Koşulsuz tam 4-katlı **`SatisfiesClayHodgeConjecture 4 (S × S)`** sağlanır! -/
+2. Unconditional full 4-fold **`SatisfiesClayHodgeConjecture 4 (S × S)`** holds! -/
 theorem surface_selfProd_clayHodge_of_alg_subalgebra_eq_top {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -170,14 +170,14 @@ theorem surface_selfProd_clayHodge_of_alg_subalgebra_eq_top {S : Scheme.{u}}
     rwa [← hval]
   exact ⟨hTrAlg, (surface_prod_clayHodge_iff_transcendental_algebraic toSpecS toSpecS).mpr hTrAlg⟩
 
-/-- **SONLU ÜRETEÇ ENDOMORFİZMA AİLESİ → KEYFÎ BİLEŞİK DERECE `S × S` CLAY HODGE &
+/-- **FINITE GENERATING ENDOMORPHISM FAMILY → ARBITRARY COMPOSITE-DEGREE `S × S` CLAY HODGE &
 `DefectAlgebra = 0` (`surface_selfProd_clayHodge_of_generating_mors`)**:
-Herhangi bir düzgün projektif yüzey `S² / Spec ℂ` üzerinde, sonlu (veya keyfî indisli) bir
-endomorfizma ailesi `σ : ι → (S ⟶ S)` (`∀ i, σ i ≫ toSpecS = toSpecS`) `E(S)`'yi `ℚ`-cebiri
-olarak üretiyorsa (`dim_ℚ (Algebra.adjoin ℚ (range f_σ)) = dim_ℚ E(S)` — asal veya bileşik
-**HER** derece `m = 1, 2, 3, 4, 6, 8, ...` için!):
-1. Koşulsuz tam 4-katlı **`SatisfiesClayHodgeConjecture 4 (S × S)`** sağlanır,
-2. `Hdg¹(S) ≤ N¹_sm H²(S)` altında **HER gömülme `e` için `DefectAlgebra(S × S, e) = 0`**! -/
+On any smooth projective surface `S² / Spec ℂ`, if a finite (or arbitrarily indexed)
+endomorphism family `σ : ι → (S ⟶ S)` (`∀ i, σ i ≫ toSpecS = toSpecS`) generates `E(S)` as a
+`ℚ`-algebra (`dim_ℚ (Algebra.adjoin ℚ (range f_σ)) = dim_ℚ E(S)` — for **EVERY** prime or
+composite degree `m = 1, 2, 3, 4, 6, 8, ...`!):
+1. Unconditional full 4-fold **`SatisfiesClayHodgeConjecture 4 (S × S)`** holds,
+2. Under `Hdg¹(S) ≤ N¹_sm H²(S)`, **`DefectAlgebra(S × S, e) = 0` for EVERY embedding `e`**! -/
 theorem surface_selfProd_clayHodge_of_generating_mors {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -217,7 +217,7 @@ theorem surface_selfProd_clayHodge_of_generating_mors {S : Scheme.{u}}
        {z | ∃ (g : S ⟶ S) (hg : g ≫ toSpecS = toSpecS),
           z = surfaceProdTranscendentalProj toSpecS toSpecS
             (morphismTransposeGraphClass (d := 2) toSpecS toSpecS g hg)})
-  -- Morfizma bileşkelerinin gerdiği altcebir `W`: tüm `g : S ⟶ S` grafikleri `M` içindedir!
+  -- Subalgebra `W` spanned by morphism compositions: all graphs of `g : S ⟶ S` lie in `M`!
   let MorSet : Set (Module.End ℚ (surfaceTranscendentalSubspace toSpecS)) :=
     {f | ∃ (g : S ⟶ S) (hg : g ≫ toSpecS = toSpecS),
       f = (surfaceMorToTranscendentalEnd toSpecS g hg).val}
@@ -285,12 +285,12 @@ theorem surface_selfProd_clayHodge_of_generating_mors {S : Scheme.{u}}
     rwa [← hval]
   exact surface_prod_clayHodge_of_transcendental_morphism_span toSpecS toSpecS hTrLeM
 
-/-- **TEKLİ İLKEL ENDOMORFİZMA → KEYFÎ BİLEŞİK DERECE `S × S` CLAY HODGE & `DefectAlgebra = 0`
+/-- **SINGLE PRIMITIVE ENDOMORPHISM → ARBITRARY COMPOSITE-DEGREE `S × S` CLAY HODGE & `DefectAlgebra = 0`
 (`surface_selfProd_clayHodge_of_primitive_mor`)**:
-`T(S)` üzerinde `E(S)`'yi tek başına üreten (`dim_ℚ ℚ[σ^*|_T] = dim_ℚ E(S)`, yani ilkel eleman!)
-tek bir `σ : S ⟶ S` endomorfizması bulunan **HER** yüzey `S² / Spec ℂ` için (bileşik dereceler
-`m = 4, 6, 8, 9, ...` dâhil!): koşulsuz tam `SatisfiesClayHodgeConjecture 4 (S × S)` ve
-`DefectAlgebra(S × S, e) = 0`! -/
+For **EVERY** surface `S² / Spec ℂ` admitting a single endomorphism `σ : S ⟶ S` that alone
+generates `E(S)` on `T(S)` (`dim_ℚ ℚ[σ^*|_T] = dim_ℚ E(S)`, i.e., a primitive element!) (including
+composite degrees `m = 4, 6, 8, 9, ...`!): unconditional full `SatisfiesClayHodgeConjecture 4 (S × S)`
+and `DefectAlgebra(S × S, e) = 0`! -/
 theorem surface_selfProd_clayHodge_of_primitive_mor {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -319,11 +319,11 @@ theorem surface_selfProd_clayHodge_of_primitive_mor {S : Scheme.{u}}
   exact surface_selfProd_clayHodge_of_generating_mors toSpecS (fun _ : Unit ↦ σ) (fun _ ↦ hσ)
     (by rw [hRng]; exact hPrim)
 
-/-- **KEYFÎ BİLEŞİK DERECE `S × S` HODGE–TATE MONOİDİ, PATLATMA ZİNCİRİ & `ClayHodgeCenter`
+/-- **ARBITRARY COMPOSITE-DEGREE `S × S` HODGE–TATE MONOID, BLOWUP CHAIN & `ClayHodgeCenter`
 (`compositeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge`)**:
-`surface_selfProd_clayHodge_of_primitive_mor` kapsamındaki her bileşik-dereceli yüzey `S` ve her
-Hodge–Tate çeşidi `T_HT^{d_T}` için `(S × S) × T_HT`, `T_HT × (S × S)`, tüm
-`SmoothBlowupChainGeneral 4` 4-katlıları ve `ClayHodgeCenter` koşulsuz sağlanır! -/
+For every composite-degree surface `S` covered by `surface_selfProd_clayHodge_of_primitive_mor` and
+every Hodge–Tate variety `T_HT^{d_T}`, `(S × S) × T_HT`, `T_HT × (S × S)`, all
+`SmoothBlowupChainGeneral 4` 4-folds, and `ClayHodgeCenter` hold unconditionally! -/
 theorem compositeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge {S T : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -354,7 +354,7 @@ theorem compositeEndT_surface_selfProd_hodgeTate_and_blowupChain_clayHodge {S T 
 
 end CompositeDegreeSelfProductClayHodge
 
--- === BÖLÜM 2: Minimal Değişmeli-Olmayan Ortam End_HS(V ⊕ V) & Cayley İkileme Karıştırıcısı ===
+-- === SECTION 2: Minimal Noncommutative Ambient End_HS(V ⊕ V) & Cayley Doubling Mixer ===
 
 section DoubledKugaSatakeCrossSectorMixer
 
@@ -390,13 +390,13 @@ lemma doubledProj1_mem {k : ℤ} (V : PolarizedHodgeStructure k) :
       V.toPureHodgeStructure.hodgePiece p
     rw [(hmap x').2]; exact Submodule.zero_mem _
 
-/-- `V ⊕ V` üzerinde birinci kopyaya dik izdüşüm `p₁ = diag(1, 0) ∈ End_HS(V ⊕ V)`. -/
+/-- Orthogonal projection `p₁ = diag(1, 0) ∈ End_HS(V ⊕ V)` onto the first copy in `V ⊕ V`. -/
 def doubledProj1 {k : ℤ} (V : PolarizedHodgeStructure k) :
     HodgeEndSubalgebra (polarizedDirectSum V V).toPureHodgeStructure :=
   ⟨(LinearMap.fst ℚ V.toPureHodgeStructure.carrier V.toPureHodgeStructure.carrier).prod 0,
     doubledProj1_mem V⟩
 
-/-- `V ⊕ V` üzerinde ikinci kopyaya dik izdüşüm `p₂ = 1 - p₁ = diag(0, 1) ∈ End_HS(V ⊕ V)`. -/
+/-- Orthogonal projection `p₂ = 1 - p₁ = diag(0, 1) ∈ End_HS(V ⊕ V)` onto the second copy in `V ⊕ V`. -/
 def doubledProj2 {k : ℤ} (V : PolarizedHodgeStructure k) :
     HodgeEndSubalgebra (polarizedDirectSum V V).toPureHodgeStructure :=
   1 - doubledProj1 V
@@ -433,15 +433,15 @@ lemma doubledProj_properties {k : ℤ} (V : PolarizedHodgeStructure k)
     simp
   exact ⟨h11, h22, h12, h21, hsum, hd1, hd2⟩
 
-/-- **CAYLEY İKİLEME İZOMETRİSİ `U(φ)` AÇIK ÇAPRAZ-SEKTÖR KARIŞTIRICISIDIR
+/-- **CAYLEY DOUBLING ISOMETRY `U(φ)` IS AN EXPLICIT CROSS-SECTOR MIXER
 (`rm_cayley_doubling_is_cross_sector_mixer`)**:
-Sonlu boyutlu herhangi bir polarize Hodge yapısı `(V, Q)` ve **HER** sıfırsız `φ ∈ End_HS(V)`
-(`φ ≠ 0` — özelde keyfî RM derecesi `m = 2, 3, 4, 6, ...` için her sıfırsız öz-eşlenik RM
-endomorfizması!) için, `(1 + U) * (1 + S(φ)) = 2 • 1` sağlayan her Cayley ikileme izometrisi
-`U ∈ SO_HS(V ⊕ V)`:
-1. **`p₁ * U * p₂ ≠ 0`** VE **`p₂ * U * p₁ ≠ 0`** (her iki yönde kesin çapraz-sektör karıştırma!),
-2. **`p₁ * U ≠ U * p₁`** — yani `End_HS(V ⊕ V)` **ZORUNLU OLARAK DEĞİŞMELİ DEĞİLDİR** ve
-   Faz 49B'nin değişmeli RM K3 duvarını minimal 2-kopya ortamında doğrudan deler! -/
+For any finite-dimensional polarized Hodge structure `(V, Q)` and **EVERY** nonzero `φ ∈ End_HS(V)`
+(`φ ≠ 0` — in particular, every nonzero self-adjoint RM endomorphism for arbitrary RM degree
+`m = 2, 3, 4, 6, ...`!), every Cayley doubling isometry `U ∈ SO_HS(V ⊕ V)` satisfying
+`(1 + U) * (1 + S(φ)) = 2 • 1` satisfies:
+1. **`p₁ * U * p₂ ≠ 0`** AND **`p₂ * U * p₁ ≠ 0`** (strict cross-sector mixing in both directions!),
+2. **`p₁ * U ≠ U * p₁`** — i.e., `End_HS(V ⊕ V)` is **NECESSARILY NONCOMMUTATIVE** and
+   directly pierces Phase 49B's commutative RM K3 wall inside the minimal 2-copy ambient space! -/
 theorem rm_cayley_doubling_is_cross_sector_mixer {k : ℤ} (V : PolarizedHodgeStructure k)
     [Module.Finite ℚ V.toPureHodgeStructure.carrier]
     (φ : HodgeEndSubalgebra V.toPureHodgeStructure) (hφ : φ ≠ 0)
@@ -547,12 +547,12 @@ theorem rm_cayley_doubling_is_cross_sector_mixer {k : ℤ} (V : PolarizedHodgeSt
       _ = 0 := by rw [hP.2.2.1, mul_zero]
   exact ⟨hp1Up2_ne, hp2Up1_ne, hnc⟩
 
-/-- **KÖŞE GERİ KAZANIMI (`rm_doubled_isometries_generate_all_rm_corner_endomorphisms`)**:
-`DoubledKugaSatakeRMConjecture V AlgSub` (`AlgSub` tüm `SO_HS(V ⊕ V)` izometrilerini içerir)
-ve `doubledProj1 V ∈ AlgSub` altında, **HER `φ ∈ End_HS(V)`** için:
+/-- **CORNER RECOVERY (`rm_doubled_isometries_generate_all_rm_corner_endomorphisms`)**:
+Under `DoubledKugaSatakeRMConjecture V AlgSub` (`AlgSub` contains all `SO_HS(V ⊕ V)` isometries)
+and `doubledProj1 V ∈ AlgSub`, for **EVERY `φ ∈ End_HS(V)`**:
 1. `skewDouble V φ ∈ AlgSub`,
 2. `diag1(φ) := -(doubledProj1 V * skewDouble V φ * skewDouble V 1) ∈ AlgSub`,
-3. `diag1(φ)` birinci kopyada tam olarak `φ` (`diag1(φ)(u, v) = (φ u, 0)`) olarak etki eder! -/
+3. `diag1(φ)` acts on the first copy exactly as `φ` (`diag1(φ)(u, v) = (φ u, 0)`)! -/
 theorem rm_doubled_isometries_generate_all_rm_corner_endomorphisms {k : ℤ}
     (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHodgeStructure.carrier]
     (AlgSub : Subalgebra ℚ (HodgeEndSubalgebra (polarizedDirectSum V V).toPureHodgeStructure))
@@ -576,14 +576,14 @@ theorem rm_doubled_isometries_generate_all_rm_corner_endomorphisms {k : ℤ}
     · change -(0 : V.toPureHodgeStructure.carrier) = 0; simp
   exact ⟨hSφ, hdiag_mem, happly⟩
 
-/-- **ÇAPRAZ-SEKTÖR KARIŞTIRICISI `U(φ)` → `Cl⁺(U(φ))|_{M_+}` İKİLENMİŞ KUGA–SATAKE KALDIRMASI
+/-- **CROSS-SECTOR MIXER `U(φ)` → `Cl⁺(U(φ))|_{M_+}` DOUBLED KUGA–SATAKE LIFT
 (`rm_cayley_mixer_lifts_to_doubled_kugaSatake_summand`)**:
-Her sıfırsız öz-eşlenik RM endomorfizması `φ ∈ End_HS(V)` (`φ† = φ`, `φ ≠ 0`, Kuga–Satake
-2-düzleminde `μ` özdeğerli) için tek bir `U ∈ SO_HS(V ⊕ V)` vardır ki:
-1. `U` hem kesin bir **çapraz-sektör karıştırıcısıdır** (`p₁ * U * p₂ ≠ 0`, `p₂ * U * p₁ ≠ 0`,
-   `p₁ * U ≠ U * p₁`),
-2. Hem de `Cl⁺(U)` ikilenmiş Kuga–Satake `P_+`, `J_+` değişmezlerini sabitler, `M_+` ağırlık-1
-   bileşenini korur ve `L_{J_+}` karmaşık yapısıyla değişir! -/
+For every nonzero self-adjoint RM endomorphism `φ ∈ End_HS(V)` (`φ† = φ`, `φ ≠ 0`, with
+eigenvalue `μ` on the Kuga–Satake 2-plane), there exists a unique `U ∈ SO_HS(V ⊕ V)` such that:
+1. `U` is a strict **cross-sector mixer** (`p₁ * U * p₂ ≠ 0`, `p₂ * U * p₁ ≠ 0`,
+   `p₁ * U ≠ U * p₁`), and
+2. `Cl⁺(U)` fixes the doubled Kuga–Satake invariants `P_+`, `J_+`, preserves the weight-1 summand
+   `M_+`, and commutes with the complex structure `L_{J_+}`! -/
 theorem rm_cayley_mixer_lifts_to_doubled_kugaSatake_summand {k : ℤ}
     (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHodgeStructure.carrier]
     (P : KugaSatakePlane V)
@@ -611,13 +611,13 @@ theorem rm_cayley_mixer_lifts_to_doubled_kugaSatake_summand {k : ℤ}
 
 end DoubledKugaSatakeCrossSectorMixer
 
--- === BÖLÜM 3: Minimal Değişmeli-Olmayan M₂(A) ConiveauStarAlgebra Kaçışı & Clay İnişi ===
+-- === SECTION 3: Minimal Noncommutative M₂(A) ConiveauStarAlgebra Escape & Clay Descent ===
 
 section DoubledConiveauStarMixerAndDescent
 
-/-- **MİNİMAL DEĞİŞMELİ-OLMAYAN `M₂(A)` ORTAM YILDIZ-CEBİRİ (`doubledRMAmbient`)**:
-Her `ConiveauStarAlgebra A` üzerine kurulu `2 × 2` matris cebiri: `hdgSub = M₂(A.hdgSub)`,
-sağ coniveau ideali birinci satır (`R = E₀₀ · M₂(A.hdgSub) = {M | M 1 0 = 0 ∧ M 1 1 = 0}`)! -/
+/-- **MINIMAL NONCOMMUTATIVE `M₂(A)` AMBIENT STAR-ALGEBRA (`doubledRMAmbient`)**:
+The `2 × 2` matrix algebra built over any `ConiveauStarAlgebra A`: `hdgSub = M₂(A.hdgSub)`,
+with right coniveau ideal given by the first row (`R = E₀₀ · M₂(A.hdgSub) = {M | M 1 0 = 0 ∧ M 1 1 = 0}`)! -/
 def doubledRMAmbient (A : ConiveauStarAlgebra.{u}) : ConiveauStarAlgebra.{u} :=
   let M := A.matrixStabilization 2
   { M with
@@ -655,7 +655,7 @@ private lemma doubled_add_apply (A : ConiveauStarAlgebra.{u})
 private lemma doubled_zero_apply (A : ConiveauStarAlgebra.{u}) (i j : Fin 2) :
     (0 : (doubledRMAmbient A).carrier) i j = 0 := rfl
 
-/-- `A →ₐ[ℚ] M₂(A)` köşegen gömülmesi (`a ↦ diag(a, a)`). -/
+/-- Diagonal embedding `A →ₐ[ℚ] M₂(A)` (`a ↦ diag(a, a)`). -/
 def doubledDiagAlgHom (A : ConiveauStarAlgebra.{u}) :
     A.carrier →ₐ[ℚ] (doubledRMAmbient A).carrier where
   toFun a := Matrix.diagonal (fun _ : Fin 2 ↦ a)
@@ -678,21 +678,20 @@ def doubledDiagAlgHom (A : ConiveauStarAlgebra.{u}) :
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one]
     by_cases h : i = j <;> simp [h]
 
-/-- **`M₂(A)` İKİLEME ORTAMI SAF MERKEZÎ RM HAYALETİNİ CAYLEY KARIŞTIRICISIYLA KIRAR
+/-- **`M₂(A)` DOUBLING AMBIENT BREAKS THE PURE CENTRAL RM PHANTOM VIA CAYLEY MIXER
 (`rm_doubled_coniveauStar_breaks_central_phantom`)**:
-Saf hayaletli (`A.rightIdeal = ⊥`, dolayısıyla değişmeliyken `e_Ph(A) = z_Ph(A) = 1`!) herhangi
-bir sıfırdan farklı `ConiveauStarAlgebra A` (`(1 : A.carrier) ≠ 0`) üzerine minimal
-değişmeli-olmayan ortam `B := doubledRMAmbient A` ve köşegen gömülme `f := doubledDiagAlgHom A`
-için:
-1. `hf : IsConiveauStarHom A B f` sağlanır ve `zB := pushCentralPhantom f hf = 1`,
-2. `B.centralPhantomIdempotent = 0` ve `B.bridgeablePhantomIdempotent = B.phantomIdempotent ≠ 0`
-   (merkezî hayalet tamamen köprülenebilir hayalete dönüşür: `z_Ph(B) * zB ≠ zB`!),
-3. Her sıfırsız öz-eşlenik RM elemanı `φ ∈ A.hdgSub` (`A.hdgStar φ = φ`, `φ ≠ 0`) için:
-   - Çarpık-ikileme `S(φ) = !![0, φ; -φ, 0] ∈ B.hdgSub` açık çapraz-sektör karıştırıcısıdır:
-     `e_con(B) * S(φ) * e_Ph(B) ≠ 0` ve `e_con(B) * S(φ) * zB ≠ 0`,
-   - Ayrıca `(1 + φ * φ) * inv = 1` sağlayan `inv ∈ A.hdgSub` ile Cayley ikileme izometrisi
-     `U(φ) ∈ B.hdgSub` (`U⋆ * U = 1`) de kesin bir **çapraz-sektör karıştırıcısıdır**:
-     `e_con(B) * U(φ) * e_Ph(B) ≠ 0` ve `e_con(B) * U(φ) * zB ≠ 0`! -/
+For the minimal noncommutative ambient `B := doubledRMAmbient A` and diagonal embedding
+`f := doubledDiagAlgHom A` over any nonzero pure-phantom `ConiveauStarAlgebra A` (`A.rightIdeal = ⊥`,
+hence `e_Ph(A) = z_Ph(A) = 1` when commutative, with `(1 : A.carrier) ≠ 0`):
+1. `hf : IsConiveauStarHom A B f` holds and `zB := pushCentralPhantom f hf = 1`,
+2. `B.centralPhantomIdempotent = 0` and `B.bridgeablePhantomIdempotent = B.phantomIdempotent ≠ 0`
+   (the central phantom turns entirely into a bridgeable phantom: `z_Ph(B) * zB ≠ zB`!),
+3. For every nonzero self-adjoint RM element `φ ∈ A.hdgSub` (`A.hdgStar φ = φ`, `φ ≠ 0`):
+   - The skew-doubling `S(φ) = !![0, φ; -φ, 0] ∈ B.hdgSub` is an explicit cross-sector mixer:
+     `e_con(B) * S(φ) * e_Ph(B) ≠ 0` and `e_con(B) * S(φ) * zB ≠ 0`,
+   - Moreover, with `inv ∈ A.hdgSub` satisfying `(1 + φ * φ) * inv = 1`, the Cayley doubling isometry
+     `U(φ) ∈ B.hdgSub` (`U⋆ * U = 1`) is also a strict **cross-sector mixer**:
+     `e_con(B) * U(φ) * e_Ph(B) ≠ 0` and `e_con(B) * U(φ) * zB ≠ 0`! -/
 theorem rm_doubled_coniveauStar_breaks_central_phantom (A : ConiveauStarAlgebra.{u})
     (h1 : (1 : A.carrier) ≠ 0) (hBot : A.rightIdeal = ⊥) :
     let B := doubledRMAmbient A
@@ -956,14 +955,14 @@ theorem rm_doubled_coniveauStar_breaks_central_phantom (A : ConiveauStarAlgebra.
       exact hs_ne (Subtype.ext (neg_eq_zero.mp h01))
     exact ⟨U, hUiso, hne1, hne2⟩
 
-/-- **İKİLENMİŞ `SO_HS` İZOMETRİ İNİŞİNDEN RESMİ CLAY `S × S` KÖPRÜSÜ
+/-- **OFFICIAL CLAY `S × S` BRIDGE FROM DOUBLED `SO_HS` ISOMETRY DESCENT
 (`rm_surface_selfProd_clayHodge_of_doubled_isometry_descent`)**:
-Keyfî RM derecesi `m = dim_ℚ E(S)` için, `T(S)`'yi modelleyen polarize Hodge yapısı `V` üzerinde:
-1. `DoubledKugaSatakeRMConjecture V AlgSub` (`AlgSub` tüm `SO_HS(V ⊕ V)` izometrilerini içerir)
-   ve `p₁ ∈ AlgSub` altında her `φ ∈ End_HS(V)` için `diag1(φ) ∈ AlgSub` üretilir,
-2. Bir `Ψ : End_HS(V) →ₐ[ℚ] E(S)` sürjektif gömülmesi altında `diag1(φ) ∈ AlgSub` sınıflarının
-   `S × S` üzerinde cebirsel yazışmalara inişi **keyfî (bileşik dâhil!) RM derecesi `m`** için
-   resmi **`SatisfiesClayHodgeConjecture 4 (S × S)`** teoremini verir! -/
+For arbitrary RM degree `m = dim_ℚ E(S)`, on a polarized Hodge structure `V` modeling `T(S)`:
+1. Under `DoubledKugaSatakeRMConjecture V AlgSub` (`AlgSub` contains all `SO_HS(V ⊕ V)` isometries)
+   and `p₁ ∈ AlgSub`, `diag1(φ) ∈ AlgSub` is generated for every `φ ∈ End_HS(V)`,
+2. Under a surjective embedding `Ψ : End_HS(V) →ₐ[ℚ] E(S)`, descending the `diag1(φ) ∈ AlgSub`
+   classes to algebraic correspondences on `S × S` yields the official
+   **`SatisfiesClayHodgeConjecture 4 (S × S)`** theorem for **arbitrary (including composite!) RM degree `m`**! -/
 theorem rm_surface_selfProd_clayHodge_of_doubled_isometry_descent {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -992,12 +991,12 @@ theorem rm_surface_selfProd_clayHodge_of_doubled_isometry_descent {S : Scheme.{u
   obtain ⟨α, hαAlg, hαEq⟩ := hDesc φ hdiag
   exact ⟨α, hαAlg, by rw [hαEq, hφ]⟩
 
-/-- **FAZ 50C ANA SENTEZİ (`rm_k3_doubled_kugaSatake_mixer_master_synthesis`)**:
-1. Keyfî bileşik derece `m = dim_ℚ E(S)` için ilkel tek endomorfizma `σ : S ⟶ S` koşulsuz tam
-   4-katlı `SatisfiesClayHodgeConjecture 4 (S × S)` verir,
-2. Her sıfırsız `φ ∈ End_HS(V)` için `SO_HS(V ⊕ V)` Cayley ikileme izometrisi `U(φ)` kesin bir
-   çapraz-sektör karıştırıcısıdır (`p₁ * U * p₂ ≠ 0`, `p₂ * U * p₁ ≠ 0`, `p₁ * U ≠ U * p₁`),
-3. Minimal değişmeli-olmayan `M₂(A)` ortamı merkezî RM hayaletini kırar (`z_Ph = 0`, `e_br ≠ 0`)! -/
+/-- **PHASE 50C MASTER SYNTHESIS (`rm_k3_doubled_kugaSatake_mixer_master_synthesis`)**:
+1. For arbitrary composite degree `m = dim_ℚ E(S)`, a single primitive endomorphism `σ : S ⟶ S`
+   unconditionally yields full 4-fold `SatisfiesClayHodgeConjecture 4 (S × S)`,
+2. For every nonzero `φ ∈ End_HS(V)`, the `SO_HS(V ⊕ V)` Cayley doubling isometry `U(φ)` is a
+   strict cross-sector mixer (`p₁ * U * p₂ ≠ 0`, `p₂ * U * p₁ ≠ 0`, `p₁ * U ≠ U * p₁`),
+3. The minimal noncommutative `M₂(A)` ambient breaks the central RM phantom (`z_Ph = 0`, `e_br ≠ 0`)! -/
 theorem rm_k3_doubled_kugaSatake_mixer_master_synthesis {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]

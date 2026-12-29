@@ -8,39 +8,38 @@ module
 public import HodgeConjecture.Research.ZarhinRosatiDichotomyAndOddPrimeK3ClayHodge
 
 /-!
-# Faz 52C: Resmi Clay CM Cayley Dönüşümü (`O_HS` Germe) & Tüm 20 K3 Picard Rankının
-# (`ρ ∈ {1..20}`) Eksiksiz 5-Katmanlı Sınıflandırması
+# Phase 52C: Official Clay CM Cayley Transform (`O_HS` Spanning) & Complete 5-Tier Classification
+# of All 20 K3 Picard Ranks (`ρ ∈ {1..20}`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture`
-hedefi üzerinde CM yüzeyleri için **Cayley dönüşümü** (`u(η) = (1 - η)(1 + η)⁻¹`) teoremini ve
-tüm 20 cebirsel K3 Picard rankının (`1 ≤ ρ ≤ 20`) eksiksiz 5-katmanlı sınıflandırmasını kanıtlar:
+This standalone research module **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`), proves on the official zero-free-field `ClayMillenniumHodgeConjecture`
+target the **Cayley transform** (`u(η) = (1 - η)(1 + η)⁻¹`) theorem for CM surfaces and
+the complete 5-tier classification of all 20 algebraic K3 Picard ranks (`1 ≤ ρ ≤ 20`):
 
-1. **Bölüm 1 — Resmi Clay CM Cayley Dönüşümü & `O_HS(T(S))` Germe Teoremi**:
-   - `surfaceTranscendentalHodgeIsometrySet`: `E(S)` içindeki Hodge izometrileri
-     `O_HS(T(S)) := {u ∈ E(S) | u · u* = 1 ∧ u* · u = 1}` (tam olarak `Q_T`-koruyanlar!).
-   - `surface_cm_skew_one_add_ne_zero_and_cayley_isometry`: `h^{2,0}(S) = 1` olan her yüzeyde
-     her çarpık-eşlenik `η ∈ E(S)` (`η* = -η`) için `1 + η ≠ 0` (özdeğer `λ(η) ∈ iℝ`!) ve
-     Cayley dönüşümü `u(η) := (1 - η) · (1 + η)⁻¹ ∈ O_HS(T(S))` bir Hodge izometrisidir!
-   - `surface_cm_isometries_span_endT`: **HER** CM yüzeyinde (`∃ f ∈ E(S), f* ≠ f`), Hodge
-     izometrilerinin `ℚ`-doğrusal germesi tüm endomorfizma cismini doldurur:
+1. **Section 1 — Official Clay CM Cayley Transform & `O_HS(T(S))` Spanning Theorem**:
+   - `surfaceTranscendentalHodgeIsometrySet`: Hodge isometries in `E(S)`
+     `O_HS(T(S)) := {u ∈ E(S) | u · u* = 1 ∧ u* · u = 1}` (precisely those preserving `Q_T`!).
+   - `surface_cm_skew_one_add_ne_zero_and_cayley_isometry`: on every surface with `h^{2,0}(S) = 1`,
+     for every skew-adjoint `η ∈ E(S)` (`η* = -η`), `1 + η ≠ 0` (eigenvalue `λ(η) ∈ iℝ`!) and
+     the Cayley transform `u(η) := (1 - η) · (1 + η)⁻¹ ∈ O_HS(T(S))` is a Hodge isometry!
+   - `surface_cm_isometries_span_endT`: on **EVERY** CM surface (`∃ f ∈ E(S), f* ≠ f`), the `ℚ`-linear
+     span of Hodge isometries fills the entire endomorphism field:
      **`Submodule.span ℚ (O_HS(T(S))) = ⊤`**!
-   - `surface_cm_selfProd_clayHodge_of_algIsometries`: CM yüzeyinde her `u ∈ O_HS(T(S))` cebirsel
-     ise **koşulsuz tam `SatisfiesClayHodgeConjecture 4 (S × S)`** sağlanır!
-2. **Bölüm 2 — Tek-Bileşik `dim T < 27`, Düşük-Çift `dim T ≤ 5` & Çift Asal-RM Sınıflandırması**:
-   - `surface_odd_lt27_noCM_and_prime_or_one_endT`: Tek `dim_ℚ T(S) < 27` (K3 `ρ ∈ {1, 7, 13}`)
-     için CM imkânsızdır ve `dim_ℚ E(S)` ya `1` ya da tek asaldır (`dim E ∈ {1, 3, 5, 7}`)!
-   - `surface_dimT_le_five_complete_dichotomy`: `dim_ℚ T(S) ≤ 5` (K3 `ρ ∈ {17, 18, 19, 20}`) için
-     gerçek RM imkânsızdır; `dim T ∈ {3, 5}` koşulsuz Clay Hodge, `dim T = 2` zorunlu CM,
-     `dim T = 4` ya koşulsuz Clay Hodge ya da `O_HS`-gerili CM!
-   - `surface_even_primeRM_only_dichotomy`: `dim_ℚ T(S) ∈ {6, 8, 10, 14}` (K3 `ρ ∈ {8, 12, 14, 16}`)
-     için bileşik RM imkânsızdır; ya koşulsuz Clay Hodge, ya `O_HS`-gerili CM, ya asal kuadratik RM!
-3. **Bölüm 3 — Tüm 20 K3 Picard Rankı (`7 + 3 + 2 + 4 + 4 = 20`) & Eşit-Picard Sentez**:
-   - `k3_complete_twenty_picard_rank_classification`: `b₂ = 22`, `h^{2,0} = 1`, `1 ≤ ρ ≤ 20` için
-     tam 5-katmanlı sınıflandırma.
-   - `k3_sixteen_picard_ranks_no_composite_RM`: 20 Picard rankının **16/20**'sinde
-     (`ρ ∉ {2, 4, 6, 10}`) bileşik RM (`¬ Prime (dim E)`) imkânsızdır!
-   - `k3_equalPicard_pair_complete_classification_synthesis`: Faz 52C ana sentezi.
+   - `surface_cm_selfProd_clayHodge_of_algIsometries`: on a CM surface, if every `u ∈ O_HS(T(S))` is algebraic,
+     then **unconditional full `SatisfiesClayHodgeConjecture 4 (S × S)`** holds!
+2. **Section 2 — Odd-Composite `dim T < 27`, Low-Even `dim T ≤ 5` & Even Prime-RM Classification**:
+   - `surface_odd_lt27_noCM_and_prime_or_one_endT`: for odd `dim_ℚ T(S) < 27` (K3 `ρ ∈ {1, 7, 13}`),
+     CM is impossible and `dim_ℚ E(S)` is either `1` or an odd prime (`dim E ∈ {1, 3, 5, 7}`)!
+   - `surface_dimT_le_five_complete_dichotomy`: for `dim_ℚ T(S) ≤ 5` (K3 `ρ ∈ {17, 18, 19, 20}`),
+     proper RM is impossible; `dim T ∈ {3, 5}` gives unconditional Clay Hodge, `dim T = 2` is forced CM,
+     and `dim T = 4` is either unconditional Clay Hodge or `O_HS`-spanned CM!
+   - `surface_even_primeRM_only_dichotomy`: for `dim_ℚ T(S) ∈ {6, 8, 10, 14}` (K3 `ρ ∈ {8, 12, 14, 16}`),
+     composite RM is impossible; either unconditional Clay Hodge, `O_HS`-spanned CM, or prime quadratic RM!
+3. **Section 3 — All 20 K3 Picard Ranks (`7 + 3 + 2 + 4 + 4 = 20`) & Equal-Picard Synthesis**:
+   - `k3_complete_twenty_picard_rank_classification`: complete 5-tier classification for `b₂ = 22`, `h^{2,0} = 1`, `1 ≤ ρ ≤ 20`.
+   - `k3_sixteen_picard_ranks_no_composite_RM`: in **16/20** of the 20 Picard ranks
+     (`ρ ∉ {2, 4, 6, 10}`), composite RM (`¬ Prime (dim E)`) is impossible!
+   - `k3_equalPicard_pair_complete_classification_synthesis`: Phase 52C master synthesis.
 -/
 
 @[expose] public section
@@ -55,21 +54,21 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Resmi Clay CM Cayley Dönüşümü & O_HS(T(S)) Germe Teoremi ===
+-- === SECTION 1: Official Clay CM Cayley Transform & O_HS(T(S)) Spanning Theorem ===
 
 section CMCayleyTransformAndIsometrySpan
 
 variable {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
   [SmoothOfRelativeDimension 2 toSpecS] [hprojS : IsProjectiveOverSpecC toSpecS]
 
-/-- Aşkın Hodge endomorfizma cebiri `E(S)` içindeki Poincaré-izometrileri kümesi:
+/-- Set of Poincaré-isometries inside the transcendental Hodge endomorphism algebra `E(S)`:
 `O_HS(T(S)) := {u ∈ E(S) | u · u* = 1 ∧ u* · u = 1}`. -/
 def surfaceTranscendentalHodgeIsometrySet :
     Set (surfaceTranscendentalHodgeEndAlg toSpecS) :=
   {u | u * surfaceEndTRosati toSpecS u = 1 ∧ surfaceEndTRosati toSpecS u * u = 1}
 
-/-- Yardımcı: `u ∈ O_HS(T(S))` tam olarak `u`'nun `Q_T` eşleşmesini korumasına denktir
-(`h^{2,0}(S) = 1` iken `E(S)` değişmeli olduğundan `u* · u = 1 ↔ u · u* = 1`). -/
+/-- Helper: `u ∈ O_HS(T(S))` is equivalent to `u` preserving the pairing `Q_T`
+(since `E(S)` is commutative when `h^{2,0}(S) = 1`, `u* · u = 1 ↔ u · u* = 1`). -/
 lemma mem_surfaceTranscendentalHodgeIsometrySet_iff_preserves_pairing
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -99,7 +98,7 @@ lemma mem_surfaceTranscendentalHodgeIsometrySet_iff_preserves_pairing
       exact sub_eq_zero.mp heq
     exact ⟨by rw [hE.1]; exact hlu, hlu⟩
 
-/-- Yardımcı: Sonlu boyutlu `ℚ`-cismi `E(S)` içindeki her `ℚ`-altcebiri `A ≤ E(S)` ters-kapalıdır
+/-- Helper: Every `ℚ`-subalgebra `A ≤ E(S)` inside the finite-dimensional `ℚ`-field `E(S)` is closed under inverses
 (`a ∈ A, a ≠ 0 → ∃ b ∈ A, a * b = 1`). -/
 private lemma subalgebra_of_endT_inv_closed
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
@@ -111,9 +110,9 @@ private lemma subalgebra_of_endT_inv_closed
     smoothProjective_rationalSingularCohomology_finite (d := 2) (toSpecC := toSpecS) 2
   have hE := surface_endT_field_and_comm_of_h20_eq_one toSpecS h20
   have hint : IsIntegral ℚ (⟨a, ha⟩ : A) := Algebra.IsIntegral.isIntegral _
-  -- `⟨a, ha⟩`'nın sıfırsız monik minimal/iptal polinomu `p` üzerinden sabit terimi ayıralım:
+  -- Separate the constant term via a nonzero monic minimal/annihilating polynomial `p` of `⟨a, ha⟩`:
   obtain ⟨p, hpMon, hpEval⟩ := hint
-  -- `E(S)` bir cisim olduğundan `1 ≠ 0` ve `a` çarpımı enjektiftir:
+  -- Since `E(S)` is a field, `1 ≠ 0` and multiplication by `a` is injective:
   have h1ne0 : (1 : surfaceTranscendentalHodgeEndAlg toSpecS) ≠ 0 :=
     fun h0 ↦ (one_ne_zero : (1 : ℂ) ≠ 0)
       (by simpa using congrArg (surfaceEndTEigenvalueHom toSpecS h20) h0)
@@ -124,7 +123,7 @@ private lemma subalgebra_of_endT_inv_closed
       _ = (ainv * a) * x := by rw [hainv]
       _ = ainv * (a * x) := mul_assoc _ _ _
       _ = 0 := by rw [hax, mul_zero]
-  -- `p ≠ 0` üzerinde `p.natDegree` tümevarımı: `eval₂ ⟨a, ha⟩ q = 0 ∧ q ≠ 0 → ∃ b ∈ A, a * b = 1`
+  -- Induction on `p.natDegree` for `p ≠ 0`: `eval₂ ⟨a, ha⟩ q = 0 ∧ q ≠ 0 → ∃ b ∈ A, a * b = 1`
   have hstep : ∀ (n : ℕ) (q : Polynomial ℚ), q.natDegree ≤ n → q ≠ 0 →
       Polynomial.eval₂ (algebraMap ℚ A) (⟨a, ha⟩ : A) q = 0 → ∃ b ∈ A, a * b = 1 := by
     intro n
@@ -188,13 +187,13 @@ private lemma subalgebra_of_endT_inv_closed
         rw [mul_smul_comm, hab, smul_smul, neg_mul_neg, inv_mul_cancel₀ hc0, one_smul]
   exact hstep p.natDegree p le_rfl hpMon.ne_zero hpEval
 
-/-- **RESMİ CLAY CM CAYLEY DÖNÜŞÜMÜ (`surface_cm_skew_one_add_ne_zero_and_cayley_isometry`)**:
-`h^{2,0}(S) = 1` olan her pürüzsüz projektif yüzeyde, her çarpık-eşlenik `η ∈ E(S)` (`η* = -η`):
-1. `(λ(η)).re = 0` ve **`1 + η ≠ 0`** (`(1 + η)` tersinirdir!),
-2. Her `inv ∈ E(S)` (`(1 + η) * inv = 1`) için Cayley dönüşümü `u := (1 - η) * inv ∈ E(S)`:
+/-- **OFFICIAL CLAY CM CAYLEY TRANSFORM (`surface_cm_skew_one_add_ne_zero_and_cayley_isometry`)**:
+On every smooth projective surface with `h^{2,0}(S) = 1`, for every skew-adjoint `η ∈ E(S)` (`η* = -η`):
+1. `(λ(η)).re = 0` and **`1 + η ≠ 0`** (`(1 + η)` is invertible!),
+2. For any `inv ∈ E(S)` (`(1 + η) * inv = 1`), the Cayley transform `u := (1 - η) * inv ∈ E(S)` satisfies:
    - **`u ∈ surfaceTranscendentalHodgeIsometrySet toSpecS`** (`u · u* = 1 ∧ u* · u = 1`),
    - **`∀ x y : T(S), Q_T (u x) (u y) = Q_T x y`**,
-   - **`(1 + u) * (1 + η) = 2`** ve **`(1 - u) * (1 + η) = 2 * η`**! -/
+   - **`(1 + u) * (1 + η) = 2`** and **`(1 - u) * (1 + η) = 2 * η`**! -/
 theorem surface_cm_skew_one_add_ne_zero_and_cayley_isometry
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -263,10 +262,10 @@ theorem surface_cm_skew_one_add_ne_zero_and_cayley_isometry
     (mem_surfaceTranscendentalHodgeIsometrySet_iff_preserves_pairing toSpecS h20 u).mp hu_iso,
     h1plus, h1minus⟩
 
-/-- **RESMİ CLAY CM HİPER-TEOREMİ: HODGE İZOMETRİLERİ TÜM `E(S)`'Yİ GERER
+/-- **OFFICIAL CLAY CM HYPER-THEOREM: HODGE ISOMETRIES SPAN ALL OF `E(S)`
 (`surface_cm_isometries_span_endT`)**:
-`h^{2,0}(S) = 1` olan **HER** CM yüzeyinde (`∃ f : E(S), ros f ≠ f`), Hodge izometrileri
-`O_HS(T(S))` tüm aşkın endomorfizma cismini `ℚ`-vektör uzayı olarak gerer:
+On **EVERY** CM surface with `h^{2,0}(S) = 1` (`∃ f : E(S), ros f ≠ f`), the Hodge isometries
+`O_HS(T(S))` span the entire transcendental endomorphism field as a `ℚ`-vector space:
 **`Submodule.span ℚ (surfaceTranscendentalHodgeIsometrySet toSpecS) = ⊤`**! -/
 theorem surface_cm_isometries_span_endT
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
@@ -284,7 +283,7 @@ theorem surface_cm_isometries_span_endT
   have hros_sub : ∀ a b : E, ros (a - b) = ros a - ros b := fun a b ↦
     eq_sub_of_add_eq (by rw [← hros_add, sub_add_cancel])
   have hros_mul : ∀ a b : E, ros (a * b) = ros a * ros b := hRos.2.2.1.2.2.2
-  -- 1. `O_HS(T(S))` çarpım altında kapalı ve `1 ∈ O_HS` olduğundan `span ℚ O_HS` bir `ℚ`-altcebiri!
+  -- 1. Since `O_HS(T(S))` is closed under multiplication and `1 ∈ O_HS`, `span ℚ O_HS` is a `ℚ`-subalgebra!
   have h1_iso : (1 : E) ∈ surfaceTranscendentalHodgeIsometrySet toSpecS := by
     change (1 : E) * ros 1 = 1 ∧ ros 1 * 1 = 1
     exact ⟨by rw [hros_one, one_mul], by rw [hros_one, one_mul]⟩
@@ -324,7 +323,7 @@ theorem surface_cm_isometries_span_endT
       algebraMap_mem' := fun q ↦ by
         rw [Algebra.algebraMap_eq_smul_one]
         exact Submodule.smul_mem _ q (Submodule.subset_span h1_iso) }
-  -- 2. Her çarpık `η ∈ E` (`ros η = -η`) `A_iso` içindedir!
+  -- 2. Every skew `η ∈ E` (`ros η = -η`) lies in `A_iso`!
   have hskew_mem : ∀ η : E, ros η = -η → η ∈ A_iso := by
     intro η hSkew
     obtain ⟨_, h1ne, u, hu_iso, _, h1plus, h1minus⟩ :=
@@ -362,7 +361,7 @@ theorem surface_cm_isometries_span_endT
       exact hcancel (1 + η) _ _ h1ne (hcancel (1 + u) _ _ h1pu_ne hmul_eq)
     rw [hη_eq]
     exact A_iso.mul_mem h1mu_mem hinv1pu_mem
-  -- 3. `S` CM olduğundan sıfırsız çarpık `η₀ := f₀ - ros f₀ ≠ 0` vardır ⇒ her simetrik `a ∈ A_iso`!
+  -- 3. Since `S` has CM, there exists a nonzero skew `η₀ := f₀ - ros f₀ ≠ 0` ⇒ every symmetric `a ∈ A_iso`!
   rcases hCM with ⟨f₀, hf₀⟩
   let η₀ : E := f₀ - ros f₀
   have hη₀_ne : η₀ ≠ 0 := fun h0 ↦ hf₀ (sub_eq_zero.mp h0).symm
@@ -396,12 +395,12 @@ theorem surface_cm_isometries_span_endT
   rw [hg_split]
   exact A_iso.add_mem hgSym_mem hgSkew_mem
 
-/-- **CM YÜZEYİ CEBİRSEL HODGE İZOMETRİLERİ ⇒ TAM RESMİ CLAY HODGE (`S × S`)
+/-- **CM SURFACE ALGEBRAIC HODGE ISOMETRIES ⇒ FULL OFFICIAL CLAY HODGE (`S × S`)
 (`surface_cm_selfProd_clayHodge_of_algIsometries`)**:
-`h^{2,0}(S) = 1` olan herhangi bir CM yüzeyinde (`∃ f : E(S), ros f ≠ f`), her Hodge izometrisi
-`u ∈ O_HS(T(S))` cebirsel bir yazışma (`α ∈ TrH(S × S) ∩ Alg²(S × S)`) tarafından indirgeniyorsa:
+On any CM surface with `h^{2,0}(S) = 1` (`∃ f : E(S), ros f ≠ f`), if every Hodge isometry
+`u ∈ O_HS(T(S))` is induced by an algebraic correspondence (`α ∈ TrH(S × S) ∩ Alg²(S × S)`):
 1. **`TrH(S × S) ≤ canonicalAlgebraicClasses 4 (S × S) 2`**,
-2. Koşulsuz tam 4-katlı **`SatisfiesClayHodgeConjecture 4 (S × S)`** sağlanır! -/
+2. Unconditional full 4-fold **`SatisfiesClayHodgeConjecture 4 (S × S)`** holds! -/
 theorem surface_cm_selfProd_clayHodge_of_algIsometries
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -443,14 +442,14 @@ theorem surface_cm_selfProd_clayHodge_of_algIsometries
 
 end CMCayleyTransformAndIsometrySpan
 
--- === BÖLÜM 2: Tek-Bileşik (dim T < 27), Düşük-Çift (dim T ≤ 5) & Çift Asal-RM ===
+-- === SECTION 2: Odd-Composite (dim T < 27), Low-Even (dim T ≤ 5) & Even Prime-RM ===
 
 section CompleteDimTClassification
 
 variable {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
   [SmoothOfRelativeDimension 2 toSpecS] [hprojS : IsProjectiveOverSpecC toSpecS]
 
-/-- Yardımcı: `h^{2,0}(S) = 1` iken `0 < dim_ℚ E(S)` ve `dim_ℚ E(S) ∣ dim_ℚ T(S)`. -/
+/-- Helper: When `h^{2,0}(S) = 1`, `0 < dim_ℚ E(S)` and `dim_ℚ E(S) ∣ dim_ℚ T(S)`. -/
 private lemma endT_pos_and_dvd_dimT
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1) :
@@ -466,13 +465,13 @@ private lemma endT_pos_and_dvd_dimT
   have : Nontrivial (surfaceTranscendentalHodgeEndAlg toSpecS) := ⟨⟨1, 0, h1ne0⟩⟩
   exact ⟨Module.finrank_pos, hE.2.2⟩
 
-/-- **TEK `dim_ℚ T(S) < 27` YÜZEYLERDE CM İMKÂNSIZ & ASAL-TEK-RM VEYA `dim E = 1`
+/-- **NO CM & PRIME-ODD-RM OR `dim E = 1` ON ODD `dim_ℚ T(S) < 27` SURFACES
 (`surface_odd_lt27_noCM_and_prime_or_one_endT`)**:
-`h^{2,0}(S) = 1`, `Odd (dim_ℚ T(S))` ve `dim_ℚ T(S) < 27` (özelde K3 Picard rankları
-`ρ ∈ {1, 7, 13}` ⇒ `dim_ℚ T ∈ {21, 15, 9}`!) olan her yüzeyde:
-1. **CM imkânsızdır**: `∀ f, ros f = f` ve `3 * dim_ℚ E(S) ≤ dim_ℚ T(S)`,
-2. **Bileşik RM imkânsızdır**: `dim_ℚ E(S) = 1 ∨ (Nat.Prime (dim_ℚ E(S)) ∧ Odd (dim_ℚ E(S)))`
-   (yani `dim_ℚ E(S) ∈ {1, 3, 5, 7}`!). -/
+For every surface with `h^{2,0}(S) = 1`, `Odd (dim_ℚ T(S))`, and `dim_ℚ T(S) < 27` (in particular, K3 Picard ranks
+`ρ ∈ {1, 7, 13}` ⇒ `dim_ℚ T ∈ {21, 15, 9}`!):
+1. **CM is impossible**: `∀ f, ros f = f` and `3 * dim_ℚ E(S) ≤ dim_ℚ T(S)`,
+2. **Composite RM is impossible**: `dim_ℚ E(S) = 1 ∨ (Nat.Prime (dim_ℚ E(S)) ∧ Odd (dim_ℚ E(S)))`
+   (i.e., `dim_ℚ E(S) ∈ {1, 3, 5, 7}`!). -/
 theorem surface_odd_lt27_noCM_and_prime_or_one_endT
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -516,11 +515,11 @@ theorem surface_odd_lt27_noCM_and_prime_or_one_endT
   · right; rw [h]; exact ⟨by decide, ⟨2, by omega⟩⟩
   · right; rw [h]; exact ⟨by decide, ⟨3, by omega⟩⟩
 
-/-- **DÜŞÜK `dim_ℚ T(S) ≤ 5` (K3 `ρ ∈ {17, 18, 19, 20}`) EKSİKSİZ İKİLİK
+/-- **LOW `dim_ℚ T(S) ≤ 5` (K3 `ρ ∈ {17, 18, 19, 20}`) COMPLETE DICHOTOMY
 (`surface_dimT_le_five_complete_dichotomy`)**:
-`h^{2,0}(S) = 1` ve `dim_ℚ T(S) ≤ 5` iken gerçek RM imkânsızdır:
-1. Ya **koşulsuz `dim_ℚ E(S) = 1` & `SatisfiesClayHodgeConjecture 4 (S × S)`**,
-2. Ya da **CM (`∃ f, ros f ≠ f`, `2 ∣ dim_ℚ E(S)` ve `Submodule.span ℚ (O_HS(T(S))) = ⊤`)**! -/
+When `h^{2,0}(S) = 1` and `dim_ℚ T(S) ≤ 5`, real RM is impossible:
+1. Either **unconditional `dim_ℚ E(S) = 1` & `SatisfiesClayHodgeConjecture 4 (S × S)`**,
+2. Or **CM (`∃ f, ros f ≠ f`, `2 ∣ dim_ℚ E(S)`, and `Submodule.span ℚ (O_HS(T(S))) = ⊤`)**! -/
 theorem surface_dimT_le_five_complete_dichotomy
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -543,13 +542,13 @@ theorem surface_dimT_le_five_complete_dichotomy
   · right
     exact ⟨hCM, h2dvd, surface_cm_isometries_span_endT toSpecS h20 hCM⟩
 
-/-- **ÇİFT ASAL-RM-VEYA-CM (`dim_ℚ T(S) ∈ {6, 8, 10, 14}`, K3 `ρ ∈ {8, 12, 14, 16}`)
+/-- **EVEN PRIME-RM-OR-CM (`dim_ℚ T(S) ∈ {6, 8, 10, 14}`, K3 `ρ ∈ {8, 12, 14, 16}`)
 (`surface_even_primeRM_only_dichotomy`)**:
-`dim_ℚ T(S) ∈ {6, 8, 10, 14}` olan her `h^{2,0}(S) = 1` yüzeyinde bileşik RM İMKÂNSIZDIR;
-tam olarak üç durumdan biri geçerlidir:
-1. **Koşulsuz `dim_ℚ E(S) = 1` & `SatisfiesClayHodgeConjecture 4 (S × S)`**,
+On every `h^{2,0}(S) = 1` surface with `dim_ℚ T(S) ∈ {6, 8, 10, 14}`, composite RM is IMPOSSIBLE;
+exactly one of three cases holds:
+1. **Unconditional `dim_ℚ E(S) = 1` & `SatisfiesClayHodgeConjecture 4 (S × S)`**,
 2. **CM (`∃ f, ros f ≠ f`, `2 ∣ dim_ℚ E(S)` & `span ℚ O_HS = ⊤`)**,
-3. **Asal kuadratik RM (`∀ f, ros f = f` & `dim_ℚ E(S) = 2`)**! -/
+3. **Prime quadratic RM (`∀ f, ros f = f` & `dim_ℚ E(S) = 2`)**! -/
 theorem surface_even_primeRM_only_dichotomy
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -602,14 +601,14 @@ theorem surface_even_primeRM_only_dichotomy
 
 end CompleteDimTClassification
 
--- === BÖLÜM 3: Tüm 20 K3 Picard Rankının (ρ ∈ {1..20}) Eksiksiz 5-Katmanlı Sınıflandırması ===
+-- === SECTION 3: Complete 5-Tier Classification of All 20 K3 Picard Ranks (ρ ∈ {1..20}) ===
 
 section CompleteTwentyK3PicardClassification
 
 variable {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
   [SmoothOfRelativeDimension 2 toSpecS] [hprojS : IsProjectiveOverSpecC toSpecS]
 
-/-- Yardımcı: `b₂(S) = 22` iken `ρ(S) + dim_ℚ T(S) = 22`. -/
+/-- Helper: when `b₂(S) = 22`, `ρ(S) + dim_ℚ T(S) = 22`. -/
 private lemma k3_rho_add_dimT_eq_22
     (hb2 : Module.finrank ℚ
       (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) = 22) :
@@ -627,20 +626,20 @@ private lemma k3_rho_add_dimT_eq_22
   rw [hcompl.sup_eq_top, hcompl.inf_eq_bot, finrank_top, finrank_bot, add_zero, hb2] at hsum
   exact hsum.symm
 
-/-- **TÜM 20 K3 PİCARD RANKININ (`1 ≤ ρ ≤ 20`) EKSİKSİZ 5-KATMANLI RESMİ CLAY SINIFLANDIRMASI
+/-- **COMPLETE 5-TIER FORMAL CLAY CLASSIFICATION OF ALL 20 K3 PICARD RANKS (`1 ≤ ρ ≤ 20`)
 (`k3_complete_twenty_picard_rank_classification`)**:
-`b₂(S) = 22`, `h^{2,0}(S) = 1` ve `1 ≤ ρ(S) ≤ 20` sağlayan **HER** cebirsel K3 yüzeyi
-`S / Spec ℂ` tam olarak 5 ayrık katmandan birine düşer (`7 + 3 + 2 + 4 + 4 = 20`):
-1. **Katman 1 (7 rank `ρ ∈ {3, 5, 9, 11, 15, 17, 19}`)**: Koşulsuz `dim E = 1` ve
+**EVERY** algebraic K3 surface `S / Spec ℂ` satisfying `b₂(S) = 22`, `h^{2,0}(S) = 1`, and `1 ≤ ρ(S) ≤ 20`
+falls into one of exactly 5 disjoint tiers (`7 + 3 + 2 + 4 + 4 = 20`):
+1. **Tier 1 (7 ranks `ρ ∈ {3, 5, 9, 11, 15, 17, 19}`)**: Unconditional `dim E = 1` and
    **`SatisfiesClayHodgeConjecture 4 (S × S)`**,
-2. **Katman 2 (3 rank `ρ ∈ {1, 7, 13}`)**: CM yok, bileşik RM yok; ya koşulsuz Clay Hodge
-   ya da tek-asal RM (`dim E ∈ {3, 5, 7}`),
-3. **Katman 3 (2 rank `ρ ∈ {18, 20}`)**: Gerçek RM yok; ya koşulsuz Clay Hodge ya da `O_HS`-gerili
-   CM (`ρ = 20` zorunlu CM `dim E = 2`),
-4. **Katman 4 (4 rank `ρ ∈ {8, 12, 14, 16}`)**: Bileşik RM yok; ya koşulsuz Clay Hodge, ya
-   `O_HS`-gerili CM, ya da asal kuadratik RM (`dim E = 2`),
-5. **Katman 5 (4 rank `ρ ∈ {2, 4, 6, 10}`)**: Bileşik RM'nin (`dim E ∈ {4, 6}`) mümkün olabildiği
-   **YALNIZCA 4** K3 Picard rankı! -/
+2. **Tier 2 (3 ranks `ρ ∈ {1, 7, 13}`)**: No CM, no composite RM; either unconditional Clay Hodge
+   or odd-prime RM (`dim E ∈ {3, 5, 7}`),
+3. **Tier 3 (2 ranks `ρ ∈ {18, 20}`)**: No real RM; either unconditional Clay Hodge or `O_HS`-spanned
+   CM (`ρ = 20` forces CM `dim E = 2`),
+4. **Tier 4 (4 ranks `ρ ∈ {8, 12, 14, 16}`)**: No composite RM; either unconditional Clay Hodge, or
+   `O_HS`-spanned CM, or prime quadratic RM (`dim E = 2`),
+5. **Tier 5 (4 ranks `ρ ∈ {2, 4, 6, 10}`)**: The **ONLY 4** K3 Picard ranks where composite RM
+   (`dim E ∈ {4, 6}`) can be possible! -/
 theorem k3_complete_twenty_picard_rank_classification
     (hb2 : Module.finrank ℚ
       (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) = 22)
@@ -657,26 +656,26 @@ theorem k3_complete_twenty_picard_rank_classification
     let e := Module.finrank ℚ (surfaceTranscendentalHodgeEndAlg toSpecS)
     letI : SmoothOfRelativeDimension 4 (fiberProdToSpecC toSpecS toSpecS) :=
       instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 2)
-    -- Katman 1 (7 rank): koşulsuz Clay Hodge
+    -- Tier 1 (7 ranks): unconditional Clay Hodge
     ((ρ = 3 ∨ ρ = 5 ∨ ρ = 9 ∨ ρ = 11 ∨ ρ = 15 ∨ ρ = 17 ∨ ρ = 19) ∧
       e = 1 ∧ SatisfiesClayHodgeConjecture 4 (fiberProdToSpecC toSpecS toSpecS)) ∨
-    -- Katman 2 (3 rank): tek-bileşik, CM yok, yalnız asal-tek RM veya Clay Hodge
+    -- Tier 2 (3 ranks): odd-composite, no CM, only prime-odd RM or Clay Hodge
     ((ρ = 1 ∨ ρ = 7 ∨ ρ = 13) ∧
       (∀ f, surfaceEndTRosati toSpecS f = f) ∧
       ((e = 1 ∧ SatisfiesClayHodgeConjecture 4 (fiberProdToSpecC toSpecS toSpecS)) ∨
        (Nat.Prime e ∧ Odd e))) ∨
-    -- Katman 3 (2 rank): düşük-çift, gerçek RM yok, koşulsuz Clay Hodge veya O_HS-gerili CM
+    -- Tier 3 (2 ranks): low-even, no real RM, unconditional Clay Hodge or O_HS-spanned CM
     ((ρ = 18 ∨ ρ = 20) ∧
       ((e = 1 ∧ SatisfiesClayHodgeConjecture 4 (fiberProdToSpecC toSpecS toSpecS)) ∨
        ((∃ f, surfaceEndTRosati toSpecS f ≠ f) ∧ 2 ∣ e ∧
          Submodule.span ℚ (surfaceTranscendentalHodgeIsometrySet toSpecS) = ⊤))) ∨
-    -- Katman 4 (4 rank): çift, bileşik RM yok, koşulsuz Clay Hodge / O_HS-gerili CM / asal-2 RM
+    -- Tier 4 (4 ranks): even, no composite RM, unconditional Clay Hodge / O_HS-spanned CM / prime-2 RM
     ((ρ = 8 ∨ ρ = 12 ∨ ρ = 14 ∨ ρ = 16) ∧
       ((e = 1 ∧ SatisfiesClayHodgeConjecture 4 (fiberProdToSpecC toSpecS toSpecS)) ∨
        ((∃ f, surfaceEndTRosati toSpecS f ≠ f) ∧ 2 ∣ e ∧
          Submodule.span ℚ (surfaceTranscendentalHodgeIsometrySet toSpecS) = ⊤) ∨
        ((∀ f, surfaceEndTRosati toSpecS f = f) ∧ e = 2))) ∨
-    -- Katman 5 (yalnız 4 rank): bileşik RM'ye açık tek kalan 4 Picard rankı!
+    -- Tier 5 (only 4 ranks): the only remaining 4 Picard ranks open to composite RM!
     ((ρ = 2 ∨ ρ = 4 ∨ ρ = 6 ∨ ρ = 10) ∧
       (((∀ f, surfaceEndTRosati toSpecS f = f) ∧
           3 * e ≤ Module.finrank ℚ (surfaceTranscendentalSubspace toSpecS)) ∨
@@ -736,11 +735,11 @@ theorem k3_complete_twenty_picard_rank_classification
     · left; exact ⟨hRM, surface_trueRM_forces_dim_over_endT_ge_three toSpecS h20 hRM⟩
     · right; exact ⟨hCM, h2dvd, surface_cm_isometries_span_endT toSpecS h20 hCM⟩
 
-/-- **16/20 K3 PİCARD RANKINDA BİLEŞİK RM İMKÂNSIZLIĞI TEOREMİ
+/-- **IMPOSSIBILITY OF COMPOSITE RM IN 16/20 K3 PICARD RANKS THEOREM
 (`k3_sixteen_picard_ranks_no_composite_RM`)**:
-`b₂(S) = 22`, `h^{2,0}(S) = 1`, `1 ≤ ρ(S) ≤ 20` olan her K3 yüzeyinde `ρ(S) ∉ {2, 4, 6, 10}` ise
-(20 Picard rankının **16/20**'si!) bileşik gerçek çarpım (`∀ f, ros f = f` ve `2 ≤ dim E` ve
-`¬ Nat.Prime (dim E)`) **KESİNLİKLE İMKÂNSIZDIR**! -/
+On every K3 surface with `b₂(S) = 22`, `h^{2,0}(S) = 1`, `1 ≤ ρ(S) ≤ 20`, if `ρ(S) ∉ {2, 4, 6, 10}`
+(**16/20** of the 20 Picard ranks!), composite real multiplication (`∀ f, ros f = f` and `2 ≤ dim E` and
+`¬ Nat.Prime (dim E)`) is **STRICTLY IMPOSSIBLE**! -/
 theorem k3_sixteen_picard_ranks_no_composite_RM
     (hb2 : Module.finrank ℚ
       (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) = 22)
@@ -773,16 +772,15 @@ theorem k3_sixteen_picard_ranks_no_composite_RM
     · exact hRhoRange.2.2.2.2.1 h
     · exact hRhoRange.2.2.2.2.2 h
 
-/-- **FAZ 52C ANA SENTEZİ: CM CAYLEY GERME + 20-RANK SINIFLANDIRMA + EŞİT-PİCARD `S₁ × S₂`
+/-- **PHASE 52C MAIN SYNTHESIS: CM CAYLEY SPAN + 20-RANK CLASSIFICATION + EQUAL-PICARD `S₁ × S₂`
 (`k3_equalPicard_pair_complete_classification_synthesis`)**:
-Resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture` hedefi üzerinde:
-1. `S₁` üzerinde her CM durumunda `O_HS(T(S₁))` tüm `E(S₁)`'yi gerer ve cebirsel Hodge izometrileri
-   tam `SatisfiesClayHodgeConjecture 4 (S₁ × S₁)` verir,
-2. `S₁` bir K3 yüzeyi (`b₂ = 22`, `1 ≤ ρ ≤ 20`) ise `ρ ∉ {2, 4, 6, 10}` (**16/20**) iken
-   bileşik RM imkânsızdır,
-3. Eşit-Picard sıfırsız morfizma `f : S₁ ⟶ S₂` (`dim T(S₁) = dim T(S₂)`, `f^*|_{T(S₂)} ≠ 0`)
-   altında `S₁ × S₁` üzerindeki her CM-Cayley veya Katman-1 Clay Hodge sonucu doğrudan
-   **`SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`** olarak aktarılır! -/
+Over the formal zero-free-field `ClayMillenniumHodgeConjecture` target:
+1. In every CM case on `S₁`, `O_HS(T(S₁))` spans all of `E(S₁)` and algebraic Hodge isometries
+   yield the full `SatisfiesClayHodgeConjecture 4 (S₁ × S₁)`,
+2. If `S₁` is a K3 surface (`b₂ = 22`, `1 ≤ ρ ≤ 20`), composite RM is impossible when `ρ ∉ {2, 4, 6, 10}` (**16/20**),
+3. Under an equal-Picard nonzero morphism `f : S₁ ⟶ S₂` (`dim T(S₁) = dim T(S₂)`, `f^*|_{T(S₂)} ≠ 0`),
+   every CM-Cayley or Tier-1 Clay Hodge result on `S₁ × S₁` transfers directly to
+   **`SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`**! -/
 theorem k3_equalPicard_pair_complete_classification_synthesis {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -798,14 +796,14 @@ theorem k3_equalPicard_pair_complete_classification_synthesis {S₁ S₂ : Schem
       smoothProjective_pullback (d₁ := 2) (d₂ := 2) f hf 2 v ≠ 0) :
     letI : SmoothOfRelativeDimension 4 (fiberProdToSpecC toSpecS₁ toSpecS₂) :=
       instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 2)
-    -- 1. CM + cebirsel Hodge izometrileri ⇒ `S₁ × S₂` resmi Clay Hodge!
+    -- 1. CM + algebraic Hodge isometries ⇒ `S₁ × S₂` formal Clay Hodge!
     ((∃ g : surfaceTranscendentalHodgeEndAlg toSpecS₁, surfaceEndTRosati toSpecS₁ g ≠ g) →
       (∀ u ∈ surfaceTranscendentalHodgeIsometrySet toSpecS₁,
         ∃ α : surfaceProdTranscendentalHodge toSpecS₁ toSpecS₁,
           α.val ∈ canonicalAlgebraicClasses (2 + 2) (fiberProdToSpecC toSpecS₁ toSpecS₁) 2 ∧
           surfaceTranscendentalHodgeToEnd toSpecS₁ α = u) →
       SatisfiesClayHodgeConjecture 4 (fiberProdToSpecC toSpecS₁ toSpecS₂)) ∧
-    -- 2. K3 `ρ(S₁) ∈ {3, 5, 9, 11, 15, 17, 19}` ⇒ koşulsuz `S₁ × S₂` resmi Clay Hodge!
+    -- 2. K3 `ρ(S₁) ∈ {3, 5, 9, 11, 15, 17, 19}` ⇒ unconditional `S₁ × S₂` formal Clay Hodge!
     (Module.finrank ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS₁)) 2) = 22 →
       (let ρ := Module.finrank ℚ ((smoothProjective_canonicalPureHodgeStructureEven (d := 2)
           (toSpecC := toSpecS₁) 1).hodgeClasses :

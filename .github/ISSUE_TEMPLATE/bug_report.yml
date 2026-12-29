@@ -1,0 +1,31 @@
+name: Build / Verification / CI Bug Report
+description: Report an issue building Lean 4 modules or running scripts/verify_all.py on macOS, Linux, Windows, or Docker.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Operating System / Environment
+      options:
+        - Linux (Ubuntu / Debian / other)
+        - macOS (Apple Silicon / Intel)
+        - Windows (PowerShell / WSL)
+        - Docker
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command Executed
+      placeholder: "e.g., python3 scripts/verify_all.py --mode verify"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Output & Environment Details
+      description: Paste the full traceback or compiler error (include Lean / Python / g++ / clang++ versions).
+      render: shell
+    validations:
+      required: true

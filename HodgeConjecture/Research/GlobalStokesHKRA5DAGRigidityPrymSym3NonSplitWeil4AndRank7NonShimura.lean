@@ -8,76 +8,75 @@ module
 public import HodgeConjecture.Research.MarkmanHKRCubicWeitzenbockThetaDivisorAndSimplexRigidity
 
 /-!
-# Faz 132 (Rapor 42): Küresel Stokes–HKR `s = 0` Çöküşü (`∀ r ≥ 1`), `A₅` Tek-Yönlü Genişleme
-# Katılığı & Prym `V²` Pell Denklemi, `Sym³(C̃₆)` Macdonald GRR & `D ∈ |2b Θ|`, `E³/E⁴/E⁵`
-# Kuranishi Kalibrasyonu, Bölünmemiş Weil 4-Katlısı `Spin(7)` Norm Yasası ve Minimal Rank-7
-# `(0, 2, 3, 2, 0)` Non-Shimura Kuartik `X₄(V₁, V₂)/G`
+# Phase 132 (Report 42): Global Stokes–HKR `s = 0` Collapse (`∀ r ≥ 1`), `A₅` One-Way Extension
+# Rigidity & Prym `V²` Pell Equation, `Sym³(C̃₆)` Macdonald GRR & `D ∈ |2b Θ|`, `E³/E⁴/E⁵`
+# Kuranishi Calibration, Non-Split Weil 4-Fold `Spin(7)` Norm Law, and Minimal Rank-7
+# `(0, 2, 3, 2, 0)` Non-Shimura Quartic `X₄(V₁, V₂)/G`
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 132'de hem Pozitif Çekirdek (`A₅` Markman 10B kapısı & bölünmemiş Weil
-4-katlıları & dihedral RM K3) hem de Negatif Çekirdek (Voisin Galois-eşlenik sınaması & minimal
-rank-7 `(0, 2, 3, 2, 0)` non-Shimura kuartik 4-katlısı `X₄(V₁, V₂)/G`) üzerine kanıtlanan altı
-evrensel teoremi Lean 4 çekirdeğinde biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in the Lean 4 kernel six universal theorems proved in Phase 132
+on both the Positive Core (`A₅` Markman 10D gate & non-split Weil 4-folds & dihedral RM K3)
+and the Negative Core (Voisin Galois-conjugate test & minimal rank-7 `(0, 2, 3, 2, 0)`
+non-Shimura quartic 4-fold `X₄(V₁, V₂)/G`):
 
-## Ana Teoremler
+## Main Theorems
 
 1. `phase132_universal_global_stokes_hkr_s0_collapse_all_ranks` (`132-THM-1`):
-   - **Tüm ranklar `r > 0`** için `Sec₂(𝕊₅⁺)` (`D = u₀² - 4 v₀ < 0`) rekuransında küresel
-     Stokes–HKR integrali `w₄ - w₂² / r = -u₀² v₀ r` özdeştir; bu nedenle `v₀ > 0` olup
-     `w₄ - w₂² / r = 0 ↔ u₀ = 0` (saf kosinüs `w₃ = w₅ = 0`, `129-THM-3`'ün `r = 2, 4`'ten
-     **TÜM `r ≥ 1`**'e genelleştirilmesi, sıfır Clifford/monad/noktasal varsayım!).
+   - For **all ranks `r > 0`** in the `Sec₂(𝕊₅⁺)` (`D = u₀² - 4 v₀ < 0`) recurrence, the global
+     Stokes–HKR integral satisfies `w₄ - w₂² / r = -u₀² v₀ r` identically; hence `v₀ > 0` and
+     `w₄ - w₂² / r = 0 ↔ u₀ = 0` (pure cosine `w₃ = w₅ = 0`, generalizing `129-THM-3` from `r = 2, 4`
+     to **ALL `r ≥ 1`**, zero Clifford/monad/pointwise assumptions!).
 2. `phase132_a5_oneway_extension_rigidity_prym_v2_cosine_and_pell` (`132-THM-2`):
-   - (i) **Evrensel Tek-Yönlü Genişleme / Filtrasyon Katılığı (`132-EXT-RIGIDITY`):** Herhangi bir
-     değişmeli `R` halkası üzerinde `i_*` birebir (`Ext¹(F₁, F₂) = 0`) ve `r₁(ω_E) = i_*(ω₁)`,
-     `p_*(ω_E) = ω₂` sağlayan herhangi doğrusal haritalar için `ω_E = 0 → ω₁ = 0 ∧ ω₂ = 0`
-     (tüm döngüsüz DAG genişlemelerini Markman 10B kapısı için kapatır!).
-   - (ii) **Genel 15B `A₅` Üzerinde Evrensel `R cos(b Θ)` Varlığı:** Her `r_c > 0` (Prym eğrisi
-     `C̃₆`, `p₄/p₂² = -3 < 0`) ve her `m ≥ 3` (Prym yüzeyi `V²`, `p₄/p₂² = 3R(4-R)/(R-2)² > 1`)
-     için kesin pozitif rasyonel ağırlıklar `a, b, c > 0` ile `W₀ W₄ = W₂²`, `W₁ = W₃ = W₅ = 0`
-     sağlanır!
-   - (iii) **Prym `V²` Öz-İkili Pell Denklemi:** `2(20 m² - 40 m + 22) = 4(10(m - 1)² + 1)` ve
-     `y² - 10(m - 1)² = 1` kesin çözümleri `(m, y) = (7, 19)` (`t = 1/10`, `b² = 1/1900`) ve
-     `(229, 721)`.
+   - (i) **Universal One-Way Extension / Filtration Rigidity (`132-EXT-RIGIDITY`):** Over any
+     commutative ring `R`, for any linear maps with `i_*` injective (`Ext¹(F₁, F₂) = 0`) satisfying
+     `r₁(ω_E) = i_*(ω₁)` and `p_*(ω_E) = ω₂`, we have `ω_E = 0 → ω₁ = 0 ∧ ω₂ = 0`
+     (closes all acyclic DAG extensions for the Markman 10D gate!).
+   - (ii) **Universal `R cos(b Θ)` Existence on Generic 15D `A₅`:** For every `r_c > 0` (Prym curve
+     `C̃₆`, `p₄/p₂² = -3 < 0`) and every `m ≥ 3` (Prym surface `V²`, `p₄/p₂² = 3R(4-R)/(R-2)² > 1`),
+     strictly positive rational weights `a, b, c > 0` satisfy `W₀ W₄ = W₂²`, `W₁ = W₃ = W₅ = 0`!
+   - (iii) **Prym `V²` Self-Dual Pell Equation:** `2(20 m² - 40 m + 22) = 4(10(m - 1)² + 1)` and
+     exact solutions `(m, y) = (7, 19)` (`t = 1/10`, `b² = 1/1900`) and `(229, 721)` to
+     `y² - 10(m - 1)² = 1`.
 3. `phase132_prym_sym3_macdonald_grr_and_divisor_2b_theta_exact_locus` (`132-THM-3`):
-   - (i) Genel 15B Prym 3-katlısı `f : Sym³(C̃₆) → P₅` Macdonald GRR itmesi
-     `f_*(Td) = (0, 0, 8, -32, 72, -120)`: `χ(f_* 𝒪(m Θ)) = 80 m³ - 320 m² + 360 m - 120`,
+   - (i) Macdonald GRR pushforward `f_*(Td) = (0, 0, 8, -32, 72, -120)` on the generic 15D Prym 3-fold
+     `f : Sym³(C̃₆) → P₅`: `χ(f_* 𝒪(m Θ)) = 80 m³ - 320 m² + 360 m - 120`,
      `χ(𝒪) = -120`, `χ(E_𝒪) = -450`, `χ(E_K) = +450`.
-   - (ii) `D ∈ |k Θ| ⊂ Â₅` üzerinde `r_F = 6` için `c₄(F₀) = (36/5)(Y² - X²) = 0 ↔ k = 2 b`,
-     kesin `χ(D, End₀(F)) = -800 b⁵` (`-800` ve `-25600`) ve Bogomolov-4 pozitifliği
+   - (ii) For `r_F = 6` on `D ∈ |k Θ| ⊂ Â₅`, `c₄(F₀) = (36/5)(Y² - X²) = 0 ↔ k = 2 b`,
+     exact `χ(D, End₀(F)) = -800 b⁵` (`-800` and `-25600`), and Bogomolov-4 positivity
      `24 ch₄ - (4/6) ch₂² = (16/3) b⁴ > 0`.
 4. `phase132_e3_bms_boundary_e4_e5_polystable_cosines_and_kuranishi` (`132-THM-4`):
-   - (i) `E³` üzerinde `L₁ ⊕ L₂ ⊕ L₃ = orb(2, -1, -1)` tam Bayer–Macrì–Stellari sınırı:
-     `9 · 18 · 6² = 5832 = 8 · 9³` ve kübik çarpanlaştırma `3(t³ - 3t - 2) = 3(t - 2)(t + 1)²`.
-   - (ii) `E⁴` (`r = 32, b² = 3/4`) ve `E⁵` (`r = 96, b² = 1/4`) üzerinde kesin eğim-0
-     polistabil `ch = r cos(b Θ)` doğru toplamları.
+   - (i) Exact Bayer–Macrì–Stellari boundary `L₁ ⊕ L₂ ⊕ L₃ = orb(2, -1, -1)` on `E³`:
+     `9 · 18 · 6² = 5832 = 8 · 9³` and cubic factorization `3(t³ - 3t - 2) = 3(t - 2)(t + 1)²`.
+   - (ii) Exact slope-0 polystable `ch = r cos(b Θ)` direct sums on `E⁴` (`r = 32, b² = 3/4`)
+     and `E⁵` (`r = 96, b² = 1/4`).
 5. `phase132_weil4_spin7_cayley_norm_obstruction_and_even_dihedral_parity` (`132-THM-5`):
-   - (i) Weil 4-katlısı `Spin(7)` Cayley norm engeli: `δ = 3 ∉ Nm(ℚ(i)×)` — hiçbir tam sayı
-     üçlüsü `(p, q, z)` (`z ≠ 0`) için `p² + q² = 3 z²` çözülemez (evrensel mod-3 inişi).
-   - (ii) Çift-mertebeli dihedral `D_{2m}` RM K3 parite yasası: `char R ≠ 2` olan her halkada
+   - (i) Weil 4-fold `Spin(7)` Cayley norm obstruction: `δ = 3 ∉ Nm(ℚ(i)×)` — for no integer
+     triple `(p, q, z)` (`z ≠ 0`) is `p² + q² = 3 z²` solvable (universal mod-3 descent).
+   - (ii) Even-order dihedral `D_{2m}` RM K3 parity law: in every ring with `char R ≠ 2`,
      `-(-1)^d ≠ (-1)^d`.
 6. `phase132_rank5_griffiths_nogo_and_rank7_x4_nonshimura_conifold_and_plane` (`132-THM-6`):
-   - (i) **Evrensel Rank-5 `(0, 2, 1, 2, 0)` Griffiths İntegrallenebilirlik İmkansızlığı:**
-     Her `K` cismi ve `u, v ∈ K²` için `∀ w, ⟨u, w⟩ v - ⟨v, w⟩ u = 0 ↔ u₀ v₁ - u₁ v₀ = 0`
-     (2-parametreli birleşik rank-5 VHS var olamaz!).
-   - (ii) **Minimal Rank-7 `(0, 2, 3, 2, 0)` Non-Shimura Kuartik `X₄(V₁, V₂)/G`:**
-     - Kesin Hodge sayıları `[16, 0, 2, 3, 2, 0]` (`decide`),
-     - Kesin `7 × 7` tam-sayı Betti matrisi `Q_ℤ` (simetrik, `det(Q_ℤ) = 128`) ve karmaşık
-       eşlenik involüsyonu `M_conj² = I₇`, `M_conj Q_ℤ M_conjᵀ = Q_ℤ`,
-     - Kesin kapalı-form konifold parabolü `(V₂ - 256)² = 1024 V₁`,
-     - Kesin **1-boyutlu atipik Hodge eğrisi `V₁ + V₂ = 0`** ve açık doğrusal `ℙ² ⊂ X₄(t₁, t₂)`
-       düzlemi (`ζ⁴ = -1`, `t₁ + ζ³ t₂ = 0 → t₁⁴ + t₂⁴ = 0 ∧ F(ζ x₃, ζ x₄, ζ x₅, x₃, x₄, x₅) = 0`)
-       ile kesin `n_Bᵀ Q_ℤ n_B = +24`.
+   - (i) **Universal Rank-5 `(0, 2, 1, 2, 0)` Griffiths Integrability Impossibility:**
+     For every field `K` and `u, v ∈ K²`, `∀ w, ⟨u, w⟩ v - ⟨v, w⟩ u = 0 ↔ u₀ v₁ - u₁ v₀ = 0`
+     (no 2-parameter coupled rank-5 VHS can exist!).
+   - (ii) **Minimal Rank-7 `(0, 2, 3, 2, 0)` Non-Shimura Quartic `X₄(V₁, V₂)/G`:**
+     - Exact Hodge numbers `[16, 0, 2, 3, 2, 0]` (`decide`),
+     - Exact `7 × 7` integer Betti matrix `Q_ℤ` (symmetric, `det(Q_ℤ) = 128`) and complex
+       conjugation involution `M_conj² = I₇`, `M_conj Q_ℤ M_conjᵀ = Q_ℤ`,
+     - Exact closed-form conifold parabola `(V₂ - 256)² = 1024 V₁`,
+     - Exact **1-dimensional atypical Hodge curve `V₁ + V₂ = 0`** and explicit linear `ℙ² ⊂ X₄(t₁, t₂)`
+       plane (`ζ⁴ = -1`, `t₁ + ζ³ t₂ = 0 → t₁⁴ + t₂⁴ = 0 ∧ F(ζ x₃, ζ x₄, ζ x₅, x₃, x₄, x₅) = 0`)
+       with exact `n_Bᵀ Q_ℤ n_B = +24`.
 -/
 
 namespace HodgeConjecture.Research
 
 open scoped BigOperators
 
--- === YARDIMCI TANIMLAR: RANK-7 X₄(V₁, V₂)/G BETTİ MATRİSLERİ & HODGE SAYACI ===
+-- === HELPER DEFINITIONS: RANK-7 X₄(V₁, V₂)/G BETTI MATRICES & HODGE COUNTER ===
 
-/-- Minimal rank-7 `(0, 2, 3, 2, 0)` non-Shimura kuartik `X₄(V₁, V₂)/G` için `M₁ = (0,0,0,1,1,2)`
-ve `M₂ = (1,1,1,0,0,1)` üreticilerinin `(ℤ/4ℤ)⁶` altgrubu üzerinde kesin Hodge sayıları
-`[|<M₁, M₂>|, h^{4,0}, h^{3,1}, h^{2,2}_prim, h^{1,3}, h^{0,4}]`. -/
+/-- Exact Hodge numbers `[|<M₁, M₂>|, h^{4,0}, h^{3,1}, h^{2,2}_prim, h^{1,3}, h^{0,4}]`
+for the `(ℤ/4ℤ)⁶` subgroup generated by `M₁ = (0,0,0,1,1,2)` and `M₂ = (1,1,1,0,0,1)`
+of the minimal rank-7 `(0, 2, 3, 2, 0)` non-Shimura quartic `X₄(V₁, V₂)/G`. -/
 public def p132X4Rank7HodgeCounts : List ℕ :=
   let pts : List (Fin 6 → Fin 4) :=
     (List.finRange 4).flatMap fun c1 =>
@@ -101,7 +100,7 @@ public def p132X4Rank7HodgeCounts : List ℕ :=
    (interior.filter fun al => wt al == 4).length,
    (interior.filter fun al => wt al == 5).length]
 
-/-- Rank-7 `X₄(V₁, V₂)/G` kesin tam-sayı Betti kesişim matrisi `Q_ℤ` (`7 × 7`, imza `(3, 4)`,
+/-- Exact integer Betti intersection matrix `Q_ℤ` for rank-7 `X₄(V₁, V₂)/G` (`7 × 7`, signature `(3, 4)`,
 `det(Q_ℤ) = 128`). -/
 public def p132X4Rank7QZ : Matrix (Fin 7) (Fin 7) ℤ :=
   !![ 1, -2,  3, -1,  3,  1, -2;
@@ -112,7 +111,7 @@ public def p132X4Rank7QZ : Matrix (Fin 7) (Fin 7) ℤ :=
       1, -2,  3, -1,  1,  1, -2;
      -2,  1, -2,  3, -1, -2,  1]
 
-/-- Rank-7 `X₄(V₁, V₂)/G` kesin tam-sayı karmaşık eşlenik involüsyonu `M_conj` (`7 × 7`). -/
+/-- Exact integer complex conjugation involution `M_conj` for rank-7 `X₄(V₁, V₂)/G` (`7 × 7`). -/
 public def p132X4Rank7MConj : Matrix (Fin 7) (Fin 7) ℤ :=
   !![ 0,  0,  1,  0,  0,  0,  0;
       0,  1,  0,  0,  0,  0,  0;
@@ -122,12 +121,12 @@ public def p132X4Rank7MConj : Matrix (Fin 7) (Fin 7) ℤ :=
       1,  0,  1,  0,  0, -1,  0;
       0,  0,  0,  0,  0,  0,  1]
 
-/-- Rank-7 `X₄(V₁, V₂)/G` üzerinde `V₁ + V₂ = 0` atipik Hodge eğrisinin kesin `(2, 2)` vektörü
-`n_B = (3, 0, 1, 2, 2, 0, 2)` (`n_Bᵀ Q_ℤ n_B = +24`). -/
+/-- Exact `(2, 2)` vector `n_B = (3, 0, 1, 2, 2, 0, 2)` of the atypical Hodge curve `V₁ + V₂ = 0`
+on rank-7 `X₄(V₁, V₂)/G` (`n_Bᵀ Q_ℤ n_B = +24`). -/
 public def p132X4Rank7PlaneVec : Fin 7 → ℤ :=
   ![3, 0, 1, 2, 2, 0, 2]
 
-/-- `Q_ℤ`'nin kesin `128 · Q_ℤ⁻¹` eş-çarpan matrisi (`Q_ℤ * adj = 128 I₇` ve `det = 128` tanığı). -/
+/-- Exact `128 · Q_ℤ⁻¹` adjugate matrix of `Q_ℤ` (witnessing `Q_ℤ * adj = 128 I₇` and `det = 128`). -/
 public def p132X4Rank7QZAdj : Matrix (Fin 7) (Fin 7) ℤ :=
   !![-16, -32, -16,   0,  64,   0,  32;
      -32, -32, -32, -64,   0, -64, -32;
@@ -137,17 +136,17 @@ public def p132X4Rank7QZAdj : Matrix (Fin 7) (Fin 7) ℤ :=
        0, -64,  32,   0, -64, -32,   0;
       32, -32, -32,  64,   0,   0, -32]
 
--- === 132-THM-1: KÜRESEL STOKES–HKR `s = 0` ÇÖKÜŞÜ (TÜM RANKLAR `r ≥ 1` İÇİN) ===
+-- === 132-THM-1: GLOBAL STOKES–HKR `s = 0` COLLAPSE (FOR ALL RANKS `r ≥ 1`) ===
 
-/-- **`132-THM-1` (Evrensel Küresel Stokes–HKR `s = 0` Çöküşü, Tüm Ranklar `r > 0`):**
-`Sec₂(𝕊₅⁺)` (`D = u₀² - 4 v₀ < 0`) eğrilik rekuransını (`w_{k+2} + u₀ w_{k+1} + v₀ w_k = 0`)
-sağlayan **her** `r > 0` ranklı eğim-0 (`w₁ = 0`) holomorf demet için:
+/-- **`132-THM-1` (Universal Global Stokes–HKR `s = 0` Collapse, All Ranks `r > 0`):**
+For **every** slope-0 (`w₁ = 0`) holomorphic sheaf of rank `r > 0` satisfying the `Sec₂(𝕊₅⁺)`
+(`D = u₀² - 4 v₀ < 0`) curvature recurrence (`w_{k+2} + u₀ w_{k+1} + v₀ w_k = 0`):
 1. `v₀ > 0`,
-2. `w₄ - w₂² / r = -u₀² v₀ r` özdeştir,
-3. Küresel Stokes–HKR integralinin sıfırlanması (`w₄ - w₂² / r = 0`) ancak ve ancak `u₀ = 0`
-   (saf kosinüs `s = 0`, `w₃ = 0 ∧ w₅ = 0`) olduğunda gerçekleşir!
-Bu sonuç `129-THM-3`'ü `r = 2, 4`'ten tüm `r ≥ 1` ranklarına sıfır Clifford/monad/noktasal
-varsayımla genelleştirir. -/
+2. `w₄ - w₂² / r = -u₀² v₀ r` holds identically,
+3. Vanishing of the global Stokes–HKR integral (`w₄ - w₂² / r = 0`) occurs if and only if `u₀ = 0`
+   (pure cosine `s = 0`, `w₃ = 0 ∧ w₅ = 0`)!
+This result generalizes `129-THM-3` from `r = 2, 4` to all ranks `r ≥ 1` with zero
+Clifford/monad/pointwise assumptions. -/
 public theorem phase132_universal_global_stokes_hkr_s0_collapse_all_ranks
     (r u0 v0 w0 w1 w2 w3 w4 w5 : ℝ)
     (hr : 0 < r) (hD : u0 ^ 2 - 4 * v0 < 0)
@@ -198,11 +197,11 @@ public theorem phase132_universal_global_stokes_hkr_s0_collapse_all_ranks
     rw [hw3, hw5, hu0]
     exact ⟨by ring, by ring⟩
 
--- === 132-THM-2: `A₅` TEK-YÖNLÜ GENİŞLEME KATILIĞI, PRYM `V²` KOSİNÜS & PELL DENKLEMİ ===
+-- === 132-THM-2: `A₅` ONE-WAY EXTENSION RIGIDITY, PRYM `V²` COSINE & PELL EQUATION ===
 
-/-- Genel pozitif-ağırlıklı kosinüs kalibrasyonu yardımcısı (sıfır büyük-terim açılımı):
-`r1, r2, p1, p2, q1, q2 > 0` için kesin pozitif `a, b, c > 0` ağırlıklarıyla
-`W₂ = -(a p1 + b p2) < 0`, `W₄ = -a q1 + b q2 > 0` ve `(a r1 + b r2 + c) W₄ = W₂²` sağlanır. -/
+/-- General positive-weight cosine calibration helper (zero large-term expansion):
+For `r1, r2, p1, p2, q1, q2 > 0`, strictly positive weights `a, b, c > 0` satisfy
+`W₂ = -(a p1 + b p2) < 0`, `W₄ = -a q1 + b q2 > 0`, and `(a r1 + b r2 + c) W₄ = W₂²`. -/
 private theorem exists_positive_cosine_weights (r1 r2 p1 p2 q1 q2 : ℚ)
     (hr1 : 0 < r1) (hr2 : 0 < r2) (hp1 : 0 < p1) (hp2 : 0 < p2)
     (hq1 : 0 < q1) (hq2 : 0 < q2) :
@@ -258,16 +257,17 @@ private theorem exists_positive_cosine_weights (r1 r2 p1 p2 q1 q2 : ℚ)
   rw [hsum]
   exact div_mul_cancel₀ (W2 ^ 2) (ne_of_gt hW4)
 
-/-- **`132-THM-2` (Tek-Yönlü Genişleme Katılığı, Genel 15B `A₅` `R cos(b Θ)` Varlığı & Pell):**
-1. **Evrensel Tek-Yönlü Genişleme / Filtrasyon Katılığı (`132-EXT-RIGIDITY`):** Her değişmeli
-   `R` halkası ve `R`-modülleri ile `i_*` birebir (`Ext¹(F₁, F₂) = 0`) sağlayan doğrusal
-   haritalar için `ω_E = 0 → ω₁ = 0 ∧ ω₂ = 0` (tüm 312/312 döngüsüz DAG genişlemelerini kapatır).
-2. **Genel 15B `A₅` Prym Eğrisi (`p₄/p₂² = -3`) + Prym Yüzeyi `V²` (`p₄/p₂² > 1`) Evrensel
-   Kosinüs Varlığı:** Her `r_c > 0` ve her `m ≥ 3` için, öz-ikili toplamlar
-   `a (E_C ⊕ E_C^*) + b (E_V ⊕ E_V^*) + c 𝒪` (`a, b, c > 0`) kesin `W₀ W₄ = W₂²` ve
-   `W₁ = W₃ = W₅ = 0` (`ch = R cos(b Θ)`) sağlar!
-3. **Prym `V²` Öz-İkili Pell Denklemi:** `2(20 m² - 40 m + 22) = 4(10(m - 1)² + 1)` ve
-   `y² - 10(m - 1)² = 1` kesin çözümleri `(m, y) = (7, 19)` (`b² = 1/1900`) ile `(229, 721)`. -/
+/-- **`132-THM-2` (One-Way Extension Rigidity, Generic 15D `A₅` `R cos(b Θ)` Existence & Pell):**
+1. **Universal One-Way Extension / Filtration Rigidity (`132-EXT-RIGIDITY`):** Over any commutative
+   ring `R` and `R`-modules with injective `i_*` (`Ext¹(F₁, F₂) = 0`), any linear maps satisfying
+   `r₁(ω_E) = i_*(ω₁)` and `p_*(ω_E) = ω₂` yield `ω_E = 0 → ω₁ = 0 ∧ ω₂ = 0`
+   (closes all 312/312 acyclic DAG extensions).
+2. **Generic 15D `A₅` Prym Curve (`p₄/p₂² = -3`) + Prym Surface `V²` (`p₄/p₂² > 1`) Universal
+   Cosine Existence:** For every `r_c > 0` and every `m ≥ 3`, self-dual direct sums
+   `a (E_C ⊕ E_C^*) + b (E_V ⊕ E_V^*) + c 𝒪` (`a, b, c > 0`) yield exact `W₀ W₄ = W₂²` and
+   `W₁ = W₃ = W₅ = 0` (`ch = R cos(b Θ)`)!
+3. **Prym `V²` Self-Dual Pell Equation:** `2(20 m² - 40 m + 22) = 4(10(m - 1)² + 1)` and
+   exact solutions `(m, y) = (7, 19)` (`b² = 1/1900`) and `(229, 721)` to `y² - 10(m - 1)² = 1`. -/
 public theorem phase132_a5_oneway_extension_rigidity_prym_v2_cosine_and_pell :
     (∀ (R : Type*) [CommRing R]
        (V1 V2 W WE : Type*) [AddCommGroup V1] [Module R V1]
@@ -378,18 +378,17 @@ public theorem phase132_a5_oneway_extension_rigidity_prym_v2_cosine_and_pell :
       rw [h1, h2]; exact hEq
   · refine ⟨fun m => by ring, by norm_num, by norm_num⟩
 
--- === 132-THM-3: `Sym³(C̃₆) → P₅` MACDONALD GRR VE `D ∈ |2b Θ|` KESİN `r_F = 6` YERİ ===
+-- === 132-THM-3: `Sym³(C̃₆) → P₅` MACDONALD GRR AND `D ∈ |2b Θ|` EXACT `r_F = 6` LOCUS ===
 
-/-- **`132-THM-3` (Prym 3-Katlısı `Sym³(C̃₆) → P₅` Macdonald GRR & `D ∈ |2b Θ|` Kesin `r_F = 6`):**
-1. Genel 15B Prym 3-katlısı `f : Sym³(C̃₆) → P₅` üzerinde Macdonald GRR itmesi
-   `f_*(Td) = (0, 0, 8, -32, 72, -120)` için `χ(f_* 𝒪(m Θ)) = 80 m³ - 320 m² + 360 m - 120`
+/-- **`132-THM-3` (Prym 3-Fold `Sym³(C̃₆) → P₅` Macdonald GRR & `D ∈ |2b Θ|` Exact `r_F = 6`):**
+1. For the Macdonald GRR pushforward `f_*(Td) = (0, 0, 8, -32, 72, -120)` on the generic 15D
+   Prym 3-fold `f : Sym³(C̃₆) → P₅`: `χ(f_* 𝒪(m Θ)) = 80 m³ - 320 m² + 360 m - 120`
    `= 40 (m - 1)(2 m² - 6 m + 3)`, `χ(𝒪) = -120`, `χ(E_𝒪) = -450`, `χ(E_K) = +450`.
-2. `D ∈ |k Θ| ⊂ Â₅` üzerinde `r_F = 6` için:
-   - `c₄(F₀) = (36/5)((b²/6)² - (k²/24)²)`, dolayısıyla tüm `k, b > 0` için
+2. For `r_F = 6` on `D ∈ |k Θ| ⊂ Â₅`:
+   - `c₄(F₀) = (36/5)((b²/6)² - (k²/24)²)`, hence for all `k, b > 0`:
      **`c₄(F₀) = 0 ↔ k = 2 b`**,
-   - `k = 2 b` iken kesin **`χ(D, End₀(F)) = -800 b⁵`** (`b = 1` için `-800`, `b = 2` için
-     `-25600`),
-   - Evrensel Bogomolov-4 pozitifliği: `24 ch₄ - (4/6) ch₂² = (16/3) b⁴ > 0` (`∀ b ≠ 0`). -/
+   - At `k = 2 b`, exact **`χ(D, End₀(F)) = -800 b⁵`** (`-800` for `b = 1`, `-25600` for `b = 2`),
+   - Universal Bogomolov-4 positivity: `24 ch₄ - (4/6) ch₂² = (16/3) b⁴ > 0` (`∀ b ≠ 0`). -/
 public theorem phase132_prym_sym3_macdonald_grr_and_divisor_2b_theta_exact_locus :
     ((∀ m : ℤ,
         8 * (10 : ℤ) * m ^ 3 - 32 * 10 * m ^ 2 + 72 * 5 * m - 120 =
@@ -440,16 +439,16 @@ public theorem phase132_prym_sym3_macdonald_grr_and_divisor_2b_theta_exact_locus
       nlinarith
     exact ⟨by positivity, rfl⟩
 
--- === 132-THM-4: `E³` BMS SINIRI & `E⁴`/`E⁵` POLİSTABİL `r cos(b Θ)` DOĞRU TOPLAMLARI ===
+-- === 132-THM-4: `E³` BMS BOUNDARY & `E⁴`/`E⁵` POLYSTABLE `r cos(b Θ)` DIRECT SUMS ===
 
-/-- **`132-THM-4` (`E³` Bayer–Macrì–Stellari Sınırı & `E⁴`/`E⁵` Polistabil Kosinüs Toplamları):**
-1. `E³` üzerinde `L₁ ⊕ L₂ ⊕ L₃ = orb(2, -1, -1)` tam BMS sınırını yakalar:
-   `9 · H₀ · H₃² = 9 · 18 · 6² = 5832 = 8 · 9³ = 8 |H₂|³` ve
-   `3(t³ - 3 t - 2) = 3(t - 2)(t + 1)²` (çift kök `t = -1`).
-2. `E⁴` üzerinde `3 · orb(-1, -1, 1, 1) (sz=6) ⊕ 1 · orb(-3, 0, 0, 3) (sz=12) ⊕ 𝒪²` kesin
-   eğim-0 polistabil `ch = 32 cos(√(3/4) Θ)` verir (`r = 32, b² = 3/4`).
-3. `E⁵` üzerinde `1 · orb(-1, -1, 0, 1, 1) (sz=30) ⊕ 1 · orb(-2, 0, 0, 1, 1) (sz=60) ⊕ 𝒪⁶` kesin
-   eğim-0 polistabil `ch = 96 cos((1/2) Θ)` verir (`r = 96, b² = 1/4`). -/
+/-- **`132-THM-4` (`E³` Bayer–Macrì–Stellari Boundary & `E⁴`/`E⁵` Polystable Cosine Sums):**
+1. On `E³`, `L₁ ⊕ L₂ ⊕ L₃ = orb(2, -1, -1)` achieves the exact BMS boundary:
+   `9 · H₀ · H₃² = 9 · 18 · 6² = 5832 = 8 · 9³ = 8 |H₂|³` and
+   `3(t³ - 3 t - 2) = 3(t - 2)(t + 1)²` (double root `t = -1`).
+2. On `E⁴`, `3 · orb(-1, -1, 1, 1) (sz=6) ⊕ 1 · orb(-3, 0, 0, 3) (sz=12) ⊕ 𝒪²` yields exact
+   slope-0 polystable `ch = 32 cos(√(3/4) Θ)` (`r = 32, b² = 3/4`).
+3. On `E⁵`, `1 · orb(-1, -1, 0, 1, 1) (sz=30) ⊕ 1 · orb(-2, 0, 0, 1, 1) (sz=60) ⊕ 𝒪⁶` yields exact
+   slope-0 polystable `ch = 96 cos((1/2) Θ)` (`r = 96, b² = 1/4`). -/
 public theorem phase132_e3_bms_boundary_e4_e5_polystable_cosines_and_kuranishi :
     (9 * (18 : ℤ) * 6 ^ 2 = 5832 ∧
      8 * (9 : ℤ) ^ 3 = 5832 ∧
@@ -464,9 +463,9 @@ public theorem phase132_e3_bms_boundary_e4_e5_polystable_cosines_and_kuranishi :
     ⟨by norm_num, by norm_num, by norm_num⟩,
     ⟨by norm_num, by norm_num, by norm_num⟩⟩
 
--- === 132-THM-5: BÖLÜNMEMİŞ WEİL 4-KATLISI `Spin(7)` NORM ENGELİ & ÇİFT DİHEDRAL PARİTE ===
+-- === 132-THM-5: NON-SPLIT WEIL 4-FOLD `Spin(7)` NORM OBSTRUCTION & EVEN DIHEDRAL PARITY ===
 
-/-- Mod-3 kare kalanı: her `n : ℕ` için `(n ^ 2) % 3 = if n % 3 = 0 then 0 else 1`. -/
+/-- Mod-3 quadratic residue: for every `n : ℕ`, `(n ^ 2) % 3 = if n % 3 = 0 then 0 else 1`. -/
 private theorem nat_sq_mod3 (n : ℕ) : (n ^ 2) % 3 = if n % 3 = 0 then 0 else 1 := by
   have hdiv : n = 3 * (n / 3) + n % 3 := (Nat.div_add_mod n 3).symm
   have hm : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega
@@ -489,7 +488,7 @@ private theorem nat_sq_mod3 (n : ℕ) : (n ^ 2) % 3 = if n % 3 = 0 then 0 else 1
       ring
     rw [hsq]; omega
 
-/-- Mod-3 sonsuz inişi yardımcısı: `p² + q² = 3 z²` sağlayan doğal sayılar için `z = 0`. -/
+/-- Mod-3 infinite descent helper: for natural numbers satisfying `p² + q² = 3 z²`, `z = 0`. -/
 private theorem nat_sq_add_sq_eq_three_mul_sq (z : ℕ) :
     ∀ p q : ℕ, p ^ 2 + q ^ 2 = 3 * z ^ 2 → z = 0 := by
   induction z using Nat.strong_induction_on with
@@ -524,14 +523,14 @@ private theorem nat_sq_add_sq_eq_three_mul_sq (z : ℕ) :
       have hz'0 : z' = 0 := ih z' hlt p' q' heq'
       omega
 
-/-- **`132-THM-5` (Weil 4-Katlısı `Spin(7)` Cayley Norm Engeli & Çift-Mertebeli Dihedral Parite):**
-1. **Bölünmemiş `K = ℚ(i), δ = 3` Weil 4-Katlısı `Spin(7)` Norm Engeli:** Hiçbir `p, q, z ∈ ℤ`
-   (`z ≠ 0`) için `p² + q² = 3 z²` çözülemez (ve dolayısıyla hiçbir `x, y ∈ ℚ` için
-   `x² + y² = 3` çözülemez: `δ = 3 ∉ Nm(ℚ(i)×)`, bu yüzden bölünmemiş `δ = 3` Weil 4-katlısında
-   rasyonel `Spin(7)` Cayley 4-formu bulunamaz!).
-2. **Çift-Mertebeli Dihedral `D_{2m}` RM K3 Parite Yasası:** `2 ≠ 0` olan her değişmeli halkada
-   (özellikle `ℂ` ve `𝔽_p`, `p > 2`) her derece `d : ℕ` için `-((-1) ^ d) ≠ (-1) ^ d`, bu nedenle
-   `(x^m + y^m) P_{d-m}` ile `P_d(z₁, z₂)` terimleri daima zıt `g`-ağırlığına sahiptir. -/
+/-- **`132-THM-5` (Weil 4-Fold `Spin(7)` Cayley Norm Obstruction & Even-Order Dihedral Parity):**
+1. **Non-Split `K = ℚ(i), δ = 3` Weil 4-Fold `Spin(7)` Norm Obstruction:** For no `p, q, z ∈ ℤ`
+   (`z ≠ 0`) is `p² + q² = 3 z²` solvable (and hence for no `x, y ∈ ℚ` is
+   `x² + y² = 3` solvable: `δ = 3 ∉ Nm(ℚ(i)×)`, so no rational `Spin(7)` Cayley 4-form
+   can exist on the non-split `δ = 3` Weil 4-fold!).
+2. **Even-Order Dihedral `D_{2m}` RM K3 Parity Law:** In every commutative ring with `2 ≠ 0`
+   (in particular `ℂ` and `𝔽_p`, `p > 2`), for every degree `d : ℕ`, `-((-1) ^ d) ≠ (-1) ^ d`, so
+   the terms `(x^m + y^m) P_{d-m}` and `P_d(z₁, z₂)` always have opposite `g`-weights. -/
 public theorem phase132_weil4_spin7_cayley_norm_obstruction_and_even_dihedral_parity :
     (∀ p q z : ℤ, p ^ 2 + q ^ 2 = 3 * z ^ 2 → z = 0) ∧
     (∀ x y : ℚ, x ^ 2 + y ^ 2 ≠ 3) ∧
@@ -588,21 +587,21 @@ public theorem phase132_weil4_spin7_cayley_norm_obstruction_and_even_dihedral_pa
 
 -- === 132-THM-6: RANK-5 GRIFFITHS NO-GO VE MINIMAL RANK-7 `X₄(V₁, V₂)/G` NON-SHIMURA ===
 
-/-- **`132-THM-6` (Rank-5 `(0,2,1,2,0)` İmkansızlığı & Minimal Rank-7 `X₄(V₁, V₂)/G`):**
-1. **Evrensel Rank-5 `(0, 2, 1, 2, 0)` Griffiths İntegrallenebilirlik İmkansızlığı:**
-   Her `K` cismi ve `u, v ∈ K²` için `[θ₂, θ₁] = 0`
+/-- **`132-THM-6` (Rank-5 `(0,2,1,2,0)` Impossibility & Minimal Rank-7 `X₄(V₁, V₂)/G`):**
+1. **Universal Rank-5 `(0, 2, 1, 2, 0)` Griffiths Integrability Impossibility:**
+   For every field `K` and `u, v ∈ K²`, `[θ₂, θ₁] = 0`
    (`∀ w, (u₀ w₀ + u₁ w₁) v - (v₀ w₀ + v₁ w₁) u = 0`)
-   ancak ve ancak `u₀ v₁ - u₁ v₀ = 0` (doğrusal bağımlılık ⇒ periyot haritası `≤ 1`-boyutlu)!
-2. **Minimal Rank-7 `(0, 2, 3, 2, 0)` Non-Shimura Kuartik `X₄(V₁, V₂)/G`:**
-   - Kesin Hodge sayıları `p132X4Rank7HodgeCounts = [16, 0, 2, 3, 2, 0]`,
-   - Kesin simetrik `7 × 7` tam-sayı Betti matrisi `Q_ℤ` (`Q_ℤᵀ = Q_ℤ`, `Q_ℤ · adj = 128 I₇`,
-     `M_conj² = I₇`, `M_conj Q_ℤ M_conjᵀ = Q_ℤ`) ve `n_Bᵀ Q_ℤ n_B = +24`,
-   - Kesin kapalı-form konifold parabolü `(V₂ - 256)² = 1024 V₁`: her değişmeli halkada
-     `256 A = V₂ S`, `16 B = eps · U₁ · S`, `eps² = 1`, `U₁² = V₁`, `S = A + 2 B` ve `S ≠ 0`
-     ise `(V₂ - 256)² = 1024 V₁`!
-   - Kesin **1-boyutlu atipik Hodge eğrisi `V₁ + V₂ = 0`** ve açık doğrusal 2-düzlem
-     `Π = {x₀ = ζ x₃, x₁ = ζ x₄, x₂ = ζ x₅} ⊂ X₄(t₁, t₂)`: her değişmeli halkada `ζ⁴ = -1` ve
-     `t₁ + ζ³ t₂ = 0` iken hem `t₁⁴ + t₂⁴ = 0` hem de tüm `x₃, x₄, x₅` için
+   if and only if `u₀ v₁ - u₁ v₀ = 0` (linear dependence ⇒ period map is `≤ 1`-dimensional)!
+2. **Minimal Rank-7 `(0, 2, 3, 2, 0)` Non-Shimura Quartic `X₄(V₁, V₂)/G`:**
+   - Exact Hodge numbers `p132X4Rank7HodgeCounts = [16, 0, 2, 3, 2, 0]`,
+   - Exact symmetric `7 × 7` integer Betti matrix `Q_ℤ` (`Q_ℤᵀ = Q_ℤ`, `Q_ℤ · adj = 128 I₇`,
+     `M_conj² = I₇`, `M_conj Q_ℤ M_conjᵀ = Q_ℤ`) and `n_Bᵀ Q_ℤ n_B = +24`,
+   - Exact closed-form conifold parabola `(V₂ - 256)² = 1024 V₁`: in any commutative ring, if
+     `256 A = V₂ S`, `16 B = eps · U₁ · S`, `eps² = 1`, `U₁² = V₁`, `S = A + 2 B`, and `S ≠ 0`,
+     then `(V₂ - 256)² = 1024 V₁`!
+   - Exact **1-dimensional atypical Hodge curve `V₁ + V₂ = 0`** and explicit linear 2-plane
+     `Π = {x₀ = ζ x₃, x₁ = ζ x₄, x₂ = ζ x₅} ⊂ X₄(t₁, t₂)`: in any commutative ring, when `ζ⁴ = -1` and
+     `t₁ + ζ³ t₂ = 0`, both `t₁⁴ + t₂⁴ = 0` and for all `x₃, x₄, x₅`:
      `(ζ x₃)⁴ + (ζ x₄)⁴ + (ζ x₅)⁴ + x₃⁴ + x₄⁴ + x₅⁴`
      `- t₁ x₃ x₄ x₅² - t₂ (ζ x₃)(ζ x₄)(ζ x₅) x₅ = 0`! -/
 public theorem phase132_rank5_griffiths_nogo_and_rank7_x4_nonshimura_conifold_and_plane :
@@ -664,19 +663,19 @@ public theorem phase132_rank5_griffiths_nogo_and_rank7_x4_nonshimura_conifold_an
         _ = (-1 + 1) * (x3 ^ 4 + x4 ^ 4 + x5 ^ 4) - 0 * x3 * x4 * x5 ^ 2 := by rw [hζ, ht]
         _ = 0 := by ring
 
--- === FAZ 132 ANA SENTEZ TEOREMİ ===
+-- === PHASE 132 MAIN SYNTHESIS THEOREM ===
 
-/-- **Faz 132 (Rapor 42) Ana Sentez Teoremi:**
-1. `132-THM-1` (evrensel küresel Stokes–HKR `s = 0` çöküşü, tüm ranklar `r > 0`),
-2. `132-THM-2` (evrensel tek-yönlü genişleme katılığı `132-EXT-RIGIDITY` + genel 15B `A₅`
-   Prym `E_C + E_V + 𝒪` `R cos(b Θ)` varlığı + `V²` Pell denklemi `(7, 19)` & `(229, 721)`),
-3. `132-THM-3` (`Sym³(C̃₆) → P₅` Macdonald GRR & `D ∈ |2b Θ|` kesin `c₄(F₀) = 0 ↔ k = 2b`,
+/-- **Phase 132 (Report 42) Main Synthesis Theorem:**
+1. `132-THM-1` (universal global Stokes–HKR `s = 0` collapse, all ranks `r > 0`),
+2. `132-THM-2` (universal one-way extension rigidity `132-EXT-RIGIDITY` + generic 15D `A₅`
+   Prym `E_C + E_V + 𝒪` `R cos(b Θ)` existence + `V²` Pell equation `(7, 19)` & `(229, 721)`),
+3. `132-THM-3` (`Sym³(C̃₆) → P₅` Macdonald GRR & `D ∈ |2b Θ|` exact `c₄(F₀) = 0 ↔ k = 2b`,
    `χ(End₀) = -800 b⁵`),
-4. `132-THM-4` (`E³` BMS sınırı `5832 = 5832` & `E⁴` `r = 32` / `E⁵` `r = 96` polistabil kosinüs),
-5. `132-THM-5` (Weil 4-katlısı `δ = 3 ∉ Nm(ℚ(i)×)` `Spin(7)` engeli & çift dihedral parite),
-6. `132-THM-6` (rank-5 `(0,2,1,2,0)` Griffiths imkansızlığı + minimal rank-7 `(0,2,3,2,0)`
-   non-Shimura kuartik `X₄(V₁, V₂)/G` `[16,0,2,3,2,0]`, `Q_ℤ`, `M_conj`, konifold parabolü
-   `(V₂ - 256)² = 1024 V₁` ve açık `ℙ² ⊂ X₄` atipik Hodge eğrisi `V₁ + V₂ = 0`). -/
+4. `132-THM-4` (`E³` BMS boundary `5832 = 5832` & `E⁴` `r = 32` / `E⁵` `r = 96` polystable cosine),
+5. `132-THM-5` (Weil 4-fold `δ = 3 ∉ Nm(ℚ(i)×)` `Spin(7)` obstruction & even dihedral parity),
+6. `132-THM-6` (rank-5 `(0,2,1,2,0)` Griffiths impossibility + minimal rank-7 `(0,2,3,2,0)`
+   non-Shimura quartic `X₄(V₁, V₂)/G` `[16,0,2,3,2,0]`, `Q_ℤ`, `M_conj`, conifold parabola
+   `(V₂ - 256)² = 1024 V₁`, and explicit `ℙ² ⊂ X₄` atypical Hodge curve `V₁ + V₂ = 0`). -/
 public theorem
     phase132_global_stokes_hkr_a5_dag_rigidity_prym_sym3_nonsplit_weil4_and_rank7_master :
     (∀ (r u0 v0 w0 w1 w2 w3 w4 w5 : ℝ),

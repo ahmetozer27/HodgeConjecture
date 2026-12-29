@@ -8,46 +8,46 @@ module
 public import HodgeConjecture.Research.FermatShiodaConiveauAttack
 
 /-!
-# Faz 43C: Fermat 4-Katlıları `X_d^4` — Aoki–Shioda Asal Kümelenme, Seviye-Kaldırma ve
-  Süper-Sert Boşluk Tanıkları (`FermatAokiGapAndClosure`)
+# Phase 43C: Fermat 4-Folds `X_d^4` — Aoki–Shioda Prime Coset, Level-Lift, and
+  Super-Hard Gap Witnesses (`FermatAokiGapAndClosure`)
 
-Bu bağımsız modül, **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 axiom`,
-`0 opaque`), Fermat 4-katlıları `X_d^4 : x_0^d + … + x_5^d = 0 ⊂ ℙ⁵` üzerindeki `635` ilkel
-indüktif-dışı egzotik yörünge taramasının (`d = 12..48` ve tek bileşik `d ≤ 55`) kesin biçimsel
-sınıflandırmasını ve en keskin açık 4-katlı sınır tanıklarını kanıtlar:
+This standalone module, **without defining any new `structure`** (`0 structure`, `0 sorry`, `0 axiom`,
+`0 opaque`), proves the exact formal classification of the `635` primitive non-inductive exotic
+orbit scan (`d = 12..48` and odd composite `d ≤ 55`) on Fermat 4-folds `X_d^4 : x_0^d + … + x_5^d = 0 ⊂ ℙ⁵`
+and the sharpest open 4-fold boundary witnesses:
 
-1. **Asal-Kümelenme (`HasPrimeCosetMod`), Hodge Seviye-Kaldırma (`HasHodgeLevelLiftMod`) ve
-   Yarı-`3+3` Yapıları (`BÖLÜM 1`)**:
+1. **Prime-Coset (`HasPrimeCosetMod`), Hodge Level-Lift (`HasHodgeLevelLiftMod`), and
+   Half-`3+3` Structures (`SECTION 1`)**:
    - `HasPrimeCosetMod D p α`, `HasHodgeLevelLiftMod D k α`, `HasDecompOrJoinLevelLiftMod D α`,
-     `HasHalfThreePlusThreeMod D α` ve `IsSuperHardFermatFourfoldGap D α`.
-   - **`shiodaHodge_levelLift_descent_wellDefined`**: Geçerli her Hodge seviye-kaldırması,
-     alt seviye `D / k`'da `IsShiodaHodgeGeneral 2 (D / k)` sağlar ve tüm iyi asallarda
-     Stickelberger eğimini tam olarak `2` korur.
-   - **`shiodaHodge_odd_not_hasHalfThreePlusThree`**: Her tek `D` için yarı-`3+3` imkânsızdır.
+     `HasHalfThreePlusThreeMod D α`, and `IsSuperHardFermatFourfoldGap D α`.
+   - **`shiodaHodge_levelLift_descent_wellDefined`**: Every valid Hodge level-lift yields
+     `IsShiodaHodgeGeneral 2 (D / k)` at the lower level `D / k` and preserves the Stickelberger
+     slope at exactly `2` at all good primes.
+   - **`shiodaHodge_odd_not_hasHalfThreePlusThree`**: Half-`3+3` is impossible for every odd `D`.
 
-2. **Faz 42B Tanıklarının Kesin Çözümlemesi ve Tek Bileşik Aile (`BÖLÜM 2`)**:
-   - **`fermat_d30_zeroQuadric_has_primeTwoCoset`**: Faz 42B'nin kuadriksiz/konisiz tanığı
-     `d = 30: (1, 1, 12, 24, 25, 27)` yine de bir `p = 2` asal kümelenmesi (`{12, 27}`) taşır
-     (ve hiçbir geçerli Hodge seviye-kaldırması taşımaz).
-   - **`fermat_d36_zeroQuadric_levelLift_to_decomp`**: `d = 36: (1, 19, 20, 20, 22, 26)`
-     kuadriksiz/konisiz olup hem `p = 2` kümelenmesi (`{1, 19}`) hem de `k = 3 → d' = 12` ve
-     `k = 12 → d' = 3` parçalanabilir Hodge seviye-kaldırmaları taşır.
-   - **`fermat_d48_hard_saved_by_levelLift`**: `d = 48: (1, 7, 12, 33, 45, 46)` kuadriksiz,
-     konisiz, asal-kümelenmesiz ve yarı-`3+3`'süz olup **tam olarak `k = 6 → d' = 8`
-     parçalanabilir seviye-kaldırmasıyla** (`(1, 1, 4, 5, 6, 7)`) kurtarılır!
-   - **`fermat_oddComposite_exotic_witnesses`**: İlk tek bileşik egzotik 4-katlı tanıkları
-     (`d = 25, 27, 33, 45`) — `d = 33`'te asal-kümelenmesiz ama kuadrikli tanık, `d = 45`'te
-     `k = 3 → d' = 15` `3+3`-join seviye-kaldırmalı tanık!
+2. **Exact Resolution of Phase 42B Witnesses and the Odd Composite Family (`SECTION 2`)**:
+   - **`fermat_d30_zeroQuadric_has_primeTwoCoset`**: Phase 42B's quadric-free/cone-free witness
+     `d = 30: (1, 1, 12, 24, 25, 27)` still carries a `p = 2` prime coset (`{12, 27}`)
+     (and carries no valid Hodge level-lift).
+   - **`fermat_d36_zeroQuadric_levelLift_to_decomp`**: `d = 36: (1, 19, 20, 20, 22, 26)` is
+     quadric-free/cone-free and carries both a `p = 2` coset (`{1, 19}`) and decomposable Hodge
+     level-lifts `k = 3 → d' = 12` and `k = 12 → d' = 3`.
+   - **`fermat_d48_hard_saved_by_levelLift`**: `d = 48: (1, 7, 12, 33, 45, 46)` is quadric-free,
+     cone-free, prime-coset-free, and half-`3+3`-free, yet is rescued **precisely by the
+     `k = 6 → d' = 8` decomposable level-lift** (`(1, 1, 4, 5, 6, 7)`)!
+   - **`fermat_oddComposite_exotic_witnesses`**: First odd composite exotic 4-fold witnesses
+     (`d = 25, 27, 33, 45`) — at `d = 33`, a prime-coset-free witness with a quadric; at `d = 45`,
+     a witness with a `k = 3 → d' = 15` `3+3`-join level-lift!
 
-3. **En Keskin Açık 4-Katlı Sınırı: Süper-Sert Boşluk Tanıkları (`BÖLÜM 3`)**:
-   - **`fermat_d30_aoki_superHard_gap_witness`**: `d = 30: (1, 7, 15, 20, 20, 27)` (Aoki'nin
-     sporadik `d = 30` sınıfı) — karşıt çift yok, `3+3` join yok, kuadrik yok, koni yok,
-     HİÇBİR asalda `p`-kümelenme yok, HİÇBİR Hodge seviye-kaldırması yok, yarı-`3+3` yok!
-   - **`fermat_d42_first_superHard_gap_witness`**: `d = 42: (1, 1, 15, 32, 38, 39)` — tüm
-     eleklerden ve yarı-`3+3`'ten kaçan ikinci çıplak süper-sert tanık.
+3. **The Sharpest Open 4-Fold Boundary: Super-Hard Gap Witnesses (`SECTION 3`)**:
+   - **`fermat_d30_aoki_superHard_gap_witness`**: `d = 30: (1, 7, 15, 20, 20, 27)` (Aoki's
+     sporadic `d = 30` class) — no opposite pair, no `3+3` join, no quadric, no cone,
+     NO `p`-coset at ANY prime, NO Hodge level-lift, and no half-`3+3`!
+   - **`fermat_d42_first_superHard_gap_witness`**: `d = 42: (1, 1, 15, 32, 38, 39)` — the second
+     bare super-hard witness escaping all sieves and half-`3+3`.
    - **`fermat_d42_second_superHard_with_halfJoin_witness`**: `d = 42: (2, 3, 16, 33, 36, 36)` —
-     süper-sert olup yalnızca yarı-`3+3` (`2 + 3 + 16 = 21 = 42 / 2`) involüsyonu taşıyan sınır
-     tanığı.
+     boundary witness that is super-hard and carries only the half-`3+3` (`2 + 3 + 16 = 21 = 42 / 2`)
+     involution.
 -/
 
 @[expose] public section
@@ -56,51 +56,51 @@ namespace HodgeConjecture.Research
 
 open scoped BigOperators
 
--- === BÖLÜM 1: Asal Kümelenme, Hodge Seviye-Kaldırma ve Süper-Sert Boşluk Tanımları ===
+-- === SECTION 1: Prime Coset, Hodge Level-Lift, and Super-Hard Gap Definitions ===
 
 section AokiShiodaClassifiers
 
-/-- `α : Fin 6 → ℕ` karakteri `p ∣ D` (`p ≥ 2`) için tam bir `D / p`-kümelenmesi
-`{a, a + D/p, …, a + (p-1)(D/p)} (mod D)` içerir (Shioda–Aoki bükümlü döngü koşulu). -/
+/-- The character `α : Fin 6 → ℕ` contains a full `D / p`-coset
+`{a, a + D/p, …, a + (p-1)(D/p)} (mod D)` for `p ∣ D` (`p ≥ 2`) (Shioda–Aoki twisted cycle condition). -/
 def HasPrimeCosetMod (D p : ℕ) (α : Fin 6 → ℕ) : Prop :=
   p ∣ D ∧ 2 ≤ p ∧ ∃ a : ℕ, a < D ∧
     ∀ r : ℕ, r < p → ∃ i : Fin 6, α i % D = (a + r * (D / p)) % D
 
-/-- `α : Fin 6 → ℕ` karakteri `1 < k < D`, `k ∣ D` için sıfırsız bir alt-seviye
-`β_i = ((k · α_i) % D) / k` indirimine sahiptir ve `β`, `D / k` seviyesinde geçerli bir
-Shioda Hodge karakteridir. -/
+/-- The character `α : Fin 6 → ℕ` has a nonzero lower-level reduction
+`β_i = ((k · α_i) % D) / k` for `1 < k < D`, `k ∣ D`, and `β` is a valid
+Shioda Hodge character at level `D / k`. -/
 def HasHodgeLevelLiftMod (D k : ℕ) (α : Fin 6 → ℕ) : Prop :=
   1 < k ∧ k < D ∧ k ∣ D ∧ 2 ≤ D / k ∧
   (∀ i : Fin 6, (k * α i) % D ≠ 0) ∧
   IsShiodaHodgeTuple (D / k) (fun i ↦ ((k * α i) % D) / k)
 
-/-- `α` bir öz-bölen `k ∣ D` ile parçalanabilir veya `3 + 3`-join bir alt-seviye Shioda Hodge
-karakterine iner. -/
+/-- `α` descends via a proper divisor `k ∣ D` to a decomposable or `3 + 3`-join lower-level Shioda Hodge
+character. -/
 def HasDecompOrJoinLevelLiftMod (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   ∃ k : ℕ, HasHodgeLevelLiftMod D k α ∧
     (HasOppositePairMod (D / k) (fun i ↦ ((k * α i) % D) / k) ∨
      HasThreePlusThreeJoinMod (D / k) (fun i ↦ ((k * α i) % D) / k))
 
-/-- `α`, çift `D` için bir yarı-`3 + 3` involüsyon ilişkisi (`a_i + a_j + a_k ≡ D / 2 mod D`)
-taşır. -/
+/-- `α` carries a half-`3 + 3` involution relation (`a_i + a_j + a_k ≡ D / 2 mod D`)
+for even `D`. -/
 def HasHalfThreePlusThreeMod (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   2 ∣ D ∧ ∃ i j k : Fin 6, i < j ∧ j < k ∧ (α i + α j + α k) % D = D / 2
 
-/-- **SÜPER-SERT FERMAT 4-KATLI BOŞLUK SINIFI (`IsSuperHardFermatFourfoldGap`)**:
-1. İndüktif-dışı ilkel egzotik (`IsIndecomposableExoticFourfoldTuple D α`),
-2. Hiçbir ayrık kuadrik veya kuadrik koni ilişkisi yok (`¬ HasQuadricOrConeRelationMod D α`),
-3. Hiçbir `p` asalında `D / p`-kümelenmesi yok (`∀ p, p.Prime → ¬ HasPrimeCosetMod D p α`),
-4. Hiçbir öz-bölen `k ∣ D` ile parçalanabilir veya `3+3`-join Hodge seviye-kaldırması yok! -/
+/-- **SUPER-HARD FERMAT 4-FOLD GAP CLASS (`IsSuperHardFermatFourfoldGap`)**:
+1. Non-inductive primitive exotic (`IsIndecomposableExoticFourfoldTuple D α`),
+2. No disjoint quadric or quadric cone relation (`¬ HasQuadricOrConeRelationMod D α`),
+3. No `D / p`-coset at any prime `p` (`∀ p, p.Prime → ¬ HasPrimeCosetMod D p α`),
+4. No decomposable or `3+3`-join Hodge level-lift via any proper divisor `k ∣ D`! -/
 def IsSuperHardFermatFourfoldGap (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   IsIndecomposableExoticFourfoldTuple D α ∧
   ¬ HasQuadricOrConeRelationMod D α ∧
   (∀ p : ℕ, p.Prime → ¬ HasPrimeCosetMod D p α) ∧
   ¬ HasDecompOrJoinLevelLiftMod D α
 
-/-- **SEVİYE-KALDIRMA İNİŞ TEOREMİ (`shiodaHodge_levelLift_descent_wellDefined`)**:
-Geçerli her Hodge seviye-kaldırması `HasHodgeLevelLiftMod D k α`, alt seviye `D / k`'da
-`IsShiodaHodgeGeneral 2 (D / k)` sağlar ve `D` ile aralarında asal her `p` asalında
-Stickelberger Newton eğimini tam olarak `2` verir. -/
+/-- **LEVEL-LIFT DESCENT THEOREM (`shiodaHodge_levelLift_descent_wellDefined`)**:
+Every valid Hodge level-lift `HasHodgeLevelLiftMod D k α` yields
+`IsShiodaHodgeGeneral 2 (D / k)` at the lower level `D / k` and gives Stickelberger Newton
+slope exactly `2` at every prime `p` coprime to `D`. -/
 theorem shiodaHodge_levelLift_descent_wellDefined {D k : ℕ} {α : Fin 6 → ℕ}
     (hL : HasHodgeLevelLiftMod D k α) :
     IsShiodaHodgeGeneral 2 (D / k) (fun i ↦ ((k * α i) % D) / k) ∧
@@ -116,28 +116,28 @@ theorem shiodaHodge_levelLift_descent_wellDefined {D k : ℕ} {α : Fin 6 → �
     exact Nat.Coprime.coprime_mul_left_right hcop
   exact (shiodaHodge_stickelberger_orbit_slope_eq_mid (m := 2) (D := D / k) hd2 hf hG hcop').1
 
-/-- Tek dereceli her Fermat 4-katlısında yarı-`3 + 3` ilişkisi özdeş olarak imkânsızdır. -/
+/-- On every odd-degree Fermat 4-fold, the half-`3 + 3` relation is identically impossible. -/
 theorem shiodaHodge_odd_not_hasHalfThreePlusThree {D : ℕ} (hodd : Odd D) (α : Fin 6 → ℕ) :
     ¬ HasHalfThreePlusThreeMod D α := by
   rintro ⟨h2, _⟩
   rcases hodd with ⟨m, rfl⟩
   omega
 
-/-- Yardımcı: `p ∣ D` için `HasPrimeCosetMod D p α` çürütmesi yalnızca `D`'nin asal bölenlerine
-indirgenir (`p ≤ D` ve `p ∣ D`). -/
+/-- Helper: Refuting `HasPrimeCosetMod D p α` for `p ∣ D` reduces solely to the prime divisors
+of `D` (`p ≤ D` and `p ∣ D`). -/
 private lemma hasPrimeCosetMod_dvd {D p : ℕ} {α : Fin 6 → ℕ}
     (h : HasPrimeCosetMod D p α) : p ∣ D := h.1
 
 end AokiShiodaClassifiers
 
--- === BÖLÜM 2: Faz 42B Tanıklarının Çözümlemesi (d = 30, 36, 48) ve Tek Bileşik Aile ===
+-- === SECTION 2: Resolution of Phase 42B Witnesses (d = 30, 36, 48) and the Odd Composite Family ===
 
 section ResolvedWitnessesAndOddComposites
 
-/-- **D = 30 FAZ 42B TANIĞININ ÇÖZÜMLEMESİ (`fermat_d30_zeroQuadric_has_primeTwoCoset`)**:
-Faz 42B'de kanıtladığımız sıfır-kuadrik / sıfır-koni tanığı `α = (1, 1, 12, 24, 25, 27)`:
-1. Bir `p = 2` asal kümelenmesi (`{12, 27}`, `27 = 12 + 15`) taşır (`HasPrimeCosetMod 30 2`),
-2. Hiçbir `k ∣ 30` böleninde geçerli bir Hodge seviye-kaldırması taşımaz
+/-- **RESOLUTION OF THE D = 30 PHASE 42B WITNESS (`fermat_d30_zeroQuadric_has_primeTwoCoset`)**:
+The zero-quadric / zero-cone witness `α = (1, 1, 12, 24, 25, 27)` proved in Phase 42B:
+1. Carries a `p = 2` prime coset (`{12, 27}`, `27 = 12 + 15`) (`HasPrimeCosetMod 30 2`),
+2. Carries no valid Hodge level-lift at any divisor `k ∣ 30`
    (`∀ k, ¬ HasHodgeLevelLiftMod 30 k`). -/
 theorem fermat_d30_zeroQuadric_has_primeTwoCoset :
     HasPrimeCosetMod 30 2 fermatD30ZeroQuadricTuple ∧
@@ -162,16 +162,16 @@ theorem fermat_d30_zeroQuadric_has_primeTwoCoset :
     · exact hnz 2 (by decide)
     · exact hnz 2 (by decide)
 
-/-- `d = 36` sıfır-kuadrik / sıfır-koni egzotik tanığı: `(1, 19, 20, 20, 22, 26)`. -/
+/-- `d = 36` zero-quadric / zero-cone exotic witness: `(1, 19, 20, 20, 22, 26)`. -/
 def fermatD36ZeroQuadricTuple : Fin 6 → ℕ := ![1, 19, 20, 20, 22, 26]
 
-/-- **D = 36 SIFIR-KUADRİK TANIĞI & `k = 3 → d' = 12` SEVİYE-KALDIRMA KURTARMASI
+/-- **D = 36 ZERO-QUADRIC WITNESS & `k = 3 → d' = 12` LEVEL-LIFT RESCUE
 (`fermat_d36_zeroQuadric_levelLift_to_decomp`)**:
-`α = (1, 19, 20, 20, 22, 26)` üzerinde `X₃₆⁴`:
-1. `IsIndecomposableExoticFourfoldTuple 36 α` ve `¬ HasQuadricOrConeRelationMod 36 α`,
+`X₃₆⁴` at `α = (1, 19, 20, 20, 22, 26)`:
+1. `IsIndecomposableExoticFourfoldTuple 36 α` and `¬ HasQuadricOrConeRelationMod 36 α`,
 2. `HasPrimeCosetMod 36 2 α` (`{1, 19}`),
-3. `k = 3` (`d' = 12`) ve `k = 12` (`d' = 3`) ile parçalanabilir Hodge seviye-kaldırmasına
-   sahiptir (`HasDecompOrJoinLevelLiftMod 36 α`)! -/
+3. Has decomposable Hodge level-lifts with `k = 3` (`d' = 12`) and `k = 12` (`d' = 3`)
+   (`HasDecompOrJoinLevelLiftMod 36 α`)! -/
 theorem fermat_d36_zeroQuadric_levelLift_to_decomp :
     IsIndecomposableExoticFourfoldTuple 36 fermatD36ZeroQuadricTuple ∧
     ¬ HasQuadricOrConeRelationMod 36 fermatD36ZeroQuadricTuple ∧
@@ -220,17 +220,17 @@ theorem fermat_d36_zeroQuadric_levelLift_to_decomp :
     ⟨4, 5, by decide, by decide⟩
   exact ⟨⟨hSh, hPrim, hNoPair, hNo33⟩, hNoQuad, hCos, hLift3, ⟨3, hLift3, Or.inl hOpp12⟩⟩
 
-/-- `d = 48` kuadriksiz, konisiz, asal-kümelenmesiz ve yarı-`3+3`'süz sert tanık — ancak
-`k = 6 → d' = 8` parçalanabilir seviye-kaldırmasıyla kurtarılır: `(1, 7, 12, 33, 45, 46)`. -/
+/-- `d = 48` quadric-free, cone-free, prime-coset-free, and half-`3+3`-free hard witness — yet
+rescued by the `k = 6 → d' = 8` decomposable level-lift: `(1, 7, 12, 33, 45, 46)`. -/
 def fermatD48LiftSavedTuple : Fin 6 → ℕ := ![1, 7, 12, 33, 45, 46]
 
-/-- **D = 48 SEVİYE-KALDIRMA KURTARMA TEOREMİ (`fermat_d48_hard_saved_by_levelLift`)**:
-`α = (1, 7, 12, 33, 45, 46)` üzerinde `X₄₈⁴`:
+/-- **D = 48 LEVEL-LIFT RESCUE THEOREM (`fermat_d48_hard_saved_by_levelLift`)**:
+`X₄₈⁴` at `α = (1, 7, 12, 33, 45, 46)`:
 1. `IsIndecomposableExoticFourfoldTuple 48 α`, `¬ HasQuadricOrConeRelationMod 48 α`,
-2. Hiçbir asalda `p`-kümelenmesi yok (`∀ p, p.Prime → ¬ HasPrimeCosetMod 48 p α`) ve
+2. No `p`-coset at any prime (`∀ p, p.Prime → ¬ HasPrimeCosetMod 48 p α`) and
    `¬ HasHalfThreePlusThreeMod 48 α`,
-3. **BUNA RAĞMEN `k = 6 → d' = 8` altında parçalanabilir Hodge seviye-kaldırmasına sahiptir**
-   (`(1, 1, 4, 5, 6, 7)` üzerinde `{1, 7}` karşıt çifti)! -/
+3. **NEVERTHELESS, it has a decomposable Hodge level-lift under `k = 6 → d' = 8`**
+   (opposite pair `{1, 7}` on `(1, 1, 4, 5, 6, 7)`)! -/
 theorem fermat_d48_hard_saved_by_levelLift :
     IsIndecomposableExoticFourfoldTuple 48 fermatD48LiftSavedTuple ∧
     ¬ HasQuadricOrConeRelationMod 48 fermatD48LiftSavedTuple ∧
@@ -290,7 +290,7 @@ theorem fermat_d48_hard_saved_by_levelLift :
     ⟨0, 1, by decide, by decide⟩
   exact ⟨⟨hSh, hPrim, hNoPair, hNo33⟩, hNoQuad, hNoCoset, hNoHalf, ⟨6, hLift6, Or.inl hOpp8⟩⟩
 
-/-- Tek bileşik egzotik tanıklar (`d = 25, 27, 33, 45`). -/
+/-- Odd composite exotic witnesses (`d = 25, 27, 33, 45`). -/
 def fermatD25ExoticTuple : Fin 6 → ℕ := ![1, 6, 11, 16, 20, 21]
 def fermatD27ExoticTuple : Fin 6 → ℕ := ![1, 10, 12, 18, 19, 21]
 def fermatD33NoCosetTuple : Fin 6 → ℕ := ![1, 4, 16, 22, 25, 31]
@@ -421,15 +421,15 @@ private lemma fermat_d45_joinLift_aux :
     ⟨0, 1, 2, by decide, by decide, by decide⟩
   exact ⟨⟨hSh, rfl, hnoP, hno3⟩, hcos, ⟨3, hlift3, Or.inr hjoin15⟩⟩
 
-/-- **TEK BİLEŞİK FERMAT 4-KATLILARINDA İLK EGZOTİK TANIKLAR (`d = 25, 27, 33, 45`)
+/-- **FIRST EXOTIC WITNESSES ON ODD COMPOSITE FERMAT 4-FOLDS (`d = 25, 27, 33, 45`)
 (`fermat_oddComposite_exotic_witnesses`)**:
-1. `d = 25`: `(1, 6, 11, 16, 20, 21)` — en küçük tek-dereceli egzotik 4-katlı tanığı; tam
-   `p = 5` Shioda–Aoki kümelenmesi (`{1, 6, 11, 16, 21}`) taşır.
-2. `d = 27`: `(1, 10, 12, 18, 19, 21)` — `p = 3` kümelenmeli (`{1, 10, 19}`) egzotik tanık.
-3. `d = 33`: `(1, 4, 16, 22, 25, 31)` — tek derecede HİÇBİR asal kümelenme taşımayan ilk
-   egzotik tanık (ancak ayrık kuadrik `1 + 25 = 4 + 22` taşır!).
-4. `d = 45`: `(1, 10, 19, 28, 37, 40)` — `p = 5` kümelenmesi ve `k = 3 → d' = 15` `3+3`-join
-   Hodge seviye-kaldırması taşır! -/
+1. `d = 25`: `(1, 6, 11, 16, 20, 21)` — smallest odd-degree exotic 4-fold witness; carries a full
+   `p = 5` Shioda–Aoki coset (`{1, 6, 11, 16, 21}`).
+2. `d = 27`: `(1, 10, 12, 18, 19, 21)` — exotic witness with a `p = 3` coset (`{1, 10, 19}`).
+3. `d = 33`: `(1, 4, 16, 22, 25, 31)` — first exotic witness in odd degree carrying NO prime
+   coset (yet carries the disjoint quadric `1 + 25 = 4 + 22`!).
+4. `d = 45`: `(1, 10, 19, 28, 37, 40)` — carries a `p = 5` coset and a `k = 3 → d' = 15` `3+3`-join
+   Hodge level-lift! -/
 theorem fermat_oddComposite_exotic_witnesses :
     (IsIndecomposableExoticFourfoldTuple 25 fermatD25ExoticTuple ∧
       HasPrimeCosetMod 25 5 fermatD25ExoticTuple) ∧
@@ -445,22 +445,22 @@ theorem fermat_oddComposite_exotic_witnesses :
 
 end ResolvedWitnessesAndOddComposites
 
--- === BÖLÜM 3: En Keskin Açık 4-Katlı Sınırı — Süper-Sert Boşluk Tanıkları (d = 30, 42) ===
+-- === SECTION 3: The Sharpest Open 4-Fold Boundary — Super-Hard Gap Witnesses (d = 30, 42) ===
 
 section SuperHardFermatFourfoldGap
 
-/-- Aoki'nin sporadik `d = 30` süper-sert 4-katlı boşluk tanığı: `(1, 7, 15, 20, 20, 27)`. -/
+/-- Aoki's sporadic `d = 30` super-hard 4-fold gap witness: `(1, 7, 15, 20, 20, 27)`. -/
 def fermatD30AokiSuperHardTuple : Fin 6 → ℕ := ![1, 7, 15, 20, 20, 27]
 
-/-- **AOKİ `d = 30` İLK SÜPER-SERT BOŞLUK TANIĞI (`fermat_d30_aoki_superHard_gap_witness`)**:
-`α = (1, 7, 15, 20, 20, 27)` üzerinde `X₃₀⁴ ⊂ ℙ⁵` (`635` yörüngelik `d ≤ 48` taramasındaki
-**en küçük dereceli** süper-sert boşluk tanığı):
-1. `IsSuperHardFermatFourfoldGap 30 α` (indüktif-dışı, sıfır kuadrik, sıfır koni, hiçbir asalda
-   `p`-kümelenme yok, hiçbir parçalanabilir/`3+3`-join Hodge seviye-kaldırması yok),
-2. Hatta HİÇBİR `k ∣ 30` için geçerli Hodge seviye-kaldırması yoktur
+/-- **AOKI `d = 30` FIRST SUPER-HARD GAP WITNESS (`fermat_d30_aoki_superHard_gap_witness`)**:
+`X₃₀⁴ ⊂ ℙ⁵` at `α = (1, 7, 15, 20, 20, 27)` (the **lowest-degree** super-hard gap witness
+in the `635`-orbit `d ≤ 48` scan):
+1. `IsSuperHardFermatFourfoldGap 30 α` (non-inductive, zero quadrics, zero cones, no `p`-coset
+   at any prime, no decomposable/`3+3`-join Hodge level-lift),
+2. Moreover, there is NO valid Hodge level-lift for ANY `k ∣ 30`
    (`∀ k, ¬ HasHodgeLevelLiftMod`),
-3. Yarı-`3+3` involüsyonu da yoktur (`¬ HasHalfThreePlusThreeMod 30 α`),
-4. Buna rağmen tüm iyi asallarda (`p ⊥ 30`) Stickelberger Newton eğimi tam olarak `2` çıkar! -/
+3. There is also no half-`3+3` involution (`¬ HasHalfThreePlusThreeMod 30 α`),
+4. Nevertheless, at all good primes (`p ⊥ 30`), the Stickelberger Newton slope equals exactly `2`! -/
 theorem fermat_d30_aoki_superHard_gap_witness :
     IsSuperHardFermatFourfoldGap 30 fermatD30AokiSuperHardTuple ∧
     (∀ k : ℕ, ¬ HasHodgeLevelLiftMod 30 k fermatD30AokiSuperHardTuple) ∧
@@ -527,16 +527,16 @@ theorem fermat_d30_aoki_superHard_gap_witness :
   exact (shiodaHodge_stickelberger_orbit_slope_eq_mid (m := 2) (D := 30) (by omega) hf
     ((isShiodaHodgeGeneral_two_iff 30 _).mpr hSh) hp).1
 
-/-- `d = 42` birinci (çıplak, yarı-`3+3`'süz) süper-sert tanık: `(1, 1, 15, 32, 38, 39)`. -/
+/-- `d = 42` first (bare, half-`3+3`-free) super-hard witness: `(1, 1, 15, 32, 38, 39)`. -/
 def fermatD42SuperHardBareTuple : Fin 6 → ℕ := ![1, 1, 15, 32, 38, 39]
 
-/-- `d = 42` ikinci (yarı-`3+3` involüsyonlu) süper-sert tanık: `(2, 3, 16, 33, 36, 36)`. -/
+/-- `d = 42` second (with half-`3+3` involution) super-hard witness: `(2, 3, 16, 33, 36, 36)`. -/
 def fermatD42SuperHardHalfJoinTuple : Fin 6 → ℕ := ![2, 3, 16, 33, 36, 36]
 
-/-- **D = 42 İKİNCİ ÇIPLAK SÜPER-SERT BOŞLUK TANIĞI (`fermat_d42_first_superHard_gap_witness`)**:
-`α = (1, 1, 15, 32, 38, 39)` üzerinde `X₄₂⁴`:
-1. `IsSuperHardFermatFourfoldGap 42 α` ve hiçbir `k ∣ 42` için geçerli Hodge seviye-kaldırması yok,
-2. Yarı-`3+3` involüsyonu da yok (`¬ HasHalfThreePlusThreeMod 42 α`)! -/
+/-- **D = 42 SECOND BARE SUPER-HARD GAP WITNESS (`fermat_d42_first_superHard_gap_witness`)**:
+`X₄₂⁴` at `α = (1, 1, 15, 32, 38, 39)`:
+1. `IsSuperHardFermatFourfoldGap 42 α` and no valid Hodge level-lift for any `k ∣ 42`,
+2. Also no half-`3+3` involution (`¬ HasHalfThreePlusThreeMod 42 α`)! -/
 theorem fermat_d42_first_superHard_gap_witness :
     IsSuperHardFermatFourfoldGap 42 fermatD42SuperHardBareTuple ∧
     (∀ k : ℕ, ¬ HasHodgeLevelLiftMod 42 k fermatD42SuperHardBareTuple) ∧
@@ -601,11 +601,11 @@ theorem fermat_d42_first_superHard_gap_witness :
   exact ⟨⟨⟨hSh, rfl, hNoPair, hNo33⟩, hNoQuad, hNoCos, fun ⟨k, hL, _⟩ ↦ hNoLiftAll k hL⟩,
     hNoLiftAll, hNoHalf⟩
 
-/-- **D = 42 YARI-`3+3` İNVOLÜSYONLU SÜPER-SERT TANIK
+/-- **D = 42 SUPER-HARD WITNESS WITH HALF-`3+3` INVOLUTION
 (`fermat_d42_second_superHard_with_halfJoin_witness`)**:
-`α = (2, 3, 16, 33, 36, 36)` üzerinde `X₄₂⁴`:
-1. `IsSuperHardFermatFourfoldGap 42 α` ve hiçbir `k ∣ 42` için geçerli Hodge seviye-kaldırması yok,
-2. Buna karşın tam bir yarı-`3+3` involüsyonu (`2 + 3 + 16 = 21 = 42 / 2`) taşır! -/
+`X₄₂⁴` at `α = (2, 3, 16, 33, 36, 36)`:
+1. `IsSuperHardFermatFourfoldGap 42 α` and no valid Hodge level-lift for any `k ∣ 42`,
+2. On the other hand, it carries an exact half-`3+3` involution (`2 + 3 + 16 = 21 = 42 / 2`)! -/
 theorem fermat_d42_second_superHard_with_halfJoin_witness :
     IsSuperHardFermatFourfoldGap 42 fermatD42SuperHardHalfJoinTuple ∧
     (∀ k : ℕ, ¬ HasHodgeLevelLiftMod 42 k fermatD42SuperHardHalfJoinTuple) ∧

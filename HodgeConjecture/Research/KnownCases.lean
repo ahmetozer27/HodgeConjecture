@@ -35,7 +35,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture.Cycles HodgeConjecture.Coh
 
 universe u
 
--- === BÖLÜM 1: Sıfır-Serbest-Alanlı Yapısal İndirgemeler ===
+-- === SECTION 1: Zero-Free-Field Structural Reductions ===
 
 /-- To establish the full zero-free-field Hodge Conjecture `SatisfiesClayHodgeConjecture d toSpecC`
 on a smooth complex projective `d`-fold `X / Spec ℂ`, it suffices to prove it for codimensions

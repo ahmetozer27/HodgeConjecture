@@ -18,7 +18,7 @@ Clay Millennium infrastructure (`CorrespondenceCalculus`, `PrimitiveIndexAndBert
 `NormalFunctionSingularityBridge`, and `FermatQuarticNonCollapse`), with ZERO free fields and
 ZERO custom axioms:
 
-1. **Zero-Free-Field Cohomological Diagonal Decomposition (`BÖLÜM 1`)**:
+1. **Zero-Free-Field Cohomological Diagonal Decomposition (`SECTION 1`)**:
    - Defines `leftLowerDimCorrSubmodule toSpecX`, `rightLowerDimCorrSubmodule toSpecX`, and
      `HasCohomologicalDiagonalDecomposition toSpecX`
      (`[Δ_X] ∈ LeftSupported_{< d} ⊔ RightSupported_{< d}`) in ANY dimension `d : ℕ`.
@@ -30,7 +30,7 @@ ZERO custom axioms:
      across ALL codimensions `p : ℕ`) for EVERY irreducible smooth complex projective fourfold
      admitting a cohomological decomposition of the diagonal (Bloch–Srinivas / Voisin class:
      rationally connected / universally `CH₀`-trivial / cubic / Fano fourfolds)!
-2. **Canonical Orthogonal Primitive Hodge Projector & Exact Fourfold Equivalence (`BÖLÜM 2`)**:
+2. **Canonical Orthogonal Primitive Hodge Projector & Exact Fourfold Equivalence (`SECTION 2`)**:
    - Constructs a `ℚ`-orthogonal basis of `primitiveMiddleHodgeSubspace e` (`P^{2m}(X) ∩ Hdg^m(X)`)
      via definite Gram–Schmidt (`exists_orthogonal_basis_of_posDef`), and defines the canonical
      projector correspondence
@@ -48,7 +48,7 @@ ZERO custom axioms:
      - **`satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector`** (unconditional
        full Clay Hodge Conjecture on every fourfold whose primitive Hodge projector admits a
        right-supported coniveau-1 realization!).
-3. **Unconditional `H^{d, 0} ≠ ⊥` Wall & Concrete Fermat Quartic Witness (`BÖLÜM 3`)**:
+3. **Unconditional `H^{d, 0} ≠ ⊥` Wall & Concrete Fermat Quartic Witness (`SECTION 3`)**:
    - Proves **`not_cohomologicalDiagonalDecomposition_of_topHolomorphicForm_ne_bot`**:
      for EVERY smooth projective `X^d / Spec ℂ` (`d ≥ 1`), `H^{d, 0}(X) ≠ ⊥` unconditionally
      **refutes** `HasCohomologicalDiagonalDecomposition toSpecX`!
@@ -73,7 +73,7 @@ universe u
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Sıfır-Serbest-Alanlı Kohomolojik Köşegen Ayrışımı ve 4-Katlı Clay Teoremi ===
+-- === SECTION 1: Zero-Free-Field Cohomological Diagonal Decomposition and the 4-Fold Clay Theorem ===
 
 section CohomologicalDiagonalDecomposition
 
@@ -366,7 +366,7 @@ theorem satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposit
 
 end CohomologicalDiagonalDecomposition
 
--- === BÖLÜM 2: Kanonik İlkel Hodge İzdüşümcüsü `Π_{Hdg^m_prim}` ve 4-Katlı Tam Denkliği ===
+-- === SECTION 2: Canonical Primitive Hodge Projector `Π_{Hdg^m_prim}` and Exact 4-Fold Equivalence ===
 
 section CanonicalPrimitiveHodgeProjector
 
@@ -941,7 +941,7 @@ theorem satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector
 
 end CanonicalPrimitiveHodgeProjector
 
--- === BÖLÜM 3: Koşulsuz `H^{d, 0} ≠ ⊥` Duvarı, Fermat Dörtlüsü Tanığı & `Π` Kaçış Teoremi ===
+-- === SECTION 3: Unconditional `H^{d, 0} ≠ ⊥` Wall, Fermat Quartic Witness & `Π` Escape Theorem ===
 
 section TopHolomorphicObstructionWall
 

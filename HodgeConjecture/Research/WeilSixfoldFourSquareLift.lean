@@ -59,7 +59,7 @@ universe u
 
 namespace WeilTypeAbelianSixfold
 
--- === BÖLÜM 1: Yol 1 — Lagrange Dört-Kare Kuaterniyon Kaldırmasıyla A⁴ Üzerinde Tam İzometri ===
+-- === SECTION 1: Path 1 — Exact Isometry on A⁴ via Lagrange Four-Square Quaternion Lift ===
 
 /-- Whenever `W.J_K` satisfies Rosati scaling `E(J_K u, J_K v) = W.d * E(u, v)` on `W.abelian.H1`,
 `hodgeEndToMorphism W.J_K` is a **Hodge similitude** (`IsHodgeSimilitude`) of multiplier
@@ -93,7 +93,7 @@ theorem weilSixfold_JK_embeds_in_fourfold_isometry (W : WeilTypeAbelianSixfold)
   positive_similitude_embeds_in_fourfold_isometry W.abelian.H1 (hodgeEndToMorphism W.J_K)
     W.d W.hd hscale
 
--- === BÖLÜM 2: Yol 2 — Tek Kopya A Üzerinde Norm-1 Simplektik Cayley Hodge İzometrisi ===
+-- === SECTION 2: Path 2 — Norm-1 Symplectic Cayley Hodge Isometry on a Single Copy A ===
 
 /-- The rational **Norm-1 Cayley Symplectic Hodge Endomorphism**
 `U_K(d) := ((1 - d)/(1 + d)) • 1 - (2/(1 + d)) • J_K ∈ End_HS(H¹(A, ℚ))`
@@ -154,7 +154,7 @@ theorem weilSixfold_H1_endSubalgebra_eq_top_of_dim_two (W : WeilTypeAbelianSixfo
 
 end WeilTypeAbelianSixfold
 
--- === BÖLÜM 3: Weil 6-Katlılarda Tek Poincaré–Lelong (3, 3)-Akım Tanığıyla Tam Çözüm ve İniş ===
+-- === SECTION 3: Exact Solution and Descent on Weil 6-Folds via a Single Poincaré–Lelong (3, 3)-Current Witness ===
 
 /-- **Weil Sixfold Single Poincaré–Lelong `(3, 3)`-Current Witness Theorem (Zero-Free-Field)**:
 On a projective Weil-type abelian sixfold `X₆ / Spec ℂ` equipped with a `PoincareLelongPackage`

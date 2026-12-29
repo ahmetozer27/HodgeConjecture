@@ -41,7 +41,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
 
 universe u
 
--- === BÖLÜM 1: Voisin Yayılma (Spread) ve Aile Kısıtlama Paketi ===
+-- === SECTION 1: Voisin Spread and Family Restriction Package ===
 
 /-- A **Voisin spread package** modeling a smooth projective family total space `total` with a
 fiber `fiber`, equipped with a `ℚ`-linear cohomology restriction `restrictCohom` and a compatible
@@ -134,7 +134,7 @@ theorem total_and_fiber_fail_of_spread_griffiths_obstruction {p : ℕ}
   · exact not_satisfiesClayHodgeConjectureAt_of_obstruction
       (S.pullbackObstruction G.toObstructionInvariant) hαTilde hne
 
--- === BÖLÜM 2: Somut 2-Boyutlu İndirgenemez Engel Stres Testi (dim Δ²_Clay ≥ 2) ===
+-- === SECTION 2: Concrete 2-Dimensional Irreducible Obstruction Stress Test (dim Δ²_Clay ≥ 2) ===
 
 /-- Trivial zero pure Hodge structure of arbitrary weight `k`. -/
 def zeroPureHodgeStructure (k : ℤ) : PureHodgeStructure k where

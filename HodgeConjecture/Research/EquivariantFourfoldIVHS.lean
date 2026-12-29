@@ -57,7 +57,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
 
 universe u
 
--- === BÖLÜM 1: Simetri-Eşdeğerli (Equivariant) 4-Katlı IVHS Paketi ve Değişmez Altuzaylar ===
+-- === SECTION 1: Equivariant 4-Fold IVHS Package and Invariant Subspaces ===
 
 /-- **Symmetry-Equivariant Fourfold IVHS Package**: equips a `FourfoldIVHSPackage I` with linear
 symmetry operators `(sym22, symDef, sym13)` modeling the action of an automorphism `g ∈ Aut(X_d)`
@@ -124,7 +124,7 @@ theorem equivariant_ivhs_maps_invariant_to_invariant
   rw [mem_invariantP13_iff]
   rw [← E.equivariant α v, (E.mem_invariantP22_iff α).mp hα, (E.mem_invariantTDef_iff v).mp hv]
 
--- === BÖLÜM 2: Simetri-Korumalı Sonsuz Küçük Hodge Loci Teoremi (T_α⁻ ≤ T_α) ===
+-- === SECTION 2: Symmetry-Protected Infinitesimal Hodge Loci Theorem (T_α⁻ ≤ T_α) ===
 
 /-- **Symmetry-Protected Infinitesimal Hodge Locus Theorem**:
 Suppose `E.sym13 = LinearMap.id` (the symmetry acts trivially on `P^{1,3}`) and `α ∈ E.invariantP22`
@@ -168,7 +168,7 @@ theorem equivariant_hodgeLocus_codim_le_of_antiInvariant
 
 end EquivariantFourfoldIVHS
 
--- === BÖLÜM 3: Beşinci Derece (d = 5) 4-Katlıda Simetri-Korumalı vs. Yalıtılmış Hodge Loci ===
+-- === SECTION 3: Symmetry-Protected vs. Isolated Hodge Loci on Quintic (d = 5) 4-Folds ===
 
 /-- Coordinate reflection `(x, y) ↦ (x, -y)` on `ℂ × ℂ`. -/
 def c2ReflectEnd : Module.End ℂ (ℂ × ℂ) where
@@ -221,7 +221,7 @@ theorem quinticIVHSTestbed_reflection_dichotomy :
     exact one_ne_zero h10
   exact ⟨quinticIVHSTestbed_diag_tangent_eq_bot, hα_inv, hv_anti, hv_mem, hne_bot⟩
 
--- === BÖLÜM 4: Projektif 4-Katlılarda Tek Poincaré–Lelong Akım Tanığıyla Tam Çözüm ===
+-- === SECTION 4: Full Resolution on Projective 4-Folds via a Single Poincaré–Lelong Current Witness ===
 
 /-- **Fourfold Primitive Irreducible Poincaré–Lelong Single-Current Theorem (Zero-Free-Field)**:
 Let `X / Spec ℂ` be a smooth projective fourfold with primitive splitting

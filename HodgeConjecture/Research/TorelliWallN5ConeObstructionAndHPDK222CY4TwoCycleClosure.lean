@@ -8,39 +8,38 @@ module
 public import HodgeConjecture.Research.Rank2SU2CurvatureWallN5CanonicalSecantAndUnifiedK222CY4Closure
 
 /-!
-# Faz 125 (Rapor 35): `n = 5` Evrensel Torelli-Duvarı Kodim-2 Koni Engeli,
-# `W₃(C₅)` Kesin Kohomoloji Sıfırlanması & `X_{2,2,2,2,2}` / `X_{4,6}` / `THIN-1` HPD CY4 Sentezi
+# Phase 125 (Report 35): `n = 5` Universal Torelli-Wall Codim-2 Cone Obstruction,
+# `W₃(C₅)` Exact Cohomology Vanishing & `X_{2,2,2,2,2}` / `X_{4,6}` / `THIN-1` HPD CY4 Synthesis
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 125'in her iki ana hattındaki (Hat 1: `n = 5` Pozitif Çekirdek Torelli
-deformasyon engeli; Hat 2: Açık non-CM CY4 HPD çift-örtüleri, evrensel `ℚ(√(1-x))` 2-izojeni
-2-döngüsü ve `X_{4,6}` / `THIN-1` Hadamard liflemeleri) somut teoremleri biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes the concrete theorems across both main tracks of Phase 125 (Track 1: `n = 5`
+Positive-Kernel Torelli deformation obstruction; Track 2: Explicit non-CM CY4 HPD double covers,
+universal `ℚ(√(1-x))` 2-isogeny 2-cycle, and `X_{4,6}` / `THIN-1` Hadamard fibrations):
 
-## Ana Teoremler
+## Main Theorems
 
-1. `torelli_wall_codim2_cone_pure_tensor_obstruction_universal` (`Teorem 125-THM-1A`):
-   Her cisim `K` üzerinde rank-1 (`r = 1`, `h⁰(F) ≤ 1` veya `h⁰(F^* ⊗ K) ≤ 1`) ve doğrusal
-   bağımsız (`r ≤ rk F`) dış-çarpım tensör birebirliği, soyut süzgeç kesişim sıfırlanması
-   `im(φ_*) ∩ ker(π_{0,2}) = {0}` ve `12B → 15B` Torelli eş-çekirdeği `dim ≥ 3` kanıtı.
-2. `w3_c5_super_lambda3_generic_n_vanishing_and_sym2_tautological_closure` (`Teorem 125-THM-1B`):
-   `W₃(C₅) = C₅^{(3)}` üzerinde `super-Λ³` `S₃`-işaret formülü (`K_{W₃}`, `O(θ)`, `K_{W₃}(-2x)`),
-   genel `M₀ ∈ Pic²(C₅)` için `H*(W₃, N(M₀)) = 0` sıfırlanmasının Koszul-kama birebirliği,
-   evrensel `∀ dL dM : ℤ` insidans rezolüsyon özdeşliği, evrensel `∀ m a : ℚ` `Sym²(E_L)(a x)` &
-   `Λ²(E_L)(a x)` süzgeç Euler özdeşlikleri ve `Sym²(E₁)(4x)` (`r = 12, D = -2`) `Sec₂` kanıtı.
-3. `x22222_hpd_10x10_determinant_factorization_and_y_sign_fibration` (`Teorem 125-THM-2A`):
-   `X_{2,2,2,2,2}(x) ⊂ ℙ⁹` 5-kuadrik kaleminin `10 × 10` blok-köşegen HPD matrisi `2 M_α(λ)` için
-   kesin `Matrix.det` çarpanlaşması (`∀ CommRing R`), `Y_sign^+(x) ~ K_{2,2,2}(t) × E_Leg(x/t)`
-   lifleme özdeşliği ve tüm `α`'larda hareket eden derece-4 rasyonel yüzey ailesi `S_+(α) ⊂ ℙ⁵`.
-4. `k222_universal_two_isogeny_algebraic_two_cycle_and_ih1_dimensions` (`Teorem 125-THM-2B`):
-   `M_tw(x) = K_{2,2,2}(t) ×_{ℙ¹_t} E_Leg(t/x)` üzerinde HER `x ≠ 0, 1` için açık `ℚ(√(1-x))`
-   2-izojeni cebirsel 2-döngüsü `S_{α_+} - S_{α_-}`'nin evrensel polinom kare özdeşliği
-   (`∀ CommRing R`), `x = -1/4` (`D = 5`, `α = 8 ± 4√5`) & `x = -1/1024` (`D = 41`,
-   `α = 2048 ± 320√41`) uzmanlaşmaları ve Deligne–Zucker `dim IH¹ = 1` vs `5` parite duvarı.
-5. `x46_k4_e1656_and_thin1_octic_cy3_double_cover_hadamard_identities` (`Teorem 125-THM-3`):
-   TÜM `k : ℕ` için `X_{4,6} = K₄ * E_{1/6, 5/6}` (`432 · 256 = 110592`) ve
-   `THIN-1 = CY3_oct * (1 - x/t)^{-1/2}` (`65536 · 4 = 262144`) kesin Hadamard faktöriyel
-   özyineleme özdeşlikleri, `E_{1/6, 5/6}` `χ₃` düğüm eğimi ve `Z₈(a)` `a⁸ = 7⁴ ⇒ a² = 7` (`χ₇`)
-   büküm çarpanlaşması.
+1. `torelli_wall_codim2_cone_pure_tensor_obstruction_universal` (`Theorem 125-THM-1A`):
+   Rank-1 (`r = 1`, `h⁰(F) ≤ 1` or `h⁰(F^* ⊗ K) ≤ 1`) and linearly independent (`r ≤ rk F`)
+   outer-product tensor injectivity over any field `K`, abstract filtration intersection vanishing
+   `im(φ_*) ∩ ker(π_{0,2}) = {0}`, and `12D → 15D` Torelli cokernel `dim ≥ 3` proof.
+2. `w3_c5_super_lambda3_generic_n_vanishing_and_sym2_tautological_closure` (`Theorem 125-THM-1B`):
+   `super-Λ³` `S₃`-sign formula (`K_{W₃}`, `O(θ)`, `K_{W₃}(-2x)`) on `W₃(C₅) = C₅^{(3)}`,
+   Koszul-wedge injectivity of `H*(W₃, N(M₀)) = 0` vanishing for general `M₀ ∈ Pic²(C₅)`,
+   universal `∀ dL dM : ℤ` incidence resolution identity, universal `∀ m a : ℚ` `Sym²(E_L)(a x)` &
+   `Λ²(E_L)(a x)` filtration Euler identities, and `Sym²(E₁)(4x)` (`r = 12, D = -2`) `Sec₂` proof.
+3. `x22222_hpd_10x10_determinant_factorization_and_y_sign_fibration` (`Theorem 125-THM-2A`):
+   Exact `Matrix.det` factorization (`∀ CommRing R`) for the `10 × 10` block-diagonal HPD matrix
+   `2 M_α(λ)` of the `X_{2,2,2,2,2}(x) ⊂ ℙ⁹` 5-quadric pencil, `Y_sign^+(x) ~ K_{2,2,2}(t) × E_Leg(x/t)`
+   fibration identity, and degree-4 rational surface family `S_+(α) ⊂ ℙ⁵` moving for all `α`.
+4. `k222_universal_two_isogeny_algebraic_two_cycle_and_ih1_dimensions` (`Theorem 125-THM-2B`):
+   Universal polynomial square identity (`∀ CommRing R`) of the explicit `ℚ(√(1-x))` 2-isogeny
+   algebraic 2-cycle `S_{α_+} - S_{α_-}` on `M_tw(x) = K_{2,2,2}(t) ×_{ℙ¹_t} E_Leg(t/x)` for EVERY `x ≠ 0, 1`,
+   `x = -1/4` (`D = 5`, `α = 8 ± 4√5`) & `x = -1/1024` (`D = 41`, `α = 2048 ± 320√41`) specializations,
+   and Deligne–Zucker `dim IH¹ = 1` vs `5` parity wall.
+5. `x46_k4_e1656_and_thin1_octic_cy3_double_cover_hadamard_identities` (`Theorem 125-THM-3`):
+   Exact Hadamard factorial recurrence identities for ALL `k : ℕ` for `X_{4,6} = K₄ * E_{1/6, 5/6}`
+   (`432 · 256 = 110592`) and `THIN-1 = CY3_oct * (1 - x/t)^{-1/2}` (`65536 · 4 = 262144`),
+   `E_{1/6, 5/6}` `χ₃` nodal slope, and `Z₈(a)` `a⁸ = 7⁴ ⇒ a² = 7` (`χ₇`) twist factorization.
 6. `phase125_torelli_cone_obstruction_hpd_k222_and_octic_thin1_master_synthesis` (`TEST 69`).
 -/
 
@@ -50,29 +49,29 @@ namespace HodgeConjecture.Research
 
 open scoped BigOperators Matrix
 
--- === 1. Teorem 125-THM-1A: Evrensel Torelli-Duvarı Kodim-2 Koni & Saf Tensör Engeli ===
+-- === 1. Theorem 125-THM-1A: Universal Torelli-Wall Codim-2 Cone & Pure Tensor Obstruction ===
 
-/-- `r` çift `(φ_j, ψ_j) ∈ K^d × K^d` için toplam dış-çarpım matrisi
-`∑_{j : Fin r} φ_j ⊗ ψ_j ∈ Matrix (Fin d) (Fin d) K`. -/
+/-- Total outer-product matrix `∑_{j : Fin r} φ_j ⊗ ψ_j ∈ Matrix (Fin d) (Fin d) K`
+for `r` pairs `(φ_j, ψ_j) ∈ K^d × K^d`. -/
 def sumOuterProduct {K : Type*} [CommRing K] {r d : ℕ}
     (φ ψ : Fin r → Fin d → K) : Matrix (Fin d) (Fin d) K :=
   Matrix.of fun i l => ∑ j : Fin r, φ j i * ψ j l
 
-/-- Teorem `125-THM-1A` (Evrensel Torelli-Duvarı Kodim-2 Koni Saf-Tensör Engeli):
-1. **Tek-Satır / Rank-1 (`h⁰(F) = 1` veya `r = 1`) Tensör Çöküşü (`∀ Field K`):**
-   `φ_j = c_j • v₀` (`v₀ ≠ 0`) iken `∑_j φ_j ⊗ ψ_j = 0 ⇒ ∑_j c_j • ψ_j = 0`.
-2. **Simetrik Rank-1 (`h⁰(F^* ⊗ K) = 1`) Tensör Çöküşü (`∀ Field K`):**
-   `ψ_j = c_j • α₀` (`α₀ ≠ 0`) iken `∑_j φ_j ⊗ ψ_j = 0 ⇒ ∑_j c_j • φ_j = 0`.
-3. **Doğrusal Bağımsız (`r ≤ rk F`) Birebirlik (`∀ Field K`):**
-   `φ₀, ..., φ_{r-1}` vektörleri `K^d` içinde doğrusal bağımsızsa
+/-- Theorem `125-THM-1A` (Universal Torelli-Wall Codim-2 Cone Pure-Tensor Obstruction):
+1. **Single-Row / Rank-1 (`h⁰(F) = 1` or `r = 1`) Tensor Collapse (`∀ Field K`):**
+   When `φ_j = c_j • v₀` (`v₀ ≠ 0`), `∑_j φ_j ⊗ ψ_j = 0 ⇒ ∑_j c_j • ψ_j = 0`.
+2. **Symmetric Rank-1 (`h⁰(F^* ⊗ K) = 1`) Tensor Collapse (`∀ Field K`):**
+   When `ψ_j = c_j • α₀` (`α₀ ≠ 0`), `∑_j φ_j ⊗ ψ_j = 0 ⇒ ∑_j c_j • φ_j = 0`.
+3. **Linearly Independent (`r ≤ rk F`) Injectivity (`∀ Field K`):**
+   If `φ₀, ..., φ_{r-1}` are linearly independent in `K^d`, then
    `∑_j φ_j ⊗ ψ_j = 0 ⇒ ∀ j, ψ_j = 0`.
-4. **Soyut Süzgeç Kesişim Sıfırlanması (`im(φ_*) ∩ F¹ = {0}`):**
-   Her `K`-doğrusal gönderim çifti `φ_* : A →ₗ E`, `π₀₂ : E →ₗ Q` için
-   `Function.Injective (π₀₂ ∘ₗ φ_*)` ise, her `α ∈ ker π₀₂` (ör. `ob_{i_* F}(ξ)`) için
+4. **Abstract Filtration Intersection Vanishing (`im(φ_*) ∩ F¹ = {0}`):**
+   For every pair of `K`-linear maps `φ_* : A →ₗ E`, `π₀₂ : E →ₗ Q` with
+   `Function.Injective (π₀₂ ∘ₗ φ_*)`, for every `α ∈ ker π₀₂` (e.g. `ob_{i_* F}(ξ)`),
    `α ∈ range φ_* ⇒ α = 0`!
-5. **12B `M₅` → 15B `A₅` Torelli Eş-Çekirdek Alt Sınırı (`dim ≥ 3`):**
-   `12`-boyutlu uzaydan `15`-boyutlu uzaya her doğrusal gönderim `dτ`'nun bölüm uzayı
-   `finrank K (V₁₅ ⧸ range dτ) ≥ 3` boyutludur. -/
+5. **12D `M₅` → 15D `A₅` Torelli Cokernel Lower Bound (`dim ≥ 3`):**
+   For every linear map `dτ` from a `12`-dimensional space to a `15`-dimensional space,
+   the quotient space has dimension `finrank K (V₁₅ ⧸ range dτ) ≥ 3`. -/
 theorem torelli_wall_codim2_cone_pure_tensor_obstruction_universal :
     (∀ {K : Type*} [Field K] {r d : ℕ} (c : Fin r → K) (v₀ : Fin d → K)
         (ψ : Fin r → Fin d → K),
@@ -160,31 +159,31 @@ theorem torelli_wall_codim2_cone_pure_tensor_obstruction_universal :
     have hrk := LinearMap.finrank_range_add_finrank_ker dτ
     omega
 
--- === 2. Teorem 125-THM-1B: W₃(C₅) super-Λ³, Genel N(M₀) Sıfırlanması & Sym²(E_L) ===
+-- === 2. Theorem 125-THM-1B: W₃(C₅) super-Λ³, General N(M₀) Vanishing & Sym²(E_L) ===
 
-/-- `W₃(C₅) = C₅^{(3)}` üzerinde `L_M(-δ)` için kesin `S₃`-işaret (`super-Λ³`) kohomoloji
-boyut vektörü `[C(h₀,3), C(h₀,2)·h₁, h₀·C(h₁+1,2), C(h₁+2,3)]`. -/
+/-- Exact `S₃`-sign (`super-Λ³`) cohomology dimension vector
+`[C(h₀,3), C(h₀,2)·h₁, h₀·C(h₁+1,2), C(h₁+2,3)]` for `L_M(-δ)` on `W₃(C₅) = C₅^{(3)}`. -/
 def hAlt3 (h₀ h₁ : ℕ) : Fin 4 → ℕ
   | ⟨0, _⟩ => Nat.choose h₀ 3
   | ⟨1, _⟩ => Nat.choose h₀ 2 * h₁
   | ⟨2, _⟩ => h₀ * Nat.choose (h₁ + 1) 2
   | ⟨3, _⟩ => Nat.choose (h₁ + 2) 3
 
-/-- Cins `g = 5` eğrisinde derece-`d` doğru demeti Euler özelliği `χ(C₅, L) = d - 4`. -/
+/-- Euler characteristic `χ(C₅, L) = d - 4` of a degree-`d` line bundle on a genus `g = 5` curve. -/
 def chiC5 (d : ℚ) : ℚ := d - 4
 
-/-- `C₅^{(2)}` üzerinde `Sym²` ve `Λ²` Euler özellikleri. -/
+/-- `Sym²` and `Λ²` Euler characteristics on `C₅^{(2)}`. -/
 def chiSym2C5 (d : ℚ) : ℚ := chiC5 d * (chiC5 d + 1) / 2
 def chiAlt2C5 (d : ℚ) : ℚ := chiC5 d * (chiC5 d - 1) / 2
 
-/-- GRR integrali: `W₃(C₅)` üzerinde `E_{dL}((dM - 7)x + θ)` Euler özelliği. -/
+/-- GRR integral: Euler characteristic of `E_{dL}((dM - 7)x + θ)` on `W₃(C₅)`. -/
 def chiELTwistThetaGRR (dL dM : ℚ) : ℚ :=
   let a := dM - 7
   -- ch(E_L) = (dL - 4) + (7 - dL + θ) e^{-x}
   -- ch(L_M(-δ)) = exp(a x + θ)
   -- td(W₃) = 1 - (1/2)(x+θ) + (1/6 x² + 1/3 xθ + 1/8 θ²)
   --          - (1/24 x³ + 1/8 x²θ + 5/48 xθ² + 1/48 θ³)
-  -- ch(E_L) · exp(a x + θ) · td(W₃) derece-3 integralini (1, 5, 20, 60) ile doğrudan hesapla:
+  -- Compute the degree-3 integral of ch(E_L) · exp(a x + θ) · td(W₃) directly via (1, 5, 20, 60):
   let f0 : ℚ := 3
   let f10 : ℚ := dL - 7 + 3 * a
   let f11 : ℚ := 4
@@ -201,10 +200,10 @@ def chiELTwistThetaGRR (dL dM : ℚ) : ℚ :=
   let c03 := f33 - (1 / 2) * f22 + (1 / 8) * f11 - (1 / 48) * f0
   intW3Deg3 c30 c21 c12 c03
 
-/-- GRR integrali: `W₃(C₅)` üzerinde `Sym²(E_m)(a x)` ve `Λ²(E_m)(a x)` Euler özellikleri. -/
+/-- GRR integral: Euler characteristics of `Sym²(E_m)(a x)` and `Λ²(E_m)(a x)` on `W₃(C₅)`. -/
 def chiSym2ELAxGRR (m a : ℚ) : ℚ :=
   -- ch(E_m) = 3 + (m-7)x + θ + (7-m)/2 x² - xθ + (m-7)/6 x³ + 1/2 x²θ
-  -- ch(E_m)^2 ve Adams ψ²(ch(E_m)) katsayıları (derece ≤ 3):
+  -- Coefficients of ch(E_m)^2 and Adams ψ²(ch(E_m)) (degree ≤ 3):
   let e10 := m - 7
   let sq0 : ℚ := 9
   let sq10 := 6 * e10
@@ -232,7 +231,7 @@ def chiSym2ELAxGRR (m a : ℚ) : ℚ :=
   let s30 := (sq30 + p230) / 2
   let s31 := (sq31 + p231) / 2
   let s32 := sq32 / 2
-  -- exp(a x) ile çarp:
+  -- Multiply by exp(a x):
   let f0 := s0
   let f10 := s10 + a * s0
   let f11 := s11
@@ -290,21 +289,21 @@ def chiAlt2ELAxGRR (m a : ℚ) : ℚ :=
   let c03 := -(1 / 2) * f22 + (1 / 8) * f11 - (1 / 48) * f0
   intW3Deg3 c30 c21 c12 c03
 
-/-- Teorem `125-THM-1B` (`W₃(C₅)` Kesin `S₃`-İşaret Formülü, Genel `N_{W₃}(M₀)` Sıfırlanması,
-İnsidans Rezolüsyonu ve `Sym²(E₁)(4x)` `D = -2` `Sec₂(𝕊₅⁺)` Kapaması):
-1. **`super-Λ³` Kalibrasyonları:** `K_{W₃}` (`hAlt3 5 1 = [10, 10, 5, 1]`),
+/-- Theorem `125-THM-1B` (`W₃(C₅)` Exact `S₃`-Sign Formula, General `N_{W₃}(M₀)` Vanishing,
+Incidence Resolution, and `Sym²(E₁)(4x)` `D = -2` `Sec₂(𝕊₅⁺)` Closure):
+1. **`super-Λ³` Calibrations:** `K_{W₃}` (`hAlt3 5 1 = [10, 10, 5, 1]`),
    `O(θ)` (`hAlt3 3 0 = [1, 0, 0, 0]`), `K_{W₃}(-2x)` (`hAlt3 3 1 = [1, 3, 3, 1]`),
-   genel deg-6 (`hAlt3 2 0 = [0, 0, 0, 0]`).
-2. **Genel `N_{W₃}(M₀)` Sıfırlanması Koszul-Kama Birebirliği (`∀ IsDomain R`):**
-   `s₀ ≠ 0 ∨ s₁ ≠ 0` iken `f ↦ (f·s₁, -f·s₀)` birebirdir (`10 → 10` izomorfizma, dolayısıyla
-   genel `M₀ ∈ Pic²(C₅)` için `H*(W₃, N_{W₃}(M₀)) = 0`!).
-3. **Evrensel İnsidans Rezolüsyon Özdeşliği (`∀ dL dM : ℚ`):**
+   general deg-6 (`hAlt3 2 0 = [0, 0, 0, 0]`).
+2. **General `N_{W₃}(M₀)` Vanishing Koszul-Wedge Injectivity (`∀ IsDomain R`):**
+   When `s₀ ≠ 0 ∨ s₁ ≠ 0`, `f ↦ (f·s₁, -f·s₀)` is injective (`10 → 10` isomorphism, hence
+   `H*(W₃, N_{W₃}(M₀)) = 0` for general `M₀ ∈ Pic²(C₅)`!).
+3. **Universal Incidence Resolution Identity (`∀ dL dM : ℚ`):**
    `chiELTwistThetaGRR dL dM = chiC5 (dL + dM) * chiAlt2C5 dM -
      (chiC5 (dL + 2 * dM) * chiC5 dM - chiC5 (dL + 3 * dM))`.
-4. **Evrensel `Sym²(E_m)(a x)` & `Λ²(E_m)(a x)` Süzgeç Özdeşlikleri (`∀ m a : ℚ`):**
-   Her `m, a : ℚ` için hem `Λ²` hem `Sym²` kesin Euler özdeşlikleri tutar; ve yeni saf-sanal
-   `Sym²(E₁)(4x)` (`r = 12, rk = 6, v = (12, 0, -6, 0, 3, 0)`) `H₀ = H₁ = 0`, `S = 0, P = 1/2,
-   D = -2 < 0` verir (ancak `h⁰ ≤ 2 < 6 < 12` olduğundan `125-THM-1A` tarafından dışlanır!). -/
+4. **Universal `Sym²(E_m)(a x)` & `Λ²(E_m)(a x)` Filtration Identities (`∀ m a : ℚ`):**
+   Exact `Λ²` and `Sym²` Euler identities hold for all `m, a : ℚ`; and the new pure-imaginary
+   `Sym²(E₁)(4x)` (`r = 12, rk = 6, v = (12, 0, -6, 0, 3, 0)`) gives `H₀ = H₁ = 0`, `S = 0, P = 1/2,
+   D = -2 < 0` (yet is ruled out by `125-THM-1A` since `h⁰ ≤ 2 < 6 < 12`!). -/
 theorem w3_c5_super_lambda3_generic_n_vanishing_and_sym2_tautological_closure :
     (hAlt3 5 1 = ![10, 10, 5, 1] ∧
      hAlt3 3 0 = ![1, 0, 0, 0] ∧
@@ -344,10 +343,10 @@ theorem w3_c5_super_lambda3_generic_n_vanishing_and_sym2_tautological_closure :
     · refine ⟨by norm_num [det3Ring], by norm_num [det3Ring], ?_, by norm_num⟩
       intro k; fin_cases k <;> norm_num
 
--- === 3. Teorem 125-THM-2A: X_{2,2,2,2,2} 10×10 HPD Determinantı, Y_sign^+ & S_+(α) ===
+-- === 3. Theorem 125-THM-2A: X_{2,2,2,2,2} 10×10 HPD Determinant, Y_sign^+ & S_+(α) ===
 
-/-- `X_{2,2,2,2,2}(x) ⊂ ℙ⁹` (`x = -1/α²`) 5-kuadrik kaleminin 2-ölçekli `10 × 10` blok-köşegen
-HPD matrisi `2 M_α(λ)` (`Fin 8 ⊕ Fin 2` tabanında: 8 köşegen blok + `(u₊, u₋)` `2 × 2` bloku). -/
+/-- 2-scaled `10 × 10` block-diagonal HPD matrix `2 M_α(λ)` of the 5-quadric pencil `X_{2,2,2,2,2}(x) ⊂ ℙ⁹`
+(`x = -1/α²`) (in the basis `Fin 8 ⊕ Fin 2`: 8 diagonal blocks + `(u₊, u₋)` `2 × 2` block). -/
 def x22222HpdMatrix {R : Type*} [CommRing R] (α l₁ l₂ l₃ l₄ l₅ : R) :
     Matrix (Fin 8 ⊕ Fin 2) (Fin 8 ⊕ Fin 2) R :=
   Matrix.fromBlocks
@@ -358,19 +357,19 @@ def x22222HpdMatrix {R : Type*} [CommRing R] (α l₁ l₂ l₃ l₄ l₅ : R) :
     0 0
     (Matrix.of ![![-(2 * l₄), l₅], ![l₅, 2 * l₄]])
 
-/-- Teorem `125-THM-2A` (`X_{2,2,2,2,2}(x) ⊂ ℙ⁹` Kesin `10 × 10` HPD Determinant Çarpanlaşması,
-`Y_sign^+(x) ~ K_{2,2,2}(t) × E_Leg(x/t)` Lifleme Özdeşliği & Hareketli Derece-4 Yüzey Ailesi):
-1. **Kesin `10 × 10` `Matrix.det` Çarpanlaşması (`∀ CommRing R`):**
+/-- Theorem `125-THM-2A` (`X_{2,2,2,2,2}(x) ⊂ ℙ⁹` Exact `10 × 10` HPD Determinant Factorization,
+`Y_sign^+(x) ~ K_{2,2,2}(t) × E_Leg(x/t)` Fibration Identity & Moving Degree-4 Surface Family):
+1. **Exact `10 × 10` `Matrix.det` Factorization (`∀ CommRing R`):**
    `det (x22222HpdMatrix α λ₁ λ₂ λ₃ λ₄ λ₅) =
      -64 (λ₂² - λ₁²)(λ₃² - λ₂²)(λ₄² - λ₃²)(4 λ₁² - α² λ₅²)(4 λ₄² + λ₅²)`.
-2. **Kesin `Y_sign^+(x) = K_{2,2,2}(t) ×_{ℙ¹_t} E_Leg(x/t)` Özdeşliği (`∀ CommRing R`):**
-   `t = x₁ x₂ x₃` ile
+2. **Exact `Y_sign^+(x) = K_{2,2,2}(t) ×_{ℙ¹_t} E_Leg(x/t)` Identity (`∀ CommRing R`):**
+   With `t = x₁ x₂ x₃`,
    `(x₁ x₂)² · x₁ x₂ x₃ x₄ (x₁ - 1)(x₂ - 1)(x₃ - 1)(x₄ - 1)(x₁ x₂ x₃ x₄ - x) =
      t · [x₁ x₂ (x₁ - 1)(x₂ - 1)(t - x₁ x₂)] · [x₄ (x₄ - 1)(t x₄ - x)]`.
-3. **Tüm `α`'larda Hareket Eden Derece-4 Rasyonel Yüzey Ailesi `S_+(α) ⊂ X_{2,2,2,2,2}(x)`:**
-   Her `CommRing R` içinde `a² α² = -2`, `i² = -1`, `2 α² w₋² = (α² + 1) s²`,
-   `2 α² w₊² - α² t² = (α² - 1) s²`, `2 α² (z₊² - r²) = α² t² - 2 s²` sağlayan her nokta
-   (kesirsiz ölçekli) 5 kuadriğin tamamını (`q₁ = q₂ = q₃ = q₄ = q₅ = 0`) özdeşçe sağlar! -/
+3. **Moving Degree-4 Rational Surface Family `S_+(α) ⊂ X_{2,2,2,2,2}(x)` Across All `α`:**
+   Every point in any `CommRing R` satisfying `a² α² = -2`, `i² = -1`, `2 α² w₋² = (α² + 1) s²`,
+   `2 α² w₊² - α² t² = (α² - 1) s²`, `2 α² (z₊² - r²) = α² t² - 2 s²`
+   (cleared of denominators) identically satisfies all 5 quadrics (`q₁ = q₂ = q₃ = q₄ = q₅ = 0`)! -/
 theorem x22222_hpd_10x10_determinant_factorization_and_y_sign_fibration :
     (∀ {R : Type*} [CommRing R] (α l₁ l₂ l₃ l₄ l₅ : R),
       (x22222HpdMatrix α l₁ l₂ l₃ l₄ l₅).det =
@@ -438,24 +437,24 @@ theorem x22222_hpd_10x10_determinant_factorization_and_y_sign_fibration :
         _ = 0 := by ring
     · ring
 
--- === 4. Teorem 125-THM-2B: M_tw(x) Evrensel ℚ(√(1-x)) 2-İzojeni 2-Döngüsü & IH¹ Paritesi ===
+-- === 4. Theorem 125-THM-2B: M_tw(x) Universal ℚ(√(1-x)) 2-Isogeny 2-Cycle & IH¹ Parity ===
 
-/-- Teorem `125-THM-2B` (`M_tw(x) = K_{2,2,2}(t) ×_{ℙ¹_t} E_Leg(t/x)` Üzerinde Evrensel
-`ℚ(√(1 - x))` 2-İzojeni Cebirsel 2-Döngü Kare Özdeşliği ve Deligne–Zucker `IH¹` Dikotomisi):
-1. **`C_α(t)` Kesin Kübik İndirgemesi (`∀ CommRing R`, kesirsiz):**
-   `x₂ = (1 + α) x₁ / u` (`u = 1 + α x₁`, `κ (1 + α) = α²`) boyunca:
+/-- Theorem `125-THM-2B` (Universal `ℚ(√(1 - x))` 2-Isogeny Algebraic 2-Cycle Square Identity
+on `M_tw(x) = K_{2,2,2}(t) ×_{ℙ¹_t} E_Leg(t/x)` and Deligne–Zucker `IH¹` Dichotomy):
+1. **Exact Cubic Reduction of `C_α(t)` (`∀ CommRing R`, fraction-free):**
+   Along `x₂ = (1 + α) x₁ / u` (`u = 1 + α x₁`, `κ (1 + α) = α²`):
    `(1 + α) α² K_num = -((1 + α) x₁ (x₁ - 1))² Q` (`Q = (1+α) u² - (2(1+α)+α² t) u + (1+α)`)
-   ve `E_Leg(t/x)` boyunca `X = -(u - 1)² / (4 u)` ile (kesirsiz):
+   and along `E_Leg(t/x)` with `X = -(u - 1)² / (4 u)` (fraction-free):
    `64 u⁴ (1 + α) · [X (X - 1) (X + α² t / (4(1 + α)))] =
      -(u² - 1)² · u · ((1 + α) u² - (2(1 + α) + α² t) u + (1 + α))`.
-2. **Evrensel Polinom Kare Özdeşliği (`∀ CommRing R`, `S_{α_+} - S_{α_-}` 2-döngüsü!):**
-   `α² x = -4 (1 + α)` iken (1) ve (2)'nin çarpımında `(-1)(-1) = +1` olup,
-   `K_{2,2,2}(t)|_{C_α} · E_Leg(t/x)|_X` kesin olarak bir tam karedir!
-3. **`D = 5` (`x = -1/4`) & `D = 41` (`x = -1/1024`) Uzmanlaşmaları ve `IH¹ = 1` vs `5`:**
-   - Diskriminant özdeşliği: `∀ R, (α² + κ α + κ = 0) ⇒ (2 α + κ)² = κ (κ - 4)`;
+2. **Universal Polynomial Square Identity (`∀ CommRing R`, `S_{α_+} - S_{α_-}` 2-cycle!):**
+   When `α² x = -4 (1 + α)`, in the product of (1) and (2) we have `(-1)(-1) = +1`, and
+   `K_{2,2,2}(t)|_{C_α} · E_Leg(t/x)|_X` is strictly a perfect square!
+3. **Specializations `D = 5` (`x = -1/4`) & `D = 41` (`x = -1/1024`) and `IH¹ = 1` vs `5`:**
+   - Discriminant identity: `∀ R, (α² + κ α + κ = 0) ⇒ (2 α + κ)² = κ (κ - 4)`;
    - `x = -1/4` (`κ = 16`): `16² + 4·16 = 320 = 8² · 5` (`α = 8 ± 4√5 ∈ ℚ(√5)`);
    - `x = -1/1024` (`κ = 4096`): `4096² + 4·4096 = 640² · 41` (`α = 2048 ± 320√41 ∈ ℚ(√41)`);
-   - Deligne–Zucker `IH¹` boyutları: `M_tw(x)` `12 - (2 + 2 + 4 + 3) = 1` vs `Y_sign^+(x)`
+   - Deligne–Zucker `IH¹` dimensions: `M_tw(x)` `12 - (2 + 2 + 4 + 3) = 1` vs `Y_sign^+(x)`
      `12 - (0 + 0 + 4 + 3) = 5`. -/
 theorem k222_universal_two_isogeny_algebraic_two_cycle_and_ih1_dimensions :
     (∀ {R : Type*} [CommRing R] (α x₁ t : R),
@@ -484,44 +483,44 @@ theorem k222_universal_two_isogeny_algebraic_two_cycle_and_ih1_dimensions :
   · intro R _ α κ
     ring
 
--- === 5. Teorem 125-THM-3: X_{4,6} = K₄ * E_{1/6, 5/6} & THIN-1 = CY3_oct * (1 - x/t)^{-1/2} ===
+-- === 5. Theorem 125-THM-3: X_{4,6} = K₄ * E_{1/6, 5/6} & THIN-1 = CY3_oct * (1 - x/t)^{-1/2} ===
 
-/-- `E_{1/6, 5/6}` katsayısı `(6k)! / ((3k)!(2k)!k! · 432^k)`. -/
+/-- `E_{1/6, 5/6}` coefficient `(6k)! / ((3k)!(2k)!k! · 432^k)`. -/
 def coeffE1656 (k : ℕ) : ℚ :=
   (Nat.factorial (6 * k) : ℚ) /
     ((Nat.factorial (3 * k) : ℚ) * (Nat.factorial (2 * k) : ℚ) *
       (Nat.factorial k : ℚ) * (432 : ℚ) ^ k)
 
-/-- `K₄` katsayısı `(4k)! / ((k!)^4 · 256^k)`. -/
+/-- `K₄` coefficient `(4k)! / ((k!)^4 · 256^k)`. -/
 def coeffK4 (k : ℕ) : ℚ :=
   (Nat.factorial (4 * k) : ℚ) / ((Nat.factorial k : ℚ) ^ 4 * (256 : ℚ) ^ k)
 
-/-- Oktik CY3 `Z₈(t)` katsayısı `(8k)! / ((4k)!(k!)^4 · 65536^k)`. -/
+/-- Octic CY3 `Z₈(t)` coefficient `(8k)! / ((4k)!(k!)^4 · 65536^k)`. -/
 def coeffCY3Oct (k : ℕ) : ℚ :=
   (Nat.factorial (8 * k) : ℚ) /
     ((Nat.factorial (4 * k) : ℚ) * (Nat.factorial k : ℚ) ^ 4 * (65536 : ℚ) ^ k)
 
-/-- `(1 - z)^{-1/2}` katsayısı `(2k)! / ((k!)^2 · 4^k)`. -/
+/-- `(1 - z)^{-1/2}` coefficient `(2k)! / ((k!)^2 · 4^k)`. -/
 def coeffSqrtHalf (k : ℕ) : ℚ :=
   (Nat.factorial (2 * k) : ℚ) / ((Nat.factorial k : ℚ) ^ 2 * (4 : ℚ) ^ k)
 
-/-- Teorem `125-THM-3` (`X_{4,6} = K₄ * E_{1/6, 5/6}` [`D = 123, χ₃`] ve İnce-Monodromili
-`THIN-1 = CY3_oct * (1 - x/t)^{-1/2}` [`D = 42, χ₇`] Evrensel Hadamard & Büküm Kimlikleri):
-1. **TÜM `k : ℕ` İçin Kesin Hipergeometrik Özyinelemeler & Hadamard Çarpımları:**
+/-- Theorem `125-THM-3` (Universal Hadamard & Twist Identities for `X_{4,6} = K₄ * E_{1/6, 5/6}`
+[`D = 123, χ₃`] and Thin-Monodromy `THIN-1 = CY3_oct * (1 - x/t)^{-1/2}` [`D = 42, χ₇`]):
+1. **Exact Hypergeometric Recurrences & Hadamard Products for ALL `k : ℕ`:**
    - `coeffE1656 (k+1) * (36 (k+1)²) = coeffE1656 k * (6k + 1)(6k + 5)` (`(1/6)_k (5/6)_k / k!²`);
    - `coeffK4 (k+1) * (32 (k+1)³) = coeffK4 k * (4k + 1)(4k + 3)(2k + 1)`
      (`(1/4)_k (3/4)_k (1/2)_k / k!³`);
    - `coeffCY3Oct (k+1) * (4096 (k+1)⁴) = coeffCY3Oct k * (8k+1)(8k+3)(8k+5)(8k+7)`;
    - `coeffSqrtHalf (k+1) * (2 (k+1)) = coeffSqrtHalf k * (2k + 1)`;
-   - `coeffE1656 k * coeffK4 k` (`432 · 256 = 110592`) ve `coeffCY3Oct k * coeffSqrtHalf k`
+   - `coeffE1656 k * coeffK4 k` (`432 · 256 = 110592`) and `coeffCY3Oct k * coeffSqrtHalf k`
      (`65536 · 4 = 262144 = 2¹⁸`).
-2. **`X_{4,6}` `E_{1/6, 5/6}(u)` Weierstrass Diskriminantı & `χ₃` Düğüm Eğimi (`∀ CommRing R`):**
+2. **`X_{4,6}` `E_{1/6, 5/6}(u)` Weierstrass Discriminant & `χ₃` Nodal Slope (`∀ CommRing R`):**
    - `4 (-27)³ + 27 (54 (1 - 2 u))² = -314928 u (1 - u)` (`j = 1728 / (4 u (1 - u))`);
-   - `X³ - 27 X + 54 = (X - 3)² (X + 6)` (bölünen düğüm eğimi `9 = 3²`), oysa ölçeklenmemiş
-     `X³ - 3 X + 2 = (X - 1)² (X + 2)` (düğüm eğimi `3 ⇒ χ₃` bükümü!).
-3. **`THIN-1` Oktik CY3 `Z₈(a)` Kare Tamamlaması & `a⁸ = 7⁴ ⇒ Q(√7)` (`χ₇`) Çarpanlaşması:**
+   - `X³ - 27 X + 54 = (X - 3)² (X + 6)` (split nodal slope `9 = 3²`), whereas unscaled
+     `X³ - 3 X + 2 = (X - 1)² (X + 2)` (nodal slope `3 ⇒ χ₃` twist!).
+3. **`THIN-1` Octic CY3 `Z₈(a)` Completing the Square & `a⁸ = 7⁴ ⇒ Q(√7)` (`χ₇`) Factorization:**
    - `(y - 4 ψ p)² - (16 ψ² p² - S₈) = y² + S₈ - 8 ψ y p` (`∀ CommRing R`);
-   - `a⁸ - 2401 = (a² - 7)(a² + 7)(a⁴ + 49)` (`7⁴ = 2401`, dal lifi `t = 1/7⁴`'te `a = ±√7`!). -/
+   - `a⁸ - 2401 = (a² - 7)(a² + 7)(a⁴ + 49)` (`7⁴ = 2401`, at the branch fiber `t = 1/7⁴`, `a = ±√7`!). -/
 theorem x46_k4_e1656_and_thin1_octic_cy3_double_cover_hadamard_identities :
     (∀ k : ℕ,
       coeffE1656 (k + 1) * (36 * ((k : ℚ) + 1) ^ 2) =
@@ -618,18 +617,18 @@ theorem x46_k4_e1656_and_thin1_octic_cy3_double_cover_hadamard_identities :
   · intro R _ X u y ψ p S₈ a
     refine ⟨by ring, by ring, by ring, by ring, by ring⟩
 
--- === 6. Faz 125 (Rapor 35) Birleştirici Ana Sentez Teoremi (TEST 69) ===
+-- === 6. Phase 125 (Report 35) Unifying Main Synthesis Theorem (TEST 69) ===
 
-/-- Faz 125 (Rapor 35) Ana Sentez Teoremi (`TEST 69`):
-1. Evrensel Torelli-duvarı kodim-2 koni saf-tensör engeli (`∀ Field K`, `12B → 15B` eş-çekirdeği
-   `dim ≥ 3` ve `im(φ_*) ∩ ker(π_{0,2}) = {0}`);
-2. `W₃(C₅)` `super-Λ³` (`K_{W₃} = [10,10,5,1]`) ve evrensel `∀ dL dM` insidans özdeşliği +
-   `Sym²(E₁)(4x)` `D = -2` `Sec₂` doğrulaması;
-3. `X_{2,2,2,2,2}` `10 × 10` HPD matrisi `Matrix.det` çarpanlaşması (`∀ CommRing R`);
-4. `M_tw(x)` evrensel `ℚ(√(1-x))` 2-izojeni 2-döngü kare özdeşliği (`D = 5` & `D = 41`) +
+/-- Phase 125 (Report 35) Main Synthesis Theorem (`TEST 69`):
+1. Universal Torelli-wall codim-2 cone pure-tensor obstruction (`∀ Field K`, `12B → 15B` cokernel
+   `dim ≥ 3` and `im(φ_*) ∩ ker(π_{0,2}) = {0}`);
+2. `W₃(C₅)` `super-Λ³` (`K_{W₃} = [10,10,5,1]`) and universal `∀ dL dM` incidence identity +
+   `Sym²(E₁)(4x)` `D = -2` `Sec₂` verification;
+3. `X_{2,2,2,2,2}` `10 × 10` HPD matrix `Matrix.det` factorization (`∀ CommRing R`);
+4. `M_tw(x)` universal `ℚ(√(1-x))` 2-isogeny 2-cycle square identity (`D = 5` & `D = 41`) +
    `IH¹ = 1` vs `5`;
 5. `X_{4,6} = K₄ * E_{1/6, 5/6}` (`D = 123, χ₃`) & `THIN-1 = CY3_oct * (1 - x/t)^{-1/2}`
-   (`D = 42, χ₇`, `a⁸ - 2401 = (a² - 7)(a² + 7)(a⁴ + 49)`) evrensel Hadamard kimlikleri. -/
+   (`D = 42, χ₇`, `a⁸ - 2401 = (a² - 7)(a² + 7)(a⁴ + 49)`) universal Hadamard identities. -/
 theorem phase125_torelli_cone_obstruction_hpd_k222_and_octic_thin1_master_synthesis :
     (∀ {K : Type*} [Field K] (dτ : (Fin 12 → K) →ₗ[K] (Fin 15 → K)),
       3 ≤ Module.finrank K ((Fin 15 → K) ⧸ LinearMap.range dτ)) ∧

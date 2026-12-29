@@ -11,47 +11,48 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
-# Faz 42C: Weil 4-Katlılarında Doğrudan Tekil Bölen `D_t ⊂ A_t` Kusur ve 2-Burulma Duvarı
+# Phase 42C: Direct Singular Divisor `D_t ⊂ A_t` Defect and 2-Torsion Wall on Weil 4-Folds
 # (`WeilSingularDivisorDefectTest`)
 
-Bu modül, 6-katlı kaldırmasına geçmeden doğrudan Weil-tipi Abel 4-katlısı `A_t` (`K = ℚ(i)`,
-polarizasyon tipi `(1, 1, 1, δ)`, `δ ∈ {1, 3}`) üzerindeki bol tekil bölenler `D_t ∈ |mL|`
-aracılığıyla `GlobalQFactorialDefectAt 2` üretme denemesini kesin cebirsel teoremlerle analiz eder:
+This module analyzes, via exact algebraic theorems, the attempt to generate `GlobalQFactorialDefectAt 2`
+through ample singular divisors `D_t ∈ |mL|` directly on a Weil-type Abelian 4-fold `A_t`
+(`K = ℚ(i)`, polarization type `(1, 1, 1, δ)`, `δ ∈ {1, 3}`) before lifting to the 6-fold:
 
-1. **Abel 4-Katlısı Bölen HRR, Hodge Elması ve Evrensel `16×` Severi–Ek Boşluğu (`BÖLÜM 1`)**:
-   - `abelianFourfold_divisor_hodge_identities`: Her `(δ, m)` için `h⁰(mL) = δ m⁴`,
-     Clemens–Werner ek sistemi `h⁰(2mL) = 16 δ m⁴ = 16 · h⁰(mL)`, düzgün bölenin Hodge sayıları
+1. **Abelian 4-Fold Divisor HRR, Hodge Diamond, and Universal `16×` Severi–Adjoint Gap (`SECTION 1`)**:
+   - `abelianFourfold_divisor_hodge_identities`: Proves for every `(δ, m)` the identities `h⁰(mL) = δ m⁴`,
+     Clemens–Werner adjoint system `h⁰(2mL) = 16 δ m⁴ = 16 · h⁰(mL)`, smooth divisor Hodge numbers
      `h^{3,0}(D) = δ m⁴ + 3`, `h^{2,1}(D) = 11 δ m⁴ + 18`, `b_3(D) = 24 δ m⁴ + 42`,
-     `e(D) = -24 δ m⁴`, `χ(𝒪_D) = -δ m⁴` ve `χ(Ω¹_D) = 11 δ m⁴` özdeşlikleri kanıtlanır.
-   - `evenTheta_adjoint_severi_gap` & `evenTheta_twoTorsion_saturated_of_ge_two`: Çift teta
-     sistemleri `|2mL|_+` için `h⁰_+(4mL) / dim |2mL|_+ > 9` (asymptotik `16×`) ve **her `δ ≥ 1,
-     m ≥ 2` için `256 < h⁰_+(4mL)`** (`m = 2, δ = 1`'de `2056 > 256`) olduğu kanıtlanır; yani
-     `m ≥ 2` için `A_t[2]` üzerindeki tüm 256 nokta `|4mL|_+` üzerinde daima bağımsız koşul koyar!
-2. **`K = ℚ(i)` Walsh–Hadamard `H₄` İnvolüsyonu ve Özuzay Ayrışımı (`BÖLÜM 2`)**:
-   - `walshHadamard4 : Matrix (Fin 16) (Fin 16) ℚ` kesin olarak tanımlanır ve
-     `walshHadamard4_sq_eq_one` (`H₄² = 1`), `walshHadamard4_symm` (`H₄ᵀ = H₄`),
-     `walshHadamard4_trace_eq_zero` (`tr(H₄) = 0`) kanıtlanır.
-   - Ortogonal izdüşümcüler `walshPlusProj`, `walshMinusProj` için `tr = 8`, dolayısıyla
-     `H⁰(2L) = 8_{+i} ⊕ 8_{-i}` ve `Sym²(H⁰(2L)) = H⁰_+(4L) = 72_{+i} ⊕ 64_{-i}` (`136D`)
-     ayrışımı koşulsuz kanıtlanır.
-3. **Evrensel `i`-Sabit Nokta Özvektör Teoremi, `E⁴` 64-Düğüm Çöküşü ve Sıfır-Kusur (`BÖLÜM 3`)**:
-   - **`walshHadamard4_mulVec_thetaEval2L_fixed`**: HER `H₄`-değişmez Weil teta-sıfırı vektörü
-     `c : Fin 16 → ℚ` (`H₄ c = c`) ve HER `i`-sabit 2-burulma noktası `(u, u)` için
-     `H₄ · ev_{(u,u)}(c) = (-1)^{|u|} · ev_{(u,u)}(c)` özdeşliği sembolik olarak kanıtlanır!
+     `e(D) = -24 δ m⁴`, `χ(𝒪_D) = -δ m⁴`, and `χ(Ω¹_D) = 11 δ m⁴`.
+   - `evenTheta_adjoint_severi_gap` & `evenTheta_twoTorsion_saturated_of_ge_two`: Proves for even theta
+     systems `|2mL|_+` that `h⁰_+(4mL) / dim |2mL|_+ > 9` (asymptotically `16×`) and **for every `δ ≥ 1,
+     m ≥ 2`, `256 < h⁰_+(4mL)`** (`2056 > 256` at `m = 2, δ = 1`); thus for `m ≥ 2` all 256 points
+     on `A_t[2]` always impose independent conditions on `|4mL|_+`!
+2. **`K = ℚ(i)` Walsh–Hadamard `H₄` Involution and Eigenspace Decomposition (`SECTION 2`)**:
+   - `walshHadamard4 : Matrix (Fin 16) (Fin 16) ℚ` is defined explicitly, and
+     `walshHadamard4_sq_eq_one` (`H₄² = 1`), `walshHadamard4_symm` (`H₄ᵀ = H₄`), and
+     `walshHadamard4_trace_eq_zero` (`tr(H₄) = 0`) are proved.
+   - For the orthogonal projectors `walshPlusProj`, `walshMinusProj`, `tr = 8`, hence the decompositions
+     `H⁰(2L) = 8_{+i} ⊕ 8_{-i}` and `Sym²(H⁰(2L)) = H⁰_+(4L) = 72_{+i} ⊕ 64_{-i}` (`136D`)
+     are proved unconditionally.
+3. **Universal `i`-Fixed-Point Eigenvector Theorem, `E⁴` 64-Node Collapse, and Zero Defect (`SECTION 3`)**:
+   - **`walshHadamard4_mulVec_thetaEval2L_fixed`**: For EVERY `H₄`-invariant Weil theta-null vector
+     `c : Fin 16 → ℚ` (`H₄ c = c`) and EVERY `i`-fixed 2-torsion point `(u, u)`, the identity
+     `H₄ · ev_{(u,u)}(c) = (-1)^{|u|} · ev_{(u,u)}(c)` is proved symbolically!
    - **`minusEigenSection_vanishes_on_evenFixed`** & **`plusEigenSection_vanishes_on_oddFixed`**:
-     Her `(-i)`-özkesiti `f ∈ H⁰(2L)^{-i}` tam olarak 8 çift-ağırlıklı sabit noktada (`|u|` çift),
-     her `(+i)`-özkesiti ise 8 tek-ağırlıklı sabit noktada (`|u|` tek) özdeş olarak sıfırlanır.
-   - **`weilSimpleNulls_evenFixed_quadric_eval_surjective`**: Açık `H₄`-değişmez Weil tanığı
-     `c = (5, 1, ..., 1)` üzerinde `{X_a² : a ∈ E₈} ⊂ H⁰_+(4L)` değerlendirme matrisi
-     `24 I₈ + J₈` olup kesin tersi `(1/24) I₈ - (1/768) J₈` ile tersinirdir (`rank = 8/8`,
-     Clemens–Werner kusuru `= 0`)!
-   - **`e4_sixtyFour_nodes_vs_weilGen_zero_nodes`**: Özel çarpım lifi `A₀ = E⁴` üzerinde
-     `X₁ - X₂ = 0` hiperdüzlemi tam `64` adet 2-burulma düğümünden geçerken, `H₄`-değişmez
-     `weilGenNulls` üzerinde `0` adet 2-burulma düğümünden geçer.
-4. **`GlobalQFactorialDefectAt 2` Körlük Köprüsü (`BÖLÜM 4`)**:
-   - Faz 27D'nin `evenDim_primitive_blind_of_subsingleton_defect` teoremi `m = 2` (4-katlılar)
-     için özelleştirilerek `fourfold_zeroDefect_divisor_blind_to_primitive_hodge` kanıtlanır:
-     sıfır kusurlu tekil bölen çözümü hiçbir ilkel Hodge (veya Weil) sınıfını göremez.
+     Every `(-i)`-eigensection `f ∈ H⁰(2L)^{-i}` vanishes identically at the exact 8 even-weight
+     fixed points (`|u|` even), while every `(+i)`-eigensection vanishes at the 8 odd-weight fixed
+     points (`|u|` odd).
+   - **`weilSimpleNulls_evenFixed_quadric_eval_surjective`**: Over the explicit `H₄`-invariant Weil
+     witness `c = (5, 1, ..., 1)`, the evaluation matrix of `{X_a² : a ∈ E₈} ⊂ H⁰_+(4L)` is
+     `24 I₈ + J₈`, which is invertible with exact inverse `(1/24) I₈ - (1/768) J₈` (`rank = 8/8`,
+     Clemens–Werner defect `= 0`)!
+   - **`e4_sixtyFour_nodes_vs_weilGen_zero_nodes`**: On the special product fiber `A₀ = E⁴`, the
+     hyperplane `X₁ - X₂ = 0` passes through exact `64` 2-torsion nodes, whereas on the
+     `H₄`-invariant `weilGenNulls` it passes through `0` 2-torsion nodes.
+4. **`GlobalQFactorialDefectAt 2` Blindness Bridge (`SECTION 4`)**:
+   - Specializing Phase 27D's theorem `evenDim_primitive_blind_of_subsingleton_defect` to `m = 2`
+     (4-folds) proves `fourfold_zeroDefect_divisor_blind_to_primitive_hodge`:
+     a singular divisor resolution with zero defect cannot see any primitive Hodge (or Weil) class.
 -/
 
 @[expose] public section
@@ -64,7 +65,7 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Abel 4-Katlısı Bölen HRR, Hodge Elması ve Evrensel 16× Severi–Ek Boşluğu ===
+-- === SECTION 1: Abelian 4-Fold Divisor HRR, Hodge Diamond, and Universal 16× Severi–Adjoint Gap ===
 
 /-- Section count `h⁰(A_t, 𝒪(mL)) = δ · m⁴` on an abelian 4-fold with polarization type
 `(1, 1, 1, δ)`. -/
@@ -152,7 +153,7 @@ theorem evenTheta_twoTorsion_saturated_of_ge_two (δ m : ℕ) (hδ : 1 ≤ δ) (
   rw [h128, h8]
   constructor <;> omega
 
--- === BÖLÜM 2: `K = ℚ(i)` Walsh–Hadamard `H₄` İnvolüsyonu ve Özuzay Ayrışımı ===
+-- === SECTION 2: `K = ℚ(i)` Walsh–Hadamard `H₄` Involution and Eigenspace Decomposition ===
 
 /-- Single-bit sign `(-1)^{b mod 2}` in `ℤ`. -/
 def bitSign1Int (b : ℕ) : ℤ :=
@@ -394,7 +395,7 @@ theorem walshHadamard4_eigenspace_splitting :
   · rw [Matrix.trace_smul, Matrix.trace_sub, Matrix.trace_one, walshHadamard4_trace_eq_zero]
     norm_num
 
--- === BÖLÜM 3: Evrensel `i`-Sabit Nokta Özvektör Teoremi, `E⁴` Çöküşü ve Sıfır-Kusur ===
+-- === SECTION 3: Universal `i`-Fixed-Point Eigenvector Theorem, `E⁴` Collapse, and Zero Defect ===
 
 /-- Exact Mumford Heisenberg evaluation of the 16 basis sections `X_a ∈ H⁰(2L)` at the 2-torsion
 point `(u, v) ∈ 𝔽₂⁴ × 𝔽₂⁴ ≅ A_t[2]` for theta-null vector `c : Fin 16 → ℚ`:
@@ -747,7 +748,7 @@ theorem e4_sixtyFour_nodes_vs_weilGen_zero_nodes :
       decide
     exact hne u hint
 
--- === BÖLÜM 4: `GlobalQFactorialDefect` Körlük Köprüsü (Faz 26C / 27D Bağlantısı) ===
+-- === SECTION 4: `GlobalQFactorialDefect` Blindness Bridge (Phase 26C / 27D Connection) ===
 
 /-- **4-Fold Zero-Defect Divisor Blindness Bridge** (bridging Phase 26C's
 `primitive_pullback_eq_zero_of_subsingleton_qFactorialDefect` with our 2-torsion nodal wall): if a

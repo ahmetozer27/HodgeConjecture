@@ -10,43 +10,43 @@ public import HodgeConjecture.DefectAlgebra.GeometricCorrespondenceInstance
 public import HodgeConjecture.Research.ProjProductAllDimClayHodge
 
 /-!
-# Faz 44D-2: Geometrik Kusur Cebiri Köprüsü, Koşulsuz `e_Ph = 0` Tanıkları ve Matris Kıyas Modelleri
+# Phase 44D-2: Geometric Defect Algebra Bridge, Unconditional `e_Ph = 0` Witnesses, and Matrix Benchmark Models
 
-Bu modül, `HodgeConjecture/DefectAlgebra/ConiveauStarStructureTheory.lean` içinde kurulan tam
-`ConiveauStarAlgebra` yapı teorisini **hiçbir yeni `structure` eklemeden** (`0 structure`,
-`0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`) doğrudan resmi sıfır-serbest-alanlı
-`ClayMillenniumHodgeConjecture` üzerindeki gerçek `geometricConiveauStarAlgebra e` nesnesine
-bağlar ve somut değişmeli-olmayan kıyas modelleri inşa eder:
+This module connects the full `ConiveauStarAlgebra` structure theory established in
+`HodgeConjecture/DefectAlgebra/ConiveauStarStructureTheory.lean` **without adding any new `structure`**
+(`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`) directly to the genuine
+`geometricConiveauStarAlgebra e` object on the official zero-free-field `ClayMillenniumHodgeConjecture`,
+and constructs concrete noncommutative benchmark models:
 
-1. **Bölüm 1 — Geometrik Peirce 4-Blok, Merkezî/Köprülenebilir Ayrışım & Simetri Çöküşü**:
-   - `geometric_peirce_fourBlock_and_central_split`: Her pürüzsüz projektif `X^{2m}` ve gömülme
-     `e` için `geometricConiveauStarAlgebra e` üzerinde kesin 4-blok Peirce boyut kimliği ve
-     `e_Ph = z_Ph + e_br` dik merkezî/köprülenebilir ayrışımı.
-   - `fourfold_clayHodge_of_central_and_bridgeable_zero`: Her indirgenemez 4-katlıda
+1. **Section 1 — Geometric Peirce 4-Block, Central/Bridgeable Decomposition & Symmetry Collapse**:
+   - `geometric_peirce_fourBlock_and_central_split`: Exact 4-block Peirce dimension identity and
+     orthogonal central/bridgeable decomposition `e_Ph = z_Ph + e_br` on `geometricConiveauStarAlgebra e`
+     for every smooth projective `X^{2m}` and embedding `e`.
+   - `fourfold_clayHodge_of_central_and_bridgeable_zero`: On every irreducible 4-fold,
      `z_Ph = 0 ∧ e_br = 0 → SatisfiesClayHodgeConjecture 4 toSpecX`.
-   - `geometric_automorphism_preserves_rightIdeal_left`: `coniveauOnePrimitiveHodge e` alt
-     uzayını koruyan her `End_ℚ(V)` operatörü `primConiveauRightIdeal e`'yi **soldan** korur.
+   - `geometric_automorphism_preserves_rightIdeal_left`: Every `End_ℚ(V)` operator preserving the
+     subspace `coniveauOnePrimitiveHodge e` preserves `primConiveauRightIdeal e` **from the left**.
    - `geometric_symmetry_amplified_phantom_collapse` &
-     `geometric_irreducible_symmetry_phantom_collapse`: İndirgenemez simetri temsili altında tek
-     bir sıfırsız coniveau-1 sınıfı `e_Ph = 0`, `P = ⊥` ve 4-katlılarda tam Clay Hodge zorlar!
-2. **Bölüm 2 — Faz 43A & 44B'den Koşulsuz `e_Ph = 0` Geometrik `DefectAlgebra` Tanıkları**:
-   - `geometric_defectAlgebra_zero_of_coniveauOne_eq_top`: `N^1_sm H^{2m}(X) = ⊤` olan her
-     `2m`-katlıda `e_Ph = 0`, `z_Ph = 0`, `e_br = 0`, `tr(e_Ph) = 0`, `P = ⊥`, `R = ⊤`.
-   - `prod_projLine_geometric_phantomIdempotent_eq_zero`: Her `m ≥ 1` (`d = 4, 6, 8, ...`) ve her
-     `B^{2m+1}` için `B^{2m+1} × ℙ¹` üzerinde koşulsuz `e_Ph = 0`!
-   - `dominated_by_prod_projLine_geometric_phantomIdempotent_eq_zero`: `B^{2m+1} × ℙ¹` tarafından
-     baskınlanan her `X^{2(m+1)}` üzerinde koşulsuz `e_Ph = 0`!
-   - `fermatQuartic_prod_projLine_sq_defectAlgebra_zero`: Somut sıfır-varsayımlı 4-katlı
-     `(X_4^2 × ℙ¹) × ℙ¹` üzerinde her gömülme için `e_Ph = 0, z_Ph = 0, e_br = 0` + Clay Hodge!
-3. **Bölüm 3 — Somut Değişmeli-Olmayan Matris & Künneth Kıyas Modelleri**:
-   - `purePhantomScalarModel` (`ℚ, R = ⊥`): salt merkezî hayalet (`z_Ph = 1`, `e_br = 0`).
-   - `zeroPhantomScalarModel` (`ℚ, R = ⊤`): sıfır hayalet (`e_Ph = 0`, `P = ⊥`).
+     `geometric_irreducible_symmetry_phantom_collapse`: Under an irreducible symmetry representation, a
+     single nonzero coniveau-1 class forces `e_Ph = 0`, `P = ⊥`, and full Clay Hodge on 4-folds!
+2. **Section 2 — Unconditional `e_Ph = 0` Geometric `DefectAlgebra` Witnesses from Phases 43A & 44B**:
+   - `geometric_defectAlgebra_zero_of_coniveauOne_eq_top`: On every `2m`-fold with `N^1_sm H^{2m}(X) = ⊤`,
+     `e_Ph = 0`, `z_Ph = 0`, `e_br = 0`, `tr(e_Ph) = 0`, `P = ⊥`, `R = ⊤`.
+   - `prod_projLine_geometric_phantomIdempotent_eq_zero`: Unconditional `e_Ph = 0` on `B^{2m+1} × ℙ¹`
+     for every `m ≥ 1` (`d = 4, 6, 8, ...`) and every `B^{2m+1}`!
+   - `dominated_by_prod_projLine_geometric_phantomIdempotent_eq_zero`: Unconditional `e_Ph = 0` on
+     every `X^{2(m+1)}` dominated by `B^{2m+1} × ℙ¹`!
+   - `fermatQuartic_prod_projLine_sq_defectAlgebra_zero`: On the concrete zero-assumption 4-fold
+     `(X_4^2 × ℙ¹) × ℙ¹`, for every embedding `e_Ph = 0, z_Ph = 0, e_br = 0` + Clay Hodge!
+3. **Section 3 — Concrete Noncommutative Matrix & Künneth Benchmark Models**:
+   - `purePhantomScalarModel` (`ℚ, R = ⊥`): purely central phantom (`z_Ph = 1`, `e_br = 0`).
+   - `zeroPhantomScalarModel` (`ℚ, R = ⊤`): zero phantom (`e_Ph = 0`, `P = ⊥`).
    - `matrix2BridgeableModel` (`M_2(ℚ), R = e_11 M_2(ℚ)`): **`z_Ph = 0`, `e_br = e_22 ≠ 0`**,
-     kesin 4-blok Peirce boyutları `4 = 1 + 2·1 + 1`!
-   - `matrix2PlusScalarMixedModel` (`M_2(ℚ) × ℚ`): **hem `z_Ph ≠ 0` hem `e_br ≠ 0` eşzamanlı**
+     exact 4-block Peirce dimensions `4 = 1 + 2·1 + 1`!
+   - `matrix2PlusScalarMixedModel` (`M_2(ℚ) × ℚ`): **both `z_Ph ≠ 0` and `e_br ≠ 0` simultaneously**
      (`tr(e_Ph) = 2 = 1 + 1`)!
-   - `tensorKillConcreteWitness` (`M_2(ℚ) ⊗ ℚ_0`): hayaleti sıfırsız `M_2(ℚ)` cebirinin sıfır
-     hayaletli çarpanla tensör çarpımında **`P = ⊥`, `e_Ph = 0` Künneth çöküşü**!
+   - `tensorKillConcreteWitness` (`M_2(ℚ) ⊗ ℚ_0`): **`P = ⊥`, `e_Ph = 0` Künneth collapse** in the
+     tensor product of the nonzero-phantom algebra `M_2(ℚ)` with a zero-phantom factor!
 -/
 
 @[expose] public section
@@ -61,18 +61,18 @@ open scoped BigOperators Matrix TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Geometrik Peirce 4-Blok, Merkezî/Köprülenebilir Ayrışım & Simetri Çöküşü ===
+-- === SECTION 1: Geometric Peirce 4-Block, Central/Bridgeable Decomposition & Symmetry Collapse ===
 
 section GeometricPeirceAndSymmetry
 
 variable {X : Scheme.{u}} {m : ℕ} {toSpecX : X ⟶ SpecComplex.{u}}
   [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
 
-/-- **GEOMETRİK PEİRCE 4-BLOK VE MERKEZÎ/KÖPRÜLENEBİLİR AYRİŞIM
+/-- **GEOMETRIC PEIRCE 4-BLOCK AND CENTRAL/BRIDGEABLE DECOMPOSITION
 (`geometric_peirce_fourBlock_and_central_split`)**:
-Her pürüzsüz projektif `2m`-katlı `X / Spec ℂ` ve gömülme `e` için
-`A := geometricConiveauStarAlgebra e` üzerinde:
-1. Kesin 4-blok boyut kimliği `dim Hdg = dim(L ⊓ R) + 2·dim(R ⊓ L⊥) + dim P`;
+For every smooth projective `2m`-fold `X / Spec ℂ` and embedding `e`,
+on `A := geometricConiveauStarAlgebra e`:
+1. Exact 4-block dimension identity `dim Hdg = dim(L ⊓ R) + 2·dim(R ⊓ L⊥) + dim P`;
 2. `e_Ph = z_Ph + e_br`, `z_Ph * e_br = 0`, `tr(e_Ph) = tr(z_Ph) + tr(e_br)`;
 3. `e_Ph = 0 ↔ z_Ph = 0 ∧ e_br = 0`! -/
 theorem geometric_peirce_fourBlock_and_central_split (e : ProjectiveEmbedding toSpecX) :
@@ -91,10 +91,10 @@ theorem geometric_peirce_fourBlock_and_central_split (e : ProjectiveEmbedding to
   exact ⟨A.peirce_fourBlock_finrank_eq, hdec.2.2.2.2.1.1, hdec.2.2.1.1,
     hdec.2.2.2.2.1.2.1, hdec.2.2.2.2.2.2.2⟩
 
-/-- **MERKEZÎ + KÖPRÜLENEBİLİR YOKOLUŞTAN 4-KATLI RESMİ CLAY HODGE
+/-- **OFFICIAL CLAY HODGE ON 4-FOLDS FROM CENTRAL + BRIDGEABLE VANISHING
 (`fourfold_clayHodge_of_central_and_bridgeable_zero`)**:
-Her indirgenemez 4-katlı `X / Spec ℂ` ve gömülme `e` için hem `z_Ph = 0` hem `e_br = 0` ise
-tam resmi `SatisfiesClayHodgeConjecture 4 toSpecX` koşulsuz sağlanır! -/
+For every irreducible 4-fold `X / Spec ℂ` and embedding `e`, if both `z_Ph = 0` and `e_br = 0`,
+then the full official `SatisfiesClayHodgeConjecture 4 toSpecX` holds unconditionally! -/
 theorem fourfold_clayHodge_of_central_and_bridgeable_zero {X : Scheme.{u}}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -107,11 +107,11 @@ theorem fourfold_clayHodge_of_central_and_bridgeable_zero {X : Scheme.{u}}
     A.central_and_bridgeable_phantom_decomp.2.2.2.2.2.2.2.mpr ⟨hz, hb⟩
   exact fourfold_clayHodge_of_geometric_phantomIdempotent_zero e he0
 
-/-- **GEOMETRİK OTOMORFİZMA SOL-KORUMA YASASI**
+/-- **GEOMETRIC AUTOMORPHISM LEFT-PRESERVATION LAW**
 (`geometric_automorphism_preserves_rightIdeal_left`):
-`coniveauOnePrimitiveHodge e` alt uzayını koruyan her operatör `u ∈ End_ℚ(P^{2m}(X) ∩ Hdg^m(X))`
-(özelde her `X`-otomorfizmasının kohomoloji etkisi veya coniveau-koruyan cebirsel yazışma),
-`geometricConiveauStarAlgebra e` içindeki `rightIdeal`'i **soldan** korur! -/
+Every operator `u ∈ End_ℚ(P^{2m}(X) ∩ Hdg^m(X))` preserving the subspace `coniveauOnePrimitiveHodge e`
+(in particular, the cohomological action of any `X`-automorphism or coniveau-preserving algebraic correspondence)
+preserves `rightIdeal` inside `geometricConiveauStarAlgebra e` **from the left**! -/
 theorem geometric_automorphism_preserves_rightIdeal_left (e : ProjectiveEmbedding toSpecX)
     (u : Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e))
     (hu : ∀ v ∈ coniveauOnePrimitiveHodge (m := m) e, u v ∈ coniveauOnePrimitiveHodge (m := m) e) :
@@ -121,10 +121,10 @@ theorem geometric_automorphism_preserves_rightIdeal_left (e : ProjectiveEmbeddin
   let f : Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e) := r.val
   exact hu (f v) (hr v)
 
-/-- **GEOMETRİK SİMETRİ-GÜÇLENDİRMELİ HAYALET ÇÖKÜŞÜ
+/-- **GEOMETRIC SYMMETRY-AMPLIFIED PHANTOM COLLAPSE
 (`geometric_symmetry_amplified_phantom_collapse`)**:
-`coniveauOnePrimitiveHodge e` alt uzayını koruyan bir operatör alt-cebiri `S ≤ End_ℚ(V)`,
-`S · R` germesi içinde sağ-tersinir bir eleman üretiyorsa `e_Ph = 0`, `P = ⊥` ve `R = ⊤`! -/
+If a subalgebra of operators `S ≤ End_ℚ(V)` preserving the subspace `coniveauOnePrimitiveHodge e`
+generates a right-invertible element in the span `S · R`, then `e_Ph = 0`, `P = ⊥`, and `R = ⊤`! -/
 theorem geometric_symmetry_amplified_phantom_collapse (e : ProjectiveEmbedding toSpecX)
     (S : Subalgebra ℚ (geometricConiveauStarAlgebra (m := m) e).hdgSub)
     (hS : ∀ s ∈ S, ∀ v ∈ coniveauOnePrimitiveHodge (m := m) e,
@@ -142,11 +142,11 @@ theorem geometric_symmetry_amplified_phantom_collapse (e : ProjectiveEmbedding t
       let f : Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e) := r.val
       hS s hs (f v) (hr v)) hUnit
 
-/-- **İNDİRGENEMEZ SİMETRİ TEMSİLİNDE TEK-SINIF HAYALET ÇÖKÜŞÜ
+/-- **SINGLE-CLASS PHANTOM COLLAPSE UNDER AN IRREDUCIBLE SYMMETRY REPRESENTATION
 (`geometric_irreducible_symmetry_phantom_collapse`)**:
-`S ≤ End_ℚ(P^{2m}(X) ∩ Hdg^m(X))` simetri alt-cebiri `coniveauOnePrimitiveHodge e`'yi koruyup
-`V = P^{2m}(X) ∩ Hdg^m(X)` üzerinde indirgenemez etki ediyorsa ve `coniveauOnePrimitiveHodge e ≠ ⊥`
-(tek bir sıfırsız coniveau-1 ilkel Hodge sınıfı!) varsa:
+If a symmetry subalgebra `S ≤ End_ℚ(P^{2m}(X) ∩ Hdg^m(X))` preserves `coniveauOnePrimitiveHodge e`,
+acts irreducibly on `V = P^{2m}(X) ∩ Hdg^m(X)`, and `coniveauOnePrimitiveHodge e ≠ ⊥`
+(even a single nonzero coniveau-1 primitive Hodge class!):
 1. `coniveauOnePrimitiveHodge e = ⊤`;
 2. `A.phantomIdempotent = 0`, `A.centralPhantomIdempotent = 0`,
    `A.bridgeablePhantomIdempotent = 0`, `A.phantomSector = ⊥`, `A.rightIdeal = ⊤`! -/
@@ -178,15 +178,15 @@ theorem geometric_irreducible_symmetry_phantom_collapse (e : ProjectiveEmbedding
 
 end GeometricPeirceAndSymmetry
 
--- === BÖLÜM 2: Faz 43A & 44B'den Koşulsuz e_Ph = 0 Geometrik DefectAlgebra Tanıkları ===
+-- === SECTION 2: Unconditional e_Ph = 0 Geometric DefectAlgebra Witnesses from Phases 43A & 44B ===
 
 section UnconditionalGeometricZeroDefect
 
-/-- **EVRENSEL `N^1_sm = ⊤ → DefectAlgebra = 0` KÖPRÜSÜ
+/-- **UNIVERSAL `N^1_sm = ⊤ → DefectAlgebra = 0` BRIDGE
 (`geometric_defectAlgebra_zero_of_coniveauOne_eq_top`)**:
-`smoothConiveauSubspace 1 (2 * m) m toSpecX = ⊤` sağlayan **HER** pürüzsüz projektif `2m`-katlı
-`X / Spec ℂ` ve **HER** gömülme `e` için `geometricConiveauStarAlgebra e` üzerinde tüm hayalet
-değişmezleri (`e_Ph, z_Ph, e_br, tr(e_Ph), P`) özdeş olarak sıfırdır! -/
+For **EVERY** smooth projective `2m`-fold `X / Spec ℂ` satisfying
+`smoothConiveauSubspace 1 (2 * m) m toSpecX = ⊤` and **EVERY** embedding `e`, all phantom invariants
+(`e_Ph, z_Ph, e_br, tr(e_Ph), P`) on `geometricConiveauStarAlgebra e` vanish identically! -/
 theorem geometric_defectAlgebra_zero_of_coniveauOne_eq_top {X : Scheme.{u}} {m : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -210,10 +210,10 @@ theorem geometric_defectAlgebra_zero_of_coniveauOne_eq_top {X : Scheme.{u}} {m :
   have hzb := A.central_and_bridgeable_phantom_decomp.2.2.2.2.2.2.2.mp he0
   exact ⟨he0, hzb.1, hzb.2, hbot.1.mpr he0, hbot.2.1.mp he0, hbot.2.2.2.1.mp h1R⟩
 
-/-- **TÜM ÇİFT BOYUTLARDA `B^{2m+1} × ℙ¹` KOŞULSUZ `e_Ph = 0` TEOREMİ
+/-- **UNCONDITIONAL `e_Ph = 0` THEOREM FOR `B^{2m+1} × ℙ¹` IN ALL EVEN DIMENSIONS
 (`prod_projLine_geometric_phantomIdempotent_eq_zero`)**:
-Her `m ≥ 1` (`d = 2(m+1) = 4, 6, 8, ...`), her pürüzsüz projektif `B^{2m+1}` ve her gömülme `e`
-için `(geometricConiveauStarAlgebra (m := m + 1) e).phantomIdempotent = 0`! -/
+For every `m ≥ 1` (`d = 2(m+1) = 4, 6, 8, ...`), every smooth projective `B^{2m+1}`, and every embedding `e`,
+`(geometricConiveauStarAlgebra (m := m + 1) e).phantomIdempotent = 0`! -/
 theorem prod_projLine_geometric_phantomIdempotent_eq_zero {B : Scheme.{u}} {m : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension (2 * m + 1) toSpecB] [IsProjectiveOverSpecC toSpecB]
@@ -228,11 +228,11 @@ theorem prod_projLine_geometric_phantomIdempotent_eq_zero {B : Scheme.{u}} {m : 
   geometric_defectAlgebra_zero_of_coniveauOne_eq_top (m := m + 1) e
     (prod_projLine_coniveauOne_eq_top toSpecB)
 
-/-- **BASKINLANAN HER TEK-YÖNLÜ `2(m+1)`-KATLIDA KOŞULSUZ `e_Ph = 0`
+/-- **UNCONDITIONAL `e_Ph = 0` FOR EVERY DOMINATED `2(m+1)`-FOLD
 (`dominated_by_prod_projLine_geometric_phantomIdempotent_eq_zero`)**:
-Her `m ≥ 1` ve `B^{2m+1} × ℙ¹`'den `h_*(1) = deg • 1` (`deg ≠ 0`) morfizması kabul eden HER
-`X^{2(m+1)}` ve her gömülme `e` için `geometricConiveauStarAlgebra (m := m + 1) e` sıfır
-hayaletlidir! -/
+For every `m ≥ 1`, EVERY `X^{2(m+1)}` admitting a morphism from `B^{2m+1} × ℙ¹` with
+`h_*(1) = deg • 1` (`deg ≠ 0`), and every embedding `e`, `geometricConiveauStarAlgebra (m := m + 1) e`
+has zero phantom! -/
 theorem dominated_by_prod_projLine_geometric_phantomIdempotent_eq_zero {B X : Scheme.{u}} {m : ℕ}
     {toSpecB : B ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m + 1) toSpecB] [IsProjectiveOverSpecC toSpecB]
@@ -256,11 +256,11 @@ theorem dominated_by_prod_projLine_geometric_phantomIdempotent_eq_zero {B X : Sc
   geometric_defectAlgebra_zero_of_coniveauOne_eq_top (m := m + 1) e
     (dominated_by_prod_projLine_coniveauOne_eq_top h hh deg hdeg hdom)
 
-/-- **SOMUT SIFIR-VARSAYIMLI `(X_4^2 × ℙ¹) × ℙ¹` KUSUR CEBİRİ YOKOLUŞ TANIĞI
+/-- **CONCRETE ZERO-ASSUMPTION DEFECT ALGEBRA VANISHING WITNESS FOR `(X_4^2 × ℙ¹) × ℙ¹`
 (`fermatQuartic_prod_projLine_sq_defectAlgebra_zero`)**:
-Rasyonel olmayan somut 4-katlı `(X_4^2 × ℙ¹) × ℙ¹` için hem en az bir projektif gömülme vardır
-hem de **HER** gömülme `e` için `e_Ph = 0, z_Ph = 0, e_br = 0, tr(e_Ph) = 0, P = ⊥` ve tam
-resmi `SatisfiesClayHodgeConjecture 4` koşulsuz sağlanır! -/
+For the concrete non-rational 4-fold `(X_4^2 × ℙ¹) × ℙ¹`, there exists at least one projective embedding,
+and for **EVERY** embedding `e`, `e_Ph = 0, z_Ph = 0, e_br = 0, tr(e_Ph) = 0, P = ⊥` and the full
+official `SatisfiesClayHodgeConjecture 4` hold unconditionally! -/
 theorem fermatQuartic_prod_projLine_sq_defectAlgebra_zero :
     let toSpecB := fiberProdToSpecC fermatQuarticToSpecC.{u} (projSpaceToSpecC.{u} 1)
     let toSpecW := fiberProdToSpecC toSpecB (projSpaceToSpecC.{u} 1)
@@ -287,7 +287,7 @@ theorem fermatQuartic_prod_projLine_sq_defectAlgebra_zero :
 
 end UnconditionalGeometricZeroDefect
 
--- === BÖLÜM 3: Somut Değişmeli-Olmayan Matris & Künneth Kıyas Modelleri ===
+-- === SECTION 3: Concrete Noncommutative Matrix & Künneth Benchmark Models ===
 
 section ConcreteBenchmarkModels
 
@@ -308,7 +308,7 @@ def purePhantomScalarModel : ConiveauStarAlgebra.{0} where
   rightIdeal_mul_right := fun {r} a hr ↦ by
     rw [Submodule.mem_bot] at hr ⊢; rw [hr, zero_mul]
 
-/-- Sıfır-hayalet skaler modeli: `ℚ`, `star = id`, `tr = id`, `R = ⊤` (`e_Ph = 0, P = ⊥`). -/
+/-- Zero-phantom scalar model: `ℚ`, `star = id`, `tr = id`, `R = ⊤` (`e_Ph = 0, P = ⊥`). -/
 def zeroPhantomScalarModel : ConiveauStarAlgebra.{0} where
   carrier := ℚ
   starOp := LinearMap.id
@@ -324,7 +324,7 @@ def zeroPhantomScalarModel : ConiveauStarAlgebra.{0} where
   rightIdeal := ⊤
   rightIdeal_mul_right := fun _ _ ↦ trivial
 
-/-- **SALT-MERKEZÎ HAYALET SKALER MODELİ DOĞRULAMASI (`purePhantomScalarModel_props`)**:
+/-- **PURE-CENTRAL PHANTOM SCALAR MODEL VERIFICATION (`purePhantomScalarModel_props`)**:
 `e_Ph = 1 ≠ 0`, `z_Ph = 1 ≠ 0`, `e_br = 0`, `tr(e_Ph) = 1`, `P ≠ ⊥`! -/
 theorem purePhantomScalarModel_props :
     let A := purePhantomScalarModel
@@ -367,7 +367,7 @@ theorem purePhantomScalarModel_props :
     norm_num at h10
   exact ⟨hp1, hzP1, heBr0, htr1, hPne⟩
 
-/-- **SIFIR-HAYALET SKALER MODELİ DOĞRULAMASI (`zeroPhantomScalarModel_props`)**:
+/-- **ZERO-PHANTOM SCALAR MODEL VERIFICATION (`zeroPhantomScalarModel_props`)**:
 `e_Ph = 0`, `z_Ph = 0`, `e_br = 0`, `tr(e_Ph) = 0`, `P = ⊥`! -/
 theorem zeroPhantomScalarModel_props :
     let A := zeroPhantomScalarModel
@@ -383,9 +383,9 @@ theorem zeroPhantomScalarModel_props :
   have hzb := A.central_and_bridgeable_phantom_decomp.2.2.2.2.2.2.2.mp he0
   exact ⟨he0, hzb.1, hzb.2, hbot.2.1.mp he0, hbot.1.mpr he0⟩
 
-/-- **DEĞİŞMELİ-OLMAYAN KÖPRÜLENEBİLİR `M_2(ℚ)` MODELİ (`matrix2BridgeableModel`)**:
-`M_2(ℚ)` üzerinde devrik involüsyon, matris izi ve tek-satırlı sağ ideal `R = e_11 M_2(ℚ)`
-(`M 1 0 = 0 ∧ M 1 1 = 0`). Bu modelde `e_Ph = e_22 ≠ 0` ama `z_Ph = 0`, `e_br = e_22 ≠ 0`! -/
+/-- **NONCOMMUTATIVE BRIDGEABLE `M_2(ℚ)` MODEL (`matrix2BridgeableModel`)**:
+Transpose involution, matrix trace, and single-row right ideal `R = e_11 M_2(ℚ)`
+(`M 1 0 = 0 ∧ M 1 1 = 0`) on `M_2(ℚ)`. In this model, `e_Ph = e_22 ≠ 0` yet `z_Ph = 0`, `e_br = e_22 ≠ 0`! -/
 def matrix2BridgeableModel : ConiveauStarAlgebra.{0} where
   carrier := Matrix (Fin 2) (Fin 2) ℚ
   finiteDim := Module.Finite.of_injective
@@ -439,20 +439,20 @@ def matrix2BridgeableModel : ConiveauStarAlgebra.{0} where
     · change (M.val * N.val) 1 1 = 0
       rw [Matrix.mul_apply, Fin.sum_univ_two, hM.1, hM.2]; ring
 
-/-- `M_2(ℚ)` üzerinde standart matris birimleri `E_{ij}`. -/
+/-- Standard matrix units `E_{ij}` on `M_2(ℚ)`. -/
 def stdMatE (i j : Fin 2) : Matrix (Fin 2) (Fin 2) ℚ :=
   Matrix.of fun r c ↦ if r = i ∧ c = j then (1 : ℚ) else 0
 
-/-- Yardımcı matris birimleri `E_{ij}` (`matrix2BridgeableModel.hdgSub` içinde). -/
+/-- Auxiliary matrix units `E_{ij}` (in `matrix2BridgeableModel.hdgSub`). -/
 def matE (i j : Fin 2) : matrix2BridgeableModel.hdgSub :=
   ⟨stdMatE i j, trivial⟩
 
-/-- **DEĞİŞMELİ-OLMAYAN `M_2(ℚ)` KÖPRÜLENEBİLİR HAYALET & PEİRCE `4 = 1 + 2·1 + 1` TEOREMİ
+/-- **NONCOMMUTATIVE `M_2(ℚ)` BRIDGEABLE PHANTOM & PEIRCE `4 = 1 + 2·1 + 1` THEOREM
 (`matrix2BridgeableModel_exact_structure`)**:
-`matrix2BridgeableModel` üzerinde:
+On `matrix2BridgeableModel`:
 1. `e_Ph = E_{11} ≠ 0`, `tr(e_Ph) = 1`;
-2. **`z_Ph = 0`** (merkezî hayalet SIFIR) ve **`e_br = E_{11} ≠ 0`** (%100 köprülenebilir);
-3. Kesin 4-blok Peirce boyutları:
+2. **`z_Ph = 0`** (central phantom ZERO) and **`e_br = E_{11} ≠ 0`** (100% bridgeable);
+3. Exact 4-block Peirce dimensions:
    `dim(Hdg) = 4`, `dim(B₁₁) = 1`, `dim(B₁₂) = 1`, `dim(B₂₁) = 1`, `dim(P) = 1`! -/
 theorem matrix2BridgeableModel_exact_structure :
     let A := matrix2BridgeableModel
@@ -599,17 +599,17 @@ theorem matrix2BridgeableModel_exact_structure :
   exact ⟨hp_eq, hp_eq ▸ he11_ne, htr1, hzP0, heBr_eq, heBr_eq ▸ he11_ne, hPne,
     hdim_Hdg, hdim11, hdim12, hdim21, hdim22⟩
 
-/-- **KARMA MERKEZÎ + KÖPRÜLENEBİLİR MODEL (`matrix2PlusScalarMixedModel`)**:
-`M_2(ℚ) × ℚ` çarpım cebiri eşzamanlı olarak **hem `z_Ph ≠ 0` hem `e_br ≠ 0`** sergiler! -/
+/-- **MIXED CENTRAL + BRIDGEABLE MODEL (`matrix2PlusScalarMixedModel`)**:
+The product algebra `M_2(ℚ) × ℚ` simultaneously exhibits **both `z_Ph ≠ 0` and `e_br ≠ 0`**! -/
 def matrix2PlusScalarMixedModel : ConiveauStarAlgebra.{0} :=
   ConiveauStarAlgebra.prod matrix2BridgeableModel purePhantomScalarModel
 
-/-- **EŞZAMANLI SIFIRSIZ MERKEZÎ VE KÖPRÜLENEBİLİR HAYALET TANIĞI
+/-- **SIMULTANEOUS NONZERO CENTRAL AND BRIDGEABLE PHANTOM WITNESS
 (`matrix2PlusScalarMixedModel_both_nonzero`)**:
-`matrix2PlusScalarMixedModel` üzerinde:
+On `matrix2PlusScalarMixedModel`:
 1. `z_Ph ≠ 0` (`tr(z_Ph) = 1`),
 2. `e_br ≠ 0` (`tr(e_br) = 1`),
-3. `tr(e_Ph) = 2 = 1 + 1` (`e_Ph` ne salt merkezî ne salt köprülenebilirdir)! -/
+3. `tr(e_Ph) = 2 = 1 + 1` (`e_Ph` is neither purely central nor purely bridgeable)! -/
 theorem matrix2PlusScalarMixedModel_both_nonzero :
     let M := matrix2PlusScalarMixedModel
     M.centralPhantomIdempotent ≠ 0 ∧
@@ -695,9 +695,9 @@ theorem matrix2PlusScalarMixedModel_both_nonzero :
     rw [h0, map_zero] at htr_eBr; norm_num at htr_eBr
   exact ⟨hzPh_ne, heBr_ne, htr_zPh, htr_eBr, htr_ePh⟩
 
-/-- **SOMUT KÜNNETH TENSÖR ÇÖKÜŞ TANIĞI (`tensorKillConcreteWitness`)**:
-`M_2(ℚ)` (hayaleti sıfırsız, `tr(e_Ph) = 1`) ile `ℚ_0` (hayaleti sıfır) cebirlerinin Künneth
-tensör çarpımında hayalet sektörü tamamen çöker: `P(M_2 ⊗ ℚ_0) = ⊥`, `e_Ph = 0`, `tr(e_Ph) = 0`! -/
+/-- **CONCRETE KÜNNETH TENSOR COLLAPSE WITNESS (`tensorKillConcreteWitness`)**:
+In the Künneth tensor product of `M_2(ℚ)` (nonzero phantom, `tr(e_Ph) = 1`) and `ℚ_0` (zero phantom),
+the phantom sector collapses completely: `P(M_2 ⊗ ℚ_0) = ⊥`, `e_Ph = 0`, `tr(e_Ph) = 0`! -/
 theorem tensorKillConcreteWitness :
     let T := ConiveauStarAlgebra.tensorProd matrix2BridgeableModel zeroPhantomScalarModel
     matrix2BridgeableModel.phantomSector ≠ ⊥ ∧

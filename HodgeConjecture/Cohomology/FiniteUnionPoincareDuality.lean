@@ -48,7 +48,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Gerçel C^∞ Kama Çarpımı ve Kompakt–Olağan Poincaré Çiftlenmesi ===
+-- === SECTION 1: Real C^∞ Wedge Product and Compact–Ordinary Poincaré Pairing ===
 
 section RealWedgeAndCompactPoincarePairing
 
@@ -897,7 +897,7 @@ theorem compactDeRhamPoincarePairing_bijective_of_smoothProjective
 
 end RealWedgeAndCompactPoincarePairing
 
--- === BÖLÜM 2: Sigma-Kompaktlık, Grafik-Dışbükey Ön-Görüntü & r = 0, 1 Taban Durumları ===
+-- === SECTION 2: Sigma-Compactness, Chart-Convex Preimage & Base Cases r = 0, 1 ===
 
 section SigmaCompactAndBaseCases
 
@@ -1388,7 +1388,7 @@ theorem realCompactDeRhamPoincarePairingEq_bijective_of_chartConvex {d j m : ℕ
 
 end SigmaCompactAndBaseCases
 
--- === BÖLÜM 3: Mayer–Vietoris Tümevarımı ve Sonlu-Birleşim Poincaré İkiliği ===
+-- === SECTION 3: Mayer–Vietoris Induction and Finite-Union Poincaré Duality ===
 
 section MayerVietorisPoincareDuality
 
@@ -2014,7 +2014,7 @@ theorem finiteChartConvexUnion_deRhamPoincareDuality {d r k : ℕ} (hk : k ≤ 2
 
 end MayerVietorisPoincareDuality
 
--- === BÖLÜM 4: Kompakt-Sonlu Birleşim Örtüsü ve Zariski-Tümleyen `ext₀` Örtenliği ===
+-- === SECTION 4: Compact Finite-Union Cover and Zariski-Complement `ext₀` Surjectivity ===
 
 section CompactCoverAndZariskiComplementSurjectivity
 

@@ -10,48 +10,48 @@ public import HodgeConjecture.Research.CohomologicalDiagonalHodgeTheorem
 public import HodgeConjecture.Research.QFactorialDefectAndHypersurfaceBlindness
 
 /-!
-# Faz 27D: Yüksek Çift Boyutlu Global `ℚ`-Faktöriyellik Kusuru, İndüktif Orta-Eşboyut İndirgemesi
-# ve Calabi–Yau 6-Katlı (`D = 8`) Katılık Eşiği (`HigherDimDefectAndLefschetzPencilFrontier`)
+# Phase 27D: Higher Even-Dimensional Global `ℚ`-Factoriality Defect, Inductive Middle-Codimension Reduction,
+# and the Calabi–Yau 6-Fold (`D = 8`) Rigidity Threshold (`HigherDimDefectAndLefschetzPencilFrontier`)
 
-Bu modül, Faz 26C'nin 4-katlı `GlobalQFactorialDefect` teorisini Faz 27B-2'nin genel ana denkliği
-(`ClayMillenniumHodgeConjecture ↔ EvenDimMiddleHodgeConjecture`) ve Faz 27C'nin köşegen / Hodge
-izdüşümcüsü teoremleriyle birleştirerek **tüm çift boyutlara (`d = 2m`, `m ≥ 2`)** geneller:
+This module combines the 4-fold `GlobalQFactorialDefect` theory of Phase 26C with the general
+main equivalence of Phase 27B-2 (`ClayMillenniumHodgeConjecture ↔ EvenDimMiddleHodgeConjecture`)
+and the diagonal / Hodge projector theorems of Phase 27C, generalizing them to **all even
+dimensions (`d = 2m`, `m ≥ 2`)**:
 
-1. **Tüm Çift Boyutlarda (`2m ≥ 4`) Global `ℚ`-Faktöriyellik Kusuru ve Körlük (`BÖLÜM 1`)**:
-   - Keyfi `m ≥ 2` ve keyfi pürüzsüz projektif `(2m - 1)`-katlı morfizması `f : Y^{2m-1} ⟶ X^{2m}`
-     için `ambientPullbackMiddleClasses`, `contractedMiddleClasses`,
-     `qFactorialTrivialMiddleClasses` ve
-     **`GlobalQFactorialDefectAt m f hi`** (`Hdg^{m-1}(Y) ⧸ (im(f^*|_{Hdg^{m-1}(X)}) ⊔ Exc_{m-1})`)
-     tanımlanır.
-   - **`evenDim_primitive_blind_of_subsingleton_defect`**: **HER `m ≥ 2`** için koşulsuz olarak,
-     `f_*(1_Y) = k • H` ve `Subsingleton (GlobalQFactorialDefectAt m f hi)` sağlanıyorsa her ilkel
-     orta Hodge sınıfı `γ ∈ P^{2m}(X) ∩ Hdg^m(X)` üzerinde `f^* γ = 0` özdeştir!
-   - **`evenDim_primitive_detection_forces_nontrivial_defect`**: `b_2(X) = 1` olan her `2m`-katlıda
-     (`X_D ⊂ ℙ^{2m+1}` tüm düzgün hiperyüzeyler dahil), `f^* γ ≠ 0` koşulu **koşulsuz olarak**
-     `Nontrivial (GlobalQFactorialDefectAt m f hi)` gerektirir!
-   - **`evenDim_defect_capture_dichotomy`**: `Y^{2m-1}` üzerinde `p = m - 1` Hodge Varsayımı
-     sağlandığında (ör. `m = 2` için koşulsuz Lefschetz `(1, 1)`), `f^* γ ≠ 0` **ancak ve ancak**
-     `GlobalQFactorialDefectAt m f hi` içinde sıfırdan farklı bir sınıf temsil eden büzülmeyen bir
-     indirgenemez döngü `η ∈ Y` (`coheight η = m - 1`, `coheight (f η) = m`) `X` üzerinde
-     `⟨cl_m([f(η)]), γ⟩_X ≠ 0` verdiğinde gerçekleşir!
-2. **Genel Çift-Boyutlu İlkel Hayalet-Yokluğu İndirgemesi (`BÖLÜM 2`)**:
-   - `NoEvenDimPrimitivePhantom m toSpecX` tanımlanır ve `b_2(X) = 1` için kesin
-     `alt-boyut (≤ 2m - 2) ∨ kusurlu (2m - 1)-katlı` karakterizasyonu
-     (**`noEvenDimPrimitivePhantom_iff_lower_or_defective_of_finrank_H2_eq_one`**) kanıtlanır.
-   - İndüktif adım (**`evenDim_middle_of_no_primitive_phantom_of_lower_codim`** ve
-     **`evenDim_middle_of_cohomologicalDiagonalDecomposition_of_lower_codim`**): alt eşboyutlar
-     `q < m` biliniyorsa herhangi bir indirgenemez `2m`-katlıda `NoEvenDimPrimitivePhantom m` (veya
-     `HasCohomologicalDiagonalDecomposition`) orta-eşboyut `SatisfiesClayHodgeConjectureAt (2*m) m`
-     teoremini verir!
-3. **Calabi–Yau 6-Katlı (`D = 8`) Eşiği ve Fermat `X_6` 3+3 Shioda–Aoki Ayrışımı (`BÖLÜM 3`)**:
-   - **`calabiYau_sixfold_octic_isolation_threshold`**: Düzgün 6-katlı hiperyüzeyler `X_D ⊂ ℙ⁷`
-     için `D = 3..7` derecelerinde `h^{6,0} = 0` ve `h^{5,1} < dim ℳ_D` iken, tam olarak `D = 8`
-     Calabi–Yau oktik eşiğinde `h^{6,0}(X_8) = 1`, `h^{5,1}(X_8) = dim ℳ_8 = 6371` ve
-     `h^{3,3}_prim(X_8) = 398567` olduğu makine-denetimli (`decide`) kanıtlanır!
-   - **`fermatSextic_shiodaAoki_threePlusThree_splitting`**: Faz 26C'nin sporadik Shioda tanığı
-     `α = (1, 1, 3, 4, 4, 5)`'in tüm doğrusal `ℙ² ⊂ X_6` düzlemlerine dik olmasına karşın
-     `{0, 1, 3} ⊔ {2, 4, 5}` (`1 + 1 + 4 = 6`, `3 + 4 + 5 = 12`) biçiminde kesin 3+3 Shioda–Aoki
-     eğri-çarpımı `X_6 ⤏ C_6 × C_6` ayrışımına sahip olduğu makine-denetimli doğrulanır!
+1. **Global `ℚ`-Factoriality Defect and Blindness in All Even Dimensions (`2m ≥ 4`) (`SECTION 1`)**:
+   - For arbitrary `m ≥ 2` and an arbitrary morphism from a smooth projective `(2m - 1)`-fold
+     `f : Y^{2m-1} ⟶ X^{2m}`, defines `ambientPullbackMiddleClasses`, `contractedMiddleClasses`,
+     `qFactorialTrivialMiddleClasses`, and
+     **`GlobalQFactorialDefectAt m f hi`** (`Hdg^{m-1}(Y) ⧸ (im(f^*|_{Hdg^{m-1}(X)}) ⊔ Exc_{m-1})`).
+   - **`evenDim_primitive_blind_of_subsingleton_defect`**: Unconditionally for **ALL `m ≥ 2`**, if
+     `f_*(1_Y) = k • H` and `Subsingleton (GlobalQFactorialDefectAt m f hi)` hold, then `f^* γ = 0`
+     identically on every primitive middle Hodge class `γ ∈ P^{2m}(X) ∩ Hdg^m(X)`!
+   - **`evenDim_primitive_detection_forces_nontrivial_defect`**: On every `2m`-fold with
+     `b_2(X) = 1` (including all smooth hypersurfaces `X_D ⊂ ℙ^{2m+1}`), the condition `f^* γ ≠ 0`
+     **unconditionally** forces `Nontrivial (GlobalQFactorialDefectAt m f hi)`!
+   - **`evenDim_defect_capture_dichotomy`**: When the `p = m - 1` Hodge Conjecture holds on
+     `Y^{2m-1}` (e.g. unconditional Lefschetz `(1, 1)` for `m = 2`), `f^* γ ≠ 0` occurs **if and
+     only if** a non-contracted irreducible cycle `η ∈ Y` (`coheight η = m - 1`, `coheight (f η) = m`)
+     representing a nonzero class in `GlobalQFactorialDefectAt m f hi` yields `⟨cl_m([f(η)]), γ⟩_X ≠ 0`
+     on `X`!
+2. **General Even-Dimensional Primitive Phantom-Absence Reduction (`SECTION 2`)**:
+   - Defines `NoEvenDimPrimitivePhantom m toSpecX` and proves the exact
+     `lower-dimension (≤ 2m - 2) ∨ defective (2m - 1)-fold` characterization for `b_2(X) = 1`
+     (**`noEvenDimPrimitivePhantom_iff_lower_or_defective_of_finrank_H2_eq_one`**).
+   - Inductive step (**`evenDim_middle_of_no_primitive_phantom_of_lower_codim`** and
+     **`evenDim_middle_of_cohomologicalDiagonalDecomposition_of_lower_codim`**): if lower
+     codimensions `q < m` are known, then on any irreducible `2m`-fold, `NoEvenDimPrimitivePhantom m`
+     (or `HasCohomologicalDiagonalDecomposition`) yields the middle-codimension
+     `SatisfiesClayHodgeConjectureAt (2*m) m` theorem!
+3. **The Calabi–Yau 6-Fold (`D = 8`) Threshold and Fermat `X_6` 3+3 Shioda–Aoki Splitting (`SECTION 3`)**:
+   - **`calabiYau_sixfold_octic_isolation_threshold`**: Proves in a machine-checked (`decide`) manner
+     that for smooth 6-fold hypersurfaces `X_D ⊂ ℙ⁷` of degrees `D = 3..7`, `h^{6,0} = 0` and
+     `h^{5,1} < dim ℳ_D`, whereas precisely at the `D = 8` Calabi–Yau octic threshold,
+     `h^{6,0}(X_8) = 1`, `h^{5,1}(X_8) = dim ℳ_8 = 6371`, and `h^{3,3}_prim(X_8) = 398567`!
+   - **`fermatSextic_shiodaAoki_threePlusThree_splitting`**: Machine-verifies that the sporadic
+     Shioda witness `α = (1, 1, 3, 4, 4, 5)` from Phase 26C, despite being orthogonal to all
+     linear planes `ℙ² ⊂ X_6`, admits an exact 3+3 Shioda–Aoki curve-product splitting
+     `X_6 ⤏ C_6 × C_6` given by `{0, 1, 3} ⊔ {2, 4, 5}` (`1 + 1 + 4 = 6`, `3 + 4 + 5 = 12`)!
 -/
 
 @[expose] public section
@@ -66,7 +66,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Tüm Çift Boyutlarda Global `ℚ`-Faktöriyellik Kusuru ve Koşulsuz Körlük ===
+-- === SECTION 1: Global `ℚ`-Factoriality Defect and Unconditional Blindness in All Even Dimensions ===
 
 section HigherDimQFactorialDefect
 
@@ -596,7 +596,7 @@ theorem evenDim_defect_capture_dichotomy {Y X : Scheme.{u}} {m : ℕ} (hm : 2 �
 
 end HigherDimQFactorialDefect
 
--- === BÖLÜM 2: Genel Çift-Boyutlu İlkel Hayalet-Yokluğu İndirgemesi ve Ana Denklik Köprüsü ===
+-- === SECTION 2: General Even-Dimensional Primitive Phantom-Absence Reduction and Main Equivalence Bridge ===
 
 section EvenDimPrimitiveDetectionAndInduction
 
@@ -1218,7 +1218,7 @@ theorem evenDim_middle_of_cohomologicalDiagonalDecomposition_of_lower_codim {X :
 
 end EvenDimPrimitiveDetectionAndInduction
 
--- === BÖLÜM 3: Calabi–Yau 6-Katlı (`D = 8`) Katılık Eşiği ve Fermat `X_6` 3+3 Ayrışımı ===
+-- === SECTION 3: Calabi–Yau 6-Fold (`D = 8`) Rigidity Threshold and Fermat `X_6` 3+3 Splitting ===
 
 section SixfoldCalabiYauThresholdAndShiodaAokiSplitting
 

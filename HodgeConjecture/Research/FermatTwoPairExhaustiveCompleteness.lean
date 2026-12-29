@@ -10,35 +10,37 @@ public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Data.Nat.ModEq
 
 /-!
-# Faz 54D-Tamamlama: Fermat 4-Katlılarında Evrensel Eksiksizlik (`∀ α`) & Hakem-Şeffaf Çerçeve
+# Phase 54D-Completion: Universal Exhaustiveness on Fermat 4-Folds (`∀ α`) & Referee-Transparent Framework
 
-Bu tamamlayıcı araştırma modülü **hiçbir yeni yapı tanımlamadan**, mevcut
-`FermatTwoPairConeJoinClosureAndFrontierRecords.lean` teoremlerini bozmadan ve Python'a sıfır
-bağımlılıkla (saf çekirdek doğrulaması + yapısal tümevarım), **`X₆₀⁴`, `X₁₀₄⁴`, `X₁₁₂⁴` ve
-`X₁₀₂⁴`** Fermat 4-katlılarındaki **TÜM** karşıt-çiftsiz Shioda–Hodge 6-lılarının
-(`∀ α : Fin 6 → ℕ`, tüm bölenler ile birim ve birim-dışı yörüngeler dâhil!) saf `(1,1)` Fermat
-yüzeyleri üzerinden Shioda iki-çiftli koni-birleşimiyle `HasShioda33SurfaceJoin`'e kapandığını
-Lean 4 çekirdeğinde eksiksiz kanıtlar.
+Without **defining any new structures**, without breaking existing theorems in
+`FermatTwoPairConeJoinClosureAndFrontierRecords.lean`, and with zero dependency on Python
+(pure kernel verification + structural induction), this complementary research module
+completely proves in the Lean 4 kernel that **ALL** opposite-pair-free Shioda–Hodge 6-tuples
+on the Fermat 4-folds **`X₆₀⁴`, `X₁₀₄⁴`, `X₁₁₂⁴`, and `X₁₀₂⁴`** (`∀ α : Fin 6 → ℕ`, including all
+divisors as well as unit and non-unit orbits!) close to `HasShioda33SurfaceJoin` via
+Shioda two-pair cone-joins over pure `(1,1)` Fermat surfaces.
 
-## Hakem-Şeffaf Kapsam Ayrımı
-1. **Lean 4 çekirdeğinde koşulsuz ve eksiksiz (`∀ α`) kanıtlananlar**:
-   - `S₆` permütasyon, `(ℤ/dℤ)^×` Galois ölçekleme ve bölen geri-çekme/ilkel indirgeme altında
-     `IsShiodaHodgeGeneral`, `HasShioda33SurfaceJoin` ve `ClosesToPure33ByTwoPairSteps`
-     değişmezliği;
-   - Her ilkel karşıt-çiftsiz Shioda–Hodge 6-lısının `(a₀, a₁)` sözlük-minimal kanonik temsilciye
-     çekilmesi (`exists_canonical_galois_rep`) ve budamalı saf Lean üreticisinin yapısal tamlığı
+## Referee-Transparent Scope Separation
+1. **Unconditionally and completely (`∀ α`) proved in the Lean 4 kernel**:
+   - Invariance of `IsShiodaHodgeGeneral`, `HasShioda33SurfaceJoin`, and
+     `ClosesToPure33ByTwoPairSteps` under `S₆` permutation, `(ℤ/dℤ)^×` Galois scaling, and
+     divisor pullback/primitive reduction;
+   - Reduction of every primitive opposite-pair-free Shioda–Hodge 6-tuple to an `(a₀, a₁)`
+     lexicographically minimal canonical representative (`exists_canonical_galois_rep`) and
+     structural completeness of the pruned pure Lean generator
      (`mem_genRange_of_canonical`, `mem_allCanonicalHodgeTuples`);
-   - **`d = 60` (`400/400` birim + tüm `10` bölen `738/738` yörünge)**, **`X₁₀₄⁴` (tüm `6` bölen
-     `76/76` yörünge)**, **`X₁₁₂⁴` (tüm `8` bölen `128/128` yörünge)** ve **`X₁₀₂⁴` (tüm `6`
-     bölen `95/95` yörünge)** için evrensel `∀ α : Fin 6 → ℕ` kapanış teoremleri;
-   - `FermatTwoPairConeJoinClosureAndFrontierRecords.lean` içindeki `d = 70` / `d = 78` mod-2
-     engelleri, sonsuz `ξ_{5k}` özdeşlikleri ve soyut `Y⁴ × S² ⟶ X⁸` Clay Lefschetz/Gysin adımı
-     (`shioda_two_pair_clay_lefschetz_gysin_bridge`).
-2. **Literatür köprüsü (Shioda 1979)**:
-   - Bu kombinatoryal kapanışların somut Fermat 4-katlısı `X_d⁴ ⊂ ℙ⁵` üzerindeki geometrik
-     cebirselliğe (`α ∈ Alg²(X_d⁴)`) aktarımı klasik Shioda (1979) koni-birleşimi ve iptal
-     (*cancellation*) teoremine dayanır; repoda somut `X_d⁴` şeması üzerinde bu iptal köprüsü
-     ayrı bir teorem olarak biçimselleştirilmemiştir ve hiçbir sahte/gizli hipotez eklenmemiştir.
+   - Universal `∀ α : Fin 6 → ℕ` closure theorems for **`d = 60` (`400/400` unit + all `10`
+     divisors `738/738` orbits)**, **`X₁₀₄⁴` (all `6` divisors `76/76` orbits)**, **`X₁₁₂⁴`
+     (all `8` divisors `128/128` orbits)**, and **`X₁₀₂⁴` (all `6` divisors `95/95` orbits)**;
+   - The `d = 70` / `d = 78` mod-2 obstructions, infinite `ξ_{5k}` identities, and the abstract
+     `Y⁴ × S² ⟶ X⁸` Clay Lefschetz/Gysin step (`shioda_two_pair_clay_lefschetz_gysin_bridge`)
+     in `FermatTwoPairConeJoinClosureAndFrontierRecords.lean`.
+2. **Literature bridge (Shioda 1979)**:
+   - Transferring these combinatorial closures to geometric algebraicity (`α ∈ Alg²(X_d⁴)`)
+     on the concrete Fermat 4-fold `X_d⁴ ⊂ ℙ⁵` relies on Shioda's (1979) classical cone-join
+     and cancellation theorem; this cancellation bridge is not formalized as a separate theorem
+     over the concrete scheme `X_d⁴` in the repository, and no spurious/hidden hypotheses have
+     been added.
 -/
 
 @[expose] public section
@@ -47,30 +49,30 @@ namespace HodgeConjecture.Research
 
 open scoped BigOperators
 
--- === BÖLÜM 1: Simetri (S₆), Galois ((ℤ/dℤ)^×), Bölen Geri-Çekme & İlkel İndirgeme ===
+-- === SECTION 1: Symmetry (S₆), Galois ((ℤ/dℤ)^×), Divisor Pullback & Primitive Reduction ===
 
 section SymmetryGaloisAndDivisorPullback
 
-/-- `6`-lı doğal sayı demeti (`Prod` kısaltması). -/
+/-- `6`-tuple of natural numbers (`Prod` abbreviation). -/
 abbrev Tuple6 := ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
 
-/-- `Tuple6 → (Fin 6 → ℕ)` dönüştürücüsü. -/
+/-- Converter `Tuple6 → (Fin 6 → ℕ)`. -/
 def toFin6 (x : Tuple6) : Fin 6 → ℕ :=
   ![x.1, x.2.1, x.2.2.1, x.2.2.2.1, x.2.2.2.2.1, x.2.2.2.2.2]
 
-/-- `(Fin 6 → ℕ) → Tuple6` dönüştürücüsü. -/
+/-- Converter `(Fin 6 → ℕ) → Tuple6`. -/
 def ofFin6 (α : Fin 6 → ℕ) : Tuple6 :=
   (α 0, α 1, α 2, α 3, α 4, α 5)
 
-/-- `(Fin 6 → ℕ)` için 6 elemanlı liste gösterimi. -/
+/-- 6-element list representation for `(Fin 6 → ℕ)`. -/
 def toList6 (α : Fin 6 → ℕ) : List ℕ :=
   [α 0, α 1, α 2, α 3, α 4, α 5]
 
-/-- `(ℤ/dℤ)^×` Galois ölçekleme eylemi: `(t · α) i = (t * α i) % d`. -/
+/-- `(ℤ/dℤ)^×` Galois scaling action: `(t · α) i = (t * α i) % d`. -/
 def scaleTuple (d t : ℕ) (α : Fin 6 → ℕ) : Fin 6 → ℕ :=
   fun i ↦ (t * α i) % d
 
-/-- Bir 6-lının `d` ile birlikte ortak böleni (`gcd(d, α 0, ..., α 5)`). -/
+/-- Greatest common divisor of a 6-tuple together with `d` (`gcd(d, α 0, ..., α 5)`). -/
 def tupleGcd (d : ℕ) (α : Fin 6 → ℕ) : ℕ :=
   Nat.gcd (Nat.gcd (Nat.gcd (Nat.gcd (Nat.gcd (Nat.gcd d (α 0)) (α 1)) (α 2)) (α 3)) (α 4)) (α 5)
 
@@ -80,7 +82,7 @@ lemma toFin6_ofFin6 (α : Fin 6 → ℕ) : toFin6 (ofFin6 α) = α := by
 lemma ofFin6_toFin6 (x : Tuple6) : ofFin6 (toFin6 x) = x := by
   rcases x with ⟨a0, a1, a2, a3, a4, a5⟩; rfl
 
-/-- Her `IsShiodaHodgeGeneral 2 d α` (`d ≥ 2`) için `t = 1` toplamı kesin `3 * d`'dir. -/
+/-- For every `IsShiodaHodgeGeneral 2 d α` (`d ≥ 2`), the `t = 1` sum is exactly `3 * d`. -/
 theorem isShiodaHodgeGeneral_sum_eq {d : ℕ} (hd : 2 ≤ d) {α : Fin 6 → ℕ}
     (hα : IsShiodaHodgeGeneral 2 d α) : ∑ i : Fin 6, α i = 3 * d := by
   have h1 := hα.2 1 le_rfl (by omega) (Nat.coprime_one_left d)
@@ -195,8 +197,8 @@ private lemma exists_mod_inv {d t : ℕ} (hd : 2 ≤ d) (hcop : Nat.Coprime t d)
     exact one_ne_zero hv_mul.symm
   exact Nat.pos_of_ne_zero (fun h0 ↦ hne (by rw [← ZMod.natCast_zmod_val v, h0, Nat.cast_zero]))
 
-/-- CRT aralarında-asal kaldırma: `Nat.Coprime u m` iken her `c ≥ 1` için `t ≡ u (mod m)` ve
-`Nat.Coprime t (c * m)` sağlayan `t : ℕ` vardır! -/
+/-- CRT coprime lift: given `Nat.Coprime u m`, for every `c ≥ 1` there exists `t : ℕ` satisfying
+`t ≡ u (mod m)` and `Nat.Coprime t (c * m)`! -/
 private lemma exists_coprime_lift {c m u : ℕ} (hc : 1 ≤ c) (_hm : 1 ≤ m)
     (hcop : Nat.Coprime u m) : ∃ t : ℕ, Nat.Coprime t (c * m) ∧ t % m = u % m := by
   induction c using Nat.strong_induction_on with
@@ -235,7 +237,7 @@ private lemma exists_coprime_lift {c m u : ℕ} (hc : 1 ≤ c) (_hm : 1 ≤ m)
       have ht_g : Nat.Coprime t g := Nat.Coprime.coprime_dvd_right hgm ht_m
       exact ht_cg.mul_right (ht_g.mul_right ht_m)
 
--- === Permütasyon & Galois Ölçekleme Altında Korunum ===
+-- === Preservation Under Permutation & Galois Scaling ===
 
 theorem isShiodaHodgeGeneral_perm {d : ℕ} {α : Fin 6 → ℕ} (σ : Equiv.Perm (Fin 6))
     (hα : IsShiodaHodgeGeneral 2 d α) : IsShiodaHodgeGeneral 2 d (α ∘ σ) := by
@@ -423,7 +425,7 @@ theorem closesToPure33_scale :
       ⟨scaleTuple _ _ β, fun i ↦ (t * v i) % _, (t * c₁) % _, (t * c₂) % _,
        isShiodaTwoPairStep_scale hd hcop hStep, closesToPure33_scale hd hcop hRest⟩
 
-/-- Ters Galois ölçekleme: `ClosesToPure33ByTwoPairSteps k d (scaleTuple d t α)` ⇒ `α` kapanır. -/
+/-- Inverse Galois scaling: `ClosesToPure33ByTwoPairSteps k d (scaleTuple d t α)` ⇒ `α` closes. -/
 theorem closesToPure33_of_scale {k d t : ℕ} (hd : 2 ≤ d) (hcop : Nat.Coprime t d)
     {α : Fin 6 → ℕ} (hα : ∀ i : Fin 6, 1 ≤ α i ∧ α i ≤ d - 1)
     (h : ClosesToPure33ByTwoPairSteps k d (scaleTuple d t α)) :
@@ -437,7 +439,7 @@ theorem closesToPure33_of_scale {k d t : ℕ} (hd : 2 ≤ d) (hcop : Nat.Coprime
   rw [← hback]
   exact closesToPure33_scale hd hscop h
 
--- === Bölen Geri-Çekme & İlkel İndirgeme ===
+-- === Divisor Pullback & Primitive Reduction ===
 
 private lemma mul_pred_le_pred {c m a : ℕ} (hc : 1 ≤ c) (hm : 2 ≤ m) (ha : a ≤ m - 1) :
     c * a ≤ c * m - 1 := by
@@ -572,11 +574,11 @@ private lemma tupleGcd_scale {d t : ℕ} (hcop : Nat.Coprime t d) (α : Fin 6 �
     have h1 : (t * α i) % d + d * ((t * α i) / d) = t * α i := Nat.mod_add_div _ _
     exact (Nat.dvd_add_left (dvd_mul_of_dvd_left hgd _)).mp (h1.symm ▸ hti)
 
-/-- **İLKEL İNDİRGEME TEOREMİ (`primitivize_shiodaHodge`)**:
-Herhangi bir `d ≥ 3` ve karşıt-çiftsiz `IsShiodaHodgeGeneral 2 d α` 6-lısı için
-`c = tupleGcd d α` bölünerek elde edilen `m = d / c`, `α' i = α i / c` 6-lısı:
-`c ∣ d`, `3 ≤ m`, `d = c * m`, `α = c · α'`, `IsShiodaHodgeGeneral 2 m α'`, karşıt-çiftsiz
-ve **ilkel** (`tupleGcd m α' = 1`) sağlar! -/
+/-- **PRIMITIVE REDUCTION THEOREM (`primitivize_shiodaHodge`)**:
+For any `d ≥ 3` and opposite-pair-free `IsShiodaHodgeGeneral 2 d α` 6-tuple, dividing by
+`c = tupleGcd d α` yields `m = d / c`, `α' i = α i / c` satisfying:
+`c ∣ d`, `3 ≤ m`, `d = c * m`, `α = c · α'`, `IsShiodaHodgeGeneral 2 m α'`, opposite-pair-free,
+and **primitive** (`tupleGcd m α' = 1`)! -/
 theorem primitivize_shiodaHodge {d : ℕ} (hd : 3 ≤ d) {α : Fin 6 → ℕ}
     (hα : IsShiodaHodgeGeneral 2 d α) (hopp : ∀ i j : Fin 6, α i + α j ≠ d) :
     let c := tupleGcd d α
@@ -644,11 +646,11 @@ theorem primitivize_shiodaHodge {d : ℕ} (hd : 3 ≤ d) {α : Fin 6 → ℕ}
 
 end SymmetryGaloisAndDivisorPullback
 
--- === BÖLÜM 2: Kanonik Sıralı + Galois Minimal Temsilci & Budama Lemmaları ===
+-- === SECTION 2: Canonical Sorted + Galois Minimal Representative & Pruning Lemmas ===
 
 section CanonicalRepresentativeAndPruning
 
-/-- Her `IsShiodaHodgeGeneral 2 d α` (`d ≥ 2`) ve `Nat.Coprime t d` için taşıma toplamı:
+/-- Carry sum for every `IsShiodaHodgeGeneral 2 d α` (`d ≥ 2`) and `Nat.Coprime t d`:
 `∑ i, (t * α i) / d = 3 * (t - 1)`. -/
 theorem shiodaHodge_carry_sum {d t : ℕ} (hd : 2 ≤ d) (ht1 : 1 ≤ t) (hcop : Nat.Coprime t d)
     {α : Fin 6 → ℕ} (hα : IsShiodaHodgeGeneral 2 d α) :
@@ -670,7 +672,7 @@ theorem shiodaHodge_carry_sum {d t : ℕ} (hd : 2 ≤ d) (ht1 : 1 ≤ t) (hcop :
     omega
   exact Nat.eq_of_mul_eq_mul_left (by omega : 0 < d) hsub
 
-/-- Sıralı `1 ≤ α i ≤ d - 1` 6-lısında `a₀ = α 0` iken `(t * a_i) / d ≤ t - 1`. -/
+/-- In a sorted `1 ≤ α i ≤ d - 1` 6-tuple with `a₀ = α 0`, `(t * a_i) / d ≤ t - 1`. -/
 private lemma mul_div_le_pred {d t a : ℕ} (ht : 1 ≤ t) (ha : a ≤ d - 1) (hd : 2 ≤ d) :
     (t * a) / d ≤ t - 1 := by
   have hlt : t * a < d * t := by
@@ -679,7 +681,7 @@ private lemma mul_div_le_pred {d t a : ℕ} (ht : 1 ≤ t) (ha : a ≤ d - 1) (h
   have h2 : (t * a) / d < t := Nat.div_lt_of_lt_mul hlt
   omega
 
-/-- Yardımcı: `mode ∈ {0, 1, 2}` saf `Nat` involüsyon ağırlık işlevi (`hdeltaNat`). -/
+/-- Helper: pure `Nat` involution weight function (`hdeltaNat`) for `mode ∈ {0, 1, 2}`. -/
 def hdeltaNat (mode half third twoThird a : Nat) : Nat :=
   bif Nat.beq mode 1 then
     bif Nat.beq (Nat.mod a 2) 0 then 1
@@ -691,15 +693,15 @@ def hdeltaNat (mode half third twoThird a : Nat) : Nat :=
     | _ => bif Nat.ble third a then 1 else 4
   else 0
 
-/-- `mode` hedef toplamı (`0 → 0`, `1 → 6`, `2 → 12`). -/
+/-- Target sum for `mode` (`0 → 0`, `1 → 6`, `2 → 12`). -/
 def hdTgtOf (mode : Nat) : Nat :=
   bif Nat.beq mode 1 then 6 else bif Nat.beq mode 2 then 12 else 0
 
-/-- `mode` tek-terim üst sınırı (`0 → 0`, `1 → 2`, `2 → 4`). -/
+/-- Single-term upper bound for `mode` (`0 → 0`, `1 → 2`, `2 → 4`). -/
 def hdMaxOf (mode : Nat) : Nat :=
   bif Nat.beq mode 1 then 2 else bif Nat.beq mode 2 then 4 else 0
 
-/-- `mode` sağlamlık koşulu (`mode = 1`: `4 ∣ d`; `mode = 2`: `3 ∣ d` ve `gcd(d/3+1, d) = 1`). -/
+/-- Soundness condition for `mode` (`mode = 1`: `4 ∣ d`; `mode = 2`: `3 ∣ d` and `gcd(d/3+1, d) = 1`). -/
 def ModeSound (d mode : ℕ) : Prop :=
   mode = 0 ∨ (mode = 1 ∧ 4 ∣ d) ∨ (mode = 2 ∧ 3 ∣ d ∧ Nat.Coprime (d / 3 + 1) d)
 
@@ -728,7 +730,7 @@ private lemma hdeltaNat_le_max (mode half third twoThird a : ℕ) :
       have hb2 : Nat.beq mode 2 = false := nat_beq_false.mpr h2
       simp [hb1, hb2]
 
-/-- `mode ∈ {0, 1, 2}` involüsyon toplamı teoremi: `ModeSound d mode` iken
+/-- Involution sum theorem for `mode ∈ {0, 1, 2}`: when `ModeSound d mode`,
 `∑ i, hdeltaNat mode (d/2) (d/3) (2*(d/3)) (α i) = hdTgtOf mode`. -/
 theorem shiodaHodge_hdelta_sum {d mode : ℕ} (hd : 3 ≤ d) (hmode : ModeSound d mode)
     {α : Fin 6 → ℕ} (hα : IsShiodaHodgeGeneral 2 d α) :
@@ -855,14 +857,14 @@ theorem shiodaHodge_hdelta_sum {d mode : ℕ} (hd : 3 ≤ d) (hmode : ModeSound 
         k * 12 := by omega
     exact Nat.eq_of_mul_eq_mul_left (by omega : 0 < k) this
 
-/-- **KANONİK SIRALI + GALOİS `(a₀, a₁)` SÖZLÜK-MİNİMAL TEMSİLCİ TEOREMİ
+/-- **CANONICAL SORTED + GALOIS `(a₀, a₁)` LEXICOGRAPHICALLY MINIMAL REPRESENTATIVE THEOREM
 (`exists_canonical_galois_rep`)**:
-Her `d ≥ 3` ve ilkel, karşıt-çiftsiz `IsShiodaHodgeGeneral 2 d α` 6-lısı için `Nat.Coprime t d`
-ve `σ : Equiv.Perm (Fin 6)` vardır öyle ki `β := (scaleTuple d t α) ∘ σ`:
-1. Sıralıdır (`Monotone β`),
-2. `IsShiodaHodgeGeneral 2 d β`, karşıt-çiftsiz (`∀ i j, β i + β j ≠ d`) ve ilkeldir,
-3. `g := β 0` için `1 ≤ g`, `g ≤ d / 2`, `g ∣ d` ve `∀ i : Fin 6, g ≤ Nat.gcd (β i) d`,
-4. `β 0 = 1` iken her `k, j : Fin 6` (`j ≠ k`) ve `(s * β k) % d = 1` sağlayan her `s` için
+For every `d ≥ 3` and primitive, opposite-pair-free `IsShiodaHodgeGeneral 2 d α` 6-tuple, there
+exist `Nat.Coprime t d` and `σ : Equiv.Perm (Fin 6)` such that `β := (scaleTuple d t α) ∘ σ`:
+1. Is sorted (`Monotone β`),
+2. Is `IsShiodaHodgeGeneral 2 d β`, opposite-pair-free (`∀ i j, β i + β j ≠ d`), and primitive,
+3. For `g := β 0`, satisfies `1 ≤ g`, `g ≤ d / 2`, `g ∣ d`, and `∀ i : Fin 6, g ≤ Nat.gcd (β i) d`,
+4. When `β 0 = 1`, for every `k, j : Fin 6` (`j ≠ k`) and every `s` satisfying `(s * β k) % d = 1`,
    `β 1 ≤ (s * β j) % d`! -/
 theorem exists_canonical_galois_rep {d : ℕ} (hd : 3 ≤ d) {α : Fin 6 → ℕ}
     (hα : IsShiodaHodgeGeneral 2 d α) (hopp : ∀ i j : Fin 6, α i + α j ≠ d)
@@ -907,7 +909,7 @@ theorem exists_canonical_galois_rep {d : ℕ} (hd : 3 ≤ d) {α : Fin 6 → ℕ
     rw [hq1, mul_one] at hq; exact hopp (σ i) (σ j) hq
   have hβ_prim : tupleGcd d β = 1 := by
     rw [tupleGcd_perm, tupleGcd_scale ht_cop, hprim]
-  -- Ana minimallik lemması: her aralarında asal s için β 0 ≤ (sort(s·β)) 0, eşitse β 1 ≤ …
+  -- Main minimality lemma: for every coprime s, β 0 ≤ (sort(s·β)) 0, and if equal then β 1 ≤ …
   have hmin_scale : ∀ s : ℕ, Nat.Coprime s d →
       let γ := (scaleTuple d s β) ∘ Tuple.sort (scaleTuple d s β)
       β 0 * d + β 1 ≤ γ 0 * d + γ 1 := by
@@ -920,7 +922,7 @@ theorem exists_canonical_galois_rep {d : ℕ} (hd : 3 ≤ d) {α : Fin 6 → ℕ
       rw [h0, Nat.coprime_zero_left] at hs'_cop; omega
     have hs'_mem : s' ∈ U := Finset.mem_filter.mpr ⟨Finset.mem_Ioo.mpr ⟨hs'_pos, hs'_lt⟩, hs'_cop⟩
     have hle := ht_min s' hs'_mem
-    -- `scaleTuple d s β` ile `scaleTuple d s' α` aynı çoklu-kümeye (permütasyona) sahip!
+    -- `scaleTuple d s β` and `scaleTuple d s' α` have the same multiset (up to permutation)!
     have heq_f : scaleTuple d s β = (scaleTuple d s' α) ∘ σ := by
       ext i; dsimp only [scaleTuple, β, Function.comp_apply, s']
       exact mul_mul_mod_eq d s t (α (σ i))
@@ -1046,7 +1048,7 @@ theorem exists_canonical_galois_rep {d : ℕ} (hd : 3 ≤ d) {α : Fin 6 → ℕ
 
 end CanonicalRepresentativeAndPruning
 
--- === BÖLÜM 3: Saf Çekirdek Budamalı Üretici, Yapısal Tamlık & Kapanış Doğrulayıcı ===
+-- === SECTION 3: Pure Kernel Pruned Generator, Structural Completeness & Closure Verifier ===
 
 section PrunedCanonicalGeneratorAndSoundness
 
@@ -1116,12 +1118,12 @@ private lemma natMax_eq (a b : Nat) : natMax a b = max a b := by
     simp [Nat.max_eq_left (le_of_lt hgt)]
   · simp [Nat.max_eq_right (Nat.ble_eq.mp h)]
 
-/-- `a`'nın `ms` listesinde bir böleni var mı? (`g > 1` hızlı `gcd(a, d) ≥ g` testi). -/
+/-- Does `a` have a divisor in the list `ms`? (`g > 1` fast `gcd(a, d) ≥ g` test). -/
 def okDivs (a : Nat) : List Nat → Bool
   | [] => false
   | m :: ms => bif Nat.beq (Nat.mod a m) 0 then true else okDivs a ms
 
-/-- `6`-lının `ps` asallarına göre ilkel olup olmadığı testi. -/
+/-- Test whether a `6`-tuple is primitive with respect to the primes `ps`. -/
 def isPrimList (a0 a1 a2 a3 a4 a5 : Nat) : List Nat → Bool
   | [] => true
   | p :: ps =>
@@ -1147,7 +1149,7 @@ def isHodgeBool (d d3 a0 a1 a2 a3 a4 a5 : Nat) : List Nat → Bool
               (Nat.add (Nat.mod (Nat.mul t a4) d) (Nat.mod (Nat.mul t a5) d))
     bif Nat.beq s d3 then isHodgeBool d d3 a0 a1 a2 a3 a4 a5 ts else false
 
-/-- Tek bir `t` için `k = 3` taşıma aralığı ve `W₃(t) = t*s3 - d*c3 ∈ [d+2, 3d-2]` testi. -/
+/-- `k = 3` carry range and `W₃(t) = t*s3 - d*c3 ∈ [d+2, 3d-2]` test for a single `t`. -/
 def check1Carry (d d2 d3m2 t tgt s3 c3 lo4 hi4 lo5 hi5 : Nat) : Bool :=
   let qlo := Nat.add (Nat.div (Nat.mul t lo4) d) (Nat.div (Nat.mul t lo5) d)
   bif Nat.ble (Nat.add c3 qlo) tgt then
@@ -1158,7 +1160,7 @@ def check1Carry (d d2 d3m2 t tgt s3 c3 lo4 hi4 lo5 hi5 : Nat) : Bool :=
     else false
   else false
 
-/-- Kalan `Urest` birimleri için `k = 3` sıfır-`Nat.mod` taşıma + `W₃` testi. -/
+/-- `k = 3` zero-`Nat.mod` carry + `W₃` test for the remaining `Urest` units. -/
 def checkA3Rest (d d2 d3m2 a0 a1 a2 a3 s3 lo4 hi4 lo5 hi5 : Nat) : List Nat → Bool
   | [] => true
   | t :: ts =>
@@ -1169,9 +1171,10 @@ def checkA3Rest (d d2 d3m2 a0 a1 a2 a3 s3 lo4 hi4 lo5 hi5 : Nat) : List Nat → 
       checkA3Rest d d2 d3m2 a0 a1 a2 a3 s3 lo4 hi4 lo5 hi5 ts
     else false
 
-/-- Birleşik saf `Nat` budamalı kanonik Shioda–Hodge üreticisi (`[lo1, hi1]` aralığında):
-`useInv = true` iken `g = 1` Galois ters-eleme, `useDivs = true` iken `g > 1` `okDivs` elemesi
-kullanır; `0` Python bağımlılığıyla tamlığı yapısal kanıtlanır (`mem_genRange_of_canonical`). -/
+/-- Unified pure `Nat` pruned canonical Shioda–Hodge generator (in the interval `[lo1, hi1]`):
+uses `g = 1` Galois inverse-sieving when `useInv = true`, and `g > 1` `okDivs` sieving when
+`useDivs = true`; its completeness is structurally proved with `0` Python dependency
+(`mem_genRange_of_canonical`). -/
 def genRange (d g t1 t2 t3 t4 mode lo1 hi1 : Nat) (useInv useDivs : Bool)
     (invFn : Nat → Nat) (ms ps U Urest : List Nat) : List Tuple6 :=
   let dm1 := Nat.sub d 1
@@ -1340,15 +1343,15 @@ def genRange (d g t1 t2 t3 t4 mode lo1 hi1 : Nat) (useInv useDivs : Bool)
     else acc1 else acc1 else acc1 else acc1 else acc1 else acc1 else acc1 else acc1 else acc1
   bif Nat.ble lo1 hi1 then natLoop lo1 step1 (Nat.sub (Nat.add hi1 1) lo1) [] else []
 
-/-- Ters-tablo sağlamlığı: `invFn a ≠ 0` ise `(invFn a * a) % d = 1`. -/
+/-- Inverse-table soundness: if `invFn a ≠ 0`, then `(invFn a * a) % d = 1`. -/
 def InvSound (d : ℕ) (invFn : ℕ → ℕ) : Prop :=
   ∀ a < d, invFn a ≠ 0 → (invFn a * a) % d = 1
 
-/-- Bölen-filtresi sağlamlığı: `1 ≤ a < d` ve `g ≤ gcd(a, d)` ise `okDivs a ms = true`. -/
+/-- Divisor-filter soundness: if `1 ≤ a < d` and `g ≤ gcd(a, d)`, then `okDivs a ms = true`. -/
 def DivsSound (d g : ℕ) (ms : List ℕ) : Prop :=
   ∀ a : ℕ, 1 ≤ a → a < d → g ≤ Nat.gcd a d → okDivs a ms = true
 
-/-- Yarım-birimler listesi sağlamlığı. -/
+/-- Half-units list soundness. -/
 def UnitsHalfSound (d : ℕ) (U : List ℕ) : Prop :=
   (∀ t ∈ U, 1 ≤ t ∧ t < d ∧ Nat.Coprime t d) ∧
   (∀ t : ℕ, 2 ≤ t → t ≤ d / 2 → Nat.Coprime t d → t ∈ U)
@@ -1530,10 +1533,10 @@ private lemma checkA3Rest_of_shioda {d : ℕ} (hd : 3 ≤ d) {α : Fin 6 → ℕ
       rw [h1, Bool.cond_true]
       exact checkA3Rest_of_shioda hd hα hmono ts (fun s hs ↦ hU s (List.mem_cons_of_mem t hs))
 
-/-- **ÜRETİCİNİN YAPISAL TAMLIK TEOREMİ (`mem_genRange_of_canonical`)**:
-Sıralı, ilkel, karşıt-çiftsiz ve `(a₀, a₁)` sözlük-minimal her kanonik `IsShiodaHodgeGeneral 2 d α`
-6-lısı (`α 0 = g`, `lo1 ≤ α 1 ≤ hi1`), saf Lean üreticisi `genRange`'in ürettiği listenin
-**mutlaka bir elemanıdır**! -/
+/-- **STRUCTURAL COMPLETENESS THEOREM FOR THE GENERATOR (`mem_genRange_of_canonical`)**:
+Every sorted, primitive, opposite-pair-free, and `(a₀, a₁)` lexicographically minimal canonical
+`IsShiodaHodgeGeneral 2 d α` 6-tuple (`α 0 = g`, `lo1 ≤ α 1 ≤ hi1`) is **necessarily an element**
+of the list produced by the pure Lean generator `genRange`! -/
 theorem mem_genRange_of_canonical {d g t1 t2 t3 t4 mode lo1 hi1 : ℕ}
     {useInv useDivs : Bool} {invFn : ℕ → ℕ} {ms ps U Urest : List ℕ}
     (hd : 3 ≤ d)
@@ -1609,13 +1612,13 @@ theorem mem_genRange_of_canonical {d g t1 t2 t3 t4 mode lo1 hi1 : ℕ}
     fun t i j hij ↦ Nat.div_le_div_right (Nat.mul_le_mul_left t (hmono hij))
   have hq_ub : ∀ (t : ℕ), 1 ≤ t → ∀ i : Fin 6, (t * α i) / d ≤ t - 1 :=
     fun t ht i ↦ mul_div_le_pred ht (hα.1 i).2 (by omega)
-  -- Ana `genRange` açılımı ve 4 seviyeli `mem_natLoop_of_hit` uygulaması:
+  -- Main `genRange` unfolding and 4-level `mem_natLoop_of_hit` application:
   unfold genRange
   have hlo1_hi1 : lo1 ≤ hi1 := le_trans ha1_lo ha1_hi
   rw [Nat.ble_eq.mpr hlo1_hi1, Bool.cond_true]
   refine mem_natLoop_of_hit ?_ ?_ (Nat.sub (Nat.add hi1 1) lo1) [] ha1_lo
     (by change α 1 < lo1 + (hi1 + 1 - lo1); omega)
-  · -- `step1` monotonluğu: her dal ya `acc` ya da `natLoop` / `x :: acc` döndürür
+  · -- Monotonicity of `step1`: every branch returns either `acc` or `natLoop` / `x :: acc`
     intro a1 acc1 x hx
     repeat
       first
@@ -1623,7 +1626,7 @@ theorem mem_genRange_of_canonical {d g t1 t2 t3 t4 mode lo1 hi1 : ℕ}
       | exact List.mem_cons_of_mem _ hx
       | refine mem_cond_both ?_ ?_
       | (apply mem_natLoop_mono hx; clear hx; intro _ _ _ hx)
-  · -- `step1 (α 1) acc1` içinde `ofFin6 α` yakalanır!
+  · -- `ofFin6 α` is captured inside `step1 (α 1) acc1`!
     intro acc1
     have hneq10 : Nat.beq (Nat.add (α 1) g) d = false :=
       nat_beq_false.mpr (by rw [← hg0]; exact hopp 1 0)
@@ -1965,9 +1968,10 @@ def allCanonicalHodgeTuples (d t1 t2 t3 t4 mode : ℕ) (gs ps U Urest : List ℕ
     genRange d g t1 t2 t3 t4 mode g ((3 * d - g) / 5) false false (fun _ ↦ 0) [] ps U Urest).map
     toFin6
 
-/-- **ÜRETİCİNİN TAM KANONİK LİSTE TAMLIK TEOREMİ (`mem_allCanonicalHodgeTuples`)**:
-Her sıralı, ilkel, karşıt-çiftsiz, `α 0 ∈ gs` ve `∀ i, α 0 ≤ Nat.gcd (α i) d` sağlayan
-`IsShiodaHodgeGeneral 2 d α` 6-lısı, `allCanonicalHodgeTuples` listesinin kesin bir elemanıdır. -/
+/-- **FULL CANONICAL LIST COMPLETENESS THEOREM FOR THE GENERATOR (`mem_allCanonicalHodgeTuples`)**:
+Every sorted, primitive, opposite-pair-free `IsShiodaHodgeGeneral 2 d α` 6-tuple satisfying
+`α 0 ∈ gs` and `∀ i, α 0 ≤ Nat.gcd (α i) d` is an exact element of the list
+`allCanonicalHodgeTuples`. -/
 theorem mem_allCanonicalHodgeTuples {d t1 t2 t3 t4 mode : ℕ} {gs ps U Urest : List ℕ}
     (hd : 3 ≤ d)
     (ht1 : 1 ≤ t1 ∧ t1 < d ∧ Nat.Coprime t1 d)
@@ -1997,9 +2001,9 @@ theorem mem_allCanonicalHodgeTuples {d t1 t2 t3 t4 mode : ℕ} {gs ps U Urest : 
   refine List.mem_map.mpr ⟨ofFin6 α, ?_, toFin6_ofFin6 α⟩
   exact List.mem_flatMap.mpr ⟨α 0, hgmem, hmem⟩
 
--- === Kapanış Doğrulayıcısı (3+3 Yüzey Birleşimi ∨ Bilinen Tanık Yörüngesi) ===
+-- === Closure Verifier (3+3 Surface Join ∨ Known Witness Orbit) ===
 
-/-- Tek bir `(a, b, c)` üçlüsünün `1 :: U` birimleri üzerinde saf `(1,1)` yüzey birleşimi testi. -/
+/-- Pure `(1,1)` surface join test for a single triple `(a, b, c)` over units `1 :: U`. -/
 def check33Triple (d d2 a b c : Nat) (U1 : List Nat) : Bool :=
   let s := Nat.mod (Nat.add (Nat.add a b) c) d
   let k := Nat.mod (Nat.sub d s) d
@@ -2008,7 +2012,7 @@ def check33Triple (d d2 a b c : Nat) (U1 : List Nat) : Bool :=
     Nat.beq (Nat.add (Nat.add (Nat.mod (Nat.mul t a) d) (Nat.mod (Nat.mul t b) d))
       (Nat.add (Nat.mod (Nat.mul t c) d) (Nat.mod (Nat.mul t k) d))) d2)
 
-/-- `Tuple6` üzerinde `10` olası `{0, i, j}` üçlüsüyle saf `HasShioda33SurfaceJoin` testi. -/
+/-- Pure `HasShioda33SurfaceJoin` test over `10` possible `{0, i, j}` triples on `Tuple6`. -/
 def hasShioda33Bool (d : Nat) (U1 : List Nat) (x : Tuple6) : Bool :=
   let d2 := Nat.mul 2 d
   let a0 := x.1; let a1 := x.2.1; let a2 := x.2.2.1
@@ -2019,7 +2023,7 @@ def hasShioda33Bool (d : Nat) (U1 : List Nat) (x : Tuple6) : Bool :=
   check33Triple d d2 a0 a2 a5 U1 || check33Triple d d2 a0 a3 a4 U1 ||
   check33Triple d d2 a0 a3 a5 U1 || check33Triple d d2 a0 a4 a5 U1
 
-/-- 6 elemanlı liste eklemeli sıralaması (`inWitnessOrbitBool` için). -/
+/-- Insertion sort of a 6-element list (for `inWitnessOrbitBool`). -/
 def insertNat (a : Nat) : List Nat → List Nat
   | [] => [a]
   | b :: bs => bif Nat.ble a b then a :: b :: bs else b :: insertNat a bs
@@ -2041,13 +2045,13 @@ def scaleTuple6 (d t : Nat) (x : Tuple6) : Tuple6 :=
    Nat.mod (Nat.mul t x.2.2.2.1) d, Nat.mod (Nat.mul t x.2.2.2.2.1) d,
    Nat.mod (Nat.mul t x.2.2.2.2.2) d)
 
-/-- `x`'in bir `t ∈ Uall` ile `W` tanık listesinin Galois × `S₆` yörüngesinde olup olmadığı. -/
+/-- Whether `x` lies in the Galois × `S₆` orbit of the witness list `W` for some `t ∈ Uall`. -/
 def inWitnessOrbitBool (d : Nat) (W : List Tuple6) (Uall : List Nat) (x : Tuple6) : Bool :=
   Uall.any (fun t ↦
     let sx := sortTuple6List (scaleTuple6 d t x)
     W.any (fun w ↦ eqListNat sx (sortTuple6List w)))
 
-/-- Birleşik kapanış testi: ya doğrudan `3+3`, ya da bilinen tanık yörüngesinde. -/
+/-- Combined closure test: either directly `3+3`, or in a known witness orbit. -/
 def checkClosedBool (d : Nat) (W : List Tuple6) (U1 Uall : List Nat) (x : Tuple6) : Bool :=
   hasShioda33Bool d U1 x || inWitnessOrbitBool d W Uall x
 
@@ -2226,8 +2230,8 @@ theorem checkClosedBool_sound {d K : ℕ} (hd : 3 ≤ d) {W : List Tuple6} {U Ua
       rwa [heq'] at hperm
     exact closesToPure33_of_scale (by omega) (hUall t htU) hα.1 hsc
 
-/-- Eksiksiz `g`-bölen kontrolü: `g ∉ gs` ise her `k ≥ g` (`k ∣ d, k < d`) ortak bir `p ∈ ps`
-asalıyla bölünür, dolayısıyla hiçbir ilkel 6-lının minimum böleni `g` olamaz! -/
+/-- Exhaustive `g`-divisor check: if `g ∉ gs`, then every `k ≥ g` (`k ∣ d, k < d`) is divisible by
+a common prime `p ∈ ps`, so no primitive 6-tuple can have minimum divisor `g`! -/
 private lemma mem_validGs_of_primitive {d : ℕ} (hd : 3 ≤ d) {gs ps : List ℕ}
     (hps : ∀ p ∈ ps, 2 ≤ p ∧ p ∣ d)
     (hchk : (List.range (d / 2 + 1)).all (fun g ↦ Nat.beq g 0 || !Nat.beq (Nat.mod d g) 0 ||
@@ -2264,7 +2268,7 @@ private lemma mem_validGs_of_primitive {d : ℕ} (hd : 3 ≤ d) {gs ps : List �
     have := Nat.le_of_dvd (by omega) hpd
     omega
 
-/-- Yardımcı: `UnitsHalfSound` + `Uall` sağlamlıklarını tek çekirdek `decide +kernel` ile kurar. -/
+/-- Helper: establishes `UnitsHalfSound` + `Uall` soundness via a single kernel `decide +kernel`. -/
 private lemma unitsHalfSound_of_check (d : ℕ) (U : List ℕ)
     (h1 : U.all (fun t ↦ Nat.ble 1 t && Nat.blt t d && Nat.beq (Nat.gcd t d) 1) = true)
     (h2 : (List.range (d / 2 + 1)).all (fun t ↦ Nat.blt t 2 || !Nat.beq (Nat.gcd t d) 1 ||
@@ -2286,10 +2290,11 @@ private lemma uallCoprime_of_check (d : ℕ) (Uall : List ℕ)
     ∀ t ∈ Uall, Nat.Coprime t d := fun t ht ↦
   nat_beq_true.mp (List.all_eq_true.mp h t ht)
 
-/-- **EVRENSEL PRİMİTİF KAPANIM KÖPRÜSÜ (`primitive_universal_closure_of_genCheck`)**:
-Bir `d ≥ 3` derecesinde `gs` tüm ilkel minimum bölenleri kapsıyorsa ve her `g ∈ gs` için
-`genRange` ile üretilen her kanonik 6-lı `checkClosedBool = true` veriyorsa, `d` derecesindeki
-**HER** ilkel karşıt-çiftsiz Shioda–Hodge 6-lısı `≤ K` adımda saf `(1,1)` yüzeylerle kapanır! -/
+/-- **UNIVERSAL PRIMITIVE CLOSURE BRIDGE (`primitive_universal_closure_of_genCheck`)**:
+At a degree `d ≥ 3`, if `gs` covers all primitive minimum divisors and for every `g ∈ gs`,
+every canonical 6-tuple generated by `genRange` gives `checkClosedBool = true`, then **EVERY**
+primitive opposite-pair-free Shioda–Hodge 6-tuple at degree `d` closes via pure `(1,1)` surfaces
+in `≤ K` steps! -/
 private lemma primitive_universal_closure_of_split {d K : ℕ} (hd : 3 ≤ d)
     {W : List Tuple6} {U Uall gs ps : List ℕ}
     (hU : UnitsHalfSound d U) (hUall : ∀ t ∈ Uall, Nat.Coprime t d)
@@ -2321,7 +2326,7 @@ private lemma primitive_universal_closure_of_split {d K : ℕ} (hd : 3 ≤ d)
     rwa [heq] at h1
   exact closesToPure33_of_scale (by omega) ht_cop hα.1 hcl_sc
 
-/-- Tek-parçalı `g` için `genRange` tüm-kapalı kontrolü yardımcı lemması. -/
+/-- Helper lemma checking all-closed on `genRange` for a single-chunk `g`. -/
 private lemma genRange_all_closed_hit {d g t1 t2 t3 t4 mode lo1 hi1 : ℕ}
     {useInv useDivs : Bool} {invFn : ℕ → ℕ} {ms ps U Urest Uall : List ℕ} {W : List Tuple6}
     (hd : 3 ≤ d)
@@ -2347,7 +2352,7 @@ private lemma genRange_all_closed_hit {d g t1 t2 t3 t4 mode lo1 hi1 : ℕ}
     (mem_genRange_of_canonical hd ht1 ht2 ht3 ht4 hmode hinv hdivs hps hU hUrest
       hmono hα hopp hprim hg0 hgcd hlex1 ha1_lo ha1_hi)
 
-/-- `α 0 = g` iken `α 1` her zaman `[g, (3 * d - g) / 5]` aralığındadır. -/
+/-- When `α 0 = g`, `α 1` always lies in the interval `[g, (3 * d - g) / 5]`. -/
 private lemma canonical_a1_bounds {d g : ℕ} (hd : 3 ≤ d) {α : Fin 6 → ℕ}
     (hmono : Monotone α) (hα : IsShiodaHodgeGeneral 2 d α) (hg0 : α 0 = g) :
     g ≤ α 1 ∧ α 1 ≤ (3 * d - g) / 5 := by
@@ -2358,7 +2363,7 @@ private lemma canonical_a1_bounds {d g : ℕ} (hd : 3 ≤ d) {α : Fin 6 → ℕ
   have h15 : α 1 ≤ α 5 := hmono (by decide)
   omega
 
-/-- Küçük/hızlı dereceler için tek satırlık ilkel tam kapanış kurucusu (tüm `g ∈ gs`). -/
+/-- One-line primitive full closure builder for small/fast degrees (all `g ∈ gs`). -/
 private lemma primitive_universal_of_fastAll {d K t1 t2 t3 t4 mode : ℕ}
     {W : List Tuple6} {U Urest Uall gs ps : List ℕ}
     (hd : 3 ≤ d)
@@ -2388,8 +2393,8 @@ private lemma primitive_universal_of_fastAll {d K t1 t2 t3 t4 mode : ℕ}
     (fun h ↦ by cases h) (fun h ↦ by cases h) hps hU.1 hUrest hg_ok
     hmono hα hopp hprim rfl hgcd hlex1 hb.1 hb.2
 
-/-- Her bölen `m ∣ d` (`3 ≤ m`) ilkel kapanıyorsa, `d` üzerindeki **TÜM** karşıt-çiftsiz
-Shioda–Hodge 6-lıları (ilkel veya ilkel-olmayan!) `≤ K` adımda kapanır! -/
+/-- If every divisor `m ∣ d` (`3 ≤ m`) closes primitively, then **ALL** opposite-pair-free
+Shioda–Hodge 6-tuples on `d` (primitive or non-primitive!) close in `≤ K` steps! -/
 private lemma full_universal_of_all_divisors {d K : ℕ} (hd : 3 ≤ d)
     (hdivs : ∀ m : ℕ, 3 ≤ m → m ∣ d →
       ∀ α' : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 m α' → (∀ i j : Fin 6, α' i + α' j ≠ m) →
@@ -2422,7 +2427,7 @@ private lemma mem_divisors_of_check (d : ℕ) (ms : List ℕ)
 
 end PrunedCanonicalGeneratorAndSoundness
 
--- === BÖLÜM 4: Evrensel `∀ α` Tam Kapanış Teoremleri (d = 60, X₁₀₄⁴, X₁₁₂⁴, X₁₀₂⁴) ===
+-- === SECTION 4: Universal `∀ α` Full Closure Theorems (d = 60, X₁₀₄⁴, X₁₁₂⁴, X₁₀₂⁴) ===
 
 section UniversalFermatFourfoldCompleteness
 
@@ -2901,7 +2906,7 @@ private lemma inv102_sound : InvSound 102 inv102 :=
   invSound_of_check 102 inv102 (by decide +kernel)
 
 
-/-- `d = 60` birim-dışı `3` non-`3+3` kalıntısının 1 adımlı saf `(1,1)` kapanışları. -/
+/-- 1-step pure `(1,1)` closures of the `3` non-unit non-`3+3` residual cases at `d = 60`. -/
 private lemma fermat_d60_nonunit_three_survivors_closed :
     ClosesToPure33ByTwoPairSteps 1 60 ![3, 4, 15, 51, 52, 55] ∧
     ClosesToPure33ByTwoPairSteps 1 60 ![3, 4, 25, 45, 51, 52] ∧
@@ -3928,12 +3933,12 @@ private lemma prim_closed_d102 :
       hmono hα hopp hprim hg0 hgcd' hlex1 hb.1 hb.2
 
 
-/-- **`d = 60` BİRİM KARŞIT-ÇİFTSİZ EVRENSEL EKSIKSİZLİK TEOREMİ (`400/400`)
+/-- **`d = 60` UNIT OPPOSITE-PAIR-FREE UNIVERSAL EXHAUSTIVENESS THEOREM (`400/400`)
 (`fermat_d60_unit_exhaustive_universal_closure`)**:
-`d = 60` derecesinde en az bir birim koordinat (`∃ i, Nat.Coprime (α i) 60`) taşıyan **HER**
-karşıt-çiftsiz Shioda–Hodge 6-lısı (`∀ α : Fin 6 → ℕ`) Python'a sıfır bağımlılıkla Lean 4
-çekirdeğinde `≤ 1` saf `(1,1)` iki-çiftli koni-birleşimi adımında `HasShioda33SurfaceJoin`'e
-kapanır (`∃ k ≤ 1, ClosesToPure33ByTwoPairSteps k 60 α`)! -/
+At degree `d = 60`, **EVERY** opposite-pair-free Shioda–Hodge 6-tuple (`∀ α : Fin 6 → ℕ`)
+carrying at least one unit coordinate (`∃ i, Nat.Coprime (α i) 60`) closes to
+`HasShioda33SurfaceJoin` in `≤ 1` pure `(1,1)` two-pair cone-join step in the Lean 4 kernel
+with zero dependency on Python (`∃ k ≤ 1, ClosesToPure33ByTwoPairSteps k 60 α`)! -/
 theorem fermat_d60_unit_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 60 α → (∀ i j : Fin 6, α i + α j ≠ 60) →
       (∃ i : Fin 6, Nat.Coprime (α i) 60) →
@@ -3943,11 +3948,11 @@ theorem fermat_d60_unit_exhaustive_universal_closure :
     Nat.eq_one_of_dvd_one (hi0 ▸ Nat.dvd_gcd (tupleGcd_dvd_apply 60 α i0) (tupleGcd_dvd_d 60 α))
   exact prim_closed_d60 α hα hopp hprim
 
-/-- **`X₆₀⁴` TÜM `10` BÖLEN (`{3, 4, 5, 6, 10, 12, 15, 20, 30, 60}`) EVRENSEL EKSIKSİZLİK TEOREMİ
+/-- **`X₆₀⁴` ALL `10` DIVISORS (`{3, 4, 5, 6, 10, 12, 15, 20, 30, 60}`) UNIVERSAL COMPLETENESS THEOREM
 (`fermat_X60_all_divisors_exhaustive_universal_closure`)**:
-`X₆₀⁴` üzerindeki **HER** karşıt-çiftsiz Shioda–Hodge 6-lısı (`∀ α : Fin 6 → ℕ`, ilkellik veya
-birimlik varsayımı OLMADAN — tüm `738/738` yörünge!) `≤ 1` saf `(1,1)` iki-çiftli koni-birleşimi
-adımında `HasShioda33SurfaceJoin`'e kapanır! -/
+**EVERY** antipodal-pair-free Shioda–Hodge 6-tuple on `X₆₀⁴` (`∀ α : Fin 6 → ℕ`, WITHOUT primitivity or
+unit assumptions — all `738/738` orbits!) closes to `HasShioda33SurfaceJoin` in `≤ 1` pure `(1,1)`
+two-pair cone-join step! -/
 theorem fermat_X60_all_divisors_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 60 α → (∀ i j : Fin 6, α i + α j ≠ 60) →
       ∃ k ≤ 1, ClosesToPure33ByTwoPairSteps k 60 α := by
@@ -3968,12 +3973,12 @@ theorem fermat_X60_all_divisors_exhaustive_universal_closure :
   · obtain ⟨k, hk, h⟩ := prim_closed_d30 α' hsh' hopp' hprim'; exact ⟨k, by omega, h⟩
   · exact prim_closed_d60 α' hsh' hopp' hprim'
 
-/-- **`X₁₀₄⁴` TÜM `6` BÖLEN (`{4, 8, 13, 26, 52, 104}`) EVRENSEL EKSIKSİZLİK TEOREMİ
+/-- **`X₁₀₄⁴` ALL `6` DIVISORS (`{4, 8, 13, 26, 52, 104}`) UNIVERSAL COMPLETENESS THEOREM
 (`fermat_X104_exhaustive_universal_closure`)**:
-Rinaldi (Eylül 2026) `m ≤ 100` eşiğinin üstündeki **`X₁₀₄⁴`** (`104 = 2³·13`) üzerindeki **HER**
-karşıt-çiftsiz Shioda–Hodge 6-lısı (`∀ α : Fin 6 → ℕ`, tüm bölenler ve tüm `76/76` yörünge!)
-Python'a sıfır bağımlılıkla Lean 4 çekirdeğinde `≤ 1` saf `(1,1)` iki-çiftli koni-birleşimi
-adımında `HasShioda33SurfaceJoin`'e kapanır! -/
+**EVERY** antipodal-pair-free Shioda–Hodge 6-tuple on **`X₁₀₄⁴`** (`104 = 2³·13`), above Rinaldi's
+(September 2026) `m ≤ 100` threshold (`∀ α : Fin 6 → ℕ`, all divisors and all `76/76` orbits!),
+closes to `HasShioda33SurfaceJoin` in `≤ 1` pure `(1,1)` two-pair cone-join step in the Lean 4
+kernel with zero dependency on Python! -/
 theorem fermat_X104_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 104 α → (∀ i j : Fin 6, α i + α j ≠ 104) →
       ∃ k ≤ 1, ClosesToPure33ByTwoPairSteps k 104 α := by
@@ -3989,12 +3994,12 @@ theorem fermat_X104_exhaustive_universal_closure :
   · exact prim_closed_d52 α' hsh' hopp' hprim'
   · exact prim_closed_d104 α' hsh' hopp' hprim'
 
-/-- **`X₁₁₂⁴` TÜM `8` BÖLEN (`{4, 7, 8, 14, 16, 28, 56, 112}`) EVRENSEL EKSIKSİZLİK TEOREMİ
+/-- **`X₁₁₂⁴` ALL `8` DIVISORS (`{4, 7, 8, 14, 16, 28, 56, 112}`) UNIVERSAL COMPLETENESS THEOREM
 (`fermat_X112_exhaustive_universal_closure`)**:
-Rinaldi (Eylül 2026) `m ≤ 100` eşiğinin üstündeki **`X₁₁₂⁴`** (`112 = 2⁴·7`) üzerindeki **HER**
-karşıt-çiftsiz Shioda–Hodge 6-lısı (`∀ α : Fin 6 → ℕ`, tüm bölenler ve tüm `128/128` yörünge!)
-Python'a sıfır bağımlılıkla Lean 4 çekirdeğinde `≤ 1` saf `(1,1)` iki-çiftli koni-birleşimi
-adımında `HasShioda33SurfaceJoin`'e kapanır! -/
+**EVERY** antipodal-pair-free Shioda–Hodge 6-tuple on **`X₁₁₂⁴`** (`112 = 2⁴·7`), above Rinaldi's
+(September 2026) `m ≤ 100` threshold (`∀ α : Fin 6 → ℕ`, all divisors and all `128/128` orbits!),
+closes to `HasShioda33SurfaceJoin` in `≤ 1` pure `(1,1)` two-pair cone-join step in the Lean 4
+kernel with zero dependency on Python! -/
 theorem fermat_X112_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 112 α → (∀ i j : Fin 6, α i + α j ≠ 112) →
       ∃ k ≤ 1, ClosesToPure33ByTwoPairSteps k 112 α := by
@@ -4013,12 +4018,12 @@ theorem fermat_X112_exhaustive_universal_closure :
   · exact prim_closed_d56 α' hsh' hopp' hprim'
   · exact prim_closed_d112 α' hsh' hopp' hprim'
 
-/-- **`X₁₀₂⁴` TÜM `6` BÖLEN (`{3, 6, 17, 34, 51, 102}`) EVRENSEL EKSIKSİZLİK TEOREMİ
+/-- **`X₁₀₂⁴` ALL `6` DIVISORS (`{3, 6, 17, 34, 51, 102}`) UNIVERSAL COMPLETENESS THEOREM
 (`fermat_X102_exhaustive_universal_closure`)**:
-Rinaldi (Eylül 2026) `m ≤ 100` eşiğinin üstündeki 3 farklı asallı **`X₁₀₂⁴`** (`102 = 2·3·17`)
-üzerindeki **HER** karşıt-çiftsiz Shioda–Hodge 6-lısı (`∀ α : Fin 6 → ℕ`, tüm bölenler ile tüm
-birim ve birim-dışı `95/95` yörünge!) Python'a sıfır bağımlılıkla Lean 4 çekirdeğinde `≤ 2` saf
-`(1,1)` iki-çiftli koni-birleşimi adımında `HasShioda33SurfaceJoin`'e kapanır! -/
+**EVERY** antipodal-pair-free Shioda–Hodge 6-tuple on **`X₁₀₂⁴`** (`102 = 2·3·17`) with 3 distinct
+primes, above Rinaldi's (September 2026) `m ≤ 100` threshold (`∀ α : Fin 6 → ℕ`, all unit and
+non-unit `95/95` orbits across all divisors!), closes to `HasShioda33SurfaceJoin` in `≤ 2` pure
+`(1,1)` two-pair cone-join steps in the Lean 4 kernel with zero dependency on Python! -/
 theorem fermat_X102_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 102 α → (∀ i j : Fin 6, α i + α j ≠ 102) →
       ∃ k ≤ 2, ClosesToPure33ByTwoPairSteps k 102 α := by
@@ -4034,11 +4039,11 @@ theorem fermat_X102_exhaustive_universal_closure :
   · obtain ⟨k, hk, h⟩ := prim_closed_d51 α' hsh' hopp' hprim'; exact ⟨k, by omega, h⟩
   · exact prim_closed_d102 α' hsh' hopp' hprim'
 
-/-- **ANA EVRENSEL EKSIKSİZLİK SENTEZİ**
+/-- **MASTER UNIVERSAL COMPLETENESS SYNTHESIS**
 (`fermat_exhaustive_universal_completeness_master_synthesis`):
-`X₆₀⁴`, `X₁₀₄⁴`, `X₁₁₂⁴` ve `X₁₀₂⁴` Fermat 4-katlılarındaki tüm karşıt-çiftsiz Shioda–Hodge
-6-lılarının (`∀ α : Fin 6 → ℕ`, tüm bölenler dâhil!) Python'a sıfır bağımlılıkla saf `(1,1)`
-iki-çiftli koni-birleşimiyle `HasShioda33SurfaceJoin`'e kapandığını tek teoremde birleştirir! -/
+Unifies in a single theorem that all antipodal-pair-free Shioda–Hodge 6-tuples on the Fermat
+4-folds `X₆₀⁴`, `X₁₀₄⁴`, `X₁₁₂⁴`, and `X₁₀₂⁴` (`∀ α : Fin 6 → ℕ`, including all divisors!)
+close to `HasShioda33SurfaceJoin` via pure `(1,1)` two-pair cone-join with zero dependency on Python! -/
 theorem fermat_exhaustive_universal_completeness_master_synthesis :
     (∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 60 α → (∀ i j : Fin 6, α i + α j ≠ 60) →
       ∃ k ≤ 1, ClosesToPure33ByTwoPairSteps k 60 α) ∧

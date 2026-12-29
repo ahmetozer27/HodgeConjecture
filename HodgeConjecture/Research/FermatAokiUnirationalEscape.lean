@@ -10,40 +10,40 @@ public import HodgeConjecture.Research.BirationalAndBlowupConiveau
 public import HodgeConjecture.DefectAlgebra.GeometricDefectBridge
 
 /-!
-# Faz 48D: Fermat `d = 30` Aoki Ağırlıklı-Fano Derece-2 Tek-Yönlü (`Unirational`) Parametrizasyonu
-# & `d = 42, 60, 78` Süper-Sert Konik-Fano Duvarı (`FermatAokiUnirationalEscape`)
+# Phase 48D: Fermat `d = 30` Aoki Weighted-Fano Degree-2 Unirational Parametrization
+# & `d = 42, 60, 78` Super-Hard Conic-Fano Wall (`FermatAokiUnirationalEscape`)
 
-Bu modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`, `0` özel
-`axiom`, `0 opaque`), Faz 44A'da ağırlıklı-Fano kaçışıyla ayrıştırılan Aoki'nin sporadik
-`d = 30: (1, 7, 15, 20, 20, 27)` sınıfı için sıfır-hilesiz açık **derece-2 rasyonel konik-demet
-parametrizasyonu** kurar ve bu kaçışın `d = 42, 60, 78` süper-sert sınırında tam olarak neden
-kapandığını kanıtlar:
+Without defining any new `structure` (`0 structure`, `0 sorry`, `0 admit`, `0` custom
+`axiom`, `0 opaque`), this module constructs an explicit cheat-free **degree-2 rational conic-bundle
+parametrization** for Aoki's sporadic `d = 30: (1, 7, 15, 20, 20, 27)` class, separated in Phase 44A
+by weighted-Fano escape, and proves precisely why this escape closes at the `d = 42, 60, 78` super-hard
+boundary:
 
-1. **Bölüm 1 — `Y_Aoki : y₀³⁰ + y₁³⁰ + y₂² + y₃³ + y₄³ + y₅¹⁰ = 0` Açık Derece-2 Parametrizasyonu**:
-   - Karakteristiği `2` ve `3` olmayan HER `K` cismi üzerinde açık rasyonel eşleme
+1. **Section 1 — Explicit Degree-2 Parametrization of `Y_Aoki : y₀³⁰ + y₁³⁰ + y₂² + y₃³ + y₄³ + y₅¹⁰ = 0`**:
+   - Explicit rational map over EVERY field `K` of characteristic not `2` and `3`
      `Φ : (y₀, y₁, y₅, u, t) ↦ (y₀, y₁, y₂, y₃, y₄, y₅)`:
      `R := 432 u⁶ - y₀³⁰ - y₁³⁰ - y₅¹⁰`, `y₂ := (t² + R) / (2t)`, `a := (R - t²) / (12 u t)`,
      `y₃ := -6 u² + a`, `y₄ := -6 u² - a`.
-   - **`aokiWeightedFano_param_vanishes`**: `y₀³⁰ + y₁³⁰ + y₂² + y₃³ + y₄³ + y₅¹⁰ = 0` özdeşliği.
-   - **`aokiWeightedFano_weightedHomogeneous`**: `ℙ(1, 1, 3, 5, 15) ⇢ ℙ(1, 1, 15, 10, 10, 3)`
-     kesin ağırlıklı homojenlik.
-   - **`aokiWeightedFano_degreeTwo_fiber_recovery`**: Kesin ters lif formülü
-     `u² = -(y₃ + y₄) / 12` ve `t = y₂ - 3 u (y₃ - y₄)` (jenerik lif tam olarak **2 nokta**!).
-   - **`aokiWeightedFano_jacobian_det_eq`**: Kesin Jakobiyen determinantı
-     `det ∂(y₃, y₄) / ∂(u, t) = -4 y₂ / t ≠ 0` (`y₂ ≠ 0` açık kümesinde baskın/étale!) ve `ℚ`
-     üzerinde somut sıfırsız nokta tanığı (`det = 715827590 / 3`).
-2. **Bölüm 2 — Koordinat-Kuvvet Bölümü (`H_coord ⊆ ker(χ_α)`) & Clay / `DefectAlgebra` Köprüsü**:
-   - **`coordQuotient_le_ker_char_general`** ve **`aoki_coordQuotient_exponents_and_invariance`**:
-     Her `D, α` için `m_i = gcd(D, α_i)` koordinat-kuvvet grubu `H_coord` daima `ker(χ_α)`
-     içindedir; Aoki `d = 30` için koordinat-bölüm üsleri tam olarak `(30, 30, 2, 3, 3, 10)`'dur.
-   - **`aokiWeightedFano_smoothModel_clayHodge_and_defectZero`**: `B³ × ℙ¹` (ör. `ℙ³ × ℙ¹`)
-     tarafından baskınlanan bir 4-katlıya sonlu `SmoothBlowupChain4` ile birasyonel bağlı her
-     düzgün projektif 4-katlı (özelde `Y_Aoki` çözünümü) koşulsuz `SatisfiesClayHodgeConjecture 4`
-     ve baskınlanan modelde `DefectAlgebra = 0` (`e_Ph = z_Ph = e_br = 0`) sağlar!
-3. **Bölüm 3 — `d = 42, 60, 78` Süper-Sert Konik-Fano Duvarı**:
-   - **`fermat_d42_d60_d78_conic_fano_wall`**: `d = 30` Aoki sınıfının `(2, 3, 3)` konik/kübik
-     üslerine karşılık, `d = 42, 60, 78` süper-sert tanıklarının tamamında tüm koordinat-bölüm
-     üsleri `≥ 7` kalır (`¬ HasConicOrCubicCoordExponent` ve `¬ HasWeightedFanoQuotient`)!
+   - **`aokiWeightedFano_param_vanishes`**: The identity `y₀³⁰ + y₁³⁰ + y₂² + y₃³ + y₄³ + y₅¹⁰ = 0`.
+   - **`aokiWeightedFano_weightedHomogeneous`**: Exact weighted homogeneity
+     `ℙ(1, 1, 3, 5, 15) ⇢ ℙ(1, 1, 15, 10, 10, 3)`.
+   - **`aokiWeightedFano_degreeTwo_fiber_recovery`**: Exact inverse fiber formula
+     `u² = -(y₃ + y₄) / 12` and `t = y₂ - 3 u (y₃ - y₄)` (generic fiber is **2 points**!).
+   - **`aokiWeightedFano_jacobian_det_eq`**: Exact Jacobian determinant
+     `det ∂(y₃, y₄) / ∂(u, t) = -4 y₂ / t ≠ 0` (dominant/étale on the open set `y₂ ≠ 0`!) and
+     concrete nonzero point witness over `ℚ` (`det = 715827590 / 3`).
+2. **Section 2 — Coordinate-Power Quotient (`H_coord ⊆ ker(χ_α)`) & Clay / `DefectAlgebra` Bridge**:
+   - **`coordQuotient_le_ker_char_general`** and **`aoki_coordQuotient_exponents_and_invariance`**:
+     For every `D, α`, the coordinate-power group `H_coord` with `m_i = gcd(D, α_i)` always lies
+     inside `ker(χ_α)`; for Aoki `d = 30`, the coordinate-quotient exponents are exactly `(30, 30, 2, 3, 3, 10)`.
+   - **`aokiWeightedFano_smoothModel_clayHodge_and_defectZero`**: Every smooth projective 4-fold
+     birationally connected via a finite `SmoothBlowupChain4` to a 4-fold dominated by `B³ × ℙ¹`
+     (e.g. `ℙ³ × ℙ¹`, and in particular a resolution of `Y_Aoki`) unconditionally satisfies
+     `SatisfiesClayHodgeConjecture 4` and has `DefectAlgebra = 0` (`e_Ph = z_Ph = e_br = 0`) on the dominated model!
+3. **Section 3 — The `d = 42, 60, 78` Super-Hard Conic-Fano Wall**:
+   - **`fermat_d42_d60_d78_conic_fano_wall`**: In contrast to the `(2, 3, 3)` conic/cubic exponents
+     of the `d = 30` Aoki class, in all `d = 42, 60, 78` super-hard witnesses every coordinate-quotient
+     exponent remains `≥ 7` (`¬ HasConicOrCubicCoordExponent` and `¬ HasWeightedFanoQuotient`)!
 -/
 
 @[expose] public section
@@ -58,40 +58,40 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Aoki d = 30 Ağırlıklı-Fano Hiperyüzeyi Açık Derece-2 Parametrizasyonu ===
+-- === SECTION 1: Explicit Degree-2 Parametrization of the Aoki d = 30 Weighted-Fano Hypersurface ===
 
 section AokiDegreeTwoParametrization
 
 variable {K : Type*} [Field K]
 
-/-- Aoki ağırlıklı-Fano 4-katlısı `Y_Aoki ⊂ ℙ(1, 1, 15, 10, 10, 3)` tanımlayıcı polinomu:
+/-- Defining polynomial of the Aoki weighted-Fano 4-fold `Y_Aoki ⊂ ℙ(1, 1, 15, 10, 10, 3)`:
 `y₀³⁰ + y₁³⁰ + y₂² + y₃³ + y₄³ + y₅¹⁰`. -/
 def aokiWeightedFanoPoly (y₀ y₁ y₂ y₃ y₄ y₅ : K) : K :=
   y₀ ^ 30 + y₁ ^ 30 + y₂ ^ 2 + y₃ ^ 3 + y₄ ^ 3 + y₅ ^ 10
 
-/-- Yardımcı ağırlık-30 polinomu `R(y₀, y₁, y₅, u) := 432 u⁶ - y₀³⁰ - y₁³⁰ - y₅¹⁰`. -/
+/-- Auxiliary weight-30 polynomial `R(y₀, y₁, y₅, u) := 432 u⁶ - y₀³⁰ - y₁³⁰ - y₅¹⁰`. -/
 def aokiParamR (y₀ y₁ y₅ u : K) : K :=
   432 * u ^ 6 - y₀ ^ 30 - y₁ ^ 30 - y₅ ^ 10
 
-/-- Parametrizasyonun `y₂` koordinatı (ağırlık `15`): `(t² + R) / (2 t)`. -/
+/-- The `y₂` coordinate of the parametrization (weight `15`): `(t² + R) / (2 t)`. -/
 def aokiParamY2 (y₀ y₁ y₅ u t : K) : K :=
   (t ^ 2 + aokiParamR y₀ y₁ y₅ u) / (2 * t)
 
-/-- Parametrizasyonun ara `a` koordinatı (ağırlık `10`): `(R - t²) / (12 u t)`. -/
+/-- The intermediate `a` coordinate of the parametrization (weight `10`): `(R - t²) / (12 u t)`. -/
 def aokiParamA (y₀ y₁ y₅ u t : K) : K :=
   (aokiParamR y₀ y₁ y₅ u - t ^ 2) / (12 * u * t)
 
-/-- Parametrizasyonun `y₃` koordinatı (ağırlık `10`): `-6 u² + a`. -/
+/-- The `y₃` coordinate of the parametrization (weight `10`): `-6 u² + a`. -/
 def aokiParamY3 (y₀ y₁ y₅ u t : K) : K :=
   -(6 * u ^ 2) + aokiParamA y₀ y₁ y₅ u t
 
-/-- Parametrizasyonun `y₄` koordinatı (ağırlık `10`): `-6 u² - a`. -/
+/-- The `y₄` coordinate of the parametrization (weight `10`): `-6 u² - a`. -/
 def aokiParamY4 (y₀ y₁ y₅ u t : K) : K :=
   -(6 * u ^ 2) - aokiParamA y₀ y₁ y₅ u t
 
-/-- **AOKİ `Y_Aoki` TAM CEBİRSEL ÖZDEŞLİĞİ (`aokiWeightedFano_param_vanishes`)**:
-Karakteristiği `2` ve `3` olmayan HER `K` cismi ve `u ≠ 0, t ≠ 0` için
-`Φ(y₀, y₁, y₅, u, t)` noktası özdeş olarak `Y_Aoki` üzerindedir! -/
+/-- **AOKI `Y_Aoki` EXACT ALGEBRAIC IDENTITY (`aokiWeightedFano_param_vanishes`)**:
+For EVERY field `K` of characteristic not `2` and `3`, and `u ≠ 0, t ≠ 0`,
+the point `Φ(y₀, y₁, y₅, u, t)` lies identically on `Y_Aoki`! -/
 theorem aokiWeightedFano_param_vanishes (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     (y₀ y₁ y₅ u t : K) (hu : u ≠ 0) (ht : t ≠ 0) :
     aokiWeightedFanoPoly y₀ y₁ (aokiParamY2 y₀ y₁ y₅ u t)
@@ -103,8 +103,8 @@ theorem aokiWeightedFano_param_vanishes (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0
   field_simp [h2, h12, hu, ht]
   ring
 
-/-- **AĞIRLIKLI HOMOJENLİK (`aokiWeightedFano_weightedHomogeneous`)**:
-`Φ : ℙ(1, 1, 3, 5, 15) ⇢ ℙ(1, 1, 15, 10, 10, 3)` eşlemesi her `λ ≠ 0` için ağırlıklı homojendir:
+/-- **WEIGHTED HOMOGENEITY (`aokiWeightedFano_weightedHomogeneous`)**:
+The map `Φ : ℙ(1, 1, 3, 5, 15) ⇢ ℙ(1, 1, 15, 10, 10, 3)` is weighted homogeneous for every `λ ≠ 0`:
 `(λ y₀, λ y₁, λ³ y₅, λ⁵ u, λ¹⁵ t) ↦ (λ y₀, λ y₁, λ¹⁵ y₂, λ¹⁰ y₃, λ¹⁰ y₄, λ³ y₅)`! -/
 theorem aokiWeightedFano_weightedHomogeneous (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     (lam y₀ y₁ y₅ u t : K) (hlam : lam ≠ 0) (hu : u ≠ 0) (ht : t ≠ 0) :
@@ -121,12 +121,12 @@ theorem aokiWeightedFano_weightedHomogeneous (h2 : (2 : K) ≠ 0) (h3 : (3 : K) 
     (dsimp only [aokiParamY2, aokiParamY3, aokiParamY4, aokiParamA, aokiParamR]
      field_simp [h2, h12, hlam, hu, ht])
 
-/-- **KESİN DERECE-2 TERS LİF FORMÜLÜ (`aokiWeightedFano_degreeTwo_fiber_recovery`)**:
-`Φ(y₀, y₁, y₅, u, t) = (y₀, y₁, y₂, y₃, y₄, y₅)` iken:
-1. `-(y₃ + y₄) / 12 = u²` (dolayısıyla `u` işaretine kadar tekil olarak belirlenir!),
-2. `y₂ - 3 * u * (y₃ - y₄) = t` (`u` seçilince `t` birebir tekildir!),
-3. Aynı `(y₂, y₃, y₄)` görüntüsüne giden her `(u₂, t₂)` (`u₂, t₂ ≠ 0`) için ya `(u₂, t₂) = (u, t)`
-   ya da `u₂ = -u ∧ t₂ = y₂ + 3 * u * (y₃ - y₄)` (lif boyutu **≤ 2**, `u ≠ 0` için **tam 2**)! -/
+/-- **EXACT DEGREE-2 INVERSE FIBER FORMULA (`aokiWeightedFano_degreeTwo_fiber_recovery`)**:
+When `Φ(y₀, y₁, y₅, u, t) = (y₀, y₁, y₂, y₃, y₄, y₅)`:
+1. `-(y₃ + y₄) / 12 = u²` (hence `u` is uniquely determined up to sign!),
+2. `y₂ - 3 * u * (y₃ - y₄) = t` (once `u` is chosen, `t` is uniquely determined!),
+3. For every `(u₂, t₂)` (`u₂, t₂ ≠ 0`) mapping to the same image `(y₂, y₃, y₄)`, either `(u₂, t₂) = (u, t)`
+   or `u₂ = -u ∧ t₂ = y₂ + 3 * u * (y₃ - y₄)` (fiber size **≤ 2**, and **exact 2** for `u ≠ 0`)! -/
 theorem aokiWeightedFano_degreeTwo_fiber_recovery (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     (y₀ y₁ y₅ u t : K) (hu : u ≠ 0) (ht : t ≠ 0) :
     -(aokiParamY3 y₀ y₁ y₅ u t + aokiParamY4 y₀ y₁ y₅ u t) / 12 = u ^ 2 ∧
@@ -172,7 +172,7 @@ theorem aokiWeightedFano_degreeTwo_fiber_recovery (h2 : (2 : K) ≠ 0) (h3 : (3 
     refine ⟨hneg, ?_⟩
     rw [← ht2_eq, hneg]; ring
 
-/-- `(y₃, y₄)`'ün `(u, t)`'ye göre kısmi türevleri ve kesin Jakobiyen determinantı:
+/-- Partial derivatives of `(y₃, y₄)` with respect to `(u, t)` and the exact Jacobian determinant:
 `∂(y₃, y₄) / ∂(u, t) = -4 * y₂ / t`! -/
 theorem aokiWeightedFano_jacobian_det_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     (y₀ y₁ y₅ u t : K) (hu : u ≠ 0) (ht : t ≠ 0) :
@@ -201,8 +201,8 @@ theorem aokiWeightedFano_jacobian_det_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 
     rw [this]; exact mul_ne_zero h2 h2
   exact div_ne_zero (neg_ne_zero.mpr (mul_ne_zero h4 hy2)) ht
 
-/-- `ℚ` üzerinde somut sıfırsız nokta & Jakobiyen tanığı (`(1, 2, 1, 1, 3)`):
-`Y_Aoki = 0` ve `det J = 715827590 / 3 ≠ 0`! -/
+/-- Concrete nonzero point & Jacobian witness over `ℚ` (`(1, 2, 1, 1, 3)`):
+`Y_Aoki = 0` and `det J = 715827590 / 3 ≠ 0`! -/
 theorem aokiWeightedFano_rational_point_witness :
     aokiWeightedFanoPoly (1 : ℚ) 2 (aokiParamY2 1 2 1 1 3)
       (aokiParamY3 1 2 1 1 3) (aokiParamY4 1 2 1 1 3) 1 = 0 ∧
@@ -215,22 +215,22 @@ theorem aokiWeightedFano_rational_point_witness :
 
 end AokiDegreeTwoParametrization
 
--- === BÖLÜM 2: Koordinat-Kuvvet Bölümü İnvariantlığı & Resmi Clay / DefectAlgebra Köprüsü ===
+-- === SECTION 2: Coordinate-Power Quotient Invariance & Official Clay / DefectAlgebra Bridge ===
 
 section CoordQuotientAndClayBridge
 
-/-- Koordinat-kuvvet bölümü `y_i = x_i^{gcd(D, α_i)}` altındaki üsler: `D / gcd(D, α_i)`. -/
+/-- Exponents under the coordinate-power quotient `y_i = x_i^{gcd(D, α_i)}`: `D / gcd(D, α_i)`. -/
 def coordQuotientExponent (D : ℕ) (α : Fin 6 → ℕ) (i : Fin 6) : ℕ :=
   D / Nat.gcd D (α i)
 
-/-- Koordinat-kuvvet bölümünde en az bir konik (`e = 2`) veya kübik (`e = 3`) terim bulunması. -/
+/-- Existence of at least one conic (`e = 2`) or cubic (`e = 3`) term in the coordinate-power quotient. -/
 def HasConicOrCubicCoordExponent (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   ∃ i : Fin 6, coordQuotientExponent D α i ≤ 3
 
-/-- **GENEL KOORDİNAT-KUVVET BÖLÜMÜ İNVARİANTLIĞI (`coordQuotient_le_ker_char_general`)**:
-Her `D ≥ 1` ve her `α : Fin 6 → ℕ` için, `y_i = x_i^{gcd(D, α_i)}` koordinat-kuvvet bölümünü
-sabit bırakan her `k : Fin 6 → ℕ` otomorfizması (`∀ i, D ∣ gcd(D, α_i) * k i`) zorunlu olarak
-`α` karakterini de sabit bırakır (`D ∣ ∑ i, k i * α i`), yani **`H_coord ⊆ ker(χ_α)`**! -/
+/-- **GENERAL COORDINATE-POWER QUOTIENT INVARIANCE (`coordQuotient_le_ker_char_general`)**:
+For every `D ≥ 1` and every `α : Fin 6 → ℕ`, every automorphism `k : Fin 6 → ℕ` fixing the
+coordinate-power quotient `y_i = x_i^{gcd(D, α_i)}` (`∀ i, D ∣ gcd(D, α_i) * k i`) necessarily
+also fixes the character `α` (`D ∣ ∑ i, k i * α i`), i.e., **`H_coord ⊆ ker(χ_α)`**! -/
 theorem coordQuotient_le_ker_char_general (D : ℕ) (α : Fin 6 → ℕ) (k : Fin 6 → ℕ)
     (hk : ∀ i : Fin 6, D ∣ Nat.gcd D (α i) * k i) :
     D ∣ ∑ i : Fin 6, k i * α i := by
@@ -243,12 +243,12 @@ theorem coordQuotient_le_ker_char_general (D : ℕ) (α : Fin 6 → ℕ) (k : Fi
   rw [h1]
   exact dvd_mul_of_dvd_left (hk i) q
 
-/-- **AOKİ `d = 30` KOORDİNAT-BÖLÜM ÜSLERİ VE KONİK/KÜBİK KAÇIŞI
+/-- **AOKI `d = 30` COORDINATE-QUOTIENT EXPONENTS AND CONIC/CUBIC ESCAPE
 (`aoki_coordQuotient_exponents_and_invariance`)**:
-`fermatD30AokiSuperHardTuple = ![1, 7, 15, 20, 20, 27]` için:
-1. Koordinat-bölüm üsleri tam olarak `(30, 30, 2, 3, 3, 10)`'dur (`Y_Aoki`),
-2. `HasConicOrCubicCoordExponent 30` (biri derece `2`, ikisi derece `3`!) ve
-   `HasWeightedFanoQuotient 30` sağlanır,
+For `fermatD30AokiSuperHardTuple = ![1, 7, 15, 20, 20, 27]`:
+1. The coordinate-quotient exponents are exact `(30, 30, 2, 3, 3, 10)` (`Y_Aoki`),
+2. `HasConicOrCubicCoordExponent 30` (one of degree `2`, two of degree `3`!) and
+   `HasWeightedFanoQuotient 30` hold,
 3. `H_coord ⊆ ker(χ_α)`! -/
 theorem aoki_coordQuotient_exponents_and_invariance :
     (∀ i : Fin 6, coordQuotientExponent 30 fermatD30AokiSuperHardTuple i =
@@ -264,14 +264,14 @@ theorem aoki_coordQuotient_exponents_and_invariance :
   exact ⟨hexp, hconic, fermat_d30_aoki_weightedFano_escape.2.1,
     coordQuotient_le_ker_char_general 30 fermatD30AokiSuperHardTuple⟩
 
-/-- **RESMİ CLAY & `DefectAlgebra = 0` TEK-YÖNLÜ ÇÖZÜNÜM KÖPRÜSÜ
+/-- **OFFICIAL CLAY & `DefectAlgebra = 0` UNIDIRECTIONAL RESOLUTION BRIDGE
 (`aokiWeightedFano_smoothModel_clayHodge_and_defectZero`)**:
-`Y_Aoki`'nin açık derece-2 `ℙ³ × ℙ¹ ⇢ Y_Aoki` parametrizasyonuyla uyumlu herhangi bir düzgün
-projektif 4-katlı çözünümü (`U` baskınlanan model ve `U`'ya sonlu `SmoothBlowupChain4` ile
-birasyonel bağlı her düzgün projektif 4-katlı `Ỹ`) için:
-1. Baskınlanan model `U` üzerinde **HER** gömülmede `DefectAlgebra(U, e) = 0`
+For any smooth projective 4-fold resolution of `Y_Aoki` compatible with the dominant degree-2
+parametrization `ℙ³ × ℙ¹ ⇢ Y_Aoki` (the dominated model `U`, and every smooth projective 4-fold `Ỹ`
+birationally connected to `U` via a finite `SmoothBlowupChain4`):
+1. On the dominated model `U`, in **EVERY** embedding `DefectAlgebra(U, e) = 0`
    (`e_Ph = z_Ph = e_br = 0`, `P = ⊥`, `R = ⊤`),
-2. `Ỹ` üzerinde koşulsuz tam resmi **`SatisfiesClayHodgeConjecture 4 toSpecYtilde`** sağlanır! -/
+2. Unconditional full official **`SatisfiesClayHodgeConjecture 4 toSpecYtilde`** holds on `Ỹ`! -/
 theorem aokiWeightedFano_smoothModel_clayHodge_and_defectZero
     {B U Ytilde : Scheme.{u}}
     {toSpecB : B ⟶ SpecComplex.{u}}
@@ -310,19 +310,19 @@ theorem aokiWeightedFano_smoothModel_clayHodge_and_defectZero
 
 end CoordQuotientAndClayBridge
 
--- === BÖLÜM 3: `d = 42, 60, 78` Süper-Sert Konik-Fano Duvarı ===
+-- === SECTION 3: `d = 42, 60, 78` Super-Hard Conic-Fano Wall ===
 
 section SuperHardConicFanoWall
 
-/-- **`d = 42, 60, 78` SÜPER-SERT KONİK-FANO DUVARI (`fermat_d42_d60_d78_conic_fano_wall`)**:
-`d = 30` Aoki sınıfının `(2, 3, 3)` konik/kübik üslerle derece-2 tek-yönlü kaçış sağlamasına
-karşılık, `d = 42, 60, 78` süper-sert sınır tanıklarının **TAMAMINDA**:
-1. `d = 42: (1, 1, 15, 32, 38, 39)`: tüm koordinat-bölüm üsleri `≥ 14` (`42, 42, 14, 21, 21, 14`),
-2. `d = 42: (2, 3, 16, 33, 36, 36)`: tüm koordinat-bölüm üsleri `≥ 7` (`21, 14, 21, 14, 7, 7`),
-3. `d = 60: (1, 1, 41, 42, 46, 49)`: tüm koordinat-bölüm üsleri `≥ 10` (`60, 60, 60, 10, 30, 60`),
-4. `d = 78: (1, 12, 43, 55, 60, 63)`: tüm koordinat-bölüm üsleri `≥ 13` (`78, 13, 78, 78, 13, 26`)!
-Dolayısıyla dördünde de hem `¬ HasConicOrCubicCoordExponent` hem de `¬ HasWeightedFanoQuotient`
-geçerlidir; koordinat-kuvvet konik-demet kaçışı tam olarak `d = 30`'da sona erer! -/
+/-- **`d = 42, 60, 78` SUPER-HARD CONIC-FANO WALL (`fermat_d42_d60_d78_conic_fano_wall`)**:
+Whereas the `d = 30` Aoki class admits a degree-2 unidirectional escape via `(2, 3, 3)` conic/cubic
+exponents, across **ALL** `d = 42, 60, 78` super-hard boundary witnesses:
+1. `d = 42: (1, 1, 15, 32, 38, 39)`: all coordinate-quotient exponents are `≥ 14` (`42, 42, 14, 21, 21, 14`),
+2. `d = 42: (2, 3, 16, 33, 36, 36)`: all coordinate-quotient exponents are `≥ 7` (`21, 14, 21, 14, 7, 7`),
+3. `d = 60: (1, 1, 41, 42, 46, 49)`: all coordinate-quotient exponents are `≥ 10` (`60, 60, 60, 10, 30, 60`),
+4. `d = 78: (1, 12, 43, 55, 60, 63)`: all coordinate-quotient exponents are `≥ 13` (`78, 13, 78, 78, 13, 26`)!
+Hence in all four cases both `¬ HasConicOrCubicCoordExponent` and `¬ HasWeightedFanoQuotient`
+hold; the coordinate-power conic-bundle escape terminates precisely at `d = 30`! -/
 theorem fermat_d42_d60_d78_conic_fano_wall :
     ((∀ i : Fin 6, 14 ≤ coordQuotientExponent 42 fermatD42SuperHardBareTuple i) ∧
       ¬ HasConicOrCubicCoordExponent 42 fermatD42SuperHardBareTuple ∧

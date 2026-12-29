@@ -8,72 +8,72 @@ module
 public import HodgeConjecture.Research.AllWaffADEShiftK3InK3nOG6CaseIIAndThin1M2Closure
 
 /-!
-# Faz 145 (Rapor 51): Hiperyüzeyler Sentezi — Tüm-Derece `d ≥ 4` Şişirme Aileleri & Global Maksimum
-`151D` `X₆⁴/ℤ₃` (`145-THM-ALL-DEG-BLOWUP`), İlk Açık Fano 6-Katlı `X₄⁶` Coniveau-`≥ 2` Aileleri
-(`145-THM-X4-SIXFOLD-CONIVEAU2`), Açık `4 × 4` Koszul MF `S₃₀` (`30/30` Bölünemez Shioda Çekirdeği)
-& Tüm-Rank `W_obs = 0` (`145-THM-X6-S30-AND-ALLRANK-WOBS`), `Ku(X₄⁶)` `A₃` Gram/Mod-2/Top/`V₅`
-(`145-THM-KU-X4-6FOLD-A3-BALL-AND-V5`) & %100 BDPP-Bağışık `κ = 0` `S6-PureCY` / `S6-Enr`
+# Phase 145 (Report 51): Hypersurfaces Synthesis — All-Degree `d ≥ 4` Blowup Families & Global Maximum
+`151D` `X₆⁴/ℤ₃` (`145-THM-ALL-DEG-BLOWUP`), First Explicit Fano 6-Fold `X₄⁶` Coniveau-`≥ 2` Families
+(`145-THM-X4-SIXFOLD-CONIVEAU2`), Explicit `4 × 4` Koszul MF `S₃₀` (`30/30` Indivisible Shioda Kernel)
+& All-Rank `W_obs = 0` (`145-THM-X6-S30-AND-ALLRANK-WOBS`), `Ku(X₄⁶)` `A₃` Gram/Mod-2/Ball/`V₅`
+(`145-THM-KU-X4-6FOLD-A3-BALL-AND-V5`) & 100% BDPP-Immune `κ = 0` `S6-PureCY` / `S6-Enr`
 (`145-THM-S6-PURECY-BDPP-IMMUNE-MT`)
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 145'te iki-tur denetlenmiş beş ana teoremi + birleşik ana sentez teoremini
-(toplam 6 `public theorem`) Lean 4 + Mathlib4 çekirdeğinde sıfır-kayan-nokta biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes zero-floating-point in the Lean 4 + Mathlib4 kernel the five main theorems
+audited in two rounds in Phase 145 + the unified master synthesis theorem (6 `public theorem`s total):
 
-## Ana Teoremler
+## Main Theorems
 
 1. `phase145_all_degree_blowup_151d_sextic_bdpp_and_qfano_theorem` (`145-THM-ALL-DEG-BLOWUP`):
-   - **Tüm-Derece `(2, 2)` Ailesi (`X_d⁴ / ℤ_{d-2}`, `∀ d ≥ 4`):** Kesin şişirme koordinat
-     indirgemesi `t A + t^{d-1} B = t(A + t^{d-2} B)`, modüli boyutu `3 d (d + 1) - 18`
+   - **All-Degree `(2, 2)` Family (`X_d⁴ / ℤ_{d-2}`, `∀ d ≥ 4`):** Exact blowup coordinate
+     reduction `t A + t^{d-1} B = t(A + t^{d-2} B)`, moduli dimension `3 d (d + 1) - 18`
      (`108, 150, 198, 252, 312, 378` for `d = 6..11`), `p_g(S) = C(d-1, 2)²` (`9..2025`),
-     kapalı-form Noether/Chern kimlikleri `e(S) = d⁴ - 4 d³ + 7 d² - 6 d + 6`,
-     `b₂(S) = d⁴ - 4 d³ + 7 d² - 6 d + 4` ve tüm `d ≥ 4` için kesin Lefschetz/şişirme Betti
-     özdeşliği `(d - 2) b₂(S) = b₄^{prim}(X_d⁴) + (d - 3)` (`92, 274, 652, 1334, 2452, 4162,
+     closed-form Noether/Chern identities `e(S) = d⁴ - 4 d³ + 7 d² - 6 d + 6`,
+     `b₂(S) = d⁴ - 4 d³ + 7 d² - 6 d + 4`, and exact Lefschetz/blowup Betti identity for all `d ≥ 4`
+     `(d - 2) b₂(S) = b₄^{prim}(X_d⁴) + (d - 3)` (`92, 274, 652, 1334, 2452, 4162,
      6644, 10102`).
-   - **Tüm-Derece `(3, 1)` Kübik-Büyüme Ailesi (`X_d⁴ / ℤ_{d-1}`, `∀ d ≥ 4`):** Şişirme indirgemesi,
-     kesin Jacobian modüli boyutu `C(d+3, 3) + 4 d - 20` (`88, 128, 177, 236, 306, 388` for
-     `d = 6..11`, tüm `d ≥ 11` için `(2, 2)`'yi kesin geçer!), Koszul
-     `p_g(W) = C(d, 3)(d - 2) + C(d - 1, 3)` (`80 + 10 = 90` at `d = 6`), kapalı-form
-     `e(W) = d⁴ - 3 d³ + d² + 5 d` ve tüm `d ≥ 4` için kesin Lefschetz/şişirme Betti özdeşliği
+   - **All-Degree `(3, 1)` Cubic-Growth Family (`X_d⁴ / ℤ_{d-1}`, `∀ d ≥ 4`):** Blowup reduction,
+     exact Jacobian moduli dimension `C(d+3, 3) + 4 d - 20` (`88, 128, 177, 236, 306, 388` for
+     `d = 6..11`, strictly surpasses `(2, 2)` for all `d ≥ 11`!), Koszul
+     `p_g(W) = C(d, 3)(d - 2) + C(d - 1, 3)` (`80 + 10 = 90` at `d = 6`), closed-form
+     `e(W) = d⁴ - 3 d³ + d² + 5 d`, and exact Lefschetz/blowup Betti identity for all `d ≥ 4`
      `(d - 1)(b₂(W) - b₂(S_d) - 1) = b₄^{prim}(X_d⁴) + (d - 2)(b₂(S_d) - 1)` (`75..9910`).
-   - **Global Maksimum `151D` `X₆⁴/ℤ₃` Altılık-Çift-Katı Demeti, `105D/78D/44D` BDPP CY4,
-     Tüm-`m ≥ 2` Global Maksimallik & Terminal `ℚ`-Fano Genel-Tip Kimlikleri:** Diskriminant
-     tamamlaması, Reid–Tai yaş `< 1` sertifikaları (`2/3, 3/5, 1/2, 1/2` vs Diamond `218D` yaş
-     `3/2 ≥ 1`), tüm `m ≥ 2` boyunca `r = 2` (`m ≥ 7` tekil), `r = 3` (`20 ≤ |det| ≤ 36`,
-     `m ≤ 36` max `105`), `r ≥ 4` (tüm-`m` 4-klik örtüsü `nmons ≤ 147 ⇒ mod ≤ 141 < 151`) küresel
-     maksimallik kanıtı ve 6 terminal `ℚ`-Fano (`X₇/ℤ₃: 379D/1482`, `X₈/ℤ₄: 540D/2101`,
+   - **Global Maximum `151D` `X₆⁴/ℤ₃` Sextic-Double-Solid Bundle, `105D/78D/44D` BDPP CY4,
+     All-`m ≥ 2` Global Maximality & Terminal `ℚ`-Fano General-Type Identities:** Discriminant
+     completion, Reid–Tai age `< 1` certificates (`2/3, 3/5, 1/2, 1/2` vs Diamond `218D` age
+     `3/2 ≥ 1`), global maximality proof across all `m ≥ 2` with `r = 2` (`m ≥ 7` singular), `r = 3` (`20 ≤ |det| ≤ 36`,
+     `m ≤ 36` max `105`), `r ≥ 4` (all-`m` 4-clique cover `nmons ≤ 147 ⇒ mod ≤ 141 < 151`),
+     and 6 terminal `ℚ`-Fano (`X₇/ℤ₃: 379D/1482`, `X₈/ℤ₄: 540D/2101`,
      `X₇/ℤ₂²: 290D/1158`, `X₇/S₃: 233D/618`, `X₈/S₃: 369D/1501`, `X₈/ℤ₂³: 282D/1155`).
 2. `phase145_x4_sixfold_coniveau2_blowup_and_smoothness_theorem` (`145-THM-X4-SIXFOLD-CONIVEAU2`):
-   - `X₄⁶ ⊂ ℙ⁷` (`266D`, `b₆^{prim} = 1641`) üzerinde 3 koşulsuz coniveau-`≥ 2` + Rasyonel HC
-     ailesi: `167D` (`185 = 185`, `∑ x_i⁴ + y³ ∑ x_i = 0`'ın `ℂ` üzerinde ilk-ilkelerden tam
-     düzgünlük kanıtı!), `110D` (`856 = 856`, `e(W) = 860, b₄(W) = 854`), ve `83D`
+   - 3 unconditional coniveau-`≥ 2` + Rational HC families on `X₄⁶ ⊂ ℙ⁷` (`266D`, `b₆^{prim} = 1641`):
+     `167D` (`185 = 185`, complete first-principles smoothness proof of `∑ x_i⁴ + y³ ∑ x_i = 0`
+     over `ℂ`!), `110D` (`856 = 856`, `e(W) = 860, b₄(W) = 854`), and `83D`
      (`A_{3,1} + B_{0,4} = 0`, `588 = 588`, `e(W₂) = 632, b₄(W₂) = 584`).
 3. `phase145_x6_s30_koszul_mf_supertrace_and_allrank_wobs_theorem`
    (`145-THM-X6-S30-AND-ALLRANK-WOBS`):
-   - Evrensel `CommRing K` (`c³ = -4, i² = -1`) `S₃₀` polinom kimliği
-     `4(p₁q₁ + p₂q₂) + p₃'q₃' = 4 F₆`, açık `4 × 4` Koszul matris çarpanlaşması
-     `M₊ M₋ = M₋ M₊ = 4 F₆ I₄`, evrensel `3 × 3` / `6 × 6` Polishchuk–Vaintrob Jacobian
-     determinant çarpanlaşması & `ZMod 10009` (`c = 1836, i = 3303`) sertifikası
-     (`7021, 1036, 9491, 2988 ≠ 0`), `S₆`-yörünge sayımı (`15 + 15 = 30/30` bölünemez çekirdek +
-     `120 + 120 = 240` ⇒ `270/750` saf Shioda), evrensel `CommRing K` saf `3 + 3` tensör süper-iz
-     yokoluşu, `CI(2,2,3)` `c_Hilb = 106` ve Fermat sandviç kimlikleri.
+   - Universal `CommRing K` (`c³ = -4, i² = -1`) `S₃₀` polynomial identity
+     `4(p₁q₁ + p₂q₂) + p₃'q₃' = 4 F₆`, explicit `4 × 4` Koszul matrix factorization
+     `M₊ M₋ = M₋ M₊ = 4 F₆ I₄`, universal `3 × 3` / `6 × 6` Polishchuk–Vaintrob Jacobian
+     determinant factorization & `ZMod 10009` (`c = 1836, i = 3303`) certificate
+     (`7021, 1036, 9491, 2988 ≠ 0`), `S₆`-orbit counting (`15 + 15 = 30/30` indivisible kernel +
+     `120 + 120 = 240` ⇒ `270/750` pure Shioda), universal `CommRing K` pure `3 + 3` tensor supertrace
+     vanishing, `CI(2,2,3)` `c_Hilb = 106`, and Fermat sandwich identities.
 4. `phase145_ku_x4_sixfold_a3_parity_ball_v5_and_cubic_bundle_theorem`
    (`145-THM-KU-X4-6FOLD-A3-BALL-AND-V5`):
-   - `M₃` (`det = 4`), unimodüler `R` (`det = +1`), `R M₃ Rᵀ = C_{A₃}` ve pozitif tanımlılık;
-     evrensel `4 × 4` Gram `G₄` (`62, 126, 20, 21`) mod-2 parite yasası
-     `χ(E, E) ≡ 3 ch₃(E) · h³ (mod 2)` (`2[Π₃]` `vd^{red} ∉ ℤ`); tüm-rank top tavanı `|γ|² ≤ 268`
-     (`k = 4 ⇒ 324 > 268`), 9 düzgün 3-katlıda kesin HRR `vd^{red} = 0` & `V₅` (`201/4 ÷ 81/4 =
-     67/27`, `c_NL = 53 = c_Hilb`); çekirdek-hesaplı Schubert `N₂(X₄⁶) = 3,297,280` ve kübik-yüzey
-     demeti `deg(Δ) = 16 + 40 = 56`.
+   - `M₃` (`det = 4`), unimodular `R` (`det = +1`), `R M₃ Rᵀ = C_{A₃}`, and positive definiteness;
+     universal `4 × 4` Gram `G₄` (`62, 126, 20, 21`) mod-2 parity law
+     `χ(E, E) ≡ 3 ch₃(E) · h³ (mod 2)` (`2[Π₃]` `vd^{red} ∉ ℤ`); all-rank ball ceiling `|γ|² ≤ 268`
+     (`k = 4 ⇒ 324 > 268`), exact HRR `vd^{red} = 0` on 9 smooth 3-folds & `V₅` (`201/4 ÷ 81/4 =
+     67/27`, `c_NL = 53 = c_Hilb`); kernel-computed Schubert `N₂(X₄⁶) = 3,297,280` and cubic-surface
+     bundle `deg(Δ) = 16 + 40 = 56`.
 5. `phase145_s6_purecy_bdpp_immune_mt_fricke_and_cm_points_theorem`
    (`145-THM-S6-PURECY-BDPP-IMMUNE-MT`):
-   - `MT(V) = GU_{ℚ(√(-3))}(2, 3)` (`dim_ℚ = 26`): `(1, 2, 2)` palindromik-olmayış + `det V_{r₀}`
+   - `MT(V) = GU_{ℚ(√(-3))}(2, 3)` (`dim_ℚ = 26`): `(1, 2, 2)` non-palindromicity + `det V_{r₀}`
      `(9, 11) ≠ (10, 10)`; `S6-PureCY` (`(-ζ₃^k)³ = -1 ≠ 1 ⇒ 0/31104`) & `S6-Enr` (`[0,0,0,1,3,5]`
-     mod 6 tek-kuvvet min yaş `3/2 ≥ 1`, çift-kuvvet min yaş `1 ≥ 1`) %100 BDPP-bağışıklığı;
-     HR imzaları `(2, 3)` (`[1,-9,-8,3,1]` & `[9,-9,-24,3,9]`); Fricke `Γ₀(3)⁺` `(2, 6, ∞)` vs
-     `PSL₂(ℤ)` `(2, 3, ∞)` (`A⁶ = -27 I₂`); ve 3 Dwork-dilimi CM noktası (`-11`, `+13`, `+33` +
-     `6/6` kesin `p = x² + 99 y²` ve `π² + p + π̄² = 4x² - p` sertifikaları).
+     mod 6 odd-power min age `3/2 ≥ 1`, even-power min age `1 ≥ 1`) 100% BDPP-immunity;
+     HR signatures `(2, 3)` (`[1,-9,-8,3,1]` & `[9,-9,-24,3,9]`); Fricke `Γ₀(3)⁺` `(2, 6, ∞)` vs
+     `PSL₂(ℤ)` `(2, 3, ∞)` (`A⁶ = -27 I₂`); and 3 Dwork-slice CM points (`-11`, `+13`, `+33` +
+     `6/6` exact `p = x² + 99 y²` and `π² + p + π̄² = 4x² - p` certificates).
 6. `phase145_hypersurface_all_degree_blowup_x4_sixfold_s30_and_purecy_master`:
-   - Tüm beş Faz 145 teoreminin birleşik ana sentezi.
+   - Unified master synthesis of all five Phase 145 theorems.
 -/
 
 open scoped BigOperators
@@ -81,27 +81,27 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: TÜM-DERECE `d ≥ 4` ŞİŞİRME AİLELERİ, `151D` `X₆⁴/ℤ₃` & KÜRESEL MAKSİMALLİK ===
+-- === SECTION 1: ALL-DEGREE `d ≥ 4` BLOWUP FAMILIES, `151D` `X₆⁴/ℤ₃` & GLOBAL MAXIMALITY ===
 
-/-- Düzgün `d`-dereceli 4-katlı hiperyüzey `X_d⁴ ⊂ ℙ⁵` ilkel 4. Betti polinomu
+/-- Smooth degree-`d` 4-fold hypersurface `X_d⁴ ⊂ ℙ⁵` primitive 4th Betti polynomial
 `b₄^{prim}(X_d⁴) = (d - 1)((d - 1)⁵ + 1) / d = d⁵ - 6 d⁴ + 15 d³ - 20 d² + 15 d - 5`. -/
 public def p145B4PrimPoly (d : ℤ) : ℤ :=
   d ^ 5 - 6 * d ^ 4 + 15 * d ^ 3 - 20 * d ^ 2 + 15 * d - 5
 
-/-- `(2, 2)` ailesi yüzeyi `S ⊂ ℙ² × ℙ²` Euler karakteristiği
+/-- `(2, 2)` family surface `S ⊂ ℙ² × ℙ²` Euler characteristic
 `e(S) = d⁴ - 4 d³ + 7 d² - 6 d + 6`. -/
 public def p145EulerS22 (d : ℤ) : ℤ :=
   d ^ 4 - 4 * d ^ 3 + 7 * d ^ 2 - 6 * d + 6
 
-/-- `(2, 2)` ailesi 2. Betti sayısı `b₂(S) = e(S) - 2 = d⁴ - 4 d³ + 7 d² - 6 d + 4`. -/
+/-- `(2, 2)` family 2nd Betti number `b₂(S) = e(S) - 2 = d⁴ - 4 d³ + 7 d² - 6 d + 4`. -/
 public def p145B2S22 (d : ℤ) : ℤ :=
   p145EulerS22 d - 2
 
-/-- `(3, 1)` ailesi yüzeyi `W ⊂ ℙ³ × ℙ¹` Euler karakteristiği `e(W) = d⁴ - 3 d³ + d² + 5 d`. -/
+/-- `(3, 1)` family surface `W ⊂ ℙ³ × ℙ¹` Euler characteristic `e(W) = d⁴ - 3 d³ + d² + 5 d`. -/
 public def p145EulerW31 (d : ℤ) : ℤ :=
   d ^ 4 - 3 * d ^ 3 + d ^ 2 + 5 * d
 
-/-- Düzgün `d`-dereceli yüzey `S_d ⊂ ℙ³` Euler karakteristiği `e(S_d) = d(d² - 4 d + 6)`. -/
+/-- Smooth degree-`d` surface `S_d ⊂ ℙ³` Euler characteristic `e(S_d) = d(d² - 4 d + 6)`. -/
 public def p145EulerSd (d : ℤ) : ℤ :=
   d * (d ^ 2 - 4 * d + 6)
 
@@ -109,13 +109,13 @@ public def p145EulerSd (d : ℤ) : ℤ :=
 public def p145InvB431 (d : ℤ) : ℤ :=
   (p145EulerW31 d - 2) - (p145EulerSd d - 2) - 1
 
-/-- Birim basitlik `Δ_s = {(a,b,c,d) ∈ ℕ⁴ : a + b + c + d = s}` noktalarının listesi. -/
+/-- List of points of the unit simplex `Δ_s = {(a,b,c,d) ∈ ℕ⁴ : a + b + c + d = s}`. -/
 public def p145Simplex4 (s : ℕ) : List (ℕ × ℕ × ℕ × ℕ) :=
   ((List.range (s + 1)).flatMap fun a ↦
     (List.range (s + 1 - a)).flatMap fun b ↦
       (List.range (s + 1 - a - b)).map fun c ↦ (a, b, c, s - a - b - c))
 
-/-- İki 4-demet bir 4-klik kenarıyla komşudur: farkları `e_u - e_v` (`u ≠ v`) biçimindedir. -/
+/-- Two 4-tuples are adjacent by a 4-clique edge: their difference is of the form `e_u - e_v` (`u ≠ v`). -/
 private def p145IsCliqueEdge (p q : ℕ × ℕ × ℕ × ℕ) : Bool :=
   let d0 : ℤ := (p.1 : ℤ) - (q.1 : ℤ)
   let d1 : ℤ := (p.2.1 : ℤ) - (q.2.1 : ℤ)
@@ -124,7 +124,7 @@ private def p145IsCliqueEdge (p q : ℕ × ℕ × ℕ × ℕ) : Bool :=
   let ds : List ℤ := [d0, d1, d2, d3]
   ds.count 1 == 1 && ds.count (-1) == 1 && ds.count 0 == 2
 
-/-- Bir listenin her farklı eleman çifti `p145IsCliqueEdge` sağlar (evrensel 4-klik koşulu). -/
+/-- Every pair of distinct elements in a list satisfies `p145IsCliqueEdge` (universal 4-clique condition). -/
 private def p145IsValidClique (cl : List (ℕ × ℕ × ℕ × ℕ)) : Bool :=
   (List.range cl.length).all fun i ↦
     (List.range cl.length).all fun j ↦
@@ -133,7 +133,7 @@ private def p145IsValidClique (cl : List (ℕ × ℕ × ℕ × ℕ)) : Bool :=
         | some p, some q => p145IsCliqueEdge p q
         | _, _ => false
 
-/-- `Δ₀..Δ₆` için açık ayrık 4-klik örtüleri (`1, 1, 4, 5, 12, 15, 28` klik). -/
+/-- Explicit disjoint 4-clique covers for `Δ₀..Δ₆` (`1, 1, 4, 5, 12, 15, 28` cliques). -/
 public def p145Cliques4 : ℕ → List (List (ℕ × ℕ × ℕ × ℕ))
   | 0 => [[(0, 0, 0, 0)]]
   | 1 => [[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]]
@@ -200,7 +200,7 @@ public def p145Cliques4 : ℕ → List (List (ℕ × ℕ × ℕ × ℕ))
       [(0, 4, 2, 0)], [(2, 2, 2, 0)], [(4, 0, 2, 0)], [(4, 2, 0, 0)] ]
   | _ => []
 
-/-- `p145IsCliqueEdge` ile bağlı iki 4-demetin 4 farklı ağırlıkta aynı ağırlığı alamayacağı. -/
+/-- Two 4-tuples connected by `p145IsCliqueEdge` cannot take the same weight under 4 distinct weights. -/
 private lemma p145_clique_edge_ne_weight {G : Type*} [AddCommGroup G]
     (w : Fin 4 → G) (hw : Function.Injective w)
     (p q : ℕ × ℕ × ℕ × ℕ) (hedge : p145IsCliqueEdge p q = true) :
@@ -279,7 +279,7 @@ private lemma p145_clique_edge_ne_weight {G : Type*} [AddCommGroup G]
     | exact hcontra 2 3 (by decide) (by abel_nf at hdiff ⊢; exact hdiff)
     | exact hcontra 3 2 (by decide) (by abel_nf at hdiff ⊢; exact hdiff)
 
-/-- Geçerli bir 4-klik listesinde hedef ağırlığa düşen eleman sayısı en fazla `1`'dir. -/
+/-- In a valid 4-clique list, at most `1` element falls into the target weight. -/
 private lemma p145_valid_clique_count_le_one {G : Type*} [AddCommGroup G] [DecidableEq G]
     (w : Fin 4 → G) (hw : Function.Injective w) (t : G)
     (cl : List (ℕ × ℕ × ℕ × ℕ)) (hval : p145IsValidClique cl = true) :
@@ -326,8 +326,8 @@ private lemma p145_valid_clique_count_le_one {G : Type*} [AddCommGroup G] [Decid
     List.getElem?_eq_getElem j.isLt] at hval_ij
   exact p145_clique_edge_ne_weight w hw cl[i] cl[j] hval_ij (hi.trans hj.symm)
 
-/-- Her `s ∈ {0..6}` için `Δ_s` basitliği, `p145Cliques4 s` kliklerinin birleşimi tarafından örtülür
-ve her ağırlık-sınıfında en fazla `(p145Cliques4 s).length` monom bulunur (`∀ AddCommGroup G`). -/
+/-- For each `s ∈ {0..6}`, the simplex `Δ_s` is covered by the union of the cliques `p145Cliques4 s`,
+and each weight class contains at most `(p145Cliques4 s).length` monomials (`∀ AddCommGroup G`). -/
 private lemma p145_simplex4_weight_bound {G : Type*} [AddCommGroup G] [DecidableEq G]
     (w : Fin 4 → G) (hw : Function.Injective w) (t : G) (s : ℕ) (hs : s ≤ 6) :
     ((p145Simplex4 s).filter fun p ↦
@@ -378,8 +378,8 @@ private lemma p145_simplex4_weight_bound {G : Type*} [AddCommGroup G] [Decidable
     exact haux (p145Cliques4 s) hval
   exact hle1.trans hle2
 
-/-- `r = 3` köşe üçgenleri `R₁, R₂, R₃` determinantlarının tamamı `{20, 21, 24, 25, 30, 36}`
-kümesinde yer alır (`20 ≤ |det| ≤ 36`; dolayısıyla `m ≥ 37` için `r = 3` düzgün çözüm yoktur). -/
+/-- All determinants of the `r = 3` corner triangles `R₁, R₂, R₃` lie in `{20, 21, 24, 25, 30, 36}`
+(`20 ≤ |det| ≤ 36`; hence there is no `r = 3` smooth solution for `m ≥ 37`). -/
 public def p145R3CornerDetsOk : Bool :=
   let r1 : List (ℤ × ℤ) := [(0, 0), (1, 0), (0, 1)]
   let r2 : List (ℤ × ℤ) := [(6, 0), (5, 0), (5, 1)]
@@ -389,8 +389,8 @@ public def p145R3CornerDetsOk : Bool :=
     let det := Int.natAbs ((p2.1 - p1.1) * (p3.2 - p1.2) - (p2.2 - p1.2) * (p3.1 - p1.1))
     20 ≤ det && det ≤ 36 && allowed.any (· == det)
 
-/-- Cramer bölünebilirlik lemması: `gcd(m, a, b) = 1` iken `m ∣ a v₁ₓ + b v₁ᵧ` ve
-`m ∣ a v₂ₓ + b v₂ᵧ` ise `m ∣ (v₁ₓ v₂ᵧ - v₁ᵧ v₂ₓ)` (tüm `m ≥ 3` için `r = 3` bölen indirgemesi). -/
+/-- Cramer divisibility lemma: when `gcd(m, a, b) = 1`, `m ∣ a v₁ₓ + b v₁ᵧ` and
+`m ∣ a v₂ₓ + b v₂ᵧ` imply `m ∣ (v₁ₓ v₂ᵧ - v₁ᵧ v₂ₓ)` (`r = 3` divisor reduction for all `m ≥ 3`). -/
 private lemma p145_cramer_dvd_det (m : ℤ) (a b v1x v1y v2x v2y : ℤ)
     (hcop : IsCoprime m (Int.gcd a b : ℤ))
     (h1 : m ∣ a * v1x + b * v1y) (h2 : m ∣ a * v2x + b * v2y) :
@@ -414,12 +414,12 @@ private lemma p145_cramer_dvd_det (m : ℤ) (a b v1x v1y v2x v2y : ℤ)
     exact dvd_add (dvd_mul_of_dvd_right ha _) (dvd_mul_of_dvd_right hb _)
   exact hcop.dvd_of_dvd_mul_left hg
 
-/-- `r = 3` köşe determinantlarının `≥ 3` tüm bölenleri (`17` değer). -/
+/-- All divisors `≥ 3` of the `r = 3` corner determinants (`17` values). -/
 public def p145R3MDivs : List ℕ :=
   [3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 18, 20, 21, 24, 25, 30, 36]
 
-/-- `r = 2` için `m ≥ 7` ve `gcd(m, a) = 1` iken `{0..6}` içinde en fazla bir `y`-derecesi
-aynı hedef ağırlığa düşer (dolayısıyla tüm `r = 2, m ≥ 7` eylemleri tekildir). -/
+/-- For `r = 2`, when `m ≥ 7` and `gcd(m, a) = 1`, at most one `y`-degree in `{0..6}`
+falls into the same target weight (hence all `r = 2, m ≥ 7` actions are singular). -/
 private lemma p145_r2_unique_deg_of_ge_seven (m a k₁ k₂ : ℕ) (hm : 7 ≤ m)
     (hcop : Nat.Coprime m a) (hk1 : k₁ ≤ 6) (hk2 : k₂ ≤ 6)
     (heq : (a * k₁) % m = (a * k₂) % m) : k₁ = k₂ := by
@@ -442,8 +442,8 @@ private lemma p145_r2_unique_deg_of_ge_seven (m a k₁ k₂ : ℕ) (hm : 7 ≤ m
     have hz : k₁ - k₂ = 0 := Nat.eq_zero_of_dvd_of_lt hsub hlt
     omega
 
-/-- `r = 3` determinant kümesi `{20, 21, 24, 25, 30, 36}` bölenlerinin tamamı `p145R3MDivs`
-içinde yer alır (`3 ≤ m`). -/
+/-- All divisors of the `r = 3` determinant set `{20, 21, 24, 25, 30, 36}` lie in `p145R3MDivs`
+(`3 ≤ m`). -/
 private lemma p145_r3_dvd_mem_mDivs (m : ℕ) (hm : 3 ≤ m)
     (hd : ∃ Δ ∈ ([20, 21, 24, 25, 30, 36] : List ℕ), m ∣ Δ) : m ∈ p145R3MDivs := by
   rcases hd with ⟨Δ, hΔ, hdvd⟩
@@ -460,8 +460,8 @@ private lemma p145_r3_dvd_mem_mDivs (m : ℕ) (hm : 3 ≤ m)
     (try exact by decide) <;>
     (rcases hΔ with rfl | rfl | rfl | rfl | rfl | rfl <;> omega)
 
-/-- `r = 2`, `m ∈ {2..6}` tüm düzgün, yansımasız, Reid–Tai yaşı `< 1` olan `X₆⁴ / ℤ_m`
-bölümlerinin `≤ 151` ve `= 151 ⇔ (4, 2), m = 3, tw = 0` olduğunun tam çekirdek doğrulaması. -/
+/-- Full kernel verification that for `r = 2`, `m ∈ {2..6}`, all smooth, reflection-free
+`X₆⁴ / ℤ_m` quotients with Reid–Tai age `< 1` are `≤ 151` and `= 151 ⇔ (4, 2), m = 3, tw = 0`. -/
 public def p145R2AllM6Check : Bool :=
   let mWt (n d : ℕ) : ℕ := Nat.choose (d + n - 1) (n - 1)
   let hasAgeLtOne2 (n1 n2 m a tw : ℕ) : Bool :=
@@ -503,18 +503,18 @@ public def p145R2AllM6Check : Bool :=
               let mod := nm - cent
               mod ≤ 151 && (mod != 151 || (n1 == 4 && n2 == 2 && m == 3 && tw == 0))
 
-/-- `r = 3` düzgünlük-gerekli `ok0` koşulu `tw ∈ {0, a, b}` zorlar (`n₁ ≥ 1`). -/
+/-- The `r = 3` smoothness-necessary condition `ok0` forces `tw ∈ {0, a, b}` (`n₁ ≥ 1`). -/
 public def p145R3Cnt (n1 n2 n3 a b c : ℕ) : ℕ :=
   (if c == 0 then n1 else 0) + (if c == a then n2 else 0) + (if c == b then n3 else 0)
 
-/-- `r = 3` düzgünlük-gerekli koşulu (`ok0 ∧ oka ∧ okb`). -/
+/-- The `r = 3` smoothness-necessary condition (`ok0 ∧ oka ∧ okb`). -/
 public def p145R3SmoothNec (n1 n2 n3 m a b tw : ℕ) : Bool :=
   let ok0 := (0 == tw) || (n1 ≤ p145R3Cnt n1 n2 n3 a b tw)
   let oka := ((6 * a) % m == tw) || (n2 ≤ p145R3Cnt n1 n2 n3 a b ((tw + 5 * m - 5 * a) % m))
   let okb := ((6 * b) % m == tw) || (n3 ≤ p145R3Cnt n1 n2 n3 a b ((tw + 5 * m - 5 * b) % m))
   ok0 && oka && okb
 
-/-- `r = 3` için `n₁ ≥ 1` iken `p145R3SmoothNec = true` zorunlu olarak `tw ∈ {0, a, b}` verir. -/
+/-- For `r = 3`, when `n₁ ≥ 1`, `p145R3SmoothNec = true` necessarily yields `tw ∈ {0, a, b}`. -/
 private lemma p145_r3_smooth_forces_tw (n1 n2 n3 m a b tw : ℕ) (hn1 : 1 ≤ n1)
     (hs : p145R3SmoothNec n1 n2 n3 m a b tw = true) : tw = 0 ∨ tw = a ∨ tw = b := by
   by_contra hnot
@@ -535,10 +535,10 @@ private lemma p145_r3_smooth_forces_tw (n1 n2 n3 m a b tw : ℕ) (hn1 : 1 ≤ n1
   simp only [Bool.false_or, decide_eq_true_eq] at hok0
   omega
 
-/-- `{20, 21, 24, 25, 30, 36}` determinantlarının tüm `≥ 3` bölenleri (`17` değer), tüm 4 sıralı
-bölüntü `[(4,1,1), (3,2,1), (3,1,2), (2,2,2)]` ve `tw ∈ {0,a,b}` üzerinde yansımasız,
-düzgünlük-gerekli ve Reid–Tai yaşı `< 1` olan tüm `r = 3` döngüsel `X₆⁴ / ℤ_m` bölümlerinin
-maksimum modüli boyutu `≤ 105 < 112 < 151` doğrulayıcısı. -/
+/-- Verifier that over all divisors `≥ 3` of `{20, 21, 24, 25, 30, 36}` (`17` values), all 4 ordered
+partitions `[(4,1,1), (3,2,1), (3,1,2), (2,2,2)]`, and `tw ∈ {0,a,b}`, the maximum moduli dimension
+of all reflection-free, smoothness-necessary cyclic `X₆⁴ / ℤ_m` quotients (`r = 3`) with Reid–Tai age `< 1`
+is `≤ 105 < 112 < 151`. -/
 public def p145R3AllM36Check : Bool :=
   let pts : List (ℕ × ℕ × ℕ) :=
     (List.range 7).flatMap fun d2 ↦ (List.range (7 - d2)).map fun d3 ↦ (6 - d2 - d3, d2, d3)
@@ -590,20 +590,20 @@ public def p145R3AllM36Check : Bool :=
                       if (a * d2 + b * d3) % m == tw then acc + wt else acc) 0
                   nm - cent ≤ 105
 
-/-- **145-THM-ALL-DEG-BLOWUP (Tüm-Derece `d ≥ 4` Yansımasız Rasyonel Bölüm Aileleri, Global Maksimum
-`151D` `X₆⁴/ℤ₃` Altılık-Çift-Katı Demeti, `105D/78D/44D` BDPP CY4, Tüm-`m ≥ 2` Global Maksimallik
-& Terminal `ℚ`-Fano Genel-Tip Kimlikleri):**
-(i) Tüm-derece `(2, 2)` ailesi (`X_d⁴ / ℤ_{d-2}`, `∀ d ≥ 4`): şişirme indirgemesi, modüli
-    `3 d (d + 1) - 18`, adjunction `p_g(S) = C(d-1, 2)²`, Noether/Chern `e(S), b₂(S)` ve kesin
-    tüm-derece Betti eşitliği `(d - 2) b₂(S) = b₄^{prim}(X_d⁴) + (d - 3)`;
-(ii) Tüm-derece `(3, 1)` kübik-büyüme ailesi (`X_d⁴ / ℤ_{d-1}`, `∀ d ≥ 4`): şişirme indirgemesi,
-     kesin Jacobian modüli boyutu `C(d+3, 3) + 4 d - 20` (`d ≥ 11` için `(2, 2)`'yi kesin geçer!),
-     Koszul `p_g(W) = C(d, 3)(d - 2) + C(d - 1, 3)` ve kesin tüm-derece Betti eşitliği
+/-- **145-THM-ALL-DEG-BLOWUP (All-Degree `d ≥ 4` Reflection-Free Rational Quotient Families, Global Maximum
+`151D` `X₆⁴/ℤ₃` Sextic-Double-Solid Bundle, `105D/78D/44D` BDPP CY4, All-`m ≥ 2` Global Maximality
+& Terminal `ℚ`-Fano General-Type Identities):**
+(i) All-degree `(2, 2)` family (`X_d⁴ / ℤ_{d-2}`, `∀ d ≥ 4`): blowup reduction, moduli
+    `3 d (d + 1) - 18`, adjunction `p_g(S) = C(d-1, 2)²`, Noether/Chern `e(S), b₂(S)`, and exact
+    all-degree Betti identity `(d - 2) b₂(S) = b₄^{prim}(X_d⁴) + (d - 3)`;
+(ii) All-degree `(3, 1)` cubic-growth family (`X_d⁴ / ℤ_{d-1}`, `∀ d ≥ 4`): blowup reduction,
+     exact Jacobian moduli dimension `C(d+3, 3) + 4 d - 20` (strictly surpasses `(2, 2)` for `d ≥ 11`!),
+     Koszul `p_g(W) = C(d, 3)(d - 2) + C(d - 1, 3)`, and exact all-degree Betti identity
      `(d - 1)(b₂(W) - b₂(S_d) - 1) = b₄^{prim}(X_d⁴) + (d - 2)(b₂(S_d) - 1)`;
-(iii) `151D` `X₆⁴/ℤ₃` altılık-çift-katı diskriminant tamamlaması, `151D/105D/78D/44D` Reid–Tai yaş
-      `< 1` vs Diamond `218D` yaş `3/2 ≥ 1`, tüm-`m ≥ 2` küresel maksimallik (`r = 2` `m ≥ 7` tekil,
-      `r = 3` `20 ≤ |det| ≤ 36` & `m ≤ 36 ⇒ ≤ 105 < 151`, `r ≥ 4` evrensel tüm-`m` 4-klik örtüsü
-      `nmons ≤ 147 ⇒ mod ≤ 141 < 151`), ve 6 terminal `ℚ`-Fano genel-tip Betti/modüli kimliği. -/
+(iii) `151D` `X₆⁴/ℤ₃` sextic-double-solid discriminant completion, `151D/105D/78D/44D` Reid–Tai age
+      `< 1` vs Diamond `218D` age `3/2 ≥ 1`, all-`m ≥ 2` global maximality (`r = 2` `m ≥ 7` singular,
+      `r = 3` `20 ≤ |det| ≤ 36` & `m ≤ 36 ⇒ ≤ 105 < 151`, `r ≥ 4` universal all-`m` 4-clique cover
+      `nmons ≤ 147 ⇒ mod ≤ 141 < 151`), and 6 terminal `ℚ`-Fano general-type Betti/moduli identities. -/
 public theorem phase145_all_degree_blowup_151d_sextic_bdpp_and_qfano_theorem :
     ((∀ {K : Type} [CommRing K] (t A B : K) (d : ℕ), 2 ≤ d →
         t * A + t ^ (d - 1) * B = t * (A + t ^ (d - 2) * B)) ∧
@@ -712,9 +712,9 @@ public theorem phase145_all_degree_blowup_151d_sextic_bdpp_and_qfano_theorem :
   · intro m w hw t s hs
     exact p145_simplex4_weight_bound w hw t s hs
 
--- === BÖLÜM 2: İLK AÇIK FANO 6-KATLI `X₄⁶ ⊂ ℙ⁷` CONIVEAU-`≥ 2` + DÜZGÜNLÜK TANIĞI ===
+-- === SECTION 2: FIRST EXPLICIT FANO 6-FOLD `X₄⁶ ⊂ ℙ⁷` CONIVEAU-`≥ 2` + SMOOTHNESS WITNESS ===
 
-/-- `ℂ` üzerinde 7 birim küp kökünün toplamı sıfır olamaz (`3 n₀ = 7` çelişkisi). -/
+/-- The sum of 7 cube roots of unity over `ℂ` cannot be zero (`3 n₀ = 7` contradiction). -/
 private lemma p145_sum_seven_cube_roots_ne_zero (u : Fin 7 → ℂ)
     (hcube : ∀ i, u i ^ 3 = 1) : (∑ i : Fin 7, u i) ≠ 0 := by
   intro hsum
@@ -781,8 +781,8 @@ private lemma p145_sum_seven_cube_roots_ne_zero (u : Fin 7 → ℂ)
     exact_mod_cast hcast
   omega
 
-/-- `167D` kuartik 6-katlı tanığı `F = ∑_{i=0}^6 x_i⁴ + y³ ∑_{i=0}^6 x_i = 0` `ℂ` üzerinde
-koşulsuz düzgündür (tek ortak sıfır `(0, ..., 0)`). -/
+/-- The `167D` quartic 6-fold witness `F = ∑_{i=0}^6 x_i⁴ + y³ ∑_{i=0}^6 x_i = 0` is
+unconditionally smooth over `ℂ` (unique common zero `(0, ..., 0)`). -/
 private lemma p145_x4_sixfold_167d_smooth_over_C (x : Fin 7 → ℂ) (y : ℂ)
     (hdx : ∀ i : Fin 7, 4 * x i ^ 3 + y ^ 3 = 0)
     (hdy : 3 * y ^ 2 * (∑ i : Fin 7, x i) = 0) :
@@ -818,8 +818,8 @@ private lemma p145_x4_sixfold_167d_smooth_over_C (x : Fin 7 → ℂ) (y : ℂ)
       rw [← Finset.sum_div, hsumx, zero_div]
     exact absurd hsumu (p145_sum_seven_cube_roots_ne_zero u hcube)
 
-/-- `110D` kuartik 6-katlı tanığı `F = ∑_{i=0}^5 x_i⁴ + x₀ y₀³ + x₁ y₁³ = 0` `ℂ` üzerinde
-koşulsuz düzgündür (tek ortak sıfır `(0, ..., 0)`). -/
+/-- The `110D` quartic 6-fold witness `F = ∑_{i=0}^5 x_i⁴ + x₀ y₀³ + x₁ y₁³ = 0` is
+unconditionally smooth over `ℂ` (unique common zero `(0, ..., 0)`). -/
 private lemma p145_x4_sixfold_110d_smooth_over_C (x : Fin 6 → ℂ) (y : Fin 2 → ℂ)
     (hdx0 : 4 * x 0 ^ 3 + y 0 ^ 3 = 0)
     (hdx1 : 4 * x 1 ^ 3 + y 1 ^ 3 = 0)
@@ -855,8 +855,8 @@ private lemma p145_x4_sixfold_110d_smooth_over_C (x : Fin 6 → ℂ) (y : Fin 2 
   · exact hcube0 (x 4) (by linear_combination (hdxRest 4 (by decide)) / 4)
   · exact hcube0 (x 5) (by linear_combination (hdxRest 5 (by decide)) / 4)
 
-/-- `83D` kuartik 6-katlı tanığı `F = ∑_{i=0}^3 x_i³ y_i + ∑_{i=0}^3 y_i⁴ = 0` `ℂ` üzerinde
-koşulsuz düzgündür (tek ortak sıfır `(0, ..., 0)`). -/
+/-- The `83D` quartic 6-fold witness `F = ∑_{i=0}^3 x_i³ y_i + ∑_{i=0}^3 y_i⁴ = 0` is
+unconditionally smooth over `ℂ` (unique common zero `(0, ..., 0)`). -/
 private lemma p145_x4_sixfold_83d_smooth_over_C (x y : Fin 4 → ℂ)
     (hdx : ∀ i : Fin 4, 3 * x i ^ 2 * y i = 0)
     (hdy : ∀ i : Fin 4, x i ^ 3 + 4 * y i ^ 3 = 0) :
@@ -882,8 +882,8 @@ private lemma p145_x4_sixfold_83d_smooth_over_C (x y : Fin 4 → ℂ)
       exact hcube0 (x i) (by linear_combination h2)
   exact ⟨fun i ↦ (hpair i).1, fun i ↦ (hpair i).2⟩
 
-/-- `83D` şişirme merkezi `W₂ = {∑ x_i³ y_i = 0, ∑ y_i⁴ = 0} ⊂ ℙ³ × ℙ³` `ℂ` üzerinde koşulsuz
-düzgündür (her `(x, y) ∈ ℙ³ × ℙ³` üzerinde Jacobian tam rank `2`). -/
+/-- The `83D` blowup center `W₂ = {∑ x_i³ y_i = 0, ∑ y_i⁴ = 0} ⊂ ℙ³ × ℙ³` is unconditionally
+smooth over `ℂ` (Jacobian has full rank `2` at every `(x, y) ∈ ℙ³ × ℙ³`). -/
 private lemma p145_x4_sixfold_83d_W2_smooth_over_C (x y : Fin 4 → ℂ) (α β : ℂ)
     (hab : α ≠ 0 ∨ β ≠ 0)
     (h1 : ∀ i : Fin 4, α * (3 * x i ^ 2 * y i) = 0)
@@ -913,21 +913,21 @@ private lemma p145_x4_sixfold_83d_W2_smooth_over_C (x y : Fin 4 → ℂ) (α β 
       have hαx : α * x i ^ 3 = 0 := by linear_combination hi2
       exact hcube0 (x i) ((mul_eq_zero.mp hαx).resolve_left hα)
 
-/-- **145-THM-X4-SIXFOLD-CONIVEAU2 (İlk Açık Fano Hiperyüzeyi `X₄⁶ ⊂ ℙ⁷` Yüksek-Modülili
-Coniveau-`≥ 2` + Rasyonel HC Aileleri):**
-(i) Çevre `X₄⁶ ⊂ ℙ⁷`: `b₆^{prim} = 1641 = 1 + 266 + 1107 + 266 + 1`, modüli `330 - 64 = 266`;
-(ii) `167D` (`62.8%`, `rk 183`, `[0,0,21,141,21,0,0]`): `A₄(x₀..x₆) + y³ L(x) = 0` `ℤ₃`-değişmez
-     `u = y³` indirgemesi, `b₆`: `184 + 1 = 185 = 1 + 184`, modüli `C(10,4) + 7 - 50 = 167`, ve
-     `∑ x_i⁴ + y³ ∑ x_i = 0` tanığının `ℂ` üzerinde koşulsuz düzgünlük kanıtı;
-(iii) `110D` (`41.4%`, yansımasız max, `rk 669`, `[0,0,105,459,105,0,0]`): `A₄ + B_{1,3} = 0`
-      `ℤ₃`-değişmez `u = t³` indirgemesi, `e(W) = 860, b₄(W) = 854`, `b₆`: `670 + 184 + 2 = 856
-      = 2 + 854`, modüli `C(9,4) + 6 · 4 - 40 = 110`, ve `∑ x_i⁴ + x₀ y₀³ + x₁ y₁³ = 0`
-      tanığının `ℂ` üzerinde koşulsuz düzgünlük kanıtı;
-(iv) `83D` (`31.2%`, yansımasız, `rk 561`, `[0,0,84,393,84,0,0]`): `A_{3,1}(x, y) + B_{0,4}(y) = 0`
-     (`t A_{3,1} + t⁴ B_{0,4} = t(A_{3,1} + t³ B_{0,4})`, `W₂ → S₄` K3 üzerinde kübik-yüzey
-     liflemesi), `e(W₂) = 632, b₄(W₂) = 584`, `b₆`: `562 + 2 + 24 = 588 = 4 + 584`, modüli
-     `20 · 4 + 35 - 32 = 83`, ve hem `∑ x_i³ y_i + ∑ y_i⁴ = 0` hem de `W₂ ⊂ ℙ³ × ℙ³`
-     tanıklarının `ℂ` üzerinde koşulsuz düzgünlük kanıtı. -/
+/-- **145-THM-X4-SIXFOLD-CONIVEAU2 (First Explicit Fano Hypersurface `X₄⁶ ⊂ ℙ⁷` High-Moduli
+Coniveau-`≥ 2` + Rational HC Families):**
+(i) Ambient `X₄⁶ ⊂ ℙ⁷`: `b₆^{prim} = 1641 = 1 + 266 + 1107 + 266 + 1`, moduli `330 - 64 = 266`;
+(ii) `167D` (`62.8%`, `rk 183`, `[0,0,21,141,21,0,0]`): `A₄(x₀..x₆) + y³ L(x) = 0` `ℤ₃`-invariant
+     `u = y³` reduction, `b₆`: `184 + 1 = 185 = 1 + 184`, moduli `C(10,4) + 7 - 50 = 167`, and
+     unconditional smoothness proof over `ℂ` of the witness `∑ x_i⁴ + y³ ∑ x_i = 0`;
+(iii) `110D` (`41.4%`, reflection-free max, `rk 669`, `[0,0,105,459,105,0,0]`): `A₄ + B_{1,3} = 0`
+      `ℤ₃`-invariant `u = t³` reduction, `e(W) = 860, b₄(W) = 854`, `b₆`: `670 + 184 + 2 = 856
+      = 2 + 854`, moduli `C(9,4) + 6 · 4 - 40 = 110`, and unconditional smoothness proof over `ℂ`
+      of the witness `∑ x_i⁴ + x₀ y₀³ + x₁ y₁³ = 0`;
+(iv) `83D` (`31.2%`, reflection-free, `rk 561`, `[0,0,84,393,84,0,0]`): `A_{3,1}(x, y) + B_{0,4}(y) = 0`
+     (`t A_{3,1} + t⁴ B_{0,4} = t(A_{3,1} + t³ B_{0,4})`, `W₂ → S₄` cubic-surface fibration
+     over K3), `e(W₂) = 632, b₄(W₂) = 584`, `b₆`: `562 + 2 + 24 = 588 = 4 + 584`, moduli
+     `20 · 4 + 35 - 32 = 83`, and unconditional smoothness proof over `ℂ` of both witnesses
+     `∑ x_i³ y_i + ∑ y_i⁴ = 0` and `W₂ ⊂ ℙ³ × ℙ³`. -/
 public theorem phase145_x4_sixfold_coniveau2_blowup_and_smoothness_theorem :
     ((3 * (3 ^ 7 + 1) = 4 * 1641 ∧ 1 + 266 + 1107 + 266 + 1 = 1641 ∧
       Nat.choose 11 4 - 64 = 266) ∧
@@ -967,19 +967,19 @@ public theorem phase145_x4_sixfold_coniveau2_blowup_and_smoothness_theorem :
     ⟨fun _ _ _ _ hζ ↦ by rw [mul_pow, hζ, one_mul]; ring, by decide,
       p145_x4_sixfold_83d_smooth_over_C, p145_x4_sixfold_83d_W2_smooth_over_C⟩⟩
 
--- === BÖLÜM 3: `S₃₀` `4 × 4` KOSZUL MF, `3 + 3` SÜPER-İZ YOKOLUŞU & TÜM-RANK `W_obs = 0` ===
+-- === SECTION 3: `S₃₀` `4 × 4` KOSZUL MF, `3 + 3` SUPERTRACE VANISHING & ALL-RANK `W_obs = 0` ===
 
-/-- Genel 3-terimli `4 × 4` Koszul matris çarpanlaşması `M₊(a₁, a₂, a₃; b₁, b₂, b₃)`. -/
+/-- General 3-term `4 × 4` Koszul matrix factorization `M₊(a₁, a₂, a₃; b₁, b₂, b₃)`. -/
 public def p145KoszulMPlus {K : Type*} [CommRing K] (a1 a2 a3 b1 b2 b3 : K) :
     Matrix (Fin 4) (Fin 4) K :=
   !![a1, a2, a3, 0; -b2, b1, 0, a3; -b3, 0, b1, -a2; 0, -b3, b2, a1]
 
-/-- Genel 3-terimli `4 × 4` Koszul matris çarpanlaşması `M₋(a₁, a₂, a₃; b₁, b₂, b₃)`. -/
+/-- General 3-term `4 × 4` Koszul matrix factorization `M₋(a₁, a₂, a₃; b₁, b₂, b₃)`. -/
 public def p145KoszulMMinus {K : Type*} [CommRing K] (a1 a2 a3 b1 b2 b3 : K) :
     Matrix (Fin 4) (Fin 4) K :=
   !![b1, -a2, -a3, 0; b2, a1, 0, -a3; b3, 0, a1, a2; 0, b3, -b2, b1]
 
-/-- `S₃₀` polinomları `p₁, q₁, p₂, q₂, p₃' = 2 p₃, q₃' = 2 q₃` (`∀ CommRing K`). -/
+/-- `S₃₀` polynomials `p₁, q₁, p₂, q₂, p₃' = 2 p₃, q₃' = 2 q₃` (`∀ CommRing K`). -/
 public def p145S30P1 {K : Type*} [CommRing K] (c x0 x2 x3 : K) : K :=
   x2 ^ 2 + x3 ^ 2 - c * x0 ^ 2
 
@@ -987,22 +987,22 @@ public def p145S30P1 {K : Type*} [CommRing K] (c x0 x2 x3 : K) : K :=
 public def p145S30Q1 {K : Type*} [CommRing K] (c x0 x2 x3 : K) : K :=
   x3 ^ 4 + x3 ^ 2 * (c * x0 ^ 2 - x2 ^ 2) + (c * x0 ^ 2 - x2 ^ 2) ^ 2
 
-/-- `S₃₀` paydasız üçüncü üreteç `2 p₃`. -/
+/-- `S₃₀` denominator-free third generator `2 p₃`. -/
 public def p145S30P3Scaled {K : Type*} [CommRing K] (c ii x0 x1 x2 x4 : K) : K :=
   x0 * (2 * x2 ^ 2 - c * x0 ^ 2) + ii * x1 * (2 * x4 ^ 2 - c * x1 ^ 2)
 
-/-- `S₃₀` paydasız üçüncü eşlenik üreteç `2 q₃`. -/
+/-- `S₃₀` denominator-free third conjugate generator `2 q₃`. -/
 public def p145S30Q3Scaled {K : Type*} [CommRing K] (c ii x0 x1 x2 x4 : K) : K :=
   3 * c * (x0 * (2 * x2 ^ 2 - c * x0 ^ 2) - ii * x1 * (2 * x4 ^ 2 - c * x1 ^ 2))
 
-/-- `S₃₀`'ın `3 × 3` Jacobian matrisi `∂(p₁, q₁, T₁) / ∂(x₀, x₂, x₃)` (`∀ CommRing K`). -/
+/-- `3 × 3` Jacobian matrix of `S₃₀`, `∂(p₁, q₁, T₁) / ∂(x₀, x₂, x₃)` (`∀ CommRing K`). -/
 public def p145S30Jac3 {K : Type*} [CommRing K] (c x0 x2 x3 : K) : Matrix (Fin 3) (Fin 3) K :=
   let M : K := x3 ^ 2 + 2 * c * x0 ^ 2 - 2 * x2 ^ 2
   !![-2 * c * x0, 2 * x2, 2 * x3;
       2 * c * x0 * M, -2 * x2 * M, 4 * x3 ^ 3 + 2 * x3 * (c * x0 ^ 2 - x2 ^ 2);
       2 * x2 ^ 2 - 3 * c * x0 ^ 2, 4 * x0 * x2, 0]
 
-/-- `S₃₀`'ın tam `6 × 6` Jacobian matrisi `∂(p₁, q₁, p₂, q₂, p₃', q₃') / ∂(x₀..x₅)`. -/
+/-- Full `6 × 6` Jacobian matrix of `S₃₀`, `∂(p₁, q₁, p₂, q₂, p₃', q₃') / ∂(x₀..x₅)`. -/
 public def p145S30Jac6 {K : Type*} [CommRing K] (c ii x0 x1 x2 x3 x4 x5 : K) :
     Matrix (Fin 6) (Fin 6) K :=
   let M1 : K := x3 ^ 2 + 2 * c * x0 ^ 2 - 2 * x2 ^ 2
@@ -1018,7 +1018,7 @@ public def p145S30Jac6 {K : Type*} [CommRing K] (c ii x0 x1 x2 x3 x4 x5 : K) :
       dT10, ii * dT21, 4 * x0 * x2, 0, 4 * ii * x1 * x4, 0;
       3 * c * dT10, -3 * c * ii * dT21, 12 * c * x0 * x2, 0, -12 * c * ii * x1 * x4, 0]
 
-/-- Blok matris çarpanlaşmasıyla evrensel `6 × 6` determinant (`J₁ 2 2 = J₂ 2 2 = 0`). -/
+/-- Universal `6 × 6` determinant via block matrix factorization (`J₁ 2 2 = J₂ 2 2 = 0`). -/
 private lemma p145_s30_jac6_det_aux {K : Type*} [CommRing K] (c ii : K)
     (J1 J2 : Matrix (Fin 3) (Fin 3) K) (h1 : J1 2 2 = 0) (h2 : J2 2 2 = 0) :
     (!![J1 0 0, 0, J1 0 1, J1 0 2, 0, 0;
@@ -1158,7 +1158,7 @@ private lemma p145_s30_jac6_det_aux {K : Type*} [CommRing K] (c ii : K)
   rw [hfac, Matrix.det_mul, hdetL1, hdetB2, hdetL, hdetB]
   ring
 
-/-- Evrensel `6 × 6` Jacobian determinant çarpanlaşması (`∀ CommRing K`):
+/-- Universal `6 × 6` Jacobian determinant factorization (`∀ CommRing K`):
 `det(∂(p₁, q₁, p₂, q₂, p₃', q₃') / ∂(x₀..x₅)) = (-6 c i) · det J₃(x₀,x₂,x₃) · det J₃(x₁,x₄,x₅)`. -/
 private lemma p145_s30_jac6_det {K : Type*} [CommRing K] (c ii x0 x1 x2 x3 x4 x5 : K) :
     (p145S30Jac6 c ii x0 x1 x2 x3 x4 x5).det =
@@ -1182,7 +1182,7 @@ private lemma p145_s30_jac6_det {K : Type*} [CommRing K] (c ii x0 x1 x2 x3 x4 x5
   rw [heq]
   exact p145_s30_jac6_det_aux c ii (p145S30Jac3 c x0 x2 x3) (p145S30Jac3 c x1 x4 x5) rfl rfl
 
-/-- `ℤ/2ℤ`-dereceli blok matrislerde derece işareti `σ = diag(I_p, -I_q)`. -/
+/-- Grading sign `σ = diag(I_p, -I_q)` on `ℤ/2ℤ`-graded block matrices. -/
 public def p145GradedSign {K : Type*} [CommRing K] {p q : ℕ} (i : Fin p ⊕ Fin q) : K :=
   match i with
   | Sum.inl _ => 1
@@ -1193,13 +1193,13 @@ public def p145Supertrace {K : Type*} [CommRing K] {p q : ℕ}
     (M : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) K) : K :=
   ∑ i : Fin p ⊕ Fin q, p145GradedSign i * M i i
 
-/-- Blok köşegen-dışı (`M_{inl, inl} = 0`, `M_{inr, inr} = 0`) olma koşulu (tek operatör). -/
+/-- Condition of being block off-diagonal (`M_{inl, inl} = 0`, `M_{inr, inr} = 0`) (odd operator). -/
 public def p145IsOddBlock {K : Type*} [CommRing K] {p q : ℕ}
     (M : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) K) : Prop :=
   (∀ i j : Fin p, M (Sum.inl i) (Sum.inl j) = 0) ∧
   (∀ i j : Fin q, M (Sum.inr i) (Sum.inr j) = 0)
 
-/-- Üç tek blok operatörün çarpımı yine tek blok operatördür ve süper-izi sıfırdır. -/
+/-- The product of three odd block operators is again an odd block operator and has zero supertrace. -/
 private lemma p145_odd_triple_isOdd_and_str_zero {K : Type*} [CommRing K] {p q : ℕ}
     (A B C : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) K)
     (hA : p145IsOddBlock A) (hB : p145IsOddBlock B) (hC : p145IsOddBlock C) :
@@ -1245,26 +1245,26 @@ private lemma p145_odd_triple_isOdd_and_str_zero {K : Type*} [CommRing K] {p q :
     Finset.sum_eq_zero fun i _ ↦ by rw [hodd.2 i i, mul_zero]
   rw [s1, s2, add_zero]
 
-/-- `CI(a, b, c) ⊂ ℙ⁵` için Koszul `h⁰(O_S(k))` (`k ≥ a + b + c - 5`). -/
+/-- Koszul `h⁰(O_S(k))` for `CI(a, b, c) ⊂ ℙ⁵` (`k ≥ a + b + c - 5`). -/
 public def p145H0CIP5 (a b c k : ℕ) : ℤ :=
   let h0 (m : ℤ) : ℤ := if 0 ≤ m then (Nat.choose (m.toNat + 5) 5 : ℤ) else 0
   h0 k - h0 (k - a) - h0 (k - b) - h0 (k - c) +
     h0 (k - a - b) + h0 (k - a - c) + h0 (k - b - c) - h0 (k - a - b - c)
 
-/-- **145-THM-X6-S30-AND-ALLRANK-WOBS (Açık `4 × 4` Koszul MF `S₃₀` İle `30/30` Bölünemez Shioda
-Çekirdeğinin Vurulması, Evrensel `3 + 3` Tensör Süper-İz Yokoluşu & Tüm-Rank `W_obs(R) = 0`):**
-(i) Her `CommRing K` (`c³ = -4, i² = -1`) için paydasız `S₃₀` polinom kimliği
-    `4(p₁ q₁ + p₂ q₂) + (2 p₃)(2 q₃) = 4 (x₀⁶ + x₁⁶ + x₂⁶ + x₃⁶ + x₄⁶ + x₅⁶)` ve açık `4 × 4`
-    Koszul matris çarpanlaşması `M₊ M₋ = M₋ M₊ = (4 F₆) • 1`;
-(ii) Evrensel `3 × 3` Jacobian determinantı `det J₃ = 12 x₂ x₃ (x₃² + c x₀² - x₂²)(2 x₂² + c x₀²)`
-     (mod `x₂⁵` kesin 4 monom), `ZMod 10009` (`c = 1836, i = 3303`) `ch_PV^{(6)}` sertifikası
+/-- **145-THM-X6-S30-AND-ALLRANK-WOBS (Hitting `30/30` of the Indivisible Shioda Kernel via
+Explicit `4 × 4` Koszul MF `S₃₀`, Universal `3 + 3` Tensor Supertrace Vanishing & All-Rank `W_obs(R) = 0`):**
+(i) For any `CommRing K` (`c³ = -4, i² = -1`), denominator-free `S₃₀` polynomial identity
+    `4(p₁ q₁ + p₂ q₂) + (2 p₃)(2 q₃) = 4 (x₀⁶ + x₁⁶ + x₂⁶ + x₃⁶ + x₄⁶ + x₅⁶)` and explicit `4 × 4`
+    Koszul matrix factorization `M₊ M₋ = M₋ M₊ = (4 F₆) • 1`;
+(ii) Universal `3 × 3` Jacobian determinant `det J₃ = 12 x₂ x₃ (x₃² + c x₀² - x₂²)(2 x₂² + c x₀²)`
+     (mod `x₂⁵` exact 4 monomials), `ZMod 10009` (`c = 1836, i = 3303`) `ch_PV^{(6)}` certificate
      (`(1,1,4,4,4,4) → 7021 ≠ 0`, `(5,5,2,2,2,2) → 1036 ≠ 0`, `(1,2,3,4,4,4) → 9491 ≠ 0`,
-     `(2,2,2,3,4,5) → 2988 ≠ 0`) ve `S₆`-yörünge sayımı (`15 + 15 = 30/30` bölünemez çekirdek +
-     `120 + 120 = 240` ⇒ `270/750` saf Shioda, `1001 + 750 = 1751`);
-(iii) Evrensel `CommRing K` saf `3 + 3` Sebastiani–Thom tensör süper-iz yokoluşu
+     `(2,2,2,3,4,5) → 2988 ≠ 0`), and `S₆`-orbit counting (`15 + 15 = 30/30` indivisible kernel +
+     `120 + 120 = 240` ⇒ `270/750` pure Shioda, `1001 + 750 = 1751`);
+(iii) Universal `CommRing K` pure `3 + 3` Sebastiani–Thom tensor supertrace vanishing
       (`str(A₁ A₂ A₃) * str(B₁ B₂ B₃) = 0`);
-(iv) `S₃₀ = CI(2,2,3)` düzgünleşebilirlik `c_Hilb = 187 - 81 = 106 = c_NL` ve Fermat sandviç
-     liaison kimlikleri (`C2: 125`, `A2: 163`, `D: 151`, `B2: 178`, `E: 182`, `E[-]: 183`,
+(iv) `S₃₀ = CI(2,2,3)` smoothability `c_Hilb = 187 - 81 = 106 = c_NL` and Fermat sandwich
+     liaison identities (`C2: 125`, `A2: 163`, `D: 151`, `B2: 178`, `E: 182`, `E[-]: 183`,
      `L3: 146`). -/
 public theorem phase145_x6_s30_koszul_mf_supertrace_and_allrank_wobs_theorem :
     ((∀ {K : Type} [CommRing K] (c ii x0 x1 x2 x3 x4 x5 : K),
@@ -1370,9 +1370,9 @@ public theorem phase145_x6_s30_koszul_mf_supertrace_and_allrank_wobs_theorem :
     have hB := (p145_odd_triple_isOdd_and_str_zero B1 B2 B3 hB1 hB2 hB3).2
     exact ⟨hA, hB, by rw [hA, zero_mul]⟩
 
--- === BÖLÜM 4: `Ku(X₄⁶)` `A₃` GRAM İZOMETRİSİ, MOD-2 PARİTE, TOP TAVANI, `V₅` & `N₂(X₄⁶)` ===
+-- === SECTION 4: `Ku(X₄⁶)` `A₃` GRAM ISOMETRY, MOD-2 PARITY, BALL CEILING, `V₅` & `N₂(X₄⁶)` ===
 
-/-- `K_num(Ku(X₄⁶))` cebirsel 3-boyutlu Gram matrisi `M₃` (`proj(O_pt, O_L, O_{Π₂})`). -/
+/-- Algebraic 3-dimensional Gram matrix `M₃` of `K_num(Ku(X₄⁶))` (`proj(O_pt, O_L, O_{Π₂})`). -/
 public def p145KuM3 : Matrix (Fin 3) (Fin 3) ℤ :=
   !![20, -50, 34; -50, 126, -87; 34, -87, 62]
 
@@ -1388,7 +1388,7 @@ public def p145CartanA3 : Matrix (Fin 3) (Fin 3) ℤ :=
 public def p145KuG4 : Matrix (Fin 4) (Fin 4) ℤ :=
   !![62, -87, 34, 3; -87, 126, -50, -3; 34, -50, 20, 1; 3, -3, 1, 21]
 
-/-- `ℚ[h]/(h⁷)` kesilmiş polinom çarpımı (`List ℚ`, uzunluk `7`). -/
+/-- Truncated polynomial multiplication in `ℚ[h]/(h⁷)` (`List ℚ`, length `7`). -/
 private def p145PolyMul7 (a b : List ℚ) : List ℚ :=
   (List.range 7).map fun k ↦
     (List.range (k + 1)).foldl (fun acc i ↦ acc + a.getD i 0 * b.getD (k - i) 0) 0
@@ -1412,7 +1412,7 @@ private def p145TdLine7 (a : ℤ) : List ℚ :=
   p145PolyInv7
     [1, -q / 2, q ^ 2 / 6, -q ^ 3 / 24, q ^ 4 / 120, -q ^ 5 / 720, q ^ 6 / 5040]
 
-/-- `X₄⁶ ⊂ ℙ⁷` Todd sınıfı `Td(X₄⁶) = Td(O(1))⁸ / Td(O(4)) mod h⁷`. -/
+/-- Todd class of `X₄⁶ ⊂ ℙ⁷`, `Td(X₄⁶) = Td(O(1))⁸ / Td(O(4)) mod h⁷`. -/
 public def p145TdX46 : List ℚ :=
   let t1 := p145TdLine7 1
   let t2 := p145PolyMul7 t1 t1
@@ -1425,12 +1425,12 @@ private def p145ChLine7 (m : ℤ) : List ℚ :=
   let q : ℚ := m
   [1, q, q ^ 2 / 2, q ^ 3 / 6, q ^ 4 / 24, q ^ 5 / 120, q ^ 6 / 720]
 
-/-- `X₄⁶` üzerinde cebirsel Euler eşleşmesi `χ_alg(u, v) = 4 · [h⁶](u^∨ · v · Td(X₄⁶))`. -/
+/-- Algebraic Euler pairing on `X₄⁶`, `χ_alg(u, v) = 4 · [h⁶](u^∨ · v · Td(X₄⁶))`. -/
 private def p145ChiAlgX46 (u v : List ℚ) : ℚ :=
   let uDual := (List.range 7).map fun k ↦ (if k % 2 == 0 then 1 else -1) * u.getD k 0
   4 * (p145PolyMul7 (p145PolyMul7 uDual v) p145TdX46).getD 6 0
 
-/-- `Ku(X₄⁶) = ⟨O, O(1), O(2), O(3)⟩^⊥` sağ ortogonal izdüşümü (üst-üçgensel `G_O` ile). -/
+/-- Right orthogonal projection onto `Ku(X₄⁶) = ⟨O, O(1), O(2), O(3)⟩^⊥` (with upper-triangular `G_O`). -/
 private def p145PrKuX46 (v : List ℚ) : List ℚ :=
   let r0 := p145ChiAlgX46 (p145ChLine7 0) v
   let r1 := p145ChiAlgX46 (p145ChLine7 1) v
@@ -1447,7 +1447,7 @@ private def p145PrKuX46 (v : List ℚ) : List ℚ :=
   (List.range 7).map fun k ↦
     v.getD k 0 - c0 * o0.getD k 0 - c1 * o1.getD k 0 - c2 * o2.getD k 0 - c3 * o3.getD k 0
 
-/-- `ℙ^r ⊂ X₄⁶` (`r ≤ 3`) için GRR `ch(i_* O_{ℙ^r}) = i_* Td(ℙ^r) / Td(X₄⁶)`. -/
+/-- GRR `ch(i_* O_{ℙ^r}) = i_* Td(ℙ^r) / Td(X₄⁶)` for `ℙ^r ⊂ X₄⁶` (`r ≤ 3`). -/
 private def p145ChPrX46 (r : ℕ) : List ℚ :=
   let t1 := p145TdLine7 1
   let tdPr := (List.range (r + 1)).foldl (fun acc _ ↦ p145PolyMul7 acc t1) [1, 0, 0, 0, 0, 0, 0]
@@ -1455,7 +1455,7 @@ private def p145ChPrX46 (r : ℕ) : List ℚ :=
     if 6 - r ≤ k then (1 / 4 : ℚ) * tdPr.getD (k - (6 - r)) 0 else 0
   p145PolyMul7 rhs (p145PolyInv7 p145TdX46)
 
-/-- Düzgün 3-katlı `Y ⊂ X₄⁶` için GRR `ch(O_Y(m))` (cebirsel parça). -/
+/-- GRR `ch(O_Y(m))` (algebraic part) for a smooth 3-fold `Y ⊂ X₄⁶`. -/
 private def p145Ch3FoldX46 (d H2c1 Hc2 Hc1_2 c1c2 m : ℤ) : List ℚ :=
   let dq : ℚ := d
   let mq : ℚ := m
@@ -1467,7 +1467,7 @@ private def p145Ch3FoldX46 (d H2c1 Hc2 Hc1_2 c1c2 m : ℤ) : List ℚ :=
        mq * ((Hc1_2 + Hc2 : ℤ) : ℚ) / 12 + (c1c2 : ℚ) / 24) / 4]
   p145PolyMul7 rhs (p145PolyInv7 p145TdX46)
 
-/-- `CI(d₁, d₂, d₃, d₄) ⊂ ℙ⁷` için Koszul `h⁰(O_Y(k))`. -/
+/-- Koszul `h⁰(O_Y(k))` for `CI(d₁, d₂, d₃, d₄) ⊂ ℙ⁷`. -/
 public def p145H0CIP7 (d1 d2 d3 d4 k : ℕ) : ℤ :=
   let h0 (m : ℤ) : ℤ := if 0 ≤ m then (Nat.choose (m.toNat + 7) 7 : ℤ) else 0
   h0 k - h0 (k - d1) - h0 (k - d2) - h0 (k - d3) - h0 (k - d4) +
@@ -1477,9 +1477,9 @@ public def p145H0CIP7 (d1 d2 d3 d4 k : ℕ) : ℤ :=
     h0 (k - d1 - d3 - d4) - h0 (k - d2 - d3 - d4) +
     h0 (k - d1 - d2 - d3 - d4)
 
-/-- İlk-ilkelerden HRR doğrulaması: `Td(X₄⁶)`, `G_O`, `M₃`, `G₄`, `3 ch₃·h³ = [18,-36,16,-3]` ve
-top içindeki tüm 9 düzgün 3-katlının `(Y², |γ|², χ(pr_{Ku}(I_Y(m))))` + `CI(2,2,2,2)`
-`χ(pr_{Ku}(O_Y(4))) = 128` + 5 CI Koszul `h⁰(O_Y(4)), h⁰(N_{Y/ℙ⁷})` değerleri. -/
+/-- First-principles HRR verification: `Td(X₄⁶)`, `G_O`, `M₃`, `G₄`, `3 ch₃·h³ = [18,-36,16,-3]` and
+`(Y², |γ|², χ(pr_{Ku}(I_Y(m))))` of all 9 smooth 3-folds inside the ball + `CI(2,2,2,2)`
+`χ(pr_{Ku}(O_Y(4))) = 128` + 5 CI Koszul `h⁰(O_Y(4)), h⁰(N_{Y/ℙ⁷})` values. -/
 public def p145KuHRRVerify : Bool :=
   let tdOk := p145TdX46 == [1, 2, 7 / 3, 2, 469 / 360, 13 / 20, 1 / 4]
   let gOExp : List (List ℚ) :=
@@ -1533,8 +1533,8 @@ public def p145KuHRRVerify : Bool :=
     p145H0CIP7 2 2 2 2 4 == 192 && 4 * p145H0CIP7 2 2 2 2 2 == 128
   tdOk && gOOk && m3Ok && g4Ok && ch3Ok && f9Ok && ciOOk && ciHilbOk
 
-/-- Saf yapısal `List` çarpımı: 3-değişkenli kesilmiş polinom `P(x₁, x₂, x₃)` (`deg₁ ≤ 7,
-deg₂ ≤ 6, deg₃ ≤ 5`) üzerinde `(a x₁ + b x₂ + c x₃)` ile çarpma (çekirdekte doğrudan indirgenir). -/
+/-- Purely structural `List` multiplication: multiplication by `(a x₁ + b x₂ + c x₃)` on a 3-variable truncated polynomial `P(x₁, x₂, x₃)` (`deg₁ ≤ 7,
+deg₂ ≤ 6, deg₃ ≤ 5`) (reduces directly in the kernel). -/
 private def p145SchubStep (a b c : ℤ) (P : List (List (List ℤ))) : List (List (List ℤ)) :=
   let z1 : List ℤ := List.replicate 6 0
   let z2 : List (List ℤ) := List.replicate 7 z1
@@ -1548,8 +1548,8 @@ private def p145SchubStep (a b c : ℤ) (P : List (List (List ℤ))) : List (Lis
   let sh3 : List (List (List ℤ)) := P.map (·.map (fun l1 ↦ 0 :: l1.take 5))
   add3 (add3 (sc3 a sh1) (sc3 b sh2)) (sc3 c sh3)
 
-/-- İlk-ilkelerden `N₂(X₄⁶) = ∫_{Gr(3,8)} c₁₅(Sym⁴ S^*)` hesabı: Vandermonde çarpımı
-`(x₁ - x₂)(x₁ - x₃)(x₂ - x₃) · ∏_{a+b+c=4} (a x₁ + b x₂ + c x₃)` içinde `x₁⁷ x₂⁶ x₃⁵` katsayısı. -/
+/-- First-principles calculation of `N₂(X₄⁶) = ∫_{Gr(3,8)} c₁₅(Sym⁴ S^*)`: coefficient of `x₁⁷ x₂⁶ x₃⁵`
+in the Vandermonde product `(x₁ - x₂)(x₁ - x₃)(x₂ - x₃) · ∏_{a+b+c=4} (a x₁ + b x₂ + c x₃)`. -/
 public def p145SchubertN2X46 : ℤ :=
   let one : List (List (List ℤ)) :=
     ((1 :: List.replicate 5 0) :: List.replicate 6 (List.replicate 6 0)) ::
@@ -1562,19 +1562,19 @@ public def p145SchubertN2X46 : ℤ :=
   let res := factors.foldl (fun acc (a, b, c) ↦ p145SchubStep a b c acc) one
   ((res.getD 7 []).getD 6 []).getD 5 0
 
-/-- **145-THM-KU-X4-6FOLD-A3-BALL-AND-V5 (`Ku(X₄⁶)` Kesin `A₃` Gram İzometrisi, Evrensel Mod-2
-Parite Yasası, Tüm-Rank `|γ|² ≤ 268` Top Tavanı, 9 Düzgün 3-Katlı `vd^{red} = 0` & `V₅` `W_obs = 0`,
-`N₂(X₄⁶) = 3,297,280` & Kübik-Yüzey Demeti `deg(Δ) = 56`):**
-(i) `det M₃ = 4`, `det R = +1`, `R M₃ Rᵀ = C_{A₃}` ve `∀ v ≠ 0, vᵀ C_{A₃} v > 0`;
-(ii) Evrensel mod-2 parite yasası (`∀ a : Fin 4 → ℤ`, `aᵀ G₄ a ≡ 18 a₀ - 36 a₁ + 16 a₂ - 3 a₃
-     (mod 2)` + tüm 16 mod-2 sınıfı), `vd^{red}(I_{Π₃}) = (2 - 21 + 19)/2 = 0` vs `2[Π₃]`
+/-- **145-THM-KU-X4-6FOLD-A3-BALL-AND-V5 (`Ku(X₄⁶)` Exact `A₃` Gram Isometry, Universal Mod-2
+Parity Law, All-Rank `|γ|² ≤ 268` Ball Ceiling, 9 Smooth 3-Folds `vd^{red} = 0` & `V₅` `W_obs = 0`,
+`N₂(X₄⁶) = 3,297,280` & Cubic-Surface Bundle `deg(Δ) = 56`):**
+(i) `det M₃ = 4`, `det R = +1`, `R M₃ Rᵀ = C_{A₃}` and `∀ v ≠ 0, vᵀ C_{A₃} v > 0`;
+(ii) Universal mod-2 parity law (`∀ a : Fin 4 → ℤ`, `aᵀ G₄ a ≡ 18 a₀ - 36 a₁ + 16 a₂ - 3 a₃
+     (mod 2)` + all 16 mod-2 classes), `vd^{red}(I_{Π₃}) = (2 - 21 + 19)/2 = 0` vs `2[Π₃]`
      `∀ n : ℤ, 2 n ≠ 2 - 2 k + 19`;
-(iii) Tüm-rank top tavanı `2 + 266 = 268`, `k = 4 ⇒ 4² · (81/4) = 324 > 268`, tüm 9 düzgün
-      3-katlıda (`Π₃, Q₃, Segre, CI(1,1,2,2), V₅, Flag, CI(1,2,2,2), V₁₀, CI(2,2,2,2)`) kesin
-      HRR `χ - 2 = c_Hilb ⇒ vd^{red} = 0`, ve `V₅` norm oranı `(201/4) / (81/4) = 67/27`,
+(iii) All-rank ball ceiling `2 + 266 = 268`, `k = 4 ⇒ 4² · (81/4) = 324 > 268`, across all 9 smooth
+      3-folds (`Π₃, Q₃, Segre, CI(1,1,2,2), V₅, Flag, CI(1,2,2,2), V₁₀, CI(2,2,2,2)`) exact
+      HRR `χ - 2 = c_Hilb ⇒ vd^{red} = 0`, and `V₅` norm ratio `(201/4) / (81/4) = 67/27`,
       `c_NL = 53 = c_Hilb`;
-(iv) İlk-ilkelerden Schubert `N₂(X₄⁶) = 3,297,280` ve kübik-yüzey demeti `Bl_{Π₂}(X₄⁶) → ℙ⁴`
-     diskriminant derecesi `π_*((2 ξ + H)³(2 ξ + 2 H)) = 16 + 40 = 56 = 18 - (-56 + 18)`. -/
+(iv) First-principles Schubert `N₂(X₄⁶) = 3,297,280` and cubic-surface bundle `Bl_{Π₂}(X₄⁶) → ℙ⁴`
+     discriminant degree `π_*((2 ξ + H)³(2 ξ + 2 H)) = 16 + 40 = 56 = 18 - (-56 + 18)`. -/
 public theorem phase145_ku_x4_sixfold_a3_parity_ball_v5_and_cubic_bundle_theorem :
     ((p145KuM3.det = 4 ∧ p145KuR.det = 1 ∧ p145KuR * p145KuM3 * p145KuRᵀ = p145CartanA3) ∧
      (∀ v : Fin 3 → ℚ, v ≠ 0 →
@@ -1648,7 +1648,7 @@ public theorem phase145_ku_x4_sixfold_a3_parity_ball_v5_and_cubic_bundle_theorem
     rw [hlhs, hrhs, Int.add_emod, Int.mul_emod_right, zero_add, Int.emod_emod,
       Int.add_emod, Int.mul_emod_right, zero_add, Int.emod_emod, hsq]
 
-/-- Küçük bölen yokluğuyla hızlı çekirdek asallık kanıtı (`n < 625`). -/
+/-- Fast kernel primality proof via absence of small divisors (`n < 625`). -/
 private lemma p145_prime_of_check (n : ℕ) (h2 : 2 ≤ n) (hbound : n < 625)
     (hdiv : (List.range 25).all (fun d ↦ d < 2 || d * d > n || n % d != 0) = true) :
     Nat.Prime n := by
@@ -1662,12 +1662,12 @@ private lemma p145_prime_of_check (n : ℕ) (h2 : 2 ≤ n) (hbound : n < 625)
   simp only [Bool.or_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hok
   omega
 
--- === BÖLÜM 5: %100 BDPP-BAĞIŞIK `κ = 0` `S6-PureCY` & `S6-Enr` CY4 KIRILMA BENCHMARKI ===
+-- === SECTION 5: 100% BDPP-IMMUNE `κ = 0` `S6-PureCY` & `S6-Enr` CY4 BREAKDOWN BENCHMARK ===
 
-/-- `S6-Enr` (`[0, 0, 0, 1, 3, 5] mod 6`, `tw = 0`) tüm `k ∈ {1..5}` kuvvetlerinde yansımasız,
-`6 c ≡ 0 = tw (mod 6)` (tüm `mult = 1` izole noktalar `X₆⁴` dışında!), `det(g) = -1`
-(`h^{4,0} = 0`), `det(g²) = +1` (CY) ve sabit katmanların Reid–Tai yaşlarının tek kuvvetlerde
-min `9/6 = 3/2 ≥ 1`, çift kuvvetlerde min `6/6 = 1 ≥ 1` olduğunun tam denetimi. -/
+/-- Full verification that `S6-Enr` (`[0, 0, 0, 1, 3, 5] mod 6`, `tw = 0`) is reflection-free in all powers `k ∈ {1..5}`,
+`6 c ≡ 0 = tw (mod 6)` (all `mult = 1` isolated points lie outside `X₆⁴`!), `det(g) = -1`
+(`h^{4,0} = 0`), `det(g²) = +1` (CY), and the Reid–Tai ages of fixed strata have
+min `9/6 = 3/2 ≥ 1` in odd powers and min `6/6 = 1 ≥ 1` in even powers. -/
 public def p145S6EnrAgesCheck : Bool :=
   let ws : List ℕ := [0, 0, 0, 1, 3, 5]
   let m := 6
@@ -1694,28 +1694,28 @@ public def p145S6EnrAgesCheck : Bool :=
 public def p145FrickeEll6 : Matrix (Fin 2) (Fin 2) ℤ :=
   !![0, -1; 3, 3]
 
-/-- Dwork-dilimi CM noktası 1 kübik polinomu `P₁(u) = u³ + 239 u² + 64839 u - 1331`. -/
+/-- Dwork-slice CM point 1 cubic polynomial `P₁(u) = u³ + 239 u² + 64839 u - 1331`. -/
 public def p145CM1Poly (u : ℤ) : ℤ :=
   u ^ 3 + 239 * u ^ 2 + 64839 * u - 1331
 
-/-- **145-THM-S6-PURECY-BDPP-IMMUNE-MT (İlk %100 BDPP-Bağışık `κ = 0` İndirgenemez Non-Shimura
-CY4 Altılık Benchmarkı `S6-PureCY` & `S6-Enr`):**
-(i) `MT(V) = GU_{ℚ(√(-3))}(2, 3)` (`dim_ℚ = 26`): `(h^{3,1}, h^{2,2}, h^{1,3}) = (1, 2, 2)`
-    palindromik-olmayışı (`∀ Field K, dim V₁ = 1 ∧ dim V₂ = 2 ⇒ IsEmpty (V₁ ≃ₗ[K] V₂)`) simetrik
-    biçim `B ∈ Sym²(V_{r₀}^*)`'ı öldürür (`PSL₂, SO₅` elenir), `det V_{r₀}` Hodge tipi `(9, 11) ≠
-    (10, 10)` tam `Res_{ℚ(√(-3))/ℚ} 𝔾_m` merkezini doldurur (`24 + 2 = 26`);
-(ii) BDPP-bağışıklığı: `S6-PureCY`'da her `CommRing K` (`2 ≠ 0`) üzerinde `ζ³ = 1 ⇒ (-ζ^k)³ = -1
-     ≠ 1 ⇒ -ζ^k ≠ 1` (`0 / 31,104` `det = -1` elemanı `+1` özdeğerine sahip, `31104 = 1296 · 24`);
-     `S6-Enr` (`[0,0,0,1,3,5] mod 6`) tek-kuvvet min Reid–Tai yaşı `9/6 = 3/2 ≥ 1`, çift-kuvvet
-     min yaşı `6/6 = 1 ≥ 1`;
-(iii) HR imzaları `(2, 3)`: `S6-PureCY` `32 q = [1, -9, -8, 3, 1]` (`2` negatif, `3` pozitif,
-      toplam `-12`, çarpım `216 = 6³`) ve `S6-Enr` `[9, -9, -24, 3, 9]` (`2` negatif, `3` pozitif,
-      toplam `-12`, çarpım `52488 = 6³ · 3⁵`);
+/-- **145-THM-S6-PURECY-BDPP-IMMUNE-MT (First 100% BDPP-Immune `κ = 0` Irreducible Non-Shimura
+CY4 Sextic Benchmark `S6-PureCY` & `S6-Enr`):**
+(i) `MT(V) = GU_{ℚ(√(-3))}(2, 3)` (`dim_ℚ = 26`): non-palindromicity of `(h^{3,1}, h^{2,2}, h^{1,3}) = (1, 2, 2)`
+    (`∀ Field K, dim V₁ = 1 ∧ dim V₂ = 2 ⇒ IsEmpty (V₁ ≃ₗ[K] V₂)`) kills symmetric
+    form `B ∈ Sym²(V_{r₀}^*)` (`PSL₂, SO₅` are ruled out), and `det V_{r₀}` of Hodge type `(9, 11) ≠
+    (10, 10)` fills the full center `Res_{ℚ(√(-3))/ℚ} 𝔾_m` (`24 + 2 = 26`);
+(ii) BDPP-immunity: in `S6-PureCY` over any `CommRing K` (`2 ≠ 0`), `ζ³ = 1 ⇒ (-ζ^k)³ = -1
+     ≠ 1 ⇒ -ζ^k ≠ 1` (`0 / 31,104` elements with `det = -1` have eigenvalue `+1`, `31104 = 1296 · 24`);
+     `S6-Enr` (`[0,0,0,1,3,5] mod 6`) odd-power min Reid–Tai age `9/6 = 3/2 ≥ 1`, even-power
+     min age `6/6 = 1 ≥ 1`;
+(iii) HR signatures `(2, 3)`: `S6-PureCY` `32 q = [1, -9, -8, 3, 1]` (`2` negative, `3` positive,
+      sum `-12`, product `216 = 6³`) and `S6-Enr` `[9, -9, -24, 3, 9]` (`2` negative, `3` positive,
+      sum `-12`, product `52488 = 6³ · 3⁵`);
 (iv) Fricke `Γ₀(3)⁺` `(2, 6, ∞)` vs `PSL₂(ℤ)` `(2, 3, ∞)`: `1 - 1/2 - 1/6 = 1/3 ≠ 1/6`,
-     `A⁶ = -27 I₂` ve `A¹..A⁵` skaler değil;
-(v) Tüm 3 Dwork-dilimi CM noktası diskriminantları (`-11 · 8793148²`, `13 · 531468²`,
-    `33 · 745200²`) ve 1. CM noktasında `6/6` ayrışan asal (`103, 163, 199, 397, 421, 499`)
-    kökleri, `p = x² + 99 y²` normları & kesin `π² + p + π̄² = 4 x² - p` değerleri
+     `A⁶ = -27 I₂` and `A¹..A⁵` are non-scalar;
+(v) All 3 Dwork-slice CM point discriminants (`-11 · 8793148²`, `13 · 531468²`,
+    `33 · 745200²`) and at CM point 1, `6/6` split prime (`103, 163, 199, 397, 421, 499`)
+    roots, `p = x² + 99 y²` norms & exact `π² + p + π̄² = 4 x² - p` values
     (`-87, 93, 201, -393, -321, 1101`). -/
 public theorem phase145_s6_purecy_bdpp_immune_mt_fricke_and_cm_points_theorem :
     ((∀ {K : Type} [Field K] {V1 V2 : Type} [AddCommGroup V1] [Module K V1]
@@ -1786,13 +1786,13 @@ public theorem phase145_s6_purecy_bdpp_immune_mt_fricke_and_cm_points_theorem :
   · ext i j
     fin_cases i <;> fin_cases j <;> decide
 
--- === BÖLÜM 6: FAZ 145 (RAPOR 51) BİRLEŞİK ANA SENTEZ TEOREMİ ===
+-- === SECTION 6: PHASE 145 (REPORT 51) UNIFIED MAIN SYNTHESIS THEOREM ===
 
-/-- **Faz 145 (Rapor 51) Birleşik Ana Sentez Teoremi:**
-Hiperyüzeyler sentezinde kanıtlanan beş ana teoremin (`145-THM-ALL-DEG-BLOWUP`,
+/-- **Phase 145 (Report 51) Unified Main Synthesis Theorem:**
+Unification of the five main theorems proved in the hypersurface synthesis (`145-THM-ALL-DEG-BLOWUP`,
 `145-THM-X4-SIXFOLD-CONIVEAU2`, `145-THM-X6-S30-AND-ALLRANK-WOBS`,
-`145-THM-KU-X4-6FOLD-A3-BALL-AND-V5`, `145-THM-S6-PURECY-BDPP-IMMUNE-MT`) tek bir sıfır-`sorry`
-çekirdek sentezinde birleştirilmesi. -/
+`145-THM-KU-X4-6FOLD-A3-BALL-AND-V5`, `145-THM-S6-PURECY-BDPP-IMMUNE-MT`) into a single zero-`sorry`
+kernel synthesis. -/
 public theorem phase145_hypersurface_all_degree_blowup_x4_sixfold_s30_and_purecy_master :
     ((∀ d : ℤ,
         (d - 2) * p145B2S22 d = p145B4PrimPoly d + (d - 3) ∧

@@ -10,42 +10,41 @@ public import HodgeConjecture.Cohomology.BertiniAndLowDimHodge
 public import HodgeConjecture.Cohomology.UnconditionalCodimZero
 
 /-!
-# Faz 50B: `FourierMukaiDegreeMixingDefect` — Küresel Büküm Körlüğü (NO-GO), Derece-Koruyan
-# Katılık Duvarı & Derece-Karıştıran Fourier–Mukai `LefBoundary` Kaçışı
+# Phase 50B: `FourierMukaiDegreeMixingDefect` — Spherical Twist Blindness (NO-GO), Degree-Preserving
+# Rigidity Wall & Degree-Mixing Fourier–Mukai `LefBoundary` Escape
 
-Bu bağımsız modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`,
-`0 axiom`, `0 opaque`), `MukaiChernDefectAlgebra` (Faz 48B) ve `ConiveauStarAlgebra` (Faz 41–49)
-üzerinde üç özgün "çözümden tersine" yapısal teoremi kanıtlar:
+This standalone module proves three original "reverse-engineered" structural theorems on
+`MukaiChernDefectAlgebra` (Phase 48B) and `ConiveauStarAlgebra` (Phases 41–49)
+**without defining any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0 axiom`, `0 opaque`):
 
-1. **Bölüm 1 — Mukai Eşleşmesi Parite Simetrisi & Cebirsel Küresel Büküm Körlüğü (NO-GO)**:
+1. **Section 1 — Mukai Pairing Parity Symmetry & Algebraic Spherical Twist Blindness (NO-GO)**:
    - `mukaiPairing_symm_parity`: `⟨w, v⟩_Mukai = (-1)^d ⟨v, w⟩_Mukai`.
-   - `mukaiReflection_involutive_and_isometry`: Çift boyutta (`Even M.dim`) her `⟨s, s⟩ ≠ 0` için
-     Mukai yansıması / küresel büküm `T_s(v) = v - (2⟨v, s⟩ / ⟨s, s⟩) • s` involütif bir Mukai
-     izometrisidir (`T_s² = id`, `⟨T_s v, T_s w⟩ = ⟨v, w⟩`).
+   - `mukaiReflection_involutive_and_isometry`: In even dimension (`Even M.dim`), for any `⟨s, s⟩ ≠ 0`,
+     the Mukai reflection / spherical twist `T_s(v) = v - (2⟨v, s⟩ / ⟨s, s⟩) • s` is an involutive
+     Mukai isometry (`T_s² = id`, `⟨T_s v, T_s w⟩ = ⟨v, w⟩`).
    - `mukaiReflection_preserves_hdg_and_alg` & **`mukaiReflection_trivial_on_defect_quotient`**:
-     Cebirsel sınıflar `s ∈ M.algChernSub` etrafındaki sonlu sayıda küresel bükümün herhangi bir
-     bileşimi `T_{s₁} ∘ … ∘ T_{s_k}` kusur bölümü `hdgSub / algChernSub` üzerinde **ÖZDEŞLİK**
-     indükler (`chain v - v ∈ algChernSub`) — tek başına hiçbir Mukai hayaletini öldüremez!
+     Any composition `T_{s₁} ∘ … ∘ T_{s_k}` of finitely many spherical twists around algebraic
+     classes `s ∈ M.algChernSub` induces the **IDENTITY** on the defect quotient
+     `hdgSub / algChernSub` (`chain v - v ∈ algChernSub`) — it can never kill any Mukai phantom on its own!
 
-2. **Bölüm 2 — Koşulsuz `LefBoundary`, Derece-Koruyan Katılık & Derece-Karıştıran Kaçış**:
-   - `lefschetzBoundarySub M`: Sınır dereceleri `p ∈ {0, 1, d - 1, d}` Hodge altuzaylarının
-     birleşimi.
-   - **`geometricMukai_lefschetzBoundary_le_algChernSub`**: Resmi sıfır-serbest-alanlı
-     `geometricMukaiChernDefectAlgebra` üzerinde `lefschetzBoundarySub ≤ algChernSub` **KOŞULSUZ**
-     kanıtlanır (Faz 25B `p = d`, Faz 26A `p = 0`, Faz 26B Lefschetz `(1,1)` ve `p = d - 1`!).
-   - **`graded_mukai_equiv_preserves_middle_phantom`**: Derece-koruyan her cebirsel Mukai
-     eşdeğerliği orta hayaleti orta hayalete taşır (`d ≥ 4, 2 ≤ p ≤ d - 2` için asla
-     `lefschetzBoundarySub`'a düşüremez!).
+2. **Section 2 — Unconditional `LefBoundary`, Degree-Preserving Rigidity & Degree-Mixing Escape**:
+   - `lefschetzBoundarySub M`: Join of the Hodge subspaces in the boundary degrees `p ∈ {0, 1, d - 1, d}`.
+   - **`geometricMukai_lefschetzBoundary_le_algChernSub`**: On the formal zero-free-field
+     `geometricMukaiChernDefectAlgebra`, `lefschetzBoundarySub ≤ algChernSub` is proved
+     **UNCONDITIONALLY** (Phase 25B `p = d`, Phase 26A `p = 0`, Phase 26B Lefschetz `(1,1)` and `p = d - 1`!).
+   - **`graded_mukai_equiv_preserves_middle_phantom`**: Every degree-preserving algebraic Mukai
+     equivalence carries a middle phantom to a middle phantom (for `d ≥ 4, 2 ≤ p ≤ d - 2`, it can
+     never drop into `lefschetzBoundarySub`!).
    - **`ungraded_fourierMukai_boundary_escape_kills_phantom`** &
-     **`geometric_fourierMukai_boundary_escape_clayHodge`**: Derece-karıştıran (ungraded) cebirsel
-     bir Fourier–Mukai aktarımı `Φ : M₁ → M₂` orta-derece hayaleti `lefschetzBoundarySub M₂`'ye
-     düşürebiliyorsa hayalet yok olur ve resmi `ClayMillenniumHodgeConjecture` sağlanır!
+     **`geometric_fourierMukai_boundary_escape_clayHodge`**: If a degree-mixing (ungraded) algebraic
+     Fourier–Mukai transfer `Φ : M₁ → M₂` can drop a middle-degree phantom into `lefschetzBoundarySub M₂`,
+     then the phantom vanishes and the formal `ClayMillenniumHodgeConjecture` holds!
 
-3. **Bölüm 3 — Somut Derece-Karıştırma Kaçış Tanığı & `ConiveauStarAlgebra` Sentezi**:
-   - `concrete_degreeMixing_mukai_phantom_escape_witness`: `M₁`'deki saf derece-2 hayaletinin
-     derece-karıştıran Mukai izometrisiyle `M₂`'nin derece-1 sınır sektörüne taşınıp kırılması.
-   - `fourierMukai_degreeMixing_and_star_mixer_synthesis`: Küresel büküm körlüğü + derece-karıştırma
-     kaçışı + `ConiveauStarAlgebra` çapraz-sektör karıştırıcısı tek birleşik sentez.
+3. **Section 3 — Concrete Degree-Mixing Escape Witness & `ConiveauStarAlgebra` Synthesis**:
+   - `concrete_degreeMixing_mukai_phantom_escape_witness`: Breaking a pure degree-2 phantom in `M₁`
+     by transferring it into the degree-1 boundary sector of `M₂` via a degree-mixing Mukai isometry.
+   - `fourierMukai_degreeMixing_and_star_mixer_synthesis`: A single unified synthesis combining spherical
+     twist blindness + degree-mixing escape + `ConiveauStarAlgebra` cross-sector mixer.
 -/
 
 @[expose] public section
@@ -60,14 +59,14 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Mukai Parite Simetrisi & Cebirsel Küresel Büküm Körlüğü (NO-GO) ===
+-- === SECTION 1: Mukai Parity Symmetry & Algebraic Spherical Twist Blindness (NO-GO) ===
 
 section SphericalTwistBlindness
 
-/-- **MUKAİ EŞLEŞMESİ PARİTE SİMETRİSİ (`mukaiPairing_symm_parity`)**:
-Her `M : MukaiChernDefectAlgebra` ve her `v, w : M.carrier` için
+/-- **MUKAI PAIRING PARITY SYMMETRY (`mukaiPairing_symm_parity`)**:
+For every `M : MukaiChernDefectAlgebra` and every `v, w : M.carrier`,
 `M.mukaiPairing w v = ((-1 : ℚ) ^ M.dim) * M.mukaiPairing v w`.
-Özelde çift boyutta (`Even M.dim`) Mukai eşleşmesi simetriktir (`⟨w, v⟩ = ⟨v, w⟩`). -/
+In particular, in even dimension (`Even M.dim`), the Mukai pairing is symmetric (`⟨w, v⟩ = ⟨v, w⟩`). -/
 theorem mukaiPairing_symm_parity (M : MukaiChernDefectAlgebra.{u}) (v w : M.carrier) :
     M.mukaiPairing w v = ((-1 : ℚ) ^ M.dim) * M.mukaiPairing v w := by
   rw [M.mukaiPairing_eq_sum w v, M.mukaiPairing_eq_sum v w, Finset.mul_sum]
@@ -91,7 +90,7 @@ theorem mukaiPairing_symm_parity (M : MukaiChernDefectAlgebra.{u}) (v w : M.carr
       norm_num
     exact hpow.symm
 
-/-- Çift boyutlu `MukaiChernDefectAlgebra` üzerinde `mukaiPairing` simetriktir. -/
+/-- On an even-dimensional `MukaiChernDefectAlgebra`, `mukaiPairing` is symmetric. -/
 lemma mukaiPairing_symm_of_even (M : MukaiChernDefectAlgebra.{u}) (heven : Even M.dim)
     (v w : M.carrier) : M.mukaiPairing w v = M.mukaiPairing v w := by
   rw [mukaiPairing_symm_parity M v w]
@@ -99,7 +98,7 @@ lemma mukaiPairing_symm_of_even (M : MukaiChernDefectAlgebra.{u}) (heven : Even 
   rw [hm, ← two_mul, pow_mul]
   norm_num
 
-/-- `mukaiPairing` ilk bileşende `ℚ`-doğrusaldır. -/
+/-- `mukaiPairing` is `ℚ`-linear in the first argument. -/
 lemma mukaiPairing_add_left (M : MukaiChernDefectAlgebra.{u}) (v₁ v₂ w : M.carrier) :
     M.mukaiPairing (v₁ + v₂) w = M.mukaiPairing v₁ w + M.mukaiPairing v₂ w := by
   simp only [MukaiChernDefectAlgebra.mukaiPairing, map_add, LinearMap.add_apply]
@@ -124,8 +123,8 @@ lemma mukaiPairing_sub_right (M : MukaiChernDefectAlgebra.{u}) (v w₁ w₂ : M.
     M.mukaiPairing v (w₁ - w₂) = M.mukaiPairing v w₁ - M.mukaiPairing v w₂ := by
   simp only [MukaiChernDefectAlgebra.mukaiPairing, map_sub]
 
-/-- **Mukai Yansıması / Küresel Büküm (`mukaiReflection`)**:
-`T_s(v) := v - (2 * ⟨v, s⟩ / ⟨s, s⟩) • s` (`ℚ`-doğrusal endomorfizma). -/
+/-- **Mukai Reflection / Spherical Twist (`mukaiReflection`)**:
+`T_s(v) := v - (2 * ⟨v, s⟩ / ⟨s, s⟩) • s` (`ℚ`-linear endomorphism). -/
 def mukaiReflection (M : MukaiChernDefectAlgebra.{u}) (s : M.carrier) :
     Module.End ℚ M.carrier where
   toFun v := v - ((2 * M.mukaiPairing v s) / M.mukaiPairing s s) • s
@@ -138,17 +137,17 @@ def mukaiReflection (M : MukaiChernDefectAlgebra.{u}) (s : M.carrier) :
     congr 2
     ring
 
-/-- Sonlu sayıda Mukai yansımasının bileşimi (`mukaiReflectionChain`). -/
+/-- Composition of finitely many Mukai reflections (`mukaiReflectionChain`). -/
 def mukaiReflectionChain (M : MukaiChernDefectAlgebra.{u}) :
     List M.carrier → Module.End ℚ M.carrier
   | [] => LinearMap.id
   | s :: ss => (mukaiReflection M s).comp (mukaiReflectionChain M ss)
 
-/-- **KÜRESEL BÜKÜM İNVOLÜTİF MUKAİ İZOMETRİSİDİR (`mukaiReflection_involutive_and_isometry`)**:
-Çift boyutta (`Even M.dim`) `⟨s, s⟩ ≠ 0` olan her `s : M.carrier` için `T_s := mukaiReflection M s`:
+/-- **SPHERICAL TWIST IS AN INVOLUTIVE MUKAI ISOMETRY (`mukaiReflection_involutive_and_isometry`)**:
+In even dimension (`Even M.dim`), for every `s : M.carrier` with `⟨s, s⟩ ≠ 0`, `T_s := mukaiReflection M s` satisfies:
 1. `T_s s = -s`,
-2. `T_s (T_s v) = v` (involüsyon),
-3. `⟨T_s v, T_s w⟩_Mukai = ⟨v, w⟩_Mukai` (tam Mukai izometrisi)! -/
+2. `T_s (T_s v) = v` (involution),
+3. `⟨T_s v, T_s w⟩_Mukai = ⟨v, w⟩_Mukai` (full Mukai isometry)! -/
 theorem mukaiReflection_involutive_and_isometry (M : MukaiChernDefectAlgebra.{u})
     (heven : Even M.dim) {s : M.carrier} (hs : M.mukaiPairing s s ≠ 0) :
     mukaiReflection M s s = -s ∧
@@ -193,9 +192,9 @@ theorem mukaiReflection_involutive_and_isometry (M : MukaiChernDefectAlgebra.{u}
     ring
   exact ⟨hTs, hinv, hiso⟩
 
-/-- **CEBİRSEL KÜRESEL BÜKÜM `hdgSub` VE `algChernSub`'I KORUR
+/-- **ALGEBRAIC SPHERICAL TWIST PRESERVES `hdgSub` AND `algChernSub`
 (`mukaiReflection_preserves_hdg_and_alg`)**:
-`s ∈ M.algChernSub` ise `T_s(v) - v ∈ M.algChernSub` olup `T_s(v) ∈ hdgSub ↔ v ∈ hdgSub` ve
+If `s ∈ M.algChernSub`, then `T_s(v) - v ∈ M.algChernSub`, so `T_s(v) ∈ hdgSub ↔ v ∈ hdgSub` and
 `T_s(v) ∈ algChernSub ↔ v ∈ algChernSub`! -/
 theorem mukaiReflection_preserves_hdg_and_alg (M : MukaiChernDefectAlgebra.{u})
     {s : M.carrier} (hs : s ∈ M.algChernSub) (v : M.carrier) :
@@ -233,13 +232,13 @@ theorem mukaiReflection_preserves_hdg_and_alg (M : MukaiChernDefectAlgebra.{u})
       exact Submodule.add_mem M.hdgSub hv hdiff_h
   exact ⟨hdiff, hhdg, halg⟩
 
-/-- **ÖZGÜN NO-GO TEOREMİ: CEBİRSEL KÜRESEL BÜKÜMLER MUKAİ KUSURUNA KÖRDÜR
+/-- **ORIGINAL NO-GO THEOREM: ALGEBRAIC SPHERICAL TWISTS ARE BLIND TO THE MUKAI DEFECT
 (`mukaiReflection_trivial_on_defect_quotient`)**:
-`ss` listesindeki her `s ∈ M.algChernSub` için `Φ := mukaiReflectionChain M ss`:
-1. Her `v : M.carrier` için `Φ v - v ∈ M.algChernSub` (kusur bölümünde özdeşlik!),
-2. Her `v` için `Φ v ∈ M.algChernSub ↔ v ∈ M.algChernSub`,
-3. **Hayalet Körlüğü**: `v ∈ M.hdgSub` ve `v ∉ M.algChernSub` ise `Φ v ∉ M.algChernSub` —
-   sonlu sayıda cebirsel küresel bükümün hiçbir bileşimi bir Mukai hayaletini öldüremez! -/
+For every `s ∈ M.algChernSub` in the list `ss`, let `Φ := mukaiReflectionChain M ss`:
+1. For every `v : M.carrier`, `Φ v - v ∈ M.algChernSub` (the identity on the defect quotient!),
+2. For every `v`, `Φ v ∈ M.algChernSub ↔ v ∈ M.algChernSub`,
+3. **Phantom Blindness**: If `v ∈ M.hdgSub` and `v ∉ M.algChernSub`, then `Φ v ∉ M.algChernSub` —
+   no composition of finitely many algebraic spherical twists can kill a Mukai phantom! -/
 theorem mukaiReflection_trivial_on_defect_quotient (M : MukaiChernDefectAlgebra.{u})
     (ss : List M.carrier) (hss : ∀ s ∈ ss, s ∈ M.algChernSub) :
     (∀ v : M.carrier, mukaiReflectionChain M ss v - v ∈ M.algChernSub) ∧
@@ -282,17 +281,17 @@ theorem mukaiReflection_trivial_on_defect_quotient (M : MukaiChernDefectAlgebra.
 
 end SphericalTwistBlindness
 
--- === BÖLÜM 2: Koşulsuz LefBoundary, Derece-Koruyan Katılık & Fourier–Mukai Kaçışı ===
+-- === SECTION 2: Unconditional LefBoundary, Degree-Preserving Rigidity & Fourier–Mukai Escape ===
 
 section DegreeMixingBoundaryEscape
 
-/-- **Lefschetz-Sınır Dereceleri (`isLefschetzBoundaryDeg`)**:
-Her `d`-boyutlu çeşit üzerinde koşulsuz kanıtlı sınır eşboyutları: `p ∈ {0, 1, d - 1, d}`. -/
+/-- **Lefschetz-Boundary Degrees (`isLefschetzBoundaryDeg`)**:
+Unconditionally proven boundary codimensions on every `d`-dimensional variety: `p ∈ {0, 1, d - 1, d}`. -/
 def isLefschetzBoundaryDeg (d : ℕ) (p : Fin (d + 1)) : Prop :=
   p.val = 0 ∨ p.val = 1 ∨ p.val = d - 1 ∨ p.val = d
 
-/-- **Koşulsuz Lefschetz-Sınır Hodge Altuzayı (`lefschetzBoundarySub`)**:
-`M` içindeki tüm sınır dereceleri `p ∈ {0, 1, d - 1, d}` Hodge altuzaylarının toplamı. -/
+/-- **Unconditional Lefschetz-Boundary Hodge Subspace (`lefschetzBoundarySub`)**:
+The sum of the Hodge subspaces in `M` over all boundary degrees `p ∈ {0, 1, d - 1, d}`. -/
 def lefschetzBoundarySub (M : MukaiChernDefectAlgebra.{u}) : Submodule ℚ M.carrier :=
   ⨆ (p : Fin (M.dim + 1)) (_ : isLefschetzBoundaryDeg M.dim p), M.hdgDegree p
 
@@ -327,11 +326,11 @@ lemma mem_lefschetzBoundarySub_iff (M : MukaiChernDefectAlgebra.{u}) (x : M.carr
     · rw [hzero p hp]
       exact Submodule.zero_mem _
 
-/-- **RESMİ CLAY HEDEFİNDE KOŞULSUZ `LefBoundary ≤ algChernSub`
+/-- **UNCONDITIONAL `LefBoundary ≤ algChernSub` ON THE OFFICIAL CLAY TARGET
 (`geometricMukai_lefschetzBoundary_le_algChernSub`)**:
-Her düzgün kompleks projektif `d`-katlı `X / Spec ℂ` ve her projektif gömülme `e` için:
-1. `p ∈ {0, 1, d - 1, d}` sınır derecelerinin tamamında `algDegree p = hdgDegree p` koşulsuzdur,
-2. `lefschetzBoundarySub (geometricMukaiChernDefectAlgebra toSpecC e) ≤ algChernSub` koşulsuzdur! -/
+For every smooth complex projective `d`-fold `X / Spec ℂ` and every projective embedding `e`:
+1. `algDegree p = hdgDegree p` holds unconditionally across all boundary degrees `p ∈ {0, 1, d - 1, d}`,
+2. `lefschetzBoundarySub (geometricMukaiChernDefectAlgebra toSpecC e) ≤ algChernSub` holds unconditionally! -/
 theorem geometricMukai_lefschetzBoundary_le_algChernSub {X : Scheme.{u}} (d : ℕ)
     (toSpecC : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
@@ -380,13 +379,13 @@ theorem geometricMukai_lefschetzBoundary_le_algChernSub {X : Scheme.{u}} (d : �
     exact hx.1
   exact ⟨hdeg, hle⟩
 
-/-- **DERECE-KORUYAN MUKAİ KATILIK DUVARI (`graded_mukai_equiv_preserves_middle_phantom`)**:
-Aynı boyutlu iki `MukaiChernDefectAlgebra` (`hdim : M₁.dim = M₂.dim`) arasındaki derece-koruyan
-ve `algChernSub`/`hdgSub` koruyan her `Φ : M₁.carrier ≃ₗ[ℚ] M₂.carrier`:
-1. Her derece-`p` hayaletini (`x ∈ hdgDegree p, x ∉ algDegree p`) kesin olarak `M₂`'de yine
-   derece-`p` hayaletine taşır,
-2. Özelde `2 ≤ p ≤ d - 2` (orta-iç bölge, `d ≥ 4`) için `Φ x ∉ lefschetzBoundarySub M₂`!
-Yani derece-koruyan yazışmalar bir orta hayaleti ASLA `LefBoundary`'ye düşüremez! -/
+/-- **DEGREE-PRESERVING MUKAI RIGIDITY WALL (`graded_mukai_equiv_preserves_middle_phantom`)**:
+Any degree-preserving and `algChernSub`/`hdgSub`-preserving equivalence `Φ : M₁.carrier ≃ₗ[ℚ] M₂.carrier`
+between two `MukaiChernDefectAlgebra`s of the same dimension (`hdim : M₁.dim = M₂.dim`):
+1. Maps every degree-`p` phantom (`x ∈ hdgDegree p, x ∉ algDegree p`) strictly to a
+   degree-`p` phantom in `M₂`,
+2. In particular, for `2 ≤ p ≤ d - 2` (the middle-interior range, `d ≥ 4`), `Φ x ∉ lefschetzBoundarySub M₂`!
+That is, degree-preserving correspondences can NEVER drop a middle phantom into `LefBoundary`! -/
 theorem graded_mukai_equiv_preserves_middle_phantom (M₁ M₂ : MukaiChernDefectAlgebra.{u})
     (hdim : M₁.dim = M₂.dim) (Φ : M₁.carrier ≃ₗ[ℚ] M₂.carrier)
     (hGrad : ∀ (p : Fin (M₁.dim + 1)) (x : M₁.carrier),
@@ -417,14 +416,14 @@ theorem graded_mukai_equiv_preserves_middle_phantom (M₁ M₂ : MukaiChernDefec
     exact hxNotA (by rw [hx0]; exact Submodule.zero_mem _)
   exact ⟨hΦH, hΦNotA, hnotB⟩
 
-/-- **ÖZGÜN ÇÖZÜMDEN TERSİNE: DERECE-KARIŞTIRAN FOURİER–MUKAİ `LefBoundary` KAÇIŞI
+/-- **ORIGINAL REVERSE-ENGINEERED SOLUTION: DEGREE-MIXING FOURIER–MUKAI `LefBoundary` ESCAPE
 (`ungraded_fourierMukai_boundary_escape_kills_phantom`)**:
-Derece-koruma zorunluluğu OLMAYAN (ungraded) bir cebirsel Mukai aktarımı
-`Φ : M₁.carrier →ₗ[ℚ] M₂.carrier` (`∀ x, Φ x ∈ M₂.algChernSub → x ∈ M₁.algChernSub`),
-`lefschetzBoundarySub M₂ ≤ M₂.algChernSub` koşulu altında bir saf derece-`p` Hodge sınıfını
-`x ∈ M₁.hdgDegree p` `lefschetzBoundarySub M₂` içine taşıyorsa `x ∈ M₁.algDegree p` olur
-(hayalet yok edilir)! Ayrıca `Φ` tüm `M₁.hdgSub`'ı `lefschetzBoundarySub M₂`'ye taşıyorsa
-`M₁.algChernSub = M₁.hdgSub` (sıfır kusur) elde edilir! -/
+If an ungraded algebraic Mukai transfer `Φ : M₁.carrier →ₗ[ℚ] M₂.carrier`
+(`∀ x, Φ x ∈ M₂.algChernSub → x ∈ M₁.algChernSub`) maps a pure degree-`p` Hodge class
+`x ∈ M₁.hdgDegree p` into `lefschetzBoundarySub M₂` under the condition
+`lefschetzBoundarySub M₂ ≤ M₂.algChernSub`, then `x ∈ M₁.algDegree p` (the phantom is annihilated)!
+Moreover, if `Φ` maps all of `M₁.hdgSub` into `lefschetzBoundarySub M₂`, then
+`M₁.algChernSub = M₁.hdgSub` (zero defect) is obtained! -/
 theorem ungraded_fourierMukai_boundary_escape_kills_phantom
     (M₁ M₂ : MukaiChernDefectAlgebra.{u})
     (hBnd : lefschetzBoundarySub M₂ ≤ M₂.algChernSub)
@@ -438,15 +437,15 @@ theorem ungraded_fourierMukai_boundary_escape_kills_phantom
   intro x hx
   exact hRefl x (hBnd (hall x hx))
 
-/-- **RESMİ CLAY HEDEFİ ÜZERİNDE FOURİER–MUKAİ `LefBoundary` İNDİRGEMESİ
+/-- **FOURIER–MUKAI `LefBoundary` REDUCTION ON THE OFFICIAL CLAY TARGET
 (`geometric_fourierMukai_boundary_escape_clayHodge`)**:
-Herhangi iki düzgün kompleks projektif çeşit `X^{d₁}, Y^{d₂} / Spec ℂ` ve
-`TotalAlgebraicClasses`'ı geri yansıtan herhangi bir doğrusal aktarım
-`Φ : TotalEvenRationalCohomology d₁ toSpecX →ₗ[ℚ] TotalEvenRationalCohomology d₂ toSpecY` için:
-1. Tek bir `p ≤ d₁` sınıfında `Φ` o sınıfın tek-derece gömülmesini `Y`'nin koşulsuz
-   `lefschetzBoundarySub`'ına düşürüyorsa o sınıf resmi `canonicalAlgebraicClasses` içindedir,
-2. `Φ` tüm `TotalHodgeClasses d₁ toSpecX`'i `Y`'nin `lefschetzBoundarySub`'ına düşürüyorsa
-   **`SatisfiesClayHodgeConjecture d₁ toSpecX`** koşulsuz kanıtlanır! -/
+For any two smooth complex projective varieties `X^{d₁}, Y^{d₂} / Spec ℂ` and any linear transfer
+`Φ : TotalEvenRationalCohomology d₁ toSpecX →ₗ[ℚ] TotalEvenRationalCohomology d₂ toSpecY`
+reflecting `TotalAlgebraicClasses`:
+1. For a single class in degree `p ≤ d₁`, if `Φ` sends the single-degree embedding of that class
+   into the unconditional `lefschetzBoundarySub` of `Y`, then that class lies in the official `canonicalAlgebraicClasses`,
+2. If `Φ` sends all of `TotalHodgeClasses d₁ toSpecX` into the `lefschetzBoundarySub` of `Y`, then
+   **`SatisfiesClayHodgeConjecture d₁ toSpecX`** is proved unconditionally! -/
 theorem geometric_fourierMukai_boundary_escape_clayHodge
     {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})
@@ -486,18 +485,18 @@ theorem geometric_fourierMukai_boundary_escape_clayHodge
 
 end DegreeMixingBoundaryEscape
 
--- === BÖLÜM 3: Somut Derece-Karıştırma Tanığı & ConiveauStarAlgebra Sentezi ===
+-- === SECTION 3: Concrete Degree-Mixing Witness & ConiveauStarAlgebra Synthesis ===
 
 section ConcreteWitnessAndSynthesis
 
-/-- 4-katlı somut `ℚ⁵` (`Fin 5 → ℚ`, dereceler `0..4`) üzerinde dereceli projektör `e_p`. -/
+/-- Graded projector `e_p` on the concrete 4-fold `ℚ⁵` (`Fin 5 → ℚ`, degrees `0..4`). -/
 def fin5GradeProj (p : Fin 5) : Module.End ℚ (Fin 5 → ℚ) where
   toFun x q := if q = p then x p else 0
   map_add' x y := by funext q; dsimp only [Pi.add_apply]; by_cases h : q = p <;> simp [h]
   map_smul' c x := by
     funext q; dsimp only [RingHom.id_apply, Pi.smul_apply]; by_cases h : q = p <;> simp [h]
 
-/-- `Fin 5 → ℚ` üzerinde dereceli cup çarpımı: `(x ⌣ y)_r = ∑_{p+q=r} x_p y_q`. -/
+/-- Graded cup product on `Fin 5 → ℚ`: `(x ⌣ y)_r = ∑_{p+q=r} x_p y_q`. -/
 def fin5Cup : (Fin 5 → ℚ) →ₗ[ℚ] (Fin 5 → ℚ) →ₗ[ℚ] (Fin 5 → ℚ) :=
   LinearMap.mk₂ ℚ
     (fun x y r ↦ ∑ p : Fin 5, ∑ q : Fin 5, if p.val + q.val = r.val then x p * y q else 0)
@@ -535,8 +534,8 @@ def fin5TopTrace : (Fin 5 → ℚ) →ₗ[ℚ] ℚ where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- `Fin 5 → ℚ` üzerinde derece-2'de hayaletli (`algSub = {x | x 2 = 0}`) veya sıfır-hayaletli
-(`algSub = ⊤`) somut 4-katlı `MukaiChernDefectAlgebra` kurucu yardımcısı. -/
+/-- Concrete 4-fold `MukaiChernDefectAlgebra` builder helper on `Fin 5 → ℚ` with a degree-2 phantom
+(`algSub = {x | x 2 = 0}`) or zero phantoms (`algSub = ⊤`). -/
 def fin5FourfoldMukaiModel (algSub : Submodule ℚ (Fin 5 → ℚ))
     (hunit : Pi.single (0 : Fin 5) (1 : ℚ) ∈ algSub)
     (hample : Pi.single (1 : Fin 5) (1 : ℚ) ∈ algSub)
@@ -640,7 +639,7 @@ def fin5FourfoldMukaiModel (algSub : Submodule ℚ (Fin 5 → ℚ))
     rw [AddSubgroup.mem_bot] at hv hw; subst hv; subst hw
     exact ⟨0, by simp [fin5TopTrace, fin5Cup]⟩
 
-/-- Derece-2'de saf hayaletli `M₁` modeli (`algChernSub = {x | x 2 = 0}`). -/
+/-- Model `M₁` with a pure phantom in degree 2 (`algChernSub = {x | x 2 = 0}`). -/
 def phantomDeg2Model : MukaiChernDefectAlgebra.{0} :=
   fin5FourfoldMukaiModel
     { carrier := {x : Fin 5 → ℚ | x 2 = 0}
@@ -656,20 +655,20 @@ def phantomDeg2Model : MukaiChernDefectAlgebra.{0} :=
         smul_eq_mul, Fin.sum_univ_five, Fin.isValue, Fin.reduceEq, ↓reduceIte, mul_zero,
         add_zero, hx2])
 
-/-- Sıfır hayaletli `M₂` modeli (`algChernSub = ⊤`). -/
+/-- Zero-phantom model `M₂` (`algChernSub = ⊤`). -/
 def zeroDefectModel : MukaiChernDefectAlgebra.{0} :=
   fin5FourfoldMukaiModel ⊤ trivial trivial (fun _ ↦ trivial)
 
-/-- Derece-1 ↔ derece-2 değiş tokuşu yapan derece-karıştıran doğrusal otomorfizma `Φ_swap`. -/
+/-- Degree-mixing linear automorphism `Φ_swap` exchanging degree 1 ↔ degree 2. -/
 def deg12SwapEquiv : (Fin 5 → ℚ) ≃ₗ[ℚ] (Fin 5 → ℚ) :=
   LinearEquiv.funCongrLeft ℚ ℚ (Equiv.swap (1 : Fin 5) (2 : Fin 5))
 
-/-- **SOMUT DERECE-KARIŞTIRMA KAÇIŞ TANIĞI (`concrete_degreeMixing_mukai_phantom_escape_witness`)**:
-4-katlı `M₁ = phantomDeg2Model` üzerinde saf derece-2 hayaleti `e₂ = Pi.single 2 1`:
-1. `e₂ ∈ M₁.hdgDegree 2` ve `e₂ ∉ M₁.algDegree 2` (gerçek hayalet: `M₁.algChernSub < M₁.hdgSub`),
-2. `M₁` içindeki hiçbir cebirsel küresel büküm zinciri `e₂`'yi `M₁.algChernSub`'a taşıyamaz,
-3. Derece-karıştıran `Φ_swap : M₁ ≃ₗ M₂`, `e₂`'yi tam olarak `M₂`'nin **derece-1** Lefschetz
-   sınır altuzayına taşır: `Φ_swap e₂ = e₁ ∈ lefschetzBoundarySub M₂`! -/
+/-- **CONCRETE DEGREE-MIXING ESCAPE WITNESS (`concrete_degreeMixing_mukai_phantom_escape_witness`)**:
+On the 4-fold `M₁ = phantomDeg2Model`, the pure degree-2 phantom `e₂ = Pi.single 2 1` satisfies:
+1. `e₂ ∈ M₁.hdgDegree 2` and `e₂ ∉ M₁.algDegree 2` (genuine phantom: `M₁.algChernSub < M₁.hdgSub`),
+2. No chain of algebraic spherical twists in `M₁` can move `e₂` into `M₁.algChernSub`,
+3. The degree-mixing map `Φ_swap : M₁ ≃ₗ M₂` maps `e₂` precisely into the **degree-1** Lefschetz
+   boundary subspace of `M₂`: `Φ_swap e₂ = e₁ ∈ lefschetzBoundarySub M₂`! -/
 theorem concrete_degreeMixing_mukai_phantom_escape_witness :
     let e2 : phantomDeg2Model.carrier := (Pi.single (2 : Fin 5) (1 : ℚ) : Fin 5 → ℚ)
     let y2 : zeroDefectModel.carrier := deg12SwapEquiv (Pi.single (2 : Fin 5) (1 : ℚ) : Fin 5 → ℚ)
@@ -723,15 +722,15 @@ theorem concrete_degreeMixing_mukai_phantom_escape_witness :
     simp
   exact ⟨he2H, he2NotA, hlt, hnoTwist, hswap⟩
 
-/-- **FOURİER–MUKAİ DERECE-KARIŞTIRMA & `ConiveauStarAlgebra` KARIŞTIRICI SENTEZİ
+/-- **FOURIER–MUKAI DEGREE-MIXING & `ConiveauStarAlgebra` MIXER SYNTHESIS
 (`fourierMukai_degreeMixing_and_star_mixer_synthesis`)**:
-İki özgün "çözümden tersine" `DefectAlgebra` mekanizmasının tam birleştirmesi:
-1. Çift boyutlu `M`'de cebirsel küresel bükümler involütif Mukai izometrileridir ancak kusur
-   bölümüne tamamen kördür (`mukaiReflection_trivial_on_defect_quotient`),
-2. Derece-koruyan Mukai eşdeğerlikleri orta hayaleti asla `LefBoundary`'ye düşüremezken,
-   derece-karıştıran Fourier–Mukai aktarımı `LefBoundary`'ye düşen her hayaleti öldürür,
-3. `ConiveauStarAlgebra` cephesinde ise merkezî hayalet `z_Ph`'nin kırılması birebir olarak
-   çapraz-sektör karıştırıcısı `T ∈ B.hdgSub` (`e_con(B) * T * zB ≠ 0`) varlığına denktir! -/
+Complete unification of the two original reverse-engineered `DefectAlgebra` mechanisms:
+1. In even-dimensional `M`, algebraic spherical twists are involutive Mukai isometries yet are
+   completely blind to the defect quotient (`mukaiReflection_trivial_on_defect_quotient`),
+2. While degree-preserving Mukai equivalences can never drop a middle phantom into `LefBoundary`,
+   a degree-mixing Fourier–Mukai transfer kills every phantom that lands in `LefBoundary`,
+3. On the `ConiveauStarAlgebra` side, breaking the central phantom `z_Ph` is strictly equivalent
+   to the existence of a cross-sector mixer `T ∈ B.hdgSub` (`e_con(B) * T * zB ≠ 0`)! -/
 theorem fourierMukai_degreeMixing_and_star_mixer_synthesis
     (M : MukaiChernDefectAlgebra.{u}) (heven : Even M.dim)
     (A B : ConiveauStarAlgebra.{u}) (f : A.carrier →ₐ[ℚ] B.carrier)

@@ -49,7 +49,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Çapraz-Toplanan Bivektörleri (B₁, B₂) ve B₁ * B₂ = -J₁ * J₂ Özdeşliği ===
+-- === SECTION 1: Cross-Summed Bivectors (B₁, B₂) and the Identity B₁ * B₂ = -J₁ * J₂ ===
 
 /-- First cross-summand rotation bivector `B₁ := ι(e₁, 0) * ι(0, e₁) ∈ Cl⁺(V ⊕ V)`. -/
 def doubledB1 {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
@@ -170,7 +170,7 @@ theorem doubledB1B2_mul_idempotent_and_JPlus {k : ℤ} {V : PolarizedHodgeStruct
   · rw [hB, sub_mul, Algebra.smul_mul_assoc, hJP.2, one_mul, two_smul, add_sub_cancel_right]
   · rw [hB, mul_sub, Algebra.mul_smul_comm, hJP.1, mul_one, two_smul, add_sub_cancel_right]
 
--- === BÖLÜM 2: Doğrusal Çapraz-Bivektör K = q₂ B₁ + q₁ B₂ ve Sıfır-Bölen Yok Etme Yasası ===
+-- === SECTION 2: Linear Cross-Bivector K = q₂ B₁ + q₁ B₂ and Zero-Divisor Annihilation Law ===
 
 /-- The **linear cross-bivector generator** `K := q₂ • B₁ + q₁ • B₂ ∈ Cl⁺(V ⊕ V)`. -/
 def doubledK {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
@@ -365,7 +365,7 @@ theorem doubledK_annihilates_JPlus_and_idempotent {k : ℤ} {V : PolarizedHodgeS
     rw [hPeq, neg_mul, mul_assoc, hJPlusR, mul_zero, neg_zero]
   exact ⟨hJPlusL, hJPlusR, hPPlusL, hPPlusR⟩
 
--- === BÖLÜM 3: Açık 4-Düzlem Cayley–Spin Rotoru Σ(μ), Skaler Emilim ve Sağ-Çarpma Çöküşü ===
+-- === SECTION 3: Explicit 4-Plane Cayley–Spin Rotor Σ(μ), Scalar Absorption, and Right-Multiplication Collapse ===
 
 /-- The **4-Plane Cayley–Spin Rotor** `Σ(μ) := 1 - μ • K + μ² • (B₁ * B₂) ∈ Cl⁺(V ⊕ V)`, which
 equals the factored product `(q₁ • 1 - μ • B₁) * (q₂ • 1 - μ • B₂)`. -/

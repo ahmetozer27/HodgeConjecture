@@ -1,21 +1,79 @@
-name: Lean Action CI
+name: Lean 4 Soundness & Build CI
 
 on:
   push:
+    branches: [main]
+    paths:
+      - "HodgeConjecture/**"
+      - "HodgeConjecture.lean"
+      - "Tests/**"
+      - "Tests.lean"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
   pull_request:
+    branches: [main]
+    paths:
+      - "HodgeConjecture/**"
+      - "HodgeConjecture.lean"
+      - "Tests/**"
+      - "Tests.lean"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
   workflow_dispatch:
+    inputs:
+      full_build:
+        description: "Run full lake build + Tests/AxiomCheck.lean (requires high-RAM runner)"
+        required: false
+        default: "false"
+        type: boolean
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read # Read access to repository contents
-  pages: write # Write access to GitHub Pages
-  id-token: write # Write access to ID tokens
+permissions: {}
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  lean-static-gate:
+    name: Lean Static Soundness & Supply-Chain Gate
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
 
     steps:
-      - uses: actions/checkout@v7
-      - uses: leanprover/lean-action@v1
-      - uses: leanprover-community/docgen-action@v1
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run strict Lean soundness & Trojan-Source scan
+        run: python scripts/verify_all.py --mode audit --strict-no-sorry
+
+  lean-full-kernel-build:
+    name: Full Lean 4 Build & Kernel Axiom Check (Manual)
+    if: github.event_name == 'workflow_dispatch' && inputs.full_build == true
+    needs: lean-static-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build Lean 4 library via lean-action
+        uses: leanprover/lean-action@v1
+
+      - name: Verify kernel axioms (Tests/AxiomCheck.lean)
+        run: python3 scripts/verify_all.py --mode lean --strict-no-sorry

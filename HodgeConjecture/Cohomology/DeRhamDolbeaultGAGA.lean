@@ -40,7 +40,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
 
 universe u
 
--- === BÖLÜM 1: Serre GAGA ve Chow Analitik-Cebirsel Döngü Köprüsü ===
+-- === SECTION 1: Serre GAGA and Chow Analytic–Algebraic Cycle Bridge ===
 
 /-- **Zero-Free-Field Chow–GAGA Analytic-to-Algebraic Cycle Bridge** at codimension `p` on a smooth
 complex projective variety `toSpecC : X ⟶ Spec ℂ`:
@@ -117,7 +117,7 @@ theorem satisfiesClayHodgeConjectureAt_iff_analytic_surjective
     rw [← hz]
     simpa using h.symm
 
--- === BÖLÜM 2: Projektif Olmayan Kähler Torus Üzerinde GAGA Ayrımı ===
+-- === SECTION 2: GAGA Separation on a Non-Projective Kähler Torus ===
 
 /-- **Kähler Analytic-to-Cycle Bridge** on a local `CompactKahlerModel` `M` at codimension `p`. -/
 structure KahlerChowGAGAPackage (M : CompactKahlerModel.{u}) (p : ℕ) where

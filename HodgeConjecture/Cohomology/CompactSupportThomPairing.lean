@@ -42,7 +42,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Z_reg(ℂ) Kompleks (d - p)-Manifold Atlası ve Kompakt Geri-Çekim ===
+-- === SECTION 1: Complex (d - p)-Manifold Atlas of Z_reg(ℂ) and Compact Pullback ===
 
 section SmoothLocusAtlasAndPullback
 
@@ -820,7 +820,7 @@ theorem compactManifoldIntegral_pullback_eq_of_biholomorphism {n : ℕ} {M₁ M�
 
 end SmoothLocusAtlasAndPullback
 
--- === BÖLÜM 2: Kokozincir Uyum Lemması ve p = 0 Durumu ===
+-- === SECTION 2: Cochain Compatibility Lemma and the p = 0 Case ===
 
 section CocycleCompatibilityAndCodimZero
 
@@ -1506,7 +1506,7 @@ theorem irreducibleCycleClass_pairing_compactSupport_zero {X : Scheme.{u}} {d : 
 
 end CocycleCompatibilityAndCodimZero
 
--- === BÖLÜM 3: Öklid Uzaklık Ölçeri, Yerel Thom Formları ve Holomorf Fubini Ayrışımı ===
+-- === SECTION 3: Euclidean Distance Gauge, Local Thom Forms, and Holomorphic Fubini Decomposition ===
 
 section EuclideanGaugeAndLocalThomForms
 
@@ -2731,7 +2731,7 @@ theorem localChartThomForm_relClass_eq {X : Scheme.{u}} {d p' : ℕ}
 
 end EuclideanGaugeAndLocalThomForms
 
--- === BÖLÜM 4: Tek-Grafik Fubini Limiti, Halka Yok Oluşu ve Bağıl MV Doğallığı ===
+-- === SECTION 4: Single-Chart Fubini Limit, Annulus Vanishing, and Relative MV Naturality ===
 
 section SingleChartLimitAndRelativeMV
 
@@ -4139,7 +4139,7 @@ theorem relativeOpenMV_mono_eq_of_factor_zero {M : Type u} [TopologicalSpace M]
 
 end SingleChartLimitAndRelativeMV
 
--- === BÖLÜM 5: Tümevarımsal Thom Yapıştırması ve Kompakt Destekli Eşleştirme Teoremi ===
+-- === SECTION 5: Inductive Thom Gluing and Compactly Supported Pairing Theorem ===
 
 section InductiveThomGluingAndCompactPairing
 

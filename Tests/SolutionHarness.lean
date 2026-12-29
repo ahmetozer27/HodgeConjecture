@@ -8,22 +8,22 @@ module
 public import HodgeConjecture
 
 /-!
-# Çözüm ve Karşıt Örnek Doğrulama Çerçevesi (`Tests.SolutionHarness`)
+# Solution and Counterexample Verification Harness (`Tests.SolutionHarness`)
 
-**SIFIR-SERBEST-ALAN POLİTİKASI:** Bu doğrulama çerçevesi **YALNIZCA** sıfır serbest alanlı
-resmi Clay Milenyum hedefine (`HodgeConjecture.Statement.ClayMillenniumHodgeConjecture`,
-`SatisfiesClayHodgeConjecture`, `SatisfiesClayHodgeConjectureAt`) bağlıdır. Eski paketli
-kapılar tamamen kaldırılmıştır.
+**ZERO-FREE-FIELD POLICY:** This verification harness depends **ONLY** on the zero-free-field
+official Clay Millennium target (`HodgeConjecture.Statement.ClayMillenniumHodgeConjecture`,
+`SatisfiesClayHodgeConjecture`, `SatisfiesClayHodgeConjectureAt`). Legacy bundled
+gates have been completely removed.
 
-## Nasıl Kullanılır?
-1. **Pozitif Çözüm Kapıları (§§1–4)**: `verifyClayPositiveAt`, `verifyClayPositive`,
+## How to Use
+1. **Positive Solution Gates (§§1–4)**: `verifyClayPositiveAt`, `verifyClayPositive`,
    `verifyClayMillenniumSolution`, `fourfold_verified_clay_positive_of_coniveauOne`,
    `fivefold_verified_clay_positive_of_coniveauOne`,
    `allDim_codimTwo_verified_clay_positive_of_coniveauOne`,
    `verifyClayMillenniumSolution_of_lowerHalf_coniveauOne`,
-   `verifyClayMillennium_iff_lowerHalf_coniveauOne_of_hironaka`, ve canlı koşulsuz 4-katlı
-   tanığı `fermatQuarticProdProjLineSq_verified_clay_positive`.
-2. **Karşıt Örnek (Çürütme) ve Engel Kapıları (§1 & §5)**: `IsClayHodgeCounterexample`,
+   `verifyClayMillennium_iff_lowerHalf_coniveauOne_of_hironaka`, and the live unconditional 4-fold
+   witness `fermatQuarticProdProjLineSq_verified_clay_positive`.
+2. **Counterexample (Refutation) and Obstruction Gates (§1 & §5)**: `IsClayHodgeCounterexample`,
    `not_clayMillennium_of_counterexample`, `isClayHodgeCounterexample_iff_not_clayMillennium`,
    `isClayHodgeCounterexample_iff_evenDim_middleCodim`,
    `isClayHodgeCounterexample_of_clayObstruction`,
@@ -31,7 +31,7 @@ kapılar tamamen kaldırılmıştır.
    `nonmonodromy_necessary_of_clayObstruction_on_irreducible_primitive`,
    `flat_specialization_clayObstruction_vanishes`,
    `flat_family_algebraic_specialization_clayObstruction_vanishes`,
-   `fourfold_counterexample_forces_nontrivial_unpolarizedPhantom`, ve
+   `fourfold_counterexample_forces_nontrivial_unpolarizedPhantom`, and
    `fourfold_counterexample_iff_exists_surface_ortho_primitive`.
 -/
 
@@ -44,9 +44,9 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture.Cycles HodgeConjecture.Coh
 
 universe u
 
--- === 1. RESMİ CLAY MİLENYUM DOĞRULAMA KAPILARI (Sıfır Serbest Alan · Sıfır Legacy) ===
+-- === 1. OFFICIAL CLAY MILLENNIUM VERIFICATION GATES (Zero Free Fields · Zero Legacy) ===
 
-/-- Tek bir pürüzsüz projektif `X / Spec ℂ` ve eşboyut `p` için resmi Clay pozitif kanıt kapısı. -/
+/-- Official Clay positive proof gate for a single smooth projective `X / Spec ℂ` and codimension `p`. -/
 theorem verifyClayPositiveAt {X : Scheme.{u}} (d : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC] (p : ℕ)
     (proof : SatisfiesClayHodgeConjectureAt d toSpecC p) :
@@ -55,14 +55,14 @@ theorem verifyClayPositiveAt {X : Scheme.{u}} (d : ℕ) (toSpecC : X ⟶ SpecCom
         (toSpecC := toSpecC) p).hodgeClasses :=
   (satisfiesClayHodgeConjectureAt_iff_algebraicClasses_eq d toSpecC p).mp proof
 
-/-- Bir pürüzsüz projektif `X / Spec ℂ` için tüm eşboyutlarda resmi Clay tam kanıt kapısı. -/
+/-- Official Clay full proof gate across all codimensions for a smooth projective `X / Spec ℂ`. -/
 theorem verifyClayPositive {X : Scheme.{u}} (d : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     (proof : SatisfiesClayHodgeConjecture d toSpecC) :
     ∀ p : ℕ, Function.Surjective (canonicalCycleClassToHodge d toSpecC p) := fun p ↦
   (satisfiesClayHodgeConjectureAt_iff_surjective d toSpecC p).mp (proof p)
 
-/-- Tam Clay Milenyum Hodge Varsayımı çözümünü doğrulama kapısı. -/
+/-- Verification gate for a full solution to the Clay Millennium Hodge Conjecture. -/
 theorem verifyClayMillenniumSolution (proof : ClayMillenniumHodgeConjecture.{u}) :
     ∀ (X : Scheme.{u}) (d : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
       [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC] (p : ℕ),
@@ -70,7 +70,7 @@ theorem verifyClayMillenniumSolution (proof : ClayMillenniumHodgeConjecture.{u})
   fun X d toSpecC _ _ p ↦
     (satisfiesClayHodgeConjectureAt_iff_surjective d toSpecC p).mp (proof X d toSpecC p)
 
-/-- Resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture` ifadesi için karşıt örnek tanımı. -/
+/-- Counterexample definition for the official zero-free-field `ClayMillenniumHodgeConjecture` statement. -/
 def IsClayHodgeCounterexample : Prop :=
   ∃ (X : Scheme.{u}) (d : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
     (_ : SmoothOfRelativeDimension d toSpecC) (_ : IsProjectiveOverSpecC toSpecC) (p : ℕ)
@@ -80,7 +80,7 @@ def IsClayHodgeCounterexample : Prop :=
       ∀ z : RationalCodimCycle X p,
         smoothProjective_canonicalCycleClassMap (d := d) (toSpecC := toSpecC) p z ≠ α
 
-/-- Resmi bir Clay karşıt örneği, `ClayMillenniumHodgeConjecture` ifadesini doğrudan çürütür. -/
+/-- An official Clay counterexample directly refutes the `ClayMillenniumHodgeConjecture` statement. -/
 theorem not_clayMillennium_of_counterexample (hce : IsClayHodgeCounterexample.{u}) :
     ¬ ClayMillenniumHodgeConjecture.{u} := by
   intro hconj
@@ -88,26 +88,26 @@ theorem not_clayMillennium_of_counterexample (hce : IsClayHodgeCounterexample.{u
   rcases hconj X d toSpecC p α hα with ⟨z, hz⟩
   exact hno z hz
 
--- === 2. RESMİ CLAY KAPI ÇALIŞMA TESTLERİ (∀ N ℙ^N_ℂ ve Spec ℂ) ===
+-- === 2. OFFICIAL CLAY GATE EXECUTION TESTS (∀ N ℙ^N_ℂ and Spec ℂ) ===
 
-/-- Somut resmi Clay pozitif doğrulama kapısı testi: tüm `N : ℕ` için `ℙ^N_ℂ` sıfır serbest alanla
-`verifyClayPositive` kapısından geçer! -/
+/-- Concrete official Clay positive verification gate test: `ℙ^N_ℂ` passes the `verifyClayPositive`
+gate with zero free fields for all `N : ℕ`! -/
 theorem projSpace_verified_clay_positive (N : ℕ) :
     ∀ p : ℕ, Function.Surjective
       (canonicalCycleClassToHodge (d := N) (projSpaceToSpecC.{0} N) p) :=
   verifyClayPositive (d := N) (projSpaceToSpecC.{0} N)
     (satisfiesClayHodgeConjecture_projSpace.{0} N)
 
-/-- Somut resmi Clay pozitif doğrulama kapısı testi: `Spec ℂ` (`d = 0`) sıfır serbest alanla
-`verifyClayPositive` kapısından geçer! -/
+/-- Concrete official Clay positive verification gate test: `Spec ℂ` (`d = 0`) passes the
+`verifyClayPositive` gate with zero free fields! -/
 theorem specComplex_verified_clay_positive :
     ∀ p : ℕ, Function.Surjective (canonicalCycleClassToHodge (d := 0) (𝟙 SpecComplex.{0}) p) :=
   verifyClayPositive (d := 0) (𝟙 SpecComplex.{0}) satisfiesClayHodgeConjecture_specComplex.{0}
 
--- === 3. FAZ 26A & 26B KOŞULSUZ EVRENSEL RESMİ CLAY KAPI DOĞRULAMALARI ===
+-- === 3. PHASE 26A & 26B UNCONDITIONAL UNIVERSAL OFFICIAL CLAY GATE VERIFICATIONS ===
 
-/-- Koşulsuz resmi Clay pozitif kapısı: **HER** pürüzsüz projektif `X / Spec ℂ` ve **HER** boyut
-`d : ℕ` için eşboyut `p = 0` (`verifyClayPositiveAt`) sıfır serbest alanla doğrulanır! -/
+/-- Unconditional official Clay positive gate: for **EVERY** smooth projective `X / Spec ℂ` and **EVERY** dimension
+`d : ℕ`, codimension `p = 0` (`verifyClayPositiveAt`) is verified with zero free fields! -/
 theorem codimZero_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
     [IsProjectiveOverSpecC toSpecC] :
@@ -116,8 +116,8 @@ theorem codimZero_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
         (toSpecC := toSpecC) 0).hodgeClasses :=
   verifyClayPositiveAt d toSpecC 0 (satisfiesClayHodgeConjectureAt_zero_unconditional d toSpecC)
 
-/-- Koşulsuz resmi Clay pozitif kapısı: **HER** pürüzsüz projektif `X / Spec ℂ` ve **HER** boyut
-`d : ℕ` için Lefschetz `(1, 1)` (`p = 1`) sıfır serbest alanla doğrulanır! -/
+/-- Unconditional official Clay positive gate: for **EVERY** smooth projective `X / Spec ℂ` and **EVERY** dimension
+`d : ℕ`, Lefschetz `(1, 1)` (`p = 1`) is verified with zero free fields! -/
 theorem lefschetzOneOne_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
     [IsProjectiveOverSpecC toSpecC] :
@@ -126,8 +126,8 @@ theorem lefschetzOneOne_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
         (toSpecC := toSpecC) 1).hodgeClasses :=
   verifyClayPositiveAt d toSpecC 1 (clay_lefschetz_one_one_unconditional d toSpecC)
 
-/-- Koşulsuz resmi Clay pozitif kapısı: **HER** pozitif boyutlu (`1 ≤ d`) pürüzsüz projektif
-`X / Spec ℂ` için eğri eşboyutu `p = d - 1` sıfır serbest alanla doğrulanır! -/
+/-- Unconditional official Clay positive gate: for **EVERY** positive-dimensional (`1 ≤ d`) smooth projective
+`X / Spec ℂ`, the curve codimension `p = d - 1` is verified with zero free fields! -/
 theorem predDim_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
     [IsProjectiveOverSpecC toSpecC] (hd : 1 ≤ d) :
@@ -137,19 +137,19 @@ theorem predDim_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
   verifyClayPositiveAt d toSpecC (d - 1)
     (satisfiesClayHodgeConjectureAt_pred_dim_unconditional d toSpecC hd)
 
-/-- Koşulsuz resmi Clay pozitif kapısı: boyutu `d ≤ 3` olan **HER** pürüzsüz projektif
-`X / Spec ℂ` (nokta, eğri, yüzey, üç-katlı) tüm eşboyutlarda tam olarak doğrulanır! -/
+/-- Unconditional official Clay positive gate: **EVERY** smooth projective `X / Spec ℂ` of dimension
+`d ≤ 3` (point, curve, surface, 3-fold) is fully verified in all codimensions! -/
 theorem dimLeThree_verified_clay_positive {X : Scheme.{u}} (d : ℕ)
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
     [IsProjectiveOverSpecC toSpecC] (hd : d ≤ 3) :
     ∀ p : ℕ, Function.Surjective (canonicalCycleClassToHodge d toSpecC p) :=
   verifyClayPositive d toSpecC (clayHodgeConjecture_of_dim_le_three_unconditional d toSpecC hd)
 
--- === 4. FAZ 147: KONİVEAU-1, LEFSCHETZ-B'SİZ KÜRESEL MİLENYUM & CANLI 4-KATLI KAPILARI ===
+-- === 4. PHASE 147: CONIVEAU-1, GLOBAL MILLENNIUM WITHOUT LEFSCHETZ-B & LIVE 4-FOLD GATES ===
 
-/-- 4-katlı resmi Clay pozitif kapısı (`[IrreducibleSpace]` ve Lefschetz `B` olmadan):
-`Hdg²(X⁴) ≤ N¹_sm H⁴(X⁴, ℚ)` koşulunu sağlayan her pürüzsüz projektif 4-katlı tüm eşboyutlarda
-`verifyClayPositive` kapısından geçer! -/
+/-- 4-fold official Clay positive gate (without `[IrreducibleSpace]` and Lefschetz `B`):
+every smooth projective 4-fold satisfying `Hdg²(X⁴) ≤ N¹_sm H⁴(X⁴, ℚ)` passes the `verifyClayPositive`
+gate in all codimensions! -/
 theorem fourfold_verified_clay_positive_of_coniveauOne {X : Scheme.{u}}
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension 4 toSpecX]
     [IsProjectiveOverSpecC toSpecX]
@@ -159,9 +159,9 @@ theorem fourfold_verified_clay_positive_of_coniveauOne {X : Scheme.{u}}
   verifyClayPositive 4 toSpecX
     (satisfiesClayHodgeConjecture_fourfold_of_hodge_le_coniveauOne toSpecX hCon)
 
-/-- 5-katlı resmi Clay pozitif kapısı (Lefschetz `B` olmadan):
-tüm 4-katlılarda `Hdg² ≤ N¹_sm` ve bir 5-katlı `X⁵`'te `Hdg²(X⁵) ≤ N¹_sm H⁴(X⁵)` sağlanıyorsa,
-`X⁵` tüm eşboyutlarda (`p = 0..5`) `verifyClayPositive` kapısından geçer! -/
+/-- 5-fold official Clay positive gate (without Lefschetz `B`):
+if `Hdg² ≤ N¹_sm` holds for all 4-folds and `Hdg²(X⁵) ≤ N¹_sm H⁴(X⁵)` holds on a 5-fold `X⁵`,
+then `X⁵` passes the `verifyClayPositive` gate in all codimensions (`p = 0..5`)! -/
 theorem fivefold_verified_clay_positive_of_coniveauOne
     (hFour : ∀ (W : Scheme.{u}) (toSpecW : W ⟶ SpecComplex.{u})
       [SmoothOfRelativeDimension 4 toSpecW] [IsProjectiveOverSpecC toSpecW],
@@ -175,8 +175,8 @@ theorem fivefold_verified_clay_positive_of_coniveauOne
   verifyClayPositive 5 toSpecX
     (fivefold_clayHodge_of_fourfold_and_codimTwo_coniveauOne hFour toSpecX hFive2)
 
-/-- Tüm boyutlarda (`d : ℕ`) eşboyut-2 (`p = 2`) resmi Clay pozitif kapısı:
-`Hdg²(X^d) ≤ N¹_sm H⁴(X^d, ℚ)` doğrudan `verifyClayPositiveAt d toSpecX 2` verir! -/
+/-- Codimension-2 (`p = 2`) official Clay positive gate across all dimensions (`d : ℕ`):
+`Hdg²(X^d) ≤ N¹_sm H⁴(X^d, ℚ)` directly yields `verifyClayPositiveAt d toSpecX 2`! -/
 theorem allDim_codimTwo_verified_clay_positive_of_coniveauOne {X : Scheme.{u}} (d : ℕ)
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecX]
     [IsProjectiveOverSpecC toSpecX]
@@ -188,9 +188,9 @@ theorem allDim_codimTwo_verified_clay_positive_of_coniveauOne {X : Scheme.{u}} (
   verifyClayPositiveAt d toSpecX 2
     (satisfiesClayHodgeConjectureAt_two_of_hodge_le_coniveauOne toSpecX hCon)
 
-/-- **LEFSCHETZ-B'SİZ KÜRESEL MİLENYUM DOĞRULAMA KAPISI**:
-Alt-yarı düzgün koniveau-1 ilkesi `LowerHalfSmoothConiveauOne`, Lefschetz Standart Varsayımı `B`
-olmadan doğrudan tüm resmi `verifyClayMillenniumSolution` kapısını kapatır! -/
+/-- **GLOBAL MILLENNIUM VERIFICATION GATE WITHOUT LEFSCHETZ-B**:
+The lower-half smooth coniveau-1 principle `LowerHalfSmoothConiveauOne` directly closes the entire
+official `verifyClayMillenniumSolution` gate without the Lefschetz Standard Conjecture `B`! -/
 theorem verifyClayMillenniumSolution_of_lowerHalf_coniveauOne
     (hLow : LowerHalfSmoothConiveauOne.{u}) :
     ∀ (X : Scheme.{u}) (d : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
@@ -198,9 +198,9 @@ theorem verifyClayMillenniumSolution_of_lowerHalf_coniveauOne
       Function.Surjective (canonicalCycleClassToHodge d toSpecC p) :=
   verifyClayMillenniumSolution (clayMillennium_of_lowerHalf_coniveauOne hLow)
 
-/-- **HİRONAKA ALTINDA KÜRESEL `↔` KAPISI**:
-Pürüzsüz çözünürlük altında resmi `ClayMillenniumHodgeConjecture` tam olarak
-`LowerHalfSmoothConiveauOne` ile denktir (Lefschetz `B` olmadan!). -/
+/-- **GLOBAL `↔` GATE UNDER HIRONAKA**:
+Under smooth resolution, the official `ClayMillenniumHodgeConjecture` is equivalent
+precisely to `LowerHalfSmoothConiveauOne` (without Lefschetz `B`!). -/
 theorem verifyClayMillennium_iff_lowerHalf_coniveauOne_of_hironaka
     (hRes : ∀ (X : Scheme.{u}) (d p : ℕ) (toSpecX : X ⟶ SpecComplex.{u})
       [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -215,9 +215,9 @@ theorem verifyClayMillennium_iff_lowerHalf_coniveauOne_of_hironaka
     ClayMillenniumHodgeConjecture.{u} ↔ LowerHalfSmoothConiveauOne.{u} :=
   clayMillennium_iff_lowerHalf_coniveauOne_of_hironaka hRes
 
-/-- **CANLI KOŞULSUZ 4-KATLI RESMİ CLAY KAPI TESTİ**:
-Rasyonel olmayan somut pürüzsüz projektif 4-katlı `(X_4^2 × ℙ¹) × ℙ¹`, sıfır ek varsayımla
-doğrudan `verifyClayPositive` kapısından geçer! -/
+/-- **LIVE UNCONDITIONAL 4-FOLD OFFICIAL CLAY GATE TEST**:
+The non-rational concrete smooth projective 4-fold `(X_4^2 × ℙ¹) × ℙ¹` directly passes
+the `verifyClayPositive` gate with zero extra assumptions! -/
 theorem fermatQuarticProdProjLineSq_verified_clay_positive :
     ∀ p : ℕ, Function.Surjective
       (canonicalCycleClassToHodge 4
@@ -226,11 +226,11 @@ theorem fermatQuarticProdProjLineSq_verified_clay_positive :
           (projSpaceToSpecC.{u} 1)) p) :=
   verifyClayPositive 4 _ fermatQuartic_prod_projLine_sq_clayHodge.{u}
 
--- === 5. FAZ 147: KARŞIT ÖRNEK DENKLİĞİ, ENGEL KAPILARI & 4-KATLI HAYALET TETİKLEYİCİLERİ ===
+-- === 5. PHASE 147: COUNTEREXAMPLE EQUIVALENCE, OBSTRUCTION GATES & 4-FOLD PHANTOM TRIGGERS ===
 
-/-- **TAM KARŞIT ÖRNEK DENKLİĞİ**:
-Resmi `IsClayHodgeCounterexample` varlığı tam olarak `¬ ClayMillenniumHodgeConjecture` ile
-denktir. -/
+/-- **EXACT COUNTEREXAMPLE EQUIVALENCE**:
+The existence of an official `IsClayHodgeCounterexample` is equivalent precisely to
+`¬ ClayMillenniumHodgeConjecture`. -/
 theorem isClayHodgeCounterexample_iff_not_clayMillennium :
     IsClayHodgeCounterexample.{u} ↔ ¬ ClayMillenniumHodgeConjecture.{u} := by
   constructor
@@ -243,18 +243,18 @@ theorem isClayHodgeCounterexample_iff_not_clayMillennium :
     apply hno
     exact ⟨X, d, toSpecC, inferInstance, inferInstance, p, α, hα, fun z hz ↦ hnoCyc ⟨z, hz⟩⟩
 
-/-- **ÇİFT-BOYUT ORTA-EŞBOYUT KARŞIT ÖRNEK DENKLİĞİ**:
-`IsClayHodgeCounterexample` tam olarak `¬ EvenDimMiddleHodgeConjecture` (`d = 2m ≥ 4, p = m`)
-ile denktir! -/
+/-- **EVEN-DIMENSION MIDDLE-CODIMENSION COUNTEREXAMPLE EQUIVALENCE**:
+`IsClayHodgeCounterexample` is equivalent precisely to `¬ EvenDimMiddleHodgeConjecture`
+(`d = 2m ≥ 4, p = m`)! -/
 theorem isClayHodgeCounterexample_iff_evenDim_middleCodim :
     IsClayHodgeCounterexample.{u} ↔ ¬ EvenDimMiddleHodgeConjecture.{u} :=
   isClayHodgeCounterexample_iff_not_clayMillennium.trans
     (not_congr clayMillennium_iff_evenDim_middleCodim)
 
-/-- **CEBİRSEL-SIFIRLANAN ENGEL TETİKLEYİCİSİ (`isClayHodgeCounterexample_of_clayObstruction`)**:
-Tüm cebirsel döngülerde sıfırlanan bir `ClayAlgebraicObstructionInvariant` `𝒪` herhangi bir
-Hodge sınıfı `α ∈ Hdg^p(X)` üzerinde sıfırdan farklı değer alıyorsa, doğrudan resmi
-`IsClayHodgeCounterexample` üretilir! -/
+/-- **ALGEBRAICALLY-VANISHING OBSTRUCTION TRIGGER (`isClayHodgeCounterexample_of_clayObstruction`)**:
+If a `ClayAlgebraicObstructionInvariant` `𝒪` vanishing on all algebraic cycles takes a nonzero
+value on any Hodge class `α ∈ Hdg^p(X)`, an official `IsClayHodgeCounterexample` is directly
+produced! -/
 theorem isClayHodgeCounterexample_of_clayObstruction {X : Scheme.{u}} (d p : ℕ)
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
     [IsProjectiveOverSpecC toSpecC]
@@ -267,9 +267,9 @@ theorem isClayHodgeCounterexample_of_clayObstruction {X : Scheme.{u}} (d p : ℕ
   ⟨X, d, toSpecC, inferInstance, inferInstance, p, α, hα,
     fun z hz ↦ hne (hz ▸ 𝒪.vanishes_on_algebraic z)⟩
 
-/-- **4-KATLI KARŞIT ÖRNEK HAYALET ZORUNLULUĞU**:
-İndirgenemez bir 4-katlıda resmi Clay Hodge Varsayımı başarısızsa, polarizasyonsuz hayalet alt
-uzayı `unpolarizedPhantomSubspace 2 toSpecX` zorunlu olarak sıfırdan farklıdır (`≠ ⊥`)! -/
+/-- **4-FOLD COUNTEREXAMPLE PHANTOM NECESSITY**:
+If the official Clay Hodge Conjecture fails on an irreducible 4-fold, the unpolarized phantom
+subspace `unpolarizedPhantomSubspace 2 toSpecX` is necessarily nonzero (`≠ ⊥`)! -/
 theorem fourfold_counterexample_forces_nontrivial_unpolarizedPhantom {X : Scheme.{u}}
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension 4 toSpecX]
     [IsProjectiveOverSpecC toSpecX] [IrreducibleSpace X]
@@ -277,10 +277,10 @@ theorem fourfold_counterexample_forces_nontrivial_unpolarizedPhantom {X : Scheme
     unpolarizedPhantomSubspace 2 toSpecX ≠ ⊥ :=
   fun hbot ↦ hce (fourfold_clayHodge_of_unpolarizedPhantom_eq_bot toSpecX hbot)
 
-/-- **4-KATLI KARŞIT ÖRNEK ↔ TÜM YÜZEYLERE DİK PRİMİTİF HODGE SINIFI DENKLİĞİ**:
-İndirgenemez her pürüzsüz projektif 4-katlıda `¬ SatisfiesClayHodgeConjecture 4 toSpecX` tam
-olarak tüm indirgenemez yüzeylere (`coheight = 2`) Poincaré-dik sıfırdan farklı bir primitif
-`(2, 2)` Hodge sınıfının varlığına denktir! -/
+/-- **4-FOLD COUNTEREXAMPLE ↔ PRIMITIVE HODGE CLASS ORTHOGONAL TO ALL SURFACES EQUIVALENCE**:
+On every irreducible smooth projective 4-fold, `¬ SatisfiesClayHodgeConjecture 4 toSpecX` is
+equivalent precisely to the existence of a nonzero primitive `(2, 2)` Hodge class
+Poincaré-orthogonal to all irreducible surfaces (`coheight = 2`)! -/
 theorem fourfold_counterexample_iff_exists_surface_ortho_primitive {X : Scheme.{u}}
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension 4 toSpecX]
     [IsProjectiveOverSpecC toSpecX] [IrreducibleSpace X] (e : ProjectiveEmbedding toSpecX) :
@@ -297,13 +297,13 @@ theorem fourfold_counterexample_iff_exists_surface_ortho_primitive {X : Scheme.{
   push Not
   rfl
 
-/-- **FAZ 148 MONODROMİ-İNDİRGENEMEZ ENGEL NO-GO KAPISI
+/-- **PHASE 148 MONODROMY-IRREDUCIBLE OBSTRUCTION NO-GO GATE
 (`monodromy_invariant_clayObstruction_vanishes_on_irreducible_primitive`)**:
-Bir `ClayAlgebraicObstructionInvariant` `𝒪` sonlu-boyutlu, en az 2-boyutlu (`2 ≤ finrank ℚ W`)
-ve indirgenemez bir monodromi etkisi `ρ : G → (W →ₗ[ℚ] W)` taşıyan bir alt-uzay
-`W ≤ H^{2p}(X, ℚ)` (ör. `H⁴_prim(X_d⁴, ℚ)`) üzerinde `ρ`-değişmez ise, `𝒪.eval` `W` üzerinde
-özdeş `0`'dır; dolayısıyla `W` içindeki hiçbir Hodge sınıfında
-`isClayHodgeCounterexample_of_clayObstruction` kapısını ASLA tetikleyemez! -/
+If a `ClayAlgebraicObstructionInvariant` `𝒪` is `ρ`-invariant on a finite-dimensional subspace
+`W ≤ H^{2p}(X, ℚ)` (e.g., `H⁴_prim(X_d⁴, ℚ)`) of dimension at least 2 (`2 ≤ finrank ℚ W`)
+carrying an irreducible monodromy action `ρ : G → (W →ₗ[ℚ] W)`, then `𝒪.eval` is identically
+`0` on `W`; consequently it can NEVER trigger the `isClayHodgeCounterexample_of_clayObstruction`
+gate on any Hodge class in `W`! -/
 theorem monodromy_invariant_clayObstruction_vanishes_on_irreducible_primitive
     {X : Scheme.{u}} (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
@@ -320,12 +320,12 @@ theorem monodromy_invariant_clayObstruction_vanishes_on_irreducible_primitive
     LinearMap.congr_fun hzero ⟨w, hw⟩
   exact ⟨hvan, fun ⟨α, hα, hne⟩ ↦ hne (hvan α hα)⟩
 
-/-- **FAZ 149 TEOREM B-3: MONODROMİ-DEĞİŞMEZ-OLMAMA ZORUNLULUĞU KAPISI
+/-- **PHASE 149 THEOREM B-3: NON-MONODROMY-INVARIANCE NECESSITY GATE
 (`nonmonodromy_necessary_of_clayObstruction_on_irreducible_primitive`)**:
-Bir `ClayAlgebraicObstructionInvariant` `𝒪`, sonlu-boyutlu, en az 2-boyutlu ve indirgenemez bir
-monodromi etkisi `ρ : G → (W →ₗ[ℚ] W)` taşıyan bir alt-uzay `W ≤ H^{2p}(X, ℚ)` içindeki bir `α ∈ W`
-üzerinde sıfırdan farklı değer alıyorsa (`𝒪.eval α ≠ 0`), o hâlde `𝒪` zorunlu olarak
-**monodromi-değişmez değildir**: `∃ g w, 𝒪.eval (ρ g w).val ≠ 𝒪.eval w.val`. -/
+If a `ClayAlgebraicObstructionInvariant` `𝒪` takes a nonzero value (`𝒪.eval α ≠ 0`) on some
+`α ∈ W` inside a finite-dimensional subspace `W ≤ H^{2p}(X, ℚ)` of dimension at least 2 carrying
+an irreducible monodromy action `ρ : G → (W →ₗ[ℚ] W)`, then `𝒪` is necessarily
+**not monodromy-invariant**: `∃ g w, 𝒪.eval (ρ g w).val ≠ 𝒪.eval w.val`. -/
 theorem nonmonodromy_necessary_of_clayObstruction_on_irreducible_primitive
     {X : Scheme.{u}} (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
@@ -342,13 +342,13 @@ theorem nonmonodromy_necessary_of_clayObstruction_on_irreducible_primitive
   exact (monodromy_invariant_clayObstruction_vanishes_on_irreducible_primitive
     d p toSpecC 𝒪 W hdim ρ hirr h).2 ⟨α, hαW, hne⟩
 
-/-- **FAZ 149 TEOREM B-1: TEK-REFERANSLI İNJEKTİF DÜZ-KESİT ENGEL SIFIRLANMASI KAPISI
+/-- **PHASE 149 THEOREM B-1: SINGLE-REFERENCE INJECTIVE FLAT-SECTION OBSTRUCTION VANISHING GATE
 (`flat_specialization_clayObstruction_vanishes`)**:
-Tek bir referans noktası `b_ref : B` üzerinden her `b : B` lifine injektif paralel taşıma haritası
-`φ b : (𝒪 b_ref).Target →ₗ[ℚ] (𝒪 b).Target` ile düz olan (`(𝒪 b).eval = (φ b).comp (𝒪 b_ref).eval`)
-bir `ClayAlgebraicObstructionInvariant` ailesi üzerinde bir kohomoloji sınıfı `α` herhangi bir
-`b₀ : B` uzmanlaşma noktasında `(𝒪 b₀).eval α = 0` veriyorsa (injektiflik `(𝒪 b_ref).eval α = 0`
-zorlar!), o hâlde `∀ b : B, (𝒪 b).eval α = 0`. -/
+On a family of `ClayAlgebraicObstructionInvariant`s that is flat via an injective parallel transport
+map `φ b : (𝒪 b_ref).Target →ₗ[ℚ] (𝒪 b).Target` from a single reference point `b_ref : B` to every
+fiber `b : B` (`(𝒪 b).eval = (φ b).comp (𝒪 b_ref).eval`), if a cohomology class `α` yields
+`(𝒪 b₀).eval α = 0` at any specialization point `b₀ : B` (injectivity forces `(𝒪 b_ref).eval α = 0`!),
+then `∀ b : B, (𝒪 b).eval α = 0`. -/
 theorem flat_specialization_clayObstruction_vanishes
     {X : Scheme.{u}} (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
@@ -368,15 +368,15 @@ theorem flat_specialization_clayObstruction_vanishes
   have happ : (𝒪 b).eval α = φ b ((𝒪 b_ref).eval α) := LinearMap.congr_fun (hflat b).2 α
   rw [happ, href, map_zero]
 
-/-- **FAZ 149 TEOREM B-1B: ÇOK-LİFLİ AİLE CEBİRSEL UZMANLAŞMA ENGEL SIFIRLANMASI KAPISI
+/-- **PHASE 149 THEOREM B-1B: MULTI-FIBER FAMILY ALGEBRAIC SPECIALIZATION OBSTRUCTION VANISHING GATE
 (`flat_family_algebraic_specialization_clayObstruction_vanishes`)**:
-Keyfî bir taban `B` üzerinde değişen pürüzsüz projektif şema ailesi `X : B → Scheme.{u}` ve
-düz kohomoloji kesiti `α : ∀ b, H^{2p}(X_b, ℚ)` boyunca injektif paralel taşınan
-`ClayAlgebraicObstructionInvariant` ailesi `𝒪` üzerinde, `α b₀` herhangi bir `b₀ : B` lifinde
-**gerçek bir cebirsel döngüye** (`∃ z : RationalCodimCycle (X b₀) p, cl_p z = α b₀`) uzmanlaşıyorsa
-(hem `(𝒪 b₀).vanishes_on_algebraic z` hem `Function.Injective (φ b₀)` kullanılır!), o hâlde
-`∀ b : B, (𝒪 b).eval (α b) = 0` — yani ailenin hiçbir lifinde
-`isClayHodgeCounterexample_of_clayObstruction` kapısı tetiklenemez! -/
+On a family of smooth projective schemes `X : B → Scheme.{u}` varying over an arbitrary base `B` and
+a family of `ClayAlgebraicObstructionInvariant`s `𝒪` injectively parallel-transported along a flat
+cohomology section `α : ∀ b, H^{2p}(X_b, ℚ)`, if `α b₀` specializes in any fiber `b₀ : B` to
+**an actual algebraic cycle** (`∃ z : RationalCodimCycle (X b₀) p, cl_p z = α b₀`)
+(using both `(𝒪 b₀).vanishes_on_algebraic z` and `Function.Injective (φ b₀)`!), then
+`∀ b : B, (𝒪 b).eval (α b) = 0` — i.e., the `isClayHodgeCounterexample_of_clayObstruction` gate
+can never be triggered in any fiber of the family! -/
 theorem flat_family_algebraic_specialization_clayObstruction_vanishes
     {B : Type*} (X : B → Scheme.{u}) (d p : ℕ)
     (toSpecC : ∀ b : B, X b ⟶ SpecComplex.{u})

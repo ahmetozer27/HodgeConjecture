@@ -9,21 +9,21 @@ public import HodgeConjecture
 public import Tests.SolutionHarness
 
 /-!
-# Çekirdek Aksiyom Güven Denetimi (`Tests.AxiomCheck`)
+# Core Axiom Trust Audit (`Tests.AxiomCheck`)
 
-Bu dosya, projedeki ana teoremlerin hangi temel Lean aksiyomlarına dayandığını kontrol eder.
-`.\scripts\test.ps1` bu dosyanın çıktısını denetler:
-- İzin verilen tek aksiyomlar: `propext`, `Classical.choice`, `Quot.sound`
-- `sorryAx` veya kullanıcı tanımlı herhangi bir `axiom` görülürse test BAŞARISIZ olur.
+This file verifies which foundational Lean axioms the main theorems in the project depend on.
+`.\scripts\test.ps1` inspects the output of this file:
+- The only permitted axioms are: `propext`, `Classical.choice`, `Quot.sound`
+- If `sorryAx` or any user-defined `axiom` appears, the test FAILS.
 -/
 
--- === FAZ 0: TEMEL HODGE YAPISI TEOREMLERİ ===
+-- === PHASE 0: BASIC HODGE STRUCTURE THEOREMS ===
 #print axioms HodgeConjecture.complexificationConj_involutive
 #print axioms HodgeConjecture.PureHodgeStructure.hodgeFiltration_antitone
 #print axioms HodgeConjecture.HodgeMorphism.map_mem_hodgeClasses
 #print axioms HodgeConjecture.mem_hodgeClasses_iff_exists_tateMorphism
 
--- === FAZ 1 (SÜTUN A): POLARİZE HODGE & YARI-BASİTLİK TEOREMLERİ ===
+-- === PHASE 1 (COLUMN A): POLARIZED HODGE & SEMISIMPLICITY THEOREMS ===
 #print axioms HodgeConjecture.complexificationMap_injective
 #print axioms HodgeConjecture.mem_complexifySubmodule_iff_forall_retract
 #print axioms HodgeConjecture.complexifySubmodule_orthogonal_eq
@@ -31,7 +31,7 @@ Bu dosya, projedeki ana teoremlerin hangi temel Lean aksiyomlarına dayandığı
 #print axioms HodgeConjecture.PolarizedHodgeStructure.isCompl_orthogonal
 #print axioms HodgeConjecture.PolarizedHodgeStructure.exists_hodge_complement
 
--- === FAZ 1 (SÜTUN B): LİNEER KÄHLER, V^{1,0} ⊕ V^{0,1} VE LEFSCHETZ 𝔰𝔩₂ ===
+-- === PHASE 1 (COLUMN B): LINEAR KÄHLER, V^{1,0} ⊕ V^{0,1} AND LEFSCHETZ 𝔰𝔩₂ ===
 #print axioms HodgeConjecture.ComplexGeometry.AlmostComplexStructure.isCompl_V10_V01
 #print axioms HodgeConjecture.ComplexGeometry.AlmostComplexStructure.conj_mem_V01_iff
 #print axioms HodgeConjecture.ComplexGeometry.LinearKahlerSpace.kahlerForm_skew
@@ -40,7 +40,7 @@ Bu dosya, projedeki ana teoremlerin hangi temel Lean aksiyomlarına dayandığı
 #print axioms HodgeConjecture.ComplexGeometry.LefschetzSl2Package.hardLefschetz_primitive_ne_zero
 #print axioms HodgeConjecture.ComplexGeometry.LefschetzSl2Package.hardLefschetz_primitive_vanish
 
--- === FAZ 1 (SÜTUN C): ABELIAN FOURFOLDS, MUMFORD–TATE VE WEİL SINIFLARI ===
+-- === PHASE 1 (COLUMN C): ABELIAN FOURFOLDS, MUMFORD–TATE AND WEIL CLASSES ===
 #print axioms HodgeConjecture.Research.le_hodgeClassStabilizer_iff
 #print axioms HodgeConjecture.Research.AbelianVarietyHodgeData.isCompl_H10_H01
 #print axioms HodgeConjecture.Research.WeilTypeAbelianFourfold.conj_mem_H01Minus_iff
@@ -49,12 +49,12 @@ Bu dosya, projedeki ana teoremlerin hangi temel Lean aksiyomlarına dayandığı
 open HodgeConjecture.Research.WeilTypeAbelianFourfold in
 #print axioms weilClassesAlgebraicTarget_of_hodgeConjecture
 
--- === KOMPLEKS GEOMETRİ, CEBİRSEL DÖNGÜLER & HODGE VARSAYIMI ===
+-- === COMPLEX GEOMETRY, ALGEBRAIC CYCLES & HODGE CONJECTURE ===
 #print axioms HodgeConjecture.ComplexGeometry.global_holomorphic_is_const
 #print axioms HodgeConjecture.Cycles.isCodimCycle_one_iff_isWeilDivisor
 #print axioms HodgeConjecture.Statement.canonicalAlgebraicClasses_le_hodgeClasses
 
--- === FAZ 2: LEFSCHETZ (1,1), BOYUT ≤ 3, KARŞIT ÖRNEKLER VE WEİL SINIRI ===
+-- === PHASE 2: LEFSCHETZ (1,1), DIMENSION ≤ 3, COUNTEREXAMPLES AND WEIL BOUND ===
 #print axioms HodgeConjecture.Cohomology.clay_lefschetz_one_one_algebraicClasses_eq
 #print axioms HodgeConjecture.Cohomology.clay_dim_le_three_cycleClass_surjective
 #print axioms HodgeConjecture.Research.satisfiesClayHodgeConjecture_of_forall_le_dim
@@ -72,7 +72,7 @@ open HodgeConjecture.Research.WeilTypeAbelianFourfold in
 #print axioms HodgeConjecture.Research.q8RiemannForm_nondegenerate
 #print axioms HodgeConjecture.Research.subspace_algebraic_of_compatible_cover
 
--- === FAZ 3: K3 ÇARPIMLARI (BASİTLİK & SCHUR), ABELIAN SIXFOLDS VE DEFORMASYON ENGELLERİ ===
+-- === PHASE 3: K3 PRODUCTS (SIMPLICITY & SCHUR), ABELIAN SIXFOLDS AND DEFORMATION OBSTRUCTIONS ===
 #print axioms HodgeConjecture.Research.complexifySubmodule_inf
 #print axioms HodgeConjecture.Research.K3SurfaceHodgeData.isCompl_neronSeveri_transcendental
 #print axioms HodgeConjecture.Research.K3SurfaceHodgeData.transcendental_simple
@@ -89,7 +89,7 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.obstruction_vanishes_of_semiRegular
 #print axioms HodgeConjecture.Research.not_mem_canonicalAlgebraicClasses_of_obstruction_ne_zero
 
--- === FAZ 4: 3 BAĞIMSIZ KOL (OPERASYONLAR, K3 BÖLÜM CEBİRİ, NORMAL FONKSİYONLAR, KUSUR MODÜLÜ) ===
+-- === PHASE 4: 3 INDEPENDENT BRANCHES (OPERATIONS, K3 QUOTIENT ALGEBRA, NORMAL FUNCTIONS, DEFECT MODULE) ===
 #print axioms HodgeConjecture.mem_hodgeClasses_directSum_iff
 #print axioms HodgeConjecture.mem_hodgeHomPiece_zero_iff_exists_hodgeMorphism
 #print axioms HodgeConjecture.HodgeMorphism.invOfBijective
@@ -105,7 +105,7 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.obstruction_amplifies_to_full_irreducible_defect
 #print axioms HodgeConjecture.Research.simple_hodgeEnd_leftIdeal_eq_top
 
--- === FAZ 5: ROSATİ/CAYLEY CM–RM, VOİSİN SPREAD, DÖRT-KARE & KUSUR KUANTİZASYONU ===
+-- === PHASE 5: ROSATI/CAYLEY CM–RM, VOISIN SPREAD, FOUR-SQUARES & DEFECT QUANTIZATION ===
 #print axioms HodgeConjecture.Research.polarized_form_nondegenerate
 #print axioms HodgeConjecture.Research.rosatiAdjoint_mem_hodgeEnd
 #print axioms HodgeConjecture.Research.isHodgeIsometry_iff_rosati_mul_self_eq_one
@@ -124,7 +124,7 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.endSubalgebra_eq_top_of_two_mul_gt
 #print axioms HodgeConjecture.Research.endSubalgebra_eq_top_of_prime_dim
 
--- === FAZ 6: EVRENSEL İKİLEME CAYLEY, KUGA–SATAKE CLİFFORD & VOİSİN KÖŞEGEN AYRIŞMASI ===
+-- === PHASE 6: UNIVERSAL DOUBLING CAYLEY, KUGA–SATAKE CLIFFORD & VOISIN DIAGONAL DECOMPOSITION ===
 #print axioms HodgeConjecture.Research.hodgeRiemann_rosati_mul_self_eq
 #print axioms HodgeConjecture.Research.rosati_one_add_mul_self_exists_inv
 #print axioms HodgeConjecture.Research.general_cayleyTransform_isometry
@@ -142,7 +142,7 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.refutes_hodge_and_diagonal_of_unramified_obstruction
 #print axioms HodgeConjecture.Research.fourfold_hodge_iff_primitive_algebraic
 
--- === FAZ 7: KUGA–SATAKE J_KS, JACOBİAN IVHS KATILIĞI & SO_HS DET=1 / SCHUR SPİNÖR ===
+-- === PHASE 7: KUGA–SATAKE J_KS, JACOBIAN IVHS RIGIDITY & SO_HS DET=1 / SCHUR SPINOR ===
 #print axioms HodgeConjecture.Research.cliffordMap_mem_even
 #print axioms HodgeConjecture.Research.hodgeEnd_lifts_to_evenClifford_aut
 #print axioms HodgeConjecture.Research.kugaSatakeBivector_sq
@@ -164,7 +164,7 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.det_one_add_skewDouble_diag_isSquare
 #print axioms HodgeConjecture.Research.cayleyCurve_special_orthogonal
 
--- === FAZ 8: CARTAN–DIEUDONNÉ SPİN, HODGE LOCİ EŞBOYUTU & İKİLENMİŞ J_+ RM TEOREMİ ===
+-- === PHASE 8: CARTAN–DIEUDONNÉ SPIN, HODGE LOCI CODIMENSION & DOUBLED J_+ RM THEOREM ===
 #print axioms HodgeConjecture.Research.householderReflection_preserves_form
 #print axioms HodgeConjecture.Research.clifford_twisted_conj_eq_reflection
 #print axioms HodgeConjecture.Research.evenSpinPair_conj_ι
@@ -184,7 +184,7 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.rm_cayley_doubling_fixes_doubled_kugaSatake
 #print axioms HodgeConjecture.Research.all_rm_endomorphisms_algebraic_of_doubled_ks_conjecture
 
--- === FAZ 9: CAYLEY–SPİN SKALER EMİLİMİ, GERÇEL RM ÖZDEĞERLERİ & KÜBİK–BEŞLİ EŞBOYUT AYRIMI ===
+-- === PHASE 9: CAYLEY–SPIN SCALAR ABSORPTION, REAL RM EIGENVALUES & CUBIC–QUINTIC CODIMENSION SEPARATION ===
 #print axioms HodgeConjecture.Research.doubledB1_mul_B2_eq_neg_J1_mul_J2
 #print axioms HodgeConjecture.Research.doubledB1_comm_B2
 #print axioms HodgeConjecture.Research.doubledIdempotent_eq_half_one_add_B1_B2
@@ -201,7 +201,7 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.quinticIVHSTestbed_diag_codim_eq_two
 #print axioms HodgeConjecture.Research.cubic_vs_quintic_hodgeLocus_codim_gap
 
--- === FAZ 10: KİRAL KUGA–SATAKE İKİLİĞİ, ORTOGONAL SPİN ÇARPANLARI & MAKSİMAL EŞBOYUT YALITIMI ===
+-- === PHASE 10: CHIRAL KUGA–SATAKE DUALITY, ORTHOGONAL SPIN FACTORS & MAXIMAL CODIMENSION ISOLATION ===
 #print axioms HodgeConjecture.Research.doubledIdempotent_add_minus_eq_one
 #print axioms HodgeConjecture.Research.doubledMinusIdempotent_ortho_and_sq
 #print axioms HodgeConjecture.Research.isCompl_doubledChiralSummands
@@ -218,7 +218,7 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.cubicIVHSTestbed_tangent_ne_bot
 #print axioms HodgeConjecture.Research.quinticIVHSTestbed_diag_tangent_eq_bot
 
--- === FAZ 11: DE RHAM–DOLBEAULT–KÄHLER Δ_d = 2 Δ_{∂̄}, CHOW–GAGA & ℍ_- KUATERNİYON TEOREMİ ===
+-- === PHASE 11: DE RHAM–DOLBEAULT–KÄHLER Δ_d = 2 Δ_{∂̄}, CHOW–GAGA & ℍ_- QUATERNION THEOREM ===
 #print axioms HodgeConjecture.Cohomology.deRhamD_sq_eq_zero
 #print axioms HodgeConjecture.Cohomology.biclosed_le_deRhamClosed
 #print axioms HodgeConjecture.Cohomology.kahler_laplacianDeRham_eq_add_and_two_dbar
@@ -234,7 +234,7 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 #print axioms HodgeConjecture.Research.doubledKugaSatakeRMConjecture_of_analytic_gaga_bridge
 #print axioms HodgeConjecture.Research.all_rm_skewDoubles_algebraic_of_analytic_gaga_bridge
 
--- === FAZ 12: WEİL 6-KATLI SİMPLEKTİK CAYLEY İZOMETRİSİ, TEK TANIK GAGA & FRÖLİCHER/AKIMLAR ===
+-- === PHASE 12: WEIL 6-FOLD SYMPLECTIC CAYLEY ISOMETRY, SINGLE WITNESS GAGA & FRÖLICHER/CURRENTS ===
 open HodgeConjecture.Research in
 #print axioms q12RiemannForm_J_skew
 open HodgeConjecture.Research in
@@ -253,7 +253,7 @@ open HodgeConjecture.Research in
 #print axioms HodgeConjecture.Cohomology.algebraic_of_poincareLelong_current
 #print axioms HodgeConjecture.Cohomology.satisfiesClayHodgeConjectureAt_of_poincareLelong_surjective
 
--- === FAZ 13: 4-DÜZLEM CAYLEY–SPİN ROTASYONU, EŞDEĞERLİ 4-KATLI IVHS & WEİL 6-KATLI KALDIRMA ===
+-- === PHASE 13: 4-PLANE CAYLEY–SPIN ROTATION, EQUIVALENT 4-FOLD IVHS & WEIL 6-FOLD LIFT ===
 open HodgeConjecture.Research in
 #print axioms cayleySpinRotorConj_eq_factored
 open HodgeConjecture.Research in
@@ -283,7 +283,7 @@ open HodgeConjecture.Research.WeilTypeAbelianSixfold in
 open HodgeConjecture.Research in
 #print axioms sixfold_and_fourfold_algebraic_of_single_poincareLelong_weil_witness
 
--- === FAZ 14 & 15: SINGULAR HOMOLOGY FUNCTOR, ℂ-NOKTALARI & DERECE KALİBRASYONU ===
+-- === PHASE 14 & 15: SINGULAR HOMOLOGY FUNCTOR, ℂ-POINTS & DEGREE CALIBRATION ===
 #print axioms HodgeConjecture.Cycles.singularCohomologyPullback_id
 #print axioms HodgeConjecture.Cycles.singularCohomologyPullback_comp
 #print axioms HodgeConjecture.Cycles.pointHomology_subsingleton_of_ne_zero
@@ -297,7 +297,7 @@ open HodgeConjecture.Research in
 #print axioms HodgeConjecture.Cycles.complexPointsTopMap_id
 #print axioms HodgeConjecture.Cycles.complexPointsTopMap_comp
 
--- === MADDE 1 & MADDE 2: GERÇEK PROJEKTİFLİK (Proj) & KANONİK ANALİTİK TOPOLOJİ ===
+-- === ITEM 1 & ITEM 2: TRUE PROJECTIVITY (Proj) & CANONICAL ANALYTIC TOPOLOGY ===
 #print axioms HodgeConjecture.Cycles.instIsProperProjSpaceToSpecC
 #print axioms HodgeConjecture.Cycles.isProper_of_isProjectiveOverSpecC
 #print axioms HodgeConjecture.Cycles.instIsIsoProjSpaceToSpecCZero
@@ -323,7 +323,7 @@ open HodgeConjecture.Research in
 #print axioms HodgeConjecture.Cycles.infinite_complexPoints_of_smooth
 #print axioms HodgeConjecture.Cycles.not_discreteTopology_of_smooth_projective
 
--- === FAZ 16: ALT-FAZ 3A (ℙ^N_ℂ KOMPLEKS MANİFOLD & FUBİNİ–STUDY) & ALT-FAZ 4B-1 (CUP PRODUCT) ===
+-- === PHASE 16: SUB-PHASE 3A (ℙ^N_ℂ COMPLEX MANIFOLD & FUBINI–STUDY) & SUB-PHASE 4B-1 (CUP PRODUCT) ===
 open HodgeConjecture.Cohomology in
 #print axioms projSpaceOpenChart_transition_eq
 open HodgeConjecture.Cohomology in
@@ -405,7 +405,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms canonicalLefschetzOp_pullback
 
--- === FAZ 17: ALT-FAZ 3B (MANİFOLD FORMLARI & GLOBAL ω_FS) & ALT-FAZ 3A-2/4B-2 (c₁(𝒪(1))) ===
+-- === PHASE 17: SUB-PHASE 3B (MANIFOLD FORMS & GLOBAL ω_FS) & SUB-PHASE 3A-2/4B-2 (c₁(𝒪(1))) ===
 open HodgeConjecture.Cohomology in
 #print axioms chartTransition_contDiffOn_complex
 open HodgeConjecture.Cohomology in
@@ -469,7 +469,7 @@ open HodgeConjecture.Cycles in
 open HodgeConjecture.Cycles in
 #print axioms ProjectiveEmbedding.lefschetzToTopCanonical_step
 
--- === FAZ 18: ALT-FAZ 3C-1 (WEDGE, BIDEGREE Ω^{p,q}, GLOBAL ∂/∂̄, PULLBACK) ===
+-- === PHASE 18: SUB-PHASE 3C-1 (WEDGE, BIDEGREE Ω^{p,q}, GLOBAL ∂/∂̄, PULLBACK) ===
 open HodgeConjecture.Cohomology in
 #print axioms altWedge_comm
 open HodgeConjecture.Cohomology in
@@ -507,7 +507,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms HolomorphicImmersion.inducedKahlerForm_kahlerPos
 
--- === FAZ 18: ALT-FAZ 4A (YÖNLÜ MANİFOLD ENTEGRASYONU, STOKES TEOREMİ & deRhamTraceTop) ===
+-- === PHASE 18: SUB-PHASE 4A (ORIENTED MANIFOLD INTEGRATION, STOKES' THEOREM & deRhamTraceTop) ===
 open HodgeConjecture.Cohomology in
 #print axioms measurePreserving_realCoordEquiv
 open HodgeConjecture.Cohomology in
@@ -545,7 +545,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms nontrivial_deRhamCohomology_top_projSpace
 
--- === FAZ 18: ALT-FAZ 3C-2 (HODGE YILDIZI ⋆, MATHLIB KÖPRÜSÜ, L², d*/∂*/∂̄* & HARMONİKLER) ===
+-- === PHASE 18: SUB-PHASE 3C-2 (HODGE STAR ⋆, MATHLIB BRIDGE, L², d*/∂*/∂̄* & HARMONICS) ===
 open HodgeConjecture.Cohomology in
 #print axioms exists_kahler_unitary_diag
 open HodgeConjecture.Cohomology in
@@ -629,7 +629,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms nontrivial_deRhamCohomology_even_projSpace
 
--- === FAZ 19: ALT-FAZ 3D-1 (KÄHLER ÖZDEŞLİKLERİ, Δ_d = 2Δ_{∂̄} & HARMONİK HODGE AYRIŞIMI) ===
+-- === PHASE 19: SUB-PHASE 3D-1 (KÄHLER IDENTITIES, Δ_d = 2Δ_{∂̄} & HARMONIC HODGE DECOMPOSITION) ===
 open HodgeConjecture.Cohomology in
 #print axioms altInner_lefschetz_left
 open HodgeConjecture.Cohomology in
@@ -715,7 +715,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms harmonicBidegree_fubiniStudyPower
 
--- === FAZ 19: ALT-FAZ 3D-2 (MANİFOLD SİMPLEKS STOKES & KANONİK de RHAM–TEKİL KÖPRÜSÜ) ===
+-- === PHASE 19: SUB-PHASE 3D-2 (MANIFOLD SIMPLEX STOKES & CANONICAL de RHAM–SINGULAR BRIDGE) ===
 open HodgeConjecture.Cohomology in
 #print axioms volume_stdEuclideanSimplex_diff_interior
 open HodgeConjecture.Cohomology in
@@ -801,7 +801,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms nontrivial_smoothSingularCohomology_two_projSpace
 
--- === FAZ 20 (ALT-FAZ 3E-1): PÜRÜZSÜZ PROJEKTİF KOMPLEKS MANİFOLD ATLASI & KÄHLER METRİĞİ ===
+-- === PHASE 20 (SUB-PHASE 3E-1): SMOOTH PROJECTIVE COMPLEX MANIFOLD ATLAS & KÄHLER METRIC ===
 open HodgeConjecture.Cohomology in
 #print axioms evalMvPolyC
 open HodgeConjecture.Cohomology in
@@ -835,7 +835,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cycles in
 #print axioms ProjectiveEmbedding.holomorphicImmersion
 
--- === FAZ 20 (ALT-FAZ 3E-2): POINCARÉ, ALTBÖLÜM, MAYER–VIETORIS & KOŞULSUZ ℙ^N_ℂ ===
+-- === PHASE 20 (SUB-PHASE 3E-2): POINCARÉ, SUBDIVISION, MAYER–VIETORIS & UNCONDITIONAL ℙ^N_ℂ ===
 open HodgeConjecture.Cohomology in
 #print axioms realCInfExtDeriv_sq
 open HodgeConjecture.Cohomology in
@@ -959,7 +959,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms projSpace_canonicalTraceTopC_ne_zero
 
--- === FAZ 21 (BİLEŞEN 1): EVRENSEL PROJEKTİF İYİ ÖRTÜ & TAM C^∞ DE RHAM İZOMORFİZMASI ===
+-- === PHASE 21 (COMPONENT 1): UNIVERSAL PROJECTIVE GOOD COVER & FULL C^∞ DE RHAM ISOMORPHISM ===
 open HodgeConjecture.Cohomology in
 #print axioms projSpaceHermitianEmbed
 open HodgeConjecture.Cohomology in
@@ -997,7 +997,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_deRhamIso
 
--- === FAZ 21 (BİLEŞEN 2): EVRENSEL SONLU-BOYUTLULUK, KANONİK İZ & POINCARÉ ÇİFTLENMESİ ===
+-- === PHASE 21 (COMPONENT 2): UNIVERSAL FINITE-DIMENSIONALITY, CANONICAL TRACE & POINCARÉ PAIRING ===
 open HodgeConjecture.Cohomology in
 #print axioms module_finite_of_exact
 open HodgeConjecture.Cohomology in
@@ -1035,7 +1035,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms deRhamPoincarePairing_bidegree_eq_zero
 
--- === FAZ 22 (MODÜL 22A): C^∞ KÄHLER ÖZDEŞLİKLERİ, HARMONİK AYRIŞIM & METRİK OPERATÖRÜ ===
+-- === PHASE 22 (MODULE 22A): C^∞ KÄHLER IDENTITIES, HARMONIC DECOMPOSITION & METRIC OPERATOR ===
 open HodgeConjecture.Cohomology in
 #print axioms cinfExtDeriv_sq
 open HodgeConjecture.Cohomology in
@@ -1093,7 +1093,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms canonicalPureHodgeStructureOfCInfHarmonics
 
--- === FAZ 22 (MODÜL 22B): ÖKLİD SOBOLEV UZAYLARI, RELLICH–KONDRACHOV & ELİPTİK DÜZENLİLİK ===
+-- === PHASE 22 (MODULE 22B): EUCLIDEAN SOBOLEV SPACES, RELLICH–KONDRACHOV & ELLIPTIC REGULARITY ===
 open HodgeConjecture.Cohomology in
 #print axioms sobolevH_norm_sq_succ
 open HodgeConjecture.Cohomology in
@@ -1123,7 +1123,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms interior_elliptic_regularity_infty
 
--- === FAZ 22 (MODÜL 22C): KOMPAKT ELİPTİK HODGE AYRIŞIMI & ∀ X KANONİK SAF ℚ-HODGE YAPISI ===
+-- === PHASE 22 (MODULE 22C): COMPACT ELLIPTIC HODGE DECOMPOSITION & ∀ X CANONICAL PURE ℚ-HODGE STRUCTURE ===
 open HodgeConjecture.Cohomology in
 #print axioms ManifoldL2
 open HodgeConjecture.Cohomology in
@@ -1175,7 +1175,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms canonicalHodgePiece_lefschetz_compat
 
--- === FAZ 23 (MODÜL 23A): GÖRELİ EKSİZYON, KOMPAKT DESTEK & MV BEŞ-LEMMA ===
+-- === PHASE 23 (MODULE 23A): RELATIVE EXCISION, COMPACT SUPPORT & MV FIVE-LEMMA ===
 open HodgeConjecture.Cohomology in
 #print axioms SimplexFamily.excision_bijective
 open HodgeConjecture.Cohomology in
@@ -1207,7 +1207,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms compactMV_fiveLemma_singular
 
--- === FAZ 23 (MODÜL 23B): DE RHAM KAMA = TEKİL KUPA & KÜRESEL [ω_FS] = π·c₁(𝒪(1)) ===
+-- === PHASE 23 (MODULE 23B): DE RHAM WEDGE = SINGULAR CUP & GLOBAL [ω_FS] = π·c₁(𝒪(1)) ===
 open HodgeConjecture.Cohomology in
 #print axioms smoothSingularCupProduct
 open HodgeConjecture.Cohomology in
@@ -1239,7 +1239,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_hodgeClasses_cup_mem
 
--- === FAZ 23 (MODÜL 23C): KANONİK ℚ-TEMEL SINIF [X(ℂ)] & TAM RASYONEL POINCARÉ DUALİTESİ ===
+-- === PHASE 23 (MODULE 23C): CANONICAL ℚ-FUNDAMENTAL CLASS [X(ℂ)] & FULL RATIONAL POINCARÉ DUALITY ===
 open HodgeConjecture.Cohomology in
 #print axioms puncturedRn_rational_subsingleton
 open HodgeConjecture.Cohomology in
@@ -1287,7 +1287,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_rationalPoincareDuality
 
--- === FAZ 24 (MODÜL 24A–24C): KANONİK DÖNGÜ SINIFI HARİTASI cl_p, RESMİ CLAY İFADESİ & ÖRNEKLER ===
+-- === PHASE 24 (MODULE 24A–24C): CANONICAL CYCLE CLASS MAP cl_p, OFFICIAL CLAY STATEMENT & EXAMPLES ===
 open HodgeConjecture.Cohomology in
 #print axioms irreducibleCycleClass
 open HodgeConjecture.Cohomology in
@@ -1365,7 +1365,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms canonicalHodgePieceEven_not_collapsed_to_diagonal
 
--- === RESMİ CLAY MİLENYUM İFADESİNE TAŞINAN SIFIR-SERBEST-ALANLI TEOREMLER ===
+-- === ZERO-FREE-FIELD THEOREMS LIFTED TO THE OFFICIAL CLAY MILLENNIUM STATEMENT ===
 open HodgeConjecture.Statement in
 #print axioms satisfiesClayHodgeConjectureAt_of_hodgeClasses_eq_bot
 open HodgeConjecture.Statement in
@@ -1397,7 +1397,7 @@ open HodgeConjecture.Tests.SolutionHarness in
 open HodgeConjecture.Tests.SolutionHarness in
 #print axioms specComplex_verified_clay_positive
 
--- === FAZ 25A: KANONİK HARD LEFSCHETZ, HODGE–RIEMANN POLARİZASYONU & YARI-BASİTLİK ===
+-- === PHASE 25A: CANONICAL HARD LEFSCHETZ, HODGE–RIEMANN POLARIZATION & SEMISIMPLICITY ===
 open HodgeConjecture.Cohomology in
 #print axioms altDualLefschetz_altLefschetz_stdKahler_add_two
 open HodgeConjecture.Cohomology in
@@ -1429,7 +1429,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_hodgeStructure_semisimple
 
--- === FAZ 25B: GYSIN İTME, SINIR EŞBOYUTLARI & KONİVO İNDİRGEME DENKLİĞİ ===
+-- === PHASE 25B: GYSIN PUSHFORWARD, BOUNDARY CODIMENSIONS & CONIVEAU REDUCTION EQUIVALENCE ===
 open HodgeConjecture.Cohomology in
 #print axioms smoothProjective_pullback_cup
 open HodgeConjecture.Cohomology in
@@ -1467,7 +1467,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms clayMillennium_iff_zariskiConiveauOne_and_base
 
--- === FAZ 25C: HAYALET HODGE SINIFI İKİLİĞİ & POINCARÉ ÇİFTLENME DEJENERESİZLİĞİ ===
+-- === PHASE 25C: PHANTOM HODGE CLASS DUALITY & POINCARÉ PAIRING NONDEGENERACY ===
 open HodgeConjecture.Research in
 #print axioms smoothProjective_poincareFunctional_symm
 open HodgeConjecture.Research in
@@ -1489,7 +1489,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms clayMillennium_of_no_phantom_hodgeClasses
 
--- === FAZ 26A: KOŞULSUZ p = 0, UYGUN MORFİZMA İTME & DÜZGÜN MORFİZMA HAYALET İKİLİĞİ ===
+-- === PHASE 26A: UNCONDITIONAL p = 0, PROPER MORPHISM PUSHFORWARD & SMOOTH MORPHISM PHANTOM DUALITY ===
 open HodgeConjecture.Cohomology in
 #print axioms irreducible_smoothProjective_connectedSpace
 open HodgeConjecture.Cohomology in
@@ -1517,7 +1517,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms clayMillennium_of_no_smoothMorphism_phantom
 
--- === FAZ 26B: KOŞULSUZ LEFSCHETZ (1, 1), BERTİNİ KESİTİ, p = d - 1 VE BOYUT d ≤ 3 ===
+-- === PHASE 26B: UNCONDITIONAL LEFSCHETZ (1, 1), BERTINI SECTION, p = d - 1 AND DIMENSION d ≤ 3 ===
 open HodgeConjecture.Cohomology in
 #print axioms exists_hermHolLineBundle_of_hodgeClass_one
 open HodgeConjecture.Cohomology in
@@ -1553,7 +1553,7 @@ open HodgeConjecture.Tests.SolutionHarness in
 open HodgeConjecture.Tests.SolutionHarness in
 #print axioms dimLeThree_verified_clay_positive
 
--- === FAZ 26C: CEBİRSEL CHERN KARAKTERİ, ℚ-FAKTÖRİYELLİK KUSURU & NORMAL FONKSİYON KÖPRÜSÜ ===
+-- === PHASE 26C: ALGEBRAIC CHERN CHARACTER, ℚ-FACTORIALITY DEFECT & NORMAL FUNCTION BRIDGE ===
 open HodgeConjecture.Research in
 #print axioms adamsVandermonde_det_ne_zero
 open HodgeConjecture.Research in
@@ -1619,7 +1619,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermatSextic_sporadic_shioda_witness
 
--- === FAZ 27A & 27B: İLKEL İNDEKS, SEGRE ÇARPIM, FUBİNİ İZİ & YAZIŞMA HESABI ===
+-- === PHASE 27A & 27B: PRIMITIVE INDEX, SEGRE PRODUCT, FUBINI TRACE & CORRESPONDENCE CALCULUS ===
 open HodgeConjecture.Cohomology in
 #print axioms primitive_hodgeClasses_poincareSelfPairing_pos
 open HodgeConjecture.Cohomology in
@@ -1709,7 +1709,7 @@ open HodgeConjecture.Cohomology in
 open HodgeConjecture.Cohomology in
 #print axioms rightGysinCorr_baseChange_pairing_eq_zero
 
--- === FAZ 27C & 27D: KÖŞEGEN AYRIŞIMI, İLKEL HODGE İZDÜŞÜMCÜSÜ, H^{d,0} DUVARI & 6-KATLI EŞİK ===
+-- === PHASE 27C & 27D: DIAGONAL DECOMPOSITION, PRIMITIVE HODGE PROJECTOR, H^{d,0} WALL & 6-FOLD THRESHOLD ===
 open HodgeConjecture.Research in
 #print axioms no_primitive_phantom_of_cohomologicalDiagonalDecomposition
 open HodgeConjecture.Research in
@@ -1761,7 +1761,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermatSextic_shiodaAoki_threePlusThree_splitting
 
--- === FAZ 28: GENEL ÇİFT BOYUTLU CONIVEAU-1 İNDÜKSİYONU & HAYALET AYRİŞIMI ===
+-- === PHASE 28: GENERAL EVEN-DIMENSIONAL CONIVEAU-1 INDUCTION & PHANTOM DECOMPOSITION ===
 open HodgeConjecture.Research in
 #print axioms hodgeClasses_le_smoothConiveauOneMiddleSubspace_of_noEvenDimPrimitivePhantom
 open HodgeConjecture.Research in
@@ -1811,7 +1811,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phantomProjector_zero_iff_lower_or_defective_of_finrank_H2_eq_one
 
--- === FAZ 29: ÇEKİRDEK ENGEL I (Π_{Phantom} = 0) & H^{2m,0} DUVARI ===
+-- === PHASE 29: KERNEL OBSTRUCTION I (Π_{Phantom} = 0) & H^{2m,0} WALL ===
 open HodgeConjecture.Research in
 #print axioms smoothConiveauOne_hodge_decomp
 open HodgeConjecture.Research in
@@ -1865,7 +1865,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phantom_eq_zero_iff_no_pure_mm_substructure_in_pullbackKernel
 
--- === FAZ 30: LEFSCHETZ DEMETLERİ & NORMAL FONKSİYON TEKİLLİK SALDIRISI ===
+-- === PHASE 30: LEFSCHETZ PENCILS & NORMAL FUNCTION SINGULARITY ATTACK ===
 open HodgeConjecture.Research in
 #print axioms lefschetzPencil_phantom_pullback_injective
 open HodgeConjecture.Research in
@@ -1907,7 +1907,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms criticalResolution_detection_forces_nontrivial_defect
 
--- === FAZ 31: ÇARPIM KÖŞEGENİ & ÖZ-YÜKSELTME (α ⊠ α) SALDIRISI ===
+-- === PHASE 31: PRODUCT DIAGONAL & SELF-LIFTING (α ⊠ α) ATTACK ===
 open HodgeConjecture.Research in
 #print axioms prodSmoothOfEvenDim
 open HodgeConjecture.Research in
@@ -1937,7 +1937,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phantomProjector_eq_zero_of_productHodge_and_noExoticCorr
 
--- === FAZ 32: MONODROMİ TEMSİLİ & DEFORMASYON YAYILIM SALDIRISI ===
+-- === PHASE 32: MONODROMY REPRESENTATION & DEFORMATION SPREAD ATTACK ===
 open HodgeConjecture.Research in
 #print axioms exists_selfAdjointHodgeIdempotent_of_phantom
 open HodgeConjecture.Research in
@@ -1957,7 +1957,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phantom_spread_to_phantomFree_forces_obstructed_coniveauOne
 
--- === FAZ 33: KÖŞEGEN PATLATMASI, ARTIK BAĞLANTI & DEJENERASYON SALDIRISI ===
+-- === PHASE 33: DIAGONAL BLOW-UP, RESIDUAL CONNECTION & DEGENERATION ATTACK ===
 open HodgeConjecture.Research in
 #print axioms oddDim_primitiveHodge_lefschetzPairing_pos
 open HodgeConjecture.Research in
@@ -1983,7 +1983,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phantom_eq_zero_of_detecting_defect_in_lowGenus_or_nonDominant
 
--- === FAZ 34: ABELİAN ÇARPIM-DIŞI BÖLENLER & POLİNOM ENDOMORFİZMA YAZIŞMALARI ===
+-- === PHASE 34: ABELIAN NON-PRODUCT DIVISORS & POLYNOMIAL ENDOMORPHISM CORRESPONDENCES ===
 open HodgeConjecture.Research in
 #print axioms phantom_cup_gysinPushforward_eq_zero
 open HodgeConjecture.Research in
@@ -2015,7 +2015,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms subspace_le_smoothConiveauOne_iff_projector_in_rightCorr
 
--- === FAZ 35: BÜKÜLÜ ÖTELEME BÖLENLERİ & SAĞ-DESTEKLİ YAZIŞMA DUVARI ===
+-- === PHASE 35: TWISTED TRANSLATE DIVISORS & RIGHT-SUPPORTED CORRESPONDENCE WALL ===
 open HodgeConjecture.Research in
 #print axioms pullback_cupListTwo
 open HodgeConjecture.Research in
@@ -2041,7 +2041,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms twistedDivisor_detecting_component_cannot_factor_right
 
--- === FAZ 36: c₂ HİPERHOLOMORFİK DEMETLER & K3 İNİŞ NORM İKİLİĞİ ===
+-- === PHASE 36: c₂ HYPERHOLOMORPHIC BUNDLES & K3 DESCENT NORM DUALITY ===
 open HodgeConjecture.Research in
 #print axioms bogomolovDiscriminant_eq_c1sq_sub_two_rk_ch2
 open HodgeConjecture.Research in
@@ -2079,7 +2079,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms chernTwo_hyperholomorphic_dichotomy
 
--- === FAZ 37: BRAUER–AZUMAYA KUATERNİYON ENGELLERİ & BÜKÜM DEĞİŞMEZLİĞİ ===
+-- === PHASE 37: BRAUER–AZUMAYA QUATERNION OBSTRUCTIONS & TWIST INVARIANCE ===
 open HodgeConjecture.Research in
 #print axioms QuatAlg.mul_conj_self
 open HodgeConjecture.Research in
@@ -2143,7 +2143,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms brauerAzumaya_frontier
 
--- === FAZ 38: V₁₂ İNDİRGENEMEZLİĞİ (δ = 3) & 6-KATLI W₂₀⁺ CY3 KALDIRMASI ===
+-- === PHASE 38: IRREDUCIBILITY OF V₁₂ (δ = 3) & 6-FOLD W₂₀⁺ CY3 LIFT ===
 open HodgeConjecture.Research in
 #print axioms su_generators_skewHermitian
 open HodgeConjecture.Research in
@@ -2167,7 +2167,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weil_fourfold_vs_sixfold_concrete_dichotomy
 
--- === FAZ 39: 6-KATLI CASİMİR (3,3)-SINIFI Ω₂₀(δ) & SAF KÜNNETH GERİ KAZANIMI ===
+-- === PHASE 39: 6-FOLD CASIMIR (3,3)-CLASS Ω₂₀(δ) & PURE KÜNNETH RECOVERY ===
 open HodgeConjecture.Research in
 #print axioms sixfoldWedgeAmp_skew
 open HodgeConjecture.Research in
@@ -2207,7 +2207,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase39_sixfold_casimir_weil_recovery_synthesis
 
--- === FAZ 40A: Spin(6,6) KESEN SPİNÖRLER & SİMETRİK ORLOV–MUKAİ MOTORU ===
+-- === PHASE 40A: Spin(6,6) INTERSECTING SPINORS & SYMMETRIC ORLOV–MUKAI ENGINE ===
 open HodgeConjecture.Research in
 #print axioms cliffordAct66_sq
 open HodgeConjecture.Research in
@@ -2241,7 +2241,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase40A_spinSixSix_secant_orlov_synthesis
 
--- === FAZ 40B: LAGRANGE 4-KARE ÜNİTER TRANSFER & PHANTOM₄ KÖPRÜSÜ ===
+-- === PHASE 40B: LAGRANGE 4-SQUARE UNITARY TRANSFER & PHANTOM₄ BRIDGE ===
 open HodgeConjecture.Research in
 #print axioms lagrange2x2Matrix_hermitian_scale
 open HodgeConjecture.Research in
@@ -2279,7 +2279,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase40_markman_secant_orlov_weil_phantom_synthesis
 
--- === FAZ 41 (HAT B1): ÖZGÜN SOYUT KUSUR CEBİRİ (ConiveauStarAlgebra) ===
+-- === PHASE 41 (TRACK B1): INTRINSIC ABSTRACT DEFECT ALGEBRA (ConiveauStarAlgebra) ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms ConiveauStarAlgebra.starInner_pos_of_ne_zero
 open HodgeConjecture.DefectAlgebra in
@@ -2313,7 +2313,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms ConiveauStarAlgebra.matrixStabilization_phantom_iff
 
--- === FAZ 41 (HAT B2): GEOMETRİK YAZIŞMA GERÇEKLEMESİ & PFİSTER–HAMİLTON 4x4 ===
+-- === PHASE 41 (TRACK B2): GEOMETRIC CORRESPONDENCE REALIZATION & PFISTER–HAMILTON 4x4 ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms geometric_phantom_idempotent_eq_zero_iff
 open HodgeConjecture.DefectAlgebra in
@@ -2327,7 +2327,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms exists_hamilton4x4_unitary_lift_all_fields
 
--- === FAZ 41 (HAT A): ATİYAH–CHERN–WEİL & BUCHWEİTZ–FLENNER YARI-DÜZENLİLİK ===
+-- === PHASE 41 (TRACK A): ATIYAH–CHERN–WEIL & BUCHWEITZ–FLENNER SEMI-REGULARITY ===
 open HodgeConjecture.Research in
 #print axioms evenSubalgebra_central
 open HodgeConjecture.Research in
@@ -2369,7 +2369,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase41_dual_track_defectAlgebra_and_atiyah_synthesis
 
--- === FAZ 42A: HAYALET İLKELLİĞİ, POLARİZASYON-BAĞIMSIZLIK & KESEN RANK-6 SIKIŞMASI ===
+-- === PHASE 42A: PHANTOM PRIMITIVITY, POLARIZATION-INDEPENDENCE & INTERSECTING RANK-6 SQUEEZE ===
 open HodgeConjecture.Research in
 #print axioms coniveauOneOrtho_le_primitive
 open HodgeConjecture.Research in
@@ -2403,7 +2403,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms secant_rankSix_pigeonhole_pinch
 
--- === FAZ 42B: FERMAT HİPERYÜZEYLERİ SHİODA–AOKİ EGZOTİK SINIFLARI & STİCKELBERGER ===
+-- === PHASE 42B: FERMAT HYPERSURFACES SHIODA–AOKI EXOTIC CLASSES & STICKELBERGER ===
 open HodgeConjecture.Research in
 #print axioms isShiodaHodgeGeneral_two_iff
 open HodgeConjecture.Research in
@@ -2429,7 +2429,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_d30_first_zeroQuadric_exotic_witness
 
--- === FAZ 42C: WEİL 4-KATLILARINDA DOĞRUDAN TEKİL BÖLEN & 2-BURULMA DUVARI ===
+-- === PHASE 42C: DIRECT SINGULAR DIVISOR ON WEIL 4-FOLDS & 2-TORSION WALL ===
 open HodgeConjecture.Research in
 #print axioms abelianFourfold_divisor_hodge_identities
 open HodgeConjecture.Research in
@@ -2465,7 +2465,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fourfold_zeroDefect_divisor_blind_to_primitive_hodge
 
--- === FAZ 43B: LEFSCHETZ-B'SİZ GENEL KONİVEAU KAPATMASI & 5-KATLI KÖPRÜSÜ ===
+-- === PHASE 43B: GENERAL CONIVEAU CLOSURE WITHOUT LEFSCHETZ-B & 5-FOLD BRIDGE ===
 open HodgeConjecture.Research in
 #print axioms smoothConiveauSubspace_antitone
 open HodgeConjecture.Research in
@@ -2485,7 +2485,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms clayMillennium_iff_lowerHalf_coniveauOne_of_hironaka
 
--- === FAZ 43A: KOŞULSUZ LERAY–HIRSCH, TEK-YÖNLÜ 4-KATLI TAM CLAY HODGE & HAYALET YOKLUĞU ===
+-- === PHASE 43A: UNCONDITIONAL LERAY–HIRSCH, UNIDIRECTIONAL 4-FOLD FULL CLAY HODGE & PHANTOM VANISHING ===
 open HodgeConjecture.Research in
 #print axioms prod_projLine_lerayHirsch_equiv
 open HodgeConjecture.Research in
@@ -2507,7 +2507,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms prod_projLine_sixfold_hodge_equiv_fivefold
 
--- === FAZ 43C: FERMAT 4-KATLILARDA AOKİ–SHİODA KAPATMASI & SÜPER-SERT BOŞLUK SINIRI ===
+-- === PHASE 43C: AOKI–SHIODA CLOSURE ON FERMAT 4-FOLDS & SUPERSINGULAR GAP BOUND ===
 open HodgeConjecture.Research in
 #print axioms shiodaHodge_levelLift_descent_wellDefined
 open HodgeConjecture.Research in
@@ -2527,7 +2527,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_d42_second_superHard_with_halfJoin_witness
 
--- === FAZ 44A: FERMAT d ≤ 84 SÜPER-SERT BÖLÜM TARAMASI & H^{4,0} ÜST-FORM DUVARI ===
+-- === PHASE 44A: FERMAT d ≤ 84 SUPER-RIGID QUOTIENT SCAN & H^{4,0} TOP-FORM WALL ===
 open HodgeConjecture.Research in
 #print axioms cyclicQuotientWeightCount_symm
 open HodgeConjecture.Research in
@@ -2545,7 +2545,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fourfold_quotient_topForm_wall_vs_uniruled_clay
 
--- === FAZ 44B-1: TÜM BOYUTLU LERAY–HIRSCH & KOŞULSUZ B × ℙ^r TAM CLAY HODGE ===
+-- === PHASE 44B-1: ALL-DIMENSIONAL LERAY–HIRSCH & UNCONDITIONAL B × ℙ^r FULL CLAY HODGE ===
 open HodgeConjecture.Research in
 #print axioms prod_puncturedRn_finrank
 open HodgeConjecture.Research in
@@ -2569,7 +2569,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermatQuartic_prod_projFour_clayHodge
 
--- === FAZ 44B-2: BASKINLAMA İNİŞİ, MANIN PATLATMA DEĞİŞMEZLİĞİ & BİRASYONEL 4-KATLI ZİNCİRİ ===
+-- === PHASE 44B-2: DOMINANCE DESCENT, MANIN BLOW-UP INVARIANCE & BIRATIONAL 4-FOLD CHAIN ===
 open HodgeConjecture.Research in
 #print axioms gysinPushforward_pullback_eq_smul_of_dominant
 open HodgeConjecture.Research in
@@ -2593,7 +2593,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fourfold_clayHodge_of_birational_chain_to_uniruled
 
--- === FAZ 44C: WEIL EĞRİ KUSURU, PRYM DEMETİ & 5-KATLI CALABI–YAU / ABELIAN BARİYERİ ===
+-- === PHASE 44C: WEIL CURVE DEFECT, PRYM BUNDLE & 5-FOLD CALABI–YAU / ABELIAN BARRIER ===
 open HodgeConjecture.Research in
 #print axioms abelianFourfold_ciCurve_degree_and_genus
 open HodgeConjecture.Research in
@@ -2609,7 +2609,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms abelianFivefold_hodge_diamond_and_core_barrier
 
--- === FAZ 44D-1: CONIVEAU-YILDIZ CEBİRİ TAM YAPI TEORİSİ (PEİRCE, MERKEZÎ/KÖPRÜ, KÜNNETH) ===
+-- === PHASE 44D-1: CONIVEAU-STAR ALGEBRA FULL STRUCTURE THEORY (PEIRCE, CENTRAL/BRIDGE, KÜNNETH) ===
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
 #print axioms rightIdealProj_spec
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
@@ -2649,7 +2649,7 @@ open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
 #print axioms phantom_descent_of_reflecting_coniveauStarHom
 
--- === FAZ 44D-2: GEOMETRİK KUSUR CEBİRİ KÖPRÜSÜ, KOŞULSUZ e_Ph = 0 & M_2(ℚ) KIYAS MODELLERİ ===
+-- === PHASE 44D-2: GEOMETRIC DEFECT ALGEBRA BRIDGE, UNCONDITIONAL e_Ph = 0 & M_2(ℚ) BENCHMARK MODELS ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms geometric_peirce_fourBlock_and_central_split
 open HodgeConjecture.DefectAlgebra in
@@ -2679,7 +2679,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms tensorKillConcreteWitness
 
--- === FAZ 45A-1: WEDDERBURN ÇARPANLAMA, KÖPRÜ KRİTERİ & ÇOK-KATMANLI CONIVEAU KULESİ ===
+-- === PHASE 45A-1: WEDDERBURN FACTORIZATION, BRIDGE CRITERION & MULTI-LAYER CONIVEAU TOWER ===
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
 #print axioms starOrtho_rightIdeal_isRightIdeal
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
@@ -2709,7 +2709,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms geometric_twoLayer_sixfold_prod_projLine_ind_zero
 
--- === FAZ 45A-2: SİMETRİ KOMÜTANTI, ÇOKLULUK-SERBEST MERKEZİLİK & M_4(ℚ) TANIĞI ===
+-- === PHASE 45A-2: SYMMETRY COMMUTANT, MULTIPLICITY-FREE CENTRALITY & M_4(ℚ) WITNESS ===
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
 #print axioms orthogonalProj_mem_commutant_iff_invariant
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
@@ -2725,7 +2725,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms matrix4SymmetryRefinementWitness
 
--- === FAZ 45B: GENEL RASYONEL KÜNNETH İZOMORFİZMASI, HODGE UYUMU & DIŞ DÖNGÜ ÇARPIMI ===
+-- === PHASE 45B: GENERAL RATIONAL KÜNNETH ISOMORPHISM, HODGE COMPATIBILITY & EXTERIOR CYCLE PRODUCT ===
 open HodgeConjecture.Research in
 #print axioms smoothProjective_prod_finrank_eq
 open HodgeConjecture.Research in
@@ -2751,7 +2751,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms prodSnd_pullback_mem_canonicalAlgebraicClasses
 
--- === FAZ 45C-1: TÜM BOYUTLU B×ℙ^r ↔ B, TEK-YÖNLÜ-OLMAYAN 4-KATLILAR & DEFECTALGEBRA = 0 ===
+-- === PHASE 45C-1: ALL-DIMENSIONAL B×ℙ^r ↔ B, NON-UNIDIRECTIONAL 4-FOLDS & DEFECTALGEBRA = 0 ===
 open HodgeConjecture.Research in
 #print axioms hodgeTate_prod_clayHodge_of_base
 open HodgeConjecture.Research in
@@ -2797,7 +2797,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms nonUniruled_surface_prod_geometric_defectAlgebra_zero
 
--- === FAZ 45C-2: 5- ve 6-KATLI MERKEZ-PATLATMA DEĞİŞMEZLİĞİ & 2-KATMANLI DEFECT KÖPRÜSÜ ===
+-- === PHASE 45C-2: 5- AND 6-FOLD CENTER-BLOW-UP INVARIANCE & 2-LAYER DEFECT BRIDGE ===
 open HodgeConjecture.Research in
 #print axioms codimTwo_clayHodge_blowup_forward
 open HodgeConjecture.Research in
@@ -2827,7 +2827,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms sixfold_prod_projLine_twoLayer_defect_zero_of_birational_fivefold
 
--- === FAZ 46A: ÇİFT KOMÜTANT, MORITA KÖŞESİ & REYNOLDS ORTALAMASI (DEFECT ALGEBRA) ===
+-- === PHASE 46A: DOUBLE COMMUTANT, MORITA CORNER & REYNOLDS AVERAGING (DEFECT ALGEBRA) ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms end_doubleCommutant_eq_self
 open HodgeConjecture.DefectAlgebra in
@@ -2861,7 +2861,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms geometric_finiteGroup_reynolds_fixes_phantom
 
--- === FAZ 46B: AŞKIN YÜZEY ÇARPIMI S₁×S₂, JENERİK/CM K3×K3 & FERMAT KUARTİK TANIĞI ===
+-- === PHASE 46B: TRANSCENDENTAL SURFACE PRODUCT S₁×S₂, GENERIC/CM K3×K3 & FERMAT QUARTIC WITNESS ===
 open HodgeConjecture.Research in
 #print axioms surface_H2_isCompl_ns_transcendental
 open HodgeConjecture.Research in
@@ -2925,7 +2925,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermatQuartic_selfProd_transcendental_diagonal_algebraic_ne_zero
 
--- === FAZ 46C: KOŞULSUZ ELİPTİK 4. KUVVET E⁴ CLAY HODGE & GEOMETRİK DEFECT = 0 ===
+-- === PHASE 46C: UNCONDITIONAL ELLIPTIC 4TH POWER E⁴ CLAY HODGE & GEOMETRIC DEFECT = 0 ===
 open HodgeConjecture.Research in
 #print axioms e4ExtTensor_tmul
 open HodgeConjecture.Research in
@@ -2951,7 +2951,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms ellipticCurve_fourthPower_birational_and_sixfold_blowup
 
--- === FAZ 46D: HODGE–TATE MONOİDİ, 5-/6-KATLI AİLELER & GENEL PATLATMA ZİNCİRİ ===
+-- === PHASE 46D: HODGE–TATE MONOID, 5-/6-FOLD FAMILIES & GENERAL BLOW-UP CHAIN ===
 open HodgeConjecture.Research in
 #print axioms isHodgeTateVariety_projSpace
 open HodgeConjecture.Research in
@@ -2987,7 +2987,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermatQuartic_prod_projLineCubed_clayHodge
 
--- === FAZ 47A: TAM KÖŞE MORİTA EŞDEĞERLİĞİ, TENSÖR KÖPRÜLENMESİ & ÇOK-KATMANLI SPEKTRAL KUSUR ===
+-- === PHASE 47A: FULL CORNER MORITA EQUIVALENCE, TENSOR BRIDGING & MULTI-LAYER SPECTRAL DEFECT ===
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
 #print axioms liftCornerTwoSidedIdeal_mul_right
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
@@ -3029,7 +3029,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms geometric_starPositive_phantom_trace_bound
 
--- === FAZ 47B: TÜM BOYUTLARDA KOŞULSUZ E^n CLAY HODGE, İZOGEN A^n & DEFECT = 0 ===
+-- === PHASE 47B: UNCONDITIONAL E^n CLAY HODGE IN ALL DIMENSIONS, ISOGENOUS A^n & DEFECT = 0 ===
 open HodgeConjecture.Research in
 #print axioms coordPermAct_apply
 open HodgeConjecture.Research in
@@ -3095,7 +3095,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms ellipticCurve_pow_smoothBlowupChain_clayHodge
 
--- === FAZ 47C: TAM TATE–IMAI–MURASAKİ — KEYFÎ 4 ELİPTİK EĞRİ E₀×E₁×E₂×E₃ CLAY HODGE ===
+-- === PHASE 47C: FULL TATE–IMAI–MURASAKI — ARBITRARY 4 ELLIPTIC CURVES E₀×E₁×E₂×E₃ CLAY HODGE ===
 open HodgeConjecture.Research in
 #print axioms isIsogenous_refl
 open HodgeConjecture.Research in
@@ -3123,7 +3123,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms mixedEllipticFourfold_prod_hodgeTate_and_blowup_clayHodge
 
--- === FAZ 47D: AŞKIN BASİTLİK (h^{2,0} = 1) & FARKLI PİCARD-SAYILI K3 × S CLAY HODGE ===
+-- === PHASE 47D: TRANSCENDENTAL SIMPLICITY (h^{2,0} = 1) & DISTINCT-PICARD-NUMBER K3 × S CLAY HODGE ===
 open HodgeConjecture.Research in
 #print axioms surface_transcendental_simple_of_h20_eq_one
 open HodgeConjecture.Research in
@@ -3147,7 +3147,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermatQuartic_prod_surface_clayHodge_of_larger_simple_transcendental
 
--- === FAZ 48A: DEFORMASYON KUSUR CEBİRİ (DeformationDefectAlgebra) & DOĞUM TEORİSİ ===
+-- === PHASE 48A: DEFORMATION DEFECT ALGEBRA (DeformationDefectAlgebra) & BIRTH THEORY ===
 open HodgeConjecture.DefectAlgebra.DeformationDefectAlgebra in
 #print axioms horizontal_phantom_eq_zero_of_base_zero
 open HodgeConjecture.DefectAlgebra.DeformationDefectAlgebra in
@@ -3173,7 +3173,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms ellipticFourthPower_specialFiber_deformation_bridge
 
--- === FAZ 48B: MUKAİ–CHERN KUSUR CEBİRİ (MukaiChernDefectAlgebra) & ADAMS ÇIKARIMI ===
+-- === PHASE 48B: MUKAI–CHERN DEFECT ALGEBRA (MukaiChernDefectAlgebra) & ADAMS EXTRACTION ===
 open HodgeConjecture.DefectAlgebra.MukaiChernDefectAlgebra in
 #print axioms adamsEigenvalueProjector_eq_gradeProj
 open HodgeConjecture.DefectAlgebra.MukaiChernDefectAlgebra in
@@ -3195,7 +3195,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms geometricMukai_defect_zero_iff_clayHodge
 
--- === FAZ 48C: ÇAPRAZ-SEKTÖR KARIŞTIRICI & GEOMETRİK KÜNNETH KÖPRÜLEMESİ (z_Ph → e_br) ===
+-- === PHASE 48C: CROSS-SECTOR MIXER & GEOMETRIC KÜNNETH BRIDGING (z_Ph → e_br) ===
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
 #print axioms centralPhantom_fixes_iff_no_cross_sector_mixer
 open HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra in
@@ -3217,7 +3217,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms pure_slice_pushforward_mem_coniveauOne
 
--- === FAZ 48D: FERMAT d = 30 AOKİ DERECE-2 UNİRASYONEL KAÇIŞI & d = 42, 60, 78 DUVARI ===
+-- === PHASE 48D: FERMAT d = 30 AOKI DEGREE-2 UNIRATIONAL ESCAPE & d = 42, 60, 78 WALL ===
 open HodgeConjecture.Research in
 #print axioms aokiWeightedFano_param_vanishes
 open HodgeConjecture.Research in
@@ -3237,7 +3237,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_d42_d60_d78_conic_fano_wall
 
--- === FAZ 49A: ABELYEN 4-KATLI TÜM-RANK DUVARI, SU(2,2)-YATAY KÖRLÜK & r ∈ {3,4,5} PENCERESİ ===
+-- === PHASE 49A: ABELIAN 4-FOLD ALL-RANK WALL, SU(2,2)-HORIZONTAL BLINDNESS & r ∈ {3,4,5} WINDOW ===
 open HodgeConjecture.Research in
 #print axioms sl2_sq_eq_half_trace_smul_one
 open HodgeConjecture.Research in
@@ -3265,7 +3265,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms su22_horizontal_weil_class_recovers_full_weilSpace
 
--- === FAZ 49B: RESMİ CLAY ZARHİN CİSMİ, ASAL-DERECE S×S & RM K3 DEĞİŞMELİ-OLMAYAN ORTAM DUVARI ===
+-- === PHASE 49B: OFFICIAL CLAY ZARHIN FIELD, PRIME-DEGREE S×S & RM K3 NON-COMMUTATIVE AMBIENT WALL ===
 open HodgeConjecture.Research in
 #print axioms surface_endT_eigenvalueHom_injective
 open HodgeConjecture.Research in
@@ -3289,7 +3289,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms zarhin_field_and_rm_k3_defect_master_synthesis
 
--- === FAZ 49C: DEFORMASYON × MUKAİ–CHERN × ÇAPRAZ-SEKTÖR BİRLEŞİK KUSUR CEBİRİ ===
+-- === PHASE 49C: DEFORMATION × MUKAI–CHERN × CROSS-SECTOR UNIFIED DEFECT ALGEBRA ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms mukai_phantom_slice_obstructs_all_multidegree_lifts
 open HodgeConjecture.DefectAlgebra in
@@ -3309,7 +3309,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms ellipticSixfold_specialFiber_deformation_mukai_bridge
 
--- === FAZ 49D: FERMAT SÜPER-SERT ABELYEN BÖLÜM H^{4,0} DUVARI (d=60) & d=42 MONOM/KÜBİK-KONİ ===
+-- === PHASE 49D: FERMAT SUPER-RIGID ABELIAN QUOTIENT H^{4,0} WALL (d=60) & d=42 MONOMIAL/CUBIC-CONE ===
 open HodgeConjecture.Research in
 #print axioms abelianQuotient_topForm_shift_invariant
 open HodgeConjecture.Research in
@@ -3329,7 +3329,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_d42_d60_d78_superHard_abelianQuotient_synthesis
 
--- === FAZ 50A: 12D K-YÜK-0 DUVARI, ABELYEN 4-KATLI χ>0, KUATERNİYONİK WEİL & 6-KATLI LORENTZ Ω₃ ===
+-- === PHASE 50A: 12D K-CHARGE-0 WALL, ABELIAN 4-FOLD χ>0, QUATERNIONIC WEIL & 6-FOLD LORENTZ Ω₃ ===
 open HodgeConjecture.Research in
 #print axioms kChargeZero_h11_strictly_larger_than_su22Hor
 open HodgeConjecture.Research in
@@ -3357,7 +3357,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms abelianSixfold_hyperholomorphic_master_synthesis
 
--- === FAZ 50B: FOURİER–MUKAİ DERECE-KARIŞTIRICI SINIR KAÇIŞI & YANSIMA ÖNEMSİZLİĞİ ===
+-- === PHASE 50B: FOURIER–MUKAI DEGREE-MIXING BOUNDARY ESCAPE & REFLECTION TRIVIALITY ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms mukaiPairing_symm_parity
 open HodgeConjecture.DefectAlgebra in
@@ -3379,7 +3379,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms fourierMukai_degreeMixing_and_star_mixer_synthesis
 
--- === FAZ 50C: BİLEŞİK-DERECE S×S, CAYLEY İKİLEME ÇAPRAZ-SEKTÖR KARIŞTIRICISI & M₂(A) KAÇIŞI ===
+-- === PHASE 50C: COMPOSITE-DEGREE S×S, CAYLEY DOUBLING CROSS-SECTOR MIXER & M₂(A) ESCAPE ===
 open HodgeConjecture.Research in
 #print axioms surface_selfProd_clayHodge_of_alg_subalgebra_eq_top
 open HodgeConjecture.Research in
@@ -3401,7 +3401,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms rm_k3_doubled_kugaSatake_mixer_master_synthesis
 
--- === FAZ 50D: FERMAT DEĞİŞMELİ-OLMAYAN H^{4,0} DUVARI (d=60,78) & d=42 ELİPTİK LİFLEME ===
+-- === PHASE 50D: FERMAT NON-COMMUTATIVE H^{4,0} WALL (d=60,78) & d=42 ELLIPTIC FIBRATION ===
 open HodgeConjecture.Research in
 #print axioms monomialAut_eigenvalue_on_multiple
 open HodgeConjecture.Research in
@@ -3425,7 +3425,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_phase50_nonAbelian_and_d42_master_synthesis
 
--- === FAZ 51A: 6B ABELİAN DİRAC/CL(5) KIRILIMI, SPİN-1 DUVARI & RANK-4/5 SU(2,2) ===
+-- === PHASE 51A: 6B ABELIAN DIRAC/CL(5) BREAKING, SPIN-1 WALL & RANK-4/5 SU(2,2) ===
 open HodgeConjecture.Research in
 #print axioms clifford_even_odd_powers_collapse
 open HodgeConjecture.Research in
@@ -3449,7 +3449,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms abelianSixfold_diracClifford_master_synthesis
 
--- === FAZ 51B: SYLVESTER–MUKAİ İŞARET DARBOĞAZI & GEOMETRİK SINIR KAÇIŞ ÜST SINIRI ===
+-- === PHASE 51B: SYLVESTER–MUKAI SIGN BOTTLENECK & GEOMETRIC BOUNDARY ESCAPE UPPER BOUND ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms mukaiPairing_pure_grade_eq
 open HodgeConjecture.DefectAlgebra in
@@ -3473,7 +3473,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms geometric_sylvester_mukai_bottleneck_synthesis
 
--- === FAZ 51C: RESMİ CLAY ZARHİN–ROSATİ İKİLİĞİ, RM EŞİĞİ & 7 K3 PİCARD RANKI ===
+-- === PHASE 51C: OFFICIAL CLAY ZARHIN–ROSATI DUALITY, RM THRESHOLD & 7 K3 PICARD RANKS ===
 open HodgeConjecture.Research in
 #print axioms surface_poincare_nondegenerate_on_transcendental
 open HodgeConjecture.Research in
@@ -3499,7 +3499,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms zarhin_rosati_dichotomy_and_oddPrime_k3_master_synthesis
 
--- === FAZ 51D: FERMAT MOD-3 İNVOLÜSYON P⁴ RASYONELLİK KIRILIMI (d=42, 60, 78) ===
+-- === PHASE 51D: FERMAT MOD-3 INVOLUTION P⁴ RATIONALITY BREAKING (d=42, 60, 78) ===
 open HodgeConjecture.Research in
 #print axioms mod3Involution_cubic_identity_and_quadratic_fiber
 open HodgeConjecture.Research in
@@ -3519,7 +3519,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_phase51_mod3_rationality_master_synthesis
 
--- === FAZ 52A: 6D ÇİFT-KUATERNİYONİK RANK-4 KALDIRMA & KUATERNİYONİK H^{0,2} SİZİJİ DUVARI ===
+-- === PHASE 52A: 6D BI-QUATERNIONIC RANK-4 LIFTING & QUATERNIONIC H^{0,2} SYZYGY WALL ===
 open HodgeConjecture.Research in
 #print axioms dualQuat2_even_mem_A
 open HodgeConjecture.Research in
@@ -3549,7 +3549,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms abelianSixfold_fullSemireg_master_synthesis
 
--- === FAZ 52B: GENİŞLETİLMİŞ SYLVESTER–MUKAİ KAPASİTE, KARŞILIKLI DUVAR & 6D İKİ-KATMAN KAÇIŞ ===
+-- === PHASE 52B: EXTENDED SYLVESTER–MUKAI CAPACITY, RECIPROCAL WALL & 6D TWO-LAYER ESCAPE ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms sylvester_mukai_extended_capacity_bound
 open HodgeConjecture.DefectAlgebra in
@@ -3571,7 +3571,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms geometric_sylvesterMukai_capacity_master_synthesis
 
--- === FAZ 52C: TAM 20-PİCARD K3 SINIFLANDIRMASI & CM CAYLEY İZOMETRİ CLAY HODGE ===
+-- === PHASE 52C: FULL 20-PICARD K3 CLASSIFICATION & CM CAYLEY ISOMETRY CLAY HODGE ===
 open HodgeConjecture.Research in
 #print axioms mem_surfaceTranscendentalHodgeIsometrySet_iff_preserves_pairing
 open HodgeConjecture.Research in
@@ -3593,7 +3593,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms k3_equalPicard_pair_complete_classification_synthesis
 
--- === FAZ 52D: EVRENSEL MOD-3 V-AYRIŞMA, 4 SONSUZ ℙ⁴ FERMAT AİLESİ & 14/16 SAYIM ===
+-- === PHASE 52D: UNIVERSAL MOD-3 V-DECOMPOSITION, 4 INFINITE ℙ⁴ FERMAT FAMILIES & 14/16 COUNT ===
 open HodgeConjecture.Research in
 #print axioms universal_mod3_crt_linear_V_hyperplane
 open HodgeConjecture.Research in
@@ -3613,7 +3613,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_phase52_universal_mod3_master_synthesis
 
--- === FAZ 53A: 6D ÇİFT-KİRAL WEİL DOYUMU (215), 14. NO-GO DUVARI & TAM 225/225 (ker = ⊥) ===
+-- === PHASE 53A: 6D BI-CHIRAL WEIL SATURATION (215), 14TH NO-GO WALL & FULL 225/225 (ker = ⊥) ===
 open HodgeConjecture.Research in
 #print axioms biChiral_even_mem_A
 open HodgeConjecture.Research in
@@ -3649,7 +3649,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weilSixfold_phase53_bichiral_and_225_master_synthesis
 
--- === FAZ 53B: KUZNETSOV–K3 YARI-DİK EMİLİM, 20D DUVAR & MUKAİ DOĞRU-DEMET BÜKÜMÜ ===
+-- === PHASE 53B: KUZNETSOV–K3 SEMI-ORTHOGONAL ABSORPTION, 20D WALL & MUKAI LINE-BUNDLE TWIST ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms mukai_algebraic_target_absorption_kills_defect
 open HodgeConjecture.DefectAlgebra in
@@ -3681,7 +3681,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms kuznetsov_k3_capacity_and_twist_master_synthesis
 
--- === FAZ 53C: K3 BİLEŞİK-RM DERECE 4/6 İKİ-ADIM KULESİ & İZOMORF-OLMAYAN S₁ × S₂ ===
+-- === PHASE 53C: K3 COMPOSITE-RM DEGREE 4/6 TWO-STEP TOWER & NON-ISOMORPHIC S₁ × S₂ ===
 open HodgeConjecture.Research in
 #print axioms surface_transcendental_hodgeHom_bijective_of_nonzero
 open HodgeConjecture.Research in
@@ -3701,7 +3701,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms k3_all_twenty_ranks_unified_closure_synthesis
 
--- === FAZ 53D: FERMAT SHİODA 3+3 YÜZEY BİRLEŞİMİ & GERÇEK İNDÜKTİF-DIŞI SINIR ===
+-- === PHASE 53D: FERMAT SHIODA 3+3 SURFACE JOIN & TRUE NON-INDUCTIVE BOUND ===
 open HodgeConjecture.Research in
 #print axioms shioda_33_surface_join_implies_hodge_fourfold
 open HodgeConjecture.Research in
@@ -3721,7 +3721,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_phase53_surface_join_and_frontier_master_synthesis
 
--- === FAZ 54A: 6D WEİL İZOTROPİK J₃ 221/225 KIRILIMI, ÖLÇEK-1 ℤ-CHERN & 15. r ≥ 6 DUVARI ===
+-- === PHASE 54A: 6D WEIL ISOTROPIC J₃ 221/225 BREAKING, SCALE-1 ℤ-CHERN & 15TH r ≥ 6 WALL ===
 open HodgeConjecture.Research in
 #print axioms isoJ3_even_mem_A
 open HodgeConjecture.Research in
@@ -3745,7 +3745,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weilSixfold_phase54_isotropic_null_triple_master_synthesis
 
--- === FAZ 54B: MUKAİ–HRR PARİTE, B-ALANI GRUP EYLEMİ & ÇOKLU-K3 SOD ALT SINIRI ===
+-- === PHASE 54B: MUKAI–HRR PARITY, B-FIELD GROUP ACTION & MULTI-K3 SOD LOWER BOUND ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms mukaiDual_gradeProj
 open HodgeConjecture.DefectAlgebra in
@@ -3763,7 +3763,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms geometricMukai_bfield_twist_and_multiK3_master_synthesis
 
--- === FAZ 54C: VAN GEEMEN–SCHLİCKEWEİ dim_E T = 3 KUATERNİYONİK KUGA–SATAKE & K3 RM ===
+-- === PHASE 54C: VAN GEEMEN–SCHLICKEWEI dim_E T = 3 QUATERNIONIC KUGA–SATAKE & K3 RM ===
 open HodgeConjecture.Research in
 #print axioms diagQuadForm3_apply
 open HodgeConjecture.Research in
@@ -3781,7 +3781,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms k3_quaternionic_kugaSatake_phase54_master_synthesis
 
--- === FAZ 54D: FERMAT İKİ-ÇİFTLİ KONİ-BİRLEŞİMİ, X₁₀₂–X₁₁₂, d=70 #3* & MOD-5 ξ_{5k} ===
+-- === PHASE 54D: FERMAT TWO-PAIR CONE-JOIN, X₁₀₂–X₁₁₂, d=70 #3* & MOD-5 ξ_{5k} ===
 open HodgeConjecture.Research in
 #print axioms shioda_two_pair_step_preserves_hodge_fourfold
 open HodgeConjecture.Research in
@@ -3813,7 +3813,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_phase54_two_pair_closure_and_frontier_master_synthesis
 
--- === FAZ 54D-TAMAMLAMA: FERMAT 4-KATLI EVRENSEL EKSIKSİZLİK (∀ α, d=60/104/112/102) ===
+-- === PHASE 54D-COMPLETION: FERMAT 4-FOLD UNIVERSAL COMPLETENESS (∀ α, d=60/104/112/102) ===
 open HodgeConjecture.Research in
 #print axioms isShiodaHodgeGeneral_sum_eq
 open HodgeConjecture.Research in
@@ -3865,7 +3865,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_exhaustive_universal_completeness_master_synthesis
 
--- === Faz 55B: Bükümlü Ext²₀ Enjektifliği & 3-Katlı × Eğri Coniveau-1 Gysin Köprüsü (9) ===
+-- === Phase 55B: Twisted Ext²₀ Injectivity & 3-Fold × Curve Coniveau-1 Gysin Bridge (9) ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms twisted_ext2_peirce_finrank_le_restricted_ker
 open HodgeConjecture.DefectAlgebra in
@@ -3885,7 +3885,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms phase55B_twisted_ext2_and_threefold_coniveau_master_synthesis
 
--- === Faz 55C: K3 Van Geemen KS İnişi & dim_E T = 4 Yarı-Spin 3+1 Daralması (9) ===
+-- === Phase 55C: K3 Van Geemen KS Descent & dim_E T = 4 Half-Spin 3+1 Contraction (9) ===
 open HodgeConjecture.Research in
 #print axioms dimThree_quaternion_reducedTrace_nondegenerate_and_posDef_at_03
 open HodgeConjecture.Research in
@@ -3905,7 +3905,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms k3_phase55_quaternionic_and_halfSpin_master_synthesis
 
--- === Faz 55D: Fermat d=70 #3* 3-Katlı Kaçış & 6 Yeni m>100 Evrensel ∀α Kapanış (13) ===
+-- === Phase 55D: Fermat d=70 #3* 3-Fold Escape & 6 New m>100 Universal ∀α Closures (13) ===
 open HodgeConjecture.Research in
 #print axioms fermat_d70_all_surface11_even_mod14_count
 open HodgeConjecture.Research in
@@ -3933,7 +3933,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_phase55_d70_threefold_and_six_highDegree_master_synthesis
 
--- === Faz 55A: Weil 6-Katlı 16./17. NO-GO, Eğri ker([Δ,-]) & Mukai WIT-3 (11) ===
+-- === Phase 55A: Weil 6-Fold 16th/17th NO-GO, Curve ker([Δ,-]) & Mukai WIT-3 (11) ===
 open HodgeConjecture.Research in
 #print axioms su22FullHorizontalAlgebra_annihilated_by_su22
 open HodgeConjecture.Research in
@@ -3957,7 +3957,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weilSixfold_phase55_curved_ext2_paradigm_master_synthesis
 
--- === Faz 56C: K3 dim_E T = 5 Bikuaterniyon (ρ = 2) & Tüm 20/20 K3 Picard Rankı (8) ===
+-- === Phase 56C: K3 dim_E T = 5 Biquaternion (ρ = 2) & All 20/20 K3 Picard Ranks (8) ===
 open HodgeConjecture.Research in
 #print axioms diagQuadForm5_polar_single_ne
 open HodgeConjecture.Research in
@@ -3975,7 +3975,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms k3_all_twenty_picard_ranks_complete_clifford_master_synthesis
 
--- === Faz 56B: Ayrık-Toplam Engel Duvarı, Spin(2,4) KS & Shioda Koni-Birleşimi Defekt (11) ===
+-- === Phase 56B: Disjoint-Sum Obstruction Wall, Spin(2,4) KS & Shioda Cone-Join Defect (11) ===
 open HodgeConjecture.DefectAlgebra in
 #print axioms split_directSum_horizontal_obstruction_mem_ker_sigma
 open HodgeConjecture.DefectAlgebra in
@@ -3999,7 +3999,7 @@ open HodgeConjecture.DefectAlgebra in
 open HodgeConjecture.DefectAlgebra in
 #print axioms phase56B_split_obstruction_and_shioda_defect_master_synthesis
 
--- === Faz 56A: Weil 6-Katlı 18. Evrensel NO-GO & Spin(2,4) ≅ SU(2,2) Clifford Köprüsü (12) ===
+-- === Phase 56A: Weil 6-Fold 18th Universal NO-GO & Spin(2,4) ≅ SU(2,2) Clifford Bridge (12) ===
 open HodgeConjecture.Research in
 #print axioms realH11Form12_even
 open HodgeConjecture.Research in
@@ -4025,7 +4025,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weilSixfold_phase56_eighteenth_nogo_and_spin24_master_synthesis
 
--- === Faz 56D: Genel Fermat Şeması, d=70 m=1..6 Duvarı, d=33→X₁₃₂ & 8 Yeni m>100 ∀α (21) ===
+-- === Phase 56D: General Fermat Scheme, d=70 m=1..6 Wall, d=33→X₁₃₂ & 8 New m>100 ∀α (21) ===
 open HodgeConjecture.Research in
 #print axioms fermatHomPoly_mem_grading
 open HodgeConjecture.Research in
@@ -4069,7 +4069,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_phase56_general_scheme_d70_wall_and_eight_highDegree_master_synthesis
 
--- === Faz 58: Evrensel (n+1)-Homojen BDPP: X₇₀⁴, Aoki ξ₃₅, X₄₄⁶ & m∈{110,114,168} (13) ===
+-- === Phase 58: Universal (n+1)-Homogeneous BDPP: X₇₀⁴, Aoki ξ₃₅, X₄₄⁶ & m∈{110,114,168} (13) ===
 open HodgeConjecture.Research in
 #print axioms rayPullbackExp_injOn_degree
 open HodgeConjecture.Research in
@@ -4097,7 +4097,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_phase58_homogeneous_bdpp_master_synthesis
 
--- === Faz 63: K = ℚ(i) Tüm Diskriminantlı Weil 6-Katlıları (W(E₈)·μ₄, Rank 15, Brauer-44) (15) ===
+-- === Phase 63: K = ℚ(i) All-Discriminant Weil 6-Folds (W(E₈)·μ₄, Rank 15, Brauer-44) (15) ===
 open HodgeConjecture.Research in
 #print axioms hurwitzE8Roots_eq_table
 open HodgeConjecture.Research in
@@ -4129,7 +4129,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weilSixfold_phase63_all_discriminants_QI_master_synthesis
 
--- === Faz 64: Dört Evrensel Cisim (ℚ(√(-3)), ℚ(√(-2)), ℚ(√(-7)) + ℚ(i)) & Clay 4-Katlı (17) ===
+-- === Phase 64: Four Universal Fields (ℚ(√(-3)), ℚ(√(-2)), ℚ(√(-7)) + ℚ(i)) & Clay 4-Fold (17) ===
 open HodgeConjecture.Research in
 #print axioms hermitian_posDef_of_ldlt
 open HodgeConjecture.Research in
@@ -4165,7 +4165,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weilFourAndSixfold_phase64_universal_fields_master_synthesis
 
--- === Faz 65–66: Pozitif Kapanışlar — ℚ(√(-11)) PSL₂(11) Açık 4/4 & ℚ(√(-6)) Saf ℙ²→A₄ (8) ===
+-- === Phase 65–66: Positive Closures — ℚ(√(-11)) PSL₂(11) Explicit 4/4 & ℚ(√(-6)) Pure ℙ²→A₄ (8) ===
 open HodgeConjecture.Research in
 #print axioms finrank_range_eq_of_mul_left_inv
 open HodgeConjecture.Research in
@@ -4183,7 +4183,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weilFourfold_phase65_d11_and_d6_positive_master_synthesis
 
--- === Faz 67-A: K = ℚ(√(-5)) Bükümlü Skaler Kısıtlama Pozitif Kapanışı (7) ===
+-- === Phase 67-A: K = ℚ(√(-5)) Twisted Scalar Restriction Positive Closure (7) ===
 open HodgeConjecture.Research in
 #print axioms wh4_twisted_scalar_restriction_unitary_and_split_parabolicH
 open HodgeConjecture.Research in
@@ -4199,7 +4199,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weilFourfold_phase67_d5_twisted_scalar_restriction_master_synthesis
 
--- === Faz 69-A: K = ℚ(√(-15)) Açık 4/4 & İki Bölünmemiş Yüzey (G_{720}, G_{96}) (12) ===
+-- === Phase 69-A: K = ℚ(√(-15)) Explicit 4/4 & Two Unsplit Surfaces (G_{720}, G_{96}) (12) ===
 open HodgeConjecture.Research in
 #print axioms not_isQuadNorm_of_mod3
 open HodgeConjecture.Research in
@@ -4225,7 +4225,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weilFourfold_phase69_d15_open_and_nonsplit_d15_d6_master_synthesis
 
--- === Faz 70-A: Tüm 7/7 Düzgün CICY4 Tipleri — F¹-Doygunluk, 16 K3, O(7) & Cayley–Koszul (11) ===
+-- === Phase 70-A: All 7/7 Smooth CICY4 Types — F¹-Saturation, 16 K3, O(7) & Cayley–Koszul (11) ===
 open HodgeConjecture.Research in
 #print axioms polarizedWeight4_F1_saturation_subHodge_eq_bot
 open HodgeConjecture.Research in
@@ -4249,7 +4249,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms cicy4_phase70_all_seven_types_positive_master_synthesis
 
--- === Faz 69-B: Shimada (2004) Ötesi (n = 21, 22) Tüm 9/9 Yeni GHC Kapanışı (8) ===
+-- === Phase 69-B: Beyond Shimada (2004) (n = 21, 22) All 9/9 New GHC Closures (8) ===
 open HodgeConjecture.Research in
 #print axioms beyondShimada_all_nine_invariants_nonELV_and_zero_pointed_planes
 open HodgeConjecture.Research in
@@ -4267,7 +4267,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms beyondShimada_phase69B_master_synthesis
 
--- === Faz 71-A & 71-C: 4 Bölünmemiş Weil 6-Katlısı & Siklotomik Galois CY4 Kapanışı (10) ===
+-- === Phase 71-A & 71-C: 4 Unsplit Weil 6-Folds & Cyclotomic Galois CY4 Closure (10) ===
 open HodgeConjecture.Research in
 #print axioms nonsplit_weil_sixfold_four_fields_not_quadNorm
 open HodgeConjecture.Research in
@@ -4289,7 +4289,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase71_nonsplit_weil_sixfolds_and_cyclotomic_cy4_master_synthesis
 
--- === Faz 73-C (Rapor 14): Bükümlü 5+5 BDPP, ∀ d ≤ 64 Tüm Boyutlar & 13 Bileşik Derece (10) ===
+-- === Phase 73-C (Report 14): Twisted 5+5 BDPP, ∀ d ≤ 64 All Dimensions & 13 Composite Degrees (10) ===
 open HodgeConjecture.Research in
 #print axioms sixfold_clay_algebraicity_of_twisted55_double_uniruled_gysin
 open HodgeConjecture.Research in
@@ -4311,7 +4311,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms fermat_phase73C_twisted55_allDims_master_synthesis
 
--- === Faz 73-B (Rapor 15): 11-Cisim Sıfır-Demet Weil 6-Katlısı & Evrensel e = 4 TSR (7) ===
+-- === Phase 73-B (Report 15): 11-Field Zero-Bundle Weil 6-Fold & Universal e = 4 TSR (7) ===
 open HodgeConjecture.Research in
 #print axioms tsr_e4_five_involution_dimension_law
 open HodgeConjecture.Research in
@@ -4327,7 +4327,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weil_sixfold_eleven_fields_phase73B_master_synthesis
 
--- === Faz 73-A (Rapor 16): Çarpım CY4 F¹-Doygunluk, X₆ Aut≤270, BKU & HM (11) ===
+-- === Phase 73-A (Report 16): Product CY4 F¹-Saturation, X₆ Aut≤270, BKU & HM (11) ===
 open HodgeConjecture.Research in
 #print axioms galois_coupled_first_order_ivhs_hodge_eq_bot
 open HodgeConjecture.Research in
@@ -4351,7 +4351,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms product_cy4_f1_saturation_and_sextic_nl_phase73A_master_synthesis
 
--- === Faz 78-W (Rapor 17): 15-Cisim Weil 6-Katlısı (D∈{19,13,39,35}) & Tensör TSR (7) ===
+-- === Phase 78-W (Report 17): 15-Field Weil 6-Fold (D∈{19,13,39,35}) & Tensor TSR (7) ===
 open HodgeConjecture.Research in
 #print axioms psl2_p_and_e2_tensor_tsr_dimension_laws
 open HodgeConjecture.Research in
@@ -4367,7 +4367,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weil_sixfold_fifteen_fields_phase78W_master_synthesis
 
--- === Faz 79-C / 80 (Rapor 18): Non-CM CY4 X_{3,4} (D=3) 2-Döngü & PF (7) ===
+-- === Phase 79-C / 80 (Report 18): Non-CM CY4 X_{3,4} (D=3) 2-Cycle & PF (7) ===
 open HodgeConjecture.Research in
 #print axioms x34_d3_explicit_surface_Splus_on_X34_over_ring
 open HodgeConjecture.Research in
@@ -4383,7 +4383,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms x34_d3_noncm_cy4_explicit_two_cycle_phase80_master_synthesis
 
--- === Faz 80-R / 81 (Rapor 19): Non-CM CY4 X_{3,4} (D=43) Kübik e₃=0 & Coboundary (7) ===
+-- === Phase 80-R / 81 (Report 19): Non-CM CY4 X_{3,4} (D=43) Cubic e₃=0 & Coboundary (7) ===
 open HodgeConjecture.Research in
 #print axioms x34_d43_quartic_C43_invariants_and_zero_twist_iso_over_ring
 open HodgeConjecture.Research in
@@ -4399,7 +4399,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms x34_d43_noncm_cy4_cubic_two_cycle_phase81_master_synthesis
 
--- === Faz 88–93 (Rapor 20): Evrensel Bölüm-2 de Rham Φ₁ & Kalıntı-Transfer (12) ===
+-- === Phase 88–93 (Report 20): Universal Section-2 de Rham Φ₁ & Residue-Transfer (12) ===
 open HodgeConjecture.Research in
 #print axioms koszul_invariance_and_step3_exact_cancellation
 open HodgeConjecture.Research in
@@ -4425,7 +4425,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms universal_derham_quadratic_transfer_phase93_master_synthesis
 
--- === Faz 94 (Rapor 21): Non-CM CY4 X_{2,2,2,3}(-1/64) (D=7) 3. Açık 2-Döngü & Coboundary (7) ===
+-- === Phase 94 (Report 21): Non-CM CY4 X_{2,2,2,3}(-1/64) (D=7) 3rd Explicit 2-Cycle & Coboundary (7) ===
 open HodgeConjecture.Research in
 #print axioms x2223_d7_ambient_torus_2cycle_and_two_isogeny_over_ring
 open HodgeConjecture.Research in
@@ -4441,7 +4441,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms x2223_d7_noncm_cy4_explicit_two_cycle_phase94_master_synthesis
 
--- === Faz 94 (Rapor 22): İlk h_K = 3 Weil 4/6-Katlıları & D = 2 3. Bölünmemiş 4D (12) ===
+-- === Phase 94 (Report 22): First h_K = 3 Weil 4/6-Folds & D = 2 3rd Unsplit 4D (12) ===
 open HodgeConjecture.Research in
 #print axioms not_isQuadNorm_d2_of_v5_odd
 open HodgeConjecture.Research in
@@ -4467,7 +4467,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms weil_h3_and_nonsplit_d2_phase94_master_synthesis
 
--- === Faz 95–98 (Rapor 23): Piola, Λ³+pgl_n, Yayılım, Parite & Eulerian (14) ===
+-- === Phase 95–98 (Report 23): Piola, Λ³+pgl_n, Propagation, Parity & Eulerian (14) ===
 open HodgeConjecture.Research in
 #print axioms piola_canonical_gauge_fourfold_over_ring
 open HodgeConjecture.Research in
@@ -4497,7 +4497,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms universal_piola_gauge_ideal_propagation_parity_eulerian_phase98_master_synthesis
 
--- === Faz 98–99 (Rapor 24): Cramer, CI Liaison, K3 2·m_RR & K3×K3 12B+9 (11) ===
+-- === Phase 98–99 (Report 24): Cramer, CI Liaison, K3 2·m_RR & K3×K3 12D+9 (11) ===
 open HodgeConjecture.Research in
 #print axioms differentiated_cramer_three_step_witness_over_ring
 open HodgeConjecture.Research in
@@ -4521,7 +4521,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms universal_cramer_cubic_liaison_k3_phase99_master_synthesis
 
--- === Faz 99-CoreB (Rapor 25): Kuadrik GIT, Plücker, K3×K3 25/56 & X₆^Fer (7) ===
+-- === Phase 99-CoreB (Report 25): Quadric GIT, Plücker, K3×K3 25/56 & X₆^Fer (7) ===
 open HodgeConjecture.Research in
 #print axioms quadric_git_symmetric_spectrum_and_block_pos
 open HodgeConjecture.Research in
@@ -4537,7 +4537,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms quadric_git_plucker_cone_fermat_sextic_phase99_master_synthesis
 
--- === Faz 100 (Rapor 26): Galois-Norm, CY4 Şişirme, Yüzey Ağı, Q₄ & MUM (8) ===
+-- === Phase 100 (Report 26): Galois-Norm, CY4 Blow-up, Surface Web, Q₄ & MUM (8) ===
 open HodgeConjecture.Research in
 #print axioms galois_twisted_deRham_coniveau_descent_over_ring
 open HodgeConjecture.Research in
@@ -4555,7 +4555,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase100_universal_galois_blowup_net_mum_master_synthesis
 
--- === Faz 101 (Rapor 27): 4×4 MF, DT₄, RM K3×K3 SL₂, Dwork Monodromi & O(2k+1) (7) ===
+-- === Phase 101 (Report 27): 4×4 MF, DT₄, RM K3×K3 SL₂, Dwork Monodromy & O(2k+1) (7) ===
 open HodgeConjecture.Research in
 #print axioms x6_cubic_matrix_factorization_4x4_over_ring
 open HodgeConjecture.Research in
@@ -4571,7 +4571,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase101_dt4_rm_k3_and_dwork_mirror_master_synthesis
 
--- === Faz 102 (Rapor 28): Ana Yarı-Düzenlilik, Onarılmış RM K3×K3 & X₆ Rank-4 (7) ===
+-- === Phase 102 (Report 28): Main Semi-Regularity, Repaired RM K3×K3 & X₆ Rank-4 (7) ===
 open HodgeConjecture.Research in
 #print axioms cy4_master_semiregularity_exact_equality
 open HodgeConjecture.Research in
@@ -4587,7 +4587,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase102_semiregularity_rm_k3_repaired_and_x6_rank4_master_synthesis
 
--- === Faz 104–105 (Rapor 29): n∤d Dihedral 5B RM K3, 4B Kübik K3 & İlk Düzgün CY4 RM (7) ===
+-- === Phase 104–105 (Report 29): n∤d Dihedral 5D RM K3, 4D Cubic K3 & First Smooth CY4 RM (7) ===
 open HodgeConjecture.Research in
 #print axioms dihedral_cyclotomic_rm_minimal_polynomials_and_dickson_identities
 open HodgeConjecture.Research in
@@ -4603,7 +4603,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase104_105_dihedral_nondivisible_rm_k3_and_smooth_cy4_master_synthesis
 
--- === Faz 108–109 (Rapor 30): Maksimal 8B ℚ(√5) RM K3, 5B Kuartik ℚ(√2) & Clay S×S (7) ===
+-- === Phase 108–109 (Report 30): Maximal 8D ℚ(√5) RM K3, 5D Quartic ℚ(√2) & Clay S×S (7) ===
 open HodgeConjecture.Research in
 #print axioms rm_k3_quadratic_clay_hodge_and_shimura_sandwich
 open HodgeConjecture.Research in
@@ -4619,7 +4619,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase108_109_maximal_8D_rm_k3_and_smooth_quartic_master_synthesis
 
--- === Faz 114 (Rapor 31): İlk Bölünmemiş Weil 8-Katlıları (5 Cisim) & Düzgün X₅/X₆/X₇ (11) ===
+-- === Phase 114 (Report 31): First Unsplit Weil 8-Folds (5 Fields) & Smooth X₅/X₆/X₇ (11) ===
 open HodgeConjecture.Research in
 #print axioms su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy
 open HodgeConjecture.Research in
@@ -4643,7 +4643,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase114_first_nonsplit_weil_eightfolds_and_smooth_Xd_rm_master_synthesis
 
--- === Faz 121 (Rapor 32): Markman n = 4 Secant/HYM/Bridgeland & Bölünmeyen n = 3 Brauer (9) ===
+-- === Phase 121 (Report 32): Markman n = 4 Secant/HYM/Bridgeland & Non-Split n = 3 Brauer (9) ===
 open HodgeConjecture.Research in
 #print axioms markman_n4_serre_semiregularity_dichotomy_and_euler_sign
 open HodgeConjecture.Research in
@@ -4663,7 +4663,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase121_markman_secant_eightfold_and_nonsplit_brauer_master_synthesis
 
--- === Faz 122–123 (Rapor 33): Cartan Reel-Rank, Q-Spinör, n = 5 & Deligne CY4 (6) ===
+-- === Phase 122–123 (Report 33): Cartan Real-Rank, Q-Spinor, n = 5 & Deligne CY4 (6) ===
 open HodgeConjecture.Research in
 #print axioms cartan_real_rank_su_nn_to_so_2m_nogo_universal
 open HodgeConjecture.Research in
@@ -4677,7 +4677,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase122_123_positive_and_negative_core_master_synthesis
 
--- === Faz 124 (Rapor 34): su(2) Duvarı (n ≥ 5), Kanonik D < 0 Sec₂ & K_{2,2,2} (6) ===
+-- === Phase 124 (Report 34): su(2) Wall (n ≥ 5), Canonical D < 0 Sec₂ & K_{2,2,2} (6) ===
 open HodgeConjecture.Research in
 #print axioms su2_rank_k_positive_c2_curvature_nogo_universal_and_sharp_witnesses
 open HodgeConjecture.Research in
@@ -4691,7 +4691,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase124_su2_curvature_wall_canonical_n5_secant_and_unified_cy4_master_synthesis
 
--- === Faz 125 (Rapor 35): n = 5 Torelli Koni Engeli & HPD K_{2,2,2} / THIN-1 (6) ===
+-- === Phase 125 (Report 35): n = 5 Torelli Cone Obstruction & HPD K_{2,2,2} / THIN-1 (6) ===
 open HodgeConjecture.Research in
 #print axioms torelli_wall_codim2_cone_pure_tensor_obstruction_universal
 open HodgeConjecture.Research in
@@ -4705,7 +4705,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase125_torelli_cone_obstruction_hpd_k222_and_octic_thin1_master_synthesis
 
--- === Faz 126 (Rapor 36): X_{2,2,2,2,2}(-1/4) (D = 5) Açık 2-Döngü & THIN-1 Dektik (6) ===
+-- === Phase 126 (Report 36): X_{2,2,2,2,2}(-1/4) (D = 5) Explicit 2-Cycle & THIN-1 Dectic (6) ===
 open HodgeConjecture.Research in
 #print axioms x22222_d5_explicit_rational_ruled_two_cycle_and_uniqueness
 open HodgeConjecture.Research in
@@ -4719,7 +4719,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase126_x22222_d5_explicit_two_cycle_and_thin1_dectic_master_synthesis
 
--- === Faz 127 (Rapor 37): THIN-1 Richelot İzojenisi, Shioda–Inose & Schubert Engeli (6) ===
+-- === Phase 127 (Report 37): THIN-1 Richelot Isogeny, Shioda–Inose & Schubert Obstruction (6) ===
 open HodgeConjecture.Research in
 #print axioms thin1_rational_richelot_isogeny_seven_elimination_and_k4_threefold_fibration
 open HodgeConjecture.Research in
@@ -4733,7 +4733,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase127_thin1_richelot_inose_k3_and_schubert_wall_master_synthesis
 
--- === Faz 128 (Rapor 38): Çekirdek Saldırı 1–3: Bochner, Kalibre T⁴ & CY4 (3, 2) (8) ===
+-- === Phase 128 (Report 38): Core Attack 1–3: Bochner, Calibrated T⁴ & CY4 (3, 2) (8) ===
 open HodgeConjecture.Research in
 #print axioms phase128_three_four_term_vandermonde_rank_obstruction
 open HodgeConjecture.Research in
@@ -4751,7 +4751,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase128_core_attacks_bochner_clifford_and_calibration_master_synthesis
 
--- === Faz 129 (Rapor 39): Kalan 2 Çekirdek Çatlağı: Tüm-M, Rank-3, BPST & Non-Shimura X₅ (6) ===
+-- === Phase 129 (Report 39): Remaining 2 Core Cracks: All-M, Rank-3, BPST & Non-Shimura X₅ (6) ===
 open HodgeConjecture.Research in
 #print axioms phase129_all_M_sign_change_complex_nogo
 open HodgeConjecture.Research in
@@ -4765,7 +4765,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase129_core_cracks_rank3_chern_sign_change_and_nonshimura_x5_master_synthesis
 
--- === Faz 130 (Rapor 40): Clifford-Dışı Bochner, BPST Kaçışı, Projektif Monad & Non-Shimura (6) ===
+-- === Phase 130 (Report 40): Non-Clifford Bochner, BPST Escape, Projective Monad & Non-Shimura (6) ===
 open HodgeConjecture.Research in
 #print axioms phase130_universal_nonclifford_bochner_sum_zero
 open HodgeConjecture.Research in
@@ -4779,7 +4779,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase130_nonclifford_bochner_projective_monad_and_nonshimura_master_synthesis
 
--- === Faz 131 (Rapor 41): 1. Kapı FM `6 ∣ r_F`, Kübik Weitzenböck, Simpleks Katılığı & `ℙ⁵` (6) ===
+-- === Phase 131 (Report 41): 1st Gate FM `6 ∣ r_F`, Cubic Weitzenböck, Simplex Rigidity & `ℙ⁵` (6) ===
 open HodgeConjecture.Research in
 #print axioms phase131_fm_divisor_bogomolov_rank23_nogo_and_mod6_divisibility
 open HodgeConjecture.Research in
@@ -4793,7 +4793,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase131_markman_hkr_cubic_weitzenbock_theta_divisor_and_simplex_rigidity_master
 
--- === Faz 132 (Rapor 42): Küresel Stokes–HKR, `A₅` DAG, `Sym³(C̃₆)`, Weil 4 & Rank-7 `X₄/G` (7) ===
+-- === Phase 132 (Report 42): Global Stokes–HKR, `A₅` DAG, `Sym³(C̃₆)`, Weil 4 & Rank-7 `X₄/G` (7) ===
 open HodgeConjecture.Research in
 #print axioms phase132_universal_global_stokes_hkr_s0_collapse_all_ranks
 open HodgeConjecture.Research in
@@ -4809,7 +4809,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase132_global_stokes_hkr_a5_dag_rigidity_prym_sym3_nonsplit_weil4_and_rank7_master
 
--- === Faz 133 (Rapor 43): Çift-Yönlü `Ext¹`, Kähler–Bianchi, `B₁(n)`, `δ=3` Weil & `X_{3,3}` ===
+-- === Phase 133 (Report 43): Bidirectional `Ext¹`, Kähler–Bianchi, `B₁(n)`, `δ=3` Weil & `X_{3,3}` ===
 open HodgeConjecture.Research in
 #print axioms phase133_a5_bidirectional_ext1_codimension_ge4_and_elem_mod_nogo
 open HodgeConjecture.Research in
@@ -4825,7 +4825,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase133_bidirectional_ext1_kahler_bianchi_hr_closedbox_delta3_weil_and_cicy4_master
 
--- === Faz 134 (Rapor 44): `A₄` 3-Eşleşmeli `J₂` Kuartik-Sıfır, `Q(V)` & Bölünmemiş Weil-6 (6) ===
+-- === Phase 134 (Report 44): `A₄` 3-Matched `J₂` Quartic-Zero, `Q(V)` & Unsplit Weil-6 (6) ===
 open HodgeConjecture.Research in
 #print axioms phase134_a4_closed_form_3matching_j2_covariant_o2_hym_and_quartic_renorm
 open HodgeConjecture.Research in
@@ -4839,7 +4839,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase134_miracle_a4_quartic_zero_closed_cartesian_delta3_and_nonsplit_weil6_master
 
--- === Faz 135 (Rapor 45): `Q(V₁₆)`/`U=112`, Plücker, Tüm-Rank Budama & `A₄` FM (6) ===
+-- === Phase 135 (Report 45): `Q(V₁₆)`/`U=112`, Plücker, All-Rank Pruning & `A₄` FM (6) ===
 open HodgeConjecture.Research in
 #print axioms phase135_real_symmetric_plucker_and_phi_conjugation_obstruction
 open HodgeConjecture.Research in
@@ -4853,7 +4853,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase135_weil4_universal_q16_real_plucker_allrank_pruning_and_a4_fm_surface_master
 
--- === Faz 137–140 (Rapor 46): `139-THM-QS`, `so(6)`/Nikulin, Ueno, `Sec₄` Wang, OT & CY4 (7) ===
+-- === Phase 137–140 (Report 46): `139-THM-QS`, `so(6)`/Nikulin, Ueno, `Sec₄` Wang, OT & CY4 (7) ===
 open HodgeConjecture.Research in
 #print axioms phase139_universal_quadratic_splitting_weil6_reduction
 open HodgeConjecture.Research in
@@ -4869,7 +4869,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase137_to_140_universal_core_reductions_and_obstructions_master
 
--- === Faz 141 (Rapor 47): `141-THM-K3P-SIM`, Mukai, Rank-6 KS, `SO(3,4)`, `CY5` & `Yol 3` (6) ===
+-- === Phase 141 (Report 47): `141-THM-K3P-SIM`, Mukai, Rank-6 KS, `SO(3,4)`, `CY5` & `Path 3` (6) ===
 open HodgeConjecture.Research in
 #print axioms phase141_mckay_discriminant_cartan_inverse_and_mukai_group_identity
 open HodgeConjecture.Research in
@@ -4883,7 +4883,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase141_k3p_fixed_locus_norm_p_similarity_and_ks_dichotomy_master
 
--- === Faz 142 (Rapor 48): BKR Mukai, Zincirleme, `OG6` `8+8` & `E₆` Noktasal (6) ===
+-- === Phase 142 (Report 48): BKR Mukai, Chaining, `OG6` `8+8` & `E₆` Pointwise (6) ===
 open HodgeConjecture.Research in
 #print axioms phase142_bkr_hrr_universal_mukai_group_and_higher_dim_k3km_theorem
 open HodgeConjecture.Research in
@@ -4897,7 +4897,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase142_bkr_mukai_chaining_og6_and_rm_a6_pointwise_master
 
--- === Faz 143 (Rapor 49): RM `A₆` Küresel `143-W1..W4` (`E₆` & `A₃ × A₃'`) (7) ===
+-- === Phase 143 (Report 49): RM `A₆` Global `143-W1..W4` (`E₆` & `A₃ × A₃'`) (7) ===
 open HodgeConjecture.Research in
 #print axioms phase143_rm_a6_monad_and_four_term_complex_nogo_theorem
 open HodgeConjecture.Research in
@@ -4913,7 +4913,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase143_rm_a6_global_complexes_mukai_index_and_a3xa3_master
 
--- === Faz 144 (Rapor 50): ADE Kaydırma, `W_aff`, `K3↪K3^{[n]}`, `OG6` & `THIN-1` `M₂` (6) ===
+-- === Phase 144 (Report 50): ADE Shifting, `W_aff`, `K3↪K3^{[n]}`, `OG6` & `THIN-1` `M₂` (6) ===
 open HodgeConjecture.Research in
 #print axioms phase144_ade_mckay_shift_all_waff_reflection_and_k3_all_n_theorem
 open HodgeConjecture.Research in
@@ -4927,7 +4927,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase144_all_waff_ade_shift_k3_in_k3n_og6_case2_and_thin1_m2_master
 
--- === Faz 145 (Rapor 51): Hiperyüzeyler — Tüm-Derece Şişirme, `X₄⁶`, `S₃₀` & `S6-PureCY` (6) ===
+-- === Phase 145 (Report 51): Hypersurfaces — All-Degree Blow-up, `X₄⁶`, `S₃₀` & `S6-PureCY` (6) ===
 open HodgeConjecture.Research in
 #print axioms phase145_all_degree_blowup_151d_sextic_bdpp_and_qfano_theorem
 open HodgeConjecture.Research in
@@ -4941,7 +4941,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase145_hypersurface_all_degree_blowup_x4_sixfold_s30_and_purecy_master
 
--- === Faz 146 (Rapor 52): İlk 3B Durum-II `Q_K`-Abelyen `A₈` (`G₁₃₈₂₄`), RM `A₄` & `X₄⁶` (6) ===
+-- === Phase 146 (Report 52): First 3D Case-II `Q_K`-Abelian `A₈` (`G₁₃₈₂₄`), RM `A₄` & `X₄⁶` (6) ===
 open HodgeConjecture.Research in
 #print axioms phase146_g13824_generators_parabolicH_sig22_and_qk_orb10_theorem
 open HodgeConjecture.Research in
@@ -4955,7 +4955,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Research in
 #print axioms phase146_case2_qk_a8_g13824_master_synthesis
 
--- === Faz 147 (Rapor 53): Simetrisiz `d ≥ 6` Hiperyüzey Çekirdeği & `SolutionHarness` (18) ===
+-- === Phase 147 (Report 53): Symmetry-Free `d ≥ 6` Hypersurface Core & `SolutionHarness` (18) ===
 open HodgeConjecture.Research in
 #print axioms adjugate_polyDiv_eq_zero
 open HodgeConjecture.Research in
@@ -4993,7 +4993,7 @@ open HodgeConjecture.Tests.SolutionHarness in
 open HodgeConjecture.Tests.SolutionHarness in
 #print axioms fourfold_counterexample_iff_exists_surface_ortho_primitive
 
--- === Faz 148 (Rapor 54): Sıfır-EGH `c = 36` & 2./3. Boşluk, ACM, Reye `Y₂` & Monodromi (9) ===
+-- === Phase 148 (Report 54): Zero-EGH `c = 36` & 2nd/3rd Gap, ACM, Reye `Y₂` & Monodromy (9) ===
 open HodgeConjecture.Research in
 #print axioms universal_cl_domains_degree_a_linkage_and_zero_egh_h1_le4_closure
 open HodgeConjecture.Research in
@@ -5013,7 +5013,7 @@ open HodgeConjecture.Research in
 open HodgeConjecture.Tests.SolutionHarness in
 #print axioms monodromy_invariant_clayObstruction_vanishes_on_irreducible_primitive
 
--- === Faz 149 (Rapor 55): Pfaffian/Ulrich, Porteous, Ort. Frobenius & Enriques (20) ===
+-- === Phase 149 (Report 55): Pfaffian/Ulrich, Porteous, Orth. Frobenius & Enriques (20) ===
 open HodgeConjecture.Research in
 #print axioms pfaffian_c2_prim_sq_le_ulrich_ceiling
 open HodgeConjecture.Research in

@@ -56,7 +56,7 @@ universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
--- === BÖLÜM 1: Açık Alt-Tip Homeomorfizmasından OpenPartialHomeomorph İnşası ===
+-- === SECTION 1: Construction of OpenPartialHomeomorph from Open Subtype Homeomorphism ===
 
 open Classical in
 /-- Promote a homeomorphism `h : U ≃ₜ Y` on an open subset `U ⊆ X` (with `Nonempty Y`) into an
@@ -113,7 +113,7 @@ lemma openPartialHomeomorphOfOpenSubtype_symm_apply {X Y : Type*} [TopologicalSp
     (openPartialHomeomorphOfOpenSubtype hU h).symm y = (h.symm y).val :=
   rfl
 
--- === BÖLÜM 2: ℙ^N_ℂ(ℂ) Üzerinde Standart Holomorfik Atlas ve Geçiş Haritaları ===
+-- === SECTION 2: Standard Holomorphic Atlas and Transition Maps on ℙ^N_ℂ(ℂ) ===
 
 /-- The `i`-th standard affine open chart set `D₊(X_i)(ℂ) ⊆ ℙ^N_ℂ(ℂ)`. -/
 abbrev projChartSet (N : ℕ) (i : Fin (N + 1)) :
@@ -255,7 +255,7 @@ theorem projSpaceOpenChart_transition_contDiffOn {N : ℕ} (i j : Fin (N + 1)) :
       (fun w hw ↦ (projSpaceOpenChart_transition_eq i j hw).1)
   exact hf.congr fun w hw ↦ (projSpaceOpenChart_transition_eq i j hw).2
 
--- === BÖLÜM 3: ℙ^N_ℂ(ℂ) ve ℂℙ^N İçin Mathlib ChartedSpace, IsManifold ω ve Liouville Teoremi ===
+-- === SECTION 3: Mathlib ChartedSpace, IsManifold ω, and Liouville's Theorem for ℙ^N_ℂ(ℂ) and ℂℙ^N ===
 
 /-- **Genuine Complex Charted Space Instance on `ℙ^N_ℂ(ℂ) = ComplexPoints (projSpaceToSpecC N)`**,
 modelled on `Fin N → ℂ` via the standard projective affine atlas `{ D₊(X_i)(ℂ) ≃ₜ ℂ^N }`. -/
@@ -341,7 +341,7 @@ instance instIsManifoldComplexProjectiveSpace (N : ℕ) :
         hsrc] using
         (projSpaceOpenChart_transition_contDiffOn.{0} i j).congr hfun)
 
--- === BÖLÜM 4: Fubini–Study Hermit Metriği, Pozitif-Tanımlılık ve Kähler (1, 1)-Formu ===
+-- === SECTION 4: Fubini–Study Hermitian Metric, Positive-Definiteness, and Kähler (1, 1)-Form ===
 
 /-- Standard Hermitian inner product `⟨u, v⟩ = ∑ k, star (u k) * v k` on `Fin n → ℂ`. -/
 def stdHermitianInner {n : ℕ} (u v : Fin n → ℂ) : ℂ :=

@@ -8,45 +8,44 @@ module
 public import HodgeConjecture.Research.K3QuaternionicKugaSatakeDimThreeRM
 
 /-!
-# Faz 55C: Van Geemen `dim_E T = 3` (`ρ ∈ {4, 10}`) KS Polarizasyonu & İnişi
-# + `dim_E T = 4` (`ρ = 6, m = 4`) Yarı-Spin Çift Clifford Ayrışımı
+# Phase 55C: Van Geemen `dim_E T = 3` (`ρ ∈ {4, 10}`) KS Polarization & Descent
+# + `dim_E T = 4` (`ρ = 6, m = 4`) Half-Spin Even Clifford Decomposition
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), Faz 54C'nin `dim_E T = 3` kuaterniyonik Kuga–Satake
-izomorfizmasını (`Cl⁺_E(T_E) ≃ₐ[E] B_E`) iki yönde ileri taşır:
+This standalone research module, **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`), advances Phase 54C's `dim_E T = 3` quaternionic Kuga–Satake
+isomorphism (`Cl⁺_E(T_E) ≃ₐ[E] B_E`) in two directions:
 
-1. **Bölüm 1 — `dim_E T = 3` (`ρ ∈ {1, 4, 7, 10, 13, 16}`, özelde `ρ = 4, 10`) Van Geemen
-   Polarizasyonu, Kompleks Yapı `J_KS`, RM Kalkışı & Resmi Clay Kuga–Satake İnişi**:
-   - `dimThree_quaternion_reducedTrace_nondegenerate_and_posDef_at_03`: `B_E = ℍ[E, -a₀a₁, -a₁a₂]`
-     üzerinde indirgenmiş iz çiftlemesi `(q, r) ↦ (q * star r).re` simetrik ve dejenere-olmayan,
-     `(0, 3)` kesin yerlerinde (`a₀, a₁, a₂ < 0`) ise kesin-pozitiftir.
-   - `dimThree_kugaSatake_complexStructure_and_rightAction_comm`: İmza `(2, 1)` gerçek Hodge
-     yerinde (`a₀ > 0, a₁ > 0, a₂ < 0`) sol çarpma `J_KS(q) = j_KS * q` (`j_KS = e₀ e₁ / √(a₀a₁)`)
-     kesin kompleks yapıdır (`J_KS² = -id`), tüm sağ `B_ℝ^op` eylemiyle değişmelidir ve
-     `E_R(q, r) = ((q * j_KS) * star r).re` kesin, `J_KS`-değişmez, alternan ve kesin-pozitif
-     (`E_R(q, J_KS q) > 0`) Riemann polarizasyonu verir!
-   - `dimThree_rm_action_lifts_to_kugaSatake_scalar_endomorphism`: `dimThreePureQuatEmbed` altında
-     `E`'nin `T_E` üzerindeki RM eylemi `B_E` üzerine merkezî ve sadık skaler endomorfizma olarak
-     kalkar.
-   - `k3_dimThree_rm_selfProd_clayHodge_of_ks_correspondence`: `dim_E T = 3`
-     (`ρ ∈ {1, 4, 7, 10, 13, 16}`, özelde `ρ = 4, 10`) K3 yüzeylerinde `E`-endomorfizmalarının
-     cebirselliği (Kuga–Satake yazışması inişi) resmi
-     **`SatisfiesClayHodgeConjecture 4 (S × S)`** sonucunu verir.
-2. **Bölüm 2 — `dim_E T = 4` (`ρ = 6, m = 4`) Yarı-Spin / Diskriminant-Merkez Çift Clifford
-   Ayrışımı (`16384 → 16` ve kare diskriminantta `8 + 8`)**:
+1. **Section 1 — `dim_E T = 3` (`ρ ∈ {1, 4, 7, 10, 13, 16}`, especially `ρ = 4, 10`) Van Geemen
+   Polarization, Complex Structure `J_KS`, RM Lift & Official Clay Kuga–Satake Descent**:
+   - `dimThree_quaternion_reducedTrace_nondegenerate_and_posDef_at_03`: On `B_E = ℍ[E, -a₀a₁, -a₁a₂]`,
+     the reduced trace pairing `(q, r) ↦ (q * star r).re` is symmetric and nondegenerate,
+     and positive-definite at the `(0, 3)` definite places (`a₀, a₁, a₂ < 0`).
+   - `dimThree_kugaSatake_complexStructure_and_rightAction_comm`: At the signature `(2, 1)` real Hodge
+     place (`a₀ > 0, a₁ > 0, a₂ < 0`), left multiplication `J_KS(q) = j_KS * q` (`j_KS = e₀ e₁ / √(a₀a₁)`)
+     is an exact complex structure (`J_KS² = -id`), commutes with the entire right `B_ℝ^op` action, and
+     `E_R(q, r) = ((q * j_KS) * star r).re` yields an exact, `J_KS`-invariant, alternating, and positive-definite
+     (`E_R(q, J_KS q) > 0`) Riemann polarization!
+   - `dimThree_rm_action_lifts_to_kugaSatake_scalar_endomorphism`: Under `dimThreePureQuatEmbed`,
+     the RM action of `E` on `T_E` lifts to `B_E` as a central and faithful scalar endomorphism.
+   - `k3_dimThree_rm_selfProd_clayHodge_of_ks_correspondence`: On `dim_E T = 3`
+     (`ρ ∈ {1, 4, 7, 10, 13, 16}`, especially `ρ = 4, 10`) K3 surfaces, algebraicity of `E`-endomorphisms
+     (Kuga–Satake correspondence descent) yields the official
+     **`SatisfiesClayHodgeConjecture 4 (S × S)`**.
+2. **Section 2 — `dim_E T = 4` (`ρ = 6, m = 4`) Half-Spin / Discriminant-Center Even Clifford
+   Decomposition (`16384 → 16` and `8 + 8` at square discriminant)**:
    - `diagQuadForm4`, `dimFourEvenCliffordVolume` (`ω₄ = e₀₁ * e₂₃ ∈ Cl⁺_E(diag(a₀,a₁,a₂,a₃))`):
-   - `dimFour_volume_central_and_sq`: `ω₄` tüm `Cl⁺_E(Q)` içinde merkezîdir ve
+   - `dimFour_volume_central_and_sq`: `ω₄` is central in all of `Cl⁺_E(Q)` and
      `ω₄² = algebraMap E _ (a₀ * a₁ * a₂ * a₃)`.
-   - `dimFour_evenClifford_finrank_eq_eight`: Her `a₀, a₁, a₂, a₃ ≠ 0` için
-     `dim_E Cl⁺_E(Q) = 8` ve `dim_ℚ Cl⁺_E(Q) = 8 * [E : ℚ]` (dolayısıyla `ρ = 6, m = 4` K3
-     yüzeyinde klasik `2^{14} = 16.384` Kuga–Satake boyutu `16`'ya çöker!).
-   - `dimFour_evenClifford_split_equiv_prod_quaternion`: Kare diskriminant `a₀ a₁ a₂ a₃ = d²`
-     (`d ≠ 0`, `2 ≠ 0`) halinde açık `E`-cebir izomorfizması
+   - `dimFour_evenClifford_finrank_eq_eight`: For all `a₀, a₁, a₂, a₃ ≠ 0`,
+     `dim_E Cl⁺_E(Q) = 8` and `dim_ℚ Cl⁺_E(Q) = 8 * [E : ℚ]` (so for the `ρ = 6, m = 4` K3
+     surface, the classical `2^{14} = 16,384` Kuga–Satake dimension collapses to `16`!).
+   - `dimFour_evenClifford_split_equiv_prod_quaternion`: In the square discriminant case `a₀ a₁ a₂ a₃ = d²`
+     (`d ≠ 0`, `2 ≠ 0`), explicit `E`-algebra isomorphism
      **`Cl⁺_E(diag(a₀,a₁,a₂,a₃)) ≃ₐ[E] ℍ[E, -a₀a₁, -a₁a₂] × ℍ[E, -a₀a₁, -a₁a₂]`** (`8 + 8`)!
-3. **Bölüm 3 — 4 Bileşik-RM K3 Rankının `3 + 1` Kesin Daralması & Resmi Clay Sentezi**:
-   - `k3_phase55_quaternionic_and_halfSpin_master_synthesis`: `ρ ∈ {4, 6, 10}` tamamen
-     `dim_E T ≤ 4` kuaterniyonik / yarı-spin sınıfına indirgenir; tek yüksek-boyutlu açık
-     bileşik-RM rankı olarak **`ρ = 2` (`dim_E T = 5, m = 4`)** izole edilir!
+3. **Section 3 — Exact `3 + 1` Narrowing of the 4 Composite-RM K3 Ranks & Official Clay Synthesis**:
+   - `k3_phase55_quaternionic_and_halfSpin_master_synthesis`: `ρ ∈ {4, 6, 10}` reduces completely
+     to the `dim_E T ≤ 4` quaternionic / half-spin class; **`ρ = 2` (`dim_E T = 5, m = 4`)** is isolated
+     as the sole higher-dimensional open composite-RM rank!
 -/
 
 @[expose] public section
@@ -61,16 +60,16 @@ open scoped BigOperators Quaternion
 
 universe u
 
--- === BÖLÜM 1: dim_E T = 3 Van Geemen Polarizasyonu, Kompleks Yapı J_KS & KS Clay İnişi ===
+-- === SECTION 1: dim_E T = 3 Van Geemen Polarization, Complex Structure J_KS & KS Clay Descent ===
 
 section DimThreeVanGeemenKugaSatake
 
-/-- **KUATERNİYON İNDİRGENMİŞ İZ ÇİFTLEMESİ: DEJENERE-OLMAYAN & `(0,3)` KESİN-POZİTİF
+/-- **QUATERNION REDUCED TRACE PAIRING: NONDEGENERATE & `(0,3)` POSITIVE-DEFINITE
 (`dimThree_quaternion_reducedTrace_nondegenerate_and_posDef_at_03`)**:
-1. Her `E` cismi ve `a₀, a₁, a₂ ≠ 0` için `B_E = ℍ[E, -(a₀ * a₁), -(a₁ * a₂)]` üzerinde
-   `(q, r) ↦ (q * star r).re` çiftlemesi simetrik ve dejenere-olmayandır,
-2. İmza `(0, 3)` gerçel yerlerinde (`a₀ < 0, a₁ < 0, a₂ < 0`) her `q ≠ 0` için
-   `0 < (q * star q).re` (kesin pozitif tanımlı)! -/
+1. For every field `E` and `a₀, a₁, a₂ ≠ 0`, on `B_E = ℍ[E, -(a₀ * a₁), -(a₁ * a₂)]`,
+   the pairing `(q, r) ↦ (q * star r).re` is symmetric and nondegenerate,
+2. At signature `(0, 3)` real places (`a₀ < 0, a₁ < 0, a₂ < 0`), for every `q ≠ 0`,
+   `0 < (q * star q).re` (strictly positive-definite)! -/
 theorem dimThree_quaternion_reducedTrace_nondegenerate_and_posDef_at_03 :
     (∀ {E : Type u} [Field E] (a₀ a₁ a₂ : E), a₀ ≠ 0 → a₁ ≠ 0 → a₂ ≠ 0 →
       (∀ q r : ℍ[E, -(a₀ * a₁), -(a₁ * a₂)], (q * star r).re = (r * star q).re) ∧
@@ -102,16 +101,16 @@ theorem dimThree_quaternion_reducedTrace_nondegenerate_and_posDef_at_03 :
       exact (mul_eq_zero.mp h3').resolve_left (mul_ne_zero ha01 ha12)
     exact QuaternionAlgebra.ext h0 hq1 hq2 hq3
 
-/-- **VAN GEEMEN `(2, 1)` KUGA–SATAKE KOMPLEKS YAPISI `J_KS`, SAĞ `B^op` DEĞİŞMESİ &
-KESİN RİEMANN POLARİZASYONU (`dimThree_kugaSatake_complexStructure_and_rightAction_comm`)**:
-İmza `(2, 1)` gerçel Hodge yerinde (`0 < a₀, 0 < a₁, a₂ < 0`), `j_KS := ⟨0, (√(a₀a₁))⁻¹, 0, 0⟩`
-(`e₀ e₁ / √(a₀a₁)`) ile sol çarpma `J_KS(q) = j_KS * q` ve alternan form
-`E_R(q, r) = ((q * j_KS) * star r).re` için:
-1. `j_KS * j_KS = -1` ve `J_KS ∘ J_KS = -id` (ağırlık-1 Kuga–Satake kompleks yapısı),
-2. Her `q, b : B_ℝ` için `J_KS (q * b) = (J_KS q) * b` (tüm sağ `B_ℝ^op` ve merkez `E` ile
-   değişmeli),
-3. `E_R(q, r) = -E_R(r, q)` (alternan), `E_R(J_KS q, J_KS r) = E_R(q, r)` (`J_KS`-değişmez),
-4. Her `q ≠ 0` için **`0 < E_R(q, J_KS q)`** (kesin-pozitif Riemann polarizasyonu)! -/
+/-- **VAN GEEMEN `(2, 1)` KUGA–SATAKE COMPLEX STRUCTURE `J_KS`, RIGHT `B^op` COMMUTATION &
+DEFINITE RIEMANN POLARIZATION (`dimThree_kugaSatake_complexStructure_and_rightAction_comm`)**:
+At the signature `(2, 1)` real Hodge place (`0 < a₀, 0 < a₁, a₂ < 0`), for left multiplication
+`J_KS(q) = j_KS * q` by `j_KS := ⟨0, (√(a₀a₁))⁻¹, 0, 0⟩` (`e₀ e₁ / √(a₀a₁)`) and alternating form
+`E_R(q, r) = ((q * j_KS) * star r).re`:
+1. `j_KS * j_KS = -1` and `J_KS ∘ J_KS = -id` (weight-1 Kuga–Satake complex structure),
+2. For all `q, b : B_ℝ`, `J_KS (q * b) = (J_KS q) * b` (commutes with the entire right `B_ℝ^op` and
+   center `E`),
+3. `E_R(q, r) = -E_R(r, q)` (alternating), `E_R(J_KS q, J_KS r) = E_R(q, r)` (`J_KS`-invariant),
+4. For every `q ≠ 0`, **`0 < E_R(q, J_KS q)`** (positive-definite Riemann polarization)! -/
 theorem dimThree_kugaSatake_complexStructure_and_rightAction_comm
     (a₀ a₁ a₂ : ℝ) (ha₀ : 0 < a₀) (ha₁ : 0 < a₁) (ha₂ : a₂ < 0) :
     let s : ℝ := Real.sqrt (a₀ * a₁)
@@ -165,11 +164,11 @@ theorem dimThree_kugaSatake_complexStructure_and_rightAction_comm
     · nlinarith [sq_nonneg q.re, sq_nonneg q.imI, sq_pos_of_ne_zero hj, sq_nonneg q.imK]
     · nlinarith [sq_nonneg q.re, sq_nonneg q.imI, sq_nonneg q.imJ, sq_pos_of_ne_zero hk]
 
-/-- **RM EYLEMİNİN KUGA–SATAKE MERKEZÎ SKALER ENDOMORFİZMASINA SADIK KALKIŞI
+/-- **FAITHFUL LIFTING OF THE RM ACTION TO THE KUGA–SATAKE CENTRAL SCALAR ENDOMORPHISM
 (`dimThree_rm_action_lifts_to_kugaSatake_scalar_endomorphism`)**:
-Her `E` cismi ve `a₀, a₁, a₂ : E` için `dimThreePureQuatEmbed` altında `E`'nin `T_E = (Fin 3 → E)`
-üzerindeki RM skaler çarpımı `B_E = ℍ[E, -a₀a₁, -a₁a₂]` üzerinde iki-yanlı merkezî çarpma
-`algebraMap E B_E e` olarak birebir (sadık) kalkar! -/
+For every field `E` and `a₀, a₁, a₂ : E`, under `dimThreePureQuatEmbed`, the RM scalar multiplication
+of `E` on `T_E = (Fin 3 → E)` lifts injectively (faithfully) as two-sided central multiplication
+`algebraMap E B_E e` on `B_E = ℍ[E, -a₀a₁, -a₁a₂]`! -/
 theorem dimThree_rm_action_lifts_to_kugaSatake_scalar_endomorphism {E : Type u} [Field E]
     (a₀ a₁ a₂ : E) :
     Function.Injective (algebraMap E ℍ[E, -(a₀ * a₁), -(a₁ * a₂)]) ∧
@@ -185,13 +184,13 @@ theorem dimThree_rm_action_lifts_to_kugaSatake_scalar_endomorphism {E : Type u} 
   · ext <;> simp [dimThreePureQuatEmbed, QuaternionAlgebra.algebraMap_eq]
   · ext <;> simp [QuaternionAlgebra.algebraMap_eq, mul_comm]
 
-/-- **VAN GEEMEN `dim_E T = 3` (`ρ ∈ {1, 4, 7, 10, 13, 16}`, ÖZELDE `ρ = 4, 10`) K3 KUGA–SATAKE
-RESMİ CLAY İNİŞİ (`k3_dimThree_rm_selfProd_clayHodge_of_ks_correspondence`)**:
-`b₂(S) = 22`, `1 ≤ ρ(S) ≤ 20`, gerçek RM (`2 ≤ [E : ℚ]`) ve `dim_E T = 3` sağlayan her K3
-yüzeyi `S` için:
-1. Kesin 6 rank `ρ ∈ {1, 4, 7, 10, 13, 16}` (`ρ = 10: 1024 → 8`, `ρ = 4: 65536 → 12`),
-2. Kuga–Satake yazışmasının `E = End_HS(T(S))` elemanlarını `S × S` üzerinde cebirsel sınıflara
-   çekmesi halinde koşulsuz resmi **`SatisfiesClayHodgeConjecture 4 (S × S)`** sağlanır! -/
+/-- **VAN GEEMEN `dim_E T = 3` (`ρ ∈ {1, 4, 7, 10, 13, 16}`, IN PARTICULAR `ρ = 4, 10`) K3 KUGA–SATAKE
+FORMAL CLAY DESCENT (`k3_dimThree_rm_selfProd_clayHodge_of_ks_correspondence`)**:
+For every K3 surface `S` satisfying `b₂(S) = 22`, `1 ≤ ρ(S) ≤ 20`, real RM (`2 ≤ [E : ℚ]`), and
+`dim_E T = 3`:
+1. The exact 6 ranks `ρ ∈ {1, 4, 7, 10, 13, 16}` (`ρ = 10: 1024 → 8`, `ρ = 4: 65536 → 12`),
+2. If the Kuga–Satake correspondence pulls back elements of `E = End_HS(T(S))` to algebraic
+   classes on `S × S`, then formal **`SatisfiesClayHodgeConjecture 4 (S × S)`** holds unconditionally! -/
 theorem k3_dimThree_rm_selfProd_clayHodge_of_ks_correspondence {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -237,7 +236,7 @@ theorem k3_dimThree_rm_selfProd_clayHodge_of_ks_correspondence {S : Scheme.{u}}
 
 end DimThreeVanGeemenKugaSatake
 
--- === BÖLÜM 2: dim_E T = 4 (ρ = 6, m = 4) Yarı-Spin / Diskriminant-Merkez Çift Clifford ===
+-- === SECTION 2: dim_E T = 4 (ρ = 6, m = 4) Half-Spin / Discriminant-Center Even Clifford ===
 
 section DimFourHalfSpinClifford
 
@@ -255,14 +254,14 @@ lemma diagQuadForm4_apply {E : Type u} [CommRing E] (a₀ a₁ a₂ a₃ : E) (x
       a₀ * (x 0 * x 0) + a₁ * (x 1 * x 1) + a₂ * (x 2 * x 2) + a₃ * (x 3 * x 3) := by
   simp [diagQuadForm4, QuadraticMap.sq_apply, smul_eq_mul]
 
-/-- `Cl⁺_E(diagQuadForm4 a₀ a₁ a₂ a₃)` içinde hacim elemanı `ω₄ = (e₀ e₁) * (e₂ e₃)`. -/
+/-- Volume element `ω₄ = (e₀ e₁) * (e₂ e₃)` in `Cl⁺_E(diagQuadForm4 a₀ a₁ a₂ a₃)`. -/
 def dimFourEvenCliffordVolume {E : Type u} [CommRing E] (a₀ a₁ a₂ a₃ : E) :
     CliffordAlgebra.even (diagQuadForm4 a₀ a₁ a₂ a₃) :=
   let Q := diagQuadForm4 a₀ a₁ a₂ a₃
   (CliffordAlgebra.even.ι Q).bilin (Pi.single 0 (1 : E)) (Pi.single 1 1) *
     (CliffordAlgebra.even.ι Q).bilin (Pi.single 2 (1 : E)) (Pi.single 3 1)
 
-/-- `M₂(B_E)` içinde `B_E[ω₄]/(ω₄² - D)` (`D = a₀ a₁ a₂ a₃`) altcebir modeli (`0 structure`!). -/
+/-- Subalgebra model `B_E[ω₄]/(ω₄² - D)` (`D = a₀ a₁ a₂ a₃`) inside `M₂(B_E)` (`0 structure`!). -/
 def dimFourEvenCliffordModel {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E) :
     Subalgebra E (Matrix (Fin 2) (Fin 2) ℍ[E, -(a₀ * a₁), -(a₁ * a₂)]) where
   carrier := { M | M 0 0 = M 1 1 ∧ M 0 1 = (a₀ * a₁ * a₂ * a₃) • M 1 0 }
@@ -285,7 +284,7 @@ def dimFourEvenCliffordModel {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E) :
   algebraMap_mem' r := by
     simp [Matrix.algebraMap_eq_diagonal]
 
-/-- `diagQuad4EvenHom` sol köşegen (`p`) kuaterniyon bileşeni. -/
+/-- Left diagonal (`p`) quaternion component of `diagQuad4EvenHom`. -/
 def diagQuad4BilinP {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E) (x y : Fin 4 → E) :
     ℍ[E, -(a₀ * a₁), -(a₁ * a₂)] :=
   ⟨a₀ * x 0 * y 0 + a₁ * x 1 * y 1 + a₂ * x 2 * y 2 + a₃ * x 3 * y 3,
@@ -293,7 +292,7 @@ def diagQuad4BilinP {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E) (x y : Fin 
    x 1 * y 2 - x 2 * y 1,
    a₁⁻¹ * (x 0 * y 2 - x 2 * y 0)⟩
 
-/-- `diagQuad4EvenHom` hacim (`q`) kuaterniyon bileşeni. -/
+/-- Volume (`q`) quaternion component of `diagQuad4EvenHom`. -/
 def diagQuad4BilinQ {E : Type u} [Field E] (a₀ a₁ a₂ : E) (x y : Fin 4 → E) :
     ℍ[E, -(a₀ * a₁), -(a₁ * a₂)] :=
   ⟨0,
@@ -351,7 +350,7 @@ lemma diagQuad4Bilin_contract_mid_q {E : Type u} [Field E] (a₀ a₁ a₂ a₃ 
       smul_eq_mul, mul_inv]
     field_simp [ha₀, ha₁, ha₂]; ring
 
-/-- `Cl⁺_E(diagQuadForm4) → dimFourEvenCliffordModel` için `EvenHom` çekirdeği. -/
+/-- `EvenHom` kernel for `Cl⁺_E(diagQuadForm4) → dimFourEvenCliffordModel`. -/
 def diagQuad4EvenHom {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E)
     (ha₀ : a₀ ≠ 0) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) :
     CliffordAlgebra.EvenHom (diagQuadForm4 a₀ a₁ a₂ a₃)
@@ -405,8 +404,7 @@ def diagQuad4EvenHom {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E)
       rw [Algebra.mul_smul_comm, ← Algebra.smul_mul_assoc, add_comm]
       exact hp_mid
 
-/-- Yardımcı: `Fin 4 → E` ortogonal taban vektörlerinin `Cl(diagQuadForm4)` içinde
-anti-komütasyonu. -/
+/-- Helper: anticommutation of `Fin 4 → E` orthogonal basis vectors inside `Cl(diagQuadForm4)`. -/
 lemma diagQuadForm4_iota_anticomm {E : Type u} [CommRing E] (a₀ a₁ a₂ a₃ : E)
     (i j : Fin 4) (hij : i ≠ j) :
     CliffordAlgebra.ι (diagQuadForm4 a₀ a₁ a₂ a₃) (Pi.single i (1 : E)) *
@@ -523,8 +521,8 @@ def quaternionToDiagClifford4Base {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : 
       module
     commutes' := fun r ↦ by simp [QuaternionAlgebra.algebraMap_eq] }
 
-/-- Yardımcı: Hacim elemanı `ω₄` kare özdeşliği `ω₄² = algebraMap E _ (a₀ * a₁ * a₂ * a₃)` ve
-taban çift elemanlarıyla değişmesi. -/
+/-- Helper: square identity `ω₄² = algebraMap E _ (a₀ * a₁ * a₂ * a₃)` of the volume element `ω₄` and
+its commutation with even basis elements. -/
 lemma dimFourVolume_sq_and_comm_base {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E) :
     let ω := dimFourEvenCliffordVolume a₀ a₁ a₂ a₃
     ω * ω = algebraMap E _ (a₀ * a₁ * a₂ * a₃) ∧
@@ -624,7 +622,7 @@ lemma dimFourVolume_sq_and_comm_base {E : Type u} [Field E] (a₀ a₁ a₂ a₃
     simp only [mul_add, add_mul, Algebra.mul_smul_comm, Algebra.smul_mul_assoc, Algebra.commutes,
       hcomm_pair 0 1, hcomm_pair 1 2, hcomm_pair 0 2]
 
-/-- Ters yön `dimFourEvenCliffordModel →ₐ[E] Cl⁺_E(diagQuadForm4)` cebir morfizması. -/
+/-- Reverse algebra morphism `dimFourEvenCliffordModel →ₐ[E] Cl⁺_E(diagQuadForm4)`. -/
 def dimFourModelToEvenClifford {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E) :
     dimFourEvenCliffordModel a₀ a₁ a₂ a₃ →ₐ[E]
       CliffordAlgebra.even (diagQuadForm4 a₀ a₁ a₂ a₃) :=
@@ -827,9 +825,9 @@ lemma dimFour_evenClifford_model_comp_lift {E : Type u} [Field E] (a₀ a₁ a�
   rw [hnorm1, hnorm2, hnorm3, hnorm4]
   module
 
-/-- **`dim_E T = 4` ÇİFT CLIFFORD ↔ `B_E[ω₄]/(ω₄² - D)` AÇIK `E`-CEBİR İZOMORFİZMASI
+/-- **`dim_E T = 4` EVEN CLIFFORD ↔ `B_E[ω₄]/(ω₄² - D)` EXPLICIT `E`-ALGEBRA ISOMORPHISM
 (`dimFour_evenClifford_equiv_model`)**:
-Her `E` cismi ve `a₀, a₁, a₂ ≠ 0` için
+For every field `E` and `a₀, a₁, a₂ ≠ 0`,
 `Cl⁺_E(diag(a₀,a₁,a₂,a₃)) ≃ₐ[E] dimFourEvenCliffordModel`! -/
 def dimFour_evenClifford_equiv_model {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E)
     (ha₀ : a₀ ≠ 0) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) :
@@ -842,9 +840,9 @@ def dimFour_evenClifford_equiv_model {E : Type u} [Field E] (a₀ a₁ a₂ a₃
     (dimFour_evenClifford_lift_comp_model a₀ a₁ a₂ a₃ ha₀ ha₁ ha₂)
     (dimFour_evenClifford_model_comp_lift a₀ a₁ a₂ a₃ ha₀ ha₁ ha₂)
 
-/-- **HACİM ELEMANI `ω₄` MERKEZÎLİĞİ & KARE YASASI (`dimFour_volume_central_and_sq`)**:
-Her `E` cismi ve `a₀, a₁, a₂ ≠ 0` için `ω₄ = e₀₁ * e₂₃ ∈ Cl⁺_E(diag(a₀,a₁,a₂,a₃))` tüm çift
-Clifford cebirinin merkezindedir (`∀ z, ω₄ * z = z * ω₄`) ve `ω₄² = algebraMap E _ (a₀a₁a₂a₃)`. -/
+/-- **CENTRALITY & SQUARE LAW OF THE VOLUME ELEMENT `ω₄` (`dimFour_volume_central_and_sq`)**:
+For every field `E` and `a₀, a₁, a₂ ≠ 0`, `ω₄ = e₀₁ * e₂₃ ∈ Cl⁺_E(diag(a₀,a₁,a₂,a₃))` lies in
+the center of the entire even Clifford algebra (`∀ z, ω₄ * z = z * ω₄`) and `ω₄² = algebraMap E _ (a₀a₁a₂a₃)`. -/
 theorem dimFour_volume_central_and_sq {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E)
     (ha₀ : a₀ ≠ 0) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) :
     let ω := dimFourEvenCliffordVolume a₀ a₁ a₂ a₃
@@ -882,12 +880,12 @@ theorem dimFour_volume_central_and_sq {E : Type u} [Field E] (a₀ a₁ a₂ a�
   have hz1 : (e z).val 0 1 = (a₀ * a₁ * a₂ * a₃) • (e z).val 1 0 := (e z).prop.2
   fin_cases i <;> fin_cases j <;> simp [hz0, hz1, Algebra.smul_mul_assoc, Algebra.mul_smul_comm]
 
-/-- **`dim_E T = 4` ÇİFT CLIFFORD EVRENSEL BOYUT YASASI (`dimFour_evenClifford_finrank_eq_eight`)**:
-Her `E` cismi (`Algebra ℚ E`, `Module.Finite ℚ E`) ve `a₀, a₁, a₂ ≠ 0` için:
+/-- **`dim_E T = 4` EVEN CLIFFORD UNIVERSAL DIMENSION LAW (`dimFour_evenClifford_finrank_eq_eight`)**:
+For every field `E` (`Algebra ℚ E`, `Module.Finite ℚ E`) and `a₀, a₁, a₂ ≠ 0`:
 1. `Module.finrank E (Cl⁺_E(diag(a₀,a₁,a₂,a₃))) = 8`,
 2. `Module.finrank ℚ (Cl⁺_E(diag(a₀,a₁,a₂,a₃))) = 8 * Module.finrank ℚ E`
-(özelde `ρ = 6, m = 4` K3 yüzeyinde `dim_ℚ Cl⁺_E = 32`, yani indirgenmiş yarı-spin Kuga–Satake
-boyutu klasik `2^{14} = 16.384`'ten **`16`**'ya çöker)! -/
+(in particular, on a `ρ = 6, m = 4` K3 surface, `dim_ℚ Cl⁺_E = 32`, i.e. the reduced half-spin
+Kuga–Satake dimension collapses from the classical `2^{14} = 16,384` down to **`16`**)! -/
 theorem dimFour_evenClifford_finrank_eq_eight {E : Type u} [Field E]
     [Algebra ℚ E] [Module.Finite ℚ E] (a₀ a₁ a₂ a₃ : E)
     (ha₀ : a₀ ≠ 0) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) :
@@ -914,11 +912,11 @@ theorem dimFour_evenClifford_finrank_eq_eight {E : Type u} [Field E]
   rw [hE, mul_comm] at hmul
   exact hmul.symm
 
-/-- **KARE DİSKRİMİNANT YARI-SPİN AYRIŞIMI (`Cl⁺_E(T_E) ≃ₐ[E] B_E × B_E`)
+/-- **SQUARE-DISCRIMINANT HALF-SPIN DECOMPOSITION (`Cl⁺_E(T_E) ≃ₐ[E] B_E × B_E`)
 (`dimFour_evenClifford_split_equiv_prod_quaternion`)**:
-`a₀ a₁ a₂ a₃ = d²` (`d ≠ 0`, `2 ≠ 0` in `E`) halinde `Cl⁺_E(diag(a₀,a₁,a₂,a₃))` merkezî dik
-idempotentler `p_± = (1 ± d⁻¹ ω₄) / 2` ile iki kuaterniyon cebirinin çarpımına kesin
-`E`-izomorfiktir (`ρ = 6, m = 4` K3 yüzeyinde `16 = 8 + 8` yarı-spin ayrışımı)! -/
+When `a₀ a₁ a₂ a₃ = d²` (`d ≠ 0`, `2 ≠ 0` in `E`), `Cl⁺_E(diag(a₀,a₁,a₂,a₃))` is strictly
+`E`-isomorphic to the product of two quaternion algebras via the central orthogonal idempotents
+`p_± = (1 ± d⁻¹ ω₄) / 2` (`16 = 8 + 8` half-spin splitting on a `ρ = 6, m = 4` K3 surface)! -/
 def dimFour_evenClifford_split_equiv_prod_quaternion {E : Type u} [Field E]
     (a₀ a₁ a₂ a₃ d : E) (ha₀ : a₀ ≠ 0) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0)
     (hd : d ≠ 0) (h2 : (2 : E) ≠ 0) (hdisc : a₀ * a₁ * a₂ * a₃ = d * d) :
@@ -973,23 +971,23 @@ def dimFour_evenClifford_split_equiv_prod_quaternion {E : Type u} [Field E]
 
 end DimFourHalfSpinClifford
 
--- === BÖLÜM 3: 4 Bileşik-RM K3 Rankının 3 + 1 Kesin Daralması & Resmi Clay Ana Sentezi ===
+-- === SECTION 3: Exact 3 + 1 Narrowing of the 4 Composite-RM K3 Ranks & Formal Clay Master Synthesis ===
 
 section Phase55K3MasterSynthesis
 
-/-- **FAZ 55C ANA SENTEZİ: 4 BİLEŞİK-RM K3 RANKININ `3 + 1` KESİN DARALMASI (`ρ ∈ {4, 6, 10}`
-vs. TEK YÜKSEK-BOYUTLU AÇIK RANK `ρ = 2`)
+/-- **PHASE 55C MASTER SYNTHESIS: EXACT `3 + 1` NARROWING OF THE 4 COMPOSITE-RM K3 RANKS (`ρ ∈ {4, 6, 10}`
+vs. SINGLE HIGH-DIMENSIONAL OPEN RANK `ρ = 2`)
 (`k3_phase55_quaternionic_and_halfSpin_master_synthesis`)**:
-Her `b₂ = 22`, `h^{2,0} = 1`, `1 ≤ ρ ≤ 20`, bileşik-dereceli RM K3 yüzeyi `S` için:
-1. **Kesin `3 + 1` daralma**:
-   - Kuaterniyonik (`dim_E T = 3`, Van Geemen KS): `ρ = 10` (`1024 → 8`), `ρ = 4` (`65536 → 12`),
-   - Yarı-spin (`dim_E T = 4`, `Cl⁺_E` boyut `8m = 32`, KS `16 = 8 + 8`):
+For every composite-degree RM K3 surface `S` with `b₂ = 22`, `h^{2,0} = 1`, `1 ≤ ρ ≤ 20`:
+1. **Exact `3 + 1` narrowing**:
+   - Quaternionic (`dim_E T = 3`, Van Geemen KS): `ρ = 10` (`1024 → 8`), `ρ = 4` (`65536 → 12`),
+   - Half-spin (`dim_E T = 4`, `Cl⁺_E` dimension `8m = 32`, KS `16 = 8 + 8`):
      **`ρ = 6` (`16384 → 16`)**,
-   - Tek kalan yüksek-boyutlu (`dim_E T = 5 > 4`) bileşik-RM rankı: **`ρ = 2` (`m = 4, t = 20`)**!
-2. Tüm `dim_E T ≤ 4` bileşik-RM ranklarında (`ρ ∈ {4, 6, 10}`) indirgenmiş KS boyutu klasik
-   `2^{20 - ρ}` boyutundan kesin küçüktür!
-3. `E`-endomorfizmalarının cebirselliği (Kuga–Satake inişi) altında resmi
-   **`SatisfiesClayHodgeConjecture 4 (S × S)`** koşulsuz sağlanır! -/
+   - Unique remaining high-dimensional (`dim_E T = 5 > 4`) composite-RM rank: **`ρ = 2` (`m = 4, t = 20`)**!
+2. For all composite-RM ranks with `dim_E T ≤ 4` (`ρ ∈ {4, 6, 10}`), the reduced KS dimension is
+   strictly smaller than the classical dimension `2^{20 - ρ}`!
+3. Under algebraicity of `E`-endomorphisms (Kuga–Satake descent), formal
+   **`SatisfiesClayHodgeConjecture 4 (S × S)`** holds unconditionally! -/
 theorem k3_phase55_quaternionic_and_halfSpin_master_synthesis {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -1017,7 +1015,7 @@ theorem k3_phase55_quaternionic_and_halfSpin_master_synthesis {S : Scheme.{u}}
       (t = 3 * m ∧ ρ = 4 ∧ m = 6 ∧ 2 * m = 12 ∧ 2 ^ (20 - ρ) = 65536) ∨
       (t = 4 * m ∧ ρ = 6 ∧ m = 4 ∧ 4 * m = 16 ∧ 2 ^ (20 - ρ) = 16384)) ∨
      (t = 5 * m ∧ ρ = 2 ∧ m = 4 ∧ t = 20)) ∧
-    -- 2. Kuga–Satake `E`-endomorfizma cebirselliği ⇒ koşulsuz resmi `ClayHodge(S × S)`:
+    -- 2. Kuga–Satake `E`-endomorphism algebraicity ⇒ unconditional formal `ClayHodge(S × S)`:
     ((∀ f ∈ surfaceTranscendentalHodgeEndAlg toSpecS,
         ∃ α : surfaceProdTranscendentalHodge toSpecS toSpecS,
           α.val ∈ canonicalAlgebraicClasses (2 + 2) (fiberProdToSpecC toSpecS toSpecS) 2 ∧

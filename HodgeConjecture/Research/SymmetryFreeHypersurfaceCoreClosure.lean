@@ -10,34 +10,34 @@ public import HodgeConjecture.Research.UniversalPiolaGaugeIdealPropagationParity
 public import HodgeConjecture.Research.ProductCY4F1SaturationAndSexticNoetherLefschetzClosure
 
 /-!
-# Faz 147 (Rapor 53): Simetrisiz Hiperyüzey (`d ≥ 6`) Milenyum Çekirdeği Kapanışı —
-Evrensel `n × n` Piola Diverjansı, Sıfır-`P₁` Kaldırma, Tüm Tam-Kesişim `5 × 5` Piola,
-Horrocks–Mumford `A₁₀` (`148 → 147 → 146`) & Rapor 16 Düzeltmesi, Tüm-Derece `d ≥ 6` `ℚ`-`Ob₂`
-İndirgenmemişliği, Tek-Yüzey Topu Duvarı & Yarı-Kararlı Chow–Griffiths Kilidi
+# Phase 147 (Report 53): Symmetry-Free Hypersurface (`d ≥ 6`) Millennium Core Closure —
+Universal `n × n` Piola Divergence, Zero-`P₁` Lifting, All Complete-Intersection `5 × 5` Piola,
+Horrocks–Mumford `A₁₀` (`148 → 147 → 146`) & Report 16 Correction, All-Degree `d ≥ 6` `ℚ`-`Ob₂`
+Non-Reducedness, Single-Surface Cannon Wall & Semistable Chow–Griffiths Lock
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), doğrudan simetrisiz `d ≥ 6` hiperyüzey (`X_d⁴ ⊂ ℙ⁵`) Milenyum çekirdeğine
-odaklanan **7 kamusal teoremi** Lean 4 + Mathlib4 çekirdeğinde koşulsuz biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) unconditionally formalizes in the Lean 4 + Mathlib4 kernel **7 public theorems**
+directly targeting the symmetry-free `d ≥ 6` hypersurface (`X_d⁴ ⊂ ℙ⁵`) Millennium core:
 
-1. `adjugate_polyDiv_eq_zero`: Her `CommRing R` ve her `n : ℕ` için herhangi bir
-   `L : Fin n → MvPolynomial (Fin n) R` Jacobian'ının ek-matris sütunlarının diverjansı özdeş `0`.
-2. `logSyzygy_zeroP1_threeStep_lift`: Her `CommRing R`, `n : ℕ` için diverjanssız log-siziji
-   `P₂` üzerinde tam 3-adımlı sıfır-`P₁` kaldırma + simetrisiz afin doğrusal aile (`F + G * H₀`).
-3. `all_CI_5x5_piola_zeroP1_lift`: Her `CommRing R` ve keyfi `f₀, f₁, f₂, Q₀, Q₁, Q₂` için
-   `F = f₀ Q₀ + f₁ Q₁ + f₂ Q₂` üzerinde hem `G = f_a` hem liaison `G = Q_a` sıfır-`P₁` kaldırması.
-4. `cy4_semiregularity_ob2_vanishing_iff_nondegenerate`: Her `Field K` üzerinde CY4 yarı-düzenlilik
-   `Ob₂ = 0 ↔ W ⊓ W⊥ = ⊥` denkliği + Horrocks–Mumford `A₁₀ ⊂ X₆⁴` `148 → 147 → 146` katmanlaşması,
-   Rapor 16 (`275 → 278`) düzeltme kilidi ve açık rank-3 `2 × 2` simetrik matris tanıkları.
-5. `all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q`: Tüm `d ≥ 3` için `F_zero^(d)` global
-   `ℂ`-düzgünlüğü, tüm `d ≥ 4` `Π₁ ∪_L Π₂` Hilbert/boşluk özdeşlikleri, evrensel `6 × 6` Piola
-   liaison kimliği `A_Pi1 + A_Pi2 = A_Q2`, ve **saf `ℚ`** (`0 decide`, `0 mod-p`!) üzerinde tüm
-   `d ≥ 6` ve her sıfırsız `q(x₄, x₅)` için `Φ₁(G_q; P_q) ∉ J(F_zero^(d)) + (A_Pi1 - A_Pi2)`.
-6. `all_degree_single_smooth_surface_wall_and_semistable_chow_lock`: Tüm-derece tek-düzgün-yüzey
-   öz-kesişim özdeşliği, CY4 normal-demet eşitliği & `d ≥ 6` alt sınırı, keskin `κ ≤ 1` sınırı
-   (`ℙ²` & `V₄` eşitliği), sonlu top (`343.5`), CI tavanı (`121.5`), bölünmüş çarpım (`484 > 462`),
-   kanonik yüzey duvarı (`≤ 312 < 343.5`), tüm-derece `mult-(d-1)` Steenbrink kimlikleri ve soyut
-   taban-değişimi-değişmez `ℚ`-modül Chow–Griffiths kilidi (`0 structure`).
-7. `phase147_symmetry_free_core_master_synthesis`: Teorem 1–6'nın birleşik ana sentezi.
+1. `adjugate_polyDiv_eq_zero`: For every `CommRing R` and every `n : ℕ`, the divergence of the
+   adjugate columns of the Jacobian of any `L : Fin n → MvPolynomial (Fin n) R` is identically `0`.
+2. `logSyzygy_zeroP1_threeStep_lift`: For every `CommRing R`, `n : ℕ`, full 3-step zero-`P₁` lifting
+   on a divergence-free log-syzygy `P₂` + symmetry-free affine linear family (`F + G * H₀`).
+3. `all_CI_5x5_piola_zeroP1_lift`: For every `CommRing R` and arbitrary `f₀, f₁, f₂, Q₀, Q₁, Q₂`,
+   zero-`P₁` lifting for both `G = f_a` and liaison `G = Q_a` on `F = f₀ Q₀ + f₁ Q₁ + f₂ Q₂`.
+4. `cy4_semiregularity_ob2_vanishing_iff_nondegenerate`: Over every `Field K`, the CY4 semiregularity
+   equivalence `Ob₂ = 0 ↔ W ⊓ W⊥ = ⊥` + Horrocks–Mumford `A₁₀ ⊂ X₆⁴` `148 → 147 → 146` stratification,
+   Report 16 (`275 → 278`) correction lock, and explicit rank-3 `2 × 2` symmetric matrix witnesses.
+5. `all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q`: Global `ℂ`-smoothness of `F_zero^(d)` for all `d ≥ 3`,
+   all-degree `d ≥ 4` `Π₁ ∪_L Π₂` Hilbert/gap identities, universal `6 × 6` Piola
+   liaison identity `A_Pi1 + A_Pi2 = A_Q2`, and over **pure `ℚ`** (`0 decide`, `0 mod-p`!) for all
+   `d ≥ 6` and every nonzero `q(x₄, x₅)`, `Φ₁(G_q; P_q) ∉ J(F_zero^(d)) + (A_Pi1 - A_Pi2)`.
+6. `all_degree_single_smooth_surface_wall_and_semistable_chow_lock`: All-degree single-smooth-surface
+   self-intersection identity, CY4 normal-bundle equality & `d ≥ 6` lower bound, sharp `κ ≤ 1` bound
+   (`ℙ²` & `V₄` equality), finite cannon (`343.5`), CI ceiling (`121.5`), split product (`484 > 462`),
+   canonical surface wall (`≤ 312 < 343.5`), all-degree `mult-(d-1)` Steenbrink identities, and abstract
+   basis-change-invariant `ℚ`-module Chow–Griffiths lock (`0 structure`).
+7. `phase147_symmetry_free_core_master_synthesis`: Unified master synthesis of Theorems 1–6.
 -/
 
 @[expose] public section
@@ -47,11 +47,11 @@ open MvPolynomial
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Evrensel `n × n` Jacobian Ek-Matris Piola Diverjans Teoremi (`∀ R, ∀ n`) ===
+-- === SECTION 1: Universal `n × n` Jacobian Adjugate Piola Divergence Theorem (`∀ R, ∀ n`) ===
 
 section UniversalAdjugatePiola
 
-/-- Yardımcı: `pderiv` sonlu çarpım üzerinde Leibniz kuralını sağlar. -/
+/-- Helper: `pderiv` satisfies the Leibniz rule over a finite product. -/
 private lemma pderiv_finset_prod {R : Type*} [CommRing R] {n : ℕ} {ι : Type*} [DecidableEq ι]
     (a : Fin n) (s : Finset ι) (f : ι → MvPolynomial (Fin n) R) :
     pderiv a (∏ i ∈ s, f i) = ∑ j ∈ s, pderiv a (f j) * ∏ i ∈ s.erase j, f i := by
@@ -67,11 +67,11 @@ private lemma pderiv_finset_prod {R : Type*} [CommRing R] {n : ℕ} {ι : Type*}
       intro hmem; exact hx (Finset.mem_of_mem_erase hmem))]
     ring
 
-/-- **TEOREM 1 (`adjugate_polyDiv_eq_zero` — Evrensel Tüm-Karakteristik `n × n` Piola Kimliği)**:
-Herhangi bir değişmeli halka `R` (karakteristik `2` dâhil!), herhangi bir boyut `n : ℕ`,
-herhangi bir `L : Fin n → MvPolynomial (Fin n) R` ve herhangi bir `r : Fin n` için Jacobian
-matrisi `J := Matrix.of fun i j ↦ pderiv j (L i)` olmak üzere, ek-matrisin `r`-inci sütun vektör
-alanının diverjansı özdeş sıfırdır: **`polyDiv (fun k ↦ J.adjugate k r) = 0`**! -/
+/-- **THEOREM 1 (`adjugate_polyDiv_eq_zero` — Universal All-Characteristic `n × n` Piola Identity)**:
+For any commutative ring `R` (including characteristic `2`!), any dimension `n : ℕ`,
+any `L : Fin n → MvPolynomial (Fin n) R` and any `r : Fin n`, with Jacobian
+matrix `J := Matrix.of fun i j ↦ pderiv j (L i)`, the divergence of the `r`-th column vector
+field of the adjugate matrix is identically zero: **`polyDiv (fun k ↦ J.adjugate k r) = 0`**! -/
 theorem adjugate_polyDiv_eq_zero {R : Type*} [CommRing R] {n : ℕ}
     (L : Fin n → MvPolynomial (Fin n) R) (r : Fin n) :
     let J : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) R) :=
@@ -163,18 +163,18 @@ theorem adjugate_polyDiv_eq_zero {R : Type*} [CommRing R] {n : ℕ}
 
 end UniversalAdjugatePiola
 
--- === BÖLÜM 2: Log-Siziji Sıfır-`P₁` 3-Adımlı Kaldırma & Tüm Tam-Kesişim `5 × 5` Piola ===
+-- === SECTION 2: Log-Syzygy Zero-`P₁` 3-Step Lifting & All Complete-Intersection `5 × 5` Piola ===
 
 section ZeroP1LiftAndAllCI
 
-/-- **TEOREM 2 (`logSyzygy_zeroP1_threeStep_lift`)**:
-Her `CommRing R`, her `n : ℕ` için diverjanssız (`polyDiv P₂ = 0`) ve `G`-teğet
-(`polyDot P₂ (polyGrad G) = 0`) log-siziji `P₂` üzerinde `2 * (P₂ · ∇F) = G * A` sağlanıyorsa:
-1. Tüm `k : ℕ` için `Φ_k(G; P₂) = 0`, `P₁ = 0` ve `H = 0` ile tam 3-adımlı `(I')–(III')`
-   kesinlik sistemi ve `G³ A + transferDiff F G P₂ 0 = 0` sağlanır;
-2. **Simetrisiz Afin Doğrusal Aile Kaldırması:** Herhangi bir `H₀ ∈ R[x₀..x_{n-1}]` için
-   `F' := F + G * H₀` ve `A' := A + 2 * (P₂ · ∇H₀)` aynı `P₂` ile `2 * (P₂ · ∇F') = G * A'`
-   ve tam sıfır-`P₁` 3-adımlı kaldırmayı sağlar! -/
+/-- **THEOREM 2 (`logSyzygy_zeroP1_threeStep_lift`)**:
+For every `CommRing R`, every `n : ℕ`, if `2 * (P₂ · ∇F) = G * A` holds on a divergence-free (`polyDiv P₂ = 0`) and `G`-tangent
+(`polyDot P₂ (polyGrad G) = 0`) log-syzygy `P₂`:
+1. For all `k : ℕ`, `Φ_k(G; P₂) = 0`, and with `P₁ = 0` and `H = 0` the full 3-step `(I')–(III')`
+   exactness system and `G³ A + transferDiff F G P₂ 0 = 0` hold;
+2. **Symmetry-Free Affine Linear Family Lifting:** For any `H₀ ∈ R[x₀..x_{n-1}]`,
+   `F' := F + G * H₀` and `A' := A + 2 * (P₂ · ∇H₀)` satisfy `2 * (P₂ · ∇F') = G * A'`
+   and full zero-`P₁` 3-step lifting with the same `P₂`! -/
 theorem logSyzygy_zeroP1_threeStep_lift {R : Type*} [CommRing R] {n : ℕ}
     (F G A : MvPolynomial (Fin n) R) (P₂ : Fin n → MvPolynomial (Fin n) R)
     (hdiv : polyDiv P₂ = 0) (hG : polyDot P₂ (polyGrad G) = 0)
@@ -228,7 +228,7 @@ theorem logSyzygy_zeroP1_threeStep_lift {R : Type*} [CommRing R] {n : ℕ}
     simpa using h.1
   exact ⟨hF', h2', h3', htr'⟩
 
-/-- Yardımcı: Cramer kuralıyla ek-matris sütununun `L i` gradyanıyla nokta çarpımı. -/
+/-- Helper: dot product of an adjugate column with the gradient of `L i` via Cramer's rule. -/
 private lemma adjugate_polyDot_grad {R : Type*} [CommRing R] {n : ℕ}
     (L : Fin n → MvPolynomial (Fin n) R) (i r : Fin n) :
     let J : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) R) :=
@@ -246,12 +246,12 @@ private lemma adjugate_polyDot_grad {R : Type*} [CommRing R] {n : ℕ}
     _ = J.det * (if i = r then 1 else 0) := hmul
     _ = if i = r then J.det else 0 := by split_ifs <;> simp
 
-/-- **TEOREM 3 (`all_CI_5x5_piola_zeroP1_lift` — Tüm Tam-Kesişim Yüzeyleri `5 × 5` Piola)**:
-Her `CommRing R` ve keyfi `f₀, f₁, f₂, Q₀, Q₁, Q₂ ∈ R[x₀..x₅]` için
+/-- **THEOREM 3 (`all_CI_5x5_piola_zeroP1_lift` — All Complete-Intersection Surfaces `5 × 5` Piola)**:
+For every `CommRing R` and arbitrary `f₀, f₁, f₂, Q₀, Q₁, Q₂ ∈ R[x₀..x₅]`, with
 `F = f₀ Q₀ + f₁ Q₁ + f₂ Q₂`, `L = ![f₀, f₁, f₂, Q₀, Q₁, Q₂]`, `J_{ij} = ∂_j L_i`,
-`A_CI = det J`, `P r k = (adj J)_{k, r}` olmak üzere, her `a : Fin 3` için HEM `G = f_a`
-(`r = 3 + a`) HEM liaison `G = Q_a` (`r = a`) durumunda:
-`div(P r) = 0`, `P r · ∇G = 0`, `P r · ∇F = G · A_CI`, `∀ k, Φ_k(G; P r) = 0` ve
+`A_CI = det J`, `P r k = (adj J)_{k, r}`, for every `a : Fin 3`, in BOTH the `G = f_a`
+(`r = 3 + a`) AND liaison `G = Q_a` (`r = a`) cases:
+`div(P r) = 0`, `P r · ∇G = 0`, `P r · ∇F = G · A_CI`, `∀ k, Φ_k(G; P r) = 0`, and
 `G³ (2 A_CI) + transferDiff F G (P r) 0 = 0`! -/
 theorem all_CI_5x5_piola_zeroP1_lift {R : Type*} [CommRing R]
     (f₀ f₁ f₂ Q₀ Q₁ Q₂ : MvPolynomial (Fin 6) R) :
@@ -320,7 +320,7 @@ theorem all_CI_5x5_piola_zeroP1_lift {R : Type*} [CommRing R]
 
 end ZeroP1LiftAndAllCI
 
--- === BÖLÜM 3: CY4 Yarı-Düzenlilik `Ob₂ = 0 ↔ W ⊓ W⊥ = ⊥` & Horrocks–Mumford `A₁₀` Kilidi ===
+-- === SECTION 3: CY4 Semiregularity `Ob₂ = 0 ↔ W ⊓ W⊥ = ⊥` & Horrocks–Mumford `A₁₀` Lock ===
 
 section CY4SemiregularityAndHorrocksMumford
 
@@ -328,20 +328,20 @@ section CY4SemiregularityAndHorrocksMumford
 def p147Sym2 {K : Type*} (a b c : K) : Matrix (Fin 2) (Fin 2) K :=
   !![a, b; b, c]
 
-/-- **TEOREM 4 (`cy4_semiregularity_ob2_vanishing_iff_nondegenerate`)**:
-1. **Evrensel CY4 Yarı-Düzenlilik `Ob₂` Denkliği (`∀ Field K`):**
-   Sonlu boyutlu `V, T`, izomorfizma `B : V ≃ₗ[K] Dual K V` ve `ob : T →ₗ[K] V` için
+/-- **THEOREM 4 (`cy4_semiregularity_ob2_vanishing_iff_nondegenerate`)**:
+1. **Universal CY4 Semiregularity `Ob₂` Equivalence (`∀ Field K`):**
+   For finite-dimensional `V, T`, isomorphism `B : V ≃ₗ[K] Dual K V`, and `ob : T →ₗ[K] V`, with
    `W := range ob`, `Wperp := ker(W.subtype.dualMap ∘ B)`, `π := ob.dualMap ∘ B`, `nab := π ∘ ob`:
    - `ker π = Wperp`,
    - `finrank(range nab) + finrank(W ⊓ Wperp) = finrank W`,
    - `range nab ≤ range π`, `finrank(range π) = finrank W`,
    - **`range nab = range π ↔ W ⊓ Wperp = ⊥`**!
-2. **Horrocks–Mumford `A₁₀ ⊂ X₆⁴` `148 → 147 → 146` Katmanlaşması & Rapor 16 Düzeltme Kilidi:**
+2. **Horrocks–Mumford `A₁₀ ⊂ X₆⁴` `148 → 147 → 146` Stratification & Report 16 Correction Lock:**
    `h⁰(𝒪_{A₁₀}(6)) - dim Hilb(A₁₀ ⊂ ℙ⁵) = 180 - 32 = 148 < 150 = [A₁₀]²`,
-   jenerik kodboyut `148` (`dim = 426 - 148 = 278 > 270`, Rapor 16'daki `275` kodim-3
-   `rk = 0` katmanıdır!), `rk = 1` (`426 - 147 = 279`, katman `277 > 270`), `rk = 0`
-   (`426 - 146 = 280`, katman `275 > 270`), ve `Sym₂(ℚ)` (`dim = 3`) üzerinde açık `rk = 2, 1, 0`
-   simetrik `2 × 2` matris tanıkları! -/
+   generic codimension `148` (`dim = 426 - 148 = 278 > 270`; `275` in Report 16 is the codim-3
+   `rk = 0` stratum!), `rk = 1` (`426 - 147 = 279`, stratum `277 > 270`), `rk = 0`
+   (`426 - 146 = 280`, stratum `275 > 270`), and explicit `rk = 2, 1, 0`
+   symmetric `2 × 2` matrix witnesses over `Sym₂(ℚ)` (`dim = 3`)! -/
 theorem cy4_semiregularity_ob2_vanishing_iff_nondegenerate :
     (∀ {K : Type*} [Field K] {V T : Type*}
       [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -484,7 +484,7 @@ theorem cy4_semiregularity_ob2_vanishing_iff_nondegenerate :
 
 end CY4SemiregularityAndHorrocksMumford
 
--- === BÖLÜM 4: Tüm-Derece `d ≥ 6` Düzgün `F_zero^(d)` & Saf `ℚ` İndirgenmemiş `Ob₂` ===
+-- === SECTION 4: All-Degree `d ≥ 6` Smooth `F_zero^(d)` & Pure `ℚ` Non-Reduced `Ob₂` ===
 
 section AllDegreeFzeroNonreducedOb2
 
@@ -495,27 +495,27 @@ noncomputable def p147Fzero {R : Type*} [CommRing R] (d : ℕ) : MvPolynomial (F
   X 1 * (2 * X 1 ^ (d - 1) + X 5 ^ (d - 1)) +
   X 2 * X 3 * (X 2 ^ (d - 2) + 3 * X 3 ^ (d - 2))
 
-/-- `6 × 6` Piola determinantı `det(∂_j (L i))`. -/
+/-- `6 × 6` Piola determinant `det(∂_j (L i))`. -/
 noncomputable def p147PiolaDet6 {R : Type*} [CommRing R]
     (L : Fin 6 → MvPolynomial (Fin 6) R) : MvPolynomial (Fin 6) R :=
   (Matrix.of fun i j : Fin 6 ↦ pderiv j (L i)).det
 
-/-- `Π₁ = {x₀ = x₁ = x₂ = 0}` Piola determinantı (`F = x₀ A₀ + x₁ A₁ + x₂ x₃ B`). -/
+/-- `Π₁ = {x₀ = x₁ = x₂ = 0}` Piola determinant (`F = x₀ A₀ + x₁ A₁ + x₂ x₃ B`). -/
 noncomputable def p147APi1 {R : Type*} [CommRing R]
     (A₀ A₁ B : MvPolynomial (Fin 6) R) : MvPolynomial (Fin 6) R :=
   p147PiolaDet6 ![X 0, X 1, X 2, A₀, A₁, X 3 * B]
 
-/-- `Π₂ = {x₀ = x₁ = x₃ = 0}` Piola determinantı (`F = x₀ A₀ + x₁ A₁ + x₂ x₃ B`). -/
+/-- `Π₂ = {x₀ = x₁ = x₃ = 0}` Piola determinant (`F = x₀ A₀ + x₁ A₁ + x₂ x₃ B`). -/
 noncomputable def p147APi2 {R : Type*} [CommRing R]
     (A₀ A₁ B : MvPolynomial (Fin 6) R) : MvPolynomial (Fin 6) R :=
   p147PiolaDet6 ![X 0, X 1, X 3, A₀, A₁, X 2 * B]
 
-/-- `Q₂ = {x₀ = x₁ = x₂ x₃ = 0}` Piola determinantı (`F = x₀ A₀ + x₁ A₁ + x₂ x₃ B`). -/
+/-- `Q₂ = {x₀ = x₁ = x₂ x₃ = 0}` Piola determinant (`F = x₀ A₀ + x₁ A₁ + x₂ x₃ B`). -/
 noncomputable def p147AQ2 {R : Type*} [CommRing R]
     (A₀ A₁ B : MvPolynomial (Fin 6) R) : MvPolynomial (Fin 6) R :=
   p147PiolaDet6 ![X 0, X 1, X 2 * X 3, A₀, A₁, B]
 
-/-- `6`-değişkenli monom üssü `p147Mon e0 e1 e2 e3 e4 e5 : Fin 6 →₀ ℕ`. -/
+/-- `6`-variable monomial exponent `p147Mon e0 e1 e2 e3 e4 e5 : Fin 6 →₀ ℕ`. -/
 noncomputable def p147Mon (e0 e1 e2 e3 e4 e5 : ℕ) : Fin 6 →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm ![e0, e1, e2, e3, e4, e5]
 
@@ -557,8 +557,8 @@ private lemma p147_monomial_eq_pow {R : Type*} [CommRing R] (r : R)
   ext i
   fin_cases i <;> simp [p147Mon]
 
-/-- Yardımcı: İlk iki satırı `e₀, e₁` olan `6 × 6` matrisin determinantı alt-sağ `4 × 4`
-blok determinantına eşittir. -/
+/-- Helper: the determinant of a `6 × 6` matrix whose first two rows are `e₀, e₁` equals that of its bottom-right `4 × 4`
+block. -/
 private lemma det_fin6_top_id2 {R : Type*} [CommRing R] (M : Matrix (Fin 6) (Fin 6) R)
     (hr0 : ∀ j : Fin 6, M 0 j = if j = 0 then 1 else 0)
     (hr1 : ∀ j : Fin 6, M 1 j = if j = 1 then 1 else 0) :
@@ -583,7 +583,7 @@ private lemma det_fin6_top_id2 {R : Type*} [CommRing R] (M : Matrix (Fin 6) (Fin
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
-/-- Yardımcı: 0. satırı `(u, v, 0, 0)` olan `4 × 4` matrisin determinantı. -/
+/-- Helper: the determinant of a `4 × 4` matrix whose 0th row is `(u, v, 0, 0)`. -/
 private lemma det_fin4_row0_pair {R : Type*} [CommRing R] (M : Matrix (Fin 4) (Fin 4) R)
     (h02 : M 0 2 = 0) (h03 : M 0 3 = 0) :
     M.det =
@@ -600,8 +600,8 @@ private lemma det_fin4_row0_pair {R : Type*} [CommRing R] (M : Matrix (Fin 4) (F
   simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_mul, zero_mul, mul_zero, add_zero]
   ring
 
-/-- Evrensel `6 × 6` Piola liaison özdeşliği (`∀ CommRing R`):
-`F = x₀ A₀ + x₁ A₁ + x₂ x₃ B` için `p147APi1 A₀ A₁ B + p147APi2 A₀ A₁ B = p147AQ2 A₀ A₁ B`. -/
+/-- Universal `6 × 6` Piola liaison identity (`∀ CommRing R`):
+For `F = x₀ A₀ + x₁ A₁ + x₂ x₃ B`, `p147APi1 A₀ A₁ B + p147APi2 A₀ A₁ B = p147AQ2 A₀ A₁ B`. -/
 private lemma piola_liaison_sum_eq_Q2 {R : Type*} [CommRing R]
     (A₀ A₁ B : MvPolynomial (Fin 6) R) :
     p147APi1 A₀ A₁ B + p147APi2 A₀ A₁ B = p147AQ2 A₀ A₁ B := by
@@ -648,12 +648,12 @@ private lemma piola_liaison_sum_eq_Q2 {R : Type*} [CommRing R]
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   ring
 
-/-- `F_zero^(d)` üzerinde `q(x₄, x₅) = a x₄² + b x₄ x₅ + c x₅²` için 1. mertebe NL deformasyonu
+/-- On `F_zero^(d)`, the 1st-order NL deformation for `q(x₄, x₅) = a x₄² + b x₄ x₅ + c x₅²`:
 `G_q = q(x₄, x₅) · (x₂^{d-2} - 3 x₃^{d-2})`. -/
 noncomputable def p147Gq {R : Type*} [CommRing R] (d : ℕ) (a b c : R) : MvPolynomial (Fin 6) R :=
   (C a * X 4 ^ 2 + C b * X 4 * X 5 + C c * X 5 ^ 2) * (X 2 ^ (d - 2) - 3 * X 3 ^ (d - 2))
 
-/-- `F_zero^(d)` üzerinde `G_q · (A_Pi1 - A_Pi2) = P_q · ∇F` çözen diverjanssız `P_q`. -/
+/-- Divergence-free `P_q` solving `G_q · (A_Pi1 - A_Pi2) = P_q · ∇F` on `F_zero^(d)`. -/
 noncomputable def p147Pq {R : Type*} [CommRing R] (d : ℕ) (a b c : R) :
     Fin 6 → MvPolynomial (Fin 6) R :=
   let q : MvPolynomial (Fin 6) R := C a * X 4 ^ 2 + C b * X 4 * X 5 + C c * X 5 ^ 2
@@ -662,20 +662,20 @@ noncomputable def p147Pq {R : Type*} [CommRing R] (d : ℕ) (a b c : R) :
       q * X 4 ^ (d - 2) * X 5 ^ (d - 2)
   ![0, 0, -3 * fac * X 3 ^ (d - 3), fac * X 2 ^ (d - 3), 0, 0]
 
-/-- 2-terimli `ℚ`-lineer fonksiyonel `Λ_d^{(4,0)}`:
-`J(F_zero^(d)) + (A_Pi1 - A_Pi2)` üzerinde özdeş `0`. -/
+/-- 2-term `ℚ`-linear functional `Λ_d^{(4,0)}`:
+identically `0` on `J(F_zero^(d)) + (A_Pi1 - A_Pi2)`. -/
 noncomputable def p147Lam40 (d : ℕ) (P : MvPolynomial (Fin 6) ℚ) : ℚ :=
   (d : ℚ) * P.coeff (p147Mon 0 0 (d - 3) (d - 3) (d + 2) (d - 2)) -
     P.coeff (p147Mon (d - 1) 0 (d - 3) (d - 3) 3 (d - 2))
 
-/-- 2-terimli `ℚ`-lineer fonksiyonel `Λ_d^{(0,4)}`:
-`J(F_zero^(d)) + (A_Pi1 - A_Pi2)` üzerinde özdeş `0`. -/
+/-- 2-term `ℚ`-linear functional `Λ_d^{(0,4)}`:
+identically `0` on `J(F_zero^(d)) + (A_Pi1 - A_Pi2)`. -/
 noncomputable def p147Lam04 (d : ℕ) (P : MvPolynomial (Fin 6) ℚ) : ℚ :=
   (2 * d : ℚ) * P.coeff (p147Mon 0 0 (d - 3) (d - 3) (d - 2) (d + 2)) -
     P.coeff (p147Mon 0 (d - 1) (d - 3) (d - 3) (d - 2) 3)
 
-/-- 4-terimli `ℚ`-lineer fonksiyonel `Λ_d^{(2,2)}`:
-`J(F_zero^(d)) + (A_Pi1 - A_Pi2)` üzerinde özdeş `0`. -/
+/-- 4-term `ℚ`-linear functional `Λ_d^{(2,2)}`:
+identically `0` on `J(F_zero^(d)) + (A_Pi1 - A_Pi2)`. -/
 noncomputable def p147Lam22 (d : ℕ) (P : MvPolynomial (Fin 6) ℚ) : ℚ :=
   (2 * d ^ 2 : ℚ) * P.coeff (p147Mon 0 0 (d - 3) (d - 3) d d) -
     (2 * d : ℚ) * P.coeff (p147Mon (d - 1) 0 (d - 3) (d - 3) 1 d) -
@@ -834,7 +834,7 @@ private lemma p147Fzero_A_diff {R : Type*} [CommRing R] {d : ℕ} (hd : 3 ≤ d)
     ((d - 1 : ℕ) : MvPolynomial (Fin 6) R) ^ 2 * X 4 ^ (d - 2) * X 5 ^ (d - 2) *
       (X 2 ^ (d - 2) + 3 * X 3 ^ (d - 2)) * hcast
 
-/-- Yardımcı: `p147Lam40`, `p147Lam04`, `p147Lam22` toplamada doğrusaldır. -/
+/-- Helper: `p147Lam40`, `p147Lam04`, `p147Lam22` are additive. -/
 private lemma p147Lam_add (d : ℕ) (P Q : MvPolynomial (Fin 6) ℚ) :
     p147Lam40 d (P + Q) = p147Lam40 d P + p147Lam40 d Q ∧
     p147Lam04 d (P + Q) = p147Lam04 d P + p147Lam04 d Q ∧
@@ -842,7 +842,7 @@ private lemma p147Lam_add (d : ℕ) (P Q : MvPolynomial (Fin 6) ℚ) :
   refine ⟨?_, ?_, ?_⟩ <;>
     simp only [p147Lam40, p147Lam04, p147Lam22, p147_coeff_add] <;> ring
 
-/-- Yardımcı: Tüm `d ≥ 3` ve `a, b, c : ℚ` için `div(P_q) = 0` ve kapalı-form `Φ₁(G_q; P_q)`. -/
+/-- Helper: for all `d ≥ 3` and `a, b, c : ℚ`, `div(P_q) = 0` and closed-form `Φ₁(G_q; P_q)`. -/
 private lemma p147_phiOp_Gq_Pq {d : ℕ} (hd : 3 ≤ d) (a b c : ℚ) :
     let q : MvPolynomial (Fin 6) ℚ := C a * X 4 ^ 2 + C b * X 4 * X 5 + C c * X 5 ^ 2
     phiOp 1 (p147Gq d a b c) (p147Pq d a b c) =
@@ -906,26 +906,26 @@ private lemma p147_phiOp_Gq_Pq {d : ℕ} (hd : 3 ≤ d) (a b c : ℚ) :
   dsimp only [q]
   ring
 
-/-- **TEOREM 5 (`all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q`)**:
-1. **(a) Küresel `ℂ`-Düzgünlük (`∀ d ≥ 3`):** `F_zero^(d)` her `d ≥ 3` derecesinde `ℙ⁵_ℂ`
-   üzerinde koşulsuz düzgündür (hem `6` açık kısmi türev denklemi hem doğrudan
+/-- **THEOREM 5 (`all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q`)**:
+1. **(a) Global `ℂ`-Smoothness (`∀ d ≥ 3`):** `F_zero^(d)` is unconditionally smooth over `ℙ⁵_ℂ`
+   in every degree `d ≥ 3` (both via `6` explicit partial derivative equations and directly
    `∀ i, eval x (pderiv i (p147Fzero d)) = 0 ⇒ x = 0`).
-2. **(b) Tüm-Derece `d ≥ 4` `Π₁ ∪_L Π₂` Hilbert, Fazlalık Boşluğu, CY4 Sokel & RR Kimlikleri:**
-   `c_Hilb(d) = (d+1)² - 14 = d² + 2d - 13`, `max(0, 6 - d)` değerleri (`2, 1, 0, 0, 0`),
-   CY4 Gorenstein sokel `(c₁ + c₂) + 6 = 2*6 + c₁ + c₂ - 6` ve RR `(6 - d) * deg C`.
-3. **(c) Evrensel `6 × 6` Piola Liaison Özdeşliği (`∀ CommRing R`):**
-   `F = x₀ A₀ + x₁ A₁ + x₂ x₃ B` üzerinde `A_Pi1 + A_Pi2 = A_Q2`.
-4. **(d) Saf `ℚ` (`0 decide`, `0 mod-p`!) Tüm-Derece `d ≥ 6` İndirgenmemiş `Ob₂ ≠ 0` &
-   Keskin `d = 5` Eşik Tanığı:**
-   Her `d ≥ 6` ve her sıfırsız kuadratik `q(x₄, x₅) = a x₄² + b x₄ x₅ + c x₅²` (`a ≠ 0 ∨ b ≠ 0
-   ∨ c ≠ 0`) için `F_zero^(d)` üzerinde:
+2. **(b) All-Degree `d ≥ 4` `Π₁ ∪_L Π₂` Hilbert, Excess Gap, CY4 Socle & RR Identities:**
+   `c_Hilb(d) = (d+1)² - 14 = d² + 2d - 13`, `max(0, 6 - d)` values (`2, 1, 0, 0, 0`),
+   CY4 Gorenstein socle `(c₁ + c₂) + 6 = 2*6 + c₁ + c₂ - 6` and RR `(6 - d) * deg C`.
+3. **(c) Universal `6 × 6` Piola Liaison Identity (`∀ CommRing R`):**
+   On `F = x₀ A₀ + x₁ A₁ + x₂ x₃ B`, `A_Pi1 + A_Pi2 = A_Q2`.
+4. **(d) Pure `ℚ` (`0 decide`, `0 mod-p`!) All-Degree `d ≥ 6` Nonreduced `Ob₂ ≠ 0` &
+   Sharp `d = 5` Threshold Witness:**
+   For every `d ≥ 6` and every nonzero quadratic `q(x₄, x₅) = a x₄² + b x₄ x₅ + c x₅²` (`a ≠ 0 ∨ b ≠ 0
+   ∨ c ≠ 0`) on `F_zero^(d)`:
    - `P_q · ∇F = G_q · (A_Pi1 - A_Pi2)`,
    - `Φ₁(G_q; P_q) = 6 d (d-1)² (d-2) q² x₂^{d-3} x₃^{d-3} x₄^{d-2} x₅^{d-2}`,
-   - Açık `2`-terimli/`4`-terimli `ℚ`-fonksiyonelleri `Λ_d^{(4,0)}, Λ_d^{(0,4)}, Λ_d^{(2,2)}`
-     tüm `J(F_zero^(d)) + (A_Pi1 - A_Pi2)` ideali üzerinde özdeş `0`'dır,
+   - Explicit `2`-term/`4`-term `ℚ`-functionals `Λ_d^{(4,0)}, Λ_d^{(0,4)}, Λ_d^{(2,2)}`
+     vanish identically (`0`) on the entire ideal `J(F_zero^(d)) + (A_Pi1 - A_Pi2)`,
    - **`Φ₁(G_q; P_q) ∉ J(F_zero^(d)) + S · (A_Pi1 - A_Pi2)`**,
-   - **Keskin `d = 5` eşiği:** `d = 5`'te `q = x₄²` ve `q = x₅²` için `Φ₁(G_q; P_q) ∈ J(F_zero^(5))`
-     olduğundan `6 ≤ d` koşulu `5 ≤ d`'ye zayıflatılamaz! -/
+   - **Sharp `d = 5` threshold:** at `d = 5`, for `q = x₄²` and `q = x₅²`, `Φ₁(G_q; P_q) ∈ J(F_zero^(5))`,
+     so the condition `6 ≤ d` cannot be weakened to `5 ≤ d`! -/
 theorem all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q :
     ((∀ d : ℕ, 3 ≤ d → ∀ x : Fin 6 → ℂ,
         (d : ℂ) * x 0 ^ (d - 1) + x 4 ^ (d - 1) = 0 →
@@ -1039,7 +1039,7 @@ theorem all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q :
     · exact hx04.2
     · exact hx15.2
   refine ⟨⟨hsmooth_eq, ?_⟩, ?_, fun A₀ A₁ B ↦ piola_liaison_sum_eq_Q2 A₀ A₁ B, ⟨?_, ?_⟩⟩
-  · -- (a2) Doğrudan `eval x (pderiv i (p147Fzero d)) = 0 ⇒ x = 0` bağlantısı
+  · -- (a2) Direct `eval x (pderiv i (p147Fzero d)) = 0 ⇒ x = 0` link
     intro d hd x hall
     have hpd := p147Fzero_pderivs (R := ℂ) hd
     have h0 := hall 0; have h1 := hall 1; have h2 := hall 2
@@ -1048,7 +1048,7 @@ theorem all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q :
     rw [hpd.2.2.2.1] at h3; rw [hpd.2.2.2.2.1] at h4; rw [hpd.2.2.2.2.2] at h5
     simp only [map_add, map_mul, map_pow, map_natCast, map_ofNat, eval_X] at h0 h1 h2 h3 h4 h5
     exact hsmooth_eq d hd x h0 h1 h2 h3 h4 h5
-  · -- (b) Tüm-derece Hilbert, boşluk, sokel & RR
+  · -- (b) All-degree Hilbert, gap, socle & RR
     refine ⟨fun d ↦ by ring, by decide, fun c₁ c₂ ↦ by ring, fun d degC ↦ ?_⟩
     constructor
     · intro h
@@ -1056,7 +1056,7 @@ theorem all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q :
       · left; linarith
       · right; exact h2
     · rintro (rfl | rfl) <;> ring
-  · -- (d1) Saf ℚ tüm-derece d ≥ 6 indirgenmemiş Ob₂ ≠ 0
+  · -- (d1) Pure ℚ all-degree d ≥ 6 nonreduced Ob₂ ≠ 0
     intro d hd a b c habc F A₀ A₁ B Adiff Gq Pq q
     have hd3 : 3 ≤ d := by omega
     have hpd := p147Fzero_pderivs (R := ℚ) hd3
@@ -1090,7 +1090,7 @@ theorem all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q :
           q ^ 2 * X 2 ^ (d - 3) * X 3 ^ (d - 3) * X 4 ^ (d - 2) * X 5 ^ (d - 2) :=
       p147_phiOp_Gq_Pq hd3 a b c
     refine ⟨hdotF, hphi, ?_⟩
-    -- 7 üretecin monom biçimleri
+    -- Monomial forms of the 7 generators
     have hg0 : pderiv 0 F =
         monomial (p147Mon (d - 1) 0 0 0 0 0) (d : ℚ) +
         monomial (p147Mon 0 0 0 0 (d - 1) 0) 1 := by
@@ -1146,7 +1146,7 @@ theorem all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q :
         0 0 0 (d - 2) (d - 2) (d - 2)
       simp only [pow_zero, mul_one, map_mul, map_pow, map_ofNat, map_natCast] at t1 t2
       rw [← t1, ← t2]; ring
-    -- Ortak yardımcılar: bölünmeyen ve bölünen monom katsayıları
+    -- Common helpers: non-divisible and divisible monomial coefficients
     have hkill_mon : ∀ (h : MvPolynomial (Fin 6) ℚ) (r : ℚ)
         (s0 s1 s2 s3 s4 s5 m0 m1 m2 m3 m4 m5 : ℕ),
         ¬ (s0 ≤ m0 ∧ s1 ≤ m1 ∧ s2 ≤ m2 ∧ s3 ≤ m3 ∧ s4 ≤ m4 ∧ s5 ≤ m5) →
@@ -1165,7 +1165,7 @@ theorem all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q :
       have hle : p147Mon s0 s1 s2 s3 s4 s5 ≤ p147Mon m0 m1 m2 m3 m4 m5 :=
         (p147Mon_le_iff _ _ _ _ _ _ _ _ _ _ _ _).mpr hyes
       rw [coeff_mul_monomial', ite_eq_left_iff.mpr (fun hne ↦ False.elim (hne hle)), p147Mon_sub]
-    -- `Λ_d^{(4,0)}`, `Λ_d^{(0,4)}`, `Λ_d^{(2,2)}` tüm idealde özdeş 0!
+    -- `Λ_d^{(4,0)}`, `Λ_d^{(0,4)}`, `Λ_d^{(2,2)}` vanish identically on the whole ideal!
     have hLam40_zero : ∀ h0 h1 h2 h3 h4 h5 h6 : MvPolynomial (Fin 6) ℚ,
         p147Lam40 d (h0 * pderiv 0 F + h1 * pderiv 1 F + h2 * pderiv 2 F +
           h3 * pderiv 3 F + h4 * pderiv 4 F + h5 * pderiv 5 F + h6 * Adiff) = 0 := by
@@ -1358,7 +1358,7 @@ theorem all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q :
             (by omega)]
         ring
       simp only [(p147Lam_add d _ _).2.2, z0, z1, z2, z3, z4, z5, z6, add_zero]
-    -- `Φ₁(G_q; P_q)`'nın 5-terimli monom açılımı ve `Λ` değerlendirmeleri
+    -- 5-term monomial expansion of `Φ₁(G_q; P_q)` and `Λ` evaluations
     let c₀ : ℚ := 6 * (d : ℚ) * ((d - 1 : ℕ) : ℚ) ^ 2 * ((d - 2 : ℕ) : ℚ)
     have hphi_mon : phiOp 1 Gq Pq =
         monomial (p147Mon 0 0 (d - 3) (d - 3) (d + 2) (d - 2)) (c₀ * a ^ 2) +
@@ -1447,7 +1447,7 @@ theorem all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q :
     · exact ha ha0
     · exact hb hb0
     · exact hc hc0
-  · -- (d2) Keskin `d = 5` eşik tanığı: `q = x₄²` ve `q = x₅²` için `Φ₁(G_q; P_q) ∈ J(F_zero^(5))`
+  · -- (d2) Sharp `d = 5` threshold witness: `Φ₁(G_q; P_q) ∈ J(F_zero^(5))` for `q = x₄²` and `q = x₅²`
     have hpd5 := p147Fzero_pderivs (R := ℚ) (show 3 ≤ 5 by omega)
     constructor
     · refine ⟨1440 * X 2 ^ 2 * X 3 ^ 2 * X 4 ^ 3 * X 5 ^ 3,
@@ -1465,34 +1465,34 @@ theorem all_degree_d_ge_6_smooth_Fzero_nonreduced_Ob2_over_Q :
 
 end AllDegreeFzeroNonreducedOb2
 
--- === BÖLÜM 5: Tüm-Derece Tek-Yüzey Duvarı, Steenbrink & Yarı-Kararlı Chow–Griffiths Kilidi ===
+-- === SECTION 5: All-Degree Single-Surface Wall, Steenbrink & Semistable Chow–Griffiths Lock ===
 
 section SingleSurfaceWallAndSemistableChowLock
 
-/-- Tüm-derece tek düzgün yüzey öz-kesişim formülü `[S]²_{X_d}`. -/
+/-- All-degree single smooth surface self-intersection formula `[S]²_{X_d}`. -/
 def p147SurfaceSelfInt (d m Ksq chi gC : ℚ) : ℚ :=
   (d ^ 2 - 6 * d + 15) * m + (2 * Ksq - 12 * chi) + (6 - d) * (2 * gC - 2 - m)
 
-/-- **TEOREM 6 (`all_degree_single_smooth_surface_wall_and_semistable_chow_lock`)**:
-1. **Tüm-Derece Tek-Düzgün-Yüzey Öz-Kesişim Özdeşliği (`∀ d, m, K², χ, g_C`):**
+/-- **THEOREM 6 (`all_degree_single_smooth_surface_wall_and_semistable_chow_lock`)**:
+1. **All-Degree Single-Smooth-Surface Self-Intersection Identity (`∀ d, m, K², χ, g_C`):**
    `[S]²_{X_d} = (d² - 5d + 9)m + (2d - 12) + (2K² - 12χ) - 2(d - 6)g_C`.
-2. **CY4 Normal-Demet Eşitliği & `d ≥ 6` Alt Sınırı:**
+2. **CY4 Normal-Bundle Equality & `d ≥ 6` Lower Bound:**
    - CY4 (`d = 6`): `h¹(N) - 2 h⁰(N) = [S]² - 2χ = (7[S]² - 2K² - c₂·[S]) / 6`,
-   - Tüm `d ≥ 6` (`h²(N) ≥ h⁰(N)`): `h¹(N) - 2 h⁰(N) ≥ -χ(N)`.
-3. **Keskin `κ ≤ 1` Sınırı & Sonlu Top (`343.5` @ `d = 6`), CI Tavanı (`121.5`), Bölünmüş Çarpım
-   (`484 > 462`) & Kanonik Yüzey Duvarı (`≤ 312 < 343.5`):**
-   - `d ≥ 6, 2K² - 12χ ≤ 6, g_C ≥ 0 ⇒ [S]²_{X_d} ≤ (d² - 5d + 9)m + (2d - 6)` (hem `ℙ²` hem
-     Veronese `V₄` üzerinde kesin eşitlik!),
-   - Sonlu ilkel top: `[S]² - m²/d ≤ d(d² - 5d + 9)²/4 + 2d - 6` (`d = 6`: `337.5 + 6 = 343.5`),
-   - CI tavanı: `0 ≤ a, b, c ≤ 6 ⇒ a(6-a)b(6-b)c(6-c)/6 ≤ 729/6 = 121.5`,
-   - Bölünmüş çarpım duvarı: `22² = 484 > 462 = C(11, 5)`,
-   - Kanonik yüzey duvarı: `15 m + χ ≤ 462, m ≤ 9χ ⇒ m ≤ 30 ∧ 17m - 12χ - m²/6 ≤ 312 < 343.5`
-     (`m = 30, χ = 4`'te kesin eşitlik `312`).
-4. **Tüm-Derece `mult-(d-1)` Steenbrink Hodge Özdeşlikleri (`∀ d ≥ 4` + 3 Altılık Ayrışımı):**
-   Pascal üçgeniyle tüm `d ≥ 4` için
+   - All `d ≥ 6` (`h²(N) ≥ h⁰(N)`): `h¹(N) - 2 h⁰(N) ≥ -χ(N)`.
+3. **Sharp `κ ≤ 1` Bound & Finite Ball (`343.5` @ `d = 6`), CI Ceiling (`121.5`), Split Product
+   (`484 > 462`) & Canonical Surface Wall (`≤ 312 < 343.5`):**
+   - `d ≥ 6, 2K² - 12χ ≤ 6, g_C ≥ 0 ⇒ [S]²_{X_d} ≤ (d² - 5d + 9)m + (2d - 6)` (exact equality on both `ℙ²` and
+     Veronese `V₄`!),
+   - Finite primitive ball: `[S]² - m²/d ≤ d(d² - 5d + 9)²/4 + 2d - 6` (`d = 6`: `337.5 + 6 = 343.5`),
+   - CI ceiling: `0 ≤ a, b, c ≤ 6 ⇒ a(6-a)b(6-b)c(6-c)/6 ≤ 729/6 = 121.5`,
+   - Split product wall: `22² = 484 > 462 = C(11, 5)`,
+   - Canonical surface wall: `15 m + χ ≤ 462, m ≤ 9χ ⇒ m ≤ 30 ∧ 17m - 12χ - m²/6 ≤ 312 < 343.5`
+     (exact equality `312` at `m = 30, χ = 4`).
+4. **All-Degree `mult-(d-1)` Steenbrink Hodge Identities (`∀ d ≥ 4` + 3 Sextic Decompositions):**
+   Via Pascal's triangle for all `d ≥ 4`,
    `h^{3,1}(X_d) = h^{2,0}(B_{d-1,d}) + h^{3,1}(X_{d-1}) + h^{3,0}(Y_{d-1}) + h^{2,1}(Y_{d-1})`,
-   `426 = 204 + 120 + 102 = 315 + 21 + 90 = 350 + 1 + 1 + 74` ve `codim(d) = C(d + 3, 5) - 5`.
-5. **Soyut `ℚ`-Modül Taban-Değişimi-Değişmez Chow–Griffiths Kilidi (`0 structure`).** -/
+   `426 = 204 + 120 + 102 = 315 + 21 + 90 = 350 + 1 + 1 + 74` and `codim(d) = C(d + 3, 5) - 5`.
+5. **Abstract `ℚ`-Module Basis-Change-Invariant Chow–Griffiths Lock (`0 structure`).** -/
 theorem all_degree_single_smooth_surface_wall_and_semistable_chow_lock :
     (∀ d m Ksq chi gC : ℚ,
       p147SurfaceSelfInt d m Ksq chi gC =
@@ -1542,10 +1542,10 @@ theorem all_degree_single_smooth_surface_wall_and_semistable_chow_lock :
       (∀ v u : V, g (v + (e • N) u) = g v) ∧
       (LinearMap.range cl ≤ LinearMap.ker g ↔ ∀ z : Z, g (cl z) = 0)) := by
   refine ⟨fun d m Ksq chi gC ↦ by unfold p147SurfaceSelfInt; ring, ?_, ?_, ?_, ?_⟩
-  · -- CY4 normal-demet eşitliği & d ≥ 6 alt sınırı
+  · -- CY4 normal-bundle equality & d ≥ 6 lower bound
     refine ⟨fun Ssq Ksq c2S chi h0 h1 hS hχ ↦ ⟨by linarith, by linarith⟩,
       fun d m KH Ssq chi h0 h1 h2 hle hχ ↦ by linarith⟩
-  · -- Keskin κ ≤ 1, sonlu top, CI tavanı, 484 > 462, kanonik ≤ 312 < 343.5
+  · -- Sharp κ ≤ 1, finite ball, CI ceiling, 484 > 462, canonical ≤ 312 < 343.5
     refine ⟨?_, ?_, ?_, by norm_num, ?_, by decide, ?_, by norm_num⟩
     · intro d m Ksq chi gC hd hK hg
       have heq : p147SurfaceSelfInt d m Ksq chi gC =
@@ -1585,7 +1585,7 @@ theorem all_degree_single_smooth_surface_wall_and_semistable_chow_lock :
           have : 4 ≤ chi := by omega
           exact_mod_cast this
         nlinarith
-  · -- Tüm-derece mult-(d-1) Steenbrink Pascal özdeşliği & 3 altılık ayrışımı
+  · -- All-degree mult-(d-1) Steenbrink Pascal identity & 3 sextic decompositions
     refine ⟨?_, by omega, by decide⟩
     intro d hd
     have hchoose4 : ∀ n : ℕ, Nat.choose n 4 * 24 = n * (n - 1) * (n - 2) * (n - 3) := by
@@ -1671,7 +1671,7 @@ theorem all_degree_single_smooth_surface_wall_and_semistable_chow_lock :
       conv_lhs => rw [show d = (d - 1) + 1 by omega]
       exact Nat.choose_succ_succ (d - 1) 4
     omega
-  · -- Soyut 5-satırlık ℚ-modül taban-değişimi-değişmez Chow–Griffiths kilidi
+  · -- Abstract 5-line ℚ-module basis-change-invariant Chow–Griffiths lock
     intro Z V W _ _ _ _ _ _ cl N g hgN e he
     have hker : LinearMap.ker (e • N) = LinearMap.ker N := by
       ext v; simp [LinearMap.mem_ker, he]
@@ -1686,16 +1686,16 @@ theorem all_degree_single_smooth_surface_wall_and_semistable_chow_lock :
 
 end SingleSurfaceWallAndSemistableChowLock
 
--- === BÖLÜM 6: Faz 147 Ana Sentez Teoremi ===
+-- === SECTION 6: Phase 147 Master Synthesis Theorem ===
 
-/-- **TEOREM 7 (`phase147_symmetry_free_core_master_synthesis`)**:
-Faz 147 (Rapor 53) simetrisiz `d ≥ 6` hiperyüzey Milenyum çekirdeği kapanışının tüm altı
-ana teoremini (Piola diverjansı, sıfır-`P₁` + afin aile, tam-kesişim doğrudan & liaison,
-evrensel `Field K` CY4 yarı-düzenlilik `Ob₂ = 0 ↔ W ⊓ W⊥ = ⊥` & Horrocks–Mumford `A₁₀`
-`148 → 147 → 146` + Rapor 16 `275 → 278`, doğrudan `p147Fzero` `ℂ`-düzgünlüğü + `6 × 6` Piola
-liaison + saf `ℚ` tüm-derece `d ≥ 6` indirgenmemiş `Ob₂ ≠ 0` + keskin `d = 5` eşiği, tüm-derece
-tek-yüzey/sonlu-top/CI/bölünmüş-çarpım/kanonik duvar + tüm-`d ≥ 4` Steenbrink Pascal + soyut
-Chow–Griffiths kilidi) tek bir birleşik teoremde toplar (`0 structure`, `0 sorry`, `0` özel
+/-- **THEOREM 7 (`phase147_symmetry_free_core_master_synthesis`)**:
+Unifies all six main theorems of the Phase 147 (Report 53) symmetry-free `d ≥ 6` hypersurface
+Millennium core closure (Piola divergence, zero-`P₁` + affine family, complete-intersection direct & liaison,
+universal `Field K` CY4 semiregularity `Ob₂ = 0 ↔ W ⊓ W⊥ = ⊥` & Horrocks–Mumford `A₁₀`
+`148 → 147 → 146` + Report 16 `275 → 278`, direct `p147Fzero` `ℂ`-smoothness + `6 × 6` Piola
+liaison + pure `ℚ` all-degree `d ≥ 6` nonreduced `Ob₂ ≠ 0` + sharp `d = 5` threshold, all-degree
+single-surface/finite-ball/CI/split-product/canonical wall + all-`d ≥ 4` Steenbrink Pascal + abstract
+Chow–Griffiths lock) into a single unified theorem (`0 structure`, `0 sorry`, `0` custom
 `axiom`, `0 native_decide`). -/
 theorem phase147_symmetry_free_core_master_synthesis :
     (∀ {R : Type} [CommRing R] {n : ℕ} (L : Fin n → MvPolynomial (Fin n) R) (r : Fin n),

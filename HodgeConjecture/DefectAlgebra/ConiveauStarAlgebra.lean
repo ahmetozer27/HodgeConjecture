@@ -15,38 +15,38 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Data.Matrix.Basic
 
 /-!
-# Faz 41B-1: Pozitif İnvolütif Coniveau Yıldız-Cebiri (`ConiveauStarAlgebra`)
+# Phase 41B-1: Positive Involutive Coniveau Star-Algebra (`ConiveauStarAlgebra`)
 
-Bu modül, `Phantom_{2m}(X, e) = 0` çıkmazını klasik değişmeli kohomoloji halkasının ötesinde
-incelemek için ayrı `HodgeConjecture/DefectAlgebra/` klasöründe sıfırdan geliştirilen **özgün
-soyut cebir teorisini** (`ConiveauStarAlgebra`) ilk ilkelerden koşulsuz biçimselleştirir
-(`0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`):
+This module unconditionally formalizes from first principles (`0 sorry`, `0 admit`, `0` custom `axiom`,
+`0 opaque`) an **original abstract algebraic theory** (`ConiveauStarAlgebra`) developed from scratch
+in the separate `HodgeConjecture/DefectAlgebra/` directory to investigate the `Phantom_{2m}(X, e) = 0`
+impasse beyond the classical commutative cohomology ring:
 
-1. **Bölüm 1 — `ConiveauStarAlgebra` Yapısı ve Pozitif İç Çarpım**:
-   - Sonlu boyutlu birleşmeli `ℚ`-cebiri `carrier`, karşı-otomorfizma involüsyonu `starOp`,
-     simetrik `⋆`-değişmez iz `tr`, `⋆`-kapalı pozitif-tanımlı alt-cebir `hdgSub`
-     (`∀ x ∈ hdgSub, x ≠ 0 → 0 < tr(x⋆ x)`) ve **tek bir sağ ideal** `rightIdeal ≤ hdgSub`.
-   - Hiçbir geometrik varsayım veya gizli aksiyom içermez; tamamen saf soyut cebirdir.
+1. **Section 1 — `ConiveauStarAlgebra` Structure and Positive Inner Product**:
+   - Finite-dimensional associative `ℚ`-algebra `carrier`, anti-automorphism involution `starOp`,
+     symmetric `⋆`-invariant trace `tr`, `⋆`-closed positive-definite subalgebra `hdgSub`
+     (`∀ x ∈ hdgSub, x ≠ 0 → 0 < tr(x⋆ x)`), and **a single right ideal** `rightIdeal ≤ hdgSub`.
+   - Contains no geometric assumptions or hidden axioms; it is purely abstract algebra.
 
-2. **Bölüm 2 — Hayalet Köşe Alt-Cebiri `phantomSector` ve Tekil Hayalet İdempotenti `e_Ph`**:
-   - Sol eşlenik ideal `leftIdeal := rightIdeal⋆` ve **Hayalet Kusur Sektörü**
-     `phantomSector := (leftIdeal ⊔ rightIdeal)⊥` tanımlanır.
-   - Sadece sağ ideal aksiyomu + pozitif-tanımlı izden şu evrensel teoremler kanıtlanır:
+2. **Section 2 — Phantom Corner Subalgebra `phantomSector` and Unique Phantom Idempotent `e_Ph`**:
+   - Defines the left conjugate ideal `leftIdeal := rightIdeal⋆` and the **Phantom Defect Sector**
+     `phantomSector := (leftIdeal ⊔ rightIdeal)⊥`.
+   - From the right ideal axiom + positive-definite trace alone, the following universal theorems are proved:
      - `phantomSector_mul_rightIdeal_eq_zero`: `∀ p ∈ P, ∀ r ∈ R, p * r = 0`;
      - `leftIdeal_mul_phantomSector_eq_zero`: `∀ l ∈ L, ∀ p ∈ P, l * p = 0`;
-     - `phantomSector_mul_mem`: `P` otomatik olarak bir `⋆`-alt-cebiridir;
-     - `exists_unique_phantom_idempotent`: `1 = e_con + e_Ph` ayrışımında `e_Ph ∈ P` tekil
-       `⋆`-idempotentidir (`e_Ph² = e_Ph = e_Ph⋆`), `P`'nin birimidir (`P = e_Ph · Hdg · e_Ph`),
-       `e_con ∈ R ∩ L` ve `R = e_con · Hdg` sağlar!
-     - `phantomSector_eq_bot_iff`: 6-yollu tam denklik:
+     - `phantomSector_mul_mem`: `P` is automatically a `⋆`-subalgebra;
+     - `exists_unique_phantom_idempotent`: in the decomposition `1 = e_con + e_Ph`, `e_Ph ∈ P` is the unique
+       `⋆`-idempotent (`e_Ph² = e_Ph = e_Ph⋆`), is the identity of `P` (`P = e_Ph · Hdg · e_Ph`),
+       satisfies `e_con ∈ R ∩ L` and `R = e_con · Hdg`!
+     - `phantomSector_eq_bot_iff`: 6-way exact equivalence:
        `P = ⊥ ↔ e_Ph = 0 ↔ tr(e_Ph) = 0 ↔ 1 ∈ R ↔ R = ⊤ ↔ L ⊔ R = ⊤`!
 
-3. **Bölüm 3 — İz Kusur Yasası, Basit Cebir İkiliği ve `M_k` Matris Kararlılaştırması**:
-   - `trace_unit_eq_coniveau_add_phantom`: `tr(1) = tr(e_con) + tr(e_Ph)` ve `0 ≤ tr(e_Ph) ≤ tr(1)`.
-   - `phantom_dichotomy_of_central_idempotent`: Merkezi `e_Ph` ve basit `Hdg` altında ya `R = ⊥`
-     ya da `e_Ph = 0`.
-   - `matrixStabilization`: Her `k ≥ 1` için `M_k(A)` matris cebiri yine bir `ConiveauStarAlgebra`
-     olup `P(M_k(A)) = ⊥ ↔ P(A) = ⊥` ve `Tr_k(e_Ph(M_k(A))) = k · tr(e_Ph(A))` sağlar!
+3. **Section 3 — Trace Defect Law, Simple Algebra Dichotomy, and `M_k` Matrix Stabilization**:
+   - `trace_unit_eq_coniveau_add_phantom`: `tr(1) = tr(e_con) + tr(e_Ph)` and `0 ≤ tr(e_Ph) ≤ tr(1)`.
+   - `phantom_dichotomy_of_central_idempotent`: under central `e_Ph` and simple `Hdg`, either `R = ⊥`
+     or `e_Ph = 0`.
+   - `matrixStabilization`: for every `k ≥ 1`, the matrix algebra `M_k(A)` is again a `ConiveauStarAlgebra`
+     satisfying `P(M_k(A)) = ⊥ ↔ P(A) = ⊥` and `Tr_k(e_Ph(M_k(A))) = k · tr(e_Ph(A))`!
 -/
 
 @[expose] public section
@@ -59,12 +59,12 @@ open scoped BigOperators Matrix
 
 universe u
 
--- === BÖLÜM 1: ConiveauStarAlgebra Soyut Yapısı ve Pozitif İz İç Çarpımı ===
+-- === SECTION 1: Abstract Structure of ConiveauStarAlgebra and Positive Trace Inner Product ===
 
-/-- **Pozitif İnvolütif Coniveau Yıldız-Cebiri (`ConiveauStarAlgebra`)**:
-Sonlu boyutlu birleşmeli `ℚ`-cebiri üzerinde involüsyon `starOp`, simetrik `⋆`-değişmez iz `tr`,
-pozitif-tanımlı `⋆`-alt-cebiri `hdgSub` ve bir `rightIdeal` (sağ coniveau ideali) taşıyan saf
-soyut cebir yapısı. -/
+/-- **Positive Involutive Coniveau Star-Algebra (`ConiveauStarAlgebra`)**:
+A pure abstract algebraic structure over a finite-dimensional associative `ℚ`-algebra carrying an
+involution `starOp`, a symmetric `⋆`-invariant trace `tr`, a positive-definite `⋆`-subalgebra `hdgSub`,
+and a `rightIdeal` (right coniveau ideal). -/
 structure ConiveauStarAlgebra where
   carrier : Type u
   [ring : Ring carrier]
@@ -90,13 +90,13 @@ namespace ConiveauStarAlgebra
 
 variable (A : ConiveauStarAlgebra.{u})
 
-/-- `hdgSub` üzerindeki kısıtlanmış involüsyon `⋆ : Hdg →ₗ[ℚ] Hdg`. -/
+/-- Restricted involution `⋆ : Hdg →ₗ[ℚ] Hdg` on `hdgSub`. -/
 def hdgStar : A.hdgSub →ₗ[ℚ] A.hdgSub where
   toFun x := ⟨A.starOp x.val, A.hdg_star_closed x.prop⟩
   map_add' x y := Subtype.ext (A.starOp.map_add x.val y.val)
   map_smul' q x := Subtype.ext (A.starOp.map_smul q x.val)
 
-/-- `hdgSub` üzerindeki kısıtlanmış iz `tr : Hdg →ₗ[ℚ] ℚ`. -/
+/-- Restricted trace `tr : Hdg →ₗ[ℚ] ℚ` on `hdgSub`. -/
 def hdgTr : A.hdgSub →ₗ[ℚ] ℚ where
   toFun x := A.tr x.val
   map_add' x y := A.tr.map_add x.val y.val
@@ -122,7 +122,7 @@ lemma hdgTr_mul_comm (x y : A.hdgSub) : A.hdgTr (x * y) = A.hdgTr (y * x) :=
 lemma hdgTr_star (x : A.hdgSub) : A.hdgTr (A.hdgStar x) = A.hdgTr x :=
   A.tr_star x.val
 
-/-- `hdgSub` üzerinde pozitif-tanımlı simetrik iz iç çarpımı: `⟨x, y⟩ = tr(x⋆ * y)`. -/
+/-- Positive-definite symmetric trace inner product on `hdgSub`: `⟨x, y⟩ = tr(x⋆ * y)`. -/
 def starInner (x y : A.hdgSub) : ℚ := A.hdgTr (A.hdgStar x * y)
 
 lemma starInner_symm (x y : A.hdgSub) : A.starInner x y = A.starInner y x := by
@@ -156,7 +156,7 @@ lemma starInner_star_star (x y : A.hdgSub) :
   dsimp only [starInner]
   rw [A.hdgStar_involutive, A.hdgTr_mul_comm]
 
-/-- **`starInner` KESİN POZİTİF-TANIMLIDIR (`starInner_pos_of_ne_zero`)**. -/
+/-- **`starInner` IS STRICTLY POSITIVE-DEFINITE (`starInner_pos_of_ne_zero`)**. -/
 theorem starInner_pos_of_ne_zero {x : A.hdgSub} (hx : x ≠ 0) : 0 < A.starInner x x :=
   A.tr_pos_def x.prop (fun h ↦ hx (Subtype.ext h))
 
@@ -171,7 +171,7 @@ theorem starInner_self_eq_zero_iff (x : A.hdgSub) : A.starInner x x = 0 ↔ x = 
   · intro h; by_contra hx; exact ne_of_gt (A.starInner_pos_of_ne_zero hx) h
   · rintro rfl; exact A.starInner_zero_left 0
 
-/-- `x * x⋆ = 0 → x = 0` (`hdgSub` içinde sıfır bölenli nilpotentlik yok!). -/
+/-- `x * x⋆ = 0 → x = 0` (no nilpotency with zero divisors inside `hdgSub`!). -/
 theorem eq_zero_of_mul_star_eq_zero {x : A.hdgSub} (h : x * A.hdgStar x = 0) : x = 0 := by
   rw [← A.starInner_self_eq_zero_iff]
   dsimp only [starInner]
@@ -183,7 +183,7 @@ theorem eq_zero_of_star_mul_eq_zero {x : A.hdgSub} (h : A.hdgStar x * x = 0) : x
   dsimp only [starInner]
   rw [h, map_zero]
 
-/-- Alt uzay `W ≤ hdgSub` için `starInner`-dik tümleyen `W⊥`. -/
+/-- The `starInner`-orthogonal complement `W⊥` for a subspace `W ≤ hdgSub`. -/
 def starOrtho (W : Submodule ℚ A.hdgSub) : Submodule ℚ A.hdgSub where
   carrier := {y | ∀ w ∈ W, A.starInner w y = 0}
   add_mem' {a b} ha hb w hw := by rw [A.starInner_add_right, ha w hw, hb w hw, add_zero]
@@ -197,8 +197,8 @@ lemma mem_starOrtho_iff (W : Submodule ℚ A.hdgSub) (y : A.hdgSub) :
 instance instFiniteHdgSub : Module.Finite ℚ A.hdgSub :=
   Module.Finite.of_injective A.hdgSub.toSubmodule.subtype Subtype.val_injective
 
-/-- **DİK TÜMLEYEN AYRİŞIMI (`isCompl_starOrtho`)**:
-Her `W ≤ hdgSub` alt uzayı için `hdgSub = W ⊕ W⊥` (pozitif-tanımlı Gram–Schmidt / rank-nullity). -/
+/-- **ORTHOGONAL COMPLEMENT DECOMPOSITION (`isCompl_starOrtho`)**:
+For every subspace `W ≤ hdgSub`, `hdgSub = W ⊕ W⊥` (positive-definite Gram–Schmidt / rank-nullity). -/
 theorem isCompl_starOrtho (W : Submodule ℚ A.hdgSub) : IsCompl W (A.starOrtho W) := by
   have hdisj : Disjoint W (A.starOrtho W) := by
     rw [Submodule.disjoint_def]
@@ -244,7 +244,7 @@ theorem isCompl_starOrtho (W : Submodule ℚ A.hdgSub) : IsCompl W (A.starOrtho 
     exact le_antisymm (Submodule.finrank_le _) hge
   exact ⟨hdisj, hcodisj⟩
 
-/-- Çift dik tümleyen özdeşliği: `(W⊥)⊥ = W`. -/
+/-- Double orthogonal complement identity: `(W⊥)⊥ = W`. -/
 theorem starOrtho_starOrtho (W : Submodule ℚ A.hdgSub) : A.starOrtho (A.starOrtho W) = W := by
   have hle : W ≤ A.starOrtho (A.starOrtho W) := fun w hw y hy ↦ by
     rw [A.starInner_symm]; exact hy w hw
@@ -262,9 +262,9 @@ theorem starOrtho_starOrtho (W : Submodule ℚ A.hdgSub) : A.starOrtho (A.starOr
     exact h.symm
   exact (Submodule.eq_of_le_of_finrank_eq hle (by omega)).symm
 
--- === BÖLÜM 2: Sol İdeal, Hayalet Köşe Alt-Cebiri ve Tekil Hayalet İdempotenti ===
+-- === SECTION 2: Left Ideal, Phantom Corner Subalgebra, and Unique Phantom Idempotent ===
 
-/-- Eşlenik sol coniveau ideali `L := R⋆ = {r⋆ | r ∈ R}`. -/
+/-- Adjoint left coniveau ideal `L := R⋆ = {r⋆ | r ∈ R}`. -/
 def leftIdeal : Submodule ℚ A.hdgSub :=
   A.rightIdeal.map A.hdgStar
 
@@ -280,7 +280,7 @@ lemma leftIdeal_mul_left (a : A.hdgSub) {l : A.hdgSub} (hl : l ∈ A.leftIdeal) 
   rw [A.hdgStar_mul]
   exact A.rightIdeal_mul_right (A.hdgStar a) hl
 
-/-- Toplam coniveau alt uzayı `L ⊔ R ≤ hdgSub`. -/
+/-- Total coniveau subspace `L ⊔ R ≤ hdgSub`. -/
 def coniveauSum : Submodule ℚ A.hdgSub := A.leftIdeal ⊔ A.rightIdeal
 
 lemma coniveauSum_star_closed {x : A.hdgSub} (hx : x ∈ A.coniveauSum) :
@@ -301,8 +301,8 @@ lemma phantomSector_star_closed {p : A.hdgSub} (hp : p ∈ A.phantomSector) :
   rw [← A.starInner_star_star, A.hdgStar_involutive, A.starInner_symm]
   exact hp (A.hdgStar x) (A.coniveauSum_star_closed hx)
 
-/-- **SAĞ İDEAL SIFIRLAMA YASASI (`phantomSector_mul_rightIdeal_eq_zero`)**:
-Her `p ∈ P` ve her `r ∈ R` için **`p * r = 0`** (yalnızca sağ ideal + pozitif iz!). -/
+/-- **RIGHT IDEAL ANNIHILATION LAW (`phantomSector_mul_rightIdeal_eq_zero`)**:
+For every `p ∈ P` and every `r ∈ R`, **`p * r = 0`** (using only right ideal + positive trace!). -/
 theorem phantomSector_mul_rightIdeal_eq_zero {p r : A.hdgSub}
     (hp : p ∈ A.phantomSector) (hr : r ∈ A.rightIdeal) : p * r = 0 := by
   have hxR : r * (A.hdgStar r * A.hdgStar p) ∈ A.rightIdeal :=
@@ -320,8 +320,8 @@ theorem phantomSector_mul_rightIdeal_eq_zero {p r : A.hdgSub}
     (by dsimp only [starInner]; rw [A.hdgTr_mul_comm]; exact htr) |> fun h ↦ by
       rw [h, map_zero, mul_zero])
 
-/-- **SOL İDEAL SIFIRLAMA YASASI (`leftIdeal_mul_phantomSector_eq_zero`)**:
-Her `l ∈ L` ve her `p ∈ P` için **`l * p = 0`**. -/
+/-- **LEFT IDEAL ANNIHILATION LAW (`leftIdeal_mul_phantomSector_eq_zero`)**:
+For every `l ∈ L` and every `p ∈ P`, **`l * p = 0`**. -/
 theorem leftIdeal_mul_phantomSector_eq_zero {l p : A.hdgSub}
     (hl : l ∈ A.leftIdeal) (hp : p ∈ A.phantomSector) : l * p = 0 := by
   have hpr : A.hdgStar p * A.hdgStar l = 0 :=
@@ -331,8 +331,8 @@ theorem leftIdeal_mul_phantomSector_eq_zero {l p : A.hdgSub}
   rw [A.hdgStar_mul, A.hdgStar_involutive, A.hdgStar_involutive, map_zero] at hst
   exact hst
 
-/-- **HAYALET KÖŞE ALT-CEBİRİ TEOREMİ (`phantomSector_mul_mem`)**:
-`P = (L ⊔ R)⊥` otomatik olarak çarpma altında kapalıdır (bir `⋆`-alt-cebiridir!). -/
+/-- **PHANTOM CORNER SUBALGEBRA THEOREM (`phantomSector_mul_mem`)**:
+`P = (L ⊔ R)⊥` is automatically closed under multiplication (it is a `⋆`-subalgebra!). -/
 theorem phantomSector_mul_mem {p q : A.hdgSub}
     (hp : p ∈ A.phantomSector) (hq : q ∈ A.phantomSector) : p * q ∈ A.phantomSector := by
   intro x hx
@@ -351,8 +351,8 @@ theorem phantomSector_mul_mem {p q : A.hdgSub}
     rw [← mul_assoc, hrp, zero_mul, map_zero]
   rw [h1, h2, add_zero]
 
-/-- **KÖŞE YANSIMA KİMLİĞİ (`mul_star_mem_phantom_of_mem_rightOrtho`)**:
-`R⊥` içindeki her `z` için `z * z⋆ ∈ P`! -/
+/-- **CORNER REFLECTION IDENTITY (`mul_star_mem_phantom_of_mem_rightOrtho`)**:
+For every `z` in `R⊥`, `z * z⋆ ∈ P`! -/
 lemma mul_star_mem_phantom_of_mem_rightOrtho {z : A.hdgSub} (hz : z ∈ A.starOrtho A.rightIdeal) :
     z * A.hdgStar z ∈ A.phantomSector := by
   have hR : z * A.hdgStar z ∈ A.starOrtho A.rightIdeal := by
@@ -373,7 +373,7 @@ lemma mul_star_mem_phantom_of_mem_rightOrtho {z : A.hdgSub} (hz : z ∈ A.starOr
   rw [A.hdgStar_mul, A.hdgStar_involutive, A.hdgStar_involutive, A.starInner_symm] at h0
   exact h0
 
-/-- Birim elemanının benzersiz dik ayrışım bileşenleri (`1 = e_con + e_Ph`, `e_con ∈ L ⊔ R`,
+/-- Unique orthogonal decomposition components of the unit element (`1 = e_con + e_Ph`, `e_con ∈ L ⊔ R`,
 `e_Ph ∈ P`). -/
 def unitSplitData :
     {pair : A.hdgSub × A.hdgSub //
@@ -386,10 +386,10 @@ def unitSplitData :
     rcases Submodule.mem_sup.mp h1 with ⟨c, hc, p, hp, hcp⟩
     exact ⟨⟨(c, p), hc, hp, hcp⟩⟩)
 
-/-- **KANONİK CONIVEAU İDEMPOTENTİ `e_con`**. -/
+/-- **CANONICAL CONIVEAU IDEMPOTENT `e_con`**. -/
 def coniveauIdempotent : A.hdgSub := (A.unitSplitData).val.1
 
-/-- **KANONİK HAYALET İDEMPOTENTİ `e_Ph`**. -/
+/-- **CANONICAL PHANTOM IDEMPOTENT `e_Ph`**. -/
 def phantomIdempotent : A.hdgSub := (A.unitSplitData).val.2
 
 lemma coniveauIdempotent_mem_coniveauSum : A.coniveauIdempotent ∈ A.coniveauSum :=
@@ -402,12 +402,12 @@ lemma coniveauIdempotent_add_phantomIdempotent :
     A.coniveauIdempotent + A.phantomIdempotent = 1 :=
   (A.unitSplitData).prop.2.2
 
-/-- **TEKİL HAYALET İDEMPOTENTİ VE KÖŞE AYRİŞIMI TEOREMİ (`phantomIdempotent_properties`)**:
+/-- **UNIQUE PHANTOM IDEMPOTENT AND CORNER DECOMPOSITION THEOREM (`phantomIdempotent_properties`)**:
 1. `e_Ph⋆ = e_Ph`, `e_con⋆ = e_con`;
 2. `e_Ph² = e_Ph`, `e_con² = e_con`, `e_Ph * e_con = 0`, `e_con * e_Ph = 0`;
-3. `∀ p ∈ P, p * e_Ph = p ∧ e_Ph * p = p` (`e_Ph`, `P` alt-cebirinin birimidir!);
+3. `∀ p ∈ P, p * e_Ph = p ∧ e_Ph * p = p` (`e_Ph` is the identity of the subalgebra `P`!);
 4. `P = {e_Ph * a * e_Ph | a ∈ Hdg}`;
-5. `e_con ∈ R ∩ L` ve `∀ r ∈ R, r = e_con * r` (`R = e_con · Hdg`)! -/
+5. `e_con ∈ R ∩ L` and `∀ r ∈ R, r = e_con * r` (`R = e_con · Hdg`)! -/
 theorem phantomIdempotent_properties :
     (A.hdgStar A.phantomIdempotent = A.phantomIdempotent ∧
       A.hdgStar A.coniveauIdempotent = A.coniveauIdempotent) ∧
@@ -525,8 +525,8 @@ theorem phantomIdempotent_properties :
     rw [A.mem_leftIdeal_iff, hc_star]; exact hc_R
   exact ⟨⟨hp_star, hc_star⟩, ⟨hp_sq, hc_sq, hpc0, hcp0⟩, hp_unit, hcorner, ⟨hc_R, hc_L⟩⟩
 
-/-- **6-YOLLU ANA HAYALET YOKOLUŞ DENKLİĞİ (`phantomSector_eq_bot_iff`)**:
-Her `ConiveauStarAlgebra` için şu 6 koşul **BİREBİR DENKTİR**:
+/-- **6-WAY MAIN PHANTOM VANISHING EQUIVALENCE (`phantomSector_eq_bot_iff`)**:
+For every `ConiveauStarAlgebra`, the following 6 conditions are **MUTUALLY EQUIVALENT**:
 1. `P = ⊥` (`phantomSector = ⊥`),
 2. `e_Ph = 0`,
 3. `tr(e_Ph) = 0`,
@@ -585,10 +585,10 @@ theorem phantomSector_eq_bot_iff :
       exact (A.starInner_self_eq_zero_iff p).mp (hp p hmem)
   exact ⟨h12, h23, h24, h45, h16⟩
 
--- === BÖLÜM 3: İz Kusur Yasası, Basit Cebir İkiliği ve M_k Matris Kararlılaştırması ===
+-- === SECTION 3: Trace Defect Law, Simple Algebra Dichotomy, and M_k Matrix Stabilization ===
 
-/-- **İZ KUSUR AYRİŞIM YASASI (`trace_unit_eq_coniveau_add_phantom`)**:
-`tr(1) = tr(e_con) + tr(e_Ph)` olup `0 ≤ tr(e_con)`, `0 ≤ tr(e_Ph) ≤ tr(1)`. -/
+/-- **TRACE DEFECT DECOMPOSITION LAW (`trace_unit_eq_coniveau_add_phantom`)**:
+`tr(1) = tr(e_con) + tr(e_Ph)`, with `0 ≤ tr(e_con)` and `0 ≤ tr(e_Ph) ≤ tr(1)`. -/
 theorem trace_unit_eq_coniveau_add_phantom :
     A.hdgTr 1 = A.hdgTr A.coniveauIdempotent + A.hdgTr A.phantomIdempotent ∧
     0 ≤ A.hdgTr A.coniveauIdempotent ∧
@@ -607,10 +607,10 @@ theorem trace_unit_eq_coniveau_add_phantom :
     rwa [hp_star, hp_sq] at this
   exact ⟨hadd, hc_nn, hp_nn, by linarith⟩
 
-/-- **MERKEZİ İDEMPOTENT / BASİT CEBİR İKİLİĞİ (`phantom_dichotomy_of_central_idempotent`)**:
-Eğer `e_Ph` merkezi ise ve `hdgSub` içinde aşikâr olmayan merkezi `⋆`-idempotenti yoksa (ör.
-`hdgSub` basit `⋆`-cebiri veya bölme cebiri ise), o zaman YA `R = ⊥` (tam körlük) YA DA `P = ⊥`
-(`e_Ph = 0`, %100 hayalet yokoluşu)! -/
+/-- **CENTRAL IDEMPOTENT / SIMPLE ALGEBRA DICHOTOMY (`phantom_dichotomy_of_central_idempotent`)**:
+If `e_Ph` is central and `hdgSub` has no nontrivial central `⋆`-idempotent (e.g.,
+if `hdgSub` is a simple `⋆`-algebra or a division algebra), then EITHER `R = ⊥` (total blindness) OR `P = ⊥`
+(`e_Ph = 0`, 100% phantom vanishing)! -/
 theorem phantom_dichotomy_of_central_idempotent
     (hCentral : ∀ x : A.hdgSub, x * A.phantomIdempotent = A.phantomIdempotent * x)
     (hNoSplit : ∀ e : A.hdgSub, e * e = e → A.hdgStar e = e →
@@ -625,18 +625,18 @@ theorem phantom_dichotomy_of_central_idempotent
     have hmul := A.phantomSector_mul_rightIdeal_eq_zero A.phantomIdempotent_mem_phantomSector hr
     rwa [h1, one_mul] at hmul
 
-/-- **İZ-ALGI YOKOLUŞ ÖLÇÜTÜ (`phantom_eq_bot_of_trace_detects`)**:
-Her sıfırdan farklı `p ∈ P` için `x ∈ L ⊔ R` ve `⟨x, p⟩ ≠ 0` (veya `p = 0`) varsa `P = ⊥` ve
-`e_Ph = 0`! Tersine `B ≤ L ⊔ R` içindeki hiçbir eleman `P`'yi izle algılayamaz. -/
+/-- **TRACE-DETECTION VANISHING CRITERION (`phantom_eq_bot_of_trace_detects`)**:
+If for every nonzero `p ∈ P` there exists `x ∈ L ⊔ R` with `⟨x, p⟩ ≠ 0` (or `p = 0`), then `P = ⊥` and
+`e_Ph = 0`! Conversely, no element in `B ≤ L ⊔ R` can trace-detect `P`. -/
 theorem phantom_zero_iff_no_nonzero_ortho :
     A.phantomSector = ⊥ ↔ ∀ p : A.hdgSub, (∀ x ∈ A.coniveauSum, A.starInner x p = 0) → p = 0 := by
   rw [Submodule.eq_bot_iff]
   rfl
 
-/-- **`M_k(A)` MATRİS KARARLILAŞTIRMA CEBİRİ (`matrixStabilization`)**:
-Her `k ≥ 1` için `M_k(A)` matris cebiri eşlenik-devrik involüsyon `(M⋆)_{ij} = (M_{ji})⋆`,
-iz `Tr_k(M) = ∑_i tr(M_{ii})`, `M_k(Hdg)` pozitif alt-cebiri ve `M_k(R)` sağ idealiyle yine bir
-`ConiveauStarAlgebra` olur! -/
+/-- **`M_k(A)` MATRIX STABILIZATION ALGEBRA (`matrixStabilization`)**:
+For every `k ≥ 1`, the matrix algebra `M_k(A)` with conjugate-transpose involution `(M⋆)_{ij} = (M_{ji})⋆`,
+trace `Tr_k(M) = ∑_i tr(M_{ii})`, positive subalgebra `M_k(Hdg)`, and right ideal `M_k(R)` is again a
+`ConiveauStarAlgebra`! -/
 def matrixStabilization (k : ℕ) : ConiveauStarAlgebra.{u} where
   carrier := Matrix (Fin k) (Fin k) A.carrier
   finiteDim := Module.Finite.of_injective
@@ -724,11 +724,11 @@ def matrixStabilization (k : ℕ) : ConiveauStarAlgebra.{u} where
     rw [hsum]
     exact Submodule.sum_mem _ fun l _ ↦ A.rightIdeal_mul_right _ (hM i l)
 
-/-- **MORİTA / MATRİS KARARLILAŞTIRMA DEĞİŞMEZLİK TEOREMİ
+/-- **MORITA / MATRIX STABILIZATION INVARIANCE THEOREM
 (`matrixStabilization_phantom_iff`)**:
-Her `k ≥ 1` için `M_k(A)` matris kararlılaştırmasında hayalet sektörünün yokoluşu, `A`'daki
-hayalet sektörünün yokoluşuna **BİREBİR DENKTİR** (`P(M_k(A)) = ⊥ ↔ P(A) = ⊥`) ve
-`Tr_k(e_Ph(M_k(A))) = k · tr(e_Ph(A))` sağlar! -/
+For every `k ≥ 1`, the vanishing of the phantom sector in the matrix stabilization `M_k(A)` is
+**STRICTLY EQUIVALENT** to the vanishing of the phantom sector in `A` (`P(M_k(A)) = ⊥ ↔ P(A) = ⊥`) and
+satisfies `Tr_k(e_Ph(M_k(A))) = k · tr(e_Ph(A))`! -/
 theorem matrixStabilization_phantom_iff (k : ℕ) (hk : 0 < k) :
     ((A.matrixStabilization k).phantomSector = ⊥ ↔ A.phantomSector = ⊥) ∧
     (A.matrixStabilization k).hdgTr (A.matrixStabilization k).phantomIdempotent =

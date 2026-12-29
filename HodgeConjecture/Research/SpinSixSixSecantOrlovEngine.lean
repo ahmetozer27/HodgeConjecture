@@ -7,41 +7,41 @@ module
 public import HodgeConjecture.Research.SixfoldToWeilKunnethTest
 
 /-!
-# Faz 40A: `Spin(6,6)` Kesen Spinörler ve Simetrik Orlov–Mukai Motoru
+# Phase 40A: `Spin(6,6)` Secant Spinors and Symmetric Orlov–Mukai Engine
 
-Bu bağımsız modül **tek bir yeni `structure` dahi tanımlamadan** (`0 structure`), Eyal Markman'ın
-2025 kesen-demetler (`secant sheaves`) programının tam cebirsel-spinör-kohomolojik çekirdeğini
-Mathlib'in gerçek `ExteriorAlgebra ℚ` yapısı üzerinde **her `d ≠ 0`** (`K = ℚ(√(-d))`) için ilk
-ilkelerden koşulsuz biçimselleştirir (`0 sorry`, `0 admit`, `0 axiom`, `0 opaque`):
+This standalone module formalizes unconditionally from first principles (**without defining a single new `structure`**,
+`0 structure`), the full algebraic-spinor-cohomological core of Eyal Markman's
+2025 `secant sheaves` program over Mathlib's genuine `ExteriorAlgebra ℚ` **for every `d ≠ 0`** (`K = ℚ(√(-d))`)
+(`0 sorry`, `0 admit`, `0 axiom`, `0 opaque`):
 
-1. **Bölüm 1 — `X³` Üzerinde `Cl(6,6)` Spinör Eylemi, Mukai Eşleşmesi ve `K`-Kesen Düzlemi**:
-   - `CohX = ⋀• ℚ⁶` (`dim = 64`, `S⁺ = H^even(X)` `dim = 32`) üzerinde `2 × 2` matris kaldırmasıyla
-     gerçek anti-türev iç büzmesi `extContractX` ve Clifford eylemi `cliffordAct66` kurulur.
-   - `cliffordAct66_sq`: `(cliffordAct66 u ξ)² = (∑_k ξ_k u_k) · id` (gerçek `Cl(6,6)` temsili!).
-   - `mukaiInvolutionX` (ters cebir `CohXᵐᵒᵖ` kaldırması) ve `mukaiPairingX`: `CohX` ve `S⁺`
-     üzerinde ters-simetrik ve dejenere olmayan Mukai eşleşmesi (`mukaiPairingX_skew`,
+1. **Section 1 — `Cl(6,6)` Spinor Action on `X³`, Mukai Pairing, and `K`-Secant Plane**:
+   - On `CohX = ⋀• ℚ⁶` (`dim = 64`, `S⁺ = H^even(X)` `dim = 32`), the genuine antiderivation interior contraction
+     `extContractX` and Clifford action `cliffordAct66` are constructed via `2 × 2` matrix lifting.
+   - `cliffordAct66_sq`: `(cliffordAct66 u ξ)² = (∑_k ξ_k u_k) · id` (genuine `Cl(6,6)` representation!).
+   - `mukaiInvolutionX` (lifting to the opposite algebra `CohXᵐᵒᵖ`) and `mukaiPairingX`: skew-symmetric and
+     nondegenerate Mukai pairing on `CohX` and `S⁺` (`mukaiPairingX_skew`,
      `mukaiPairingX_nondegenerate_on_even`).
-   - `expTwoForm_pure_spinor_annihilator`: `exp(λ Θ)` saf spinörünün 6-boyutlu izotropik grafiği.
-   - `secantEven d = 1 - (d/2) Θ²`, `secantOdd d = Θ - (d/6) Θ³` ve
-     `secantPlane_mukaiPairing_eq`: `⟨v_even(d), v_odd(d)⟩_Muk = -4d` (`d ≠ 0` için `≠ 0`).
+   - `expTwoForm_pure_spinor_annihilator`: 6-dimensional isotropic graph of the pure spinor `exp(λ Θ)`.
+   - `secantEven d = 1 - (d/2) Θ²`, `secantOdd d = Θ - (d/6) Θ³`, and
+     `secantPlane_mukaiPairing_eq`: `⟨v_even(d), v_odd(d)⟩_Muk = -4d` (`≠ 0` for `d ≠ 0`).
 
-2. **Bölüm 2 — Simetrik Orlov–Mukai Dönüşümü `Ψ_sym` ve 3-Blok Çarpanlara Ayrışımı**:
-   - `μ(x, y) = (x + y, x - y)` 2-izojenisi (`shearInvL`, `shearInvR`), Poincaré çekirdeği
-     `expPoincare = ∏_{k=0}^5 (1 + v_k ∧ w_k)` ve lif itmesi `pushforwardXXhat` üzerinden
-     `orlovSymTransform (α β : CohX) : CohXXhat` tanımlanır.
-   - `orlovSymTransform_block_factor`: 3 değişmeli 2-boyutlu simplektik blok üzerinde tam
-     çarpanlara ayrışım kanıtlanır.
-   - `orlovSymTransform_exp_master_identities`: `Ψ_sym(e_+, e_+)` saf `Ω_inv(d)` polinomları,
-     `Ψ_sym(e_+, e_-)` ise tam derece-6 karmaşık Weil formu `-ω_Weil⁺(d)`'dir!
+2. **Section 2 — Symmetric Orlov–Mukai Transform `Ψ_sym` and 3-Block Factorization**:
+   - `orlovSymTransform (α β : CohX) : CohXXhat` is defined via the 2-isogeny `μ(x, y) = (x + y, x - y)`
+     (`shearInvL`, `shearInvR`), the Poincaré kernel `expPoincare = ∏_{k=0}^5 (1 + v_k ∧ w_k)`, and fiber pushforward
+     `pushforwardXXhat`.
+   - `orlovSymTransform_block_factor`: full factorization over 3 commuting 2-dimensional symplectic blocks
+     is proved.
+   - `orlovSymTransform_exp_master_identities`: `Ψ_sym(e_+, e_+)` consists of pure `Ω_inv(d)` polynomials,
+     while `Ψ_sym(e_+, e_-)` is precisely the degree-6 complex Weil form `-ω_Weil⁺(d)`!
 
-3. **Bölüm 3 — Koşulsuz Kesen Chern Karakteri ve 35-Boyutlu `su(3,3)`-Değişmezlik**:
-   - `secantChEO_exact_closed_form`: Her `d ≠ 0` için
+3. **Section 3 — Unconditional Secant Chern Character and 35-Dimensional `su(3,3)`-Invariance**:
+   - `secantChEO_exact_closed_form`: For every `d ≠ 0`,
      `Ψ_sym(v_even, v_odd) = -(d/16) + (1/8) Ω² - (1/(24d)) Ω⁴ + (1/(180d²)) Ω⁶ + (1/2) Im(ω_Weil⁺)`
-     — özellikle **`ch₁ = 0`**, **`ch₃ = (1/2) Im(ω_Weil⁺)`** (sıfır `Ω³` bulaşması!).
-   - `secantChEE_exact_closed_form`, `secantChOO_exact_closed_form` ve
+     — in particular **`ch₁ = 0`**, **`ch₃ = (1/2) Im(ω_Weil⁺)`** (zero `Ω³` contamination!).
+   - `secantChEE_exact_closed_form`, `secantChOO_exact_closed_form`, and
      `secantChEE_add_d_secantChOO_eq_neg_weilRe`: `ch(E_ee) + d · ch(E_oo) = -Re(ω_Weil⁺)`!
-   - `secantCh_all_degrees_su33_invariant`: Tüm 35-boyutlu `su(h_split)` Lie cebiri altında
-     `secantChEO d`, `secantChEE d` ve `secantChOO d` **her derecede** tam değişmezdir (`D_X = 0`).
+   - `secantCh_all_degrees_su33_invariant`: Under the full 35-dimensional `su(h_split)` Lie algebra,
+     `secantChEO d`, `secantChEE d`, and `secantChOO d` are fully invariant **in every degree** (`D_X = 0`).
 -/
 
 @[expose] public section
@@ -52,29 +52,29 @@ namespace HodgeConjecture.Research
 
 open scoped BigOperators Matrix
 
--- === BÖLÜM 1: Cl(6,6) Spinör Temsili, Mukai Eşleşmesi ve K-Kesen Düzlemi ===
+-- === SECTION 1: Cl(6,6) Spinor Representation, Mukai Pairing, and K-Secant Plane ===
 
 section CliffordSixSixAndSecantPlane
 
-/-- Abelian 3-katlı `X³` kohomolojisi `H•(X, ℚ) = ⋀• ℚ⁶` (`dim = 64`). -/
+/-- Cohomology of the abelian 3-fold `X³`, `H•(X, ℚ) = ⋀• ℚ⁶` (`dim = 64`). -/
 abbrev CohX := ExteriorAlgebra ℚ (Fin 6 → ℚ)
 
 /-- `X₁ × X₂ × X̂₃` kohomolojisi `⋀• ℚ¹⁸` (indeksler `0..5 = u`, `6..11 = v`, `12..17 = w`). -/
 abbrev CohX3 := ExteriorAlgebra ℚ (Fin 18 → ℚ)
 
-/-- Bölünmüş 6-katlı `A₀ = X × X̂` kohomolojisi `⋀• ℚ¹²` (`0..5 = u`, `6..11 = w`). -/
+/-- Cohomology of the split 6-fold `A₀ = X × X̂`, `⋀• ℚ¹²` (`0..5 = u`, `6..11 = w`). -/
 abbrev CohXXhat := ExteriorAlgebra ℚ (Fin 12 → ℚ)
 
-/-- `CohX` taban 1-formları `e_0, ..., e_5`. -/
+/-- Basis 1-forms `e_0, ..., e_5` of `CohX`. -/
 def eX (i : Fin 6) : CohX := ExteriorAlgebra.ι ℚ (Pi.single i 1)
 
-/-- `CohXXhat` taban 1-formları `u_0..u_5` (`X` çarpanı). -/
+/-- Basis 1-forms `u_0..u_5` of `CohXXhat` (`X` factor). -/
 def eU (i : Fin 6) : CohXXhat := ExteriorAlgebra.ι ℚ (Pi.single (Fin.castAdd 6 i) 1)
 
-/-- `CohXXhat` taban 1-formları `w_0..w_5` (`X̂` çarpanı). -/
+/-- Basis 1-forms `w_0..w_5` of `CohXXhat` (`X̂` factor). -/
 def eW (i : Fin 6) : CohXXhat := ExteriorAlgebra.ι ℚ (Pi.single (Fin.natAdd 6 i) 1)
 
-/-- `CohX3` taban 1-formları `u_0..u_5`, `v_0..v_5`, `w_0..w_5`. -/
+/-- Basis 1-forms `u_0..u_5`, `v_0..v_5`, `w_0..w_5` of `CohX3`. -/
 def eX3U (i : Fin 6) : CohX3 := ExteriorAlgebra.ι ℚ (Pi.single ⟨i.val, by omega⟩ 1)
 def eX3V (i : Fin 6) : CohX3 := ExteriorAlgebra.ι ℚ (Pi.single ⟨i.val + 6, by omega⟩ 1)
 def eX3W (i : Fin 6) : CohX3 := ExteriorAlgebra.ι ℚ (Pi.single ⟨i.val + 12, by omega⟩ 1)
@@ -101,10 +101,10 @@ private lemma eX3W_U (i j : Fin 6) : eX3W i * eX3U j = -(eX3U j * eX3W i) := ι_
 private lemma eX3V_W (i j : Fin 6) : eX3V i * eX3W j = -(eX3W j * eX3V i) := ι_anticomm _ _
 private lemma eX3W_V (i j : Fin 6) : eX3W i * eX3V j = -(eX3V j * eX3W i) := ι_anticomm _ _
 
-/-- `CohX` üzerindeki derece parite otomorfizması (`(-1)^deg`). -/
+/-- Degree parity automorphism on `CohX` (`(-1)^deg`). -/
 def parityX : CohX →ₐ[ℚ] CohX := ExteriorAlgebra.map (-LinearMap.id)
 
-/-- `CohXXhat` üzerindeki derece parite otomorfizması (`(-1)^deg`). -/
+/-- Degree parity automorphism on `CohXXhat` (`(-1)^deg`). -/
 def parityXXhat : CohXXhat →ₐ[ℚ] CohXXhat := ExteriorAlgebra.map (-LinearMap.id)
 
 lemma parityX_ι (v : Fin 6 → ℚ) : parityX (ExteriorAlgebra.ι ℚ v) = -ExteriorAlgebra.ι ℚ v := by
@@ -130,7 +130,7 @@ lemma parityXXhat_involutive (x : CohXXhat) : parityXXhat (parityXXhat x) = x :=
   | mul a b ha hb => simp [map_mul, ha, hb]
   | add a b ha hb => simp [map_add, ha, hb]
 
-/-- `ξ ∈ (ℚ⁶)∨` boyunca iç büzme anti-türevi için `2 × 2` üst-üçgensel matris eşlemesi:
+/-- `2 × 2` upper-triangular matrix map for the interior contraction antiderivation along `ξ ∈ (ℚ⁶)∨`:
 `v ↦ [[-ι v, (∑ ξ_i v_i) • 1], [0, ι v]]`. -/
 def extContractMatLin (ξ : Fin 6 → ℚ) : (Fin 6 → ℚ) →ₗ[ℚ] Matrix (Fin 2) (Fin 2) CohX where
   toFun v := !![-ExteriorAlgebra.ι ℚ v, (∑ i : Fin 6, ξ i * v i) • (1 : CohX);
@@ -148,11 +148,11 @@ lemma extContractMatLin_sq (ξ v : Fin 6 → ℚ) :
   fin_cases i <;> fin_cases j <;>
     simp [extContractMatLin, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- `2 × 2` matris cebiri kaldırması: `x ↦ [[parityX x, ι_ξ x], [0, x]]`. -/
+/-- `2 × 2` matrix algebra lifting: `x ↦ [[parityX x, ι_ξ x], [0, x]]`. -/
 def extContractAlg (ξ : Fin 6 → ℚ) : CohX →ₐ[ℚ] Matrix (Fin 2) (Fin 2) CohX :=
   ExteriorAlgebra.lift ℚ ⟨extContractMatLin ξ, extContractMatLin_sq ξ⟩
 
-/-- `CohX` üzerinde gerçek iç büzme anti-türevi `ι_ξ : CohX →ₗ[ℚ] CohX`. -/
+/-- Genuine interior contraction antiderivation `ι_ξ : CohX →ₗ[ℚ] CohX` on `CohX`. -/
 def extContractX (ξ : Fin 6 → ℚ) : CohX →ₗ[ℚ] CohX where
   toFun x := (extContractAlg ξ x) 0 1
   map_add' x y := by simp [map_add]
@@ -226,8 +226,8 @@ def cliffordAct66 (u ξ : Fin 6 → ℚ) : CohX →ₗ[ℚ] CohX where
   map_add' x y := by simp [mul_add, map_add]; abel
   map_smul' c x := by simp [map_smul]
 
-/-- **GERÇEK `Cl(6,6)` CLIFFORD TEMSİLİ (`cliffordAct66_sq`)**:
-Her `u, ξ ∈ ℚ⁶` ve her `x ∈ S = H•(X, ℚ)` için
+/-- **GENUINE `Cl(6,6)` CLIFFORD REPRESENTATION (`cliffordAct66_sq`)**:
+For every `u, ξ ∈ ℚ⁶` and every `x ∈ S = H•(X, ℚ)`,
 `(cliffordAct66 u ξ)²(x) = (∑_{i=0}^5 ξ_i u_i) · x`! -/
 theorem cliffordAct66_sq (u ξ : Fin 6 → ℚ) (x : CohX) :
     cliffordAct66 u ξ (cliffordAct66 u ξ x) = (∑ i : Fin 6, ξ i * u i) • x := by
@@ -237,10 +237,10 @@ theorem cliffordAct66_sq (u ξ : Fin 6 → ℚ) (x : CohX) :
     add_zero, neg_mul, smul_mul_assoc, one_mul]
   abel
 
--- --- Ters-cebir Mukai involüsyonu ve S⁺ üzerinde ters-simetrik Mukai eşleşmesi ---
+-- --- Opposite-algebra Mukai involution and skew-symmetric Mukai pairing on S⁺ ---
 
-/-- `CohX` üzerinde ters-çarpım Mukai involüsyonu (`x₁∧…∧x_r ↦ x_r∧…∧x₁`, yani
-`H^{2k}(X)` üzerinde `(-1)^k`). -/
+/-- Opposite-product Mukai involution on `CohX` (`x₁∧…∧x_r ↦ x_r∧…∧x₁`, i.e.,
+`(-1)^k` on `H^{2k}(X)`). -/
 def mukaiOpAlg : CohX →ₐ[ℚ] CohXᵐᵒᵖ :=
   ExteriorAlgebra.lift ℚ
     ⟨(MulOpposite.opLinearEquiv ℚ).toLinearMap.comp (ExteriorAlgebra.ι ℚ),
@@ -278,16 +278,16 @@ lemma mukaiInvolutionX_involutive (x : CohX) :
   | mul a b ha hb => rw [mukaiInvolutionX_mul, mukaiInvolutionX_mul, ha, hb]
   | add a b ha hb => simp [map_add, ha, hb]
 
-/-- `X³` temel sınıf integrali `∫_X : H•(X, ℚ) →ₗ[ℚ] ℚ` (`e₀∧e₁∧e₂∧e₃∧e₄∧e₅` katsayısı). -/
+/-- Fundamental class integral `∫_X : H•(X, ℚ) →ₗ[ℚ] ℚ` on `X³` (coefficient of `e₀∧e₁∧e₂∧e₃∧e₄∧e₅`). -/
 def intX : CohX →ₗ[ℚ] ℚ where
   toFun x := extCoord 6 x Finset.univ
   map_add' x y := by simp [map_add]
   map_smul' c x := by simp [map_smul]
 
-/-- `X³` üzerinde Mukai çiftdoğrusal eşleşmesi `⟨α, β⟩_Muk := ∫_X α∨ ∧ β`. -/
+/-- Mukai bilinear pairing on `X³`: `⟨α, β⟩_Muk := ∫_X α∨ ∧ β`. -/
 def mukaiPairingX (α β : CohX) : ℚ := intX (mukaiInvolutionX α * β)
 
-/-- `CohX` üzerinde sıralı `s`-monomu `∏_{i ∈ s} e_i` (artan sırada). -/
+/-- Ordered `s`-monomial `∏_{i ∈ s} e_i` on `CohX` (in ascending order). -/
 def monomX (s : Finset (Fin 6)) : CohX :=
   (s.sort (· ≤ ·)).foldr (fun i acc ↦ eX i * acc) 1
 
@@ -417,8 +417,8 @@ private lemma eX_mul_monomX_list (a : Fin 6) (l : List (Fin 6)) (hsort : l.Pairw
           simp only [har, ham, ↓reduceIte, hflt, monomX, hsort_ins, List.foldr_cons, mul_smul_comm,
             pow_succ, mul_neg_one, neg_smul]
 
-/-- `CohX` monom açılımı: her `x ∈ CohX` tam olarak
-`∑ s, extCoord 6 x s • monomX s` biçimindedir. -/
+/-- Monomial expansion on `CohX`: every `x ∈ CohX` is uniquely of the form
+`∑ s, extCoord 6 x s • monomX s`. -/
 theorem cohX_eq_sum_monomX (x : CohX) :
     x = ∑ s : Finset (Fin 6), extCoord 6 x s • monomX s := by
   have hspan : x ∈ Submodule.span ℚ (Set.range monomX) := by
@@ -556,16 +556,16 @@ lemma intX_mukaiInvolutionX (x : CohX) : intX (mukaiInvolutionX x) = -intX x := 
   · have hne : (Finset.univ : Finset (Fin 6)) ≠ s := Ne.symm hs
     simp [hne]
 
-/-- **MUKAİ EŞLEŞMESİNİN TERS-SİMETRİSİ (`mukaiPairingX_skew`)**:
-Abelian 3-katlı `X³` üzerinde Mukai eşleşmesi tüm `H•(X, ℚ)` (ve dolayısıyla `S⁺ = H^even(X)`)
-üzerinde ters-simetriktir: `⟨α, β⟩_Muk = -⟨β, α⟩_Muk`! -/
+/-- **SKEW-SYMMETRY OF THE MUKAI PAIRING (`mukaiPairingX_skew`)**:
+On the abelian 3-fold `X³`, the Mukai pairing is skew-symmetric on all of `H•(X, ℚ)`
+(and hence on `S⁺ = H^even(X)`): `⟨α, β⟩_Muk = -⟨β, α⟩_Muk`! -/
 theorem mukaiPairingX_skew (α β : CohX) : mukaiPairingX α β = -mukaiPairingX β α := by
   dsimp only [mukaiPairingX]
   have h := intX_mukaiInvolutionX (mukaiInvolutionX α * β)
   rw [mukaiInvolutionX_mul, mukaiInvolutionX_involutive] at h
   linarith
 
-/-- `S⁺ = H^even(X, ℚ)` (`dim = 32`) alt uzayı (`parityX x = x`). -/
+/-- Subspace `S⁺ = H^even(X, ℚ)` (`dim = 32`) (`parityX x = x`). -/
 def evenSpinorSpace : Submodule ℚ CohX := LinearMap.ker (parityX.toLinearMap - LinearMap.id)
 
 lemma monomX_mem_evenSpinorSpace {s : Finset (Fin 6)} (hs : Even s.card) :
@@ -760,9 +760,9 @@ private lemma intX_monomX_mul_eq_zero_of_ne (t s : Finset (Fin 6)) (hts : t ≠ 
       (sᶜ.sort (· ≤ ·)).foldr (fun k acc ↦ eX k * acc) 1) = 0
     rw [h0, map_zero]
 
-/-- **MUKAİ EŞLEŞMESİ `S⁺ = H^even(X)` (`dim = 32`) ÜZERİNDE DEJENERE OLMAYANDIR
+/-- **THE MUKAI PAIRING IS NONDEGENERATE ON `S⁺ = H^even(X)` (`dim = 32`)
 (`mukaiPairingX_nondegenerate_on_even`)**:
-Sıfırdan farklı her `α ∈ S⁺` için `mukaiPairingX α β ≠ 0` sağlayan bir `β ∈ S⁺` vardır. -/
+For every nonzero `α ∈ S⁺`, there exists `β ∈ S⁺` such that `mukaiPairingX α β ≠ 0`. -/
 theorem mukaiPairingX_nondegenerate_on_even (α : CohX) (hα : α ∈ evenSpinorSpace) (hne : α ≠ 0) :
     ∃ β ∈ evenSpinorSpace, mukaiPairingX α β ≠ 0 := by
   have hex : ∃ s : Finset (Fin 6), extCoord 6 α s ≠ 0 := by
@@ -822,7 +822,7 @@ theorem mukaiPairingX_nondegenerate_on_even (α : CohX) (hα : α ∈ evenSpinor
 
 -- --- Esas polarizasyon Θ, saf spinör exp(λ Θ) ve K-kesen düzlemi B_{Θ, d} ---
 
-/-- 3 simplektik 2-form bloğu `t₀ = e₀e₁`, `t₁ = e₂e₃`, `t₂ = e₄e₅`. -/
+/-- 3 symplectic 2-form blocks `t₀ = e₀e₁`, `t₁ = e₂e₃`, `t₂ = e₄e₅`. -/
 def thetaBlock : Fin 3 → CohX
   | 0 => eX 0 * eX 1
   | 1 => eX 2 * eX 3
@@ -905,14 +905,14 @@ lemma secantOdd_expand (d : ℚ) :
   dsimp only [secantOdd]; rw [thetaX_cube_eq, smul_smul]
   dsimp only [thetaX]; congr 2; ring
 
-/-- `exp(λ Θ)` saf spinörünün 6-boyutlu izotropik Clifford sıfırlayıcı grafiği
-(`k`-ıncı yön `ξ = e_k*`, `u = -ι_{e_k*}(λ Θ)`). -/
+/-- 6-dimensional isotropic Clifford annihilator graph of the pure spinor `exp(λ Θ)`
+(`k`-th direction `ξ = e_k*`, `u = -ι_{e_k*}(λ Θ)`). -/
 def pureSpinorPartner : Fin 6 → Fin 6 := ![1, 0, 3, 2, 5, 4]
 def pureSpinorSign : Fin 6 → ℚ := ![1, -1, 1, -1, 1, -1]
 
-/-- **SAF SPİNÖR KARAKTERİZASYONU (`expTwoForm_pure_spinor_annihilator`)**:
-Her `λ ∈ ℚ` için `exp(λ Θ) ∈ S⁺` saf spinördür: 6 boyutlu maksimal izotropik grafiğin her
-üreteci `cliffordAct66 u_k ξ_k` tarafından özdeş sıfırlanır! -/
+/-- **PURE SPINOR CHARACTERIZATION (`expTwoForm_pure_spinor_annihilator`)**:
+For every `λ ∈ ℚ`, `exp(λ Θ) ∈ S⁺` is a pure spinor: it is identically annihilated by
+every generator `cliffordAct66 u_k ξ_k` of the 6-dimensional maximal isotropic graph! -/
 theorem expTwoForm_pure_spinor_annihilator (lam : ℚ) (k : Fin 6) :
     cliffordAct66 (Pi.single (pureSpinorPartner k) (-lam * pureSpinorSign k))
       (Pi.single k 1) (expTwoForm (lam • thetaX)) = 0 := by
@@ -1039,9 +1039,9 @@ theorem expTwoForm_pure_spinor_annihilator (lam : ℚ) (k : Fin 6) :
           simp only [mul_add, add_mul, mul_assoc]
       _ = 0 := by rw [hkill, mul_zero]
 
-/-- **`K`-KESEN DÜZLEMİNİN MUKAİ EŞLEŞMESİ (`secantPlane_mukaiPairing_eq`)**:
-Her `d ∈ ℚ` için `⟨v_even(d), v_odd(d)⟩_Muk = -4d` (`d ≠ 0` için sıfırdan farklı, dolayısıyla
-`B_{Θ, d} = span{v_even(d), v_odd(d)} ⊂ S⁺` 2-boyutlu simplektik Mukai düzlemidir!). -/
+/-- **MUKAI PAIRING OF THE `K`-SECANT PLANE (`secantPlane_mukaiPairing_eq`)**:
+For every `d ∈ ℚ`, `⟨v_even(d), v_odd(d)⟩_Muk = -4d` (nonzero for `d ≠ 0`, so
+`B_{Θ, d} = span{v_even(d), v_odd(d)} ⊂ S⁺` is a 2-dimensional symplectic Mukai plane!). -/
 theorem secantPlane_mukaiPairing_eq (d : ℚ) :
     mukaiPairingX (secantEven d) (secantOdd d) = -4 * d := by
   have hm_blk : ∀ k : Fin 3, mukaiInvolutionX (thetaBlock k) = -thetaBlock k := by
@@ -1118,7 +1118,7 @@ theorem secantPlane_mukaiPairing_eq (d : ℚ) :
 
 end CliffordSixSixAndSecantPlane
 
--- === BÖLÜM 2: Simetrik Orlov–Mukai Dönüşümü Ψ_sym ve 3-Blok Çarpanlara Ayrışımı ===
+-- === SECTION 2: Symmetric Orlov–Mukai Transform Ψ_sym and 3-Block Factorization ===
 
 section SymmetricOrlovMukaiTransform
 
@@ -1132,7 +1132,7 @@ def inclUW : (Fin 12 → ℚ) →ₗ[ℚ] (Fin 18 → ℚ) where
   map_smul' c x := by
     funext j; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; split_ifs <;> ring
 
-/-- `CohX → CohX3` (`v_0..v_5` orta çarpan gömülmesi). -/
+/-- `CohX → CohX3` (middle-factor embedding `v_0..v_5`). -/
 def inclV : (Fin 6 → ℚ) →ₗ[ℚ] (Fin 18 → ℚ) where
   toFun y j :=
     if h : 6 ≤ j.val ∧ j.val < 12 then y ⟨j.val - 6, by omega⟩ else 0
@@ -1201,7 +1201,7 @@ lemma pullV_eX (i : Fin 6) : pullV (eX i) = eX3V i := by
       intro hh; apply h; rw [hh]; dsimp; omega
     simp [h, h']
 
-/-- `X₂` lif integrali için `CohX3` → `End(Finset (Fin 6) → CohXXhat)` operatörü. -/
+/-- Operator `CohX3` → `End(Finset (Fin 6) → CohXXhat)` for the `X₂` fiber integral. -/
 def splitX2Op (k : Fin 18) : Module.End ℚ (Finset (Fin 6) → CohXXhat) where
   toFun F s :=
     if h1 : k.val < 6 then eU ⟨k.val, h1⟩ * F s
@@ -1447,8 +1447,8 @@ private lemma splitX2Alg_pullV_scalar (β : CohX) (F : Finset (Fin 6) → ℚ) (
   | add a b ha hb =>
     simp only [map_add, LinearMap.add_apply, Pi.add_apply, ha, hb, add_smul]
 
-/-- **`X₂` LİF İTMESİ İZDÜŞÜM FORMÜLÜ (`pushforwardXXhat_pullUW_mul_pullV`)**:
-Her `α ∈ CohXXhat`, `β ∈ CohX` için `π₁₃*(π₁₃* α ∧ π₂* β) = (∫_X β) · α`! -/
+/-- **`X₂` FIBER PUSHFORWARD PROJECTION FORMULA (`pushforwardXXhat_pullUW_mul_pullV`)**:
+For all `α ∈ CohXXhat`, `β ∈ CohX`, `π₁₃*(π₁₃* α ∧ π₂* β) = (∫_X β) · α`! -/
 theorem pushforwardXXhat_pullUW_mul_pullV (α : CohXXhat) (β : CohX) :
     pushforwardXXhat (pullUW α * pullV β) = intX β • α := by
   change splitX2Alg (pullUW α * pullV β) (fun s ↦ if s = ∅ then 1 else 0) Finset.univ =
@@ -1459,8 +1459,8 @@ theorem pushforwardXXhat_pullUW_mul_pullV (α : CohXXhat) (β : CohX) :
     funext s; split_ifs <;> simp
   rw [h0, splitX2Alg_pullV_scalar, mul_smul_comm, mul_one]
 
-/-- `μ(x, y) = (x + y, x - y)` 2-izojenisinin sol (`x ↦ (u+v)/2`) ve sağ (`y ↦ (u-v)/2`)
-geri-çekmeleri `CohX →ₐ[ℚ] CohX3`. -/
+/-- Left (`x ↦ (u+v)/2`) and right (`y ↦ (u-v)/2`) pullbacks `CohX →ₐ[ℚ] CohX3`
+of the 2-isogeny `μ(x, y) = (x + y, x - y)`. -/
 def shearInvLLin : (Fin 6 → ℚ) →ₗ[ℚ] (Fin 18 → ℚ) where
   toFun x j :=
     if h1 : j.val < 6 then (1 / 2 : ℚ) * x ⟨j.val, h1⟩
@@ -1545,11 +1545,11 @@ def expPoincareBlock (k : Fin 3) : CohX3 :=
   (1 + eX3V ⟨2 * k.val, by omega⟩ * eX3W ⟨2 * k.val, by omega⟩) *
   (1 + eX3V ⟨2 * k.val + 1, by omega⟩ * eX3W ⟨2 * k.val + 1, by omega⟩)
 
-/-- Tam Poincaré çekirdeği `exp(c₁(𝒫)) = ∏_{k=0}^5 (1 + v_k ∧ w_k)` (`CohX3` içinde). -/
+/-- Full Poincaré kernel `exp(c₁(𝒫)) = ∏_{k=0}^5 (1 + v_k ∧ w_k)` (in `CohX3`). -/
 def expPoincare : CohX3 :=
   expPoincareBlock 0 * expPoincareBlock 1 * expPoincareBlock 2
 
-/-- **SİMETRİK ORLOV–MUKAİ KOHOMOLOJİK DÖNÜŞÜMÜ (`orlovSymTransform`)**:
+/-- **SYMMETRIC ORLOV–MUKAI COHOMOLOGICAL TRANSFORM (`orlovSymTransform`)**:
 `Ψ_sym(α, β) := π₁₃*(μ_*(α ⊠ β) ∧ exp(c₁(𝒫))) ∈ H•(X × X̂, ℚ)`. -/
 def orlovSymTransform (α β : CohX) : CohXXhat :=
   pushforwardXXhat (shearInvL α * shearInvR β * expPoincare)
@@ -1570,9 +1570,9 @@ lemma orlovSymTransform_smul_right (c : ℚ) (α β : CohX) :
     orlovSymTransform α (c • β) = c • orlovSymTransform α β := by
   dsimp only [orlovSymTransform]; simp only [map_smul, mul_smul_comm, smul_mul_assoc]
 
--- --- 3-blok çarpanlara ayrışımı ---
+-- --- 3-block factorization ---
 
-/-- Tekil blok `k ∈ {0, 1, 2}` için 4 temel `(a, b) ∈ {1, t_k} × {1, t_k}` Orlov görüntüsü. -/
+/-- 4 basis Orlov images `(a, b) ∈ {1, t_k} × {1, t_k}` for a single block `k ∈ {0, 1, 2}`. -/
 def psiBlock (k : Fin 3) (a b : Bool) : CohXXhat :=
   let i0 : Fin 6 := ⟨2 * k.val, by omega⟩
   let i1 : Fin 6 := ⟨2 * k.val + 1, by omega⟩
@@ -1678,8 +1678,8 @@ private lemma expPoincareBlock_comm (k : Fin 3) (y : CohX3) :
     (Subalgebra.add_mem _ (Subalgebra.one_mem _) (prod_even_mem_adjoin _ _))
     (Subalgebra.add_mem _ (Subalgebra.one_mem _) (prod_even_mem_adjoin _ _))
 
-/-- Tekil blok `k`'nın `(u, w)`-form × `v`-form ayrışımı (`v`-derecesi `2` olan parça
-tam olarak `psiBlock`!). -/
+/-- `(u, w)`-form × `v`-form decomposition of a single block `k` (the `v`-degree `2` part
+is exactly `psiBlock`!). -/
 private lemma block_decomp_exact (k : Fin 3) (a b : Bool) :
     let i0 : Fin 6 := ⟨2 * k.val, by omega⟩
     let i1 : Fin 6 := ⟨2 * k.val + 1, by omega⟩
@@ -2072,9 +2072,9 @@ private lemma pullUW_pullV_prod3 (a0 a1 a2 : CohXXhat) (b0 b1 b2 : CohX)
     _ = pullUW a0 * pullUW a1' * (pullUW a2'' * pullV b0) * pullV b1 * pullV b2 := by rw [h3]
     _ = pullUW (a0 * a1' * a2'') * pullV (b0 * b1 * b2) := by simp only [map_mul, mul_assoc]
 
-/-- **3-BLOK ÇARPANLARA AYRIŞIM TEOREMİ (`orlovSymTransform_block_factor`)**:
-Her `(a0, a1, a2), (b0, b1, b2) : Bool × Bool × Bool` için simetrik Orlov–Mukai dönüşümü
-3 değişmeli blok görüntüsünün çarpımına ayrışır:
+/-- **3-BLOCK FACTORIZATION THEOREM (`orlovSymTransform_block_factor`)**:
+For all `(a0, a1, a2), (b0, b1, b2) : Bool × Bool × Bool`, the symmetric Orlov–Mukai transform
+factors as the product of 3 commuting block images:
 `Ψ_sym(a₀ a₁ a₂, b₀ b₁ b₂) = ψ₀(a₀, b₀) · ψ₁(a₁, b₁) · ψ₂(a₂, b₂)`! -/
 theorem orlovSymTransform_block_factor (a0 a1 a2 b0 b1 b2 : Bool) :
     orlovSymTransform (blockAtom 0 a0 * blockAtom 1 a1 * blockAtom 2 a2)
@@ -2252,15 +2252,15 @@ theorem orlovSymTransform_block_factor (a0 a1 a2 b0 b1 b2 : Bool) :
 
 end SymmetricOrlovMukaiTransform
 
--- === BÖLÜM 3: Koşulsuz Kesen Chern Karakteri ve 35-Boyutlu su(3,3)-Değişmezlik ===
+-- === SECTION 3: Unconditional Secant Chern Character and 35-Dimensional su(3,3)-Invariance ===
 
 section SecantChernCharacterAndSuInvariance
 
-/-- `CohXXhat ⊗ ℚ(√(-d))` üzerinde `K`-çarpımı: `(a₁ + √(-d) b₁)(a₂ + √(-d) b₂)`. -/
+/-- `K`-multiplication on `CohXXhat ⊗ ℚ(√(-d))`: `(a₁ + √(-d) b₁)(a₂ + √(-d) b₂)`. -/
 def cmulSplit (d : ℚ) (x y : CohXXhat × CohXXhat) : CohXXhat × CohXXhat :=
   (x.1 * y.1 - d • (x.2 * y.2), x.1 * y.2 + x.2 * y.1)
 
-/-- `CohXXhat ⊗ ℚ(√(-d))` üzerinde `K`-eşleniği. -/
+/-- `K`-conjugation on `CohXXhat ⊗ ℚ(√(-d))`. -/
 def cconjSplit (x : CohXXhat × CohXXhat) : CohXXhat × CohXXhat := (x.1, -x.2)
 
 private lemma cmulSplit_assoc (d : ℚ) (x y z : CohXXhat × CohXXhat) :
@@ -2276,11 +2276,11 @@ def kahlerSplitBlock (d : ℚ) (k : Fin 3) : CohXXhat :=
   let i1 : Fin 6 := ⟨2 * k.val + 1, by omega⟩
   (d / 4) • (eU i0 * eU i1) + eW i0 * eW i1
 
-/-- `A₀ = X × X̂` üzerindeki `su(3,3)`-değişmez Kähler 2-formu `Ω_{inv}(d)`. -/
+/-- `su(3,3)`-invariant Kähler 2-form `Ω_{inv}(d)` on `A₀ = X × X̂`. -/
 def kahlerSplit (d : ℚ) : CohXXhat :=
   kahlerSplitBlock d 0 + kahlerSplitBlock d 1 + kahlerSplitBlock d 2
 
-/-- `A₀ = X × X̂` üzerinde `L_+` karmaşık Weil 6-formu
+/-- `L_+` complex Weil 6-form on `A₀ = X × X̂`:
 `ω_Weil⁺(d) = ∏_{k=0}^2 (w_{2k} + (√(-d)/2) u_{2k+1}) ∧ (w_{2k+1} - (√(-d)/2) u_{2k})`. -/
 def weilSplitBlock (d : ℚ) (k : Fin 3) : CohXXhat × CohXXhat :=
   let i0 : Fin 6 := ⟨2 * k.val, by omega⟩
@@ -2290,12 +2290,12 @@ def weilSplitBlock (d : ℚ) (k : Fin 3) : CohXXhat × CohXXhat :=
 def weilSplitForm (d : ℚ) : CohXXhat × CohXXhat :=
   cmulSplit d (cmulSplit d (weilSplitBlock d 0) (weilSplitBlock d 1)) (weilSplitBlock d 2)
 
-/-- Üç kesen Chern karakteri `Ψ_sym(v_i, v_j) ∈ H^even(X × X̂, ℚ)`. -/
+/-- Three secant Chern characters `Ψ_sym(v_i, v_j) ∈ H^even(X × X̂, ℚ)`. -/
 def secantChEE (d : ℚ) : CohXXhat := orlovSymTransform (secantEven d) (secantEven d)
 def secantChEO (d : ℚ) : CohXXhat := orlovSymTransform (secantEven d) (secantOdd d)
 def secantChOO (d : ℚ) : CohXXhat := orlovSymTransform (secantOdd d) (secantOdd d)
 
-/-- `orlovSymTransform`'ın `CohX × CohX` (`K = ℚ(√(-d))`) uzayına çiftdoğrusal uzatımı. -/
+/-- Bilinear extension of `orlovSymTransform` to `CohX × CohX` (`K = ℚ(√(-d))`). -/
 def orlovSymC (d : ℚ) (x y : CohX × CohX) : CohXXhat × CohXXhat :=
   (orlovSymTransform x.1 y.1 - d • orlovSymTransform x.2 y.2,
    orlovSymTransform x.1 y.2 + orlovSymTransform x.2 y.1)
@@ -2504,10 +2504,10 @@ private lemma kahlerSplitBlock_comm (d : ℚ) (a b : Fin 3) :
   conv_lhs => rw [h1, h2, h3, h4]
   abel
 
-/-- **DÖRT ÜSTEL ANA KİMLİK (`orlovSymTransform_exp_master_identities`)**:
-Her `d ≠ 0` için, `e_+ = (v_even, v_odd)` ve `e_- = (v_even, -v_odd)` saf spinörleri altında:
-1. `Ψ_sym(e_+, e_-)` tüm derecelerde (`0,2,4,8,10,12` sıfır!) tam `-ω_Weil⁺(d)`'ye eşittir;
-2. `Ψ_sym(e_+, e_+)` tam olarak `Ω_inv(d)` kuvvetlerinden oluşan kapalı polinomdur! -/
+/-- **FOUR EXPONENTIAL MASTER IDENTITIES (`orlovSymTransform_exp_master_identities`)**:
+For every `d ≠ 0`, under the pure spinors `e_+ = (v_even, v_odd)` and `e_- = (v_even, -v_odd)`:
+1. `Ψ_sym(e_+, e_-)` equals `-ω_Weil⁺(d)` identically in all degrees (`0,2,4,8,10,12` vanish!);
+2. `Ψ_sym(e_+, e_+)` is a closed polynomial solely in powers of `Ω_inv(d)`! -/
 theorem orlovSymTransform_exp_master_identities (d : ℚ) (hd : d ≠ 0) :
     orlovSymC d (secantEven d, secantOdd d) (secantEven d, -secantOdd d) = -weilSplitForm d ∧
     orlovSymC d (secantEven d, secantOdd d) (secantEven d, secantOdd d) =
@@ -2575,7 +2575,7 @@ theorem orlovSymTransform_exp_master_identities (d : ℚ) (hd : d ≠ 0) :
     have hc0 : x0 ^ 3 = 0 := kahlerSplitBlock_cube_zero d 0
     have hc1 : x1 ^ 3 = 0 := kahlerSplitBlock_cube_zero d 1
     have hc2 : x2 ^ 3 = 0 := kahlerSplitBlock_cube_zero d 2
-    -- Artık yalnızca 3 değişmeli eleman x0, x1, x2 (x_k^3 = 0) polinom kimliği!
+    -- Now merely a polynomial identity in 3 commuting elements x0, x1, x2 (x_k^3 = 0)!
     let C : Subalgebra ℚ CohXXhat := Algebra.adjoin ℚ ({x0, x1, x2} : Set CohXXhat)
     have hcommC : ∀ u v : C, u * v = v * u := by
       have hmem_comm : ∀ g ∈ ({x0, x1, x2} : Set CohXXhat), ∀ z ∈ C, g * z = z * g := by
@@ -2722,11 +2722,11 @@ theorem orlovSymTransform_exp_master_identities (d : ℚ) (hd : d ≠ 0) :
         Subalgebra.coe_neg, Subalgebra.coe_smul, Subalgebra.coe_one, Subalgebra.coe_pow,
         S, a, b, c] using him
 
-/-- **KOŞULSUZ KESEN CHERN KARAKTERİ TEOREMİ (`secantChEO_exact_closed_form`)**:
-Her `d ≠ 0` için `Ψ_sym(v_even(d), v_odd(d))` tüm derecelerde kapalı biçime sahiptir:
-- `ch₀ = -d/16 ≠ 0` (sıfırdan farklı rank),
-- **`ch₁ = 0`** (otomatik normalize!),
-- **`ch₃ = (1/2) Im(ω_Weil⁺(d))`** (sıfır `Ω³` bulaşmasıyla %100 saf Weil `(3,3)`-sınıfı!). -/
+/-- **UNCONDITIONAL SECANT CHERN CHARACTER THEOREM (`secantChEO_exact_closed_form`)**:
+For every `d ≠ 0`, `Ψ_sym(v_even(d), v_odd(d))` has closed form in all degrees:
+- `ch₀ = -d/16 ≠ 0` (nonzero rank),
+- **`ch₁ = 0`** (automatically normalized!),
+- **`ch₃ = (1/2) Im(ω_Weil⁺(d))`** (100% pure Weil `(3,3)`-class with zero `Ω³` contamination!). -/
 theorem secantChEO_exact_closed_form (d : ℚ) (hd : d ≠ 0) :
     secantChEO d =
       (-d / 16) • (1 : CohXXhat) + (1 / 8 : ℚ) • (kahlerSplit d) ^ 2 -
@@ -2757,8 +2757,8 @@ theorem secantChEO_exact_closed_form (d : ℚ) (hd : d ≠ 0) :
   have c4 : (1 / 2 : ℚ) * (1 / (90 * d ^ 2)) = 1 / (180 * d ^ 2) := by field_simp [hd]; ring
   rw [c1, c2, c3, c4]
 
-/-- **`Ψ_sym(v_even(d), v_even(d))` KAPALI FORMÜLÜ (`secantChEE_exact_closed_form`)**:
-Her `d ≠ 0` için
+/-- **CLOSED FORM FOR `Ψ_sym(v_even(d), v_even(d))` (`secantChEE_exact_closed_form`)**:
+For every `d ≠ 0`,
 `secantChEE d = (d/8) Ω - (1/12) Ω³ + (1/(60d)) Ω⁵ - (1/2) Re(ω_Weil⁺(d))`. -/
 theorem secantChEE_exact_closed_form (d : ℚ) (hd : d ≠ 0) :
     secantChEE d =
@@ -2787,8 +2787,8 @@ theorem secantChEE_exact_closed_form (d : ℚ) (hd : d ≠ 0) :
   have c3 : (1 / 2 : ℚ) * (1 / (30 * d)) = 1 / (60 * d) := by field_simp [hd]; ring
   rw [c1, c2, c3]
 
-/-- **`Ψ_sym(v_odd(d), v_odd(d))` KAPALI FORMÜLÜ (`secantChOO_exact_closed_form`)**:
-Her `d ≠ 0` için
+/-- **CLOSED FORM FOR `Ψ_sym(v_odd(d), v_odd(d))` (`secantChOO_exact_closed_form`)**:
+For every `d ≠ 0`,
 `secantChOO d = (-1/8) Ω + (1/(12d)) Ω³ - (1/(60d²)) Ω⁵ - (1/(2d)) Re(ω_Weil⁺(d))`. -/
 theorem secantChOO_exact_closed_form (d : ℚ) (hd : d ≠ 0) :
     secantChOO d =
@@ -2818,9 +2818,9 @@ theorem secantChOO_exact_closed_form (d : ℚ) (hd : d ≠ 0) :
   rw [c1, c2, c3]
   module
 
-/-- **GERÇEL WEİL SAF İPTAL KİMLİĞİ (`secantChEE_add_d_secantChOO_eq_neg_weilRe`)**:
-Her `d ≠ 0` için `secantChEE d + d • secantChOO d = -Re(ω_Weil⁺(d))` (tüm Kähler kuvvetleri
-özdeş iptal olur, yalnızca saf derece-6 gerçel Weil sınıfı kalır!). -/
+/-- **PURE REAL WEIL CANCELLATION IDENTITY (`secantChEE_add_d_secantChOO_eq_neg_weilRe`)**:
+For every `d ≠ 0`, `secantChEE d + d • secantChOO d = -Re(ω_Weil⁺(d))` (all Kähler powers
+cancel identically, leaving only the pure degree-6 real Weil class!). -/
 theorem secantChEE_add_d_secantChOO_eq_neg_weilRe (d : ℚ) (hd : d ≠ 0) :
     secantChEE d + d • secantChOO d = -(weilSplitForm d).1 := by
   rw [secantChEE_exact_closed_form d hd, secantChOO_exact_closed_form d hd]
@@ -2831,7 +2831,7 @@ theorem secantChEE_add_d_secantChOO_eq_neg_weilRe (d : ℚ) (hd : d ≠ 0) :
   have c4 : d * (1 / (2 * d)) = 1 / 2 := by field_simp [hd]
   rw [c1, c2, c3, c4]; module
 
--- --- Derece bileşenleri: rk ≠ 0, c₁ = 0 ve saf ch₃ = (1/2) Im(ω_Weil⁺) ---
+-- --- Degree components: rk ≠ 0, c₁ = 0, and pure ch₃ = (1/2) Im(ω_Weil⁺) ---
 
 private lemma extCoord12_deg_zero_of_ne {k : ℕ} {x : CohXXhat}
     (hx : x ∈ Submodule.span ℚ {z : CohXXhat | ∃ l : List (Fin 12), l.length = k ∧
@@ -2958,12 +2958,12 @@ private lemma weilSplitForm_mem_deg6 (d : ℚ) :
       ⟨gen_mem_degSubmodule12 _, Submodule.smul_mem _ _ (gen_mem_degSubmodule12 _)⟩
   exact hcmul (hcmul (hblk 0) (hblk 1)) (hblk 2)
 
-/-- **`secantChEO` DERECE BİLEŞENLERİ (`secantChEO_rank_c1_ch3`)**:
-Her `d ≠ 0` için:
+/-- **DEGREE COMPONENTS OF `secantChEO` (`secantChEO_rank_c1_ch3`)**:
+For every `d ≠ 0`:
 1. Rank `ch₀ = -d/16 ≠ 0`,
-2. Birinci Chern sınıfı **`c₁ = 0`** (her 2-elemanlı koordinatta özdeş sıfır!),
-3. Üçüncü Chern karakteri **`ch₃ = (1/2) Im(ω_Weil⁺(d))`**
-   (her 6-elemanlı koordinatta saf Weil!). -/
+2. First Chern class **`c₁ = 0`** (identically zero in every 2-element coordinate!),
+3. Third Chern character **`ch₃ = (1/2) Im(ω_Weil⁺(d))`**
+   (pure Weil in every 6-element coordinate!). -/
 theorem secantChEO_rank_c1_ch3 (d : ℚ) (hd : d ≠ 0) :
     extCoord 12 (secantChEO d) ∅ = -d / 16 ∧
     (∀ s : Finset (Fin 12), s.card = 2 → extCoord 12 (secantChEO d) s = 0) ∧
@@ -2998,10 +2998,10 @@ theorem secantChEO_rank_c1_ch3 (d : ℚ) (hd : d ≠ 0) :
       extCoord12_deg_zero_of_ne (kahlerSplit_pow_mem_deg d 6) s (by omega)]
     ring
 
--- --- Tam 35-boyutlu su(3,3)-değişmezlik (her d ≠ 0 ve her derecede!) ---
+-- --- Full 35-dimensional su(3,3)-invariance (for every d ≠ 0 and in every degree!) ---
 
-/-- Bölünmüş 6-katlı `A₀ = X × X̂` üzerinde `h_split = diag(1,1,1,-1,-1,-1)` dik `K`-tabanı
-`h₀..h₅ ∈ H¹(X × X̂, ℚ(√(-d)))`. -/
+/-- Orthogonal `K`-basis `h₀..h₅ ∈ H¹(X × X̂, ℚ(√(-d)))` for `h_split = diag(1,1,1,-1,-1,-1)`
+on the split 6-fold `A₀ = X × X̂`. -/
 def hSplitVec (d : ℚ) : Fin 6 → CohXXhat × CohXXhat
   | 0 => (eW 0 + (d / 2) • eU 0, eW 1 + (1 / 2 : ℚ) • eU 1)
   | 1 => (eW 2 + (d / 2) • eU 2, eW 3 + (1 / 2 : ℚ) • eU 3)
@@ -3010,12 +3010,12 @@ def hSplitVec (d : ℚ) : Fin 6 → CohXXhat × CohXXhat
   | 4 => (eW 2 - (d / 2) • eU 2, -eW 3 + (1 / 2 : ℚ) • eU 3)
   | 5 => (eW 4 - (d / 2) • eU 4, -eW 5 + (1 / 2 : ℚ) • eU 5)
 
-/-- `h_split = diag(1,1,1,-1,-1,-1)` için 35-boyutlu `su(3,3)` Lie cebiri üyeliği. -/
+/-- Membership in the 35-dimensional `su(3,3)` Lie algebra for `h_split = diag(1,1,1,-1,-1,-1)`. -/
 def IsSuSplit (X : Matrix (Fin 6) (Fin 6) (ℚ × ℚ)) : Prop :=
   (∑ a : Fin 6, X a a = (0, 0)) ∧
   ∀ a b : Fin 6, qsmul (sixfoldGSign a) (X a b) + qsmul (sixfoldGSign b) (qconj (X b a)) = (0, 0)
 
-/-- `H¹(X × X̂, ℚ) ≃ (Fin 6 → ℚ × ℚ)` taban değişimi (`splitToHCoord d (hCoordToSplit d c) = c`). -/
+/-- Change of basis `H¹(X × X̂, ℚ) ≃ (Fin 6 → ℚ × ℚ)` (`splitToHCoord d (hCoordToSplit d c) = c`). -/
 def splitToHCoord (d : ℚ) (v : Fin 12 → ℚ) : Fin 6 → ℚ × ℚ
   | 0 => ((1 / 2) * v 6 + (1 / d) * v 0, (1 / 2) * v 7 + v 1)
   | 1 => ((1 / 2) * v 8 + (1 / d) * v 2, (1 / 2) * v 9 + v 3)
@@ -3024,7 +3024,7 @@ def splitToHCoord (d : ℚ) (v : Fin 12 → ℚ) : Fin 6 → ℚ × ℚ
   | 4 => ((1 / 2) * v 8 - (1 / d) * v 2, -(1 / 2) * v 9 + v 3)
   | 5 => ((1 / 2) * v 10 - (1 / d) * v 4, -(1 / 2) * v 11 + v 5)
 
-/-- Ters koordinat dönüşümü: `∑ a, (c a).1 • h_a.1 + (c a).2 • h_a.2 = ι (hCoordToSplit d c)`. -/
+/-- Inverse coordinate transformation: `∑ a, (c a).1 • h_a.1 + (c a).2 • h_a.2 = ι (hCoordToSplit d c)`. -/
 def hCoordToSplit (d : ℚ) (c : Fin 6 → ℚ × ℚ) : Fin 12 → ℚ
   | 0  => (d / 2) * ((c 0).1 - (c 3).1)
   | 1  => (1 / 2) * ((c 0).2 + (c 3).2)
@@ -3039,7 +3039,7 @@ def hCoordToSplit (d : ℚ) (c : Fin 6 → ℚ × ℚ) : Fin 12 → ℚ
   | 10 => (c 2).1 + (c 5).1
   | 11 => (c 2).2 - (c 5).2
 
-/-- `X ∈ su(3,3)` matrisinin `H¹(X × X̂, ℚ) = ℚ¹²` üzerindeki gerçel doğrusal operatörü:
+/-- Real linear operator of the matrix `X ∈ su(3,3)` on `H¹(X × X̂, ℚ) = ℚ¹²`:
 `D_X(h_b) = ∑_a X_{a,b} ·_d h_a`. -/
 def suSplitRealOp (d : ℚ) (X : Matrix (Fin 6) (Fin 6) (ℚ × ℚ)) :
     (Fin 12 → ℚ) →ₗ[ℚ] (Fin 12 → ℚ) where
@@ -3313,7 +3313,7 @@ private lemma suSplit_annihilates_kahlerSplit (d : ℚ) (hd : d ≠ 0)
     simp only [add_smul, sub_smul]; abel
   rw [hgroup, hc1, hc2, zero_smul, zero_smul, add_zero]
 
-/-- `h₀ ∧ h₁ ∧ h₂ ∧ h₃ ∧ h₄ ∧ h₅` çarpımı (`hSplitProd d`). -/
+/-- Product `h₀ ∧ h₁ ∧ h₂ ∧ h₃ ∧ h₄ ∧ h₅` (`hSplitProd d`). -/
 def hSplitProd (d : ℚ) : CohXXhat × CohXXhat :=
   cmulSplit d (cmulSplit d (cmulSplit d (cmulSplit d (cmulSplit d (hSplitVec d 0) (hSplitVec d 1))
     (hSplitVec d 2)) (hSplitVec d 3)) (hSplitVec d 4)) (hSplitVec d 5)
@@ -3639,11 +3639,11 @@ private lemma suSplit_annihilates_weilSplitForm (d : ℚ) (hd : d ≠ 0)
   have h8d2 : (8 * d ^ 2) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero 2 hd)
   exact ⟨(smul_eq_zero.mp hsnd).resolve_left h8d, (smul_eq_zero.mp hfst).resolve_left h8d2⟩
 
-/-- **35-BOYUTLU `su(3,3)`-DEĞİŞMEZLİK TEOREMİ (`secantCh_all_degrees_su33_invariant`)**:
-Her `d ≠ 0` (`K = ℚ(√(-d))`) ve `su(h_split)` Lie cebirindeki **her `X`** için üç kesen Chern
-karakteri (`secantChEO d`, `secantChEE d`, `secantChOO d`) **tüm derecelerde** (`ch₀..ch₆`) tam
-değişmezdir (`D_X = 0`) — dolayısıyla 9-boyutlu `SU(3,3)` Weil deformasyon ailesinin tamamında
-saf Hodge `(p, p)` tipini korur! -/
+/-- **35-DIMENSIONAL `su(3,3)`-INVARIANCE THEOREM (`secantCh_all_degrees_su33_invariant`)**:
+For every `d ≠ 0` (`K = ℚ(√(-d))`) and **every `X`** in the `su(h_split)` Lie algebra, the three secant
+Chern characters (`secantChEO d`, `secantChEE d`, `secantChOO d`) are strictly invariant
+**in all degrees** (`ch₀..ch₆`, `D_X = 0`) — hence they preserve pure Hodge `(p, p)` type across
+the entire 9-dimensional `SU(3,3)` Weil deformation family! -/
 theorem secantCh_all_degrees_su33_invariant (d : ℚ) (hd : d ≠ 0)
     (X : Matrix (Fin 6) (Fin 6) (ℚ × ℚ)) (hX : IsSuSplit X) :
     extDeriv (suSplitRealOp d X) (secantChEO d) = 0 ∧
@@ -3664,14 +3664,14 @@ theorem secantCh_all_degrees_su33_invariant (d : ℚ) (hd : d ≠ 0)
     simp only [map_add, map_sub, map_smul, hk, extDeriv_pow _ hk, hw1, smul_zero, add_zero,
       sub_zero]
 
-/-- **FAZ 40A KOŞULSUZ SENTEZİ (`phase40A_spinSixSix_secant_orlov_synthesis`)**:
-Tek bir yeni `structure` dahi tanımlamadan, her `d ≠ 0` (`K = ℚ(√(-d))`) için:
-1. `Cl(6,6)` Clifford eylemi `S = H•(X³, ℚ)` üzerinde `(u + ξ)² = ξ(u) · id` sağlar;
-2. Mukai eşleşmesi ters-simetrik, `S⁺` (`dim = 32`) üzerinde dejenere olmayan ve
-   `⟨v_even(d), v_odd(d)⟩_Muk = -4d` verir;
-3. `secantChEO d` sınıfı `rk = -d/16 ≠ 0`, `c₁ = 0` ve saf `ch₃ = (1/2) Im(ω_Weil⁺(d))` verir;
-4. `secantChEE d + d • secantChOO d = -Re(ω_Weil⁺(d))` saf gerçel Weil sınıfını verir;
-5. Üç kesen Chern karakterinin tamamı 35-boyutlu `su(3,3)` altında tüm derecelerde değişmezdir! -/
+/-- **PHASE 40A UNCONDITIONAL SYNTHESIS (`phase40A_spinSixSix_secant_orlov_synthesis`)**:
+Without defining even a single new `structure`, for every `d ≠ 0` (`K = ℚ(√(-d))`):
+1. The `Cl(6,6)` Clifford action on `S = H•(X³, ℚ)` satisfies `(u + ξ)² = ξ(u) · id`;
+2. The Mukai pairing is skew-symmetric, nondegenerate on `S⁺` (`dim = 32`), and yields
+   `⟨v_even(d), v_odd(d)⟩_Muk = -4d`;
+3. The class `secantChEO d` yields `rk = -d/16 ≠ 0`, `c₁ = 0`, and pure `ch₃ = (1/2) Im(ω_Weil⁺(d))`;
+4. `secantChEE d + d • secantChOO d = -Re(ω_Weil⁺(d))` yields the pure real Weil class;
+5. All three secant Chern characters are invariant under the 35-dimensional `su(3,3)` in all degrees! -/
 theorem phase40A_spinSixSix_secant_orlov_synthesis (d : ℚ) (hd : d ≠ 0) :
     (∀ u ξ : Fin 6 → ℚ, ∀ x : CohX,
       cliffordAct66 u ξ (cliffordAct66 u ξ x) = (∑ i : Fin 6, ξ i * u i) • x) ∧

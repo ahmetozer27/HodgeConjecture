@@ -8,38 +8,38 @@ module
 public import HodgeConjecture.Research.NonSplitWeilSixfoldsAndCyclotomicCY4Closure
 
 /-!
-# Faz 73-B (Rapor 15): 11-Cisim Sıfır-Demet Weil 6-Katlısı Kapanışı
-# (`D ∈ {1, 2, 3, 5, 6, 7, 10, 11, 14, 15, 21}`) & Evrensel `e = 4` Bükümlü Skaler Kısıtlama (TSR)
+# Phase 73-B (Report 15): 11-Field Zero-Bundle Weil 6-Fold Closure
+# (`D ∈ {1, 2, 3, 5, 6, 7, 10, 11, 14, 15, 21}`) & Universal `e = 4` Twisted Scalar Restriction (TSR)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, sıfır koherent demet / `Ext²₀` /
-`ch₂(E)` / Milne / Markman!), Faz 73-B'nin 8-cisim bariyerini kırarak **11 farklı sanal karesel
-cisme** (`h_K = 1, 2, 4`) genişlettiği dört yeni 6/6 doğrulanmış Weil 6-katlısı ailesini
-biçimselleştirir:
+This standalone research module, **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, zero coherent sheaves / `Ext²₀` /
+`ch₂(E)` / Milne / Markman!), formalizes four new 6/6 verified Weil 6-fold families that break
+Phase 73-B's 8-field barrier and extend to **11 distinct imaginary quadratic
+fields** (`h_K = 1, 2, 4`):
 
-1. **Bölüm 0 — Evrensel `e = 4` TSR 5-İnvolüsyon Boyut Yasası & `L/K` Cebir Gerçekleştirmeleri**:
-   - `tsr_e4_five_involution_dimension_law`: Her taban gösterim boyutu `d₀` için `e = 4` TSR
-     (`d = 4 d₀`) altında `N = 5` kodim-`2 d₀` involüsyonu `10 d₀ = 2(4 d₀) + 2 m ↔ m = d₀`
-     (`d₀ = 2 ⇒ m = 2`, `d₀ = 3 ⇒ m = 3` 6-katlı!).
-   - `tsr_e4_algebra_realizations_d10_d14_d21`: `D ∈ {10, 14, 21}` için kesin `4×4` `ℤ[√(-D)]`
-     cebir üreteçleri (`M_i, M_s, M_ζ, τ₁, τ₂`), `H_L > 0` üniterlik ve Galois involüsyonları.
-2. **Bölüm 1 — `D = 11` (`ℚ(√(-11))`, `PSL₂(11)`, `|G| = 660, d = 5, N = 6, dim = 3`)**:
-   - `psl211_d11_sixfold_hpar_schmid_su33_and_etale_c11_closure`: `H_par` imza `(3, 3)`,
-     `-det = 1976535/4 = Nm(363 + (363/2)√(-11))`, değişmeli Schmid (`rk 1, rk 2`),
-     %100-étale `C₁₁` (`g(B) = 46`), `su(3,3) = 35/35`.
-3. **Bölüm 2 — `D = 10` (`ℚ(√(-10))`, 9. Cisim, `G_{D10,8}`, `|G| = 1920, d = 8, N = 5, dim = 2`)**:
-   - `gd10_d10_ninth_field_sixfold_hpar_schmid_su33_and_c40_closure`: `H_par` imza `(3, 3)`,
-     `-det = 125/18 = Nm((5/6)√(-10))`, çift-maksimal Schmid (`rk 3, rk 3`),
-     %100-étale `C₄₀` (`g(B) = 19`), `su(3,3) = 35/35`.
-4. **Bölüm 3 — `D = 14` (`ℚ(√(-14))`, 10. Cisim, `h_K = 4`, `G_{D14,12}`, `|G| = 5376, d = 12`)**:
-   - `gd14_d14_tenth_field_sixfold_hpar_schmid_su33_and_c56_closure`: `H_par` imza `(3, 3)`,
-     `-det = 1911/2 = Nm(28 + (7/2)√(-14))`, değişmeli Schmid (`rk 1, rk 1`),
-     %100-étale `C₅₆` (`g(B) = 25`), `su(3,3) = 35/35`.
-5. **Bölüm 4 — `D = 21` (`ℚ(√(-21))`, 11. Cisim, `h_K = 4`, `G_{D21,12}`, `|G| = 8064, d = 12`)**:
-   - `gd21_d21_eleventh_field_sixfold_hpar_schmid_su33_and_c84_closure`: `H_par` imza `(3, 3)`,
-     `-det = 2083725/4096 = Nm((315/64)√(-21))`, çift-maksimal Schmid (`rk 3, rk 3`),
-     %100-étale `C₈₄` (`g(B) = 25`), `su(3,3) = 35/35`.
-6. **Bölüm 5 — 11-Cisim Sıfır-Demet Weil 6-Katlısı Ana Sentez Teoremi**:
+1. **Section 0 — Universal `e = 4` TSR 5-Involution Dimension Law & `L/K` Algebra Realizations**:
+   - `tsr_e4_five_involution_dimension_law`: For every base representation dimension `d₀`, under `e = 4` TSR
+     (`d = 4 d₀`), `N = 5` codim-`2 d₀` involutions give `10 d₀ = 2(4 d₀) + 2 m ↔ m = d₀`
+     (`d₀ = 2 ⇒ m = 2`, `d₀ = 3 ⇒ m = 3` 6-fold!).
+   - `tsr_e4_algebra_realizations_d10_d14_d21`: Exact `4×4` `ℤ[√(-D)]` algebra generators
+     (`M_i, M_s, M_ζ, τ₁, τ₂`), `H_L > 0` unitarity, and Galois involutions for `D ∈ {10, 14, 21}`.
+2. **Section 1 — `D = 11` (`ℚ(√(-11))`, `PSL₂(11)`, `|G| = 660, d = 5, N = 6, dim = 3`)**:
+   - `psl211_d11_sixfold_hpar_schmid_su33_and_etale_c11_closure`: `H_par` signature `(3, 3)`,
+     `-det = 1976535/4 = Nm(363 + (363/2)√(-11))`, commuting Schmid (`rk 1, rk 2`),
+     100%-étale `C₁₁` (`g(B) = 46`), `su(3,3) = 35/35`.
+3. **Section 2 — `D = 10` (`ℚ(√(-10))`, 9th Field, `G_{D10,8}`, `|G| = 1920, d = 8, N = 5, dim = 2`)**:
+   - `gd10_d10_ninth_field_sixfold_hpar_schmid_su33_and_c40_closure`: `H_par` signature `(3, 3)`,
+     `-det = 125/18 = Nm((5/6)√(-10))`, double-maximal Schmid (`rk 3, rk 3`),
+     100%-étale `C₄₀` (`g(B) = 19`), `su(3,3) = 35/35`.
+4. **Section 3 — `D = 14` (`ℚ(√(-14))`, 10th Field, `h_K = 4`, `G_{D14,12}`, `|G| = 5376, d = 12`)**:
+   - `gd14_d14_tenth_field_sixfold_hpar_schmid_su33_and_c56_closure`: `H_par` signature `(3, 3)`,
+     `-det = 1911/2 = Nm(28 + (7/2)√(-14))`, commuting Schmid (`rk 1, rk 1`),
+     100%-étale `C₅₆` (`g(B) = 25`), `su(3,3) = 35/35`.
+5. **Section 4 — `D = 21` (`ℚ(√(-21))`, 11th Field, `h_K = 4`, `G_{D21,12}`, `|G| = 8064, d = 12`)**:
+   - `gd21_d21_eleventh_field_sixfold_hpar_schmid_su33_and_c84_closure`: `H_par` signature `(3, 3)`,
+     `-det = 2083725/4096 = Nm((315/64)√(-21))`, double-maximal Schmid (`rk 3, rk 3`),
+     100%-étale `C₈₄` (`g(B) = 25`), `su(3,3) = 35/35`.
+6. **Section 5 — 11-Field Zero-Bundle Weil 6-Fold Master Synthesis Theorem**:
    - `weil_sixfold_eleven_fields_phase73B_master_synthesis`.
 -/
 
@@ -50,7 +50,7 @@ open HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 0: Evrensel `e = 4` TSR Boyut Yasası, `L/K` Cebirleri & Yardımcılar ===
+-- === SECTION 0: Universal `e = 4` TSR Dimension Law, `L/K` Algebras & Helpers ===
 
 section Phase73BHelpersAndTSR
 
@@ -84,7 +84,7 @@ private lemma smul_diagonal_int_eq_real {n : ℕ} (c : ℂ) (a : Fin n → ℤ) 
   · subst hij; simpa using h i
   · simp [hij]
 
-/-- `ℤ[√(-D)]` üzerinde `3×3` kesin determinant. -/
+/-- Exact `3×3` determinant over `ℤ[√(-D)]`. -/
 def qDet3 (D : ℕ) (M : Matrix (Fin 3) (Fin 3) (ℤ × ℤ)) : ℤ × ℤ :=
   let t1 := qMul D (qMul D (M 0 0) (M 1 1)) (M 2 2)
   let t2 := qMul D (qMul D (M 0 1) (M 1 2)) (M 2 0)
@@ -105,19 +105,19 @@ private lemma det_qMatToC_fin3 (D : ℕ) (M : Matrix (Fin 3) (Fin 3) (ℤ × ℤ
   simp only [qDet3, qMatToC, Matrix.of_apply, qToC_add, qToC_sub, qToC_mul]
   ring
 
-/-- **TEOREM 0A (`tsr_e4_five_involution_dimension_law`)**:
-Evrensel `e = 4` Bükümlü Skaler Kısıtlama (`L / K`, `[L : K] = 4`, `d = 4 d₀`) boyut yasası:
-1. `N = 5` kodim-`2 d₀` Galois involüsyonu için parabolik Weil boyutu tam olarak `m = d₀` olur:
-   `5 · (2 d₀) = 2 · (4 d₀) + 2 m ↔ m = d₀` (`d₀ = 2 ⇒` 4-katlı, `d₀ = 3 ⇒` 6-katlı, `dim = 2`!).
-2. `d₀ = 2` (`d = 8`, `D = 10`) durumunda dört kodim-`4` involüsyon + bir kodim-`6` mertebe-`4`
-   eleman `4 + 4 + 4 + 4 + 6 = 2 · 8 + 2 · 3` ile `m = 3` Weil 6-katlısı üretir. -/
+/-- **THEOREM 0A (`tsr_e4_five_involution_dimension_law`)**:
+Universal `e = 4` Twisted Scalar Restriction (`L / K`, `[L : K] = 4`, `d = 4 d₀`) dimension law:
+1. For `N = 5` codim-`2 d₀` Galois involutions, the parabolic Weil dimension is exactly `m = d₀`:
+   `5 · (2 d₀) = 2 · (4 d₀) + 2 m ↔ m = d₀` (`d₀ = 2 ⇒` 4-fold, `d₀ = 3 ⇒` 6-fold, `dim = 2`!).
+2. In the `d₀ = 2` (`d = 8`, `D = 10`) case, four codim-`4` involutions + one codim-`6` order-`4`
+   element yield an `m = 3` Weil 6-fold via `4 + 4 + 4 + 4 + 6 = 2 · 8 + 2 · 3`. -/
 theorem tsr_e4_five_involution_dimension_law :
     (∀ d₀ m : ℕ, 5 * (2 * d₀) = 2 * (4 * d₀) + 2 * m ↔ m = d₀) ∧
     (4 + 4 + 4 + 4 + 6 = 2 * 8 + 2 * 3) ∧
     (5 * 6 = 2 * 12 + 2 * 3) := by
   refine ⟨fun d₀ m ↦ by omega, by decide, by decide⟩
 
-/-- `D = 10` (`L = ℚ(i, √2, √5) / ℚ(√(-10))`) için `10 · M_i ∈ M₄(ℤ[√(-10)])`. -/
+/-- `10 · M_i ∈ M₄(ℤ[√(-10)])` for `D = 10` (`L = ℚ(i, √2, √5) / ℚ(√(-10))`). -/
 def tsrD10Mi10 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   ![
     ![(0, 0), (-10, 0), (0, 0), (0, 0)],
@@ -126,7 +126,7 @@ def tsrD10Mi10 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
     ![(0, 0), (0, 0), (0, 2), (0, 0)]
   ]
 
-/-- `D = 10` için `5 · M_{√2} ∈ M₄(ℤ[√(-10)])`. -/
+/-- `5 · M_{√2} ∈ M₄(ℤ[√(-10)])` for `D = 10`. -/
 def tsrD10Ms2_5 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (10, 0), (0, 0)],
@@ -135,7 +135,7 @@ def tsrD10Ms2_5 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
     ![(0, 0), (0, 1), (0, 0), (0, 0)]
   ]
 
-/-- `D = 10` için `2 · M_{√5} ∈ M₄(ℤ[√(-10)])`. -/
+/-- `2 · M_{√5} ∈ M₄(ℤ[√(-10)])` for `D = 10`. -/
 def tsrD10Ms5_2 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (10, 0)],
@@ -144,7 +144,7 @@ def tsrD10Ms5_2 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
     ![(2, 0), (0, 0), (0, 0), (0, 0)]
   ]
 
-/-- `D = 10` için `10 · M_{ζ₈} = 10 · ((1/2)√2 + (√(-10)/10)√5) ∈ M₄(ℤ[√(-10)])`. -/
+/-- `10 · M_{ζ₈} = 10 · ((1/2)√2 + (√(-10)/10)√5) ∈ M₄(ℤ[√(-10)])` for `D = 10`. -/
 def tsrD10Mz8_10 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (10, 0), (0, 5)],
@@ -153,7 +153,7 @@ def tsrD10Mz8_10 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
     ![(0, 1), (0, 1), (0, 0), (0, 0)]
   ]
 
-/-- `D = 10` pozitif tanımlı `H_L = diag(1, 1, 2, 5)`. -/
+/-- `D = 10` positive definite `H_L = diag(1, 1, 2, 5)`. -/
 def tsrD10HL : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := qMatDiag ![1, 1, 2, 5]
 
 /-- `D = 10` Galois involüsyonu `τ₁ : (i, √2, √5) ↦ (-i, -√2, √5)`. -/
@@ -171,7 +171,7 @@ def tsrG24Mi : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
     ![(0, 0), (0, 0), (1, 0), (0, 0)]
   ]
 
-/-- `D = 7 · D_r` (`D_r ∈ {2, 3}`) için `M_{√D_r} ∈ M₄(ℤ[√(-D)])`. -/
+/-- `M_{√D_r} ∈ M₄(ℤ[√(-D)])` for `D = 7 · D_r` (`D_r ∈ {2, 3}`). -/
 def tsrG24Ms (Dr : ℤ) : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (Dr, 0), (0, 0)],
@@ -180,37 +180,36 @@ def tsrG24Ms (Dr : ℤ) : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
     ![(0, 0), (1, 0), (0, 0), (0, 0)]
   ]
 
-/-- `D = 14` (`D_r = 2`) için `2 · M_{ζ₈} = (I + M_i) M_{√2}`. -/
+/-- `2 · M_{ζ₈} = (I + M_i) M_{√2}` for `D = 14` (`D_r = 2`). -/
 def tsrD14Mz8_2 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   qMatMul 14 (qMatAdd (qMatOne 4) tsrG24Mi) (tsrG24Ms 2)
 
-/-- `D = 14` için `(2 · M_{ζ₈})²`. -/
+/-- `(2 · M_{ζ₈})²` for `D = 14`. -/
 def tsrD14Mz8Sq : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   qMatMul 14 tsrD14Mz8_2 tsrD14Mz8_2
 
-/-- `D = 14` pozitif tanımlı `H_L = diag(1, 1, 2, 2)`. -/
+/-- `D = 14` positive definite `H_L = diag(1, 1, 2, 2)`. -/
 def tsrD14HL : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := qMatDiag ![1, 1, 2, 2]
 
-/-- `D = 21` (`D_r = 3`) için `2 · M_{ζ₁₂} = M_{√3} + M_i`. -/
+/-- `2 · M_{ζ₁₂} = M_{√3} + M_i` for `D = 21` (`D_r = 3`). -/
 def tsrD21Mz12_2 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   qMatAdd (tsrG24Ms 3) tsrG24Mi
 
-/-- `D = 21` için `(2 · M_{ζ₁₂})³`. -/
+/-- `(2 · M_{ζ₁₂})³` for `D = 21`. -/
 def tsrD21Mz12Cube : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   qMatMul 21 (qMatMul 21 tsrD21Mz12_2 tsrD21Mz12_2) tsrD21Mz12_2
 
-/-- `D = 21` pozitif tanımlı `H_L = diag(1, 1, 3, 3)`. -/
+/-- `D = 21` positive definite `H_L = diag(1, 1, 3, 3)`. -/
 def tsrD21HL : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := qMatDiag ![1, 1, 3, 3]
 
-/-- `D = 14, 21` ortak Galois involüsyonları `τ₁ = diag(1,-1,1,-1)` ve `τ₂ = diag(1,1,-1,-1)`. -/
+/-- Common Galois involutions `τ₁ = diag(1,-1,1,-1)` and `τ₂ = diag(1,1,-1,-1)` for `D = 14, 21`. -/
 def tsrG24Tau1 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := qMatDiag ![1, -1, 1, -1]
 def tsrG24Tau2 : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := qMatDiag ![1, 1, -1, -1]
 
-/-- **TEOREM 0B (`tsr_e4_algebra_realizations_d10_d14_d21`)**:
-Üç yeni `e = 4` TSR cisim genişlemesinin (`D = 10`: `ℚ(i,√2,√5)/ℚ(√(-10))`,
-`D = 14`: `ℚ(i,√2,√(-7))/ℚ(√(-14))`, `D = 21`: `ℚ(i,√3,√(-7))/ℚ(√(-21))`) kesin `4×4`
-`ℤ[√(-D)]` cebir bağıntıları, kök-birim mertebeleri (`ζ₈⁴ = -1`, `ζ₁₂⁶ = -1`), pozitif tanımlı
-`H_L` üniterlikleri ve `C₂²` Galois involüsyon eylemleri! -/
+/-- **THEOREM 0B (`tsr_e4_algebra_realizations_d10_d14_d21`)**:
+Exact `4×4` `ℤ[√(-D)]` algebra relations, root-of-unity orders (`ζ₈⁴ = -1`, `ζ₁₂⁶ = -1`), positive definite
+`H_L` unitarities, and `C₂²` Galois involution actions of the three new `e = 4` TSR field extensions
+(`D = 10`: `ℚ(i,√2,√5)/ℚ(√(-10))`, `D = 14`: `ℚ(i,√2,√(-7))/ℚ(√(-14))`, `D = 21`: `ℚ(i,√3,√(-7))/ℚ(√(-21))`)! -/
 theorem tsr_e4_algebra_realizations_d10_d14_d21 :
     (qMatMul 10 tsrD10Mi10 tsrD10Mi10 = qMatScale (-100) (qMatOne 4) ∧
      qMatMul 10 tsrD10Ms2_5 tsrD10Ms2_5 = qMatScale 50 (qMatOne 4) ∧
@@ -249,12 +248,12 @@ theorem tsr_e4_algebra_realizations_d10_d14_d21 :
 end Phase73BHelpersAndTSR
 
 
--- === BÖLÜM 1: D = 11 (ℚ(√(-11))) — İlk D = 11 Weil 6-Katlısı (PSL₂(11), dim = 3) ===
+-- === SECTION 1: D = 11 (ℚ(√(-11))) — First D = 11 Weil 6-Fold (PSL₂(11), dim = 3) ===
 
 section Phase73B_D11_PSL211_Sixfold
 
 set_option linter.style.longLine false in
-/-- `PSL₂(11)` (`D = 11`) ölçekli parabolik Hermit formu `12 · H_par`. -/
+/-- `PSL₂(11)` (`D = 11`) scaled parabolic Hermitian form `12 · H_par`. -/
 def psl211SixHparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(-198, 0), (88, 40), (-55, 65), (99, 9), (-242, -14), (-121, 65)],
@@ -282,7 +281,7 @@ def psl211SixPparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `PSL₂(11)` (`D = 11`) `PLU` alt-üçgensel çarpanı `L_par`. -/
+/-- `PSL₂(11)` (`D = 11`) `PLU` lower-triangular factor `L_par`. -/
 def psl211SixLparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(744259512662820, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
@@ -294,7 +293,7 @@ def psl211SixLparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `PSL₂(11)` (`D = 11`) `PLU` üst-üçgensel çarpanı `U_par`. -/
+/-- `PSL₂(11)` (`D = 11`) `PLU` upper-triangular factor `U_par`. -/
 def psl211SixUparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(2560152980, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
@@ -305,7 +304,7 @@ def psl211SixUparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
     ![(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (-1973165810, -761429130)]
   ]
 
-/-- `PSL₂(11)` (`D = 11`) Sylvester pivotları (`3` pozitif, `3` negatif). -/
+/-- `PSL₂(11)` (`D = 11`) Sylvester pivots (`3` positive, `3` negative). -/
 noncomputable def psl211SixParDiagR : Fin 6 → ℝ :=
   ![(-33 / 2 : ℝ),
     (97 / 6 : ℝ),
@@ -315,11 +314,11 @@ noncomputable def psl211SixParDiagR : Fin 6 → ℝ :=
     (-99 / 62 : ℝ)]
 
 set_option linter.style.longLine false in
-/-- `PSL₂(11)` (`D = 11`) `PLU` köşegen çarpımı (`ℤ[√(-11)]`). -/
+/-- `PSL₂(11)` (`D = 11`) `PLU` diagonal product (`ℤ[√(-11)]`). -/
 def psl211SixPluProdInt : ℤ × ℤ := (-47856602964014211943860423837387893219422070414673110080368586365991272881664287153687613225187298704599587174523704244273907951374336000000000000, 0)
 
 set_option linter.style.longLine false in
-/-- `PSL₂(11)` (`D = 11`) Schmid köşesi 1. ünipotent logaritması `N₁ ∈ M₆(ℤ[√(-11)])`. -/
+/-- `PSL₂(11)` (`D = 11`) Schmid corner 1st unipotent logarithm `N₁ ∈ M₆(ℤ[√(-11)])`. -/
 def psl211SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (0, 0), (-33, -9), (33, 9)],
@@ -331,7 +330,7 @@ def psl211SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `PSL₂(11)` (`D = 11`) Schmid köşesi 2. ünipotent logaritması `N₂ ∈ M₆(ℤ[√(-11)])`. -/
+/-- `PSL₂(11)` (`D = 11`) Schmid corner 2nd unipotent logarithm `N₂ ∈ M₆(ℤ[√(-11)])`. -/
 def psl211SixN2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (0, 0), (-110, -86), (-66, -12)],
@@ -343,7 +342,7 @@ def psl211SixN2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `PSL₂(11)` (`D = 11`) taban-`2²⁴` paketlenmiş `35 × 35` `su(3,3)` satırları. -/
+/-- `PSL₂(11)` (`D = 11`) base-`2²⁴` packed `35 × 35` `su(3,3)` rows. -/
 def psl211SixSu33Packed : List ℕ :=
   [
     6698545683108313103302568213495849788603158780094323243554213675650538533057840940201593508213618094057664872196152430664264061489959141376,
@@ -384,7 +383,7 @@ def psl211SixSu33Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `PSL₂(11)` (`D = 11`) ters-paketlenmiş `35 × 35` `mod 101` sağ-ters sütunları. -/
+/-- `PSL₂(11)` (`D = 11`) inverse-packed `35 × 35` `mod 101` right-inverse columns. -/
 def psl211SixSu33InvPacked : List ℕ :=
   [
     34522605115063443522065339178418812564527598072588293652284954467650841886835177055360056119354481067795827738406888925568766416946758135071088094819305118957463784175917509497573058630982663329593018284194752150623184796487653899191524891587248190,
@@ -424,13 +423,13 @@ def psl211SixSu33InvPacked : List ℕ :=
     6117930799820760938865875025610824277120194406378141535145919564762442144291369019726054750082274175381078267804369077722617660738431236589321869517475284084567914232861828941567176700497701824876776519960032873758002053441345579621212028806365216
   ]
 
-/-- **TEOREM 1A (`psl211_d11_sixfold_hpar_schmid_su33_and_etale_c11_closure`)**:
-`K = ℚ(√(-11))` (`D = 11, h_K = 1`) üzerinde ilk **Weil 6-katlısı** ailesi:
+/-- **THEOREM 1A (`psl211_d11_sixfold_hpar_schmid_su33_and_etale_c11_closure`)**:
+First **Weil 6-fold** family over `K = ℚ(√(-11))` (`D = 11, h_K = 1`):
 `PSL₂(11)` (`|G| = 660, d = 5, N = 6, dim = 3, m = 3`, `(6A, 3A, 2A, 2A, g, g)`):
-1. `H_par` Hermityen, imza `(3, 3)`, `det(H_par) = -1976535/4`, `-det = Nm(363 + (363/2)√(-11))`,
-2. Ayrık değişmeli Schmid çifti (`N₁² = N₂² = 0`, `[N₁, N₂] = 0`, `Nᵢ ∈ su(3,3)`, `rk = (1, 2)`),
-3. %100-étale `C₁₁` Schoen örtüsü (`[G : C₁₁] = 60, g(B) = 46`, sıfır `FS = -1`),
-4. Monodromi Lie cebiri `su(3,3)` kesin karakteristik-0 **`finrank ℚ = 35 / 35`**! -/
+1. `H_par` Hermitian, signature `(3, 3)`, `det(H_par) = -1976535/4`, `-det = Nm(363 + (363/2)√(-11))`,
+2. Disjoint commuting Schmid pair (`N₁² = N₂² = 0`, `[N₁, N₂] = 0`, `Nᵢ ∈ su(3,3)`, `rk = (1, 2)`),
+3. 100%-étale `C₁₁` Schoen cover (`[G : C₁₁] = 60, g(B) = 46`, zero `FS = -1`),
+4. Monodromy Lie algebra `su(3,3)` exact characteristic-0 **`finrank ℚ = 35 / 35`**! -/
 theorem psl211_d11_sixfold_hpar_schmid_su33_and_etale_c11_closure :
     psl211SixParabolicHCᴴ = psl211SixParabolicHC ∧
     psl211SixParabolicHC.det = (-1976535 / 4 : ℂ) ∧
@@ -540,12 +539,12 @@ theorem psl211_d11_sixfold_hpar_schmid_su33_and_etale_c11_closure :
 
 end Phase73B_D11_PSL211_Sixfold
 
--- === BÖLÜM 2: D = 10 (ℚ(√(-10)), 9. Cisim!) — G_{D10,8} (e = 4 TSR, dim = 2) ===
+-- === SECTION 2: D = 10 (ℚ(√(-10)), 9th Field!) — G_{D10,8} (e = 4 TSR, dim = 2) ===
 
 section Phase73B_D10_NinthField_Sixfold
 
 set_option linter.style.longLine false in
-/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) ölçekli parabolik Hermit formu `12 · H_par`. -/
+/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) scaled parabolic Hermitian form `12 · H_par`. -/
 def gd10SixHparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (5, -6), (-5, 1), (10, 1)],
@@ -573,7 +572,7 @@ def gd10SixPparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) `PLU` alt-üçgensel çarpanı `L_par`. -/
+/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) `PLU` lower-triangular factor `L_par`. -/
 def gd10SixLparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(2220, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
@@ -585,7 +584,7 @@ def gd10SixLparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) `PLU` üst-üçgensel çarpanı `U_par`. -/
+/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) `PLU` upper-triangular factor `U_par`. -/
 def gd10SixUparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(60, 0), (-240, -228), (0, 54), (0, -144), (480, -216), (-120, 0)],
@@ -596,7 +595,7 @@ def gd10SixUparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
     ![(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (60, 0)]
   ]
 
-/-- `G_{D10,8}` (`D = 10`) Sylvester pivotları (`3` pozitif, `3` negatif). -/
+/-- `G_{D10,8}` (`D = 10`) Sylvester pivots (`3` positive, `3` negative). -/
 noncomputable def gd10SixParDiagR : Fin 6 → ℝ :=
   ![(5 / 3 : ℝ),
     (-37 / 48 : ℝ),
@@ -606,11 +605,11 @@ noncomputable def gd10SixParDiagR : Fin 6 → ℝ :=
     (-1 / 2 : ℝ)]
 
 set_option linter.style.longLine false in
-/-- `G_{D10,8}` (`D = 10`) `PLU` köşegen çarpımı (`ℤ[√(-10)]`). -/
+/-- `G_{D10,8}` (`D = 10`) `PLU` diagonal product (`ℤ[√(-10)]`). -/
 def gd10SixPluProdInt : ℤ × ℤ := (5585027926119911424000000000000, 0)
 
 set_option linter.style.longLine false in
-/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) Schmid köşesi 1. ünipotent logaritması `N₁ ∈ M₆(ℤ[√(-10)])`. -/
+/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) Schmid corner 1st unipotent logarithm `N₁ ∈ M₆(ℤ[√(-10)])`. -/
 def gd10SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (-16, 12), (4, -8), (16, 4)],
@@ -622,7 +621,7 @@ def gd10SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) Schmid köşesi 2. ünipotent logaritması `N₂ ∈ M₆(ℤ[√(-10)])`. -/
+/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) Schmid corner 2nd unipotent logarithm `N₂ ∈ M₆(ℤ[√(-10)])`. -/
 def gd10SixN2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (-18, 8), (2, -6), (20, -2)],
@@ -634,7 +633,7 @@ def gd10SixN2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) taban-`2²⁴` paketlenmiş `35 × 35` `su(3,3)` satırları. -/
+/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) base-`2²⁴` packed `35 × 35` `su(3,3)` rows. -/
 def gd10SixSu33Packed : List ℕ :=
   [
     4316273777657716423885385735373200411123354605856504613519901890357612641176037710168885239268548944549680329063749621239956536743360187943863614202591528306841097432496073258108508161703936,
@@ -675,7 +674,7 @@ def gd10SixSu33Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) ters-paketlenmiş `35 × 35` `mod 101` sağ-ters sütunları. -/
+/-- `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`D = 10`) inverse-packed `35 × 35` `mod 101` right-inverse columns. -/
 def gd10SixSu33InvPacked : List ℕ :=
   [
     40640535966977952331461340991087522229609268749070646548186197720468231845190029170156984963232547117793348566504718063081500364382897882885902873730161911837946354210983165078101210174198100158533716509061987582200065219556272218544907417018171434,
@@ -715,13 +714,13 @@ def gd10SixSu33InvPacked : List ℕ :=
     35396596118640176910305722484509051193013007585351451958677389389005310986278225778918131595380619002876436311602437580257627714026357587142662699196817171458242051905389224574517197666029650700175463554898764016297303239627337556295680241742905439
   ]
 
-/-- **TEOREM 2A (`gd10_d10_ninth_field_sixfold_hpar_schmid_su33_and_c40_closure`)**:
-**9. sanal karesel cisim** `K = ℚ(√(-10))` (`D = 10, h_K = 2`) üzerinde 8-cisim duvarını kıran
-`e = 4` TSR Weil 6-katlısı `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`|G| = 1920, d = 8, N = 5, dim = 2`):
-1. `H_par` Hermityen, imza `(3, 3)`, `det(H_par) = -125/18`, `-det = Nm((5/6)√(-10))`,
-2. Çift-maksimal ayrık değişmeli Schmid çifti (`N₁² = N₂² = 0`, `[N₁, N₂] = 0`, **`rk = (3, 3)`**!),
-3. %100-étale `C₄₀` Schoen örtüsü (`[G : C₄₀] = 48, g(B) = 19, 39` irrep, sıfır `FS = -1`),
-4. Monodromi Lie cebiri `su(3,3)` kesin karakteristik-0 **`finrank ℚ = 35 / 35`**! -/
+/-- **THEOREM 2A (`gd10_d10_ninth_field_sixfold_hpar_schmid_su33_and_c40_closure`)**:
+Breaking the 8-field wall over the **9th imaginary quadratic field** `K = ℚ(√(-10))` (`D = 10, h_K = 2`),
+the `e = 4` TSR Weil 6-fold `G_{D10,8} = (2.A₅ ∘ Z₈) ⋊ C₂²` (`|G| = 1920, d = 8, N = 5, dim = 2`):
+1. `H_par` Hermitian, signature `(3, 3)`, `det(H_par) = -125/18`, `-det = Nm((5/6)√(-10))`,
+2. Double-maximal disjoint commuting Schmid pair (`N₁² = N₂² = 0`, `[N₁, N₂] = 0`, **`rk = (3, 3)`**!),
+3. 100%-étale `C₄₀` Schoen cover (`[G : C₄₀] = 48, g(B) = 19, 39` irreps, zero `FS = -1`),
+4. Monodromy Lie algebra `su(3,3)` exact characteristic-0 **`finrank ℚ = 35 / 35`**! -/
 theorem gd10_d10_ninth_field_sixfold_hpar_schmid_su33_and_c40_closure :
     gd10SixParabolicHCᴴ = gd10SixParabolicHC ∧
     gd10SixParabolicHC.det = (-125 / 18 : ℂ) ∧
@@ -825,12 +824,12 @@ theorem gd10_d10_ninth_field_sixfold_hpar_schmid_su33_and_c40_closure :
 
 end Phase73B_D10_NinthField_Sixfold
 
--- === BÖLÜM 3: D = 14 (ℚ(√(-14)), 10. Cisim!) — G_{D14,12} (e = 4 TSR, dim = 2) ===
+-- === SECTION 3: D = 14 (ℚ(√(-14)), 10th Field!) — G_{D14,12} (e = 4 TSR, dim = 2) ===
 
 section Phase73B_D14_TenthField_Sixfold
 
 set_option linter.style.longLine false in
-/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) ölçekli parabolik Hermit formu `16 · H_par`. -/
+/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) scaled parabolic Hermitian form `16 · H_par`. -/
 def gd14SixHparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, -4), (0, 0), (56, 0), (0, 0), (28, 0)],
@@ -858,7 +857,7 @@ def gd14SixPparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) `PLU` alt-üçgensel çarpanı `L_par`. -/
+/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) `PLU` lower-triangular factor `L_par`. -/
 def gd14SixLparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(224, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
@@ -870,7 +869,7 @@ def gd14SixLparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) `PLU` üst-üçgensel çarpanı `U_par`. -/
+/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) `PLU` upper-triangular factor `U_par`. -/
 def gd14SixUparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(28, 0), (0, 4), (0, 0), (0, 0), (0, 0), (0, 0)],
@@ -881,7 +880,7 @@ def gd14SixUparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
     ![(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (28, 0)]
   ]
 
-/-- `G_{D14,12}` (`D = 14`) Sylvester pivotları (`3` pozitif, `3` negatif). -/
+/-- `G_{D14,12}` (`D = 14`) Sylvester pivots (`3` positive, `3` negative). -/
 noncomputable def gd14SixParDiagR : Fin 6 → ℝ :=
   ![(7 / 4 : ℝ),
     (-1 / 2 : ℝ),
@@ -891,11 +890,11 @@ noncomputable def gd14SixParDiagR : Fin 6 → ℝ :=
     (39 / 16 : ℝ)]
 
 set_option linter.style.longLine false in
-/-- `G_{D14,12}` (`D = 14`) `PLU` köşegen çarpımı (`ℤ[√(-14)]`). -/
+/-- `G_{D14,12}` (`D = 14`) `PLU` diagonal product (`ℤ[√(-14)]`). -/
 def gd14SixPluProdInt : ℤ × ℤ := (60874624883546499579904, 0)
 
 set_option linter.style.longLine false in
-/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) Schmid köşesi 1. ünipotent logaritması `N₁ ∈ M₆(ℤ[√(-14)])`. -/
+/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) Schmid vertex 1st unipotent logarithm `N₁ ∈ M₆(ℤ[√(-14)])`. -/
 def gd14SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (-2, 0), (0, 0), (0, -2), (0, 0), (0, -1)],
@@ -907,7 +906,7 @@ def gd14SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) Schmid köşesi 2. ünipotent logaritması `N₂ ∈ M₆(ℤ[√(-14)])`. -/
+/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) Schmid vertex 2nd unipotent logarithm `N₂ ∈ M₆(ℤ[√(-14)])`. -/
 def gd14SixN2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (64, 5)],
@@ -919,7 +918,7 @@ def gd14SixN2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) taban-`2²⁴` paketlenmiş `35 × 35` `su(3,3)` satırları. -/
+/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) base-`2²⁴` packed `35 × 35` `su(3,3)` rows. -/
 def gd14SixSu33Packed : List ℕ :=
   [
     37414441915671114706014331717536845331339370771251200,
@@ -960,7 +959,7 @@ def gd14SixSu33Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) ters-paketlenmiş `35 × 35` `mod 101` sağ-ters sütunları. -/
+/-- `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`D = 14`) inverse-packed `35 × 35` `mod 101` right-inverse columns. -/
 def gd14SixSu33InvPacked : List ℕ :=
   [
     20975761216636357170930853917292490563143776807746488562972328623060565381814832446180173384428714116942102067501969403479071222877243638217210266666383229819060002648337998522664134758207347432638200049311625899193793641327371526850595634211192922,
@@ -1000,13 +999,13 @@ def gd14SixSu33InvPacked : List ℕ :=
     16168815346341512485903382084923989184591081230731389781606779303557615289515664425774209431880768502598502354744154151154637848802555681051737303470320441474010891549926275254573641455663849160229646071904207314106392989201776002139317986031304799
   ]
 
-/-- **TEOREM 3A (`gd14_d14_tenth_field_sixfold_hpar_schmid_su33_and_c56_closure`)**:
-**10. sanal karesel cisim** `K = ℚ(√(-14))` (`D = 14, h_K = 4`!) üzerinde `e = 4` TSR
-Weil 6-katlısı `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`|G| = 5376, d = 12, N = 5, dim = 2`, 5 involüsyon):
-1. `H_par` Hermityen, imza `(3, 3)`, `det(H_par) = -1911/2`, `-det = Nm(28 + (7/2)√(-14))`,
-2. Ayrık değişmeli Schmid çifti (`N₁² = N₂² = 0`, `[N₁, N₂] = 0`, `Nᵢ ∈ su(3,3)`, `rk = (1, 1)`),
-3. %100-étale `C₅₆` Schoen örtüsü (`[G : C₅₆] = 96, g(B) = 25, 51` irrep, sıfır `FS = -1`),
-4. Monodromi Lie cebiri `su(3,3)` kesin karakteristik-0 **`finrank ℚ = 35 / 35`**! -/
+/-- **THEOREM 3A (`gd14_d14_tenth_field_sixfold_hpar_schmid_su33_and_c56_closure`)**:
+Over the **10th imaginary quadratic field** `K = ℚ(√(-14))` (`D = 14, h_K = 4`!), the `e = 4` TSR
+Weil 6-fold `G_{D14,12} = (G₂₄ ∘ Z₈) ⋊ C₂²` (`|G| = 5376, d = 12, N = 5, dim = 2`, 5 involutions):
+1. `H_par` Hermitian, signature `(3, 3)`, `det(H_par) = -1911/2`, `-det = Nm(28 + (7/2)√(-14))`,
+2. Split commuting Schmid pair (`N₁² = N₂² = 0`, `[N₁, N₂] = 0`, `Nᵢ ∈ su(3,3)`, `rk = (1, 1)`),
+3. 100%-étale `C₅₆` Schoen cover (`[G : C₅₆] = 96, g(B) = 25, 51` irreps, zero `FS = -1`),
+4. Monodromy Lie algebra `su(3,3)` exact characteristic-0 **`finrank ℚ = 35 / 35`**! -/
 theorem gd14_d14_tenth_field_sixfold_hpar_schmid_su33_and_c56_closure :
     gd14SixParabolicHCᴴ = gd14SixParabolicHC ∧
     gd14SixParabolicHC.det = (-1911 / 2 : ℂ) ∧
@@ -1114,12 +1113,12 @@ theorem gd14_d14_tenth_field_sixfold_hpar_schmid_su33_and_c56_closure :
 
 end Phase73B_D14_TenthField_Sixfold
 
--- === BÖLÜM 4: D = 21 (ℚ(√(-21)), 11. Cisim!) — G_{D21,12} (e = 4 TSR, dim = 2) ===
+-- === SECTION 4: D = 21 (ℚ(√(-21)), 11th Field!) — G_{D21,12} (e = 4 TSR, dim = 2) ===
 
 section Phase73B_D21_EleventhField_Sixfold
 
 set_option linter.style.longLine false in
-/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) ölçekli parabolik Hermit formu `16 · H_par`. -/
+/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) scaled parabolic Hermitian form `16 · H_par`. -/
 def gd21SixHparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (21, -8), (-21, -2), (0, 5)],
@@ -1147,7 +1146,7 @@ def gd21SixPparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) `PLU` alt-üçgensel çarpanı `L_par`. -/
+/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) `PLU` lower-triangular factor `L_par`. -/
 def gd21SixLparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(854700, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
@@ -1159,7 +1158,7 @@ def gd21SixLparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) `PLU` üst-üçgensel çarpanı `U_par`. -/
+/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) `PLU` upper-triangular factor `U_par`. -/
 def gd21SixUparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(10878, 0), (-54390, 28490), (0, 0), (-3626, 13468), (-18130, 10360), (0, 0)],
@@ -1170,7 +1169,7 @@ def gd21SixUparInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
     ![(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (4116, 784)]
   ]
 
-/-- `G_{D21,12}` (`D = 21`) Sylvester pivotları (`3` pozitif, `3` negatif). -/
+/-- `G_{D21,12}` (`D = 21`) Sylvester pivots (`3` positive, `3` negative). -/
 noncomputable def gd21SixParDiagR : Fin 6 → ℝ :=
   ![(-21 / 8 : ℝ),
     (25 / 32 : ℝ),
@@ -1180,11 +1179,11 @@ noncomputable def gd21SixParDiagR : Fin 6 → ℝ :=
     (30 : ℝ)]
 
 set_option linter.style.longLine false in
-/-- `G_{D21,12}` (`D = 21`) `PLU` köşegen çarpımı (`ℤ[√(-21)]`). -/
+/-- `G_{D21,12}` (`D = 21`) `PLU` diagonal product (`ℤ[√(-21)]`). -/
 def gd21SixPluProdInt : ℤ × ℤ := (-645916755588713828081197139521079265261004785216000000000000, 0)
 
 set_option linter.style.longLine false in
-/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) Schmid köşesi 1. ünipotent logaritması `N₁ ∈ M₆(ℤ[√(-21)])`. -/
+/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) Schmid vertex 1st unipotent logarithm `N₁ ∈ M₆(ℤ[√(-21)])`. -/
 def gd21SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (-96, -102), (-546, 48), (624, -12)],
@@ -1196,7 +1195,7 @@ def gd21SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) Schmid köşesi 2. ünipotent logaritması `N₂ ∈ M₆(ℤ[√(-21)])`. -/
+/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) Schmid vertex 2nd unipotent logarithm `N₂ ∈ M₆(ℤ[√(-21)])`. -/
 def gd21SixN2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (-150, 0), (12, -6), (162, -6)],
@@ -1208,7 +1207,7 @@ def gd21SixN2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) taban-`2²⁴` paketlenmiş `35 × 35` `su(3,3)` satırları. -/
+/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) base-`2²⁴` packed `35 × 35` `su(3,3)` rows. -/
 def gd21SixSu33Packed : List ℕ :=
   [
     3620100587712923452290968681280748731909910314589328586861427692558937564802409709858448792732950761608678511492980202861389754403484303988668250867635202087950095479790428754900482766405632,
@@ -1249,7 +1248,7 @@ def gd21SixSu33Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) ters-paketlenmiş `35 × 35` `mod 101` sağ-ters sütunları. -/
+/-- `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`D = 21`) inverse-packed `35 × 35` `mod 101` right-inverse columns. -/
 def gd21SixSu33InvPacked : List ℕ :=
   [
     21412755950040339799719965293036741348469373624301200379050697097526177871820073955017629747289302610273212190105950665700360333281006765731581167580181342252873839181710455273675906167974112067898146038153780611090314930432496060924865461966864457,
@@ -1289,13 +1288,13 @@ def gd21SixSu33InvPacked : List ℕ :=
     3932957054660390556000390956615290447006338183634141196201535317426130811213603295444726953254228942897573214901518037672927316960785043278698730002456625345387985304515731245446789444672574903955926979785130609311995405470330593624319723476877382
   ]
 
-/-- **TEOREM 4A (`gd21_d21_eleventh_field_sixfold_hpar_schmid_su33_and_c84_closure`)**:
-**11. sanal karesel cisim** `K = ℚ(√(-21))` (`D = 21, h_K = 4`!) üzerinde `e = 4` TSR
-Weil 6-katlısı `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`|G| = 8064, d = 12, N = 5, dim = 2`):
-1. `H_par` Hermityen, imza `(3, 3)`, `det(H_par) = -2083725/4096`, `-det = Nm((315/64)√(-21))`,
-2. Çift-maksimal ayrık değişmeli Schmid çifti (`N₁² = N₂² = 0`, `[N₁, N₂] = 0`, **`rk = (3, 3)`**!),
-3. %100-étale `C₈₄` Schoen örtüsü (`[G : C₈₄] = 96, g(B) = 25, 69` irrep, sıfır `FS = -1`),
-4. Monodromi Lie cebiri `su(3,3)` kesin karakteristik-0 **`finrank ℚ = 35 / 35`**! -/
+/-- **THEOREM 4A (`gd21_d21_eleventh_field_sixfold_hpar_schmid_su33_and_c84_closure`)**:
+Over the **11th imaginary quadratic field** `K = ℚ(√(-21))` (`D = 21, h_K = 4`!), the `e = 4` TSR
+Weil 6-fold `G_{D21,12} = (G₂₄ ∘ Z₁₂) ⋊ C₂²` (`|G| = 8064, d = 12, N = 5, dim = 2`):
+1. `H_par` Hermitian, signature `(3, 3)`, `det(H_par) = -2083725/4096`, `-det = Nm((315/64)√(-21))`,
+2. Doubly-maximal split commuting Schmid pair (`N₁² = N₂² = 0`, `[N₁, N₂] = 0`, **`rk = (3, 3)`**!),
+3. 100%-étale `C₈₄` Schoen cover (`[G : C₈₄] = 96, g(B) = 25, 69` irreps, zero `FS = -1`),
+4. Monodromy Lie algebra `su(3,3)` exact characteristic-0 **`finrank ℚ = 35 / 35`**! -/
 theorem gd21_d21_eleventh_field_sixfold_hpar_schmid_su33_and_c84_closure :
     gd21SixParabolicHCᴴ = gd21SixParabolicHC ∧
     gd21SixParabolicHC.det = (-2083725 / 4096 : ℂ) ∧
@@ -1399,24 +1398,24 @@ theorem gd21_d21_eleventh_field_sixfold_hpar_schmid_su33_and_c84_closure :
 
 end Phase73B_D21_EleventhField_Sixfold
 
--- === BÖLÜM 5: 11-Cisim Sıfır-Demet Weil 6-Katlısı Ana Sentez Teoremi ===
+-- === SECTION 5: 11-Field Zero-Sheaf Weil 6-Fold Master Synthesis Theorem ===
 
 section Phase73BMasterSynthesis
 
-/-- 11 farklı sanal karesel cismin (Faz 63–73-B) Lean-doğrulanmış Weil 6-katlısı atlası. -/
+/-- Lean-verified Weil 6-fold atlas of 11 distinct imaginary quadratic fields (Phase 63–73-B). -/
 def weilElevenFieldsList : List ℕ := [1, 2, 3, 5, 6, 7, 10, 11, 14, 15, 21]
 
-/-- **ANA SENTEZ TEOREMİ (`weil_sixfold_eleven_fields_phase73B_master_synthesis`)**:
-Faz 73-B'nin (Rapor 15) **11-cisim sıfır-demet Weil 6-katlısı kapanışı**:
-1. 11 farklı sanal karesel cisim (`D ∈ {1, 2, 3, 5, 6, 7, 10, 11, 14, 15, 21}`, sınıf sayıları
-   `h_K = 1, 2, 4`) tekrarsızdır (`List.Nodup`, `length = 11`),
-2. Evrensel `e = 4` TSR 5-involüsyon boyut yasası (`m = d₀`) tüm `d₀, m : ℕ` için geçerlidir,
-3. Dört yeni 6/6 aile (`D = 11` `PSL₂(11)`, `D = 10` `G_{D10,8}`, `D = 14` `G_{D14,12}`,
-   `D = 21` `G_{D21,12}`) için eşzamanlı olarak:
-   - Kesin `(3, 3)` Hermityen `H_par` determinantları ve `ℚ(√(-D))` norm bölünmeleri,
-   - Kesin ayrık değişmeli Schmid nilpotent çiftleri (`rk = (1, 2), (3, 3), (1, 1), (3, 3)`),
-   - Kesin %100-étale devirli Schoen örtüleri (`C₁₁, C₄₀, C₅₆, C₈₄`; `g(B) = 46, 19, 25, 25`),
-   - Kesin karakteristik-0 `su(3,3)` Lie cebiri rankı **`35 / 35`** (`0 native_decide`)! -/
+/-- **MASTER SYNTHESIS THEOREM (`weil_sixfold_eleven_fields_phase73B_master_synthesis`)**:
+Phase 73-B (Report 15) **11-field zero-sheaf Weil 6-fold closure**:
+1. 11 distinct imaginary quadratic fields (`D ∈ {1, 2, 3, 5, 6, 7, 10, 11, 14, 15, 21}`, class numbers
+   `h_K = 1, 2, 4`) are duplicate-free (`List.Nodup`, `length = 11`),
+2. The universal `e = 4` TSR 5-involution dimension law (`m = d₀`) holds for all `d₀, m : ℕ`,
+3. Simultaneously for the four new 6/6 families (`D = 11` `PSL₂(11)`, `D = 10` `G_{D10,8}`, `D = 14` `G_{D14,12}`,
+   `D = 21` `G_{D21,12}`):
+   - Exact `(3, 3)` Hermitian `H_par` determinants and `ℚ(√(-D))` norm splittings,
+   - Exact split commuting Schmid nilpotent pairs (`rk = (1, 2), (3, 3), (1, 1), (3, 3)`),
+   - Exact 100%-étale cyclic Schoen covers (`C₁₁, C₄₀, C₅₆, C₈₄`; `g(B) = 46, 19, 25, 25`),
+   - Exact characteristic-0 `su(3,3)` Lie algebra rank **`35 / 35`** (`0 native_decide`)! -/
 theorem weil_sixfold_eleven_fields_phase73B_master_synthesis :
     (weilElevenFieldsList.Nodup ∧ weilElevenFieldsList.length = 11) ∧
     (∀ d₀ m : ℕ, 5 * (2 * d₀) = 2 * (4 * d₀) + 2 * m ↔ m = d₀) ∧

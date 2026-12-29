@@ -9,37 +9,37 @@ public import HodgeConjecture.DefectAlgebra.ConiveauStarStructureTheory
 public import HodgeConjecture.DefectAlgebra.GeometricDefectBridge
 
 /-!
-# Faz 45A-1: `ConiveauStarAlgebra` `⋆`-Wedderburn Ayrışımı & Çok-Adımlı Spektral Kule
+# Phase 45A-1: `ConiveauStarAlgebra` `⋆`-Wedderburn Decomposition & Multi-Step Spectral Tower
 
-Bu modül, `HodgeConjecture/DefectAlgebra/` soyut yıldız-cebir teorisini **hiçbir yeni `structure`
-eklemeden** (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`) sonlu boyutlu
-`⋆`-yarı-basit yapı teorisine ve çok-adımlı coniveau spektral kulesine taşır:
+Without adding **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`),
+this module lifts the abstract star-algebra theory of `HodgeConjecture/DefectAlgebra/` to finite-dimensional
+`⋆`-semisimple structure theory and the multi-step coniveau spectral tower:
 
-1. **Bölüm 1 — `⋆`-Yarı-Basitlik, Dik İdeal Tümleyenleri & Merkezî İki-Yönlü Projektörler**:
-   - `starOrtho_rightIdeal_isRightIdeal`: Her sağ ideal `I`'nın dik tümleyeni `I⊥` de sağ idealdir.
-   - `starOrtho_twoSidedIdeal_isTwoSided`: Her iki-yanlı ideal `J`'nin dik tümleyeni `J⊥` de
-     iki-yanlı idealdir (`J · J⊥ = 0`).
-   - `twoSidedIdeal_proj_central`: Her iki-yanlı idealin Baer/Rickart projektörü merkezîdir.
-2. **Bölüm 2 — Sonlu Boyutlu `⋆`-Wedderburn Minimal Merkezî İdempotent Ayrışımı & 3'lü Trikotomi**:
-   - `isMinimalCentralStarIdempotent_iff_simple_factor`: Minimal merkezî `⋆`-idempotent `z`, tam
-     olarak basit iki-yanlı `⋆`-çarpanı `z · Hdg` ile denktir.
-   - `exists_wedderburn_central_decomp`: Her `ConiveauStarAlgebra` sonlu sayıda çift-çift dik
-     minimal merkezî `⋆`-idempotente ayrışır (`∑ z_i = 1`, `tr(1) = ∑ tr(z_i)`).
-   - `wedderburn_threeWay_phantom_classification`: Her basit çarpan `z` tam 3 sınıftan birindedir:
-     (1) saf coniveau (`z * e_Ph = 0`), (2) saf merkezî hayalet (`z * e_Ph = z`), veya
-     (3) saf köprülenebilir karma (`z * z_Ph = 0`, `z * e_br ≠ 0`, `z · B₁₂ ≠ ⊥`).
+1. **Section 1 — `⋆`-Semisimplicity, Orthogonal Ideal Complements & Central Two-Sided Projectors**:
+   - `starOrtho_rightIdeal_isRightIdeal`: The orthogonal complement `I⊥` of any right ideal `I` is also a right ideal.
+   - `starOrtho_twoSidedIdeal_isTwoSided`: The orthogonal complement `J⊥` of any two-sided ideal `J` is also a
+     two-sided ideal (`J · J⊥ = 0`).
+   - `twoSidedIdeal_proj_central`: The Baer/Rickart projector of any two-sided ideal is central.
+2. **Section 2 — Finite-Dimensional `⋆`-Wedderburn Minimal Central Idempotent Decomposition & 3-Way Trichotomy**:
+   - `isMinimalCentralStarIdempotent_iff_simple_factor`: A minimal central `⋆`-idempotent `z` is equivalent
+     precisely to a simple two-sided `⋆`-factor `z · Hdg`.
+   - `exists_wedderburn_central_decomp`: Every `ConiveauStarAlgebra` decomposes into finitely many pairwise orthogonal
+     minimal central `⋆`-idempotents (`∑ z_i = 1`, `tr(1) = ∑ tr(z_i)`).
+   - `wedderburn_threeWay_phantom_classification`: Every simple factor `z` belongs to one of exactly 3 classes:
+     (1) pure coniveau (`z * e_Ph = 0`), (2) pure central phantom (`z * e_Ph = z`), or
+     (3) pure bridgeable mixed (`z * z_Ph = 0`, `z * e_br ≠ 0`, `z · B₁₂ ≠ ⊥`).
    - `bridgeablePhantom_ne_zero_iff_peirce12_ne_bot`:
      `e_br ≠ 0 ↔ B₁₂ ≠ ⊥ ↔ ∃ x ∈ B₁₂, x ≠ 0 ∧ x² = 0`!
    - `bridgeablePhantom_eq_zero_of_no_nilpotent` & `bridgeablePhantom_eq_zero_of_commutative`:
-     Nilpotentsiz / değişmeli / bölme cebirlerinde `e_br = 0` ve `e_Ph = z_Ph` özdeştir.
-3. **Bölüm 3 — Çok-Adımlı Coniveau Spektral Kulesi & 2-Katmanlı Geometrik Ayrışım**:
-   - `coniveauTower_ortho_spectral_decomp`: Azalan sağ ideal kulesi `I_0 ≥ I_1 ≥ … ≥ I_k` için
-     çift-çift dik spektral fark projektörleri `Δ_j = p_j - p_{j+1}` ve iz toplamlılığı.
-   - `algebraic_coniveau_phantom_threeWay_split`: İç içe `I_alg ≤ R ≤ Hdg` için
-     `1 = e_alg + e_ind + e_Ph` 3-parçalı dik ayrışım.
+     In nilpotent-free / commutative / division algebras, `e_br = 0` and `e_Ph = z_Ph` identically.
+3. **Section 3 — Multi-Step Coniveau Spectral Tower & 2-Layer Geometric Decomposition**:
+   - `coniveauTower_ortho_spectral_decomp`: Pairwise orthogonal spectral difference projectors `Δ_j = p_j - p_{j+1}`
+     and trace additivity for a descending tower of right ideals `I_0 ≥ I_1 ≥ … ≥ I_k`.
+   - `algebraic_coniveau_phantom_threeWay_split`: 3-way orthogonal decomposition `1 = e_alg + e_ind + e_Ph`
+     for nested `I_alg ≤ R ≤ Hdg`.
    - `geometric_twoLayer_fourfold_ind_eq_zero` &
-     `geometric_twoLayer_sixfold_prod_projLine_ind_zero`: Her 4-katlıda `e_ind = 0` koşulsuz;
-     `B⁵ × ℙ¹`'de ise `e_Ph = 0` koşulsuz ve `HC(B⁵, 2) → e_ind = 0`!
+     `geometric_twoLayer_sixfold_prod_projLine_ind_zero`: On every 4-fold, `e_ind = 0` unconditionally;
+     on `B⁵ × ℙ¹`, `e_Ph = 0` unconditionally and `HC(B⁵, 2) → e_ind = 0`!
 -/
 
 @[expose] public section
@@ -58,13 +58,13 @@ namespace ConiveauStarAlgebra
 
 variable (A : ConiveauStarAlgebra.{u})
 
--- === BÖLÜM 1: ⋆-Yarı-Basitlik, Dik İdeal Tümleyenleri & Merkezî İki-Yönlü Projektörler ===
+-- === SECTION 1: ⋆-Semisimplicity, Orthogonal Ideal Complements & Central Two-Sided Projectors ===
 
 section StarSemisimplicity
 
-/-- **SAĞ İDEALİN DİK TÜMLEYENİ DE SAĞ İDEALDİR (`starOrtho_rightIdeal_isRightIdeal`)**:
-`⟨x, y * a⟩ = tr(x⋆ y a) = tr((x a⋆)⋆ y) = ⟨x a⋆, y⟩ = 0` olduğundan her sağ ideal `I ≤ Hdg` için
-`I⊥` otomatik olarak bir sağ idealdir! -/
+/-- **THE ORTHOGONAL COMPLEMENT OF A RIGHT IDEAL IS ALSO A RIGHT IDEAL (`starOrtho_rightIdeal_isRightIdeal`)**:
+Since `⟨x, y * a⟩ = tr(x⋆ y a) = tr((x a⋆)⋆ y) = ⟨x a⋆, y⟩ = 0`, for every right ideal `I ≤ Hdg`,
+`I⊥` is automatically a right ideal! -/
 theorem starOrtho_rightIdeal_isRightIdeal (I : Submodule ℚ A.hdgSub)
     (hI : ∀ {r : A.hdgSub} (a : A.hdgSub), r ∈ I → r * a ∈ I)
     {y : A.hdgSub} (a : A.hdgSub) (hy : y ∈ A.starOrtho I) :
@@ -77,8 +77,8 @@ theorem starOrtho_rightIdeal_isRightIdeal (I : Submodule ℚ A.hdgSub)
   rw [h1]
   exact hy (x * A.hdgStar a) (hI (A.hdgStar a) hx)
 
-/-- **İKİ-YANLI İDEALİN DİK TÜMLEYENİ DE İKİ-YANLIDIR (`starOrtho_twoSidedIdeal_isTwoSided`)**:
-Her iki-yanlı ideal `J ≤ Hdg` için `J⊥` da iki-yanlı idealdir ve `J · J⊥ = J⊥ · J = 0` sağlar! -/
+/-- **THE ORTHOGONAL COMPLEMENT OF A TWO-SIDED IDEAL IS ALSO TWO-SIDED (`starOrtho_twoSidedIdeal_isTwoSided`)**:
+For every two-sided ideal `J ≤ Hdg`, `J⊥` is also a two-sided ideal and satisfies `J · J⊥ = J⊥ · J = 0`! -/
 theorem starOrtho_twoSidedIdeal_isTwoSided (J : Submodule ℚ A.hdgSub)
     (hR : ∀ {r : A.hdgSub} (a : A.hdgSub), r ∈ J → r * a ∈ J)
     (hL : ∀ (a : A.hdgSub) {r : A.hdgSub}, r ∈ J → a * r ∈ J) :
@@ -102,9 +102,9 @@ theorem starOrtho_twoSidedIdeal_isTwoSided (J : Submodule ℚ A.hdgSub)
             (Submodule.disjoint_def.mp hdisj) (y * x) (hL y hx) (hOR x hy)⟩
   exact ⟨hOR, hOL, hmul0⟩
 
-/-- **İKİ-YANLI İDEAL PROJEKTÖRÜ MERKEZÎDİR (`twoSidedIdeal_proj_central`)**:
-Her iki-yanlı ideal `J ≤ Hdg` için `p := A.rightIdealProj J hR`:
-1. `p⋆ = p`, `p² = p`, ve `∀ a, a * p = p * a` (merkezî `⋆`-idempotent);
+/-- **THE PROJECTOR ONTO A TWO-SIDED IDEAL IS CENTRAL (`twoSidedIdeal_proj_central`)**:
+For every two-sided ideal `J ≤ Hdg`, `p := A.rightIdealProj J hR` satisfies:
+1. `p⋆ = p`, `p² = p`, and `∀ a, a * p = p * a` (central `⋆`-idempotent);
 2. `∀ x, x ∈ J ↔ p * x = x`;
 3. `∀ y, y ∈ J⊥ ↔ p * y = 0`! -/
 theorem twoSidedIdeal_proj_central (J : Submodule ℚ A.hdgSub)
@@ -137,21 +137,21 @@ theorem twoSidedIdeal_proj_central (J : Submodule ℚ A.hdgSub)
 
 end StarSemisimplicity
 
--- === BÖLÜM 2: Sonlu Boyutlu ⋆-Wedderburn Ayrışımı & 3'lü Hayalet Trikotomisi ===
+-- === SECTION 2: Finite-Dimensional ⋆-Wedderburn Decomposition & 3-Way Phantom Trichotomy ===
 
 section WedderburnDecomposition
 
-/-- Merkezî `⋆`-idempotent tanımı: `z⋆ = z`, `z² = z` ve `∀ a, a * z = z * a`. -/
+/-- Definition of a central `⋆`-idempotent: `z⋆ = z`, `z² = z`, and `∀ a, a * z = z * a`. -/
 def IsCentralStarIdempotent (z : A.hdgSub) : Prop :=
   A.hdgStar z = z ∧ z * z = z ∧ ∀ a : A.hdgSub, a * z = z * a
 
-/-- Minimal merkezî `⋆`-idempotent tanımı (`z ≠ 0` ve daha küçük merkezî `⋆`-idempotente
-bölünemez). -/
+/-- Definition of a minimal central `⋆`-idempotent (`z ≠ 0` and cannot be split into a smaller
+central `⋆`-idempotent). -/
 def IsMinimalCentralStarIdempotent (z : A.hdgSub) : Prop :=
   A.IsCentralStarIdempotent z ∧ z ≠ 0 ∧
     ∀ w : A.hdgSub, A.IsCentralStarIdempotent w → w * z = w → w = 0 ∨ w = z
 
-/-- Bir merkezî `⋆`-idempotent `z`'nin ürettiği iki-yanlı `⋆`-ideali `z · Hdg`. -/
+/-- The two-sided `⋆`-ideal `z · Hdg` generated by a central `⋆`-idempotent `z`. -/
 def centralIdeal (z : A.hdgSub) : Submodule ℚ A.hdgSub where
   carrier := {x | z * x = x}
   add_mem' {x y} hx hy := by
@@ -183,11 +183,10 @@ lemma centralIdeal_proj_eq {z : A.hdgSub} (hz : A.IsCentralStarIdempotent z) :
   · intro hx; exact ⟨x, hx.symm⟩
   · rintro ⟨a, rfl⟩; change z * (z * a) = z * a; rw [← mul_assoc, hz.2.1]
 
-/-- **MİNİMAL MERKEZÎ İDEMPOTENT ↔ BASİT İKİ-YANLI ÇARPAN
+/-- **MINIMAL CENTRAL IDEMPOTENT ↔ SIMPLE TWO-SIDED FACTOR
 (`isMinimalCentralStarIdempotent_iff_simple_factor`)**:
-Sıfırsız merkezî `⋆`-idempotent `z` için `IsMinimalCentralStarIdempotent z`, tam olarak
-`centralIdeal z` içinde yalnızca `⊥` ve `centralIdeal z` iki-yanlı ideallerinin bulunmasıyla
-denktir! -/
+For a nonzero central `⋆`-idempotent `z`, `IsMinimalCentralStarIdempotent z` is equivalent to
+`centralIdeal z` containing only the two-sided ideals `⊥` and `centralIdeal z`! -/
 theorem isMinimalCentralStarIdempotent_iff_simple_factor {z : A.hdgSub}
     (hz : A.IsCentralStarIdempotent z) (hne : z ≠ 0) :
     A.IsMinimalCentralStarIdempotent z ↔
@@ -236,8 +235,8 @@ theorem isMinimalCentralStarIdempotent_iff_simple_factor {z : A.hdgSub}
       have h1 : w * z = z := hz_in
       exact hwz.symm.trans h1
 
-/-- Yardımcı tümevarım: Her merkezî `⋆`-idempotent `u`, sonlu sayıda çift-çift dik minimal
-merkezî `⋆`-idempotent toplamına ayrışır. -/
+/-- Helper induction: Every central `⋆`-idempotent `u` decomposes as a finite sum of pairwise
+orthogonal minimal central `⋆`-idempotents. -/
 private lemma exists_wedderburn_decomp_of_central :
     ∀ (n : ℕ) (u : A.hdgSub), A.IsCentralStarIdempotent u →
       Module.finrank ℚ (A.centralIdeal u) ≤ n →
@@ -355,13 +354,13 @@ private lemma exists_wedderburn_decomp_of_central :
           simp only [Fin.append_left, Fin.append_right, hz₁_sum, hz₂_sum]
           dsimp only [v]; abel
 
-/-- **SONLU BOYUTLU `⋆`-WEDDERBURN MERKEZÎ AYRİŞIM TEOREMİ (`exists_wedderburn_central_decomp`)**:
-Her `ConiveauStarAlgebra` için sonlu sayıda çift-çift dik minimal merkezî `⋆`-idempotent
-`z_1, …, z_k` vardır:
-1. Her `z_i` basit iki-yanlı `⋆`-çarpan `z_i · Hdg` üretir,
+/-- **FINITE-DIMENSIONAL `⋆`-WEDDERBURN CENTRAL DECOMPOSITION THEOREM (`exists_wedderburn_central_decomp`)**:
+For every `ConiveauStarAlgebra`, there exist finitely many pairwise orthogonal minimal central
+`⋆`-idempotents `z_1, …, z_k` such that:
+1. Each `z_i` generates a simple two-sided `⋆`-factor `z_i · Hdg`,
 2. `∀ i ≠ j, z_i * z_j = 0`,
 3. `∑ z_i = 1`,
-4. `tr(1) = ∑ tr(z_i)` ve `∀ i, 0 < tr(z_i)`! -/
+4. `tr(1) = ∑ tr(z_i)` and `∀ i, 0 < tr(z_i)`! -/
 theorem exists_wedderburn_central_decomp :
     ∃ (k : ℕ) (z : Fin k → A.hdgSub),
       (∀ i, A.IsMinimalCentralStarIdempotent (z i)) ∧
@@ -380,12 +379,12 @@ theorem exists_wedderburn_central_decomp :
     change 0 < A.hdgTr (A.hdgStar (z i) * z i) at hpos
     rwa [(hmin i).1.1, (hmin i).1.2.1] at hpos
 
-/-- **WEDDERBURN 3-YÖNLÜ HAYALET TRİKOTOMİSİ (`wedderburn_threeWay_phantom_classification`)**:
-Her minimal merkezî `⋆`-idempotent `z` (her basit çarpan `z · Hdg`) için tam 3 dışlayıcı durumdan
-biri geçerlidir:
-1. **Saf Coniveau**: `z * e_Ph = 0` (`z ∈ R`, `z * z_Ph = 0`, `z * e_br = 0`);
-2. **Saf Merkezî Hayalet**: `z * e_Ph = z` (`z * z_Ph = z`, `z * e_br = 0`, `∀ r ∈ R, z * r = 0`);
-3. **Saf Köprülenebilir Karma**: `z * z_Ph = 0`, `z * e_br = z * e_Ph ≠ 0`, `z * e_con ≠ 0`, ve
+/-- **WEDDERBURN 3-WAY PHANTOM TRICHOTOMY (`wedderburn_threeWay_phantom_classification`)**:
+For every minimal central `⋆`-idempotent `z` (every simple factor `z · Hdg`), exactly one of 3
+mutually exclusive cases holds:
+1. **Pure Coniveau**: `z * e_Ph = 0` (`z ∈ R`, `z * z_Ph = 0`, `z * e_br = 0`);
+2. **Pure Central Phantom**: `z * e_Ph = z` (`z * z_Ph = z`, `z * e_br = 0`, `∀ r ∈ R, z * r = 0`);
+3. **Pure Bridgeable Mixed**: `z * z_Ph = 0`, `z * e_br = z * e_Ph ≠ 0`, `z * e_con ≠ 0`, and
    `∃ x ∈ B₁₂, z * x = x ∧ x ≠ 0 ∧ x² = 0`! -/
 theorem wedderburn_threeWay_phantom_classification {z : A.hdgSub}
     (hmin : A.IsMinimalCentralStarIdempotent z) :
@@ -559,7 +558,7 @@ theorem wedderburn_threeWay_phantom_classification {z : A.hdgSub}
           exact hze0 h0
       exact ⟨hzzP0, hzeBr_eq, hze0, hzc_ne, hex_b12⟩
 
-/-- **KÖPRÜLENEBİLİR HAYALETİN KESİN KARAKTERİZASYONU
+/-- **EXACT CHARACTERIZATION OF THE BRIDGEABLE PHANTOM
 (`bridgeablePhantom_ne_zero_iff_peirce12_ne_bot`)**:
 `e_br ≠ 0 ↔ B₁₂ ≠ ⊥ ↔ ∃ x ∈ B₁₂, x ≠ 0 ∧ x² = 0`! -/
 theorem bridgeablePhantom_ne_zero_iff_peirce12_ne_bot :
@@ -625,10 +624,10 @@ theorem bridgeablePhantom_ne_zero_iff_peirce12_ne_bot :
       exact hx0 hx
   exact ⟨not_iff_not.mpr h1, h2⟩
 
-/-- **NİLPOTENTSİZ CEBİRDE KÖPRÜLENEBİLİR HAYALET YOKTUR
+/-- **NO BRIDGEABLE PHANTOM IN A NILPOTENT-FREE ALGEBRA
 (`bridgeablePhantom_eq_zero_of_no_nilpotent`)**:
-`∀ x, x² = 0 → x = 0` sağlayan her `ConiveauStarAlgebra`'da (özelde bölme cebirleri ve çarpımları!)
-`e_br = 0`, `e_Ph = z_Ph` ve `B₁₂ = ⊥` özdeş olarak sağlanır! -/
+In any `ConiveauStarAlgebra` satisfying `∀ x, x² = 0 → x = 0` (in particular, division algebras and
+their products!), `e_br = 0`, `e_Ph = z_Ph`, and `B₁₂ = ⊥` hold identically! -/
 theorem bridgeablePhantom_eq_zero_of_no_nilpotent
     (hred : ∀ x : A.hdgSub, x * x = 0 → x = 0) :
     A.bridgeablePhantomIdempotent = 0 ∧
@@ -647,10 +646,10 @@ theorem bridgeablePhantom_eq_zero_of_no_nilpotent
     rwa [heBr0, add_zero] at hsplit
   exact ⟨heBr0, heq, hb12⟩
 
-/-- **DEĞİŞMELİ CEBİRDE KÖPRÜLENEBİLİR HAYALET YOKTUR
+/-- **NO BRIDGEABLE PHANTOM IN A COMMUTATIVE ALGEBRA
 (`bridgeablePhantom_eq_zero_of_commutative`)**:
-`A.hdgSub` değişmeli ise (ör. katlılıksız Abelian simetri komütantları!), `e_br = 0`,
-`e_Ph = z_Ph` ve `B₁₂ = ⊥` özdeş olarak sağlanır! -/
+If `A.hdgSub` is commutative (e.g., multiplicity-free Abelian symmetry commutants!), then
+`e_br = 0`, `e_Ph = z_Ph`, and `B₁₂ = ⊥` hold identically! -/
 theorem bridgeablePhantom_eq_zero_of_commutative
     (hcomm : ∀ x y : A.hdgSub, x * y = y * x) :
     A.bridgeablePhantomIdempotent = 0 ∧
@@ -669,17 +668,17 @@ theorem bridgeablePhantom_eq_zero_of_commutative
 
 end WedderburnDecomposition
 
--- === BÖLÜM 3: Çok-Adımlı Coniveau Spektral Kulesi & 2-Katmanlı Cebirsellik Ayrışımı ===
+-- === SECTION 3: Multi-Step Coniveau Spectral Tower & 2-Layer Algebraicity Decomposition ===
 
 section ConiveauSpectralTower
 
-/-- **ÇOK-ADIMLI CONIVEAU SPEKTRAL KULE AYRİŞIMI (`coniveauTower_ortho_spectral_decomp`)**:
-Azalan herhangi bir sağ ideal zinciri `I_0 ≥ I_1 ≥ … ≥ I_k` ve kanonik Baer/Rickart projektörleri
-`p_j := rightIdealProj (I_j)` için fark projektörleri `Δ_j := p_j - p_{j+1}`:
-1. Çift-çift dik `⋆`-idempotentlerdir (`Δ_j⋆ = Δ_j`, `Δ_j² = Δ_j`, `Δ_{j₁} * Δ_{j₂} = 0`),
-2. Son adım `p_k` ile diktirler (`Δ_j * p_k = 0`),
-3. Teleskopik toplam `(∑ j, Δ_j) + p_k = p_0`,
-4. İz toplamlılığı `tr(p_0) = (∑ j, tr(Δ_j)) + tr(p_k)` ve `∀ j, 0 ≤ tr(Δ_j)`! -/
+/-- **MULTI-STEP CONIVEAU SPECTRAL TOWER DECOMPOSITION (`coniveauTower_ortho_spectral_decomp`)**:
+For any descending chain of right ideals `I_0 ≥ I_1 ≥ … ≥ I_k` and their canonical Baer/Rickart
+projectors `p_j := rightIdealProj (I_j)`, the difference projectors `Δ_j := p_j - p_{j+1}`:
+1. Are pairwise orthogonal `⋆`-idempotents (`Δ_j⋆ = Δ_j`, `Δ_j² = Δ_j`, `Δ_{j₁} * Δ_{j₂} = 0`),
+2. Are orthogonal to the final step `p_k` (`Δ_j * p_k = 0`),
+3. Telescope as `(∑ j, Δ_j) + p_k = p_0`,
+4. Satisfy trace additivity `tr(p_0) = (∑ j, tr(Δ_j)) + tr(p_k)` and `∀ j, 0 ≤ tr(Δ_j)`! -/
 theorem coniveauTower_ortho_spectral_decomp {k : ℕ}
     (I : Fin (k + 1) → Submodule ℚ A.hdgSub)
     (hR : ∀ j : Fin (k + 1), ∀ {r : A.hdgSub} (a : A.hdgSub), r ∈ I j → r * a ∈ I j)
@@ -756,12 +755,12 @@ theorem coniveauTower_ortho_spectral_decomp {k : ℕ}
     rwa [(hΔ_idemp j).1, (hΔ_idemp j).2] at h
   exact ⟨hΔ_idemp, hΔ_orth, hΔ_last, hsum, htr, hnn⟩
 
-/-- **2-KATMANLI CEBİRSELLİK vs. CONIVEAU-1 HAYALET AYRİŞIMI
+/-- **2-LAYER ALGEBRAICITY vs. CONIVEAU-1 PHANTOM DECOMPOSITION
 (`algebraic_coniveau_phantom_threeWay_split`)**:
-İç içe `I_alg ≤ A.rightIdeal ≤ Hdg` için `e_alg := rightIdealProj I_alg`,
-`e_ind := e_con - e_alg` (alt-boyut indüksiyon kusuru) ve `e_Ph := 1 - e_con` (coniveau-1 hayalet):
-1. Üçü de çift-çift dik `⋆`-idempotentlerdir;
-2. `e_alg + e_ind + e_Ph = 1` ve `tr(1) = tr(e_alg) + tr(e_ind) + tr(e_Ph)` (`≥ 0`);
+For nested `I_alg ≤ A.rightIdeal ≤ Hdg`, with `e_alg := rightIdealProj I_alg`,
+`e_ind := e_con - e_alg` (sub-dimension induction defect), and `e_Ph := 1 - e_con` (coniveau-1 phantom):
+1. All three are pairwise orthogonal `⋆`-idempotents;
+2. `e_alg + e_ind + e_Ph = 1` and `tr(1) = tr(e_alg) + tr(e_ind) + tr(e_Ph)` (`≥ 0`);
 3. `e_alg = 1 ↔ e_ind = 0 ∧ e_Ph = 0`;
 4. `I_alg = A.rightIdeal ↔ e_ind = 0`! -/
 theorem algebraic_coniveau_phantom_threeWay_split
@@ -846,11 +845,11 @@ end ConiveauSpectralTower
 
 end ConiveauStarAlgebra
 
--- === BÖLÜM 4: 4-Katlı ve 6-Katlılarda 2-Katmanlı Geometrik Kusur Ayrışımı ===
+-- === SECTION 4: 2-Layer Geometric Defect Decomposition on 4-Folds and 6-Folds ===
 
 section GeometricTwoLayerDefect
 
-/-- `geometricConiveauStarAlgebra e` içindeki elemanı gerçek `End_ℚ(V)` operatörüne çevirir. -/
+/-- Converts an element of `geometricConiveauStarAlgebra e` into an actual operator in `End_ℚ(V)`. -/
 def geomEndOf {X : Scheme.{u}} {m : ℕ} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
     (e : ProjectiveEmbedding toSpecX)
@@ -858,8 +857,8 @@ def geomEndOf {X : Scheme.{u}} {m : ℕ} {toSpecX : X ⟶ SpecComplex.{u}}
     Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e) :=
   f.val
 
-/-- `geometricConiveauStarAlgebra e` içindeki **coniveau-1 cebirsel sağ ideali**
-`I_conAlg(e) := {f ∈ R(e) | ∀ v, (f v).val ∈ Alg^m(X)}` (`I_conAlg ≤ R` koşulsuz!). -/
+/-- The **coniveau-1 algebraic right ideal** in `geometricConiveauStarAlgebra e`:
+`I_conAlg(e) := {f ∈ R(e) | ∀ v, (f v).val ∈ Alg^m(X)}` (`I_conAlg ≤ R` unconditionally!). -/
 def primConiveauAlgRightIdeal {X : Scheme.{u}} {m : ℕ} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
     (e : ProjectiveEmbedding toSpecX) :
@@ -891,10 +890,10 @@ lemma primConiveauAlgRightIdeal_le_rightIdeal {X : Scheme.{u}} {m : ℕ}
       (geometricConiveauStarAlgebra (m := m) e).rightIdeal :=
   fun _ hf ↦ hf.1
 
-/-- **4-KATLILARDA KOŞULSUZ `e_ind = 0` TEOREMİ (`geometric_twoLayer_fourfold_ind_eq_zero`)**:
-**HER** pürüzsüz projektif 4-katlı `X⁴` ve gömülme `e` için `I_conAlg(e) = R(e)` koşulsuz
-sağlandığından alt-boyut indüksiyon kusuru **özdeş sıfırdır** (`e_ind = 0`, `e_alg = e_con`,
-`e_alg + e_Ph = 1`): 4-katlılarda tek açık engel `e_Ph` (coniveau-1 hayaleti)'dir! -/
+/-- **UNCONDITIONAL `e_ind = 0` THEOREM ON 4-FOLDS (`geometric_twoLayer_fourfold_ind_eq_zero`)**:
+For **EVERY** smooth projective 4-fold `X⁴` and embedding `e`, since `I_conAlg(e) = R(e)` holds
+unconditionally, the sub-dimension induction defect is **identically zero** (`e_ind = 0`, `e_alg = e_con`,
+`e_alg + e_Ph = 1`): on 4-folds, the sole open obstruction is `e_Ph` (the coniveau-1 phantom)! -/
 theorem geometric_twoLayer_fourfold_ind_eq_zero {X : Scheme.{u}}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [hsm : SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -937,9 +936,9 @@ theorem geometric_twoLayer_fourfold_ind_eq_zero {X : Scheme.{u}}
     rw [heAlg_eq]; exact A.coniveauIdempotent_add_phantomIdempotent
   exact ⟨hEq, hInd0, heAlg_eq, hsum⟩
 
-/-- **TÜM ÇİFT BOYUTLARDA KONİVEAU-1 + CLAY-HODGE İKİ-KATMANLI ÇÖKÜŞÜ
+/-- **CONIVEAU-1 + CLAY-HODGE TWO-LAYER COLLAPSE IN ALL EVEN DIMENSIONS
 (`geometric_twoLayer_eq_zero_of_coniveauOne_and_clayAt`)**:
-Her `2m`-katlı `X^{2m}` için `N¹_sm H^{2m}(X) = ⊤` ise `e_Ph = 0`, `e_alg + e_ind = 1` ve
+For any `2m`-fold `X^{2m}`, if `N¹_sm H^{2m}(X) = ⊤`, then `e_Ph = 0`, `e_alg + e_ind = 1`, and
 `SatisfiesClayHodgeConjectureAt (2 * m) toSpecX m → e_ind = 0 ∧ e_alg = 1`! -/
 theorem geometric_twoLayer_eq_zero_of_coniveauOne_and_clayAt {X : Scheme.{u}} {m : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
@@ -971,12 +970,12 @@ theorem geometric_twoLayer_eq_zero_of_coniveauOne_and_clayAt {X : Scheme.{u}} {m
   have heAlg1 : eAlg = 1 := hsplit.2.2.2.2.2.2.1.mpr ⟨hInd0, hePh0⟩
   exact ⟨hInd0, heAlg1⟩
 
-/-- **6-KATLI `B⁵ × ℙ¹` İKİ-KATMANLI KUSUR KARŞITLIĞI
+/-- **6-FOLD `B⁵ × ℙ¹` TWO-LAYER DEFECT CONTRAST
 (`geometric_twoLayer_sixfold_prod_projLine_ind_zero`)**:
-Her 5-katlı `B⁵` için 6-katlı `W⁶ := B⁵ × ℙ¹` üzerinde:
-1. Coniveau-1 hayaleti **KOŞULSUZ SIFIRDIR** (`e_Ph = 0`, `e_alg + e_ind = 1`);
-2. `W⁶` orta eşboyut-3 Clay Hodge sağladığında (özelde tüm 5-katlılar eşboyut-2 Clay Hodge
-   sağladığında!), ikinci katman da çöker: `e_ind = 0` ve `e_alg = 1`! -/
+For every 5-fold `B⁵`, on the 6-fold `W⁶ := B⁵ × ℙ¹`:
+1. The coniveau-1 phantom is **UNCONDITIONALLY ZERO** (`e_Ph = 0`, `e_alg + e_ind = 1`);
+2. Whenever `W⁶` satisfies middle codimension-3 Clay Hodge (in particular, whenever all 5-folds
+   satisfy codimension-2 Clay Hodge!), the second layer also collapses: `e_ind = 0` and `e_alg = 1`! -/
 theorem geometric_twoLayer_sixfold_prod_projLine_ind_zero {B : Scheme.{u}}
     (toSpecB : B ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 5 toSpecB] [IsProjectiveOverSpecC toSpecB]

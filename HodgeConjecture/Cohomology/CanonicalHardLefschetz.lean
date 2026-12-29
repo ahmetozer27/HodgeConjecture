@@ -48,7 +48,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Noktasal ve Global sl₂ Komütatörleri ([Λ, L] = (n - k)·id ve [Λ, L^r]) ===
+-- === SECTION 1: Pointwise and Global sl₂ Commutators ([Λ, L] = (n - k)·id and [Λ, L^r]) ===
 
 section Sl2Commutators
 
@@ -944,7 +944,7 @@ theorem cinfDualLefschetz_cinfLefschetzPow_add_two {n k : ℕ} {M : Type*}
 
 end Sl2Commutators
 
--- === BÖLÜM 2: Kompakt Kähler Manifoldlarında Analitik Hard Lefschetz & Primitif Ayrışım ===
+-- === SECTION 2: Analytic Hard Lefschetz & Primitive Decomposition on Compact Kähler Manifolds ===
 
 section AnalyticHardLefschetz
 
@@ -1339,7 +1339,7 @@ theorem cinfHarmonicPrimitive_eq_ker_lefschetzPow {n k : ℕ} (hk : k ≤ n) {M 
 
 end AnalyticHardLefschetz
 
--- === BÖLÜM 3: Her Düzgün Projektif Varyetede Koşulsuz Rasyonel Hard Lefschetz ===
+-- === SECTION 3: Unconditional Rational Hard Lefschetz on Every Smooth Projective Variety ===
 
 end HodgeConjecture.Cohomology
 
@@ -2361,7 +2361,7 @@ theorem smoothProjective_rationalLefschetz_isCompl
 
 end RationalHardLefschetz
 
--- === BÖLÜM 4: Weil Primitif Hodge-Yıldız Formülü (n Boyutu Üzerinden Tümevarım) ===
+-- === SECTION 4: Weil Primitive Hodge-Star Formula (Induction on Dimension n) ===
 
 section WeilPrimitiveStarFormula
 
@@ -5669,11 +5669,11 @@ theorem cinfHodgeStar_primitive {n k p : ℕ} (hp : p ≤ k) (hk : k ≤ n) {M :
 
 end WeilPrimitiveStarFormula
 
--- === BÖLÜM 5: Hodge–Riemann Bilineer İlişkileri, Polarize Hodge Yapıları ve Yarı-Basitlik ===
+-- === SECTION 5: Hodge–Riemann Bilinear Relations, Polarized Hodge Structures, and Semisimplicity ===
 
 section HodgeRiemannAndPolarization
 
--- === 5A: Rasyonel Kupa Çarpımı Birleşmeli/Dereceli Değişmeli Yasaları ===
+-- === 5A: Associativity/Graded-Commutativity Laws for Rational Cup Product ===
 
 /-- Associativity of the global `C^∞` wedge product on any complex manifold `M`. -/
 lemma cinfWedge_assoc {n p q r : ℕ} {M : Type*}
@@ -5971,7 +5971,7 @@ theorem smoothProjective_traceTop_cup_lefschetzPow_symm
               (e.canonicalLefschetzPowGeneral k (d - k) x))) := by
   rw [smoothProjective_cup_lefschetzPow_symm (d := d) e x y, map_smul, map_smul, smul_eq_mul]
 
--- === 5B: Hodge Alt-Yapısının Saf Hodge Yapısı & Polarizasyon Konstrüktörleri ===
+-- === 5B: Pure Hodge Structure of a Hodge Substructure & Polarization Constructors ===
 
 /-- Helper: `LinearMap.baseChange ℂ W.subtype` is injective for any `ℚ`-subspace `W ≤ V`. -/
 lemma baseChange_subtype_injective {V : Type*} [AddCommGroup V] [Module ℚ V]
@@ -6383,7 +6383,7 @@ def Polarization.ofIsComplHodgeSubstructures {k : ℤ} {V : PureHodgeStructure k
         linarith [P₂.hodgeRiemann_pos (pr₂ u) h2]
       · linarith [P₁.hodgeRiemann_pos (pr₁ u) h1] }
 
--- === 5C: İlkel Polarizasyon, Evrensel Polarize Hodge Yapısı ve Yarı-Basitlik ===
+-- === 5C: Primitive Polarization, Universal Polarized Hodge Structure, and Semisimplicity ===
 
 /-- Helper: conjugation compatibility of `smoothProjective_harmonicEquivOfEmbedding`. -/
 lemma smoothProjective_harmonicEquivOfEmbedding_conj

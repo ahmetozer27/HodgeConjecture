@@ -11,88 +11,90 @@ public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 /-!
-# Faz 58: Evrensel `(n + 1)`-Koordinatlı Homojen Tekterimli BDPP Teoremi,
-# `X₇₀⁴` (Rinaldi 2026 Tek İstisnası), Aoki `ξ₃₅` & `X₄₄⁶` (`arXiv:2609.27301` Açık Derecesi)
-# Tek-Yönlü Kapanış Sertifikaları
+# Phase 58: Universal `(n + 1)`-Coordinate Homogeneous Monomial BDPP Theorem,
+# `X₇₀⁴` (Rinaldi 2026 Sole Exception), Aoki `ξ₃₅` & `X₄₄⁶` (`arXiv:2609.27301` Open Degree)
+# Uniruled Closure Certificates
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, Python'a sıfır bağımlılık!), Fermat
-çeşitleri üzerinde dört ana sonuç kanıtlar:
+This standalone research module proves four main results on Fermat varieties **without
+defining any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`,
+`0 opaque`, `0 native_decide`, zero Python dependency!):
 
-1. **Bölüm 1 — ÖZGÜN TEOREM: Evrensel `(n + 1)`-Koordinatlı Homojen Tekterimli BDPP /
-   Plurikanonik Yok Olma Teoremi (`homogBDPP_poly_eq_zero_of_dualCertificate`)**:
-   - `ℙⁿ` üzerindeki `n + 2` hiperdüzlemden yalnızca **tek bir** `L_{i_drop}` düşürülüp
-     kalan `n + 1` hiperdüzlem `{L_j}` homojen koordinat alındığında, herhangi bir `S ⊊ U`
-     (`|S| ≤ n`, `r j₀ = 0`, `0 < r i₀`) torik ışını için açık polidisk geri-çekme halka
-     homomorfizması `rayPullbackHom d r j₀ i₀ : K[L₀, …, L_n] →ₐ[K] K[τ, w₀, …, w_n]` tanımlanır.
-   - **`rayPullbackExp_injOn_degree`**: Sabit derece `D` homojen tekterimlileri üzerinde
-     `rayPullbackExp` **%100 birebirdir** (hiçbir tekterimli sadeleşemez!).
-   - **`homogPoly_rayOrder_le_of_mem_support`**: `P : MvPolynomial (Fin (n + 1)) K` homojen derece
-     `D` polinomunun polidisk geri-çekmesi `τ^R` ile bölünüyorsa, `P`'nin **HER** sıfırsız
-     tekterimlisi `α ∈ P.support` için `R ≤ ∑ j, r j * α j` sağlanır.
+1. **Section 1 — ORIGINAL THEOREM: Universal `(n + 1)`-Coordinate Homogeneous Monomial BDPP /
+   Pluricanonical Vanishing Theorem (`homogBDPP_poly_eq_zero_of_dualCertificate`)**:
+   - Dropping **only a single** hyperplane `L_{i_drop}` from `n + 2` hyperplanes on `ℙⁿ` and
+     taking the remaining `n + 1` hyperplanes `{L_j}` as homogeneous coordinates, for any toric
+     ray `S ⊊ U` (`|S| ≤ n`, `r j₀ = 0`, `0 < r i₀`), the open polydisc pullback ring
+     homomorphism `rayPullbackHom d r j₀ i₀ : K[L₀, …, L_n] →ₐ[K] K[τ, w₀, …, w_n]` is defined.
+   - **`rayPullbackExp_injOn_degree`**: On homogeneous monomials of fixed degree `D`,
+     `rayPullbackExp` is **100% injective** (no monomial can cancel!).
+   - **`homogPoly_rayOrder_le_of_mem_support`**: If the polydisc pullback of a homogeneous
+     degree-`D` polynomial `P : MvPolynomial (Fin (n + 1)) K` is divisible by `τ^R`, then
+     `R ≤ ∑ j, r j * α j` holds for **EVERY** nonzero monomial `α ∈ P.support` of `P`.
    - **`homogBDPP_poly_eq_zero_of_dualCertificate`** &
-     **`homogBDPP_poly_eq_zero_of_eps_lt`**: Tamsayılı çift Farkas sertifikası `(w, C)`
-     (`∀ j, ∑ m, w m * r m j ≤ C` ve `C * D₀ < ∑ m, w m * def_m`) verildiğinde, **TÜM `t ≥ 1`**
-     ve **TÜM `0 ≤ ε < (rhs - C * D₀) / (C * d)`** için `D ≤ (D₀ + ε * d) * t` dereceli ve her
-     ışında `def_m * t` mertebesinden sıfırlanan **HER** homojen polinom **`P = 0`** olur!
-     *(Geometrik sonuç: `K_{Ỹ} + ε π^* H` etkin değildir `⇒ K_{Ỹ}` sözde-etkin değildir
-     `⇒ BDPP (2013)` / 3-katlı bolluk (`Miyaoka–Mori 1986`, `Miyaoka 1988`, `Kawamata 1992`) ile
-     `Ỹ` tek-yönlüdür!)*
+     **`homogBDPP_poly_eq_zero_of_eps_lt`**: Given an integer dual Farkas certificate `(w, C)`
+     (`∀ j, ∑ m, w m * r m j ≤ C` and `C * D₀ < ∑ m, w m * def_m`), for **ALL `t ≥ 1`**
+     and **ALL `0 ≤ ε < (rhs - C * D₀) / (C * d)`**, **EVERY** homogeneous polynomial of degree
+     `D ≤ (D₀ + ε * d) * t` vanishing to order `def_m * t` along each ray satisfies **`P = 0`**!
+     *(Geometric consequence: `K_{Ỹ} + ε π^* H` is not effective `⇒ K_{Ỹ}` is not pseudo-effective
+     `⇒` by BDPP (2013) / 3-fold abundance (`Miyaoka–Mori 1986`, `Miyaoka 1988`, `Kawamata 1992`),
+     `Ỹ` is uniruled!)*
 
-2. **Bölüm 2 — `X₇₀⁴` (Rinaldi Eylül 2026 `hal-05756263` Tek İstisnası) İçin Üç Bağımsız Sertifika
-   ve Aoki `ξ₃₅` (`X₃₅⁶`) İki Bağımsız Kanıtı**:
-   - **Kanıt 2 (Doğrudan 4-katlı `W̃₇₀`)**: `fermat_d70_W70_homogBDPP_vanishing` —
-     `d = 70, α₇₀ = ![1, 20, 24, 42, 61, 62]`, `D₀ = 40`, `i_drop = 3`, 4 ışın, ağırlıklar
+2. **Section 2 — Three Independent Certificates for `X₇₀⁴` (Rinaldi September 2026 `hal-05756263` Sole Exception)
+   and Two Independent Proofs for Aoki `ξ₃₅` (`X₃₅⁶`)**:
+   - **Proof 2 (Direct 4-fold `W̃₇₀`)**: `fermat_d70_W70_homogBDPP_vanishing` —
+     `d = 70, α₇₀ = ![1, 20, 24, 42, 61, 62]`, `D₀ = 40`, `i_drop = 3`, 4 rays, weights
      `[9, 3, 4, 8]`, `C = 30`, `1200 < 1410` (`ε_max = 1 / 10`!) `⇒ P = 0` (`∀ t ≥ 1, ε < 1/10`).
-   - **Kanıt 1A (Doğrudan `X₇₀⁴` İçi `5 + 3` 3-Katlı `Ỹ₃₅³`)**:
+   - **Proof 1A (Direct `5 + 3` 3-Fold `Ỹ₃₅³` Inside `X₇₀⁴`)**:
      `fermat_d70_Y35_direct_join_and_homogBDPP_vanishing` —
-     `α₇₀ ⋆ (8, 62) = 2 · ![10, 12, 21, 31, 31] ⋆ ![1, 61, 8]` doğrudan `X₇₀⁴` içinde düzey-1
-     `5 + 3` birleşimi + `D₀ = 20`, `i_drop = 2`, 3 ışın `[1, 5, 5]`, `300 < 335` (`ε_max = 1/15`).
-   - **Kanıt 1B (Açık `(C_{5,7} × S₃₅) / μ₃₅` Birasyonel Eliptik Yüzey Modeli & Kodaira Sınırı)**:
+     `α₇₀ ⋆ (8, 62) = 2 · ![10, 12, 21, 31, 31] ⋆ ![1, 61, 8]` direct level-1 `5 + 3` join
+     inside `X₇₀⁴` + `D₀ = 20`, `i_drop = 2`, 3 rays `[1, 5, 5]`, `300 < 335` (`ε_max = 1/15`).
+   - **Proof 1B (Explicit `(C_{5,7} × S₃₅) / μ₃₅` Birational Elliptic Surface Model & Kodaira Bound)**:
      `fermat_Y35_elliptic_surface_S35_weierstrass_and_kodaira` —
-     `E_w : W_y² = X³ + X² - 8 w X + 16 w²` kesin Weierstrass invaryantları
+     exact Weierstrass invariants of `E_w : W_y² = X³ + X² - 8 w X + 16 w²`:
      `c₄ = 16(1 + 24 w)`, `c₆ = -64(1 + 36 w + 216 w²)`, `Δ = -4096 w³ (1 + 27 w)`,
-     `V² = (t + w)² - 4 t³` ile iki-yönlü birasyonel denklik, `S₃₅` lif Euler toplamı
-     `105 + 35 + 4 = 144`, `K_{S₃₅} = 10 F` ve sabit eğri eşitsizliği `22 m + 10 m < 33 m`
+     two-way birational equivalence with `V² = (t + w)² - 4 t³`, `S₃₅` fiber Euler sum
+     `105 + 35 + 4 = 144`, `K_{S₃₅} = 10 F`, and fixed curve inequality `22 m + 10 m < 33 m`
      (`∀ m ≥ 1`).
    - **Aoki `ξ₃₅ = ![1, 2, 16, 17, 21, 22, 30, 31]` (`X₃₅⁶`)**:
-     `fermat_xi35_two_step_bridge_to_alpha70_and_direct_threefolds` — hem `X₇₀⁶` içinde kesin
-     2-adımlı iki-çift köprüsü (`2 · ξ₃₅ ↔ (2, 68) ⋆ α₇₀`), hem de doğrudan `X₃₅⁶` içinde iki
-     bağımsız düzey-1 tek-yönlü 3-katlı (`Y_{ξ₁}³`: `400 < 435, ε_max = 1/20`; `Y_{ξ₂}³`:
+     `fermat_xi35_two_step_bridge_to_alpha70_and_direct_threefolds` — both an exact 2-step
+     two-pair bridge inside `X₇₀⁶` (`2 · ξ₃₅ ↔ (2, 68) ⋆ α₇₀`) and two independent level-1
+     uniruled 3-folds directly inside `X₃₅⁶` (`Y_{ξ₁}³`: `400 < 435, ε_max = 1/20`; `Y_{ξ₂}³`:
      `200 < 235, ε_max = 1/10`)!
 
-3. **Bölüm 3 — ÖZGÜN KIRILMA: `X₄₄⁶` (`ξ₄₄`, `arXiv:2609.27301` `d < 65` Açık Derecesi),
-   Bonus `d = 42 #1*` & Dürüst `κ ≥ 0` / `h^{4,0} ≥ 1` Sınır Duvarları**:
+3. **Section 3 — ORIGINAL BREAKTHROUGH: `X₄₄⁶` (`ξ₄₄`, `arXiv:2609.27301` `d < 65` Open Degree),
+   Bonus `d = 42 #1*` & Honest `κ ≥ 0` / `h^{4,0} ≥ 1` Boundary Walls**:
    - **`fermat_d44_xi44_three_independent_threefold_homogBDPP_proofs`**:
-     `ξ₄₄ = ![1, 5, 13, 22, 24, 33, 37, 41]` saf `(3,3)` ilkel 8-lisinden tek iki-çift adımıyla
-     ulaşılan **ÜÇ** bağımsız düzey-1 `X₄₄³` 3-katlısının tamamı (`#1`: `416 < 460, ε_max = 1/16`;
-     `#3`: `624 < 668, ε_max = 1/24`; `#4`: `286 < 330, ε_max = 1/11`!) `(n+1)`-Homojen BDPP ile
-     kapanır!
-   - **`fermat_d42_firstStar_fourfold_and_threefold_homogBDPP`**: Faz 48D'de ağırlıklı-Fano
-     duvarına çarpan `d = 42 #1*` hem 4-katlı (`90 < 102, ε_max = 2/21`) hem 3-katlı
-     (`60 < 102, ε_max = 1/3`) olarak kapanır.
-   - **`fermat_m110_m114_m168_positive_h40_wall`**: `m ≤ 200` çift 4-katlı taramasında sağ kalan
-     yalnızca 3 derecenin (`110`, `114`, `168`) her birinde açık `h^{4,0} ≥ 1` tanıkları
-     (`k = 11`, `k = 3`, `k ∈ {7, 28, 49}`) kanıtlanır (uniruled yöntemlerin dürüst sınırı!).
+     All **THREE** independent level-1 `X₄₄³` 3-folds reached in a single two-pair step from the
+     pure `(3,3)` primitive 8-tuple `ξ₄₄ = ![1, 5, 13, 22, 24, 33, 37, 41]` (`#1`: `416 < 460, ε_max = 1/16`;
+     `#3`: `624 < 668, ε_max = 1/24`; `#4`: `286 < 330, ε_max = 1/11`!) close via
+     `(n+1)`-Homogeneous BDPP!
+   - **`fermat_d42_firstStar_fourfold_and_threefold_homogBDPP`**: `d = 42 #1*`, which hits the
+     weighted-Fano wall in Phase 48D, closes both as a 4-fold (`90 < 102, ε_max = 2/21`) and as a
+     3-fold (`60 < 102, ε_max = 1/3`).
+   - **`fermat_m110_m114_m168_positive_h40_wall`**: In each of the only 3 surviving degrees (`110`,
+     `114`, `168`) in the `m ≤ 200` even 4-fold scan, explicit `h^{4,0} ≥ 1` witnesses
+     (`k = 11`, `k = 3`, `k ∈ {7, 28, 49}`) are proved (the honest boundary of uniruled methods!).
 
-4. **Bölüm 4 — Resmi Sıfır-Serbest-Alanlı Clay Milenyum 4-Katlı & 6-Katlı Köprüleri**:
-   - **`sixfold_clay_algebraicity_of_fourfold_lefschetz_gysin`**: Herhangi bir pürüzsüz projektif
-     4-katlı `T⁴` (ör. tek-yönlü `Ỹ³` için `S² × C¹ × ℙ¹`) üzerinden Lefschetz `(1, 1)` sınıfının
-     `T⁴ ⟶ Z⁶ ⟶ X⁶` Gysin itmesi doğrudan `canonicalAlgebraicClasses 6 toSpecX 3` içine düşer ve
-     `DefectAlgebra` hayalet dilimini öldürür!
-   - **`fermat_phase58_homogeneous_bdpp_master_synthesis`**: Tüm Bölüm 1–4 sonuçlarının tek çatı
-     sentezi.
+4. **Section 4 — Formal Zero-Free-Field Clay Millennium 4-Fold & 6-Fold Bridges**:
+   - **`sixfold_clay_algebraicity_of_fourfold_lefschetz_gysin`**: The Gysin pushforward
+     `T⁴ ⟶ Z⁶ ⟶ X⁶` of a Lefschetz `(1, 1)` class over any smooth projective 4-fold `T⁴` (e.g.
+     `S² × C¹ × ℙ¹` for uniruled `Ỹ³`) lands directly inside `canonicalAlgebraicClasses 6 toSpecX 3`
+     and kills the `DefectAlgebra` ghost slice!
+   - **`fermat_phase58_homogeneous_bdpp_master_synthesis`**: Single-umbrella synthesis of all
+     Sections 1–4 results.
 
-## Hakem-Şeffaf Kapsam Ayrımı
-- **Lean 4 çekirdeğinde koşulsuz kanıtlananlar**: Bölüm 1'in genel `MvPolynomial` polidisk
-  geri-çekme enjektivitesi ve çift Farkas plurikanonik yok olma teoremi; Bölüm 2–3'ün tüm `d = 70`,
-  `ξ₃₅`, `d = 44`, `d = 42` ışın/Farkas sertifikaları, `E_w / S₃₅` Weierstrass–Kodaira özdeşlikleri,
-  `5 + 3` / iki-çift geçişleri, `m = 110, 114, 168` `h^{4,0} ≥ 1` duvarları; Bölüm 4'ün soyut
-  resmi Clay 4-katlı ve 6-katlı (`T⁴ ⟶ Z⁶ ⟶ X⁶`) cebirsellik ve `DefectAlgebra = 0` köprüleri.
-- **Literatür köprüleri**: `K_{Ỹ} + ε π^* H` etkin-olmama `⇒` tek-yönlülük adımı BDPP (2013,
-  Thm. 0.2) ve 3-katlı bolluk (`Miyaoka–Mori 1986`, `Miyaoka 1988`, `Kawamata 1992`) teoremlerine;
-  kombinatoryal `5 + 3` / iki-çift geçişlerinin somut `X_d^{2m}` üzerindeki motifik izdüşümü
-  Shioda (1979) / Aoki (1983) koni-birleşimi ve iptal teoremine dayanır.
+## Referee-Transparent Scope Separation
+- **Unconditionally proved in the Lean 4 kernel**: The general `MvPolynomial` polydisc
+  pullback injectivity and dual Farkas pluricanonical vanishing theorem of Section 1; all
+  `d = 70`, `ξ₃₅`, `d = 44`, `d = 42` ray/Farkas certificates, `E_w / S₃₅` Weierstrass–Kodaira
+  identities, `5 + 3` / two-pair transitions, and `m = 110, 114, 168` `h^{4,0} ≥ 1` walls of
+  Sections 2–3; the abstract formal Clay 4-fold and 6-fold (`T⁴ ⟶ Z⁶ ⟶ X⁶`) algebraicity and
+  `DefectAlgebra = 0` bridges of Section 4.
+- **Literature bridges**: The non-effectiveness of `K_{Ỹ} + ε π^* H` `⇒` uniruledness step
+  relies on the theorems of BDPP (2013, Thm. 0.2) and 3-fold abundance (`Miyaoka–Mori 1986`,
+  `Miyaoka 1988`, `Kawamata 1992`); the motivic projection of combinatorial `5 + 3` / two-pair
+  transitions onto concrete `X_d^{2m}` relies on the join and cancellation theorem of
+  Shioda (1979) / Aoki (1983).
 -/
 
 @[expose] public section
@@ -105,26 +107,26 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Evrensel `(n + 1)`-Koordinatlı Homojen Tekterimli BDPP Yok Olma Teoremi ===
+-- === SECTION 1: Universal `(n + 1)`-Coordinate Homogeneous Monomial BDPP Vanishing Theorem ===
 
 section HomogeneousMonomialBDPPTheorem
 
-/-- Bir döngüsel örtü `Z^d = ∏_{i=0}^{n+1} L_i^{a_i}` için temel derece açığı:
-`D₀ := d - ∑_{i=0}^{n+1} gcd(a_i, d)` (`ℤ` olarak işaretli). -/
+/-- Fundamental degree deficit for a cyclic cover `Z^d = ∏_{i=0}^{n+1} L_i^{a_i}`:
+`D₀ := d - ∑_{i=0}^{n+1} gcd(a_i, d)` (signed as `ℤ`). -/
 def cyclicCoverBaseDegree {n : ℕ} (d : ℕ) (a : Fin (n + 2) → ℕ) : ℤ :=
   (d : ℤ) - ∑ i : Fin (n + 2), (Nat.gcd (a i) d : ℤ)
 
-/-- `L_{i_drop}` düşürüldükten sonraki `n + 1` homojen koordinatta `r : Fin (n + 1) → ℕ` ışınının
-Reid–Tai kusuru (`rayDeficit := d - ∑ j, r j * gcd(a(i_drop.succAbove j), d)`). -/
+/-- Reid–Tai defect of the ray `r : Fin (n + 1) → ℕ` in the `n + 1` homogeneous coordinates
+after dropping `L_{i_drop}` (`rayDeficit := d - ∑ j, r j * gcd(a(i_drop.succAbove j), d)`). -/
 def toricRayDeficit {n : ℕ} (d : ℕ) (a : Fin (n + 2) → ℕ)
     (i_drop : Fin (n + 2)) (r : Fin (n + 1) → ℕ) : ℤ :=
   (d : ℤ) - ∑ j : Fin (n + 1), (r j : ℤ) * (Nat.gcd (a (i_drop.succAbove j)) d : ℤ)
 
-/-- `r : Fin (n + 1) → ℕ` ışınının `(d, a, i_drop)` için geçerli bir torik polidisk ışını olması:
+/-- Condition for `r : Fin (n + 1) → ℕ` to be a valid toric polydisc ray for `(d, a, i_drop)`:
 1. `0 < d`,
-2. Destek boyutu `≤ n` (`r j₀ = 0`, yani `L_{j₀} = 1` afin kartında `L_{i_drop}|_{τ=0} ≠ 0` birim!),
-3. Sıfırsız bileşen (`0 < r i₀`),
-4. Döngüsel örtü tek-değerlilik koşulu: `d ∣ ∑ j, r j * a (i_drop.succAbove j)`. -/
+2. Support size `≤ n` (`r j₀ = 0`, i.e., `L_{i_drop}|_{τ=0} ≠ 0` is a unit on the affine chart `L_{j₀} = 1`!),
+3. Nonzero component (`0 < r i₀`),
+4. Cyclic cover single-valuedness condition: `d ∣ ∑ j, r j * a (i_drop.succAbove j)`. -/
 def IsAdmissibleToricRay {n : ℕ} (d : ℕ) (a : Fin (n + 2) → ℕ)
     (i_drop : Fin (n + 2)) (r : Fin (n + 1) → ℕ) (j₀ i₀ : Fin (n + 1)) : Prop :=
   0 < d ∧ r j₀ = 0 ∧ 0 < r i₀ ∧
@@ -135,11 +137,11 @@ instance {n : ℕ} (d : ℕ) (a : Fin (n + 2) → ℕ) (i_drop : Fin (n + 2))
     Decidable (IsAdmissibleToricRay d a i_drop r j₀ i₀) := by
   unfold IsAdmissibleToricRay; infer_instance
 
-/-- Polidisk haritası `Φ_{d, r, j₀, i₀}` altında bir `α : Fin (n + 1) →₀ ℕ` tekterimli üssünün
-`(τ, w)` üs vektörüne (`Option (Fin (n + 1)) →₀ ℕ`) gönderilmesi:
+/-- Mapping of a monomial exponent `α : Fin (n + 1) →₀ ℕ` to the `(τ, w)` exponent vector
+(`Option (Fin (n + 1)) →₀ ℕ`) under the polydisc map `Φ_{d, r, j₀, i₀}`:
 - `none` (`τ`): `∑ j, r j * α j`,
-- `some j` (`w_j`): `j = j₀` veya `j = i₀` ise `0`; değilse `r j = 0` iken `α j`, `r j ≠ 0` iken
-  `d * α j`. -/
+- `some j` (`w_j`): `0` if `j = j₀` or `j = i₀`; otherwise `α j` when `r j = 0`, and `d * α j` when
+  `r j ≠ 0`. -/
 noncomputable def rayPullbackExp {n : ℕ} (d : ℕ) (r : Fin (n + 1) → ℕ)
     (j₀ i₀ : Fin (n + 1)) (α : Fin (n + 1) →₀ ℕ) : Option (Fin (n + 1)) →₀ ℕ :=
   ∑ j : Fin (n + 1),
@@ -202,10 +204,10 @@ lemma rayPullbackExp_apply_some {n : ℕ} (d : ℕ) (r : Fin (n + 1) → ℕ)
       split_ifs <;> simp [hne, Finsupp.single_eq_of_ne]
   simp [hsingle]
 
-/-- **HOMOJEN TEKTERİMLİ POLİDİSK ENJEKTİVİTESİ (`rayPullbackExp_injOn_degree`)**:
-`0 < d`, `r j₀ = 0` ve `0 < r i₀` koşulları altında, aynı toplam derece `D`'ye sahip
-(`∑ j, α j = D = ∑ j, β j`) iki homojen tekterimli üssü `α, β` aynı `(τ, w)` görüntüsüne
-giderse zorunlu olarak **`α = β`**'dır! -/
+/-- **HOMOGENEOUS MONOMIAL POLYDISC INJECTIVITY (`rayPullbackExp_injOn_degree`)**:
+Under the conditions `0 < d`, `r j₀ = 0`, and `0 < r i₀`, if two homogeneous monomial exponents
+`α, β` of the same total degree `D` (`∑ j, α j = D = ∑ j, β j`) map to the same `(τ, w)` image,
+then necessarily **`α = β`**! -/
 theorem rayPullbackExp_injOn_degree {n : ℕ} {d D : ℕ} {r : Fin (n + 1) → ℕ}
     {j₀ i₀ : Fin (n + 1)} (hd : 0 < d) (hj₀ : r j₀ = 0) (hi₀ : 0 < r i₀)
     {α β : Fin (n + 1) →₀ ℕ}
@@ -262,7 +264,7 @@ theorem rayPullbackExp_injOn_degree {n : ℕ} {d D : ℕ} {r : Fin (n + 1) → �
     · subst hki; exact hi₀_eq
     · exact hother k hkj hki
 
-/-- Açık polidisk geri-çekme halka homomorfizması
+/-- Open polydisc pullback ring homomorphism
 `Φ_{d, r, j₀, i₀}^* : K[L₀, …, L_n] →ₐ[K] K[τ, w₀, …, w_n]` (`none` = `τ`, `some j` = `w_j`). -/
 noncomputable def rayPullbackHom {K : Type*} [CommSemiring K] {n : ℕ}
     (d : ℕ) (r : Fin (n + 1) → ℕ) (j₀ i₀ : Fin (n + 1)) :
@@ -331,14 +333,14 @@ lemma rayPullbackHom_monomial {K : Type*} [CommSemiring K] {n : ℕ}
           MvPolynomial.monomial_mul_monomial, mul_one]
   rw [hpm, MvPolynomial.C_mul_monomial, mul_one]
 
-/-- **SIFIR SADELEŞME & `τ`-MERTEBESİ ALT SINIRI (`homogPoly_rayOrder_le_of_mem_support`)**:
-Her `K` değişmeli yarımhalkası, her derece-`D` homojen `P : MvPolynomial (Fin (n + 1)) K` ve her
-geçerli ışın `(d, r, j₀, i₀)` (`0 < d`, `r j₀ = 0`, `0 < r i₀`) için:
-1. `P`'nin her `α ∈ P.support` tekterimlisi `rayPullbackHom d r j₀ i₀ P` içinde aynen
-   `coeff α P ≠ 0` katsayısıyla korunur,
-2. Dolayısıyla `rayPullbackHom d r j₀ i₀ P` polinomu `τ`-değişkeninde en az `R` mertebesinden
-   sıfırlanıyorsa (`∀ μ ∈ (rayPullbackHom … P).support, R ≤ μ none`), o zaman `P`'nin **HER**
-   sıfırsız tekterimlisi `α ∈ P.support` için **`R ≤ ∑ j, r j * α j`** sağlanır! -/
+/-- **ZERO CANCELLATION & `τ`-ORDER LOWER BOUND (`homogPoly_rayOrder_le_of_mem_support`)**:
+For every commutative semiring `K`, every degree-`D` homogeneous `P : MvPolynomial (Fin (n + 1)) K`,
+and every valid ray `(d, r, j₀, i₀)` (`0 < d`, `r j₀ = 0`, `0 < r i₀`):
+1. Every monomial `α ∈ P.support` of `P` is preserved in `rayPullbackHom d r j₀ i₀ P` with the exact
+   coefficient `coeff α P ≠ 0`,
+2. Consequently, if the polynomial `rayPullbackHom d r j₀ i₀ P` vanishes in the `τ`-variable to
+   order at least `R` (`∀ μ ∈ (rayPullbackHom … P).support, R ≤ μ none`), then **`R ≤ ∑ j, r j * α j`**
+   holds for **EVERY** nonzero monomial `α ∈ P.support` of `P`! -/
 theorem homogPoly_rayOrder_le_of_mem_support {K : Type*} [CommSemiring K] {n d D R : ℕ}
     {r : Fin (n + 1) → ℕ} {j₀ i₀ : Fin (n + 1)}
     (hd : 0 < d) (hj₀ : r j₀ = 0) (hi₀ : 0 < r i₀)
@@ -378,16 +380,16 @@ theorem homogPoly_rayOrder_le_of_mem_support {K : Type*} [CommSemiring K] {n d D
   have hR := hord _ hmem
   rwa [rayPullbackExp_apply_none d r j₀ i₀ hj₀ α] at hR
 
-/-- **ÖZGÜN ANA TEOREM — EVRENSEL `(n + 1)`-KOORDİNATLI HOMOJEN TEKTERİMLİ BDPP / PLURİKANONİK
-YOK OLMA TEOREMİ (`homogBDPP_poly_eq_zero_of_dualCertificate`)**:
-Her boyut `n`, her döngüsel örtü `(d, a : Fin (n + 2) → ℕ)` (`0 < d`), düşürülen tek hiperdüzlem
-`i_drop : Fin (n + 2)` ve `M` adet geçerli torik ışın `(r m, j₀ m, i₀ m)` ile pozitif tamsayı
-çift Farkas ağırlıkları `w : Fin M → ℕ` ve tekdüze sütun üst sınırı `C : ℕ` için:
+/-- **ORIGINAL MAIN THEOREM — UNIVERSAL `(n + 1)`-COORDINATE HOMOGENEOUS MONOMIAL BDPP / PLURICANONICAL
+VANISHING THEOREM (`homogBDPP_poly_eq_zero_of_dualCertificate`)**:
+For every dimension `n`, every cyclic cover `(d, a : Fin (n + 2) → ℕ)` (`0 < d`), single dropped
+hyperplane `i_drop : Fin (n + 2)`, and `M` valid toric rays `(r m, j₀ m, i₀ m)` with positive integer
+dual Farkas weights `w : Fin M → ℕ` and uniform column upper bound `C : ℕ`, if:
 - `∀ j : Fin (n + 1), ∑ m : Fin M, w m * r m j ≤ C`,
 - `∀ m : Fin M, 0 ≤ toricRayDeficit d a i_drop (r m)`,
 - `(C : ℤ) * (D : ℤ) < (∑ m : Fin M, (w m : ℤ) * toricRayDeficit d a i_drop (r m)) * (t : ℤ)`
-sağlanıyorsa, **HER** değişmeli yarımhalka `K` (özelde `K = ℂ`) üzerinde derece-`D` homojen ve
-her ışında `toricRayDeficit_m * t` mertebesinden sıfırlanan **HER** polinom **`P = 0`**'dır! -/
+hold, then over **EVERY** commutative semiring `K` (in particular `K = ℂ`), **EVERY** polynomial
+homogeneous of degree `D` and vanishing to order `toricRayDeficit_m * t` along each ray is **`P = 0`**! -/
 theorem homogBDPP_poly_eq_zero_of_dualCertificate {K : Type*} [CommSemiring K]
     {n M d D t C : ℕ} {a : Fin (n + 2) → ℕ} {i_drop : Fin (n + 2)}
     {r : Fin M → Fin (n + 1) → ℕ} {j₀ i₀ : Fin M → Fin (n + 1)}
@@ -443,11 +445,11 @@ theorem homogBDPP_poly_eq_zero_of_dualCertificate {K : Type*} [CommSemiring K]
     exact h1.trans_eq h2
   linarith
 
-/-- **SÖZDE-ETKİN-OLMAMA (`K_{Ỹ} + ε π^* H` ETKİN DEĞİL!) RASYONEL `ε < ε_max` SONUCU
+/-- **NON-PSEUDO-EFFECTIVENESS (`K_{Ỹ} + ε π^* H` NOT EFFECTIVE!) RATIONAL `ε < ε_max` COROLLARY
 (`homogBDPP_poly_eq_zero_of_eps_lt`)**:
-Sabit bir çift Farkas sertifikası `C * D₀ < rhs` (ve `0 < C`, `0 < d`) verildiğinde,
-**TÜM `t ≥ 1`**, **TÜM `ε : ℚ`** (`ε < (rhs - C * D₀) / (C * d)`) ve `(D : ℚ) ≤ (D₀ + ε * d) * t`
-dereceli **HER** homojen polinom `P` için `P = 0` çıkar! -/
+Given a fixed dual Farkas certificate `C * D₀ < rhs` (with `0 < C`, `0 < d`), for **ALL `t ≥ 1`**,
+**ALL `ε : ℚ`** (`ε < (rhs - C * D₀) / (C * d)`), and **EVERY** homogeneous polynomial `P` of degree
+`(D : ℚ) ≤ (D₀ + ε * d) * t`, it follows that `P = 0`! -/
 theorem homogBDPP_poly_eq_zero_of_eps_lt {K : Type*} [CommSemiring K]
     {n M d D t C : ℕ} {a : Fin (n + 2) → ℕ} {i_drop : Fin (n + 2)}
     {r : Fin M → Fin (n + 1) → ℕ} {j₀ i₀ : Fin M → Fin (n + 1)}
@@ -489,11 +491,11 @@ theorem homogBDPP_poly_eq_zero_of_eps_lt {K : Type*} [CommSemiring K]
 
 end HomogeneousMonomialBDPPTheorem
 
--- === BÖLÜM 2: `X₇₀⁴` Üç Bağımsız Sertifika (`W̃₇₀`, `Ỹ₃₅³`, `S₃₅`) & Aoki `ξ₃₅` ===
+-- === SECTION 2: `X₇₀⁴` Three Independent Certificates (`W̃₇₀`, `Ỹ₃₅³`, `S₃₅`) & Aoki `ξ₃₅` ===
 
 section FermatD70AndXi35Breakthroughs
 
-/-- `X_d⁶` üzerinde 8-li bir Fermat 6-katlı karakterinin saf `(3, 3)` Hodge sınıfı olması. -/
+/-- Condition for an 8-tuple Fermat 6-fold character on `X_d⁶` to be a pure `(3, 3)` Hodge class. -/
 def IsShiodaHodgeSixfold (d : ℕ) (α : Fin 8 → ℕ) : Prop :=
   (∀ i : Fin 8, 1 ≤ α i ∧ α i ≤ d - 1) ∧
   (∀ t ∈ Finset.Ioo 0 d, Nat.Coprime t d → (∑ i : Fin 8, (t * α i) % d) = 4 * d)
@@ -501,7 +503,7 @@ def IsShiodaHodgeSixfold (d : ℕ) (α : Fin 8 → ℕ) : Prop :=
 instance (d : ℕ) (α : Fin 8 → ℕ) : Decidable (IsShiodaHodgeSixfold d α) := by
   unfold IsShiodaHodgeSixfold; infer_instance
 
-/-- `X_d⁶` üzerinde iki-çiftli saf `(1, 1)` Fermat yüzeyi adımı:
+/-- Two-pair pure `(1, 1)` Fermat surface step on `X_d⁶`:
 `α ∪ (c₁, d - c₁) ∪ (c₂, d - c₂) = β ∪ v₄`. -/
 def IsShiodaTwoPairStepSixfold (d : ℕ) (α β : Fin 8 → ℕ) (v : Fin 4 → ℕ) (c₁ c₂ : ℕ) : Prop :=
   1 ≤ c₁ ∧ c₁ < d ∧ 1 ≤ c₂ ∧ c₂ < d ∧
@@ -515,8 +517,8 @@ instance (d : ℕ) (α β : Fin 8 → ℕ) (v : Fin 4 → ℕ) (c₁ c₂ : ℕ)
     Decidable (IsShiodaTwoPairStepSixfold d α β v c₁ c₂) := by
   unfold IsShiodaTwoPairStepSixfold; infer_instance
 
-/-- `X_d⁶` 8-li karakterinin doğrudan `5 + 3` düzey-1 Fermat 3-katlısı (`X_d³`) × Fermat eğrisi
-(`C_d`) birleşimine ayrışması (`α = b₅ ∪ g₃`, `∑ g₃ ≡ 0 [MOD d]`). -/
+/-- Direct decomposition of an `X_d⁶` 8-tuple character into a `5 + 3` join of a level-1 Fermat 3-fold
+(`X_d³`) × Fermat curve (`C_d`) (`α = b₅ ∪ g₃`, `∑ g₃ ≡ 0 [MOD d]`). -/
 def HasDirect53ThreefoldJoinSixfold (d : ℕ) (α : Fin 8 → ℕ)
     (b₅ : Fin 5 → ℕ) (g₃ : Fin 3 → ℕ) : Prop :=
   IsShiodaThreefoldLevelOne d b₅ ∧
@@ -530,19 +532,18 @@ instance (d : ℕ) (α : Fin 8 → ℕ) (b₅ : Fin 5 → ℕ) (g₃ : Fin 3 →
     Decidable (HasDirect53ThreefoldJoinSixfold d α b₅ g₃) := by
   unfold HasDirect53ThreefoldJoinSixfold; infer_instance
 
-/-- `W̃₇₀` (`α₇₀ = ![1, 20, 24, 42, 61, 62]`) için 4 torik ışın (`i_drop = 3`, `L₃` düşürülür). -/
+/-- 4 toric rays for `W̃₇₀` (`α₇₀ = ![1, 20, 24, 42, 61, 62]`) (`i_drop = 3`, dropping `L₃`). -/
 def raysW70 : Fin 4 → Fin 5 → ℕ :=
   ![![2, 1, 2, 0, 0], ![0, 0, 0, 6, 2], ![3, 0, 1, 3, 0], ![0, 0, 1, 0, 3]]
 
-/-- **KANIT 2 — `W̃₇₀` DOĞRUDAN 4-KATLI `(n + 1)`-HOMOJEN BDPP YOK OLMA TEOREMİ
+/-- **PROOF 2 — `W̃₇₀` DIRECT 4-FOLD `(n + 1)`-HOMOGENEOUS BDPP VANISHING THEOREM
 (`fermat_d70_W70_homogBDPP_vanishing`)**:
-Rinaldi (Eylül 2026, `hal-05756263`) tek açık `d = 70` yörüngesi `α₇₀ = ![1, 20, 24, 42, 61, 62]`
-üzerinde:
-1. `D₀ = 40`, `h^{4,0}(W₇₀) = 0` (`0` saf `(4,0)` sınıfı),
-2. `i_drop = 3` (`L₃`), ağırlıklar `w = ![9, 3, 4, 8]`, `C = 30`, `C * D₀ = 1200 < 1410 = rhs`
+On Rinaldi's (September 2026, `hal-05756263`) sole open `d = 70` orbit `α₇₀ = ![1, 20, 24, 42, 61, 62]`:
+1. `D₀ = 40`, `h^{4,0}(W₇₀) = 0` (`0` pure `(4,0)` classes),
+2. `i_drop = 3` (`L₃`), weights `w = ![9, 3, 4, 8]`, `C = 30`, `C * D₀ = 1200 < 1410 = rhs`
    (`gap = 7`, **`ε_max = 1 / 10`**!),
-3. Her `K`, her `t ≥ 1`, her `ε < 1 / 10` ve `D ≤ (40 + 70 ε) t` için tüm ışınlarda sıfırlanan
-   **HER** homojen `P : MvPolynomial (Fin 5) K` özdeş olarak **`P = 0`**'dır! -/
+3. For every `K`, every `t ≥ 1`, every `ε < 1 / 10`, and `D ≤ (40 + 70 ε) t`, **EVERY** homogeneous
+   `P : MvPolynomial (Fin 5) K` vanishing along all rays is identically **`P = 0`**! -/
 theorem fermat_d70_W70_homogBDPP_vanishing :
     cyclicCoverBaseDegree (n := 4) 70 ![1, 20, 24, 42, 61, 62] = 40 ∧
     (∀ k ∈ Finset.Ioo 0 70,
@@ -574,18 +575,18 @@ theorem fermat_d70_W70_homogBDPP_vanishing :
   exact homogBDPP_poly_eq_zero_of_eps_lt (C := 30) (ε := ε) (by omega) (by omega) ht hadm hcol hdef
     (by rw [hrhs, hD0]; norm_num; linarith) (by rw [hD0]; simpa using hD) hP hord
 
-/-- `Ỹ₃₅³` (`![10, 12, 21, 31, 31]`) için 3 torik ışın (`i_drop = 2`, `L₂` düşürülür). -/
+/-- 3 toric rays for `Ỹ₃₅³` (`![10, 12, 21, 31, 31]`) (`i_drop = 2`, dropping `L₂`). -/
 def raysY35 : Fin 3 → Fin 4 → ℕ :=
   ![![1, 5, 0, 0], ![0, 1, 3, 0], ![0, 1, 0, 3]]
 
-/-- **KANIT 1A — `X₇₀⁴` DOĞRUDAN `5 + 3` BİRLEŞİMİ & `Ỹ₃₅³` `(n + 1)`-HOMOJEN BDPP YOK OLMA
+/-- **PROOF 1A — DIRECT `5 + 3` JOIN IN `X₇₀⁴` & `(n + 1)`-HOMOGENEOUS BDPP VANISHING FOR `Ỹ₃₅³`
 (`fermat_d70_Y35_direct_join_and_homogBDPP_vanishing`)**:
-1. `α₇₀ = ![1, 20, 24, 42, 61, 62]` doğrudan `X₇₀⁴` içinde (seviye yükseltmeden!)
-   `HasShioda53ThreefoldCurveJoin 70` sağlar: `2 · ![10, 12, 21, 31, 31] ⋆ ![1, 61, 8]`
+1. `α₇₀ = ![1, 20, 24, 42, 61, 62]` directly in `X₇₀⁴` (without raising the level!)
+   satisfies `HasShioda53ThreefoldCurveJoin 70`: `2 · ![10, 12, 21, 31, 31] ⋆ ![1, 61, 8]`
    (`8 + 62 = 70`),
-2. `β₅ = ![10, 12, 21, 31, 31]` için `IsShiodaThreefoldLevelOne 35` (`h^{3,0} = 0`) ve `D₀ = 20`,
-3. `i_drop = 2`, ağırlıklar `![1, 5, 5]`, `C = 15`, `300 < 335` (**`ε_max = 1 / 15`**!) ile tüm
-   `t ≥ 1, ε < 1/15` için **`P = 0`**! -/
+2. For `β₅ = ![10, 12, 21, 31, 31]`, `IsShiodaThreefoldLevelOne 35` (`h^{3,0} = 0`) and `D₀ = 20`,
+3. With `i_drop = 2`, weights `![1, 5, 5]`, `C = 15`, `300 < 335` (**`ε_max = 1 / 15`**!), **`P = 0`**
+   for all `t ≥ 1, ε < 1/15`! -/
 theorem fermat_d70_Y35_direct_join_and_homogBDPP_vanishing :
     IsShiodaThreefoldLevelOne 35 ![10, 12, 21, 31, 31] ∧
     HasShioda53ThreefoldCurveJoin 70 ![1, 20, 24, 42, 61, 62] ∧
@@ -617,16 +618,16 @@ theorem fermat_d70_Y35_direct_join_and_homogBDPP_vanishing :
   exact homogBDPP_poly_eq_zero_of_eps_lt (C := 15) (ε := ε) (by omega) (by omega) ht hadm hcol hdef
     (by rw [hrhs, hD0]; norm_num; linarith) (by rw [hD0]; simpa using hD) hP hord
 
-/-- **KANIT 1B — `Y₃₅³ ≃_bir (C_{5,7} × S₃₅) / μ₃₅` ELİPTİK YÜZEY WEİERSTRASS & KODAIRA TEOREMİ
+/-- **PROOF 1B — ELLIPTIC SURFACE WEIERSTRASS & KODAIRA THEOREM FOR `Y₃₅³ ≃_bir (C_{5,7} × S₃₅) / μ₃₅`
 (`fermat_Y35_elliptic_surface_S35_weierstrass_and_kodaira`)**:
-1. `E_w : W_y² = X³ + X² - 8 w X + 16 w²` için kesin Weierstrass invaryantları:
+1. Exact Weierstrass invariants for `E_w : W_y² = X³ + X² - 8 w X + 16 w²`:
    `c₄ = 16(1 + 24 w)`, `c₆ = -64(1 + 36 w + 216 w²)`, `Δ = -4096 w³ (1 + 27 w)`,
-2. `V² = (t + w)² - 4 t³` ile `E_w` arasında `(X, W_y) = (-4 t, 4 V)` iki-yönlü cebirsel denklik,
-3. `S₃₅` (`w = z³⁵`) lif indirgemesi (`z = ∞`'da `23 × (4, 6, 12)` soyma → `(13, 2, 4)`
-   Kodaira `IV`), toplam Euler sayısı `e(S₃₅) = 105 + 35 + 4 = 144`, `χ(𝒪_{S₃₅}) = 12`,
+2. Bidirectional algebraic equivalence `(X, W_y) = (-4 t, 4 V)` between `V² = (t + w)² - 4 t³` and `E_w`,
+3. Fiber reduction of `S₃₅` (`w = z³⁵`) (peeling `23 × (4, 6, 12)` at `z = ∞` → `(13, 2, 4)`
+   Kodaira `IV`), total Euler number `e(S₃₅) = 105 + 35 + 4 = 144`, `χ(𝒪_{S₃₅}) = 12`,
    `K_{S₃₅} = 10 F`,
-4. `1/35(1, 1)` sabit eğrisi `{∞} × Θ_{0, z=0}^{sm}` boyunca tüm `m ≥ 1` için
-   `22 m + 10 m < 33 m`! -/
+4. Along the `1/35(1, 1)` fixed curve `{∞} × Θ_{0, z=0}^{sm}`, `22 m + 10 m < 33 m`
+   for all `m ≥ 1`! -/
 theorem fermat_Y35_elliptic_surface_S35_weierstrass_and_kodaira
     {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (w t V : K) :
     let a2 : K := 1
@@ -665,11 +666,11 @@ theorem fermat_Y35_elliptic_surface_S35_weierstrass_and_kodaira
     have hzero := (mul_eq_zero.mp hmul).resolve_left h16
     exact sub_eq_zero.mp hzero
 
-/-- `Y_{ξ₁}³` (`![1, 21, 22, 30, 31]`, `i_drop = 1`) için 3 torik ışın. -/
+/-- 3 toric rays for `Y_{ξ₁}³` (`![1, 21, 22, 30, 31]`, `i_drop = 1`). -/
 def raysYxi1 : Fin 3 → Fin 4 → ℕ :=
   ![![4, 0, 0, 1], ![0, 2, 1, 1], ![0, 0, 3, 5]]
 
-/-- `Y_{ξ₂}³` (`![1, 2, 16, 21, 30]`, `i_drop = 3`) için 3 torik ışın. -/
+/-- 3 toric rays for `Y_{ξ₂}³` (`![1, 2, 16, 21, 30]`, `i_drop = 3`). -/
 def raysYxi2 : Fin 3 → Fin 4 → ℕ :=
   ![![3, 0, 2, 0], ![1, 2, 0, 1], ![1, 1, 2, 0]]
 
@@ -686,15 +687,15 @@ private lemma perm_map_mod_eq (d m : ℕ) (L target : List ℕ)
       exact hx (h2 y hy)
     rw [List.count_eq_zero.mpr hx, List.count_eq_zero.mpr hxL]
 
-/-- **AOKİ'NİN 1983 YARI-STANDART `ξ₃₅` SINIFI İÇİN İKİ BAĞIMSIZ KANIT
+/-- **TWO INDEPENDENT PROOFS FOR AOKI'S 1983 SEMI-STANDARD CLASS `ξ₃₅`
 (`fermat_xi35_two_step_bridge_to_alpha70_and_direct_threefolds`)**:
 `ξ₃₅ = ![1, 2, 16, 17, 21, 22, 30, 31]` (`X₃₅⁶`):
-1. **Yol A (`X₇₀⁶` İçi 2-Adımlı İki-Çift Köprüsü)**: `2 · ξ₃₅` tam 2 saf `(1, 1)` iki-çift
-   adımıyla (`(2, 34, 35, 69)` ve `(4, 35, 39, 62)`) ve `61 ∈ (ℤ/70ℤ)^×` ölçeklemesiyle
-   `(2, 68) ⋆ α₇₀`'e bağlanır!
-2. **Yol B1 (Doğrudan `X₃₅⁶` İçi `5 + 3` #1)**: `ξ₃₅ = ![1, 21, 22, 30, 31] ⋆ ![2, 16, 17]`,
-   `D₀ = 20`, `i_drop = 1`, ağırlıklar `![5, 10, 1]`, `400 < 435` (**`ε_max = 1 / 20`**) `⇒ P = 0`!
-3. **Yol B2 (Doğrudan `X₃₅⁶` İçi `5 + 3` #2)**: `ξ₃₅ = ![1, 2, 16, 21, 30] ⋆ ![17, 22, 31]`,
+1. **Path A (2-Step Two-Pair Bridge in `X₇₀⁶`)**: `2 · ξ₃₅` connects to `(2, 68) ⋆ α₇₀` via
+   exactly 2 pure `(1, 1)` two-pair steps (`(2, 34, 35, 69)` and `(4, 35, 39, 62)`) and
+   scaling by `61 ∈ (ℤ/70ℤ)^×`!
+2. **Path B1 (Direct `5 + 3` in `X₃₅⁶` #1)**: `ξ₃₅ = ![1, 21, 22, 30, 31] ⋆ ![2, 16, 17]`,
+   `D₀ = 20`, `i_drop = 1`, weights `![5, 10, 1]`, `400 < 435` (**`ε_max = 1 / 20`**) `⇒ P = 0`!
+3. **Path B2 (Direct `5 + 3` in `X₃₅⁶` #2)**: `ξ₃₅ = ![1, 2, 16, 21, 30] ⋆ ![17, 22, 31]`,
    `D₀ = 20`, `i_drop = 3`, `![1, 3, 4]`, `200 < 235` (**`ε_max = 1 / 10`**) `⇒ P = 0`! -/
 theorem fermat_xi35_two_step_bridge_to_alpha70_and_direct_threefolds :
     IsShiodaHodgeSixfold 35 ![1, 2, 16, 17, 21, 22, 30, 31] ∧
@@ -771,36 +772,36 @@ theorem fermat_xi35_two_step_bridge_to_alpha70_and_direct_threefolds :
 
 end FermatD70AndXi35Breakthroughs
 
--- === BÖLÜM 3: ÖZGÜN KIRILMA `X₄₄⁶` (`ξ₄₄`), Bonus `d = 42 #1*` & Dürüst `h^{4,0} ≥ 1` Sınırı ===
+-- === SECTION 3: NOVEL BREAKTHROUGH `X₄₄⁶` (`ξ₄₄`), Bonus `d = 42 #1*` & Honest `h^{4,0} ≥ 1` Boundary ===
 
 section FermatD44AndFrontierBoundaries
 
-/-- `Y₄₄³ #1 = ![1, 4, 13, 33, 37]` (`i_drop = 3`) için 3 torik ışın. -/
+/-- 3 toric rays for `Y₄₄³ #1 = ![1, 4, 13, 33, 37]` (`i_drop = 3`). -/
 def raysY44_1 : Fin 3 → Fin 4 → ℕ :=
   ![![3, 1, 0, 1], ![1, 1, 3, 0], ![1, 0, 1, 2]]
 
-/-- `Y₄₄³ #3 = ![1, 9, 16, 29, 33]` (`i_drop = 4`) için 3 torik ışın. -/
+/-- 3 toric rays for `Y₄₄³ #3 = ![1, 9, 16, 29, 33]` (`i_drop = 4`). -/
 def raysY44_3 : Fin 3 → Fin 4 → ℕ :=
   ![![3, 1, 2, 0], ![1, 3, 1, 0], ![1, 0, 0, 3]]
 
-/-- `Y₄₄³ #4 = ![1, 5, 8, 33, 41]` (`i_drop = 2`) için 3 torik ışın. -/
+/-- 3 toric rays for `Y₄₄³ #4 = ![1, 5, 8, 33, 41]` (`i_drop = 2`). -/
 def raysY44_4 : Fin 3 → Fin 4 → ℕ :=
   ![![3, 0, 0, 1], ![1, 2, 1, 0], ![1, 1, 0, 2]]
 
-/-- **ÖZGÜN KIRILMA — `X₄₄⁶` (`ξ₄₄`) İÇİN ÜÇ BAĞIMSIZ TEK-YÖNLÜ 3-KATLI BDPP KANITI
+/-- **NOVEL BREAKTHROUGH — THREE INDEPENDENT UNIRULED 3-FOLD BDPP PROOFS FOR `X₄₄⁶` (`ξ₄₄`)
 (`fermat_d44_xi44_three_independent_threefold_homogBDPP_proofs`)**:
-Martelotte–Miranda–Movasati–Villaflor Loyola (Eylül 2026, `arXiv:2609.27301`) çalışmasında
-`d < 65` için açık kalan 3 dereceden biri olan `d = 44`'ün `X₄₄⁶` üzerindeki tek açık bileşen
-üreteci `ξ₄₄ = ![1, 5, 13, 22, 24, 33, 37, 41]` (saf `(3,3)`, karşıt-çiftsiz!):
-1. **Kanıt #1 (`Y₄₄³ #1 = ![1, 4, 13, 33, 37]`)**: 1 iki-çift adımı (`v₄ = ![5, 22, 27, 34]`) +
-   `13 ∈ (ℤ/44ℤ)^×` ölçeklemesi + doğrudan `5 + 3` (`g₃ = ![5, 41, 42]`) + `D₀ = 26`, `i_drop = 3`,
-   ağırlıklar `![2, 3, 7]`, `416 < 460` (**`ε_max = 1 / 16`**) `⇒ P = 0`!
-2. **Kanıt #3 (`Y₄₄³ #3 = ![1, 9, 16, 29, 33]`)**: 1 iki-çift adımı (`v₄ = ![14, 15, 22, 37]`) +
-   `41 ∈ (ℤ/44ℤ)^×` + doğrudan `5 + 3` (`g₃ = ![5, 41, 42]`) + `D₀ = 26`, `i_drop = 4`,
-   ağırlıklar `![3, 7, 8]`, `624 < 668` (**`ε_max = 1 / 24`**) `⇒ P = 0`!
-3. **Kanıt #4 (`Y₄₄³ #4 = ![1, 5, 8, 33, 41]`)**: 1 iki-çift adımı (`v₄ = ![6, 19, 22, 41]`) +
-   `37 ∈ (ℤ/44ℤ)^×` + doğrudan `5 + 3` (`g₃ = ![9, 37, 42]`) + `D₀ = 26`, `i_drop = 2`,
-   ağırlıklar `![1, 3, 5]`, `286 < 330` (**`ε_max = 1 / 11`**!) `⇒ P = 0`! -/
+For `d = 44`, one of the 3 degrees left open for `d < 65` in Martelotte–Miranda–Movasati–Villaflor Loyola
+(September 2026, `arXiv:2609.27301`), the unique open component generator on `X₄₄⁶` is
+`ξ₄₄ = ![1, 5, 13, 22, 24, 33, 37, 41]` (pure `(3,3)`, without opposite pairs!):
+1. **Proof #1 (`Y₄₄³ #1 = ![1, 4, 13, 33, 37]`)**: 1 two-pair step (`v₄ = ![5, 22, 27, 34]`) +
+   `13 ∈ (ℤ/44ℤ)^×` scaling + direct `5 + 3` (`g₃ = ![5, 41, 42]`) + `D₀ = 26`, `i_drop = 3`,
+   weights `![2, 3, 7]`, `416 < 460` (**`ε_max = 1 / 16`**) `⇒ P = 0`!
+2. **Proof #3 (`Y₄₄³ #3 = ![1, 9, 16, 29, 33]`)**: 1 two-pair step (`v₄ = ![14, 15, 22, 37]`) +
+   `41 ∈ (ℤ/44ℤ)^×` + direct `5 + 3` (`g₃ = ![5, 41, 42]`) + `D₀ = 26`, `i_drop = 4`,
+   weights `![3, 7, 8]`, `624 < 668` (**`ε_max = 1 / 24`**) `⇒ P = 0`!
+3. **Proof #4 (`Y₄₄³ #4 = ![1, 5, 8, 33, 41]`)**: 1 two-pair step (`v₄ = ![6, 19, 22, 41]`) +
+   `37 ∈ (ℤ/44ℤ)^×` + direct `5 + 3` (`g₃ = ![9, 37, 42]`) + `D₀ = 26`, `i_drop = 2`,
+   weights `![1, 3, 5]`, `286 < 330` (**`ε_max = 1 / 11`**!) `⇒ P = 0`! -/
 theorem fermat_d44_xi44_three_independent_threefold_homogBDPP_proofs :
     IsShiodaHodgeSixfold 44 ![1, 5, 13, 22, 24, 33, 37, 41] ∧
     (∀ i j : Fin 8, i ≠ j →
@@ -914,19 +915,19 @@ theorem fermat_d44_xi44_three_independent_threefold_homogBDPP_proofs :
     exact homogBDPP_poly_eq_zero_of_eps_lt (C := 11) (ε := ε) (by omega) (by omega) ht hadm
       hcol hdef (by rw [hrhs, hD0]; norm_num; linarith) (by rw [hD0]; simpa using hD) hP hord
 
-/-- Bonus `d = 42 #1*` (`![1, 1, 15, 32, 38, 39]`, `i_drop = 3`) 4-katlı ışınları. -/
+/-- 4-fold rays for bonus `d = 42 #1*` (`![1, 1, 15, 32, 38, 39]`, `i_drop = 3`). -/
 def raysW42 : Fin 3 → Fin 5 → ℕ :=
   ![![3, 0, 0, 0, 1], ![0, 3, 0, 0, 1], ![0, 0, 3, 0, 1]]
 
-/-- Bonus `Y₄₂³ = ![1, 1, 15, 28, 39]` (`i_drop = 3`) 3-katlı ışınları. -/
+/-- 3-fold rays for bonus `Y₄₂³ = ![1, 1, 15, 28, 39]` (`i_drop = 3`). -/
 def raysY42 : Fin 3 → Fin 4 → ℕ :=
   ![![3, 0, 0, 1], ![0, 3, 0, 1], ![0, 0, 3, 1]]
 
-/-- **BONUS — `d = 42 #1*` AĞIRLIKLI-FANO DUVARINI AŞAN `(n + 1)`-HOMOJEN BDPP KAPANIŞI
+/-- **BONUS — `(n + 1)`-HOMOGENEOUS BDPP CLOSURE OVERCOMING THE WEIGHTED-FANO WALL FOR `d = 42 #1*`
 (`fermat_d42_firstStar_fourfold_and_threefold_homogBDPP`)**:
-Faz 48D'de ağırlıklı-Fano duvarına çarpan `d = 42 #1* = ![1, 1, 15, 32, 38, 39]` hem doğrudan
-4-katlı (`D₀ = 30`, `90 < 102`, `ε_max = 2 / 21`), hem de `5 + 3` düzey-1 3-katlısı
-`Y₄₂³ = ![1, 1, 15, 28, 39]` (`D₀ = 20`, `60 < 102`, `ε_max = 1 / 3`!) olarak tek-yönlüdür! -/
+`d = 42 #1* = ![1, 1, 15, 32, 38, 39]`, which hit the weighted-Fano wall in Phase 48D, is uniruled both
+as a direct 4-fold (`D₀ = 30`, `90 < 102`, `ε_max = 2 / 21`) and via the `5 + 3` level-1 3-fold
+`Y₄₂³ = ![1, 1, 15, 28, 39]` (`D₀ = 20`, `60 < 102`, `ε_max = 1 / 3`!)! -/
 theorem fermat_d42_firstStar_fourfold_and_threefold_homogBDPP :
     IsShiodaThreefoldLevelOne 42 ![1, 1, 15, 28, 39] ∧
     HasShioda53ThreefoldCurveJoin 42 ![1, 1, 15, 32, 38, 39] ∧
@@ -985,15 +986,15 @@ private lemma isShiodaHodgeTuple_of_Ioo {d : ℕ} {α : Fin 6 → ℕ}
     IsShiodaHodgeTuple d α :=
   ⟨hb, fun t ht1 htd hcop ↦ hwt t (Finset.mem_Ioo.mpr ⟨by omega, htd⟩) hcop⟩
 
-/-- **DÜRÜST SINIR DUVARI — `m ∈ {110, 114, 168}` `h^{4,0} ≥ 1` (`κ ≥ 0`) TANIKLARI
+/-- **HONEST BOUNDARY WALL — `h^{4,0} ≥ 1` (`κ ≥ 0`) WITNESSES FOR `m ∈ {110, 114, 168}`
 (`fermat_m110_m114_m168_positive_h40_wall`)**:
-`m ≤ 200` çift Fermat 4-katlı taramasında sağ kalan yalnızca 3 açık derecenin (`110`, `114`, `168`)
-her biri gerçek saf `(2, 2)` ilkel Hodge karakteri olup, bölüm 4-katlıları **sıfırdan farklı
-holomorf 4-form (`h^{4,0} ≥ 1`)** taşır:
+In the scan of even Fermat 4-folds with `m ≤ 200`, each of the only 3 surviving open degrees (`110`, `114`, `168`)
+is a genuine pure `(2, 2)` primitive Hodge character whose quotient 4-folds carry a **nonzero
+holomorphic 4-form (`h^{4,0} ≥ 1`)**:
 - `m = 110: ![1, 24, 62, 71, 81, 91]` → `k = 11` (`11 + 44 + 22 + 11 + 11 + 11 = 110`),
 - `m = 114: ![1, 7, 78, 79, 86, 91]` → `k = 3` (`3 + 21 + 6 + 9 + 30 + 45 = 114`),
-- `m = 168: ![1, 25, 79, 121, 127, 151]` → `k ∈ {7, 28, 49}` (`h^{4,0} = 3`, ör. `6 × 28 = 168`)!
-Dolayısıyla bu 3 derece tek-yönlü olamaz (`κ ≥ 0`) ve `(n + 1)`-BDPP sınırının dışındadır. -/
+- `m = 168: ![1, 25, 79, 121, 127, 151]` → `k ∈ {7, 28, 49}` (`h^{4,0} = 3`, e.g. `6 × 28 = 168`)!
+Hence these 3 degrees cannot be uniruled (`κ ≥ 0`) and lie outside the `(n + 1)`-BDPP boundary. -/
 theorem fermat_m110_m114_m168_positive_h40_wall :
     (IsShiodaHodgeTuple 110 ![1, 24, 62, 71, 81, 91] ∧
       (∀ i : Fin 6, (11 * (![1, 24, 62, 71, 81, 91] : Fin 6 → ℕ) i) % 110 ≠ 0) ∧
@@ -1011,18 +1012,18 @@ theorem fermat_m110_m114_m168_positive_h40_wall :
 
 end FermatD44AndFrontierBoundaries
 
--- === BÖLÜM 4: Resmi Clay 4-Katlı & 6-Katlı (`T⁴ ⟶ Z⁶ ⟶ X⁶`) Köprüleri & Ana Sentez ===
+-- === SECTION 4: Official Clay 4-Fold & 6-Fold (`T⁴ ⟶ Z⁶ ⟶ X⁶`) Bridges & Master Synthesis ===
 
 section OfficialClayBridgesAndMasterSynthesis
 
-/-- **RESMİ CLAY 6-KATLI `5 + 3` TEK-YÖNLÜ 3-KATLI KÖPRÜSÜ
+/-- **OFFICIAL CLAY 6-FOLD `5 + 3` UNIRULED 3-FOLD BRIDGE
 (`sixfold_clay_algebraicity_of_fourfold_lefschetz_gysin`)**:
-Tek-yönlü bir 3-katlı `Ỹ³` (`S² × ℙ¹ ⇢ Ỹ³`) ile bir eğri `C¹`'in `5 + 3` Shioda birleşiminden
-doğan pürüzsüz projektif 4-katlı `T⁴` (model: `S² × C¹ × ℙ¹`) üzerindeki herhangi bir `(1, 1)`
-Hodge sınıfı `η ∈ Hdg¹(T⁴)` koşulsuz Lefschetz `(1, 1)` (`clay_lefschetz_one_one_unconditional`)
-ile cebirseldir; dolayısıyla herhangi bir `f : T⁴ ⟶ Z⁶` ve sonlu/baskın `π : Z⁶ ⟶ X⁶` morfizması
-altında `X⁶` üzerinde eşboyut-3 **`α ∈ canonicalAlgebraicClasses 6 toSpecX 3`** koşulsuz olarak
-kanıtlanır! (`X₄₄⁶` ve `X₃₅⁶` için resmi sıfır-serbest-alanlı Clay hedef köprüsü!) -/
+On the smooth projective 4-fold `T⁴` (model: `S² × C¹ × ℙ¹`) arising from the `5 + 3` Shioda join
+of a uniruled 3-fold `Ỹ³` (`S² × ℙ¹ ⇢ Ỹ³`) and a curve `C¹`, any `(1, 1)` Hodge class `η ∈ Hdg¹(T⁴)`
+is algebraic by unconditional Lefschetz `(1, 1)` (`clay_lefschetz_one_one_unconditional`); hence under any
+`f : T⁴ ⟶ Z⁶` and finite/dominant morphism `π : Z⁶ ⟶ X⁶`, codimension-3
+**`α ∈ canonicalAlgebraicClasses 6 toSpecX 3`** on `X⁶` is proved unconditionally!
+(Official zero-free-field Clay target bridge for `X₄₄⁶` and `X₃₅⁶`!) -/
 theorem sixfold_clay_algebraicity_of_fourfold_lefschetz_gysin
     {T Z X : Scheme.{u}}
     (toSpecT : T ⟶ SpecComplex.{u}) (toSpecZ : Z ⟶ SpecComplex.{u})
@@ -1064,13 +1065,13 @@ theorem sixfold_clay_algebraicity_of_fourfold_lefschetz_gysin
   rw [hα]
   exact Submodule.smul_mem _ c⁻¹ hcαAlg
 
-/-- **FAZ 58 ANA SENTEZ TEOREMİ (`fermat_phase58_homogeneous_bdpp_master_synthesis`)**:
-1. `X₇₀⁴` (`W̃₇₀` 4-katlı `ε_max = 1/10`, `Ỹ₃₅³` doğrudan `5+3` 3-katlı `ε_max = 1/15`,
+/-- **PHASE 58 MASTER SYNTHESIS THEOREM (`fermat_phase58_homogeneous_bdpp_master_synthesis`)**:
+1. `X₇₀⁴` (`W̃₇₀` 4-fold `ε_max = 1/10`, `Ỹ₃₅³` direct `5+3` 3-fold `ε_max = 1/15`,
    `S₃₅` Weierstrass–Kodaira `22m+10m < 33m`),
-2. Aoki `ξ₃₅` (`X₇₀⁶` 2-adımlı köprü + doğrudan iki `X₃₅⁶` 3-katlısı `ε_max = 1/20, 1/10`),
-3. `X₄₄⁶` (`ξ₄₄` üç bağımsız 3-katlı `#1, #3, #4`, `ε_max = 1/16, 1/24, 1/11`),
-4. Bonus `d = 42 #1*` (`ε_max = 2/21` ve `1/3`),
-5. Dürüst sınır duvarı: `m ∈ {110, 114, 168}` için `h^{4,0} ≥ 1` tanıkları! -/
+2. Aoki `ξ₃₅` (`X₇₀⁶` 2-step bridge + two direct `X₃₅⁶` 3-folds `ε_max = 1/20, 1/10`),
+3. `X₄₄⁶` (`ξ₄₄` three independent 3-folds `#1, #3, #4`, `ε_max = 1/16, 1/24, 1/11`),
+4. Bonus `d = 42 #1*` (`ε_max = 2/21` and `1/3`),
+5. Honest boundary wall: `h^{4,0} ≥ 1` witnesses for `m ∈ {110, 114, 168}`! -/
 theorem fermat_phase58_homogeneous_bdpp_master_synthesis :
     cyclicCoverBaseDegree (n := 4) 70 ![1, 20, 24, 42, 61, 62] = 40 ∧
     HasShioda53ThreefoldCurveJoin 70 ![1, 20, 24, 42, 61, 62] ∧

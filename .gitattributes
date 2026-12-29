@@ -1,0 +1,31 @@
+# Enforce consistent LF line endings across Windows, macOS, and Linux to prevent noisy PR diffs
+* text=auto eol=lf
+
+*.lean       text eol=lf
+*.py         text eol=lf
+*.cpp        text eol=lf
+*.hpp        text eol=lf
+*.h          text eol=lf
+*.c          text eol=lf
+*.sh         text eol=lf
+*.md         text eol=lf
+*.yml        text eol=lf
+*.yaml       text eol=lf
+*.toml       text eol=lf
+*.json       text eol=lf
+*.cff        text eol=lf
+*.txt        text eol=lf
+*.svg        text eol=lf
+*.html       text eol=lf
+Makefile     text eol=lf
+Dockerfile   text eol=lf
+
+# Windows PowerShell scripts keep CRLF for Windows PowerShell 5.1 compatibility
+*.ps1        text eol=crlf
+
+# Binary media
+*.gif        binary
+*.png        binary
+*.jpg        binary
+*.jpeg       binary
+*.pdf        binary

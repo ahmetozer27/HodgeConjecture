@@ -42,7 +42,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Householder Yansıması ve Cartan–Dieudonné Clifford Özdeşliği ===
+-- === SECTION 1: Householder Reflection and Cartan–Dieudonné Clifford Identity ===
 
 /-- Householder orthogonal reflection across `v^⊥` on a symmetric polarized pure Hodge structure
 `V` (even weight `2m`, so `Q(x, y) = Q(y, x)`), for any non-isotropic `v` (`Q(v, v) ≠ 0`). -/
@@ -133,7 +133,7 @@ theorem clifford_twisted_conj_eq_reflection {m : ℤ} (V : PolarizedHodgeStructu
     ring
   rw [h1, h2]
 
--- === BÖLÜM 2: İki Yansıma → Çift Spin Birimi (s ∈ (Cl⁺)ˣ) ve İç Eşlenik Etkisi ===
+-- === SECTION 2: Two Reflections → Even Spin Unit (s ∈ (Cl⁺)ˣ) and Inner Conjugation Action ===
 
 /-- **Two-Reflection Even Spin Identity**:
 For ANY two non-isotropic vectors `v₁, v₂ ∈ V`, the even Clifford element
@@ -217,7 +217,7 @@ theorem evenSpinPair_conj_ι {m : ℤ} (V : PolarizedHodgeStructure (2 * m))
     _ = CliffordAlgebra.ι (polarizedQuadraticForm V)
           (householderReflection V v₁ (householderReflection V v₂ x)) := hr1
 
--- === BÖLÜM 3: Genel Çift Spin Elemanı ve Kuga–Satake İç Otomorfizma Ayrışması ===
+-- === SECTION 3: General Even Spin Element and Kuga–Satake Inner Automorphism Decomposition ===
 
 /-- An **Even Spin Lift** (`EvenSpinElement V`) of a self Hodge isometry `g : V → V`: an
 invertible element `s ∈ Cl⁺(V)` with two-sided inverse `sInv ∈ Cl⁺(V)` realizing `g` by inner

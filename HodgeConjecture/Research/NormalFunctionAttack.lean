@@ -8,66 +8,66 @@ module
 public import HodgeConjecture.Research.PhantomVanishingAttack
 
 /-!
-# Faz 30: Lefschetz Kalemi, Griffiths Ara Jacobianı ve Normal Fonksiyon Tekillik Saldırısı
+# Phase 30: Lefschetz Pencil, Griffiths Intermediate Jacobian, and Normal Function Singularity Attack
 # (`NormalFunctionAttack`)
 
-Bu bağımsız araştırma modülü, Faz 27, Faz 28 ve Faz 29 dosyalarının hiçbirine dokunmadan yalnızca
-`PhantomVanishingAttack` API'sini kullanarak **Çekirdek Engel I**'e (`Phantom_{2m}(X, e) = 0`)
-karşı **Analitik / Lefschetz Kalemi ve Normal Fonksiyonlar Cephesini** (Green–Griffiths–Thomas /
-Brosnan–Fang–Nie–Pearlstein çerçevesi) adım adım inşa eder:
+Without touching any of the Phase 27, Phase 28, or Phase 29 files, this standalone research module
+uses only the `PhantomVanishingAttack` API to construct step by step the **Analytic / Lefschetz Pencil
+and Normal Functions Front** (Green–Griffiths–Thomas / Brosnan–Fang–Nie–Pearlstein framework)
+against **Core Obstruction I** (`Phantom_{2m}(X, e) = 0`):
 
-1. **Lefschetz Kalemi ve Taban Patlatması Köprüsü (`BÖLÜM 1`)**:
-   - `LefschetzPencilData`: İndirgenemez bir pürüzsüz projektif `2m`-katlı (`m ≥ 2`) üzerinde
-     taban kümesi patlatması `h : X̃^{2m} ⟶ X^{2m}` (derece `d = 1`, `h_*(1_{X̃}) = 1_X`),
-     parametre tabanı (`Base`) üzerindeki düzgün/kritik ayrımı (`IsCritical`), düzgün lifler
-     `i_t : X_t^{2m-1} ↪ X̃` ve kritik/düğümlü liflerin pürüzsüz çözümleri
-     `r_s : X̃_s^{2m-1} ⟶ X̃` ile tanımlanır.
-   - Faz 29'un `phantom_pullback_injective_of_dominant` teoremiyle doğrudan bağlanarak her
-     sıfırdan farklı `α ∈ Phantom_{2m}(X, e)` sınıfının:
-     - `X̃` üzerinde sıfırdan farklı ilkel bir hayalet sınıfına (`h^* α ≠ 0`) çekildiği ve
-       öz-kesişimini birebir koruduğu (`⟨h^* α, h^* α⟩_{X̃} = ⟨α, α⟩_X ≠ 0`),
-     - her düzgün lifte (`i_t^*(h^* α) = 0`) ve her kritik lif çözümünde (`r_s^*(h^* α) = 0`)
-       sıfırlandığı (`lefschetzPencil_phantom_vanishes_on_smooth_fibers`,
-       `lefschetzPencil_phantom_vanishes_on_critical_resolutions`) kanıtlanır.
-2. **Griffiths Ara Jacobianı, Semplektik Monodromi İkiliği ve Normal Fonksiyon Tekilliği
-   (`BÖLÜM 2`)**:
-   - **Yapısal Griffiths Ara Jacobianı (`RationalIntermediateJacobian`)**: Her düzgün projektif
-     `(2m - 1)`-katlı lif `F` için rasyonelleştirilmiş Griffiths ara Jacobianı doğrudan mevcut
-     `PureHodgeStructure` API'sinden
-     $$J^m(F)_{\mathbb{Q}} \;:=\; H^{2m-1}(F, \mathbb{C}) \;\big/\;
+1. **Lefschetz Pencil and Base-Locus Blowup Bridge (`SECTION 1`)**:
+   - `LefschetzPencilData`: On an irreducible smooth projective `2m`-fold (`m ≥ 2`), defined by
+     a base-locus blowup `h : X̃^{2m} ⟶ X^{2m}` (degree `d = 1`, `h_*(1_{X̃}) = 1_X`),
+     the smooth/critical partition (`IsCritical`) over the parameter base (`Base`), smooth fibers
+     `i_t : X_t^{2m-1} ↪ X̃`, and smooth resolutions of critical/nodal fibers
+     `r_s : X̃_s^{2m-1} ⟶ X̃`.
+   - Directly connected to Phase 29's `phantom_pullback_injective_of_dominant` theorem, it is proved
+     that every nonzero class `α ∈ Phantom_{2m}(X, e)`:
+     - pulls back to a nonzero primitive phantom class on `X̃` (`h^* α ≠ 0`) and
+       preserves its self-intersection verbatim (`⟨h^* α, h^* α⟩_{X̃} = ⟨α, α⟩_X ≠ 0`),
+     - vanishes on every smooth fiber (`i_t^*(h^* α) = 0`) and on every critical fiber resolution
+       (`r_s^*(h^* α) = 0`) (`lefschetzPencil_phantom_vanishes_on_smooth_fibers`,
+       `lefschetzPencil_phantom_vanishes_on_critical_resolutions`).
+2. **Griffiths Intermediate Jacobian, Symplectic Monodromy Duality, and Normal Function Singularity
+   (`SECTION 2`)**:
+   - **Constructive Griffiths Intermediate Jacobian (`RationalIntermediateJacobian`)**: For every smooth
+     projective `(2m - 1)`-fold fiber `F`, the rationalized Griffiths intermediate Jacobian is
+     constructed directly from the existing `PureHodgeStructure` API as
+     $$J^m(F)_{\mathbb{Q}} \;:= \; H^{2m-1}(F, \mathbb{C}) \;\big/\;
        \bigl(F^m H^{2m-1}(F, \mathbb{C}) \sqcup H^{2m-1}(F, \mathbb{Q})\bigr)$$
-     olarak inşa edilir ve tek ağırlıkta `F^m ∩ H^{2m-1}(F, ℚ) = ⊥` ayrıklığı
-     (`oddWeight_hodgeFiltration_disjoint_rationalLattice`) koşulsuz kanıtlanır.
-   - **Tek-Boyutlu Semplektik Eşleşme ve Picard–Lefschetz Ünipotentliği**:
-     `oddMiddlePairing_skewSymm`, `oddMiddlePairing_nondegenerate` ve kaybolan döngü `δ` için
-     `picardLefschetz_unipotent_and_symplectic` (`N_δ^2 = 0`, `T_δ` semplektik).
-   - **Kanonik Wang / Poincaré Monodromi İkiliği (`localSingularityDualEquiv`)**:
-     Her semplektik monodromi operatörü `T_s` için yerel tekillik uzayı
-     `H^1(Δ_s^*, 𝕍_ℚ) := V / im(T_s - I)` ile yerel değişmez döngüler uzayı
-     `H^0(Δ_s^*, 𝕍_ℚ) := ker(T_s - I)` arasında kesin `ℚ`-lineer izomorfizma
+     and disjointness `F^m ∩ H^{2m-1}(F, ℚ) = ⊥` in odd weight
+     (`oddWeight_hodgeFiltration_disjoint_rationalLattice`) is proved unconditionally.
+   - **Odd-Dimensional Symplectic Pairing and Picard–Lefschetz Unipotence**:
+     `oddMiddlePairing_skewSymm`, `oddMiddlePairing_nondegenerate`, and for a vanishing cycle `δ`,
+     `picardLefschetz_unipotent_and_symplectic` (`N_δ^2 = 0`, `T_δ` symplectic).
+   - **Canonical Wang / Poincaré Monodromy Duality (`localSingularityDualEquiv`)**:
+     For every symplectic monodromy operator `T_s`, an exact `ℚ`-linear isomorphism between the
+     local singularity space `H^1(Δ_s^*, 𝕍_ℚ) := V / im(T_s - I)` and the local invariant cycles
+     space `H^0(Δ_s^*, 𝕍_ℚ) := ker(T_s - I)`
      $$V \big/ \mathrm{im}(T_s - I) \;\simeq_{\mathbb{Q}}\; \bigl(\ker(T_s - I)\bigr)^{\vee}$$
-     kanıtlanır; böylece `AdmissibleNormalFunctionPackage` içindeki yerel tekillik değişmezi
-     `sing_s(ν_{h^* α}) ≠ 0` ancak ve ancak sıfırdan farklı eşleşmeli bir yerel değişmez döngü
-     varsa gerçekleşir.
-3. **Çelişki Köprüsü (`BÖLÜM 3`)**:
-   - `HasLowerDimSupportWitness`: `m ≤ d_Y < 2m` boyutlu pürüzsüz bir aile `f : Y^{d_Y} ⟶ X`
-     ile `⟨f_* η, α⟩_X ≠ 0` tanığının `f^* α ≠ 0` ile eşdeğer olduğu gösterilir.
-   - `phantom_eq_zero_of_normalFunction_singularity_bridge` ve ana küresel köprü teoremi
-     **`phantomProjector_eq_zero_of_normalFunctionSingularityBridge`**: Her sıfırdan farklı
-     `α ∈ Phantom_{2m}(X, e)` için alt-boyut desteği üreten önemsiz-olmayan bir normal fonksiyon
-     tekilliği `sing_s(ν_{h^* α}) ≠ 0` varsa `α = 0`, `(Π_{Phantom})_* = 0`,
-     `HasRightConiveauOneHodgeProjector` ve Faz 29'un aşkın-çıkarılmış köşegen ayrışımı
-     koşulsuz olarak sağlanır (`m = 2`'de tüm 4-katlılar + tüm boyutlardaki yüzey sınıfları;
-     genel `m ≥ 2` + Lefschetz `B` ile tam `ClayMillenniumHodgeConjecture`).
-4. **Faz 31 Hedefi ve 1-Düğümlü Kusursuz Lif Körlüğü (`BÖLÜM 4`)**:
-   - Faz 31 için gereken eksiksiz ve döngüsüz ayrım (`HasNontrivialNormalFunctionSingularity`
-     [GGT/BFNP varlık] ∧ `NormalFunctionSingularityProducesLowerDimSupport` [CDK/BFNP cebirsel
-     destek]) biçimselleştirilir (`phantomProjector_eq_zero_of_phase31_lemmas`).
-   - Faz 27D ile birleştirilerek, global `ℚ`-faktöriyellik kusuru önemsiz (`Subsingleton`) olan
-     hiçbir kritik lif çözümünün (genel 1-düğümlü Lefschetz kalemleri dahil) ilkel bir Hodge
-     sınıfını tespit edemeyeceği (`criticalResolution_blind_of_trivial_qFactorialDefect`) ve
-     `b_2(X) = 1` durumunda tespitin zorunlu olarak `Nontrivial (GlobalQFactorialDefectAt)`
-     gerektirdiği (`criticalResolution_detection_forces_nontrivial_defect`) kanıtlanır.
+     is proved; thus the local singularity invariant `sing_s(ν_{h^* α}) ≠ 0` inside
+     `AdmissibleNormalFunctionPackage` occurs if and only if there exists a local invariant cycle
+     with nonzero pairing.
+3. **Contradiction Bridge (`SECTION 3`)**:
+   - `HasLowerDimSupportWitness`: Shows that a witness `⟨f_* η, α⟩_X ≠ 0` with a smooth family
+     `f : Y^{d_Y} ⟶ X` of dimension `m ≤ d_Y < 2m` is equivalent to `f^* α ≠ 0`.
+   - `phantom_eq_zero_of_normalFunction_singularity_bridge` and the main global bridge theorem
+     **`phantomProjector_eq_zero_of_normalFunctionSingularityBridge`**: If for every nonzero
+     `α ∈ Phantom_{2m}(X, e)` there is a nontrivial normal function singularity
+     `sing_s(ν_{h^* α}) ≠ 0` producing lower-dimensional support, then `α = 0`, `(Π_{Phantom})_* = 0`,
+     `HasRightConiveauOneHodgeProjector`, and Phase 29's transcendental-subtracted diagonal
+     decomposition hold unconditionally (all 4-folds + surface classes in all dimensions at `m = 2`;
+     full `ClayMillenniumHodgeConjecture` for general `m ≥ 2` + Lefschetz `B`).
+4. **Phase 31 Target and 1-Nodal Defect-Free Fiber Blindness (`SECTION 4`)**:
+   - The complete, acyclic split required for Phase 31 (`HasNontrivialNormalFunctionSingularity`
+     [GGT/BFNP existence] ∧ `NormalFunctionSingularityProducesLowerDimSupport` [CDK/BFNP algebraic
+     support]) is formalized (`phantomProjector_eq_zero_of_phase31_lemmas`).
+   - Combined with Phase 27D, it is proved that no critical fiber resolution with trivial
+     (`Subsingleton`) global `ℚ`-factoriality defect (including generic 1-nodal Lefschetz pencils)
+     can detect a primitive Hodge class (`criticalResolution_blind_of_trivial_qFactorialDefect`), and
+     that in the case `b_2(X) = 1`, detection necessarily forces `Nontrivial (GlobalQFactorialDefectAt)`
+     (`criticalResolution_detection_forces_nontrivial_defect`).
 -/
 
 @[expose] public section
@@ -82,7 +82,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Lefschetz Kalemi ve Taban Patlatması Köprüsü ===
+-- === SECTION 1: Lefschetz Pencil and Base-Locus Blowup Bridge ===
 
 section LefschetzPencilBridge
 
@@ -305,7 +305,7 @@ theorem phantomProjector_zero_of_totalSpace_phantom_free {X : Scheme.{u}} {m : �
 
 end LefschetzPencilBridge
 
--- === BÖLÜM 2: Griffiths Ara Jacobianı, Monodromi İkiliği ve Normal Fonksiyon Tekilliği ===
+-- === SECTION 2: Griffiths Intermediate Jacobian, Monodromy Duality, and Normal Function Singularity ===
 
 section IntermediateJacobianAndNormalFunction
 
@@ -776,7 +776,7 @@ def AdmissibleNormalFunctionPackage.phantomLocalSing {X : Scheme.{u}} {m : ℕ} 
 
 end IntermediateJacobianAndNormalFunction
 
--- === BÖLÜM 3: Çelişki Köprüsü (Tekillik Desteği α'yı ve Π_{Phantom}'u Öldürür) ===
+-- === SECTION 3: Contradiction Bridge (Singularity Support Kills α and Π_{Phantom}) ===
 
 section ContradictionBridge
 
@@ -1059,7 +1059,7 @@ theorem clayMillennium_of_normalFunctionSingularityBridge_and_lefschetzB
 
 end ContradictionBridge
 
--- === BÖLÜM 4: Faz 31 Hedefi (GGT / CDK-BFNP Ayrımı) ve Kusursuz Lif Körlüğü ===
+-- === SECTION 4: Phase 31 Target (GGT / CDK-BFNP Split) and Defect-Free Fiber Blindness ===
 
 section Phase31ExactTarget
 

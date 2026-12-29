@@ -10,45 +10,44 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
-# Faz 26C: Gysin-Çekirdek Yakalaması, Global `ℚ`-Faktöriyellik Kusuru İkiliği ve
-# Tekil Teğet Konisi Engeli (`QFactorialDefectAndHypersurfaceBlindness`)
+# Phase 26C: Gysin-Kernel Detection, Global `ℚ`-Factoriality Defect Duality, and
+# Singular Tangent Cone Obstruction (`QFactorialDefectAndHypersurfaceBlindness`)
 
-Bu modül, Faz 25C (Poincaré çiftlenmesi dejeneresizliği), Faz 26A (keyfi uygun morfizma Gysin
-itmesi & boyut-düşüşü sıfırlanması) ve Faz 26B (koşulsuz Lefschetz `(1, 1)` & `d ≤ 3`)
-motorlarını doğrudan resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture` hedefi üzerinde
-birleştirerek açık dört-katlı sınırının (`d = 4, p = 2`) kesin geometrik yakalama yasalarını
-kanıtlar:
+This module combines the engines of Phase 25C (Poincaré pairing nondegeneracy), Phase 26A (Gysin
+pushforward for arbitrary proper morphisms & dimension-drop vanishing), and Phase 26B (unconditional Lefschetz `(1, 1)` & `d ≤ 3`)
+directly on the official zero-free-field `ClayMillenniumHodgeConjecture` target to prove
+the exact geometric detection laws of the open fourfold boundary (`d = 4, p = 2`):
 
-1. **Gysin-Çekirdek Yakalaması & Evrensel Ölçekli Bol Hiperyüzey Körlüğü (`S2`)**:
-   - Her düzgün projektif `2m`-katlı `X` (`m ≥ 1`), `f_*(1_Y) = k • H` (`k : ℚ`) sağlayan her
-     `(2m - 1)`-katlı morfizması `f : Y ⟶ X` ve her ilkel sınıf `γ ∈ P^{2m}(X, ℚ)` için:
-     `f_*(f^* γ) = 0` (`primitive_pullback_mem_ker_gysinPushforward`) ve her `β ∈ H^{2m-2}(X, ℚ)`
-     için `⟨f^* γ, f^* β⟩_Y = 0` (`primitive_pullback_pairing_pullback_eq_zero`).
-   - Zayıf Lefschetz birebirliği sağlandığında (tüm `k ≥ 1` dereceli düzgün bol hiperyüzeyler!)
-     `f^* γ = 0` özdeştir (`primitive_mem_ker_scaledAmpleHypersurface_pullback`).
-   - `b_2(X) = 1` olduğunda (ör. tüm düzgün hiperyüzeyler `X_D ⊂ ℙ^{2m+1}`) bu yasa **her**
-     `(2m - 1)`-katlı morfizması `f : Y ⟶ X` için otomatik geçerlidir.
-2. **4-Katlılarda Global `ℚ`-Faktöriyellik Kusuru Körlüğü ve Yüzey Yakalama İkiliği**:
-   - Bir 4-katlı `X` (`d = 4`) ve `f_*(1_Y) = k • H` sağlayan herhangi bir 3-katlı morfizması
-     `f : Y³ ⟶ X⁴` (ör. tekil hiperyüzey kesiti `Y_s ∈ |𝒪_X(k)|` çözünürlüğü) için, büzülen
-     istisnai bölenler (`dim f(E) ≤ 1`) Faz 26A boyut-düşüşü sıfırlanmasıyla `f_*([E]) = 0`
-     sağladığından `f^* γ`'ya diktir.
-   - `qFactorialTrivialDivisors f hi := im(f^*|_{Hdg¹(X)}) ⊔ span(Exc(f))` ve
-     `GlobalQFactorialDefect f hi := Hdg¹(Y) ⧸ qFactorialTrivialDivisors f hi` tanımlanarak:
-     - **Global `ℚ`-Faktöriyellik Körlüğü**: `Subsingleton (GlobalQFactorialDefect f hi)` ise
-       (düzgün bol hiperyüzeyler veya jenerik `A₁`-düğümlü Lefschetz kalemleri dâhil!)
-       `f^* γ = 0` özdeştir (`primitive_pullback_eq_zero_of_subsingleton_qFactorialDefect`).
-     - **Kesin Yüzey Yakalama İkiliği**: `f^* γ ≠ 0` **ancak ve ancak** büzülmeyen bir
-       indirgenemez bölen `η ∈ Y` (`coheight η = 1`, `coheight (f η) = 2`) `GlobalQFactorialDefect`
-       içinde sıfırdan farklı bir sınıf temsil edip `X` içinde `⟨cl_2([f(η)]), γ⟩_X ≠ 0` sağlayan
-       gerçek bir cebirsel yüzey `S = closure {f η} ⊂ X` ürettiğinde gerçekleşir!
-3. **Tekil Teğet Konisi Engeli (`Probe 1B`)**:
-   - Açık polinom haritası `f(u, v) = (u(u - 1), u²(u - 1), v(u - 1), u v) : ℂ² → ℂ⁴` için:
-     (i) `(0, 0)` ve `(1, 0)` dışında birebirlik, (ii) tam Bézout minör sertifikasıyla her noktada
-     dalsız (`unramified`, rank 2), (iii) orijindeki iki teğet düzlemin determinantı `-1 ≠ 0` ile
-     tüm `ℂ⁴`'ü germesi, (iv) `f(ℂ²)` üzerinde sıfırlanan **her** polinomun orijinde gradyanının
-     sıfır olması (`nodalSurfaceMap_vanishingPoly_grad_zero`) kanıtlanarak kapalı gömülme vs.
-     düzgün morfizma ayrımı biçimsel olarak ispatlanır.
+1. **Gysin-Kernel Detection & Universal Scaled Ample Hypersurface Blindness (`S2`)**:
+   - For every smooth projective `2m`-fold `X` (`m ≥ 1`), every `(2m - 1)`-fold morphism
+     `f : Y ⟶ X` satisfying `f_*(1_Y) = k • H` (`k : ℚ`), and every primitive class `γ ∈ P^{2m}(X, ℚ)`:
+     `f_*(f^* γ) = 0` (`primitive_pullback_mem_ker_gysinPushforward`) and for every `β ∈ H^{2m-2}(X, ℚ)`
+     we have `⟨f^* γ, f^* β⟩_Y = 0` (`primitive_pullback_pairing_pullback_eq_zero`).
+   - Whenever Weak Lefschetz injectivity holds (all smooth ample hypersurfaces of degree `k ≥ 1`!),
+     `f^* γ = 0` identically (`primitive_mem_ker_scaledAmpleHypersurface_pullback`).
+   - When `b_2(X) = 1` (e.g., all smooth hypersurfaces `X_D ⊂ ℙ^{2m+1}`), this law holds automatically
+     for **every** `(2m - 1)`-fold morphism `f : Y ⟶ X`.
+2. **Global `ℚ`-Factoriality Defect Blindness and Surface Detection Duality on 4-Folds**:
+   - For a 4-fold `X` (`d = 4`) and any 3-fold morphism `f : Y³ ⟶ X⁴` satisfying `f_*(1_Y) = k • H`
+     (e.g., a resolution of a singular hypersurface section `Y_s ∈ |𝒪_X(k)|`), contracted
+     exceptional divisors (`dim f(E) ≤ 1`) satisfy `f_*([E]) = 0` by Phase 26A dimension-drop vanishing
+     and are therefore orthogonal to `f^* γ`.
+   - Defining `qFactorialTrivialDivisors f hi := im(f^*|_{Hdg¹(X)}) ⊔ span(Exc(f))` and
+     `GlobalQFactorialDefect f hi := Hdg¹(Y) ⧸ qFactorialTrivialDivisors f hi`:
+     - **Global `ℚ`-Factoriality Blindness**: If `Subsingleton (GlobalQFactorialDefect f hi)`
+       (including smooth ample hypersurfaces or generic `A₁`-nodal Lefschetz pencils!),
+       then `f^* γ = 0` identically (`primitive_pullback_eq_zero_of_subsingleton_qFactorialDefect`).
+     - **Exact Surface Detection Duality**: `f^* γ ≠ 0` holds **if and only if** a non-contracted
+       irreducible divisor `η ∈ Y` (`coheight η = 1`, `coheight (f η) = 2`) represents a nonzero class
+       in `GlobalQFactorialDefect` and produces a genuine algebraic surface `S = closure {f η} ⊂ X`
+       satisfying `⟨cl_2([f(η)]), γ⟩_X ≠ 0`!
+3. **Singular Tangent Cone Obstruction (`Probe 1B`)**:
+   - For the explicit polynomial map `f(u, v) = (u(u - 1), u²(u - 1), v(u - 1), u v) : ℂ² → ℂ⁴`:
+     (i) injectivity away from `(0, 0)` and `(1, 0)`, (ii) unramifiedness at every point (`rank 2`)
+     with a full Bézout minor certificate, (iii) the two tangent planes at the origin spanning
+     all of `ℂ⁴` with determinant `-1 ≠ 0`, and (iv) **every** polynomial vanishing on `f(ℂ²)`
+     having zero gradient at the origin (`nodalSurfaceMap_vanishingPoly_grad_zero`) are proved,
+     formally establishing the separation between closed immersions and smooth morphisms.
 -/
 
 @[expose] public section
@@ -63,7 +62,7 @@ open scoped BigOperators Matrix
 
 universe u
 
--- === BÖLÜM 1: Gysin-Çekirdek Yakalaması ve Evrensel Ölçekli Bol Hiperyüzey Körlüğü ===
+-- === SECTION 1: Gysin-Kernel Detection and Universal Scaled Ample Hypersurface Blindness ===
 
 section GysinKernelCaptureAndAmpleBlindness
 
@@ -252,7 +251,7 @@ theorem primitive_pullback_mem_ker_gysinPushforward_of_finrank_H2_eq_one {Y X : 
 
 end GysinKernelCaptureAndAmpleBlindness
 
--- === BÖLÜM 2: 4-Katlılarda Global ℚ-Faktöriyellik Kusuru ve Tekil Hiperyüzey Yakalama İkiliği ===
+-- === SECTION 2: Global ℚ-Factoriality Defect and Singular Hypersurface Detection Duality on 4-Folds ===
 
 section FourfoldQFactorialDefectDuality
 
@@ -678,7 +677,7 @@ theorem fourfold_threefold_detection_forces_qFactorialDefect_and_surface {Y X : 
 
 end FourfoldQFactorialDefectDuality
 
--- === BÖLÜM 3: Tekil Teğet Konisi Engeli — İndirgenemez Düğümlü Yüzey `f : ℂ² → ℂ⁴` ===
+-- === SECTION 3: Singular Tangent Cone Obstruction — Irreducible Nodal Surface `f : ℂ² → ℂ⁴` ===
 
 section SingularTangentConeObstruction
 

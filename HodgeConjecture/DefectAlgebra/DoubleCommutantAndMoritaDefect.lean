@@ -8,34 +8,34 @@ module
 public import HodgeConjecture.DefectAlgebra.SymmetryCommutantAndBicommutant
 
 /-!
-# Faz 46A: Rasyonel `⋆`-Çift-Komütant, Tam Köşeler (Morita) & Reynolds Ortalaması
+# Phase 46A: Rational `⋆`-Double-Commutant, Full Corners (Morita) & Reynolds Averaging
 
-Bu modül, `HodgeConjecture/DefectAlgebra/` soyut yıldız-cebir teorisini hiçbir yeni `structure`
-eklemeden (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`) üç yeni yapısal
-teoremle zirveye taşır:
+This module brings the abstract star-algebra theory of `HodgeConjecture/DefectAlgebra/` to a pinnacle
+without adding any new `structure` (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`)
+via three new structural theorems:
 
-1. **Bölüm 1 — Rasyonel Sonlu Boyutlu `⋆`-Çift-Komütant (`end_doubleCommutant_eq_self`)**:
-   - Pozitif-tanımlı dik tabanlı herhangi bir sonlu boyutlu `ℚ`-uzayı `V` üzerinde `⋆`-kapalı
-     alt-cebir `B ≤ End_ℚ(V)` için `C(C(B)) = B` (rasyonel Jacobson–von Neumann yükseltmesi).
-   - Geometrik karşılık (`geometric_doubleCommutant_eq_self`) ve çift-komütant ölçütü
+1. **Section 1 — Rational Finite-Dimensional `⋆`-Double-Commutant (`end_doubleCommutant_eq_self`)**:
+   - For any `⋆`-closed subalgebra `B ≤ End_ℚ(V)` on a finite-dimensional `ℚ`-space `V` with
+     a positive-definite orthogonal basis, `C(C(B)) = B` (rational Jacobson–von Neumann lift).
+   - Geometric counterpart (`geometric_doubleCommutant_eq_self`) and double-commutant criterion
      (`geometric_commutant_noBridgeable_iff_mem_bicommutant`):
      `e_br(𝒜_B(X, e)) = 0 ↔ e_Ph(X, e) ∈ B`!
-   - Bölme alt-cebiri / CM cismi ikiliği (`geometric_bicommutant_division_phantom_dichotomy`).
-2. **Bölüm 2 — Merkezî-Olmayan Tam Köşeler, Merkezî Destek, Morita & `M₂(ℚ)`**:
-   - Her `p ∈ A.hdgSub` için iki-yanlı destek ideali `A · p · A` ve merkezî destek.
-   - `nonCentralCorner_phantom_eq_of_commute`: Yalnızca `p * e_Ph = e_Ph * p` altında
+   - Division subalgebra / CM field dichotomy (`geometric_bicommutant_division_phantom_dichotomy`).
+2. **Section 2 — Non-Central Full Corners, Central Support, Morita & `M₂(ℚ)`**:
+   - Two-sided support ideal `A · p · A` and central support for every `p ∈ A.hdgSub`.
+   - `nonCentralCorner_phantom_eq_of_commute`: Under `p * e_Ph = e_Ph * p` alone,
      `e_Ph(p A p) = p * e_Ph * p`.
-   - `fullCorner_centralPhantom_survival` & `fullCorner_morita_phantom_iff_of_twoSided`: Her tam
-     `⋆`-idempotent `p` (`z_p = 1`) için merkezî hayaletler korunur (`z_Ph(pAp) = 0 → z_Ph = 0`),
-     `e_br = 0` olduğunda tam Morita değişmezliği (`P(pAp) = ⊥ ↔ P(A) = ⊥`) geçerlidir.
-   - `matrix2_fullCorner_bridgeable_becomes_central`: `M₂(ℚ)` üzerinde `p = E₁₁` tam köşesi
-     köprülenebilir hayaleti merkezî hayalete çevirir, `p = E₀₀` ise öldürür.
-3. **Bölüm 3 — Sonlu Grup Üniter Reynolds Ortalaması (`reynoldsOp`) & İz Korunumu**:
+   - `fullCorner_centralPhantom_survival` & `fullCorner_morita_phantom_iff_of_twoSided`: For every
+     full `⋆`-idempotent `p` (`z_p = 1`), central phantoms survive (`z_Ph(pAp) = 0 → z_Ph = 0`),
+     and when `e_br = 0`, full Morita invariance (`P(pAp) = ⊥ ↔ P(A) = ⊥`) holds.
+   - `matrix2_fullCorner_bridgeable_becomes_central`: On `M₂(ℚ)`, the full corner `p = E₁₁`
+     turns a bridgeable phantom into a central phantom, whereas `p = E₀₀` kills it.
+3. **Section 3 — Finite Group Unitary Reynolds Averaging (`reynoldsOp`) & Trace Preservation**:
    - `reynoldsOp_mem_commutant`, `reynoldsOp_orthoProj_and_contractive`,
-     `reynoldsOp_fixes_phantomIdempotent_and_trace`: `ℛ_G` komütant üzerine dik büzücü
-     `⋆`-izdüşümdür, `ℛ_G(e_Ph) = e_Ph` ve `tr(x * e_Ph) = tr(ℛ_G(x) * e_Ph)` sağlar.
-   - `geometric_finiteGroup_reynolds_fixes_phantom`: Gerçek `2m`-katlılarda sonlu otomorfizma
-     grupları için geometrik Reynolds iz korunumu.
+     `reynoldsOp_fixes_phantomIdempotent_and_trace`: `ℛ_G` is an orthogonal contractive
+     `⋆`-projection onto the commutant, satisfying `ℛ_G(e_Ph) = e_Ph` and `tr(x * e_Ph) = tr(ℛ_G(x) * e_Ph)`.
+   - `geometric_finiteGroup_reynolds_fixes_phantom`: Geometric Reynolds trace preservation for
+     finite automorphism groups on genuine `2m`-folds.
 -/
 
 @[expose] public section
@@ -50,13 +50,13 @@ open scoped BigOperators Matrix
 
 universe u
 
--- === BÖLÜM 1: Rasyonel Sonlu Boyutlu ⋆-Çift-Komütant Teoremi & Geometrik Köprü ===
+-- === SECTION 1: Rational Finite-Dimensional ⋆-Double-Commutant Theorem & Geometric Bridge ===
 
 section RationalDoubleCommutant
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
-/-- Pozitif-tanımlı dik tabanlı `V` üzerinde `End_ℚ(V)` eşleniği (`⋆`-operatörü). -/
+/-- Adjoint (`⋆`-operator) of `End_ℚ(V)` on `V` with a positive-definite orthogonal basis. -/
 def orthoEndAdjoint (Bform : V →ₗ[ℚ] V →ₗ[ℚ] ℚ) {n : ℕ} (b : Fin n → V) :
     Module.End ℚ V →ₗ[ℚ] Module.End ℚ V where
   toFun f :=
@@ -83,7 +83,7 @@ def orthoEndAdjoint (Bform : V →ₗ[ℚ] V →ₗ[ℚ] ℚ) {n : ℕ} (b : Fin
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     rw [map_smul, smul_eq_mul, mul_div_assoc, mul_smul]
 
-/-- `End_ℚ(V)` içinde `S` kümesinin komütant alt-cebiri `C(S)`. -/
+/-- Commutant subalgebra `C(S)` of the set `S` inside `End_ℚ(V)`. -/
 def endCommutant (S : Set (Module.End ℚ V)) : Subalgebra ℚ (Module.End ℚ V) where
   carrier := {t : Module.End ℚ V | ∀ s ∈ S, t * s = s * t}
   mul_mem' {x y} hx hy s hs := by rw [mul_assoc, hy s hs, ← mul_assoc, hx s hs, mul_assoc]
@@ -231,10 +231,10 @@ private lemma exists_orthoProj_directSum (Bform : V →ₗ[ℚ] V →ₗ[ℚ] �
   refine ⟨P, fun u ↦ (Φe.symm (restr u)).prop, fun u w hw ↦ ?_⟩
   exact LinearMap.congr_fun (Φe.apply_symm_apply (restr u)) ⟨w, hw⟩
 
-/-- **RASYONEL SONLU BOYUTLU `⋆`-ÇİFT-KOMÜTANT TEOREMİ (`end_doubleCommutant_eq_self`)**:
-Pozitif-tanımlı dik tabanlı sonlu boyutlu `ℚ`-uzayı `V` üzerinde, herhangi bir `⋆`-kapalı
-alt-cebir `B ≤ End_ℚ(V)` için `C(C(B)) = B` özdeştir! (Sıfır `ℂ` bağımlılığıyla rasyonel
-Jacobson–von Neumann yükseltmesi.) -/
+/-- **RATIONAL FINITE-DIMENSIONAL `⋆`-DOUBLE-COMMUTANT THEOREM (`end_doubleCommutant_eq_self`)**:
+On a finite-dimensional `ℚ`-space `V` with a positive-definite orthogonal basis, for any `⋆`-closed
+subalgebra `B ≤ End_ℚ(V)`, `C(C(B)) = B` holds identically! (Rational Jacobson–von Neumann lift
+with zero `ℂ`-dependence.) -/
 theorem end_doubleCommutant_eq_self (Bform : V →ₗ[ℚ] V →ₗ[ℚ] ℚ)
     (hB_symm : ∀ u v : V, Bform u v = Bform v u)
     (hB_pos : ∀ v : V, v ≠ 0 → 0 < Bform v v)
@@ -424,9 +424,9 @@ private lemma primBasis_expand_public (e : ProjectiveEmbedding toSpecX)
           (primBasisVec (m := m) e i)) • primBasisVec (m := m) e i :=
   (primitiveMiddleHodgeOrthoBasisData (m := m) e).choose_spec.choose_spec.2.2 v
 
-/-- **GEOMETRİK `⋆`-ÇİFT-KOMÜTANT TEOREMİ (`geometric_doubleCommutant_eq_self`)**:
-Her pürüzsüz projektif `2m`-katlı `X / Spec ℂ` için `End_ℚ(P^{2m}(X) ∩ Hdg^m(X))` içindeki
-`⋆`-kapalı alt-cebir `B` üzerinde `C(C(B)) = B` özdeştir! -/
+/-- **GEOMETRIC `⋆`-DOUBLE-COMMUTANT THEOREM (`geometric_doubleCommutant_eq_self`)**:
+For every smooth projective `2m`-fold `X / Spec ℂ`, on any `⋆`-closed subalgebra `B` inside
+`End_ℚ(P^{2m}(X) ∩ Hdg^m(X))`, `C(C(B)) = B` holds identically! -/
 theorem geometric_doubleCommutant_eq_self (e : ProjectiveEmbedding toSpecX)
     (B : Subalgebra ℚ (Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e)))
     (hB_star : ∀ f ∈ B, primHodgeAdjoint (m := m) e f ∈ B) :
@@ -439,13 +439,13 @@ theorem geometric_doubleCommutant_eq_self (e : ProjectiveEmbedding toSpecX)
     (primBasis_expand_public (m := m) e)
     B hB_star
 
-/-- **ÇİFT-KOMÜTANT KÖPRÜLENEBİLİR HAYALET YOKOLUŞ ÖLÇÜTÜ
+/-- **DOUBLE-COMMUTANT BRIDGEABLE PHANTOM VANISHING CRITERION
 (`geometric_commutant_noBridgeable_iff_mem_bicommutant`)**:
-`coniveauOnePrimitiveHodge e`'yi koruyan `⋆`-kapalı simetri alt-cebiri `B ≤ End_ℚ(V)` için
-komütant cebiri `𝒜_B := geometricSymmetryConiveauStarAlgebra e S_B` üzerinde:
+For a `⋆`-closed symmetry subalgebra `B ≤ End_ℚ(V)` preserving `coniveauOnePrimitiveHodge e`,
+on the commutant algebra `𝒜_B := geometricSymmetryConiveauStarAlgebra e S_B`:
 **`e_br(𝒜_B) = 0 ↔ e_Ph(X, e) ∈ B`**!
-Simetri komütantında köprülenebilir hayalet kalmaması TAM OLARAK geometrik hayalet
-idempotentinin simetri alt-cebirinin (`B = S''`) içinde yer almasıyla denktir! -/
+Having no bridgeable phantoms remaining in the symmetry commutant is EXACTLY equivalent to
+the geometric phantom idempotent lying inside the symmetry subalgebra (`B = S''`)! -/
 theorem geometric_commutant_noBridgeable_iff_mem_bicommutant (e : ProjectiveEmbedding toSpecX)
     (B : Subalgebra ℚ (Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e)))
     (hB_star : ∀ f ∈ B, primHodgeAdjoint (m := m) e f ∈ B)
@@ -492,11 +492,11 @@ theorem geometric_commutant_noBridgeable_iff_mem_bicommutant (e : ProjectiveEmbe
     have hxC : x.val ∈ endCommutant (B : Set _) := (hC_carrier x.val).mp x.prop
     exact hxC A.phantomIdempotent.val hmem
 
-/-- **BÖLME ALT-CEBİRİ / CM CİSMİ ÇİFT-KOMÜTANT İKİLİĞİ
+/-- **DIVISION SUBALGEBRA / CM FIELD DOUBLE-COMMUTANT DICHOTOMY
 (`geometric_bicommutant_division_phantom_dichotomy`)**:
-Sıfırsız her elemanı tersinir `⋆`-kapalı alt-cebir `B ≤ End_ℚ(V)` (ör. CM cismi `K` veya
-bölme kuaterniyon cebiri) için `e_Ph(X, e) ∈ B` ise ya `e_Ph = 0` ya da `e_Ph = 1`; dolayısıyla
-tek bir sıfırsız coniveau-1 sınıfı bile `e_Ph = 0` (ve `m = 2`'de tam Clay Hodge) zorlar! -/
+For a `⋆`-closed subalgebra `B ≤ End_ℚ(V)` in which every nonzero element is invertible (e.g., a CM
+field `K` or a division quaternion algebra), if `e_Ph(X, e) ∈ B`, then either `e_Ph = 0` or `e_Ph = 1`;
+hence even a single nonzero coniveau-1 class forces `e_Ph = 0` (and full Clay Hodge for `m = 2`)! -/
 theorem geometric_bicommutant_division_phantom_dichotomy (e : ProjectiveEmbedding toSpecX)
     (B : Subalgebra ℚ (Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e)))
     (hdiv : ∀ f ∈ B, f ≠ 0 → ∃ g ∈ B, g * f = 1)
@@ -558,7 +558,7 @@ theorem geometric_bicommutant_division_phantom_dichotomy (e : ProjectiveEmbeddin
 
 end GeometricDoubleCommutant
 
--- === BÖLÜM 2: Merkezî-Olmayan Tam Köşeler, Merkezî Destek & Morita Değişmezliği ===
+-- === SECTION 2: Non-Central Full Corners, Central Support & Morita Invariance ===
 
 namespace ConiveauStarAlgebra
 
@@ -566,7 +566,7 @@ section NonCentralCornersAndMorita
 
 variable (A : ConiveauStarAlgebra.{u})
 
-/-- `p ∈ A.hdgSub` elemanının ürettiği en küçük iki-yanlı ideal `Hdg · p · Hdg`. -/
+/-- Smallest two-sided ideal `Hdg · p · Hdg` generated by the element `p ∈ A.hdgSub`. -/
 def twoSidedIdealGenerated (p : A.hdgSub) : Submodule ℚ A.hdgSub :=
   Submodule.span ℚ {x : A.hdgSub | ∃ a b : A.hdgSub, x = a * p * b}
 
@@ -595,15 +595,15 @@ lemma twoSidedIdealGenerated_mul_left (p : A.hdgSub) (c : A.hdgSub) {x : A.hdgSu
   · intro u v _ _ hu hv; rw [mul_add]; exact Submodule.add_mem _ hu hv
   · intro q u _ hu; rw [mul_smul_comm]; exact Submodule.smul_mem _ q hu
 
-/-- `p ∈ A.hdgSub` elemanının merkezî desteği `z_p` (`Hdg · p · Hdg` projektörü). -/
+/-- Central support `z_p` of the element `p ∈ A.hdgSub` (projector onto `Hdg · p · Hdg`). -/
 def centralSupport (p : A.hdgSub) : A.hdgSub :=
   A.rightIdealProj (A.twoSidedIdealGenerated p) (A.twoSidedIdealGenerated_mul_right p)
 
-/-- **MERKEZÎ DESTEK KARAKTERİZASYONU (`centralSupport_spec`)**:
-Her `p ∈ A.hdgSub` için `z_p := A.centralSupport p`:
-1. Merkezî `⋆`-idempotenttir (`z_p⋆ = z_p`, `z_p² = z_p`, `∀ a, a * z_p = z_p * a`);
-2. `z_p * p = p` ve `w * p = p` sağlayan her merkezî `w` için `w * z_p = z_p`;
-3. `p` tamdır (`z_p = 1`) ⇔ `1 ∈ Hdg · p · Hdg`! -/
+/-- **CENTRAL SUPPORT CHARACTERIZATION (`centralSupport_spec`)**:
+For every `p ∈ A.hdgSub`, `z_p := A.centralSupport p`:
+1. Is a central `⋆`-idempotent (`z_p⋆ = z_p`, `z_p² = z_p`, `∀ a, a * z_p = z_p * a`);
+2. Satisfies `z_p * p = p`, and `w * z_p = z_p` for every central `w` with `w * p = p`;
+3. `p` is full (`z_p = 1`) ⇔ `1 ∈ Hdg · p · Hdg`! -/
 theorem centralSupport_spec (p : A.hdgSub) :
     let z := A.centralSupport p
     (A.hdgStar z = z ∧ z * z = z ∧ ∀ a : A.hdgSub, a * z = z * a) ∧
@@ -640,8 +640,8 @@ theorem centralSupport_spec (p : A.hdgSub) :
       rwa [mul_one] at h
   exact ⟨⟨h2s.1, h2s.2.1, h2s.2.2.1⟩, hzp, hmin, hfull⟩
 
-/-- **MERKEZÎ-OLMAYAN KÖŞE HAYALET KİMLİĞİ (`nonCentralCorner_phantom_eq_of_commute`)**:
-`p` merkezî olmak ZORUNDA OLMADAN yalnızca `p * e_Ph = e_Ph * p` sağlarsa, `p A p` köşesinde:
+/-- **NON-CENTRAL CORNER PHANTOM IDENTITY (`nonCentralCorner_phantom_eq_of_commute`)**:
+Without REQUIRING `p` to be central, if merely `p * e_Ph = e_Ph * p` holds, then in the corner `p A p`:
 1. `e_Ph(p A p) = p * e_Ph(A) * p`,
 2. `tr(e_Ph(p A p)) = tr(p * e_Ph(A))`,
 3. `P(p A p) = ⊥ ↔ p ∈ A.rightIdeal`! -/
@@ -789,12 +789,12 @@ theorem nonCentralCorner_phantom_eq_of_commute (p : A.hdgSub)
       rw [mul_assoc, hpe0, mul_zero]; rfl
   exact ⟨hval, htr, hbot⟩
 
-/-- **TAM KÖŞEDE MERKEZÎ HAYALETİN YAŞAMA YASASI (`fullCorner_centralPhantom_survival`)**:
-Merkezîlik veya `e_Ph` ile değişmelilik GEREKMEDEN herhangi bir tam `⋆`-idempotent `p`
-(`A.centralSupport p = 1`, yani `p A p` Morita denk!) için:
+/-- **CENTRAL PHANTOM SURVIVAL LAW IN A FULL CORNER (`fullCorner_centralPhantom_survival`)**:
+Without REQUIRING centrality or commutation with `e_Ph`, for any full `⋆`-idempotent `p`
+(`A.centralSupport p = 1`, i.e., `p A p` is Morita equivalent!):
 1. `tr(p * z_Ph(A)) ≤ tr(z_Ph(p A p))`,
 2. `z_Ph(p A p) = 0 → z_Ph(A) = 0`,
-3. `P(p A p) = ⊥ → z_Ph(A) = 0` (merkezî hayalet hiçbir Morita köşesinde yok edilemez!). -/
+3. `P(p A p) = ⊥ → z_Ph(A) = 0` (a central phantom can never be killed in any Morita corner!). -/
 theorem fullCorner_centralPhantom_survival (p : A.hdgSub)
     (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
     (hfull : A.centralSupport p = 1) :
@@ -924,10 +924,10 @@ theorem fullCorner_centralPhantom_survival (p : A.hdgSub)
     hz_imp (hzP_Ap_props.2.2.2.2.2.2.2.mp (Ap.phantomSector_eq_bot_iff.1.mp hbot)).1
   exact ⟨htr_le, hz_imp, hP_imp⟩
 
-/-- **İKİ-YANLI MORİTA DEĞİŞMEZLİĞİ (`fullCorner_morita_phantom_iff_of_twoSided`)**:
-`e_br(A) = 0` (`A.rightIdeal` iki-yanlı) iken, her tam `⋆`-idempotent `p` için `p A p` köşesi
-kesin Morita hayalet değişmezliğini sağlar:
-`P(p A p) = ⊥ ↔ P(A) = ⊥`, `z_Ph(p A p) = 0 ↔ z_Ph(A) = 0` ve `e_br(p A p) = 0`! -/
+/-- **TWO-SIDED MORITA INVARIANCE (`fullCorner_morita_phantom_iff_of_twoSided`)**:
+When `e_br(A) = 0` (`A.rightIdeal` is two-sided), for every full `⋆`-idempotent `p` the corner `p A p`
+satisfies exact Morita phantom invariance:
+`P(p A p) = ⊥ ↔ P(A) = ⊥`, `z_Ph(p A p) = 0 ↔ z_Ph(A) = 0`, and `e_br(p A p) = 0`! -/
 theorem fullCorner_morita_phantom_iff_of_twoSided (p : A.hdgSub)
     (hp_sq : p * p = p) (hp_star : A.hdgStar p = p)
     (hfull : A.centralSupport p = 1)
@@ -1005,12 +1005,12 @@ end NonCentralCornersAndMorita
 
 end ConiveauStarAlgebra
 
-/-- **SOMUT `M_2(ℚ)` KÖŞE SIKIŞTIRMA TUZAĞI (`matrix2_fullCorner_bridgeable_becomes_central`)**:
-`matrix2BridgeableModel` (`M_2(ℚ)`, `R = E₀₀ M_2`, `z_Ph = 0`, `e_br = E₁₁ ≠ 0`) üzerinde:
-1. Hem `p₀ = E₀₀` hem `p₁ = E₁₁` **TAM** `⋆`-idempotentlerdir (`centralSupport = 1`);
-2. `p₁ = E₁₁` tam köşesinde köprülenebilir hayalet **merkezî hayalete** dönüşür
+/-- **CONCRETE `M_2(ℚ)` CORNER COMPRESSION TRAP (`matrix2_fullCorner_bridgeable_becomes_central`)**:
+On `matrix2BridgeableModel` (`M_2(ℚ)`, `R = E₀₀ M_2`, `z_Ph = 0`, `e_br = E₁₁ ≠ 0`):
+1. Both `p₀ = E₀₀` and `p₁ = E₁₁` are **FULL** `⋆`-idempotents (`centralSupport = 1`);
+2. In the full corner `p₁ = E₁₁`, the bridgeable phantom turns into a **central phantom**
    (`z_Ph(E₁₁ M₂ E₁₁) = 1 ≠ 0`, `e_br = 0`, `tr = 1`);
-3. `p₀ = E₀₀` tam köşesinde hayalet tamamen yok olur (`P(E₀₀ M₂ E₀₀) = ⊥`)! -/
+3. In the full corner `p₀ = E₀₀`, the phantom vanishes completely (`P(E₀₀ M₂ E₀₀) = ⊥`)! -/
 theorem matrix2_fullCorner_bridgeable_becomes_central :
     let A := matrix2BridgeableModel
     let p0 := matE 0 0
@@ -1099,7 +1099,7 @@ theorem matrix2_fullCorner_bridgeable_becomes_central :
     simp [p1, matE, stdMatE] at hval
   exact ⟨hfull0, hfull1, hex.2.2.2.1, hAp1_zP1, by rwa [hAp1_zP1], hAp1_br0, hAp0_bot⟩
 
--- === BÖLÜM 3: Sonlu Grup Üniter Reynolds Ortalaması & Geometrik İz Korunumu ===
+-- === SECTION 3: Finite Group Unitary Reynolds Averaging & Geometric Trace Preservation ===
 
 namespace ConiveauStarAlgebra
 
@@ -1107,7 +1107,7 @@ section ReynoldsAveraging
 
 variable (A : ConiveauStarAlgebra.{u})
 
-/-- **SONLU GRUP ÜNİTER REYNOLDS ORTALAMA OPERATÖRÜ (`reynoldsOp`)**:
+/-- **FINITE GROUP UNITARY REYNOLDS AVERAGING OPERATOR (`reynoldsOp`)**:
 `ℛ_G(x) := |G|⁻¹ • ∑_{g ∈ G} u(g) * x * u(g⁻¹)`. -/
 def reynoldsOp {G : Type*} [Group G] [Fintype G] (u : G → A.hdgSub) :
     A.hdgSub →ₗ[ℚ] A.hdgSub where
@@ -1124,8 +1124,8 @@ def reynoldsOp {G : Type*} [Group G] [Fintype G] (u : G → A.hdgSub) :
     refine Finset.sum_congr rfl fun g _ ↦ ?_
     rw [mul_smul_comm, smul_mul_assoc]
 
-/-- **REYNOLDS ORTALAMASI KOMÜTANTA İNER (`reynoldsOp_mem_commutant`)**:
-Her `x ∈ A.hdgSub` için `ℛ_G(x) ∈ C_A(u(G))` ve komütanttaki elemanlar sabit kalır! -/
+/-- **REYNOLDS AVERAGING LANDS IN THE COMMUTANT (`reynoldsOp_mem_commutant`)**:
+For every `x ∈ A.hdgSub`, `ℛ_G(x) ∈ C_A(u(G))` and elements in the commutant remain fixed! -/
 theorem reynoldsOp_mem_commutant {G : Type*} [Group G] [Fintype G]
     (u : G → A.hdgSub) (hu_one : u 1 = 1) (hu_mul : ∀ g h : G, u (g * h) = u g * u h) :
     (∀ x : A.hdgSub, (A.reynoldsOp u x).val ∈ A.commutantSubalgebra (Set.range u)) ∧
@@ -1163,12 +1163,12 @@ theorem reynoldsOp_mem_commutant {G : Type*} [Group G] [Fintype G]
     simp_rw [hterm, Finset.sum_const, Finset.card_univ, ← Nat.cast_smul_eq_nsmul ℚ, smul_smul,
       inv_mul_cancel₀ hcard_ne, one_smul]
 
-/-- **REYNOLDS DİK BÜZÜCÜ `⋆`-İZDÜŞÜMDÜR (`reynoldsOp_orthoProj_and_contractive`)**:
-Her üniter temsil `u` (`u(g)⋆ = u(g⁻¹)`) için `ℛ_G`:
-1. İdempotenttir (`ℛ_G(ℛ_G(x)) = ℛ_G(x)`),
-2. `⋆`-uyumludur (`ℛ_G(x)⋆ = ℛ_G(x⋆)`),
-3. Öz-eşleniktir (`⟨ℛ_G(x), y⟩ = ⟨x, ℛ_G(y)⟩`),
-4. Norm büzücüdür (`⟨ℛ_G(x), ℛ_G(x)⟩ ≤ ⟨x, x⟩`)! -/
+/-- **REYNOLDS IS AN ORTHOGONAL CONTRACTIVE `⋆`-PROJECTION (`reynoldsOp_orthoProj_and_contractive`)**:
+For every unitary representation `u` (`u(g)⋆ = u(g⁻¹)`), `ℛ_G` is:
+1. Idempotent (`ℛ_G(ℛ_G(x)) = ℛ_G(x)`),
+2. `⋆`-compatible (`ℛ_G(x)⋆ = ℛ_G(x⋆)`),
+3. Self-adjoint (`⟨ℛ_G(x), y⟩ = ⟨x, ℛ_G(y)⟩`),
+4. Norm-contractive (`⟨ℛ_G(x), ℛ_G(x)⟩ ≤ ⟨x, x⟩`)! -/
 theorem reynoldsOp_orthoProj_and_contractive {G : Type*} [Group G] [Fintype G]
     (u : G → A.hdgSub) (hu_one : u 1 = 1) (hu_mul : ∀ g h : G, u (g * h) = u g * u h)
     (hu_star : ∀ g : G, A.hdgStar (u g) = u g⁻¹) :
@@ -1226,12 +1226,12 @@ theorem reynoldsOp_orthoProj_and_contractive {G : Type*} [Group G] [Fintype G]
     linarith [A.starInner_nonneg (x - r)]
   exact ⟨hidem, hstar, hselfAdj, hcontr⟩
 
-/-- **REYNOLDS HAYALET SABİTLEYİCİ & EŞDEĞİŞKEN İZ KORUNUMU
+/-- **REYNOLDS PHANTOM-FIXING & EQUIVARIANT TRACE PRESERVATION
 (`reynoldsOp_fixes_phantomIdempotent_and_trace`)**:
-`u(g)` sağ ideali soldan koruduğunda:
+When `u(g)` preserves the right ideal from the left:
 1. `ℛ_G(e_Ph) = e_Ph`;
-2. `ℛ_G(R) ≤ R` ve `ℛ_G(P) ≤ P`;
-3. Her `x ∈ A.hdgSub` için **`tr(x * e_Ph) = tr(ℛ_G(x) * e_Ph)`**! -/
+2. `ℛ_G(R) ≤ R` and `ℛ_G(P) ≤ P`;
+3. For every `x ∈ A.hdgSub`, **`tr(x * e_Ph) = tr(ℛ_G(x) * e_Ph)`**! -/
 theorem reynoldsOp_fixes_phantomIdempotent_and_trace {G : Type*} [Group G] [Fintype G]
     (u : G → A.hdgSub) (hu_one : u 1 = 1) (hu_mul : ∀ g h : G, u (g * h) = u g * u h)
     (hu_star : ∀ g : G, A.hdgStar (u g) = u g⁻¹)
@@ -1297,10 +1297,10 @@ section GeometricReynolds
 variable {X : Scheme.{u}} {m : ℕ} {toSpecX : X ⟶ SpecComplex.{u}}
   [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
 
-/-- **GEOMETRİK SONLU GRUP REYNOLDS HAYALET İZ KORUNUMU
+/-- **GEOMETRIC FINITE GROUP REYNOLDS PHANTOM TRACE PRESERVATION
 (`geometric_finiteGroup_reynolds_fixes_phantom`)**:
-Her `2m`-katlı `X / Spec ℂ` üzerinde `coniveauOnePrimitiveHodge e`'yi koruyan sonlu üniter
-simetri grubu `u : G → End_ℚ(V)` için `ℛ_G(e_Ph) = e_Ph` ve her `x ∈ End_ℚ(V)` için
+For a finite unitary symmetry group `u : G → End_ℚ(V)` preserving `coniveauOnePrimitiveHodge e`
+on any `2m`-fold `X / Spec ℂ`, `ℛ_G(e_Ph) = e_Ph` and for every `x ∈ End_ℚ(V)`,
 `tr(x * e_Ph) = tr(ℛ_G(x) * e_Ph)`! -/
 theorem geometric_finiteGroup_reynolds_fixes_phantom (e : ProjectiveEmbedding toSpecX)
     {G : Type*} [Group G] [Fintype G]

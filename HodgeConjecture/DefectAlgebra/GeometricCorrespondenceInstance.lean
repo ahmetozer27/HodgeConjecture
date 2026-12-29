@@ -8,37 +8,36 @@ public import HodgeConjecture.DefectAlgebra.ConiveauStarAlgebra
 public import HodgeConjecture.Research.SixfoldSecantTransferAndPhantomBridge
 
 /-!
-# Faz 41B-2: Resmi Clay Hedefinde `ConiveauStarAlgebra` Geometrik Örneği ve Pfister Kaldırması
+# Phase 41B-2: Geometric Instance of `ConiveauStarAlgebra` on the Official Clay Target and Pfister Lifting
 
-Bu modül, `HodgeConjecture/DefectAlgebra/ConiveauStarAlgebra.lean` içinde kurulan soyut
-`ConiveauStarAlgebra` teorisini **hiçbir yeni `structure` veya sahte aksiyom eklemeden** doğrudan
-resmi sıfır-serbest-alanlı Clay Milenyum Hodge hedefi (`ClayMillenniumHodgeConjecture`) üzerindeki
-gerçek pürüzsüz projektif `2m`-katlılara (`X^{2m} / Spec ℂ`) ve Faz 40B'nin Weil `Phantom₄`
-köprüsüne bağlar (`0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`):
+Without adding **any new `structure` or spurious axioms**, this module directly connects the abstract
+`ConiveauStarAlgebra` theory built in `HodgeConjecture/DefectAlgebra/ConiveauStarAlgebra.lean` to genuine
+smooth projective `2m`-folds (`X^{2m} / Spec ℂ`) over the official zero-free-field Clay Millennium Hodge
+target (`ClayMillenniumHodgeConjecture`) and to the Weil `Phantom₄` bridge of Phase 40B
+(`0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`):
 
-1. **Bölüm 1 — `primitiveMiddleHodgeSubspace e` Üzerinde Koşulsuz `ConiveauStarAlgebra` İnşası**:
-   - Pozitif-tanımlı Hodge–Riemann ortogonal tabanı (`primitiveMiddleHodgeOrthoBasisData`) ile
-     `End_ℚ(P^{2m}(X) ∩ Hdg^m(X))` üzerinde Poincaré eşleniği `primHodgeAdjoint`, pozitif-tanımlı
-     Hodge–Riemann izi `primHodgeTrace` ve sağ-destekli coniveau-1 sağ ideali
-     `primConiveauRightIdeal` tanımlanarak `geometricConiveauStarAlgebra e : ConiveauStarAlgebra`
-     koşulsuz inşa edilir.
+1. **Section 1 — Unconditional Construction of `ConiveauStarAlgebra` on `primitiveMiddleHodgeSubspace e`**:
+   - Using the positive-definite Hodge–Riemann orthogonal basis (`primitiveMiddleHodgeOrthoBasisData`),
+     the Poincaré adjoint `primHodgeAdjoint`, positive-definite Hodge–Riemann trace `primHodgeTrace`,
+     and right-supported coniveau-1 right ideal `primConiveauRightIdeal` are defined on
+     `End_ℚ(P^{2m}(X) ∩ Hdg^m(X))` to unconditionally construct
+     `geometricConiveauStarAlgebra e : ConiveauStarAlgebra`.
 
-2. **Bölüm 2 — Resmi Clay Hedefine Tam Denklikler & Faz 40B `Phantom₄` Köprüsü**:
-   - `geometric_phantom_idempotent_eq_zero_iff`: Her indirgenemez `2m`-katlı (`m ≥ 2`) için:
+2. **Section 2 — Exact Equivalences to the Official Clay Target & Phase 40B `Phantom₄` Bridge**:
+   - `geometric_phantom_idempotent_eq_zero_iff`: For every irreducible `2m`-fold (`m ≥ 2`):
      `P(X, e) = ⊥ ↔ e_Ph(X, e) = 0 ↔ tr(e_Ph(X, e)) = 0 ↔ Phantom_{2m}(X, e) = ⊥ ↔
       (Π_{Phantom}(e))_* = 0 ↔ HasRightConiveauOneHodgeProjector (m := m) e`!
-   - `fourfold_clayHodge_of_geometric_phantomIdempotent_zero`: `m = 2` (4-katlılar) için
+   - `fourfold_clayHodge_of_geometric_phantomIdempotent_zero`: For `m = 2` (4-folds),
      `e_Ph(X, e) = 0 → SatisfiesClayHodgeConjecture 4 toSpecX`!
-   - `geometric_matrixStabilization_phantom_iff`: Her `k ≥ 1` için `M_k(A(X, e))` matris
-     kararlılaştırmasında `P(M_k(A(X, e))) = ⊥ ↔ Phantom_{2m}(X, e) = ⊥`!
-   - `fourfold_weil_phantomIdempotent_zero_bridge`: Faz 40B'nin transfer edilmiş kesen `ch₃`
-     koşulundan doğrudan `(geometricConiveauStarAlgebra emb).phantomIdempotent = 0` sonucuna
-     köprü.
+   - `geometric_matrixStabilization_phantom_iff`: For every `k ≥ 1`, under matrix stabilization `M_k(A(X, e))`,
+     `P(M_k(A(X, e))) = ⊥ ↔ Phantom_{2m}(X, e) = ⊥`!
+   - `fourfold_weil_phantomIdempotent_zero_bridge`: Direct bridge from the transferred secant `ch₃` condition
+     of Phase 40B to `(geometricConiveauStarAlgebra emb).phantomIdempotent = 0`.
 
-3. **Bölüm 3 — Keyfi `K = ℚ(√(-d))` Üzerinde Pfister–Hamilton `4 × 4` Üniter Kararlılaştırma**:
-   - `hamilton4x4Matrix_hermitian_scale` ve `exists_hamilton4x4_unitary_lift_all_fields`:
-     **Her** `d ∈ ℚ` (tüm `K = ℚ(√(-d))` cisimleri!) ve **her** `δ > 0` için `M_4(K)` içinde
-     `H^* H = H H^* = δ · I₄` sağlayan açık rasyonel üniter kaldırma matrisi!
+3. **Section 3 — Pfister–Hamilton `4 × 4` Unitary Stabilization over Arbitrary `K = ℚ(√(-d))`**:
+   - `hamilton4x4Matrix_hermitian_scale` and `exists_hamilton4x4_unitary_lift_all_fields`:
+     For **every** `d ∈ ℚ` (all fields `K = ℚ(√(-d))`!) and **every** `δ > 0`, an explicit rational unitary
+     lifting matrix in `M_4(K)` satisfying `H^* H = H H^* = δ · I₄`!
 -/
 
 @[expose] public section
@@ -53,7 +52,7 @@ open scoped BigOperators Matrix
 
 universe u
 
--- === BÖLÜM 1: P^{2m}(X) ∩ Hdg^m(X) Üzerinde Koşulsuz ConiveauStarAlgebra İnşası ===
+-- === SECTION 1: Unconditional Construction of ConiveauStarAlgebra on P^{2m}(X) ∩ Hdg^m(X) ===
 
 section GeometricConiveauStarInstance
 
@@ -69,11 +68,11 @@ private lemma finite_primHodge (e : ProjectiveEmbedding toSpecX) :
   exact Module.Finite.of_injective (primitiveMiddleHodgeSubspace (m := m) e).subtype
     Subtype.val_injective
 
-/-- Seçilmiş pozitif-tanımlı ortogonal taban boyutu `n`. -/
+/-- Chosen positive-definite orthogonal basis dimension `n`. -/
 def primBasisDim (e : ProjectiveEmbedding toSpecX) : ℕ :=
   (primitiveMiddleHodgeOrthoBasisData (m := m) e).choose
 
-/-- Seçilmiş pozitif-tanımlı ortogonal taban `b : Fin n → V`. -/
+/-- Chosen positive-definite orthogonal basis `b : Fin n → V`. -/
 def primBasisVec (e : ProjectiveEmbedding toSpecX) :
     Fin (primBasisDim (m := m) e) → primitiveMiddleHodgeSubspace (m := m) e :=
   (primitiveMiddleHodgeOrthoBasisData (m := m) e).choose_spec.choose
@@ -103,7 +102,7 @@ private lemma primBasis_norm_pos (e : ProjectiveEmbedding toSpecX)
   primitiveMiddleHodgePosForm_pos (m := m) e (primBasisVec (m := m) e i)
     (primBasis_ne_zero (m := m) e i)
 
-/-- **POİNCARÉ / HODGE–RİEMANN EŞLENİĞİ (`primHodgeAdjoint`)**:
+/-- **POINCARÉ / HODGE–RIEMANN ADJOINT (`primHodgeAdjoint`)**:
 `f⋆(v) := ∑_i (B(v, f(b_i)) / B(b_i, b_i)) • b_i`. -/
 def primHodgeAdjoint (e : ProjectiveEmbedding toSpecX) :
     Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e) →ₗ[ℚ]
@@ -173,7 +172,7 @@ private lemma primHodge_eq_of_posForm (e : ProjectiveEmbedding toSpecX)
     rw [map_sub, h (u - v), sub_self]
   linarith
 
-/-- **POZİTİF-TANIMLI HODGE–RİEMANN İZİ (`primHodgeTrace`)**:
+/-- **POSITIVE-DEFINITE HODGE–RIEMANN TRACE (`primHodgeTrace`)**:
 `tr(f) := ∑_i B(f(b_i), b_i) / B(b_i, b_i)`. -/
 def primHodgeTrace (e : ProjectiveEmbedding toSpecX) :
     Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e) →ₗ[ℚ] ℚ where
@@ -192,7 +191,7 @@ def primHodgeTrace (e : ProjectiveEmbedding toSpecX) :
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     rw [LinearMap.smul_apply, map_smul, LinearMap.smul_apply, smul_eq_mul, mul_div_assoc]
 
-/-- Sağ-destekli coniveau-1 sağ ideali
+/-- Right-supported coniveau-1 right ideal
 `R(X, e) := {f ∈ End(V) | range f ≤ coniveauOnePrimitiveHodge}`. -/
 def primConiveauRightIdeal (e : ProjectiveEmbedding toSpecX) :
     Submodule ℚ (⊤ : Subalgebra ℚ (Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e))) where
@@ -202,10 +201,10 @@ def primConiveauRightIdeal (e : ProjectiveEmbedding toSpecX) :
   zero_mem' := fun _ ↦ Submodule.zero_mem _
   smul_mem' := fun q {_} hf v ↦ Submodule.smul_mem _ q (hf v)
 
-/-- **RESMİ CLAY HEDEFİNDE KOŞULSUZ `ConiveauStarAlgebra` ÖRNEĞİ
+/-- **UNCONDITIONAL `ConiveauStarAlgebra` INSTANCE ON THE OFFICIAL CLAY TARGET
 (`geometricConiveauStarAlgebra`)**:
-Her pürüzsüz projektif `2m`-katlı `X / Spec ℂ` ve gömülme `e : ProjectiveEmbedding toSpecX` için
-`End_ℚ(P^{2m}(X) ∩ Hdg^m(X))` üzerindeki gerçek geometrik `ConiveauStarAlgebra` yapısı! -/
+For every smooth projective `2m`-fold `X / Spec ℂ` and embedding `e : ProjectiveEmbedding toSpecX`,
+the genuine geometric `ConiveauStarAlgebra` structure on `End_ℚ(P^{2m}(X) ∩ Hdg^m(X))`! -/
 def geometricConiveauStarAlgebra (e : ProjectiveEmbedding toSpecX) : ConiveauStarAlgebra.{u} where
   carrier := Module.End ℚ (primitiveMiddleHodgeSubspace (m := m) e)
   finiteDim := by
@@ -296,12 +295,12 @@ def geometricConiveauStarAlgebra (e : ProjectiveEmbedding toSpecX) : ConiveauSta
   rightIdeal := primConiveauRightIdeal (m := m) e
   rightIdeal_mul_right := fun {f} g hf v ↦ hf (g.val v)
 
--- === BÖLÜM 2: Resmi Clay Hedefine Tam Denklikler ve Faz 40B Phantom₄ Köprüsü ===
+-- === SECTION 2: Exact Equivalences to the Official Clay Target and Phase 40B Phantom₄ Bridge ===
 
-/-- **RESMİ CLAY HEDEFİYLE TAM HAYALET İDEMPOTENT DENKLİĞİ
+/-- **EXACT PHANTOM IDEMPOTENT EQUIVALENCE WITH THE OFFICIAL CLAY TARGET
 (`geometric_phantom_idempotent_eq_zero_iff`)**:
-Her indirgenemez pürüzsüz projektif `2m`-katlı `X / Spec ℂ` (`m ≥ 2`) ve `e` için
-`A := geometricConiveauStarAlgebra e` üzerinde:
+For every irreducible smooth projective `2m`-fold `X / Spec ℂ` (`m ≥ 2`) and `e`,
+on `A := geometricConiveauStarAlgebra e`:
 1. `A.phantomSector = ⊥ ↔ A.phantomIdempotent = 0 ↔ A.hdgTr A.phantomIdempotent = 0`,
 2. `A.phantomSector = ⊥ ↔ primitivePhantomSubspace (m := m) e = ⊥`,
 3. `A.phantomSector = ⊥ ↔ (Π_{Phantom}(e))_* = 0`,
@@ -361,11 +360,11 @@ theorem geometric_phantom_idempotent_eq_zero_iff (hm : 2 ≤ m) [IrreducibleSpac
     rw [hP_iff_proj, ← hEq.1]
   exact ⟨hA.1, hA.2.1, hP_iff_ph, hP_iff_proj, hP_iff_right⟩
 
-/-- **4-KATLI RESMİ CLAY HODGE VARSAYIMI ÇIKARIMI
+/-- **IMPLICATION OF THE OFFICIAL CLAY HODGE CONJECTURE FOR 4-FOLDS
 (`fourfold_clayHodge_of_geometric_phantomIdempotent_zero`)**:
-Her indirgenemez pürüzsüz projektif 4-katlı `X / Spec ℂ` için
-`(geometricConiveauStarAlgebra e).phantomIdempotent = 0` ise **tam resmi Clay Hodge Varsayımı**
-`SatisfiesClayHodgeConjecture 4 toSpecX` koşulsuz sağlanır! -/
+For every irreducible smooth projective 4-fold `X / Spec ℂ`, if
+`(geometricConiveauStarAlgebra e).phantomIdempotent = 0`, then the **full official Clay Hodge Conjecture**
+`SatisfiesClayHodgeConjecture 4 toSpecX` holds unconditionally! -/
 theorem fourfold_clayHodge_of_geometric_phantomIdempotent_zero {X : Scheme.{u}}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -377,10 +376,10 @@ theorem fourfold_clayHodge_of_geometric_phantomIdempotent_zero {X : Scheme.{u}}
   have hRight : HasRightConiveauOneHodgeProjector (m := 2) e := heq.2.2.2.2.mp hPbot
   exact satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector toSpecX e hRight
 
-/-- **GEOMETRİK MATRİS KARARLILAŞTIRMA DEĞİŞMEZLİĞİ
+/-- **GEOMETRIC MATRIX STABILIZATION INVARIANCE
 (`geometric_matrixStabilization_phantom_iff`)**:
-Her `k ≥ 1` için `M_k(geometricConiveauStarAlgebra e)` matris kararlılaştırmasında hayalet
-sektörünün yokoluşu `Phantom_{2m}(X, e) = ⊥` ile birebir denktir. -/
+For every `k ≥ 1`, vanishing of the phantom sector in the matrix stabilization
+`M_k(geometricConiveauStarAlgebra e)` is equivalent to `Phantom_{2m}(X, e) = ⊥`. -/
 theorem geometric_matrixStabilization_phantom_iff (hm : 2 ≤ m) [IrreducibleSpace X]
     (e : ProjectiveEmbedding toSpecX) (k : ℕ) (hk : 0 < k) :
     ((geometricConiveauStarAlgebra (m := m) e).matrixStabilization k).phantomSector = ⊥ ↔
@@ -388,12 +387,12 @@ theorem geometric_matrixStabilization_phantom_iff (hm : 2 ≤ m) [IrreducibleSpa
   rw [((geometricConiveauStarAlgebra (m := m) e).matrixStabilization_phantom_iff k hk).1]
   exact (geometric_phantom_idempotent_eq_zero_iff (m := m) hm e).2.2.1
 
-/-- **FAZ 40B WEİL KESEN `ch₃` → SOYUT HAYALET İDEMPOTENTİ `e_Ph = 0` KÖPRÜSÜ
+/-- **PHASE 40B WEIL SECANT `ch₃` → ABSTRACT PHANTOM IDEMPOTENT `e_Ph = 0` BRIDGE
 (`fourfold_weil_phantomIdempotent_zero_bridge`)**:
-Genel Weil 4-katlısında (`P⁴ ∩ Hdg² ≤ Alg² ⊔ φ(W_K)`) ve Hironaka çözünürlüğü altında, transfer
-edilmiş Markman kesen Chern sınıfı `T(ch₃(E_eo)) ∈ AlgB` ise doğrudan
-`(geometricConiveauStarAlgebra emb).phantomIdempotent = 0` ve
-`SatisfiesClayHodgeConjecture 4 toSpecA` çıkar! -/
+On a general Weil 4-fold (`P⁴ ∩ Hdg² ≤ Alg² ⊔ φ(W_K)`) and under Hironaka resolution, if the
+transferred Markman secant Chern class satisfies `T(ch₃(E_eo)) ∈ AlgB`, then directly
+`(geometricConiveauStarAlgebra emb).phantomIdempotent = 0` and
+`SatisfiesClayHodgeConjecture 4 toSpecA` follow! -/
 theorem fourfold_weil_phantomIdempotent_zero_bridge {A : Scheme.{u}}
     {toSpecA : A ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * 2) toSpecA] [IsProjectiveOverSpecC toSpecA]
@@ -423,20 +422,20 @@ theorem fourfold_weil_phantomIdempotent_zero_bridge {A : Scheme.{u}}
 
 end GeometricConiveauStarInstance
 
--- === BÖLÜM 3: Keyfi K = ℚ(√(-d)) Üzerinde Pfister–Hamilton 4 × 4 Üniter Kararlılaştırma ===
+-- === SECTION 3: Pfister–Hamilton 4 × 4 Unitary Stabilization over Arbitrary K = ℚ(√(-d)) ===
 
 section GeneralFieldPfisterHamiltonStabilization
 
-/-- `M_4(ℚ(√(-d)))` içinde gömülü Hamilton `4 × 4` kuaterniyon matrisi (`H(a,b,c,e)`). -/
+/-- Hamilton `4 × 4` quaternion matrix (`H(a,b,c,e)`) embedded in `M_4(ℚ(√(-d)))`. -/
 def hamilton4x4Matrix (a b c e : ℚ) : Matrix (Fin 4) (Fin 4) (ℚ × ℚ) :=
   ![![(a, 0), (-b, 0), (-c, 0), (-e, 0)],
     ![(b, 0),  (a, 0), (-e, 0),  (c, 0)],
     ![(c, 0),  (e, 0),  (a, 0), (-b, 0)],
     ![(e, 0), (-c, 0),  (b, 0),  (a, 0)]]
 
-/-- **PFİSTER–HAMİLTON `4 × 4` ÜNİTER ÖLÇEKLEME TEOREMİ (`hamilton4x4Matrix_hermitian_scale`)**:
-**Her** `d, a, b, c, e ∈ ℚ` için (`K = ℚ(√(-d))`) `H = hamilton4x4Matrix a b c e` matrisi
-`Δ = a² + b² + c² + e²` ile `H^* H = Δ · I₄` ve `H H^* = Δ · I₄` sağlar! -/
+/-- **PFISTER–HAMILTON `4 × 4` UNITARY SCALING THEOREM (`hamilton4x4Matrix_hermitian_scale`)**:
+For **all** `d, a, b, c, e ∈ ℚ` (`K = ℚ(√(-d))`), the matrix `H = hamilton4x4Matrix a b c e`
+satisfies `H^* H = Δ · I₄` and `H H^* = Δ · I₄` with `Δ = a² + b² + c² + e²`! -/
 theorem hamilton4x4Matrix_hermitian_scale (d a b c e : ℚ) :
     let H := hamilton4x4Matrix a b c e
     let Δ : ℚ := a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2
@@ -455,10 +454,10 @@ theorem hamilton4x4Matrix_hermitian_scale (d a b c e : ℚ) :
     · rw [Fin.sum_univ_four]
       ext <;> dsimp [hamilton4x4Matrix, qmulD, qconjD] <;> ring
 
-/-- **TÜM SANAL KARESEL CİSİMLER `K = ℚ(√(-d))` VE HER `δ > 0` İÇİN EVRENSEL `4 × 4` ÜNİTER
-KALDIRMA (`exists_hamilton4x4_unitary_lift_all_fields`)**:
-Yalnızca `K = ℚ(i)` değil, **keyfi `d ∈ ℚ`** (`K = ℚ(√(-d))`) ve **her `δ > 0`** için `M_4(K)`
-içinde `H^* H = H H^* = δ · I₄` sağlayan açık rasyonel üniter kararlılaştırma matrisi vardır! -/
+/-- **UNIVERSAL `4 × 4` UNITARY LIFT FOR ALL IMAGINARY QUADRATIC FIELDS `K = ℚ(√(-d))` AND EVERY `δ > 0`
+(`exists_hamilton4x4_unitary_lift_all_fields`)**:
+Not only for `K = ℚ(i)`, but for **arbitrary `d ∈ ℚ`** (`K = ℚ(√(-d))`) and **every `δ > 0`**, there exists an
+explicit rational unitary stabilization matrix in `M_4(K)` satisfying `H^* H = H H^* = δ · I₄`! -/
 theorem exists_hamilton4x4_unitary_lift_all_fields (d : ℚ) {δ : ℚ} (hδ : 0 < δ) :
     ∃ a b c e : ℚ,
       a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2 = δ ∧

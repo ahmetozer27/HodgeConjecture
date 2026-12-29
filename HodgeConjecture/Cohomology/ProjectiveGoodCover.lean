@@ -61,7 +61,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: ℙ^N_ℂ(ℂ) İçin Global Hermit Projektör Öklid Gömülmesi ===
+-- === SECTION 1: Global Hermitian Projector Euclidean Embedding for ℙ^N_ℂ(ℂ) ===
 
 /-- Real Euclidean ambient space `M_{N+1}(ℂ) ≅ ℝ^{2(N+1)²}` equipped with the Frobenius (Hilbert–
 Schmidt) `L²` inner product. -/
@@ -367,7 +367,7 @@ theorem projSpaceHermitianEmbed_fderiv_injective (N : ℕ) (i : Fin (N + 1)) (w 
   have hv := congrArg (fun T : (Fin N → ℂ) →L[ℝ] (Fin N → ℂ) ↦ T v) hfd
   exact hu.symm.trans (h1.trans hv)
 
--- === BÖLÜM 2: Her Düzgün Projektif Varyete İçin Global Düzgün Kapalı Öklid Gömülmesi ===
+-- === SECTION 2: Global Smooth Closed Euclidean Embedding for Every Smooth Projective Variety ===
 
 /-- **Global Smooth Euclidean Embedding of a Smooth Projective Variety `X(ℂ)`**:
 composes `e : X ↪ ℙ^N_ℂ` with the Hermitian-projector embedding `ℙ^N_ℂ(ℂ) ↪ projSpaceEmbedSpace N`.
@@ -476,7 +476,7 @@ theorem smoothProjectiveEuclideanEmbed_fderiv_injective {X : Scheme.{u}} {d : �
   exact (projSpaceHermitianEmbed_fderiv_injective.{u} N i (g w)).comp
     (eImm.fderiv_injective c hc e₂ he₂ w hw hy)
 
--- === BÖLÜM 3: İkinci Türev (Hessian) Dışbükeyliği ve Sonlu İyi Örtü İnşası ===
+-- === SECTION 3: Second-Derivative (Hessian) Convexity and Finite Good Cover Construction ===
 
 /-- **Second-Derivative Hessian Convexity Theorem**:
 if `F : E → H` is `C^∞` on an open convex set `B ⊆ E` with uniform first-derivative lower bound
@@ -1044,7 +1044,7 @@ theorem exists_goodCover_smoothProjective {X : Scheme.{u}} {d : ℕ}
     · intro _ _ ⟨x, _⟩
       exact (hne ⟨x⟩).elim
 
--- === BÖLÜM 4: Her Düzgün Projektif Varyete İçin Koşulsuz Tam C^∞ de Rham İzomorfizması ===
+-- === SECTION 4: Unconditional Full C^∞ de Rham Isomorphism for Every Smooth Projective Variety ===
 
 /-- **Unconditional Full `C^∞` de Rham Comparison Bijectivity for EVERY Smooth Projective Variety**:
 `cinfDeRhamToSmoothSingular d (ComplexPoints toSpecC) k` is bijective in every degree `k : ℕ`! -/

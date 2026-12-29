@@ -8,58 +8,58 @@ module
 public import HodgeConjecture.Research.NonCliffordBochnerProjectiveMonadAndGlobalNonShimuraClosure
 
 /-!
-# Faz 131 (Rapor 41): 1. Kapı (Pozitif Çekirdek `n = 5` `𝒜₅`) — Fourier–Mukai Boyut Düşüşü
-# (`D ∈ |k Θ| ⊂ Â₅`, `6 ∣ r_F`), Kübik Weitzenböck Enerjisi `W(M)`, Simpleks–Clifford Sıfır-HKR
-# Katılığı (`su(4)` `W ≡ 0`) ve `ℙ⁵` Rank-6 Beilinson Monad Aşırı-Belirliliği
+# Phase 131 (Report 41): Gate 1 (Positive Kernel `n = 5` `𝒜₅`) — Fourier–Mukai Dimension Drop
+# (`D ∈ |k Θ| ⊂ Â₅`, `6 ∣ r_F`), Cubic Weitzenböck Energy `W(M)`, Simplex–Clifford Zero-HKR
+# Rigidity (`su(4)` `W ≡ 0`), and `ℙ⁵` Rank-6 Beilinson Monad Overdetermination
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 131'in **1. Kapı (Pozitif Çekirdek `n = 5` `𝒜₅`)** üçlü saldırısında
-(**Kapı 1A**: Fourier–Mukai boyut düşüşü `A₅ → D ∈ |k Θ| ⊂ Â₅`; **Kapı 1B**: simetrik-olmayan
-rank-6 `ℙ⁵` Beilinson monadı; **Kapı 1C**: doğrudan küresel HYM kübik Weitzenböck enerjisi
-`W(M)` & noktasal sıfır-HKR simpleks–Clifford katılığı) kanıtlanan beş evrensel teoremi
-Lean 4 çekirdeğinde biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in the Lean 4 kernel five universal theorems proved in the
+triple attack of Phase 131's **Gate 1 (Positive Kernel `n = 5` `𝒜₅`)** (**Gate 1A**: Fourier–Mukai
+dimension drop `A₅ → D ∈ |k Θ| ⊂ Â₅`; **Gate 1B**: non-symmetric rank-6 `ℙ⁵` Beilinson monad;
+**Gate 1C**: direct global HYM cubic Weitzenböck energy `W(M)` & pointwise zero-HKR
+simplex–Clifford rigidity):
 
-## Ana Teoremler
+## Main Theorems
 
-1. `phase131_fm_divisor_bogomolov_rank23_nogo_and_mod6_divisibility` (`131-THM-1`, Kapı 1A):
-   - Düzgün 4-katlı `D ∈ |k Θ| ⊂ Â₅` üzerindeki her `r_F`-ranklı demet `F` için:
-     (i) evrensel Bogomolov pozitifliği `Δ(F) = r_F² (k²/12 + b²/3) > 0` (`∀ a ∈ ℚ`),
-     (ii) sıfır-`c₁` bükümünde `c₄(F₀) = (r_F/10)[(5r_F-42)X² + (10r_F-60)XY + (5r_F-18)Y²]`
-          (sabit diskriminant `+576`) ile **`r_F = 2` ve `r_F = 3` evrensel topolojik No-Go**
-          (`c₄(F₀) < 0` tüm `k, b > 0` için!),
-     (iii) kesin HRR formülü `χ(D, End(F)) = (r_F² k / 6)(32 b⁴ - 20 k² b² - k⁴)`: rasyonel
-           `k, b ≠ 0` için asla sıfır olmaz, ve her `gcd(k, 6) = 1` (özellikle pürüzsüz teta
-           böleni `k = 1`, `Θ ⊂ Â₅`!) ile `b ∈ ℤ` için **`6 ∣ r_F`** zorunludur!
+1. `phase131_fm_divisor_bogomolov_rank23_nogo_and_mod6_divisibility` (`131-THM-1`, Gate 1A):
+   - For every rank-`r_F` sheaf `F` on a smooth 4-fold `D ∈ |k Θ| ⊂ Â₅`:
+     (i) universal Bogomolov positivity `Δ(F) = r_F² (k²/12 + b²/3) > 0` (`∀ a ∈ ℚ`),
+     (ii) in the zero-`c₁` twist, `c₄(F₀) = (r_F/10)[(5r_F-42)X² + (10r_F-60)XY + (5r_F-18)Y²]`
+          (constant discriminant `+576`) gives **`r_F = 2` and `r_F = 3` universal topological No-Go**
+          (`c₄(F₀) < 0` for all `k, b > 0`!),
+     (iii) exact HRR formula `χ(D, End(F)) = (r_F² k / 6)(32 b⁴ - 20 k² b² - k⁴)`: never zero
+           for rational `k, b ≠ 0`, and for every `gcd(k, 6) = 1` (especially the smooth theta
+           divisor `k = 1`, `Θ ⊂ Â₅`!) and `b ∈ ℤ`, **`6 ∣ r_F`** is forced!
 2. `phase131_palindromic_theta_rank6_omega2_sixty_point_gap_and_p4_obstruction` (`131-THM-2`,
-   Kapı 1A):
-   - `Θ ⊂ Â₅` üzerindeki en küçük sağ kalan rank `r_F = 6` (`k = 1, b = 1`) için palindromik
-     Chern polinomu `c(F) = 1 + 3h + 5h² + 5h³ + 3h⁴ ≡ (1+h)(1+h+h²)² (mod h⁵)`, `Δ(F) = 15`,
-     `χ(Θ, End(F)) = 66`, `w(i_* F) = [0, 6, 0, -6, 0, 6]` (FM-ikili `6 cos Θ`), `Ω²_Θ` ile
-     `0, 1, 2, 3` derecelerinde tam çakışma ve `ch₄`'te kesin `-60` nokta farkı (`F_Z`), ayrıca
-     `χ_{ℙ⁴}(F) = 19/2 ∉ ℤ` Gauss geri-çekme engeli.
+   Gate 1A):
+   - For the smallest surviving rank `r_F = 6` (`k = 1, b = 1`) on `Θ ⊂ Â₅`: palindromic
+     Chern polynomial `c(F) = 1 + 3h + 5h² + 5h³ + 3h⁴ ≡ (1+h)(1+h+h²)² (mod h⁵)`, `Δ(F) = 15`,
+     `χ(Θ, End(F)) = 66`, `w(i_* F) = [0, 6, 0, -6, 0, 6]` (FM-dual `6 cos Θ`), exact agreement
+     with `Ω²_Θ` in degrees `0, 1, 2, 3` and exact `-60` point gap in `ch₄` (`F_Z`), as well as
+     the `χ_{ℙ⁴}(F) = 19/2 ∉ ℤ` Gauss pullback obstruction.
 3. `phase131_cubic_weitzenbock_bpst_so3_and_exact_n5_simultaneous_escape` (`131-THM-3`,
-   Kapı 1C):
-   - Düz torus `A_n` üzerindeki kübik Weitzenböck enerjisi `W(M) = ∑ Tr(M_ji [M_ik, M_kj])`
-     (`= ∫ |D̄ F|² ≥ 0`):
-     (i) `n = 2, r = 2` ASD BPST bloğunda HYM + sıfır-HKR (`-6 I₂`) + **`W = +48 > 0`**,
-     (ii) `n = 3, r = 2` `SO(3) × SU(2)` spin-yörünge çözümünde HYM + tam sıfır-HKR
+   Gate 1C):
+   - Cubic Weitzenböck energy `W(M) = ∑ Tr(M_ji [M_ik, M_kj])` (`= ∫ |D̄ F|² ≥ 0`) on the flat
+     torus `A_n`:
+     (i) in the `n = 2, r = 2` ASD BPST block: HYM + zero-HKR (`-6 I₂`) + **`W = +48 > 0`**,
+     (ii) in the `n = 3, r = 2` `SO(3) × SU(2)` spin-orbit solution: HYM + full zero-HKR
           (`-2 δ I₂`) + **`W = +24 > 0`**,
-     (iii) `n = 5, R = 324` (`a=3, b=1, N₂=3, N₁=4, N₀=64`) saf tam-sayı tanığında aynı anda
-           tüm 5 Chern formu (`324 cos ω`) + kuartik Bochner + **`W = +60,480 > 0`**.
+     (iii) in the `n = 5, R = 324` (`a=3, b=1, N₂=3, N₁=4, N₀=64`) pure integer witness:
+           simultaneously all 5 Chern forms (`324 cos ω`) + quartic Bochner + **`W = +60,480 > 0`**.
 4. `phase131_simplex_clifford_zero_hkr_rigidity_and_su4_dirac_cubic_vanishing` (`131-THM-4`,
-   Kapı 1C):
-   - (i) `n = 4, r = 2` düzgün tetrahedron sıfır-HKR çözümü: HYM + tam sıfır-HKR + `W = 0`, ve
-         **%100 doğrusal teğet katılığı** (`∀ p ≠ a, ∀ u ∈ ℂ³`, `u·v_q = 0` tüm `q ∉ {p, a}` için
-         ⇒ `∃ λ, u = λ (v_p - v_a)` — yalnızca `U(4) × SO(3)` ayar yörüngesi!),
-   - (ii) `n = 5, r = 4` beş Öklid Dirac matrisi `G₀..G₄ ∈ su(4)`: tam `Cℓ₅` cebiri
-          `{G_a, G_b} = 2 δ_{ab} I₄`, `Tr(G_a) = 0`, **tüm 125 üçlüde `Tr(G_c [G_a, G_b]) = 0`**,
-          evrensel sonuç: her `n` ve her `A : Fin 5 → Fin n → Fin n → ℂ` için `M_{ij} = ∑ A_a G_a`
-          üzerinde **`W(M) = 0` özdeştir**, ve her 4-simpleks HYM + sıfır-HKR + `W = 0` verir!
-5. `phase131_p5_rk6_beilinson_monad_chern_and_hom_overdetermination` (`131-THM-5`, Kapı 1B):
-   - `HT²(A₅)` kesin 25B Markman Hodge-yeri sabitleyicisi (`15 + 10 = 25`, `rk(σ) = 20`) ve
-     `sin(b Θ)` iptal özdeşliği; `ℙ⁵` rank-6 `Sec₂(𝕊₅⁺)` (`D = -7`) adayı `c = (3,9,13,18,12)`
-     için kesin Beilinson K-teori Chern gerçekleşmesi (`7 Ω¹(1) - Ω⁴(4) - Ω³(3) - 14 𝒪`) ve
-     `Hom` aşırı-belirlilik engeli (`105 < 280` ve `140 < 210`).
+   Gate 1C):
+   - (i) `n = 4, r = 2` regular tetrahedron zero-HKR solution: HYM + full zero-HKR + `W = 0`, and
+         **100% linear tangent rigidity** (`∀ p ≠ a, ∀ u ∈ ℂ³`, `u·v_q = 0` for all `q ∉ {p, a}`
+         ⇒ `∃ λ, u = λ (v_p - v_a)` — only the `U(4) × SO(3)` gauge orbit!),
+   - (ii) `n = 5, r = 4` five Euclidean Dirac matrices `G₀..G₄ ∈ su(4)`: full `Cℓ₅` algebra
+          `{G_a, G_b} = 2 δ_{ab} I₄`, `Tr(G_a) = 0`, **`Tr(G_c [G_a, G_b]) = 0` for all 125 triples**,
+          universal consequence: for every `n` and every `A : Fin 5 → Fin n → Fin n → ℂ`,
+          **`W(M) = 0` identically** on `M_{ij} = ∑ A_a G_a`, and every 4-simplex gives HYM + zero-HKR + `W = 0`!
+5. `phase131_p5_rk6_beilinson_monad_chern_and_hom_overdetermination` (`131-THM-5`, Gate 1B):
+   - Exact 25D Markman Hodge-locus stabilizer of `HT²(A₅)` (`15 + 10 = 25`, `rk(σ) = 20`) and
+     `sin(b Θ)` cancellation identity; exact Beilinson K-theory Chern realization
+     (`7 Ω¹(1) - Ω⁴(4) - Ω³(3) - 14 𝒪`) for the `ℙ⁵` rank-6 `Sec₂(𝕊₅⁺)` (`D = -7`) candidate
+     `c = (3,9,13,18,12)` and `Hom` overdetermination obstruction (`105 < 280` and `140 < 210`).
 -/
 
 namespace HodgeConjecture.Research
@@ -67,10 +67,10 @@ namespace HodgeConjecture.Research
 open scoped BigOperators
 open Matrix
 
--- === 1. KAPI 1A (131-THM-1): FM BOYUT DÜŞÜŞÜ BOGOMOLOV, r_F=2,3 NO-GO & 6 ∣ r_F ===
+-- === 1. GATE 1A (131-THM-1): FM DIMENSION DROP BOGOMOLOV, r_F=2,3 NO-GO & 6 ∣ r_F ===
 
-/-- **Yardımcı (`2` ve `3` için Asal Bölünebilirlik):** `ℤ` üzerinde mod aritmetiği ile
-`(2 ∣ a * b → 2 ∣ a ∨ 2 ∣ b)` ve `(3 ∣ a * b → 3 ∣ a ∨ 3 ∣ b)`. -/
+/-- **Helper (Prime Divisibility for `2` and `3`):** Via modular arithmetic on `ℤ`,
+`(2 ∣ a * b → 2 ∣ a ∨ 2 ∣ b)` and `(3 ∣ a * b → 3 ∣ a ∨ 3 ∣ b)`. -/
 private lemma p131_two_dvd_mul {a b : ℤ} (h : (2 : ℤ) ∣ a * b) :
     (2 : ℤ) ∣ a ∨ (2 : ℤ) ∣ b := by
   by_contra hnot
@@ -91,9 +91,9 @@ private lemma p131_three_dvd_mul {a b : ℤ} (h : (3 : ℤ) ∣ a * b) :
   rcases ha with ha | ha <;> rcases hb with hb | hb <;>
     (rw [Int.mul_emod, ha, hb] at hab; omega)
 
-/-- **Yardımcı (Mod-6 Kalıntı Özdeşliği):** `gcd(k, 6) = 1` olan her tam sayı `k` ve her
-`b : ℤ` için `6 ∤ k * (32 * b ^ 4 - 20 * k ^ 2 * b ^ 2 - k ^ 4)`; hatta `2` ve `3` ile
-bölünmez. -/
+/-- **Helper (Mod-6 Residue Identity):** For every integer `k` with `gcd(k, 6) = 1` and every
+`b : ℤ`, `6 ∤ k * (32 * b ^ 4 - 20 * k ^ 2 * b ^ 2 - k ^ 4)`; in fact, it is divisible by neither
+`2` nor `3`. -/
 private lemma p131_not_dvd_two_or_three_mod6 (k b : ℤ)
     (hk2 : ¬ (2 : ℤ) ∣ k) (hk3 : ¬ (3 : ℤ) ∣ k) :
     ¬ (2 : ℤ) ∣ (k * (32 * b ^ 4 - 20 * k ^ 2 * b ^ 2 - k ^ 4)) ∧
@@ -140,7 +140,7 @@ private lemma p131_not_dvd_two_or_three_mod6 (k b : ℤ)
           simp [Int.sub_emod, Int.mul_emod, hb2m, hb4m, hk2m, hk4m]
         omega
 
-/-- **Yardımcı (`528` Kare-Değildir):** Her `k b : ℚ` (`k ≠ 0`) için
+/-- **Helper (`528` Is Non-Square):** For every `k b : ℚ` (`k ≠ 0`),
 `32 * b ^ 4 - 20 * k ^ 2 * b ^ 2 - k ^ 4 ≠ 0`. -/
 private lemma p131_chi_end_poly_ne_zero (k b : ℚ) (hk : k ≠ 0) :
     32 * b ^ 4 - 20 * k ^ 2 * b ^ 2 - k ^ 4 ≠ 0 := by
@@ -177,19 +177,19 @@ private lemma p131_chi_end_poly_ne_zero (k b : ℚ) (hk : k ≠ 0) :
   rw [q.reduced.gcd_eq_one] at h3g
   omega
 
-/-- **131-THM-1 (Fourier–Mukai Boyut Düşüşü `A₅ → D ∈ |k Θ| ⊂ Â₅`: Evrensel Bogomolov,
-`r_F = 2, 3` Topolojik No-Go ve Nükleer `6 ∣ r_F` Bölünebilirlik Teoremi):**
-Düzgün 4-katlı `D ∈ |k Θ| ⊂ Â₅` üzerindeki her `r_F`-ranklı vektör demeti `F` için
+/-- **131-THM-1 (Fourier–Mukai Dimension Drop `A₅ → D ∈ |k Θ| ⊂ Â₅`: Universal Bogomolov,
+`r_F = 2, 3` Topological No-Go, and Nuclear `6 ∣ r_F` Divisibility Theorem):**
+For every rank-`r_F` vector bundle `F` on a smooth 4-fold `D ∈ |k Θ| ⊂ Â₅`
 (`ch(F) = r_F · Td(N_D) · e^{a h} · sin(b h)/(b h)`):
-1. **Evrensel Bogomolov Pozitifliği:** Tüm `r_F, k, b > 0` ve her büküm `a ∈ ℚ` için
+1. **Universal Bogomolov Positivity:** For all `r_F, k, b > 0` and every twist `a ∈ ℚ`,
    `Δ(F) = c₁(F)² - 2 r_F ch₂(F) = r_F² (k²/12 + b²/3) > 0`.
-2. **`r_F = 2, 3` Evrensel Topolojik No-Go:** Sıfır-`c₁` bükümünde (`a = -k/2`)
-   `c₁(F₀) = c₃(F₀) = 0`, `X = k²/24 > 0`, `Y = b²/6 > 0` iken
-   `c₄(F₀) = (r_F/10)[(5 r_F - 42) X² + (10 r_F - 60) X Y + (5 r_F - 18) Y²]` (her `r_F` için
-   diskriminant `+576`), ve **`r_F = 2` ile `r_F = 3` için `c₄(F₀) < 0` kesindir!**
-3. **Nükleer HRR Mod-6 Bölünebilirlik Yasası:** `χ(D, End(F)) = (r_F² k / 6)(32 b⁴ - 20 k² b² - k⁴)`
-   hiçbir `r_F, k, b ≠ 0` rasyoneli için sıfır olmaz; ayrıca `gcd(k, 6) = 1` olan her tam sayı `k`
-   (özellikle `k = 1` düzgün teta böleni `Θ ⊂ Â₅`!) ve her `b, r_F : ℤ` için
+2. **`r_F = 2, 3` Universal Topological No-Go:** In the zero-`c₁` twist (`a = -k/2`),
+   `c₁(F₀) = c₃(F₀) = 0`, and with `X = k²/24 > 0`, `Y = b²/6 > 0`,
+   `c₄(F₀) = (r_F/10)[(5 r_F - 42) X² + (10 r_F - 60) X Y + (5 r_F - 18) Y²]` (discriminant
+   `+576` for every `r_F`), and **`c₄(F₀) < 0` strictly for `r_F = 2` and `r_F = 3`!**
+3. **Nuclear HRR Mod-6 Divisibility Law:** `χ(D, End(F)) = (r_F² k / 6)(32 b⁴ - 20 k² b² - k⁴)`
+   never vanishes for any nonzero rationals `r_F, k, b ≠ 0`; moreover, for every integer `k` with
+   `gcd(k, 6) = 1` (in particular the `k = 1` smooth theta divisor `Θ ⊂ Â₅`!) and every `b, r_F : ℤ`,
    `6 ∣ r_F² k (32 b⁴ - 20 k² b² - k⁴) → 6 ∣ r_F`! -/
 public theorem phase131_fm_divisor_bogomolov_rank23_nogo_and_mod6_divisibility :
     (∀ (rF k b a : ℚ), 0 < rF → 0 < k → 0 < b →
@@ -255,21 +255,21 @@ public theorem phase131_fm_divisor_bogomolov_rank23_nogo_and_mod6_divisibility :
       · exact absurd hrest hnd3
     omega
 
--- === 2. KAPI 1A (131-THM-2): PALİNDROMİK r_F = 6 Θ-DEMETİ, Ω²_Θ 60-NOKTA FARKI & ℙ⁴ ENGELİ ===
+-- === 2. GATE 1A (131-THM-2): PALINDROMIC r_F = 6 Θ-BUNDLE, Ω²_Θ 60-POINT GAP & ℙ⁴ OBSTRUCTION ===
 
-/-- **131-THM-2 (Düzgün Teta Böleni `Θ ⊂ Â₅` Üzerinde Minimal Palindromik `r_F = 6` Demeti,
-`Ω²_Θ` 60-Nokta Farkı ve `ℙ⁴` Gauss Geri-Çekme Engeli):**
-`r_F = 6, k = 1, b = 1, a = 0` için:
-1. Palindromik Chern polinomu `c(F) = 1 + 3h + 5h² + 5h³ + 3h⁴ ≡ (1 + h)(1 + h + h²)² (mod h⁵)`,
+/-- **131-THM-2 (Minimal Palindromic `r_F = 6` Bundle on the Smooth Theta Divisor `Θ ⊂ Â₅`,
+`Ω²_Θ` 60-Point Gap, and `ℙ⁴` Gauss Pullback Obstruction):**
+For `r_F = 6, k = 1, b = 1, a = 0`:
+1. Palindromic Chern polynomial `c(F) = 1 + 3h + 5h² + 5h³ + 3h⁴ ≡ (1 + h)(1 + h + h²)² (mod h⁵)`,
    `ch(F) = [6, 3, -1/2, -1/2, -1/24]`, `Δ(F) = 15`, `χ(Θ, End(F)) = 66`, `χ(Θ, End₀(F)) = 65`.
-2. İleri-itme `ch(i_* F) = (1 - e^{-h}) ch(F) = [0, 6, 0, -1, 0, 1/20]` ⇒
-   `w(i_* F) = [0, 6, 0, -6, 0, 6]` (FM-ikili `6 cos Θ`).
+2. Pushforward `ch(i_* F) = (1 - e^{-h}) ch(F) = [0, 6, 0, -1, 0, 1/20]` ⇒
+   `w(i_* F) = [0, 6, 0, -6, 0, 6]` (FM-dual `6 cos Θ`).
 3. `Ω²_Θ` (`ch(Ω²_Θ) = 10 - 5 e^{-h} + e^{-2h} = [6, 3, -1/2, -1/2, 11/24]`,
-   `c(Ω²_Θ) = 1 + 3h + 5h² + 5h³ + 0 h⁴`): `0, 1, 2, 3` derecelerinde `F` ile **özdeş**,
-   `ch₄(F) - ch₄(Ω²_Θ) = -1/2` ⇒ `∫_Θ (ch₄(F) - ch₄(Ω²_Θ)) = 120 * (-1/2) = -60` nokta
+   `c(Ω²_Θ) = 1 + 3h + 5h² + 5h³ + 0 h⁴`): **identical** to `F` in degrees `0, 1, 2, 3`,
+   `ch₄(F) - ch₄(Ω²_Θ) = -1/2` ⇒ `∫_Θ (ch₄(F) - ch₄(Ω²_Θ)) = 120 * (-1/2) = -60` points
    (`w(i_* Ω²_Θ) = [0, 6, 0, -6, 0, 66] = w(i_* F) + 60 [pt]`).
-4. `ℙ⁴` Gauss geri-çekme engeli: `Td(ℙ⁴) = [1, 5/2, 35/12, 25/12, 1]` ile
-   `χ_{ℙ⁴}(F) = 19/2 ∉ ℤ` (oysa `χ_Θ(F) = 6 ∈ ℤ`, `χ_{ℙ⁴}(Ω²_Θ) = 10 ∈ ℤ`). -/
+4. `ℙ⁴` Gauss pullback obstruction: with `Td(ℙ⁴) = [1, 5/2, 35/12, 25/12, 1]`,
+   `χ_{ℙ⁴}(F) = 19/2 ∉ ℤ` (whereas `χ_Θ(F) = 6 ∈ ℤ`, `χ_{ℙ⁴}(Ω²_Θ) = 10 ∈ ℤ`). -/
 public theorem phase131_palindromic_theta_rank6_omega2_sixty_point_gap_and_p4_obstruction :
     (∀ h : ℚ,
       (1 + h) * (1 + h + h ^ 2) ^ 2 =
@@ -313,18 +313,17 @@ public theorem phase131_palindromic_theta_rank6_omega2_sixty_point_gap_and_p4_ob
   have h2z : 2 * m = 19 := by exact_mod_cast h2
   omega
 
--- === 3. KAPI 1C (131-THM-3): KÜBİK WEITZENBÖCK ENERJİSİ W(M) & n = 5 ÜÇLÜ-DUVAR KAÇIŞI ===
+-- === 3. GATE 1C (131-THM-3): CUBIC WEITZENBÖCK ENERGY W(M) & n = 5 TRIPLE-WALL ESCAPE ===
 
-/-- Düz kompleks torus `A_n` üzerindeki HYM eğrilik bloğu
-`M : Fin n → Fin n → Matrix (Fin r) (Fin r) R` için kesin kübik Weitzenböck enerjisi
-`W(M) = ∑_{i,j,k} Tr(M_ji [M_ik, M_kj])`.
-Kompakt düz `A_n` üzerinde kısmi integrasyonla `∫_{A_n} ∑ |D̄_k M_ij|² = ∫_{A_n} W(M)` verir. -/
+/-- Exact cubic Weitzenböck energy `W(M) = ∑_{i,j,k} Tr(M_ji [M_ik, M_kj])` for an HYM curvature
+block `M : Fin n → Fin n → Matrix (Fin r) (Fin r) R` on the flat complex torus `A_n`.
+Integration by parts on the compact flat `A_n` gives `∫_{A_n} ∑ |D̄_k M_ij|² = ∫_{A_n} W(M)`. -/
 public def p131WeitzW {R : Type*} [CommRing R] (n r : ℕ)
     (M : Fin n → Fin n → Matrix (Fin r) (Fin r) R) : R :=
   ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
     Matrix.trace (M j i * (M i k * M k j - M k j * M i k))
 
-/-- `n = 2, r = 2` ASD BPST anlık (instanton) bloğu (saf tam sayılar `ℤ`). -/
+/-- `n = 2, r = 2` ASD BPST instanton block (pure integers `ℤ`). -/
 public def p131BPST2 : Fin 2 → Fin 2 → Matrix (Fin 2) (Fin 2) ℤ
   | 0, 0 => !![1, 0; 0, -1]
   | 0, 1 => !![0, 2; 0, 0]
@@ -337,7 +336,7 @@ public def p131Pauli : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ
   | 1 => !![0, -Complex.I; Complex.I, 0]
   | 2 => !![1, 0; 0, -1]
 
-/-- **Yardımcı (Pauli `Cℓ₃` Antikomütatörü):** `{σ_a, σ_b} = 2 δ_{ab} I₂`. -/
+/-- **Helper (Pauli `Cℓ₃` Anticommutator):** `{σ_a, σ_b} = 2 δ_{ab} I₂`. -/
 private lemma p131_pauli_anticomm (a b : Fin 3) :
     p131Pauli a * p131Pauli b + p131Pauli b * p131Pauli a =
       (if a = b then (2 : ℂ) else 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
@@ -347,7 +346,7 @@ private lemma p131_pauli_anticomm (a b : Fin 3) :
     · apply Complex.ext <;>
         norm_num [p131Pauli, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- **Yardımcı (Pauli Doğrusal Kombinasyon Antikomütatörü):**
+/-- **Helper (Pauli Linear Combination Anticommutator):**
 `{∑ u_a σ_a, ∑ v_b σ_b} = (2 ∑ u_a v_a) I₂`. -/
 private lemma p131_pauli_lin_anticomm (u v : Fin 3 → ℂ) :
     (∑ a : Fin 3, u a • p131Pauli a) * (∑ b : Fin 3, v b • p131Pauli b) +
@@ -391,7 +390,7 @@ private lemma p131_pauli_lin_anticomm (u v : Fin 3 → ℂ) :
     · intro h; exact absurd (Finset.mem_univ a) h
   rw [hsimp, ← Finset.sum_smul, ← Finset.mul_sum]
 
-/-- `so(3) ⊂ su(3)` Hermityen üreteçleri `L₀, L₁, L₂`. -/
+/-- Hermitian generators `L₀, L₁, L₂` of `so(3) ⊂ su(3)`. -/
 private def p131SO3Gen : Fin 3 → Fin 3 → Fin 3 → ℂ
   | 0, 0, 1 => Complex.I
   | 0, 1, 0 => -Complex.I
@@ -401,22 +400,22 @@ private def p131SO3Gen : Fin 3 → Fin 3 → Fin 3 → ℂ
   | 2, 2, 1 => -Complex.I
   | _, _, _ => 0
 
-/-- `n = 3, r = 2` `SO(3) × SU(2)` spin-yörünge eğriliği `M = -∑_a L_a ⊗ σ_a` (`W = +24 > 0`). -/
+/-- `n = 3, r = 2` `SO(3) × SU(2)` spin-orbit curvature `M = -∑_a L_a ⊗ σ_a` (`W = +24 > 0`). -/
 public def p131SO3SpinOrbit : Fin 3 → Fin 3 → Matrix (Fin 2) (Fin 2) ℂ :=
   fun i j => -∑ a : Fin 3, (p131SO3Gen a i j) • p131Pauli a
 
-/-- **131-THM-3 (Kübik Weitzenböck Enerjisi `W(M)`: `n = 2` BPST (`W = +48`),
-`n = 3` `SO(3) × SU(2)` (`W = +24`) ve `n = 5` `R = 324` Eşzamanlı Üçlü-Duvar Kaçışı):**
-1. `n = 2, r = 2` ASD BPST bloğu: HYM `M 0 0 + M 1 1 = 0`, tam sıfır-HKR
-   `{M 0 0, M 1 1} - {M 0 1, M 1 0} = -6 I₂`, ve **`p131WeitzW 2 2 p131BPST2 = 48 > 0`**.
-2. `n = 3, r = 2` `SO(3) × SU(2)` spin-yörünge eğriliği: HYM `∑ k, M k k = 0`, tüm
-   `p, q, a, b : Fin 3` için tam sıfır-HKR
+/-- **131-THM-3 (Cubic Weitzenböck Energy `W(M)`: `n = 2` BPST (`W = +48`),
+`n = 3` `SO(3) × SU(2)` (`W = +24`), and `n = 5` `R = 324` Simultaneous Triple-Wall Escape):**
+1. `n = 2, r = 2` ASD BPST block: HYM `M 0 0 + M 1 1 = 0`, full zero-HKR
+   `{M 0 0, M 1 1} - {M 0 1, M 1 0} = -6 I₂`, and **`p131WeitzW 2 2 p131BPST2 = 48 > 0`**.
+2. `n = 3, r = 2` `SO(3) × SU(2)` spin-orbit curvature: HYM `∑ k, M k k = 0`, full zero-HKR
+   for all `p, q, a, b : Fin 3`,
    `{M p a, M q b} - {M p b, M q a} = -2 (δ_{pa}δ_{qb} - δ_{pb}δ_{qa}) I₂`,
-   ve **`p131WeitzW 3 2 p131SO3SpinOrbit = 24 > 0`**.
-3. `n = 5, R = 324` (`a = 3, b = 1, N₂ = 3, N₁ = 4, N₀ = 64`) saf tam-sayı `S₅`-ortalamalı
-   BPST + çarpım-BPST tanığı aynı anda tüm 5 Chern formunu (`324 cos ω`: `R = 324`,
-   `ch₂ = -324`, `ch₄ = +324`), pozitif kuartik Bochner'i VE sıkı pozitif kübik Weitzenböck
-   enerjisini **`W = 48 * 3³ * 40 + 192 * 1³ * 45 = +60,480 > 0`** kırar! -/
+   and **`p131WeitzW 3 2 p131SO3SpinOrbit = 24 > 0`**.
+3. `n = 5, R = 324` (`a = 3, b = 1, N₂ = 3, N₁ = 4, N₀ = 64`) pure-integer `S₅`-averaged
+   BPST + product-BPST witness simultaneously breaks all 5 Chern forms (`324 cos ω`: `R = 324`,
+   `ch₂ = -324`, `ch₄ = +324`), the positive quartic Bochner, AND the strictly positive cubic
+   Weitzenböck energy **`W = 48 * 3³ * 40 + 192 * 1³ * 45 = +60,480 > 0`**! -/
 public theorem phase131_cubic_weitzenbock_bpst_so3_and_exact_n5_simultaneous_escape :
     -- (1) n = 2, r = 2 ASD BPST exact integer verification
     (p131BPST2 0 0 + p131BPST2 1 1 = 0 ∧
@@ -482,20 +481,20 @@ public theorem phase131_cubic_weitzenbock_bpst_so3_and_exact_n5_simultaneous_esc
     simp only [p131WeitzW, hterm, Fin.sum_univ_three]
     norm_num
 
--- === 4. KAPI 1C (131-THM-4): SİMPLEKS–CLİFFORD SIFIR-HKR KATILIĞI & su(4) W ≡ 0 ===
+-- === 4. GATE 1C (131-THM-4): SIMPLEX–CLIFFORD ZERO-HKR RIGIDITY & su(4) W ≡ 0 ===
 
-/-- Düzgün tetrahedron köşeleri `v₀..v₃ ∈ ℝ³` (`‖v_k‖² = 3`, `v_j · v_k = -1`). -/
+/-- Regular tetrahedron vertices `v₀..v₃ ∈ ℝ³` (`‖v_k‖² = 3`, `v_j · v_k = -1`). -/
 public def p131TetVert : Fin 4 → Fin 3 → ℂ
   | 0 => ![1, 1, 1]
   | 1 => ![1, -1, -1]
   | 2 => ![-1, 1, -1]
   | 3 => ![-1, -1, 1]
 
-/-- `n = 4, r = 2` tetrahedron sıfır-HKR eğriliği `M_{ij} = δ_{ij} (v_i · σ)`. -/
+/-- `n = 4, r = 2` tetrahedron zero-HKR curvature `M_{ij} = δ_{ij} (v_i · σ)`. -/
 public def p131TetCurv : Fin 4 → Fin 4 → Matrix (Fin 2) (Fin 2) ℂ :=
   fun i j => if i = j then ∑ a : Fin 3, (p131TetVert i a) • p131Pauli a else 0
 
-/-- Beş Öklid Dirac matrisi `G₀..G₄ ∈ su(4)` (`{G_a, G_b} = 2 δ_{ab} I₄`, `Tr(G_a) = 0`). -/
+/-- Five Euclidean Dirac matrices `G₀..G₄ ∈ su(4)` (`{G_a, G_b} = 2 δ_{ab} I₄`, `Tr(G_a) = 0`). -/
 public def p131Dirac5 : Fin 5 → Matrix (Fin 4) (Fin 4) ℂ
   | 0 => !![0, 0, 1, 0; 0, 0, 0, 1; 1, 0, 0, 0; 0, 1, 0, 0]
   | 1 => !![0, 0, -Complex.I, 0; 0, 0, 0, -Complex.I; Complex.I, 0, 0, 0; 0, Complex.I, 0, 0]
@@ -503,7 +502,7 @@ public def p131Dirac5 : Fin 5 → Matrix (Fin 4) (Fin 4) ℂ
   | 3 => !![0, -Complex.I, 0, 0; Complex.I, 0, 0, 0; 0, 0, 0, Complex.I; 0, 0, -Complex.I, 0]
   | 4 => !![1, 0, 0, 0; 0, -1, 0, 0; 0, 0, -1, 0; 0, 0, 0, 1]
 
-/-- Gauss tam sayıları `ℤ[i]` için çift gösterim ve `ℂ`'ye gömülüm (`decide` hızlandırması). -/
+/-- Pair representation for Gaussian integers `ℤ[i]` and embedding into `ℂ` (`decide` speedup). -/
 private def p131GToC (z : ℤ × ℤ) : ℂ := (z.1 : ℂ) + (z.2 : ℂ) * Complex.I
 
 private def p131GAdd (x y : ℤ × ℤ) : ℤ × ℤ := (x.1 + y.1, x.2 + y.2)
@@ -558,7 +557,7 @@ private lemma p131_dirac5G_anticomm_ok :
       p131Dirac5GAnticomm a b x y = if a = b ∧ x = y then (2, 0) else (0, 0) := by
   decide
 
-/-- **Yardımcı (`su(4)` 5-Dirac `Cℓ₅` Antikomütatörü — Gauss Tam Sayısı `decide`):**
+/-- **Helper (`su(4)` 5-Dirac `Cℓ₅` Anticommutator — Gaussian Integer `decide`):**
 `{G_a, G_b} = 2 δ_{ab} I₄`. -/
 private lemma p131_dirac5_anticomm (a b : Fin 5) :
     p131Dirac5 a * p131Dirac5 b + p131Dirac5 b * p131Dirac5 a =
@@ -573,9 +572,9 @@ private lemma p131_dirac5_anticomm (a b : Fin 5) :
   by_cases hab : a = b <;> by_cases hxy : x = y <;>
     simp [hab, hxy, p131GToC]
 
-/-- **Yardımcı (`su(4)` 5-Dirac Kübik İz Sıfırlanması — Saf Cebirsel Kanıt):**
-`{G_a, G_b} = 2 δ_{ab} I₄` ve `Tr(G_a) = 0` sağlayan beş Dirac matrisinde tüm `a, b, c : Fin 5`
-üçlüleri için `Tr(G_c [G_a, G_b]) = 0` (`d ∉ {a, b, c}` seçimiyle `Tr = -Tr`). -/
+/-- **Helper (`su(4)` 5-Dirac Cubic Trace Vanishing — Purely Algebraic Proof):**
+For five Dirac matrices satisfying `{G_a, G_b} = 2 δ_{ab} I₄` and `Tr(G_a) = 0`,
+`Tr(G_c [G_a, G_b]) = 0` for all triples `a, b, c : Fin 5` (choosing `d ∉ {a, b, c}` gives `Tr = -Tr`). -/
 private lemma p131_dirac5_cubic_trace_zero
     (hDirac : ∀ a b : Fin 5,
       p131Dirac5 a * p131Dirac5 b + p131Dirac5 b * p131Dirac5 a =
@@ -654,23 +653,23 @@ private lemma p131_dirac5_cubic_trace_zero
           linear_combination hself
         exact (mul_eq_zero.mp h2).resolve_left (by norm_num)
 
-/-- **131-THM-4 (Simpleks–Clifford Sıfır-HKR Ailesi, `n = 4, r = 2` %100 Teğet Katılığı ve
-Evrensel `su(4)` 5-Dirac Kübik Weitzenböck Sıfırlanması `W ≡ 0`):**
-1. **`n = 4, r = 2` Tetrahedron Sıfır-HKR Çözümü & %100 Teğet Katılığı:**
-   - `p131TetCurv` hem HYM (`∑ k, M k k = 0`), hem tüm `p, q, a, b : Fin 4` için tam sıfır-HKR
-     (`C = -2(δ_{pa}δ_{qb} - δ_{pb}δ_{qa}) I₂`), hem de **`p131WeitzW 4 2 p131TetCurv = 0`** verir!
-   - **Doğrusal Teğet Katılığı:** Her `p ≠ a` (`Fin 4`) ve her `u : Fin 3 → ℂ` için, geri kalan
-     her iki `q ∉ {p, a}` yönünde `∑ c, u c * v_q c = 0` (`{dM_{pa}, H_q} = 0`) sağlanıyorsa
-     `∃ λ : ℂ, ∀ c, u c = λ * (v_p c - v_a c)` (yalnızca 1B `U(4)/T⁴` ayar yörüngesi!).
-2. **`n = 5, r = 4` Beş Öklid Dirac Matrisi `G₀..G₄ ∈ su(4)` & Evrensel `W ≡ 0`:**
-   - Tam `Cℓ₅` cebiri `{G_a, G_b} = 2 δ_{ab} I₄` ve `Tr(G_a) = 0`,
-   - Tüm `125` üçlüde `Tr(G_c [G_a, G_b]) = 0`,
-   - **Evrensel Sonuç:** Her `n : ℕ` ve keyfî 5 matris `A : Fin 5 → Fin n → Fin n → ℂ` için
-     `M_{ij} = ∑_a A_a(i, j) • G_a` eğriliğinde **`p131WeitzW n 4 M = 0` özdeştir!**
-3. **4-Simpleks Sıfır-HKR Teoremi (`n = 5, r = 4`):** `∑_k v_k = 0` ve
-   `∑_a v_{j a} v_{k a} = 5 δ_{jk} - 1` sağlayan her `v : Fin 5 → Fin 4 → ℂ` için
-   `H_k = ∑_{a : Fin 4} v_{k a} • G_a` HYM (`∑_k H_k = 0`) ve tam sıfır-HKR
-   (`∀ j ≠ k, H_j * H_k + H_k * H_j = (-2 : ℂ) • 1`) ile `W = 0` sağlar! -/
+/-- **131-THM-4 (Simplex–Clifford Zero-HKR Family, `n = 4, r = 2` 100% Tangent Rigidity, and
+Universal `su(4)` 5-Dirac Cubic Weitzenböck Vanishing `W ≡ 0`):**
+1. **`n = 4, r = 2` Tetrahedron Zero-HKR Solution & 100% Tangent Rigidity:**
+   - `p131TetCurv` yields both HYM (`∑ k, M k k = 0`), full zero-HKR for all `p, q, a, b : Fin 4`
+     (`C = -2(δ_{pa}δ_{qb} - δ_{pb}δ_{qa}) I₂`), and **`p131WeitzW 4 2 p131TetCurv = 0`**!
+   - **Linear Tangent Rigidity:** For every `p ≠ a` (`Fin 4`) and every `u : Fin 3 → ℂ`, if
+     `∑ c, u c * v_q c = 0` (`{dM_{pa}, H_q} = 0`) holds in both remaining `q ∉ {p, a}` directions, then
+     `∃ λ : ℂ, ∀ c, u c = λ * (v_p c - v_a c)` (only the 1D `U(4)/T⁴` gauge orbit!).
+2. **`n = 5, r = 4` Five Euclidean Dirac Matrices `G₀..G₄ ∈ su(4)` & Universal `W ≡ 0`:**
+   - Full `Cℓ₅` algebra `{G_a, G_b} = 2 δ_{ab} I₄` and `Tr(G_a) = 0`,
+   - `Tr(G_c [G_a, G_b]) = 0` across all `125` triples,
+   - **Universal Consequence:** For every `n : ℕ` and arbitrary 5 matrices `A : Fin 5 → Fin n → Fin n → ℂ`,
+     for the curvature `M_{ij} = ∑_a A_a(i, j) • G_a`, **`p131WeitzW n 4 M = 0` holds identically!**
+3. **4-Simplex Zero-HKR Theorem (`n = 5, r = 4`):** For every `v : Fin 5 → Fin 4 → ℂ` satisfying
+   `∑_k v_k = 0` and `∑_a v_{j a} v_{k a} = 5 δ_{jk} - 1`,
+   `H_k = ∑_{a : Fin 4} v_{k a} • G_a` satisfies HYM (`∑_k H_k = 0`) and full zero-HKR
+   (`∀ j ≠ k, H_j * H_k + H_k * H_j = (-2 : ℂ) • 1`) together with `W = 0`! -/
 public theorem phase131_simplex_clifford_zero_hkr_rigidity_and_su4_dirac_cubic_vanishing :
     -- (1) n = 4, r = 2 Tetrahedron HYM + exact zero-HKR + W = 0 + 100% tangent rigidity
     ((∑ k : Fin 4, p131TetCurv k k = 0) ∧
@@ -930,27 +929,27 @@ public theorem phase131_simplex_clifford_zero_hkr_rigidity_and_su4_dirac_cubic_v
         · simp [h2]
       · simp [h1]
 
--- === 5. KAPI 1B (131-THM-5): 25B MARKMAN SABİTLEYİCİSİ & ℙ⁵ RANK-6 BEILINSON MONAD ENGELİ ===
+-- === 5. GATE 1B (131-THM-5): 25D MARKMAN STABILIZER & ℙ⁵ RANK-6 BEILINSON MONAD OBSTRUCTION ===
 
-/-- `ℙ⁵` üzerindeki `Ω^k(k)` demetinin `m`-inci Chern karakter bileşeni (`0 ≤ k, m ≤ 5`). -/
+/-- The `m`-th Chern character component (`0 ≤ k, m ≤ 5`) of the sheaf `Ω^k(k)` on `ℙ⁵`. -/
 public def p131ChOmP5 (k m : ℕ) : ℚ :=
   ∑ j ∈ Finset.range (k + 1),
     ((-1 : ℚ) ^ j * (Nat.choose 6 (k - j) : ℚ) * (j : ℚ) ^ m) / (Nat.factorial m : ℚ)
 
-/-- **131-THM-5 (25B Markman `HT²(A₅)` Hodge-Yeri Sabitleyicisi ve `ℙ⁵` Rank-6 `Sec₂(𝕊₅⁺)`
-Beilinson Monad Chern Gerçekleşmesi + `Hom` Aşırı-Belirlilik Engeli):**
-1. **`HT²(A₅)` 25B Sabitleyicisi:** `dim HT²(A₅) = 10 + 25 + 10 = 45`, Siegel 15B + Markman
-   10B `(β, 0, s b² Θ#(β))` = `25B` sabitleyici (`rk(σ) = 20`); her `b, s : ℚ` için
-   `sin(b Θ)` üzerinde `(-s b³ + s b² · b) = 0` ve `(s b⁵ - s b² · b³) = 0` özdeş iptal.
-2. **Kapı 1B `ℙ⁵` Rank-6 `D = -7` Beilinson K-Teori Gerçekleşmesi:**
-   `[7 Ω¹(1) - Ω⁴(4) - Ω³(3) - 14 𝒪]` sanal demetinin Chern karakteri tam olarak
-   `[6, 3, -9/2, -5/2, 1/8, 11/40]` olup Newton–Girard ile `c₁..c₅ = (3, 9, 13, 18, 12)`
-   (`u = -1, v = 2, D = u² - 4v = -7 < 0`, `Δ = 2·6·9 - 5·3² = 63 > 0`) verir!
-3. **`Hom` Aşırı-Belirlilik Engeli:** `0 → Ω⁴(4) ⊕ Ω³(3) → Ω¹(1)⁷ → 𝒪¹⁴ → 0` monadında:
+/-- **131-THM-5 (25D Markman `HT²(A₅)` Hodge-Locus Stabilizer and `ℙ⁵` Rank-6 `Sec₂(𝕊₅⁺)`
+Beilinson Monad Chern Realization + `Hom` Overdetermination Obstruction):**
+1. **`HT²(A₅)` 25D Stabilizer:** `dim HT²(A₅) = 10 + 25 + 10 = 45`, Siegel 15D + Markman
+   10D `(β, 0, s b² Θ#(β))` = `25D` stabilizer (`rk(σ) = 20`); for every `b, s : ℚ`,
+   on `sin(b Θ)` there is identical cancellation `(-s b³ + s b² · b) = 0` and `(s b⁵ - s b² · b³) = 0`.
+2. **Gate 1B `ℙ⁵` Rank-6 `D = -7` Beilinson K-Theory Realization:**
+   The Chern character of the virtual bundle `[7 Ω¹(1) - Ω⁴(4) - Ω³(3) - 14 𝒪]` is exact
+   `[6, 3, -9/2, -5/2, 1/8, 11/40]`, which via Newton–Girard gives `c₁..c₅ = (3, 9, 13, 18, 12)`
+   (`u = -1, v = 2, D = u² - 4v = -7 < 0`, `Δ = 2·6·9 - 5·3² = 63 > 0`)!
+3. **`Hom` Overdetermination Obstruction:** In the monad `0 → Ω⁴(4) ⊕ Ω³(3) → Ω¹(1)⁷ → 𝒪¹⁴ → 0`:
    - `dim Hom(Ω³(3), Ω¹(1)⁷) = 7 · C(6,2) = 105 < 280 = 14 · C(6,3) = dim Hom(Ω³(3), 𝒪¹⁴)`
-     (`175` fazla denklem!),
+     (`175` excess equations!),
    - `dim Hom(Ω⁴(4), Ω¹(1)⁷) = 7 · C(6,3) = 140 < 210 = 14 · C(6,4) = dim Hom(Ω⁴(4), 𝒪¹⁴)`
-     (`70` fazla denklem!). -/
+     (`70` excess equations!). -/
 public theorem phase131_p5_rk6_beilinson_monad_chern_and_hom_overdetermination :
     -- (1) HT^2(A_5) 25D Markman stabilizer & sin(b Theta) exact cancellation
     ((10 : ℕ) + 25 + 10 = 45 ∧ 15 + 10 = 25 ∧ 45 - 25 = 20 ∧
@@ -978,10 +977,10 @@ public theorem phase131_p5_rk6_beilinson_monad_chern_and_hom_overdetermination :
   · simp [p131ChOmP5, Finset.sum_range_succ, Nat.factorial, Nat.choose]
     norm_num
 
--- === 6. FAZ 131 ANA SENTEZ TEOREMİ ===
+-- === 6. PHASE 131 MASTER SYNTHESIS THEOREM ===
 
-/-- **Faz 131 Ana Sentez Teoremi (Rapor 41):** 1. Kapı (Pozitif Çekirdek `n = 5` `𝒜₅`) üçlü
-saldırısının beş evrensel teoremini (`131-THM-1..5`) sıfır `sorry` ile birleştirir. -/
+/-- **Phase 131 Master Synthesis Theorem (Report 41):** Combines the five universal theorems (`131-THM-1..5`) of the Gate 1 (Positive Kernel `n = 5` `𝒜₅`) triple
+attack with zero `sorry`. -/
 public theorem phase131_markman_hkr_cubic_weitzenbock_theta_divisor_and_simplex_rigidity_master :
     -- 131-THM-1: FM divisor Bogomolov + rank-2,3 No-Go + 6 | r_F
     ((∀ (rF k b : ℤ), ¬ (2 : ℤ) ∣ k → ¬ (3 : ℤ) ∣ k →

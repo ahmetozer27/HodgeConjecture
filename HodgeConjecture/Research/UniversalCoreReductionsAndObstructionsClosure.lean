@@ -8,87 +8,87 @@ module
 public import HodgeConjecture.Research.Weil4UniversalQ16RealPluckerAllRankPruningAndA4FMSurface
 
 /-!
-# Faz 137–140 (Rapor 46): Bölünmemiş Weil 6-Katlı Kuadratik-Bölünme İndirgemesi (`139-THM-QS`),
-# Monodromi–Nikulin & Grothendieck-İz Katılıkları (`138-THM-1`, `138-THM-Q4`),
-# Ueno–Hartshorne–Serre & Shephard–Todd Sınırları (`139-W2/W3`),
-# Tüm-Rank RM `Sec₄` Bando–Siu + Wang Yang–Mills Katılığı (`140-THM-RM-SEC4`),
-# Oh–Thomas `K3 × K3` / K3-Kategori Kapanışları (`140-THM-OT-K3xK3`, `140-THM-K3CAT-OT`)
-# ve Hipergeometrik-Olmayan 5 Grassmannian CY4 Sertifikası (`140-W4`)
+# Phase 137–140 (Report 46): Unsplit Weil 6-Fold Quadratic-Splitting Reduction (`139-THM-QS`),
+# Monodromy–Nikulin & Grothendieck-Trace Rigidities (`138-THM-1`, `138-THM-Q4`),
+# Ueno–Hartshorne–Serre & Shephard–Todd Bounds (`139-W2/W3`),
+# All-Rank RM `Sec₄` Bando–Siu + Wang Yang–Mills Rigidity (`140-THM-RM-SEC4`),
+# Oh–Thomas `K3 × K3` / K3-Category Closures (`140-THM-OT-K3xK3`, `140-THM-K3CAT-OT`)
+# and 5 Non-Hypergeometric Grassmannian CY4 Certificates (`140-W4`)
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 137–140 boyunca Clay Milenyum çekirdeği üzerinde kanıtlanan altı evrensel
-teoremi ve birleşik ana sentezi Lean 4 + Mathlib4 çekirdeğinde eksiksiz biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) completely formalizes in the Lean 4 + Mathlib4 kernel the six universal
+theorems and unified master synthesis proved over the Clay Millennium kernel across Phases 137–140:
 
-## Ana Teoremler
+## Main Theorems
 
 1. `phase139_universal_quadratic_splitting_weil6_reduction` (`139-THM-QS`):
-   - **Evrensel Bölünmemiş Weil 6-Katlı Kuadratik-Bölünme İndirgemesi (`∀ d, δ : ℚ > 0`):**
-     `J_F(D) = [[0, D], [1, 0]]` her `CommRing R` için `J_F(D)² = D • I₂` sağlar; keyfî pozitif
-     rasyonel `(d, δ)` için `k := d / δ + 1` ve `D := δ k² - d` seçimi koşulsuz olarak `D > 0`,
-     iz geri-çekim çarpanı `2 D³ > 0` ve `K₄ = ℚ(√-d, √D)` norm bölünmesini (`X² + d Y² = δ I₂`)
-     verir; dahası `δ ∉ Nm(ℚ(√-d)×)` ise `D` zorunlu olarak rasyonel kare değildir (`∀ m, m² ≠ D`).
-     Altı açık bölünmemiş Weil 6-katlısı `(d, δ, D)` tanığıyla birlikte.
+   - **Universal Unsplit Weil 6-Fold Quadratic-Splitting Reduction (`∀ d, δ : ℚ > 0`):**
+     `J_F(D) = [[0, D], [1, 0]]` satisfies `J_F(D)² = D • I₂` for every `CommRing R`; for arbitrary positive
+     rationals `(d, δ)`, choosing `k := d / δ + 1` and `D := δ k² - d` unconditionally yields `D > 0`,
+     trace pullback factor `2 D³ > 0`, and `K₄ = ℚ(√-d, √D)` norm splitting (`X² + d Y² = δ I₂`);
+     moreover, if `δ ∉ Nm(ℚ(√-d)×)`, then `D` is necessarily not a rational square (`∀ m, m² ≠ D`).
+     Together with six explicit unsplit Weil 6-fold `(d, δ, D)` witnesses.
 2. `phase138_grothendieck_trace_so6_rigidity_odd_dim_similarity_and_product_nogo`
    (`138-THM-1` & `138-THM-Q4`):
-   - **Tek-Boyutlu Karesel Benzerlik Katılığı (`∀ Field K, ∀ k : ℕ`):** Tersinir `(2k+1)×(2k+1)`
-     `Q` için `Mᵀ Q M = D • Q` (`D ≠ 0`) zorunlu olarak `∃ s : K, D = s²` verir (`138-THM-1`).
-   - **Evrensel `so(n)` Moment-Haritası Dikliği (`∀ CommRing R / Field K`):** Her ters-simetrik
-     `Aᵀ = -A` için `∑_a y_a (∑_b A_{ab} y_b) = 0` (`138-THM-Q4` normal Markman sıfırlanması).
-   - **1-Satırlık Çarpım 5-Katlısı Morfizma Yasağı (`∀ IsDomain R`):** `h⁵ ≠ 0`, `a + b = 5`,
+   - **Odd-Dimensional Quadratic Similarity Rigidity (`∀ Field K, ∀ k : ℕ`):** For invertible `(2k+1)×(2k+1)`
+     `Q`, `Mᵀ Q M = D • Q` (`D ≠ 0`) necessarily gives `∃ s : K, D = s²` (`138-THM-1`).
+   - **Universal `so(n)` Moment-Map Orthogonality (`∀ CommRing R / Field K`):** For every skew-symmetric
+     `Aᵀ = -A`, `∑_a y_a (∑_b A_{ab} y_b) = 0` (`138-THM-Q4` normal Markman vanishing).
+   - **1-Line Product 5-Fold Morphism No-Go (`∀ IsDomain R`):** `h⁵ ≠ 0`, `a + b = 5`,
      `a, b ≥ 1`, `(c₁ h)^{a+1} = (c₂ h)^{b+1} = 0` ⇒ `c₁ = c₂ = 0`.
-   - **Horrocks–Mumford `χ(End₀)` Negatiflik Penceresi:** `∀ x ∈ [1/5, 3]`,
+   - **Horrocks–Mumford `χ(End₀)` Negativity Window:** `∀ x ∈ [1/5, 3]`,
      `31/40 - (14/3) x + (4/3) x² < 0`.
 3. `phase139_ueno_hartshorne_serre_orbit2_nogo_and_shephard_todd_hurwitz_bound`
    (`139-W2` & `139-W3`):
-   - **5-Satırlık Ueno–Hartshorne–Serre Asimptotik Çelişkisi (`∀ p₁ p₂ a b c : ℝ`):**
-     `a > 0, c > 0` ve `∀ t > 0` için
+   - **5-Line Ueno–Hartshorne–Serre Asymptotic Contradiction (`∀ p₁ p₂ a b c : ℝ`):**
+     For `a > 0, c > 0` and `∀ t > 0`,
      `-2(p₂ a t³ + (p₁ a + 3 p₂ b) t² + (3 p₁ b + p₂ c) t + p₁ c) ≥ 0`
-     ⇒ `p₁ ≤ 0 ∧ p₂ ≤ 0 ∧ ¬(0 < p₁ + p₂)`; artı tüm-rank Yörünge-2 Bogomolov negatifliği
+     ⇒ `p₁ ≤ 0 ∧ p₂ ≤ 0 ∧ ¬(0 < p₁ + p₂)`; plus all-rank Orbit-2 Bogomolov negativity
      `-4 R² b₁³ b₂³ < 0`.
-   - **Evrensel Shephard–Todd Derece Sınırı & Yüksek-Cins Hurwitz Azalması (`∀ d n g₀ : ℕ`):**
+   - **Universal Shephard–Todd Degree Bound & Higher-Genus Hurwitz Decrease (`∀ d n g₀ : ℕ`):**
      `n² + 3 ≤ 2d + 2n ↔ (n - 1)² + 2 ≤ 2d` (`n = 3 ⇒ d ≥ 3`, `n = 4 ⇒ d ≥ 6`),
-     `d ≥ 2, g₀ ≥ 1 ⇒ (2d - 3) g₀ ≥ 1`, `W(E₈)·μ₄` boyut açığı `18 - 3 < 16`,
-     ve Schoen `m = 4` parite yasası (`i⁴ = 1, i⁶ = -1, i⁸ = 1`).
+     `d ≥ 2, g₀ ≥ 1 ⇒ (2d - 3) g₀ ≥ 1`, `W(E₈)·μ₄` dimension gap `18 - 3 < 16`,
+     and Schoen `m = 4` parity law (`i⁴ = 1, i⁶ = -1, i⁸ = 1`).
 4. `phase140_rm_sec4_allrank_bandosiu_wang_rigidity_and_cubic_c6_nogo`
    (`140-THM-RM-SEC4` & `140-W2`):
-   - **Tüm-Rank Bando–Siu HYM Blok Özdeşliği (`∀ n₁ n₂ r : ℕ, ∀ t₁ t₂ > 0`):**
-     `(1/t₁) ∑ M_{++} + (1/t₂) ∑ M_{--} = 0` altında
+   - **All-Rank Bando–Siu HYM Block Identity (`∀ n₁ n₂ r : ℕ, ∀ t₁ t₂ > 0`):**
+     Under `(1/t₁) ∑ M_{++} + (1/t₂) ∑ M_{--} = 0`,
      `∑_{a,b} (‖M_{ab}‖_F² - Re Tr(M_{aa} M_{bb}))`
      `= ∑_{a,b} ‖M_{ab}‖_F² + (t₂/t₁) ‖∑ M_{aa}‖_F² ≥ 0`
-     ve sıfır olması tam olarak `M_{ab} = 0`, `∑ M_{aa} = 0`, `∑ M_{bb} = 0` ile denktir.
-   - **Jordan–Hölder Çapraz-Terim Pozitifliği (`∀ c, t₁, t₂ : ℝ`):**
-     `2 c² t₁ t₂ ≥ 0` ve `= 0 ↔ c = 0`.
-   - **Evrensel 2-Satırlık Wang Sabit-Bağlantı Yang–Mills Katılığı (`∀ m r : ℕ`):**
-     Ters-Hermit `C_μᴴ = -C_μ` ve `∀ ν, ∑_μ [C_μ, [C_μ, C_ν]] = 0` ⇒ `∑_{μ,ν} ‖[C_μ, C_ν]‖_F² = 0`
-     ve `∀ μ ν, [C_μ, C_ν] = 0`.
-   - **Evrensel Dengesiz `Sec₄` Kübik `c₆(R, t)` Formülü & `R ∈ {2, 3, 4, 5}` Topolojik Yasağı:**
-     Newton özdeşliklerinden `c₆(R, t) = t(2t² + 3R² - 30R + 40)/12` türetilir; tüm `R ∈ {2,3,4,5}`
-     ve `0 < t < R` rasyonelleri için `c₆(R, t) ≠ 0` (2-adik iniş dahil), buna karşın
-     `(R = 6, t = 4)` (`α = 5, β = 1`) sınırında `c₆(6, 4) = 0`.
-   - **Kesin `Gr(2, 5)` Schubert-Halkası Yasağı (`∀ a b : ℂ`):** Üç Schubert ilişkisi (`h₄, h₅`)
-     hiçbir `(a, b) ∈ ℂ²` için eşzamanlı çözülemez.
-   - **RM `A₆` Tek-Nesne Ters-Simetri Sıfırlanması & `(E, Φ_P(E))` Determinantı (`αβ/2 > 0`).**
+     and vanishing is equivalent to `M_{ab} = 0`, `∑ M_{aa} = 0`, `∑ M_{bb} = 0`.
+   - **Jordan–Hölder Cross-Term Positivity (`∀ c, t₁, t₂ : ℝ`):**
+     `2 c² t₁ t₂ ≥ 0` and `= 0 ↔ c = 0`.
+   - **Universal 2-Line Wang Constant-Connection Yang–Mills Rigidity (`∀ m r : ℕ`):**
+     Skew-Hermitian `C_μᴴ = -C_μ` and `∀ ν, ∑_μ [C_μ, [C_μ, C_ν]] = 0` ⇒ `∑_{μ,ν} ‖[C_μ, C_ν]‖_F² = 0`
+     and `∀ μ ν, [C_μ, C_ν] = 0`.
+   - **Universal Unbalanced `Sec₄` Cubic `c₆(R, t)` Formula & `R ∈ {2, 3, 4, 5}` Topological No-Go:**
+     Newton identities yield `c₆(R, t) = t(2t² + 3R² - 30R + 40)/12`; for all `R ∈ {2,3,4,5}`
+     and rationals `0 < t < R`, `c₆(R, t) ≠ 0` (including 2-adic descent), whereas at the boundary
+     `(R = 6, t = 4)` (`α = 5, β = 1`), `c₆(6, 4) = 0`.
+   - **Exact `Gr(2, 5)` Schubert-Ring No-Go (`∀ a b : ℂ`):** Three Schubert relations (`h₄, h₅`)
+     cannot be solved simultaneously for any `(a, b) ∈ ℂ²`.
+   - **RM `A₆` Single-Object Skew-Symmetry Vanishing & `(E, Φ_P(E))` Determinant (`αβ/2 > 0`).**
 5. `phase140_oh_thomas_k3xk3_odd_rank_and_k3cat_vdim_closure`
    (`140-THM-OT-K3xK3` & `140-THM-K3CAT-OT`):
-   - **Kesin `Q_OT` Radikali & Tek-Rank Parite Engeli (`∀ Field K, ∀ m : ℕ`):**
-     Tersinir `Q` ve `c ≠ 0` için `B_OT((ξ₁, ξ₂), (η₁, η₂)) = c (ξ₁ - ξ₂)ᵀ Q (η₁ - η₂)` biçiminin
-     radikali tam köşegen `{ξ₁ = ξ₂}`'dir; çift-ranklı `Ext²` içinde tek-ranklı normal demet daima
-     tek ranklı indirgenmiş `E_red` bırakır (`Odd (2r - (2k+1))`, somut `19, 21, 25`).
-   - **`A₂`, `A₂ ⊗ A₂` Pozitif-Belirlilik, Norm-3 Benzerlik & `140-THM-K3CAT-OT`:**
-     `det(A₂) = 3`, `Sᵀ A₂ S = 3 • A₂`, açık 4-kare toplamı `4 q_{A₂⊗A₂}(w) ≥ 0` (`= 0 ↔ w = 0`),
-     ve her `c ≥ 1, D ≥ 2, w : Fin 4 → ℚ` için `χ ≥ 22 D`, `vdim_BF ≤ -11 < 0`, `vdim_OT ≤ -10 < 0`
-     (`D = 1`'de kesin `0`, `D = 3`'te `-21`).
+   - **Exact `Q_OT` Radical & Odd-Rank Parity Obstruction (`∀ Field K, ∀ m : ℕ`):**
+     For invertible `Q` and `c ≠ 0`, the radical of `B_OT((ξ₁, ξ₂), (η₁, η₂)) = c (ξ₁ - ξ₂)ᵀ Q (η₁ - η₂)`
+     is the exact diagonal `{ξ₁ = ξ₂}`; an odd-rank normal bundle inside even-rank `Ext²` always
+     leaves an odd-rank reduced `E_red` (`Odd (2r - (2k+1))`, concrete `19, 21, 25`).
+   - **`A₂`, `A₂ ⊗ A₂` Positive-Definiteness, Norm-3 Similarity & `140-THM-K3CAT-OT`:**
+     `det(A₂) = 3`, `Sᵀ A₂ S = 3 • A₂`, explicit 4-squares sum `4 q_{A₂⊗A₂}(w) ≥ 0` (`= 0 ↔ w = 0`),
+     and for all `c ≥ 1, D ≥ 2, w : Fin 4 → ℚ`, `χ ≥ 22 D`, `vdim_BF ≤ -11 < 0`, `vdim_OT ≤ -10 < 0`
+     (exact `0` at `D = 1`, `-21` at `D = 3`).
 6. `phase140_nonhypergeometric_grassmannian_cy4_exact_certificates` (`140-W4`):
-   - **`Gr(3, 6) CI(1⁴, 2)` Saf Mertebe-5 CY4 Sertifikası:** `χ(𝒪_X) = (3·756 - 828)/720 = 2`,
-     diskriminant `1 - 260 z + 1024 z² = (1 - 4z)(1 - 256z)`, her iki konifoldda `r = 3/2`,
-     `z = ∞` üstel çarpanlaması `1024(θ+3/2)(θ+5/4)(θ+1)(θ+3/4)(θ+1/2)`, kesin BCKvS özyinelemesi
-     `[1, 12, 756, 78960, 10451700, 1587790512]`, ve `5 × 5` tamsayı Euler matrisinin tersinirliği.
-   - **Dört Rank-6 `(1, 1, 2, 1, 1)` Grassmannian CY4 Diskriminant Sertifikası:**
-     `Gr(2,5) CI(2,3)` (`1458000 = 5·540²`, kare-değil), `Gr(2,5) CI(1,4)` (`8192000 = 5·1280²`,
-     kare-değil), `Gr(2,6) CI(1,1,2,2)` (`(1+16z)(1-432z)`),
+   - **`Gr(3, 6) CI(1⁴, 2)` Pure Order-5 CY4 Certificate:** `χ(𝒪_X) = (3·756 - 828)/720 = 2`,
+     discriminant `1 - 260 z + 1024 z² = (1 - 4z)(1 - 256z)`, `r = 3/2` at both conifolds,
+     `z = ∞` exponent factorization `1024(θ+3/2)(θ+5/4)(θ+1)(θ+3/4)(θ+1/2)`, exact BCKvS recursion
+     `[1, 12, 756, 78960, 10451700, 1587790512]`, and invertibility of the `5 × 5` integer Euler matrix.
+   - **Four Rank-6 `(1, 1, 2, 1, 1)` Grassmannian CY4 Discriminant Certificates:**
+     `Gr(2,5) CI(2,3)` (`1458000 = 5·540²`, non-square), `Gr(2,5) CI(1,4)` (`8192000 = 5·1280²`,
+     non-square), `Gr(2,6) CI(1,1,2,2)` (`(1+16z)(1-432z)`),
      `Gr(2,6) CI(1,1,1,3)` (`(1+27z)(1-729z)`).
 7. `phase137_to_140_universal_core_reductions_and_obstructions_master`:
-   - Tüm altı Faz 137–140 evrensel teoreminin birleşik ana sentezi.
+   - Unified master synthesis of all six Phase 137–140 universal theorems.
 -/
 
 open scoped BigOperators
@@ -96,13 +96,13 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: BÖLÜNMEMİŞ WEİL 6-KATLISI KUADRATİK-BÖLÜNME İNDİRGEMESİ (`139-THM-QS`) ===
+-- === SECTION 1: UNSPLIT WEIL 6-FOLD QUADRATIC-SPLITTING REDUCTION (`139-THM-QS`) ===
 
 /-- Reel kuadratik endomorfizma matrisi `J_F(D) = [[0, D], [1, 0]]` (`J_F(D)² = D • I₂`). -/
 public def p139JF {R : Type*} [CommRing R] (D : R) : Matrix (Fin 2) (Fin 2) R :=
   !![0, D; 1, 0]
 
-/-- `K₄ = ℚ(√-d, √D)` içinde `δ = (x₀ + x₁ √D)² + d (y₀ + y₁ √D)²` norm bölünme koşulu. -/
+/-- Norm splitting condition `δ = (x₀ + x₁ √D)² + d (y₀ + y₁ √D)²` in `K₄ = ℚ(√-d, √D)`. -/
 public def p139QuadSplit {R : Type*} [CommRing R] (d δ D x₀ x₁ y₀ y₁ : R) : Prop :=
   let J := p139JF D
   let X : Matrix (Fin 2) (Fin 2) R := x₀ • (1 : Matrix (Fin 2) (Fin 2) R) + x₁ • J
@@ -128,14 +128,14 @@ private lemma p139QuadSplit_of_entries {R : Type*} [CommRing R]
   · linear_combination h2
   · linear_combination h1
 
-/-- **139-THM-QS (Evrensel Bölünmemiş Weil 6-Katlı Kuadratik-Bölünme İndirgemesi):**
-(i) Her `CommRing R` ve `D : R` için `J_F(D)² = D • I₂` sağlanır;
-(ii) Keyfî pozitif rasyoneller `d, δ : ℚ` için `k := d / δ + 1` ve `D := δ k² - d` seçimi:
-     - `D > 0` (`F = ℚ(√D)` reel kuadratiktir),
+/-- **139-THM-QS (Universal Unsplit Weil 6-Fold Quadratic-Splitting Reduction):**
+(i) For every `CommRing R` and `D : R`, `J_F(D)² = D • I₂` holds;
+(ii) For arbitrary positive rationals `d, δ : ℚ`, choosing `k := d / δ + 1` and `D := δ k² - d` gives:
+     - `D > 0` (`F = ℚ(√D)` is real quadratic),
      - `2 D³ > 0` (`i₁*(Tr_{F/ℚ}(ω_{K₄})) = 2 D³ ω_{W,6} ≠ 0`),
-     - `p139QuadSplit d δ D 0 (1 / k) (1 / k) 0` (`δ ∈ Nm_{K₄/F}(K₄×)` bölünür!),
-     - ve eğer `δ ∉ Nm(ℚ(√-d)×)` ise (`∀ u v : ℚ, u² + d v² ≠ δ`), `D` rasyonel kare değildir;
-(iii) Altı somut açık bölünmemiş Weil 6-katlısı `(d, δ, D)` tanığı (`(2,5,3)`, `(5,2,3)`,
+     - `p139QuadSplit d δ D 0 (1 / k) (1 / k) 0` (`δ ∈ Nm_{K₄/F}(K₄×)` splits!),
+     - and if `δ ∉ Nm(ℚ(√-d)×)` (`∀ u v : ℚ, u² + d v² ≠ δ`), `D` is not a rational square;
+(iii) Six concrete explicit unsplit Weil 6-fold `(d, δ, D)` witnesses (`(2,5,3)`, `(5,2,3)`,
       `(7,3,5)`, `(1,3,2)`, `(3,2,5)`, `(2,7,5)`). -/
 public theorem phase139_universal_quadratic_splitting_weil6_reduction :
     (∀ {R : Type} [CommRing R] (D : R),
@@ -182,16 +182,16 @@ public theorem phase139_universal_quadratic_splitting_weil6_reduction :
   · refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
       apply p139QuadSplit_of_entries <;> norm_num
 
--- === BÖLÜM 2: MONODROMİ–NİKULİN, GROTHENDIECK-İZ `so(6)` & ÇARPIM YASAĞI (`138-THM-1/Q4`) ===
+-- === SECTION 2: MONODROMY–NIKULIN, GROTHENDIECK-TRACE `so(6)` & PRODUCT NO-GO (`138-THM-1/Q4`) ===
 
-/-- **138-THM-1 & 138-THM-Q4 (Tek-Boyutlu Benzerlik, `so(n)` Dikliği & Çarpım 5-Katlısı Yasağı):**
-(i) Her `Field K` ve tek boyut `2k + 1` için tersinir `Q` üzerinde `Mᵀ Q M = D • Q` (`D ≠ 0`)
-    zorunlu olarak `∃ s : K, D = s²` verir (`138-THM-1` çekirdeği);
-(ii) Her `Field K` (`(2 : K) ≠ 0`), her `n` ve her ters-simetrik `Aᵀ = -A` için
-     `∑ a, y a * ∑ b, A a b * y b = 0` (`138-THM-Q4` moment-haritası normal sıfırlanması);
-(iii) Her `IsDomain R` için `h⁵ ≠ 0`, `a + b = 5`, `a, b ≥ 1`, `(c₁ h)^{a+1} = 0`,
-      `(c₂ h)^{b+1} = 0` ⇒ `c₁ = 0 ∧ c₂ = 0` (genel 15B `Â₅` çarpım 5-katlısı yasağı);
-(iv) Horrocks–Mumford `χ(End₀)` negatiflik penceresi: `∀ x ∈ [1/5, 3]`,
+/-- **138-THM-1 & 138-THM-Q4 (Odd-Dimensional Similarity, `so(n)` Orthogonality & Product 5-Fold No-Go):**
+(i) For every `Field K` and odd dimension `2k + 1`, `Mᵀ Q M = D • Q` (`D ≠ 0`) over invertible `Q`
+    necessarily yields `∃ s : K, D = s²` (`138-THM-1` kernel);
+(ii) For every `Field K` (`(2 : K) ≠ 0`), every `n`, and every skew-symmetric `Aᵀ = -A`,
+     `∑ a, y a * ∑ b, A a b * y b = 0` (`138-THM-Q4` normal moment-map vanishing);
+(iii) For every `IsDomain R`, `h⁵ ≠ 0`, `a + b = 5`, `a, b ≥ 1`, `(c₁ h)^{a+1} = 0`,
+      `(c₂ h)^{b+1} = 0` ⇒ `c₁ = 0 ∧ c₂ = 0` (generic 15B `Â₅` product 5-fold no-go);
+(iv) Horrocks–Mumford `χ(End₀)` negativity window: `∀ x ∈ [1/5, 3]`,
      `31/40 - (14/3) x + (4/3) x² < 0`. -/
 public theorem phase138_grothendieck_trace_so6_rigidity_odd_dim_similarity_and_product_nogo :
     (∀ {K : Type} [Field K] (k : ℕ)
@@ -262,16 +262,16 @@ public theorem phase138_grothendieck_trace_so6_rigidity_odd_dim_similarity_and_p
   · intro x hx1 hx2
     nlinarith
 
--- === BÖLÜM 3: UENO–HARTSHORNE–SERRE & SHEPHARD–TODD / HURWITZ SINIRLARI (`139-W2`, `139-W3`) ===
+-- === SECTION 3: UENO–HARTSHORNE–SERRE & SHEPHARD–TODD / HURWITZ BOUNDS (`139-W2`, `139-W3`) ===
 
-/-- **139-W2 & 139-W3 (Ueno–Hartshorne–Serre Yörünge-2 Yasağı & Shephard–Todd / Hurwitz Sınırı):**
-(i) 5-satırlık Ueno–Hartshorne–Serre asimptotik çelişkisi: `a > 0, c > 0` ve tüm `t > 0` için
+/-- **139-W2 & 139-W3 (Ueno–Hartshorne–Serre Orbit-2 No-Go & Shephard–Todd / Hurwitz Bound):**
+(i) 5-line Ueno–Hartshorne–Serre asymptotic contradiction: for `a > 0, c > 0` and all `t > 0`,
     `-2 (p₂ a t³ + (p₁ a + 3 p₂ b) t² + (3 p₁ b + p₂ c) t + p₁ c) ≥ 0` ⇒
     `p₁ ≤ 0 ∧ p₂ ≤ 0 ∧ ¬(0 < p₁ + p₂)`;
-(ii) Tüm-rank Yörünge-2 Bogomolov negatifliği: `(4 - 12 + 4) = -4` ve `-4 R² b₁³ b₂³ < 0`;
-(iii) Evrensel Shephard–Todd derece sınırı (`n² + 3 ≤ 2d + 2n ↔ (n - 1)² + 2 ≤ 2d`,
-      `n = 3 ⇒ d ≥ 3`, `n = 4 ⇒ d ≥ 6`), `g₀ ≥ 1` Hurwitz sıkı azalması (`(2d - 3) g₀ ≥ 1`),
-      `W(E₈)·μ₄` boyut açığı (`18 - 3 < 16`), ve Schoen `m = 4` paritesi (`i⁴ = 1, i⁶ = -1`). -/
+(ii) All-rank Orbit-2 Bogomolov negativity: `(4 - 12 + 4) = -4` and `-4 R² b₁³ b₂³ < 0`;
+(iii) Universal Shephard–Todd degree bound (`n² + 3 ≤ 2d + 2n ↔ (n - 1)² + 2 ≤ 2d`,
+      `n = 3 ⇒ d ≥ 3`, `n = 4 ⇒ d ≥ 6`), `g₀ ≥ 1` Hurwitz strict decrease (`(2d - 3) g₀ ≥ 1`),
+      `W(E₈)·μ₄` dimension gap (`18 - 3 < 16`), and Schoen `m = 4` parity (`i⁴ = 1, i⁶ = -1`). -/
 public theorem phase139_ueno_hartshorne_serre_orbit2_nogo_and_shephard_todd_hurwitz_bound :
     (∀ p₁ p₂ a b c : ℝ, 0 < a → 0 < c →
       (∀ t : ℝ, 0 < t →
@@ -410,9 +410,9 @@ public theorem phase139_ueno_hartshorne_serre_orbit2_nogo_and_shephard_todd_hurw
           _ = (-1) ^ 4 := by rw [Complex.I_sq]
           _ = 1 := by norm_num
 
--- === BÖLÜM 4: TÜM-RANK RM `Sec₄` BANDO–SİU, WANG KATILIĞI & KÜBİK `c₆` (`140-THM-RM-SEC4`) ===
+-- === SECTION 4: ALL-RANK RM `Sec₄` BANDO–SIU, WANG RIGIDITY & CUBIC `c₆` (`140-THM-RM-SEC4`) ===
 
-/-- Karmaşık `r × r` matrisin Frobenius kare-normu `∑_{i,j} ‖A_{ij}‖²`. -/
+/-- Frobenius squared norm `∑_{i,j} ‖A_{ij}‖²` of a complex `r × r` matrix. -/
 public def p140FrobSq {r : ℕ} (A : Matrix (Fin r) (Fin r) ℂ) : ℝ :=
   ∑ i : Fin r, ∑ j : Fin r, Complex.normSq (A i j)
 
@@ -420,7 +420,7 @@ public def p140FrobSq {r : ℕ} (A : Matrix (Fin r) (Fin r) ℂ) : ℝ :=
 public def p140Comm {r : ℕ} (A B : Matrix (Fin r) (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ :=
   A * B - B * A
 
-/-- RM `A₆` dengesiz `Sec₄` demetlerinin kesin kübik altıncı Chern sınıfı katsayısı
+/-- Exact cubic sixth Chern class coefficient of RM `A₆` unbalanced `Sec₄` bundles
 `c₆(R, t) = t (2 t² + 3 R² - 30 R + 40) / 12` (`t = α - β`, `R = α + β`). -/
 public def p140Sec4C6 (R t : ℚ) : ℚ :=
   t * (2 * t ^ 2 + 3 * R ^ 2 - 30 * R + 40) / 12
@@ -514,19 +514,19 @@ private lemma p140_two_mul_sq_ne_odd (m : ℕ) (t : ℚ) :
     exact Nat.dvd_gcd h2_dvd_num ⟨k, hk⟩
   omega
 
-/-- **140-THM-RM-SEC4 & 140-W2 (Tüm-Rank Bando–Siu, Wang Yang–Mills Katılığı & RM `A₆` Kapanışı):**
-(i) Tüm-rank Bando–Siu HYM blok özdeşliği (`∀ n₁ n₂ r : ℕ, ∀ t₁ t₂ > 0`):
-    `(1/t₁) ∑ M_{++} + (1/t₂) ∑ M_{--} = 0` altında Bogomolov integrandı
-    `∑_{a,b} ‖M_{ab}‖_F² + (t₂/t₁) ‖∑ M_{aa}‖_F² ≥ 0` olur ve `= 0` ancak tüm `M_{ab} = 0`,
-    `∑ M_{aa} = 0` ve `∑ M_{bb} = 0` olduğunda gerçekleşir;
-(ii) Jordan–Hölder çapraz-terim pozitifliği (`∀ c, t₁, t₂ : ℝ`): `2 c² t₁ t₂ ≥ 0` ve `= 0 ↔ c = 0`;
-(iii) Evrensel 2-satırlık Wang sabit-bağlantı Yang–Mills katılığı (`∀ m r : ℕ`):
-      ters-Hermit `C_μᴴ = -C_μ` ve `∀ ν, ∑_μ [C_μ, [C_μ, C_ν]] = 0` ⇒ `∀ μ ν, [C_μ, C_ν] = 0`;
-(iv) Evrensel Newton kübik `c₆(R, t)` formülü, `R ∈ {2, 3, 4, 5}` topolojik No-Go'su
-     (`∀ t ∈ (0, R) ∩ ℚ, c₆(R, t) ≠ 0`), ve `(R = 6, t = 4)` (`α = 5, β = 1`) sıfır tanığı;
-(v) Kesin `Gr(2, 5)` Schubert-halkası No-Go'su (`∀ a b : ℂ`, `h₄, h₅` eşzamanlı çözümsüz);
-(vi) RM `A₆` tek-nesne ters-simetri sıfırlanması (`∀ c₁ c₂ b₂ : ℂ`) ve `(E, Φ_P(E))`
-     eşleşme determinantı `det = α β / 2 > 0`. -/
+/-- **140-THM-RM-SEC4 & 140-W2 (All-Rank Bando–Siu, Wang Yang–Mills Rigidity & RM `A₆` Closure):**
+(i) All-rank Bando–Siu HYM block identity (`∀ n₁ n₂ r : ℕ, ∀ t₁ t₂ > 0`):
+    under `(1/t₁) ∑ M_{++} + (1/t₂) ∑ M_{--} = 0`, the Bogomolov integrand becomes
+    `∑_{a,b} ‖M_{ab}‖_F² + (t₂/t₁) ‖∑ M_{aa}‖_F² ≥ 0` and equals `0` iff all `M_{ab} = 0`,
+    `∑ M_{aa} = 0`, and `∑ M_{bb} = 0`;
+(ii) Jordan–Hölder cross-term positivity (`∀ c, t₁, t₂ : ℝ`): `2 c² t₁ t₂ ≥ 0` and `= 0 ↔ c = 0`;
+(iii) Universal 2-line Wang constant-connection Yang–Mills rigidity (`∀ m r : ℕ`):
+      skew-Hermitian `C_μᴴ = -C_μ` and `∀ ν, ∑_μ [C_μ, [C_μ, C_ν]] = 0` ⇒ `∀ μ ν, [C_μ, C_ν] = 0`;
+(iv) Universal Newton cubic `c₆(R, t)` formula, `R ∈ {2, 3, 4, 5}` topological No-Go
+     (`∀ t ∈ (0, R) ∩ ℚ, c₆(R, t) ≠ 0`), and `(R = 6, t = 4)` (`α = 5, β = 1`) zero witness;
+(v) Exact `Gr(2, 5)` Schubert-ring No-Go (`∀ a b : ℂ`, `h₄, h₅` simultaneously unsolvable);
+(vi) RM `A₆` single-object skew-symmetry vanishing (`∀ c₁ c₂ b₂ : ℂ`) and `(E, Φ_P(E))`
+     pairing determinant `det = α β / 2 > 0`. -/
 public theorem phase140_rm_sec4_allrank_bandosiu_wang_rigidity_and_cubic_c6_nogo :
     (∀ (n₁ n₂ r : ℕ) (t₁ t₂ : ℝ)
       (Mpp : Fin n₁ → Matrix (Fin r) (Fin r) ℂ)
@@ -756,9 +756,9 @@ public theorem phase140_rm_sec4_allrank_bandosiu_wang_rigidity_and_cubic_c6_nogo
     simp [Matrix.det_fin_two]
     ring
 
--- === BÖLÜM 5: OH–THOMAS `K3 × K3` & K3-KATEGORİ `vdim_red < 0` (`140-THM-OT/K3CAT`) ===
+-- === SECTION 5: OH–THOMAS `K3 × K3` & K3-CATEGORY `vdim_red < 0` (`140-THM-OT/K3CAT`) ===
 
-/-- `K3 × K3` üzerinde Oh–Thomas çiftdoğrusal eşlemesi:
+/-- Oh–Thomas bilinear pairing on `K3 × K3`:
 `B_OT((ξ₁, ξ₂), (η₁, η₂)) = c · (ξ₁ - ξ₂)ᵀ Q (η₁ - η₂)`. -/
 public def p140OTBilin {K : Type*} [CommRing K] {m : ℕ}
     (Q : Matrix (Fin m) (Fin m) K) (c : K) (ξ₁ ξ₂ η₁ η₂ : Fin m → K) : K :=
@@ -767,10 +767,10 @@ public def p140OTBilin {K : Type*} [CommRing K] {m : ℕ}
 /-- `A₂` kafes Gram matrisi `[[2, -1], [-1, 2]]` (`det = 3`). -/
 public def p140A2 : Matrix (Fin 2) (Fin 2) ℚ := !![2, -1; -1, 2]
 
-/-- `A₂` üzerinde kesin tamsayı norm-3 benzerlik matrisi `S = [[1, -2], [2, -1]]`. -/
+/-- Exact integer norm-3 similarity matrix `S = [[1, -2], [2, -1]]` on `A₂`. -/
 public def p140A2Norm3 : Matrix (Fin 2) (Fin 2) ℚ := !![1, -2; 2, -1]
 
-/-- İmza `(4, 0)` `A₂ ⊗ A₂` karesel formu (`w = (w₀, w₁, w₂, w₃)`). -/
+/-- Signature `(4, 0)` `A₂ ⊗ A₂` quadratic form (`w = (w₀, w₁, w₂, w₃)`). -/
 public def p140A2TensorSq (w : Fin 4 → ℚ) : ℚ :=
   4 * w 0 ^ 2 + 4 * w 1 ^ 2 + 4 * w 2 ^ 2 + 4 * w 3 ^ 2 -
     4 * w 0 * w 1 - 4 * w 0 * w 2 + 2 * w 0 * w 3 +
@@ -815,17 +815,17 @@ private lemma p140A2TensorSq_eq_zero_iff (w : Fin 4 → ℚ) :
     subst hz
     norm_num [p140A2TensorSq]
 
-/-- **140-THM-OT-K3xK3 & 140-THM-K3CAT-OT (`Q_OT` Tek-Rank Engeli & K3-Kategori `vdim_red < 0`):**
-(i) Her `Field K`, her `m`, her tersinir `Q` (`Q.det ≠ 0`) ve `c ≠ 0` için `p140OTBilin Q c`
-    biçiminin radikali tam köşegen `{ξ₁ = ξ₂}`'dir;
-(ii) Çift-ranklı `Ext²` içindeki her tek-ranklı normal demet daima tek-ranklı `E_red` bırakır
-     (`∀ r k, 2k+1 ≤ 2r → Odd (2r - (2k+1))`, somut `Odd 19, Odd 21, Odd 25`);
-(iii) `det(A₂) = 3`, kesin norm-3 benzerliği `Sᵀ A₂ S = 3 • A₂`, ve `A₂ ⊗ A₂` karesel formu
-      açık 4-kare toplamıyla kesin pozitif-belirlidir (`≥ 0` ve `= 0 ↔ w = 0`);
-(iv) Tüm `c ≥ 1, D ≥ 2` tamsayıları ve tüm `w : Fin 4 → ℚ` için `χ = 22 c² D + q_{A₂⊗A₂}(w)`
-     koşulsuz olarak `χ ≥ 22 D`, `vdim_BF = (2 - χ)/2 + 10 ≤ -11 < 0` ve
-     `vdim_OT = (2 - χ)/2 + 11 ≤ -10 < 0` verir (oysa `D = 1, c = 1, w = 0`'da tam `0`,
-     kübik 4-katlı `D = 3`'te `-21`). -/
+/-- **140-THM-OT-K3xK3 & 140-THM-K3CAT-OT (`Q_OT` Odd-Rank Obstruction & K3-Category `vdim_red < 0`):**
+(i) For every `Field K`, every `m`, every invertible `Q` (`Q.det ≠ 0`), and `c ≠ 0`, the radical of
+    `p140OTBilin Q c` is the exact diagonal `{ξ₁ = ξ₂}`;
+(ii) Every odd-rank normal bundle inside even-rank `Ext²` always leaves an odd-rank `E_red`
+     (`∀ r k, 2k+1 ≤ 2r → Odd (2r - (2k+1))`, concrete `Odd 19, Odd 21, Odd 25`);
+(iii) `det(A₂) = 3`, exact norm-3 similarity `Sᵀ A₂ S = 3 • A₂`, and the `A₂ ⊗ A₂` quadratic form
+      is strictly positive-definite via an explicit 4-squares sum (`≥ 0` and `= 0 ↔ w = 0`);
+(iv) For all integers `c ≥ 1, D ≥ 2` and all `w : Fin 4 → ℚ`, `χ = 22 c² D + q_{A₂⊗A₂}(w)`
+     unconditionally yields `χ ≥ 22 D`, `vdim_BF = (2 - χ)/2 + 10 ≤ -11 < 0`, and
+     `vdim_OT = (2 - χ)/2 + 11 ≤ -10 < 0` (whereas at `D = 1, c = 1, w = 0` it is exact `0`,
+     and for the cubic 4-fold `D = 3` it is `-21`). -/
 public theorem phase140_oh_thomas_k3xk3_odd_rank_and_k3cat_vdim_closure :
     (∀ {K : Type} [Field K] {m : ℕ} (Q : Matrix (Fin m) (Fin m) K) (c : K)
       (ξ₁ ξ₂ : Fin m → K),
@@ -901,9 +901,9 @@ public theorem phase140_oh_thomas_k3xk3_odd_rank_and_k3cat_vdim_closure :
     · norm_num [p140A2TensorSq]
     · norm_num [p140A2TensorSq]
 
--- === BÖLÜM 6: HİPERGEOMETRİK-OLMAYAN 5 GRASSMANNİAN CY4 KESİN SERTİFİKALARI (`140-W4`) ===
+-- === SECTION 6: 5 NON-HYPERGEOMETRIC GRASSMANNIAN CY4 EXACT CERTIFICATES (`140-W4`) ===
 
-/-- `Gr(3, 6) CI(1⁴, 2)` mertebe-5 PF polinomları `P₁(θ)` ve `P₂(θ)`. -/
+/-- `Gr(3, 6) CI(1⁴, 2)` order-5 PF polynomials `P₁(θ)` and `P₂(θ)`. -/
 public def p140Gr36P1 (θ : ℚ) : ℚ :=
   -12 - 104 * θ - 370 * θ ^ 2 - 680 * θ ^ 3 - 650 * θ ^ 4 - 260 * θ ^ 5
 
@@ -911,7 +911,7 @@ public def p140Gr36P1 (θ : ℚ) : ℚ :=
 public def p140Gr36P2 (θ : ℚ) : ℚ :=
   720 + 4176 * θ + 9280 * θ ^ 2 + 9920 * θ ^ 3 + 5120 * θ ^ 4 + 1024 * θ ^ 5
 
-/-- `Gr(3, 6) CI(1⁴, 2)` kesin `5 × 5` tamsayı Euler eşleme matrisi `χ(𝒪(a), 𝒪(b))`. -/
+/-- `Gr(3, 6) CI(1⁴, 2)` exact `5 × 5` integer Euler pairing matrix `χ(𝒪(a), 𝒪(b))`. -/
 public def p140Gr36EulerMat : Matrix (Fin 5) (Fin 5) ℤ :=
   !![2, 16, 100, 380, 1066;
      16, 2, 16, 100, 380;
@@ -919,7 +919,7 @@ public def p140Gr36EulerMat : Matrix (Fin 5) (Fin 5) ℤ :=
      380, 100, 16, 2, 16;
      1066, 380, 100, 16, 2]
 
-/-- `Gr(3, 6) CI(1⁴, 2)` `5 × 5` Euler matrisinin ölçekli tam tersi (`A · B = 84672 · I₅`). -/
+/-- Scaled exact inverse of the `Gr(3, 6) CI(1⁴, 2)` `5 × 5` Euler matrix (`A · B = 84672 · I₅`). -/
 public def p140Gr36EulerAdj : Matrix (Fin 5) (Fin 5) ℤ :=
   !![235, -1234, 2208, -142, -59;
      -1234, 6700, -12864, 3508, -142;
@@ -962,17 +962,17 @@ private lemma p140_not_sq_five_mul (k : ℕ) (hk : 0 < k) (q : ℚ) :
     exact Nat.dvd_gcd ⟨m, hm⟩ h5_dvd_den
   omega
 
-/-- **140-W4 (5 Hipergeometrik-Olmayan Grassmannian CY4 Kesin Cebirsel Sertifikaları):**
-(i) Saf mertebe-5 `Gr(3, 6) CI(1⁴, 2)` (`κ = 84, c₂H² = 252, c₃H = -360, c₄ = 828, c₂² = 756`):
+/-- **140-W4 (Exact Algebraic Certificates for 5 Non-Hypergeometric Grassmannian CY4s):**
+(i) Pure order-5 `Gr(3, 6) CI(1⁴, 2)` (`κ = 84, c₂H² = 252, c₃H = -360, c₄ = 828, c₂² = 756`):
     - `χ(𝒪_X) = (3 · 756 - 828) / 720 = 2`,
-    - diskriminant `1 - 260 z + 1024 z² = (1 - 4z)(1 - 256z)`,
-    - her iki konifoldda (`z₀ ∈ {1/256, 1/4}`) kesin lokal üstel `r = 3/2`,
-    - `z = ∞` üstel çarpanlaması `P₂(θ) = 1024(θ+3/2)(θ+5/4)(θ+1)(θ+3/4)(θ+1/2)`,
-    - `[1, 12, 756, 78960, 10451700, 1587790512]` üzerinde kesin BCKvS özyinelemesi,
-    - `5 × 5` tamsayı Euler eşleme matrisinin sıfırdan farklı determinantı (`det ≠ 0`);
-(ii) Dört rank-6 `(1, 1, 2, 1, 1)` Grassmannian CY4 diskriminantı:
-     - `Gr(2,5) CI(2,3)`: `disc = 1458000 = 5 · 540²` (rasyonel kare değil!),
-     - `Gr(2,5) CI(1,4)`: `disc = 8192000 = 5 · 1280²` (rasyonel kare değil!),
+    - discriminant `1 - 260 z + 1024 z² = (1 - 4z)(1 - 256z)`,
+    - exact local exponent `r = 3/2` at both conifolds (`z₀ ∈ {1/256, 1/4}`),
+    - `z = ∞` exponent factorization `P₂(θ) = 1024(θ+3/2)(θ+5/4)(θ+1)(θ+3/4)(θ+1/2)`,
+    - exact BCKvS recursion on `[1, 12, 756, 78960, 10451700, 1587790512]`,
+    - nonzero determinant (`det ≠ 0`) of the `5 × 5` integer Euler pairing matrix;
+(ii) Four rank-6 `(1, 1, 2, 1, 1)` Grassmannian CY4 discriminants:
+     - `Gr(2,5) CI(2,3)`: `disc = 1458000 = 5 · 540²` (non-rational square!),
+     - `Gr(2,5) CI(1,4)`: `disc = 8192000 = 5 · 1280²` (non-rational square!),
      - `Gr(2,6) CI(1,1,2,2)`: `1 - 416 z - 6912 z² = (1 + 16z)(1 - 432z)`,
      - `Gr(2,6) CI(1,1,1,3)`: `1 - 702 z - 19683 z² = (1 + 27z)(1 - 729z)`. -/
 public theorem phase140_nonhypergeometric_grassmannian_cy4_exact_certificates :
@@ -1017,16 +1017,15 @@ public theorem phase140_nonhypergeometric_grassmannian_cy4_exact_certificates :
       push_cast
       linarith
 
--- === BÖLÜM 7: BİRLEŞİK FAZ 137–140 ANA SENTEZ TEOREMİ ===
+-- === SECTION 7: UNIFIED PHASE 137–140 MASTER SYNTHESIS THEOREM ===
 
-/-- **Faz 137–140 (Rapor 46) Birleşik Ana Teoremi:**
-Evrensel bölünmemiş Weil 6-katlı kuadratik-bölünme indirgemesi (`139-THM-QS`),
-tek-boyutlu karesel benzerlik + `so(n)` moment-haritası dikliği + çarpım 5-katlısı yasağı
-(`138-THM-1`, `138-THM-Q4`), Ueno–Hartshorne–Serre & Shephard–Todd / Hurwitz sınırları
-(`139-W2/W3`), tüm-rank RM `Sec₄` Bando–Siu + Wang Yang–Mills katılığı + kübik `c₆` + `Gr(2,5)`
-Schubert yasağı (`140-THM-RM-SEC4`), Oh–Thomas `K3 × K3` tek-rank & K3-kategori `vdim_red < 0`
-(`140-THM-OT-K3xK3`, `140-THM-K3CAT-OT`), ve 5 hipergeometrik-olmayan Grassmannian CY4 kesin
-sertifikasının sıfır `sorry` ile birleşik özeti. -/
+/-- **Phase 137–140 (Report 46) Unified Master Theorem:**
+Zero-`sorry` unified summary of the universal unsplit Weil 6-fold quadratic-splitting reduction (`139-THM-QS`),
+odd-dimensional quadratic similarity + `so(n)` moment-map orthogonality + product 5-fold no-go
+(`138-THM-1`, `138-THM-Q4`), Ueno–Hartshorne–Serre & Shephard–Todd / Hurwitz bounds
+(`139-W2/W3`), all-rank RM `Sec₄` Bando–Siu + Wang Yang–Mills rigidity + cubic `c₆` + `Gr(2,5)`
+Schubert no-go (`140-THM-RM-SEC4`), Oh–Thomas `K3 × K3` odd-rank & K3-category `vdim_red < 0`
+(`140-THM-OT-K3xK3`, `140-THM-K3CAT-OT`), and exact certificates for 5 non-hypergeometric Grassmannian CY4s. -/
 public theorem phase137_to_140_universal_core_reductions_and_obstructions_master :
     (∀ d δ : ℚ, 0 < d → 0 < δ →
       let k : ℚ := d / δ + 1

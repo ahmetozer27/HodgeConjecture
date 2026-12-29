@@ -16,13 +16,13 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 This module establishes the foundational product geometry of smooth complex projective schemes
 `X ×_{Spec ℂ} Y` over `Spec ℂ` with ZERO free fields and ZERO custom axioms:
 
-1. **Smooth Fiber Products, Projections & Separated Diagonal (`BÖLÜM 1`)**:
+1. **Smooth Fiber Products, Projections & Separated Diagonal (`SECTION 1`)**:
    - Proves `SmoothOfRelativeDimension (d₁ + d₂) (fiberProdToSpecC toSpecX toSpecY)` from Mathlib's
      `pullback.fst` and `smoothOfRelativeDimension_comp`.
    - Defines canonical projections `fiberProdFst`, `fiberProdSnd`, diagonal `fiberProdDiag` (with
      automatic `IsClosedImmersion` from `IsProper → IsSeparated`), and constant slices
      `fiberProdSliceLeft`, `fiberProdSliceRight`.
-2. **Genuine Segre Closed Immersion `ℙ^M_ℂ ×_{Spec ℂ} ℙ^N_ℂ ↪ ℙ^{(M+1)(N+1)-1}_ℂ` (`BÖLÜM 2`)**:
+2. **Genuine Segre Closed Immersion `ℙ^M_ℂ ×_{Spec ℂ} ℙ^N_ℂ ↪ ℙ^{(M+1)(N+1)-1}_ℂ` (`SECTION 2`)**:
    - Constructs the affine open cover `projOpenCover N` of `ProjSpaceComplex N` and glues the
      surjective chart ring homomorphisms
      `σ_{i,j} : (ℂ[Z_{a,b}]_{Z_{i,j}})₀ ↠ (ℂ[X_a]_{X_i})₀ ⊗_ℂ (ℂ[Y_b]_{Y_j})₀`
@@ -47,7 +47,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Pürüzsüz Projektif Lif Çarpımı, İzdüşümler ve Köşegen ===
+-- === SECTION 1: Smooth Projective Fiber Product, Projections, and Diagonal ===
 
 section SmoothFiberProductBasics
 
@@ -388,7 +388,7 @@ lemma fiberProdMap_range_of_openImmersion {X₁ X₂ Y₁ Y₂ : Scheme.{u}}
 
 end SmoothFiberProductBasics
 
--- === BÖLÜM 2: Segre Kapalı Gömülmesi ve Lif Çarpımının Projektifliği ===
+-- === SECTION 2: Segre Closed Immersion and Projectivity of the Fiber Product ===
 
 section SegreClosedImmersion
 

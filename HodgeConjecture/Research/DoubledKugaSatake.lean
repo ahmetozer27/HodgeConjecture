@@ -53,7 +53,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture HodgeConjecture.Cycles
 
--- === BÖLÜM 1: İkilenmiş Kuga–Satake Bivektörleri (J₁, J₂) ve Değişme Teoremi ===
+-- === SECTION 1: Doubled Kuga–Satake Bivectors (J₁, J₂) and Commutation Theorem ===
 
 /-- Embed a `KugaSatakePlane V` into the **first** summand of `V ⊕ V`: `(e₁, 0), (e₂, 0)`. -/
 def doubledPlane1 {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
@@ -144,7 +144,7 @@ theorem doubledJ1_comm_J2 {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSat
     _ = -(b₁ * (-(b₂ * a₁)) * a₂) := by rw [h12]
     _ = (b₁ * b₂) * (a₁ * a₂) := by simp only [mul_neg, neg_mul, neg_neg, mul_assoc]
 
--- === BÖLÜM 2: Kanonik İdempotent P_+ ve Ağırlık-1 Karmaşık Yapısı J_+ ===
+-- === SECTION 2: Canonical Idempotent P_+ and Weight-1 Complex Structure J_+ ===
 
 /-- The canonical **doubled Kuga–Satake idempotent** `P_+ := (1/2) • (1 - J₁ * J₂) ∈ Cl⁺(V ⊕ V)`. -/
 def doubledIdempotent {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
@@ -259,7 +259,7 @@ theorem doubledSummand_JPlus_sq {k : ℤ} {V : PolarizedHodgeStructure k} (P : K
   · rw [← mul_assoc, doubledJPlus_sq P, neg_mul]
     exact congrArg Neg.neg hx
 
--- === BÖLÜM 3: ÖZGÜN TEOREM — İkilenmiş Kuga–Satake RM-Değişmezlik Teoremi ===
+-- === SECTION 3: NOVEL THEOREM — Doubled Kuga–Satake RM-Invariance Theorem ===
 
 /-- **THE DOUBLED KUGA–SATAKE ROTATION INVARIANCE THEOREM (`[NOVEL-THEOREM]`)**:
 Let `U` be ANY self Hodge isometry of `(V ⊕ V, Q ⊕ Q)` acting on the doubled Kuga–Satake 4-plane
@@ -487,7 +487,7 @@ theorem rm_cayley_doubling_fixes_doubled_kugaSatake {k : ℤ} (V : PolarizedHodg
     hrot1.1 hrot2.1 hrot1.2 hrot2.2
   exact ⟨hmain.2.1, hmain.2.2.1, hmain.2.2.2.1, hmain.2.2.2.2⟩
 
--- === BÖLÜM 4: İLK ÖZGÜN ARA VARSAYIMIMIZ ([NOVEL-CONJECTURE] — AÇIK ADAY) ===
+-- === SECTION 4: OUR FIRST NOVEL INTERMEDIATE CONJECTURE ([NOVEL-CONJECTURE] — OPEN CANDIDATE) ===
 
 /-- **Doubled Kuga–Satake RM Descent Conjecture (`[NOVEL-CONJECTURE]`, OPEN TARGET)**:
 For any projective RM K3 surface `S` of arbitrary degree `m = [End_HS(T(S)) : ℚ]`, the automatic

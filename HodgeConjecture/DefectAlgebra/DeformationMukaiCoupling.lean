@@ -11,44 +11,43 @@ public import HodgeConjecture.DefectAlgebra.GeometricBridgeAndKunnethMixing
 public import HodgeConjecture.Research.EllipticAllPowersAndIsogenousAbelianClayHodge
 
 /-!
-# Faz 49C: Birleşik `DeformationMukaiCoupling` — Deformasyon, Mukai–Chern ve Çapraz-Sektör Kısıtları
+# Phase 49C: Unified `DeformationMukaiCoupling` — Deformation, Mukai–Chern, and Cross-Sector Constraints
 
-Bu bağımsız modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`,
-`0 axiom`, `0 opaque`), Faz 48'in üç özgün "çözümden tersine `DefectAlgebra`" motorunu
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0 axiom`, `0 opaque`), this
+standalone module unifies Phase 48's three original "reverse-from-resolution `DefectAlgebra`" engines
 (`DeformationDefectAlgebra` 48A, `MukaiChernDefectAlgebra` 48B, `GeometricBridgeAndKunnethMixing`
-48C) ve Faz 47B'nin koşulsuz tüm-boyutlu `E^{2r}` sonucunu tek birleşik engelleme hesabında
-birleştirir:
+48C) and Phase 47B's unconditional all-dimensional `E^{2r}` result into a single unified obstruction calculus:
 
-1. **Bölüm 1 — Adams-Dereceli Kaldırma Engeli & Projektif Lefschetz Yetersizliği**:
-   - `mukai_phantom_slice_obstructs_all_multidegree_lifts`: Saf `p`-dereceli bir Hodge sınıfı
-     `γ ∈ hdgDegree p` cebirsel değilse (`γ ∉ algDegree p`), `p`-bileşeni `γ` olan **HİÇBİR**
-     çok-dereceli vektör `v` cebirsel Chern altuzayına (`algChernSub`) giremez.
+1. **Section 1 — Adams-Graded Lifting Obstruction & Projective Lefschetz Insufficiency**:
+   - `mukai_phantom_slice_obstructs_all_multidegree_lifts`: If a pure `p`-graded Hodge class
+     `γ ∈ hdgDegree p` is non-algebraic (`γ ∉ algDegree p`), then **NO** multi-degree vector `v`
+     whose `p`-component is `γ` can lie in the algebraic Chern subspace (`algChernSub`).
    - `mukai_strict_defect_iff_exists_phantom_degree`: `algChernSub < hdgSub ↔ ∃ p, algDegree p <
      hdgDegree p`.
-   - `mukai_projective_lefschetz_strict_lt_of_defect`: Projektif bir `MukaiChernDefectAlgebra`'da
-     kusur varsa (`algChernSub < hdgSub`), Lefschetz kulesi `Span {L^r}` kesinlikle `hdgSub`'dan
-     küçüktür.
+   - `mukai_projective_lefschetz_strict_lt_of_defect`: If a projective `MukaiChernDefectAlgebra`
+     has a defect (`algChernSub < hdgSub`), the Lefschetz tower `Span {L^r}` is strictly smaller
+     than `hdgSub`.
 
-2. **Bölüm 2 — Deformasyon Doğum Hayaleti × Mukai `χ < 0` × Çapraz-Sektör Karıştırıcı**:
-   - `deformation_birth_and_mukai_neg_euler_joint_constraint`: Sıfır-hayaletli özel liften
-     (`e_Ph(X₀) = 0`) deformasyon altında bir doğum hayaleti (`e_birth ≠ 0`) doğduğunda,
-     EŞZAMANLI olarak hem `1 ≤ dim_ℚ(ker σ)` (yarı-düzenlilik enjektif olamaz) hem de çift-boyutlu
-     `MukaiChernDefectAlgebra`'daki her ilkel-pozitif `χ(v,v) < 0` vektöründe çapraz-derece
-     bağlaşımı (`∃ p < m, v_p ≠ 0 ∧ v_{2m-p} ≠ 0`) zorunludur!
-   - `birthPhantom_central_and_bridgeable_decomp`: `e_Ph(X₀) = 0` altında doğum hayaleti
-     `e_birth = z_birth + e_br_birth` olarak dik merkezî ve köprülenebilir bileşenlere ayrılır.
+2. **Section 2 — Deformation Birth Phantom × Mukai `χ < 0` × Cross-Sector Mixer**:
+   - `deformation_birth_and_mukai_neg_euler_joint_constraint`: When a birth phantom (`e_birth ≠ 0`) arises
+     under deformation from a zero-phantom special fiber (`e_Ph(X₀) = 0`), SIMULTANEOUSLY both
+     `1 ≤ dim_ℚ(ker σ)` (semiregularity cannot be injective) and cross-degree coupling
+     (`∃ p < m, v_p ≠ 0 ∧ v_{2m-p} ≠ 0`) in every primitive-positive `χ(v,v) < 0` vector of an
+     even-dimensional `MukaiChernDefectAlgebra` are forced!
+   - `birthPhantom_central_and_bridgeable_decomp`: Under `e_Ph(X₀) = 0`, the birth phantom decomposes
+     orthogonally as `e_birth = z_birth + e_br_birth` into central and bridgeable components.
    - `birthPhantom_central_escape_iff_cross_sector_mixer` &
-     `birthPhantom_to_bridgeable_iff_cross_sector_mixer`: Merkezî doğum hayaleti `z_birth`'in
-     bir genişleme `f : D.deformedAlgebra → B` içinde merkezîlikten çıkması / köprülenebilire
-     dönüşmesinin **gerek ve yeter şartı** çapraz-sektör karıştırıcı `m ∈ B` varlığıdır!
+     `birthPhantom_to_bridgeable_iff_cross_sector_mixer`: The **necessary and sufficient condition** for
+     the central birth phantom `z_birth` to escape centrality / become bridgeable in an extension
+     `f : D.deformedAlgebra → B` is the existence of a cross-sector mixer `m ∈ B`!
 
-3. **Bölüm 3 — Resmi Clay Özel Lifleri `E^{2r}` (`E⁴` ve Weil 6-Katlı Tabanı `B₀ = E⁶`)**:
-   - `ellipticPow_even_mukai_and_defectAlgebra_zero`: Her eliptik eğri `E` ve her `r ≥ 1` için
-     `E^{2r}` üzerinde HEM `geometricMukaiChernDefectAlgebra` kusuru = 0 HEM DE
-     `geometricConiveauStarAlgebra` hayaleti = 0 (koşulsuz!).
-   - `ellipticSixfold_specialFiber_deformation_mukai_bridge`: Özel lif `B₀ = E⁶` (`r = 3`) üzerine
-     kurulan her `DeformationDefectAlgebra` için `horPhantom = 0`, `e_birth = defPhantom`,
-     Peirce hayalet boyutu `≤ dim ker σ` ve enjektif `σ` altında `defPhantom = 0`!
+3. **Section 3 — Official Clay Special Fibers `E^{2r}` (`E⁴` and the Weil 6-Fold Base `B₀ = E⁶`)**:
+   - `ellipticPow_even_mukai_and_defectAlgebra_zero`: For every elliptic curve `E` and every `r ≥ 1`,
+     on `E^{2r}` BOTH the `geometricMukaiChernDefectAlgebra` defect = 0 AND the
+     `geometricConiveauStarAlgebra` phantom = 0 (unconditionally!).
+   - `ellipticSixfold_specialFiber_deformation_mukai_bridge`: For every `DeformationDefectAlgebra` built
+     over the special fiber `B₀ = E⁶` (`r = 3`), `horPhantom = 0`, `e_birth = defPhantom`,
+     the Peirce phantom dimension is `≤ dim ker σ`, and under injective `σ` we have `defPhantom = 0`!
 -/
 
 @[expose] public section
@@ -63,17 +62,17 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Adams-Dereceli Çok-Dereceli Kaldırma Engeli ===
+-- === SECTION 1: Adams-Graded Multi-Degree Lifting Obstruction ===
 
 section AdamsMultidegreeObstruction
 
-/-- **TEK HAYALET DİLİMİ TÜM ÇOK-DERECELİ KALDIRMALARI ENGELLER
+/-- **A SINGLE PHANTOM SLICE OBSTRUCTS ALL MULTI-DEGREE LIFTS
 (`mukai_phantom_slice_obstructs_all_multidegree_lifts`)**:
-Her `M : MukaiChernDefectAlgebra`, her derece `p : Fin (M.dim + 1)` ve her saf `p`-dereceli
-Hodge sınıfı `γ ∈ M.hdgDegree p` için:
+For every `M : MukaiChernDefectAlgebra`, every degree `p : Fin (M.dim + 1)`, and every pure `p`-graded
+Hodge class `γ ∈ M.hdgDegree p`:
 `γ ∉ M.algDegree p ↔ ∀ v : M.carrier, v ∈ M.algChernSub → M.gradeProj p v ≠ γ`!
-Yani tek bir derece-`p` hayaleti, onu `p`-bileşeni olarak içeren *her* çok-dereceli Chern
-vektörünü cebirsel altuzaydan dışlar. -/
+That is, a single degree-`p` phantom excludes from the algebraic subspace *every* multi-degree Chern
+vector containing it as its `p`-component. -/
 theorem mukai_phantom_slice_obstructs_all_multidegree_lifts (M : MukaiChernDefectAlgebra.{u})
     (p : Fin (M.dim + 1)) {γ : M.carrier} (hγ : γ ∈ M.hdgDegree p) :
     γ ∉ M.algDegree p ↔ ∀ v : M.carrier, v ∈ M.algChernSub → M.gradeProj p v ≠ γ := by
@@ -85,9 +84,9 @@ theorem mukai_phantom_slice_obstructs_all_multidegree_lifts (M : MukaiChernDefec
     obtain ⟨v, hv, hproj⟩ := hex.mp halg
     exact hall v hv hproj
 
-/-- **KESİN MUKAİ KUSURU ↔ EN AZ BİR DERECE KUSURU
+/-- **STRICT MUKAI DEFECT ↔ AT LEAST ONE DEGREE DEFECT
 (`mukai_strict_defect_iff_exists_phantom_degree`)**:
-Her `M : MukaiChernDefectAlgebra` için:
+For every `M : MukaiChernDefectAlgebra`:
 `M.algChernSub < M.hdgSub ↔ ∃ p : Fin (M.dim + 1), M.algDegree p < M.hdgDegree p`. -/
 theorem mukai_strict_defect_iff_exists_phantom_degree (M : MukaiChernDefectAlgebra.{u}) :
     M.algChernSub < M.hdgSub ↔ ∃ p : Fin (M.dim + 1), M.algDegree p < M.hdgDegree p := by
@@ -106,10 +105,10 @@ theorem mukai_strict_defect_iff_exists_phantom_degree (M : MukaiChernDefectAlgeb
     refine lt_of_le_of_ne M.alg_le_hdg fun hEq ↦ ?_
     exact (ne_of_lt hltp) (heq.mp hEq p)
 
-/-- **PROJEKTİF LEFSCHETZ KULESİ KUSUR ALTINDA KESİN YETERSİZDİR
+/-- **PROJECTIVE LEFSCHETZ TOWER IS STRICTLY INSUFFICIENT UNDER DEFECT
 (`mukai_projective_lefschetz_strict_lt_of_defect`)**:
-Projektif (`M.isProjective`) bir `MukaiChernDefectAlgebra`'da `M.algChernSub < M.hdgSub`
-ise Lefschetz kulesi `Span {L^r}` kesin olarak `M.hdgSub`'dan küçüktür. -/
+In a projective (`M.isProjective`) `MukaiChernDefectAlgebra`, if `M.algChernSub < M.hdgSub`,
+then the Lefschetz tower `Span {L^r}` is strictly smaller than `M.hdgSub`. -/
 theorem mukai_projective_lefschetz_strict_lt_of_defect (M : MukaiChernDefectAlgebra.{u})
     (hProj : M.isProjective)
     (hL : ∀ x ∈ M.algChernSub, M.cup M.ampleL x ∈ M.algChernSub)
@@ -123,19 +122,19 @@ theorem mukai_projective_lefschetz_strict_lt_of_defect (M : MukaiChernDefectAlge
 
 end AdamsMultidegreeObstruction
 
--- === BÖLÜM 2: Deformasyon Doğum Hayaleti × Mukai χ < 0 × Çapraz-Sektör Karıştırıcı ===
+-- === SECTION 2: Deformation Birth Phantom × Mukai χ < 0 × Cross-Sector Mixer ===
 
 section JointDeformationMukaiMixing
 
-/-- **EŞZAMANLI DEFORMASYON + MUKAİ `χ < 0` ÇİFT KISITI
+/-- **JOINT DEFORMATION + MUKAI `χ < 0` CONSTRAINT
 (`deformation_birth_and_mukai_neg_euler_joint_constraint`)**:
-Sıfır hayaletli özel lif (`D.base.phantomIdempotent = 0`) üzerinden doğan bir deformasyon hayaleti
-(`D.birthPhantomIdempotent ≠ 0`) ile çift-boyutlu (`M.dim = 2 * m`) bir `MukaiChernDefectAlgebra`
-üzerinde ilkel orta işaretli negatif-Euler vektörü (`M.mukaiPairing v v < 0`) birlikte bulunduğunda:
-1. Yarı-düzenlilik çekirdeği zorunlu olarak sıfırsızdır: `1 ≤ dim_ℚ(ker D.sigma)` ve
-   `dim_ℚ(Peirce hayalet bloğu) ≤ dim_ℚ(ker D.sigma)`,
-2. `M` üzerinde `v` vektörü zorunlu olarak orta-dışı bir çapraz-derece çiftini
-   (`p < m`, `gradeProj p v ≠ 0 ∧ gradeProj (2m - p) v ≠ 0`) eşzamanlı etkinleştirir! -/
+When a deformation phantom born over a zero-phantom special fiber (`D.base.phantomIdempotent = 0`)
+(`D.birthPhantomIdempotent ≠ 0`) co-occurs with a primitive middle-sign negative-Euler vector
+(`M.mukaiPairing v v < 0`) on an even-dimensional (`M.dim = 2 * m`) `MukaiChernDefectAlgebra`:
+1. The semiregularity kernel is necessarily nonzero: `1 ≤ dim_ℚ(ker D.sigma)` and
+   `dim_ℚ(Peirce phantom block) ≤ dim_ℚ(ker D.sigma)`,
+2. On `M`, the vector `v` necessarily activates an off-middle cross-degree pair
+   (`p < m`, `gradeProj p v ≠ 0 ∧ gradeProj (2m - p) v ≠ 0`) simultaneously! -/
 theorem deformation_birth_and_mukai_neg_euler_joint_constraint
     (D : DeformationDefectAlgebra.{u}) (h0 : D.base.phantomIdempotent = 0)
     (hbirth : D.birthPhantomIdempotent ≠ 0)
@@ -167,11 +166,11 @@ theorem deformation_birth_and_mukai_neg_euler_joint_constraint
   have hcross := M.mukai_evenDim_neg_euler_forces_cross_degree_coupling hdim v hMid hNeg
   exact ⟨by omega, hpeirce, hcross⟩
 
-/-- **DOĞUM HAYALETİNİN DİK MERKEZÎ + KÖPRÜLENEBİLİR AYRIŞIMI
+/-- **ORTHOGONAL CENTRAL + BRIDGEABLE DECOMPOSITION OF THE BIRTH PHANTOM
 (`birthPhantom_central_and_bridgeable_decomp`)**:
-Özel lifte `D.base.phantomIdempotent = 0` olduğunda, doğum hayaleti `e_birth = defPhantom`
-deforme cebir `D.deformedAlgebra` içinde dik ve kendine-eşlenik
-`z_birth + e_br_birth` (`centralPhantomIdempotent + bridgeablePhantomIdempotent`) olarak ayrışır. -/
+When `D.base.phantomIdempotent = 0` on the special fiber, the birth phantom `e_birth = defPhantom`
+decomposes inside the deformed algebra `D.deformedAlgebra` as an orthogonal and self-adjoint sum
+`z_birth + e_br_birth` (`centralPhantomIdempotent + bridgeablePhantomIdempotent`). -/
 theorem birthPhantom_central_and_bridgeable_decomp
     (D : DeformationDefectAlgebra.{u}) (h0 : D.base.phantomIdempotent = 0) :
     let A := D.deformedAlgebra
@@ -190,13 +189,12 @@ theorem birthPhantom_central_and_bridgeable_decomp
   rw [hdef_eq]
   exact ⟨hdec.2.2.2.2.1.1, hdec.2.2.1.1, hdec.2.2.1.2, hdec.2.2.2.2.2.2.2⟩
 
-/-- **MERKEZÎ DOĞUM HAYALETİ KAÇIŞI ↔ ÇAPRAZ-SEKTÖR KARIŞTIRICI
+/-- **CENTRAL BIRTH PHANTOM ESCAPE ↔ CROSS-SECTOR MIXER
 (`birthPhantom_central_escape_iff_cross_sector_mixer`)**:
-`A := D.deformedAlgebra` cebirinden daha büyük bir `ConiveauStarAlgebra` `B`'ye giden her
-yıldız-homomorfizması `f : A → B` için, merkezî doğum hayaleti görüntüsü
-`zB := pushCentralPhantom f hf`'nin `B`'nin merkezî hayalet çekirdeğinden kaçmasının
-(`z_Ph(B) * zB ≠ zB`) **gerek ve yeter şartı** bir çapraz-sektör karıştırıcısı `T ∈ B.hdgSub`
-(`e_con(B) * T * zB ≠ 0`) bulunmasıdır! -/
+For every star-homomorphism `f : A → B` from `A := D.deformedAlgebra` to a larger
+`ConiveauStarAlgebra` `B`, the central birth phantom image `zB := pushCentralPhantom f hf`
+escapes the central phantom kernel of `B` (`z_Ph(B) * zB ≠ zB`) **if and only if** there exists
+a cross-sector mixer `T ∈ B.hdgSub` (`e_con(B) * T * zB ≠ 0`)! -/
 theorem birthPhantom_central_escape_iff_cross_sector_mixer
     (D : DeformationDefectAlgebra.{u}) (B : ConiveauStarAlgebra.{u})
     (f : D.deformedAlgebra.carrier →ₐ[ℚ] B.carrier)
@@ -206,11 +204,11 @@ theorem birthPhantom_central_escape_iff_cross_sector_mixer
     (∃ T : B.hdgSub, B.coniveauIdempotent * T * zB ≠ 0) :=
   ConiveauStarAlgebra.central_phantom_escape_iff_exists_cross_sector_mixer f hf
 
-/-- **MERKEZÎ DOĞUM HAYALETİNİN KÖPRÜLENEBİLİRE DÖNÜŞÜMÜ ↔ ÇAPRAZ-SEKTÖR KARIŞTIRICI
+/-- **CONVERSION OF CENTRAL BIRTH PHANTOM TO BRIDGEABLE ↔ CROSS-SECTOR MIXER
 (`birthPhantom_to_bridgeable_iff_cross_sector_mixer`)**:
-`e_con(B) * zB = 0` dikliği altında, merkezî doğum hayaleti görüntüsü `zB`'nin `B`'de
-köprülenebilir bileşen kazanmasının (`e_br(B) * zB ≠ 0`) **gerek ve yeter şartı**
-çapraz-sektör karıştırıcısı `T ∈ B.hdgSub` (`e_con(B) * T * zB ≠ 0`) varlığıdır! -/
+Under the orthogonality `e_con(B) * zB = 0`, the central birth phantom image `zB` acquires
+a bridgeable component in `B` (`e_br(B) * zB ≠ 0`) **if and only if** there exists
+a cross-sector mixer `T ∈ B.hdgSub` (`e_con(B) * T * zB ≠ 0`)! -/
 theorem birthPhantom_to_bridgeable_iff_cross_sector_mixer
     (D : DeformationDefectAlgebra.{u}) (B : ConiveauStarAlgebra.{u})
     (f : D.deformedAlgebra.carrier →ₐ[ℚ] B.carrier)
@@ -223,17 +221,17 @@ theorem birthPhantom_to_bridgeable_iff_cross_sector_mixer
 
 end JointDeformationMukaiMixing
 
--- === BÖLÜM 3: Resmi Clay Özel Lifleri E^{2r} (E⁴ ve Weil 6-Katlı Tabanı B₀ = E⁶) ===
+-- === SECTION 3: Formal Clay Special Fibers E^{2r} (E⁴ and Weil 6-Fold Base B₀ = E⁶) ===
 
 section EllipticEvenPowerSpecialFiberBase
 
-/-- **KOŞULSUZ TÜM ÇİFT BOYUTLU `E^{2r}` MUKAİ + DEFECTALGEBRA = 0 TABANI
+/-- **UNCONDITIONAL ALL-EVEN-DIMENSIONAL `E^{2r}` MUKAI + DEFECTALGEBRA = 0 BASE
 (`ellipticPow_even_mukai_and_defectAlgebra_zero`)**:
-Her eliptik eğri `E / Spec ℂ`, her `r ≥ 1` (`d = 2r`, özelde `E⁴` ve Weil 6-katlı özel lifi
-`B₀ = E⁶`!) ve her projektif gömülme `e` için:
+For every elliptic curve `E / Spec ℂ`, every `r ≥ 1` (`d = 2r`, in particular `E⁴` and the Weil 6-fold
+special fiber `B₀ = E⁶`!), and every projective embedding `e`:
 1. `(geometricMukaiChernDefectAlgebra (ellipticPowToSpecC toSpecE (2 * r)) e).algChernSub = hdgSub`,
-2. Her derece `p : Fin (2 * r + 1)` için `algDegree p = hdgDegree p`,
-3. `Hdg¹(E × E) ≤ N¹_sm H²(E × E)` altında
+2. For every degree `p : Fin (2 * r + 1)`, `algDegree p = hdgDegree p`,
+3. Under `Hdg¹(E × E) ≤ N¹_sm H²(E × E)`,
    `(geometricConiveauStarAlgebra (m := r) e).phantomIdempotent = 0`! -/
 theorem ellipticPow_even_mukai_and_defectAlgebra_zero {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
@@ -261,15 +259,15 @@ theorem ellipticPow_even_mukai_and_defectAlgebra_zero {E : Scheme.{u}}
   have hdef := (ellipticCurve_evenPow_geometric_defectAlgebra_zero toSpecE hH1 hCon1 r hr e).1
   exact ⟨hmukai, hdeg, hdef⟩
 
-/-- **WEİL 6-KATLI ÖZEL LİFİ `B₀ = E⁶` DEFORMASYON + MUKAİ KÖPRÜSÜ
+/-- **WEIL 6-FOLD SPECIAL FIBER `B₀ = E⁶` DEFORMATION + MUKAI BRIDGE
 (`ellipticSixfold_specialFiber_deformation_mukai_bridge`)**:
-Her eliptik eğri `E / Spec ℂ` ve 6-katlı `E⁶` gömülmesi `e` için:
-1. Özel lif `B₀ = E⁶` üzerinde `geometricMukaiChernDefectAlgebra` kusuru sıfırdır,
-2. Tabanı `geometricConiveauStarAlgebra (m := 3) e` olan HER `DeformationDefectAlgebra D` için:
-   - `D.horizontalAlgebra.phantomIdempotent = 0` ve
+For every elliptic curve `E / Spec ℂ` and 6-fold `E⁶` embedding `e`:
+1. On the special fiber `B₀ = E⁶`, the `geometricMukaiChernDefectAlgebra` defect is zero,
+2. For EVERY `DeformationDefectAlgebra D` with base `geometricConiveauStarAlgebra (m := 3) e`:
+   - `D.horizontalAlgebra.phantomIdempotent = 0` and
      `D.birthPhantomIdempotent = D.deformedAlgebra.phantomIdempotent`,
-   - Deforme 6-katlının Peirce hayalet + köprü boyutu `≤ dim_ℚ(ker D.sigma)`,
-   - `LinearMap.ker D.sigma = ⊥` (enjektif yarı-düzenlilik) ⇒
+   - The Peirce phantom + bridge dimension of the deformed 6-fold is `≤ dim_ℚ(ker D.sigma)`,
+   - `LinearMap.ker D.sigma = ⊥` (injective semiregularity) ⇒
      `D.deformedAlgebra.phantomIdempotent = 0`! -/
 theorem ellipticSixfold_specialFiber_deformation_mukai_bridge {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})

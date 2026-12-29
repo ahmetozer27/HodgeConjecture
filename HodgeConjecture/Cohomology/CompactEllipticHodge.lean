@@ -36,7 +36,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Kompakt Kähler Manifoldlarında Geometrik L² ve Dirichlet H¹ Hilbert Uzayları ===
+-- === SECTION 1: Geometric L² and Dirichlet H¹ Hilbert Spaces on Compact Kähler Manifolds ===
 
 section PreFormStructs
 
@@ -412,7 +412,7 @@ theorem manifoldH1ToL2_injective (g : KahlerManifoldMetric n M) (k : ℕ) :
 
 end HilbertSpaces
 
--- === BÖLÜM 2: Harita-Yerel Eliptik Veri, Metrik Ağırlıklı Gårding ve Global Rellich ===
+-- === SECTION 2: Chart-Local Elliptic Data, Metric-Weighted Gårding, and Global Rellich ===
 
 section LocalGardingAndRellich
 
@@ -2803,7 +2803,7 @@ theorem isCompactOperator_manifoldH1ToL2 [CompactSpace M] [T2Space M]
 
 end LocalGardingAndRellich
 
--- === BÖLÜM 3: Riesz Çözücüsü R = (Δ_d + 1)⁻¹, Kompakt K ve Fredholm Alternatifi ===
+-- === SECTION 3: Riesz Resolvent R = (Δ_d + 1)⁻¹, Compact K, and Fredholm Alternative ===
 
 section ResolventAndFredholm
 
@@ -2996,7 +2996,7 @@ theorem exists_weak_green_sol (g : KahlerManifoldMetric n M) (k : ℕ)
 
 end ResolventAndFredholm
 
--- === BÖLÜM 4: Global Eliptik Düzenlilik, Hodge Ayrışımı ve Kanonik Saf ℚ-Hodge Yapısı ===
+-- === SECTION 4: Global Elliptic Regularity, Hodge Decomposition, and Canonical Pure ℚ-Hodge Structure ===
 
 section GlobalRegularityAndHodge
 
@@ -4751,7 +4751,7 @@ def cinfHarmonicDeRhamEquiv [CompactSpace M] [T2Space M]
 
 end GlobalRegularityAndHodge
 
--- === BÖLÜM 5: Her Düzgün Projektif Varyete İçin Koşulsuz Kanonik Saf ℚ-Hodge Yapısı ===
+-- === SECTION 5: Unconditional Canonical Pure ℚ-Hodge Structure for Every Smooth Projective Variety ===
 
 section SmoothProjectivePureHodge
 

@@ -39,7 +39,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture HodgeConjecture.ComplexGeometry
 
--- === BÖLÜM 1: M_+ ⊗ ℝ Üzerinde Kanonik AlmostComplexStructure ve V^{1,0} ⊕ V^{0,1} Ayrışması ===
+-- === SECTION 1: Canonical AlmostComplexStructure and V^{1,0} ⊕ V^{0,1} Decomposition on M_+ ⊗ ℝ ===
 
 /-- Left multiplication by `J_+` restricted to a `ℚ`-linear endomorphism of the doubled Kuga–Satake
 summand `M_+ = doubledKugaSatakeSummand P`. -/
@@ -86,7 +86,7 @@ theorem doubledSummand_isCompl_V10_V01 {k : ℤ} {V : PolarizedHodgeStructure k}
     IsCompl (doubledSummandAlmostComplex P).V10 (doubledSummandAlmostComplex P).V01 :=
   (doubledSummandAlmostComplex P).isCompl_V10_V01
 
--- === BÖLÜM 2: İrrasyonel Gerçel RM Özdeğerleri (μ ∈ ℝ) İçin Skaler Emilim Teoremi ===
+-- === SECTION 2: Scalar Absorption Theorem for Irrational Real RM Eigenvalues (μ ∈ ℝ) ===
 
 /-- Left multiplication by any element `a ∈ Cl⁺(V ⊕ V)` as a `ℚ`-linear endomorphism. -/
 def evenCliffordLeftMul {k : ℤ} {W : PolarizedHodgeStructure k}

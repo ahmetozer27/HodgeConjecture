@@ -8,46 +8,46 @@ module
 public import HodgeConjecture.Research.K3VanGeemenKSDescentAndDimFourHalfSpin
 
 /-!
-# Faz 56C: K3 `dim_E T = 5` (`ρ = 2`) Bikuaterniyon Çift Clifford (`262.144 → 32`),
-# `dim_E T = 4` (`ρ = 6`) Yarı-Spin `8 + 8` Ayrışımı & Tüm `20/20` K3 Picard Rankı Tamamlaması
+# Phase 56C: K3 `dim_E T = 5` (`ρ = 2`) Biquaternion Even Clifford (`262.144 → 32`),
+# `dim_E T = 4` (`ρ = 6`) Half-Spin `8 + 8` Decomposition & Completion of All `20/20` K3 Picard Ranks
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), Faz 54C ve 55C'de kurulan K3 Van Geemen–Schlickewei
-`E`-Clifford programını kalan tek yüksek-boyutlu bileşik-RM rankı olan **`ρ = 2` (`dim_E T = 5`,
-`m = 4, t = 20`)** üzerinde tamamlayarak **tüm `4/4` bileşik-RM ve tüm `20/20` K3 Picard
-rankının** eksiksiz `E`-Clifford sınıflandırmasını bitirir:
+This standalone research module completes the K3 Van Geemen–Schlickewei `E`-Clifford program
+established in Phases 54C and 55C—**without defining any new `structure`** (`0 structure`,
+`0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`)—on the sole remaining high-dimensional
+composite-RM rank **`ρ = 2` (`dim_E T = 5`, `m = 4, t = 20`)**, thereby finishing the complete
+`E`-Clifford classification of **all `4/4` composite-RM and all `20/20` K3 Picard ranks**:
 
-1. **Bölüm 1 — `dim_E T = 5` (`ρ = 2, m = 4`) Açık Bikuaterniyon Çift Clifford İzomorfizması**:
-   - `diagQuadForm5`: `Fin 5 → E` üzerinde köşegen kuadratik form `∑ a_i x_i²`.
-   - `dimFive_evenClifford_equiv_biquaternion`: Herhangi bir `E` cismi ve `a₀, a₁, a₂, a₃ ≠ 0`
-     için açık `E`-cebir izomorfizması
+1. **Section 1 — `dim_E T = 5` (`ρ = 2, m = 4`) Explicit Biquaternion Even Clifford Isomorphism**:
+   - `diagQuadForm5`: diagonal quadratic form `∑ a_i x_i²` on `Fin 5 → E`.
+   - `dimFive_evenClifford_equiv_biquaternion`: Explicit `E`-algebra isomorphism for any field `E`
+     and `a₀, a₁, a₂, a₃ ≠ 0`:
      $$\mathrm{Cl}^+_E(\mathrm{diag}(a_0, a_1, a_2, a_3, a_4)) \;\simeq_{\mathrm{Alg}[E]}\;
        \mathbb{H}[E, -(a_0 a_1), -(a_1 a_2)] \;\otimes_E\;
        \mathbb{H}[E, a_0 a_1 a_2 a_3, -(a_3 a_4)]$$
      (`i₁ = e₀e₁`, `j₁ = e₁e₂`, `i₂ = e₀e₁e₂e₃`, `j₂ = e₃e₄`).
    - `dimFive_evenClifford_finrank_eq_sixteen`: `dim_E Cl⁺_E = 16`, `dim_ℚ Cl⁺_E = 16 · [E : ℚ]`
-     (`ρ = 2, m = 4` K3 yüzeyinde klasik `2^{18} = 262.144` Kuga–Satake boyutu **`32`**'ye çöker —
-     **`8.192×` indirgeme**!).
+     (on a `ρ = 2, m = 4` K3 surface, the classical `2^{18} = 262.144` Kuga–Satake dimension collapses
+     to **`32`** — an **`8.192×` reduction**!).
    - `dimFive_biquaternion_signature_23_mat4_and_05_mat2Quat`:
-     - Aktif Hodge yerinde `(2, 3)` (`a₀, a₁ > 0`, `a₂, a₃, a₄ < 0`):
+     - At the active Hodge place `(2, 3)` (`a₀, a₁ > 0`, `a₂, a₃, a₄ < 0`):
        `Cl⁺_ℝ(2, 3) ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`,
-     - Kesin gerçel yerlerde `(0, 5)` (`a₀, …, a₄ < 0`):
+     - At the definite real places `(0, 5)` (`a₀, …, a₄ < 0`):
        `Cl⁺_ℝ(0, 5) ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℍ[ℝ]`.
-2. **Bölüm 2 — `dim_E T = 4` (`ρ = 6`) Yarı-Spin `A_+ × A_-` (`8 + 8`) Ayrışımı & `J₁ = e₀e₁`**:
-   - `dimFour_halfSpin_idempotents_and_complexStructure`: Kare diskriminantta (`a₀a₁a₂a₃ = d²`)
-     merkezî dik idempotentler `e_± = (1 ± d⁻¹ ω₄) / 2` altında:
-     - İmza `(2, 2)`'de `Cl⁺_ℝ(2, 2) ≃ₐ[ℝ] M₂(ℝ) × M₂(ℝ)` ve imza `(0, 4)`'te
+2. **Section 2 — `dim_E T = 4` (`ρ = 6`) Half-Spin `A_+ × A_-` (`8 + 8`) Decomposition & `J₁ = e₀e₁`**:
+   - `dimFour_halfSpin_idempotents_and_complexStructure`: Under square discriminant (`a₀a₁a₂a₃ = d²`),
+     via central orthogonal idempotents `e_± = (1 ± d⁻¹ ω₄) / 2`:
+     - In signature `(2, 2)`, `Cl⁺_ℝ(2, 2) ≃ₐ[ℝ] M₂(ℝ) × M₂(ℝ)`, and in signature `(0, 4)`,
        `Cl⁺_ℝ(0, 4) ≃ₐ[ℝ] ℍ[ℝ] × ℍ[ℝ]`,
-     - `j₁ = (√(a₀a₁))⁻¹ (e₀e₁)` her iki yarı-spin bileşeninde eşzamanlı sıfırsız ağırlık-1
-       kompleks yapı kurar (`(j₁ e_±)² = -e_±`, `j₁ e_+ ≠ 0`, `j₁ e_- ≠ 0`),
-     - Her `v ∈ T_E` için `ι(v) * e_+ = e_- * ι(v)` ve `ι(v) * e_- = e_+ * ι(v)` (yarı-spin
-       takası: `T_E` sol çarpması `V_+ ↔ V_-` eşler!).
-3. **Bölüm 3 — Tüm `20/20` K3 Picard Rankı (`4/4` Bileşik-RM!) Eksiksiz Clifford & Resmi Clay
-   Ana Sentezi**:
-   - `k3_all_twenty_picard_ranks_complete_clifford_master_synthesis`: Tüm `1 ≤ ρ ≤ 20` K3
-     yüzeylerinde `7` koşulsuz tek-asal + `9` bileşik-RM'siz + `4/4` bileşik-RM (`ρ = 10: 1024→8`,
-     `ρ = 4: 65536→12`, `ρ = 6: 16384→8+8`, `ρ = 2: 262144→32`) tam sınıflandırması ve
-     Kuga–Satake `E`-endomorfizma cebirselliği altında resmi `SatisfiesClayHodgeConjecture 4 (S×S)`.
+     - `j₁ = (√(a₀a₁))⁻¹ (e₀e₁)` establishes a simultaneous nonzero weight-1 complex structure on
+       both half-spin components (`(j₁ e_±)² = -e_±`, `j₁ e_+ ≠ 0`, `j₁ e_- ≠ 0`),
+     - For every `v ∈ T_E`, `ι(v) * e_+ = e_- * ι(v)` and `ι(v) * e_- = e_+ * ι(v)` (half-spin
+       swap: left multiplication by `T_E` maps `V_+ ↔ V_-`!).
+3. **Section 3 — Complete Clifford & Formal Clay Master Synthesis for All `20/20` K3 Picard Ranks
+   (`4/4` Composite-RM!)**:
+   - `k3_all_twenty_picard_ranks_complete_clifford_master_synthesis`: Complete classification across all
+     `1 ≤ ρ ≤ 20` K3 surfaces comprising `7` unconditional single-prime + `9` non-composite-RM + `4/4`
+     composite-RM (`ρ = 10: 1024→8`, `ρ = 4: 65536→12`, `ρ = 6: 16384→8+8`, `ρ = 2: 262144→32`) and
+     formal `SatisfiesClayHodgeConjecture 4 (S×S)` under algebraicity of Kuga–Satake `E`-endomorphisms.
 -/
 
 @[expose] public section
@@ -62,11 +62,11 @@ open scoped BigOperators Quaternion TensorProduct
 
 universe u
 
--- === BÖLÜM 1: dim_E T = 5 (ρ = 2) Açık Bikuaterniyon Çift Clifford Cebiri ===
+-- === SECTION 1: dim_E T = 5 (ρ = 2) Explicit Biquaternion Even Clifford Algebra ===
 
 section DimFiveBiquaternionClifford
 
-/-- `Fin 5 → E` üzerinde köşegen kuadratik form `Q(x) = a₀x₀² + a₁x₁² + a₂x₂² + a₃x₃² + a₄x₄²`. -/
+/-- Diagonal quadratic form `Q(x) = a₀x₀² + a₁x₁² + a₂x₂² + a₃x₃² + a₄x₄²` on `Fin 5 → E`. -/
 def diagQuadForm5 {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E) : QuadraticForm E (Fin 5 → E) :=
   QuadraticMap.weightedSumSquares E ![a₀, a₁, a₂, a₃, a₄]
 
@@ -95,7 +95,7 @@ lemma diagQuadForm5_iota_anticomm {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a�
   rw [diagQuadForm5_polar_single_ne a₀ a₁ a₂ a₃ a₄ i j hij, map_zero] at h
   exact eq_neg_of_add_eq_zero_left h
 
-/-- `Q₁`-bileşenleri için 4 bilineer harita (`1, i₂, j₂, k₂` katsayıları). -/
+/-- 4 bilinear maps for the `Q₁`-components (coefficients of `1, i₂, j₂, k₂`). -/
 def diagQuad5BilinP {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E) :
     (Fin 5 → E) →ₗ[E] (Fin 5 → E) →ₗ[E] ℍ[E, -(a₀ * a₁), -(a₁ * a₂)] :=
   LinearMap.mk₂ E (fun x y ↦
@@ -141,7 +141,7 @@ def diagQuad5BilinS {E : Type u} [Field E] (a₀ a₁ a₂ a₃ : E) :
     (fun x y₁ y₂ ↦ by apply QuaternionAlgebra.ext <;> simp <;> ring)
     (fun c x y ↦ by apply QuaternionAlgebra.ext <;> simp <;> ring)
 
-/-- `Q₁ ⊗_E Q₂` üzerinde 4-bileşenli çarpım kuralı yardımcısı. -/
+/-- Helper for the 4-component multiplication rule on `Q₁ ⊗_E Q₂`. -/
 private lemma biquat_fourTerm_mul {E : Type u} [Field E] {c₁ c₂ d₁ d₂ : E}
     (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℍ[E,c₁,c₂]) :
     let i₂ : ℍ[E,d₁,d₂] := ⟨0, 1, 0, 0⟩
@@ -171,7 +171,7 @@ private lemma biquat_fourTerm_mul {E : Type u} [Field E] {c₁ c₂ d₁ d₂ : 
     TensorProduct.smul_tmul', TensorProduct.add_tmul, TensorProduct.sub_tmul, neg_smul]
   abel
 
-/-- `Cl⁺_E(diagQuadForm5) →ₐ[E] Q₁ ⊗_E Q₂` için `EvenHom` yapısı. -/
+/-- `EvenHom` construction for `Cl⁺_E(diagQuadForm5) →ₐ[E] Q₁ ⊗_E Q₂`. -/
 def diagQuad5EvenHom {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E)
     (ha₀ : a₀ ≠ 0) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) (ha₃ : a₃ ≠ 0) :
     CliffordAlgebra.EvenHom (diagQuadForm5 a₀ a₁ a₂ a₃ a₄)
@@ -272,7 +272,7 @@ def diagQuad5EvenHom {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E)
     rw [hP, hQ, hR, hS]
     simp only [smul_add, TensorProduct.smul_tmul']
 
-/-- İlk kuaterniyon faktörü `Q₁ →ₐ[E] Cl⁺_E(diagQuadForm5)`. -/
+/-- First quaternion factor `Q₁ →ₐ[E] Cl⁺_E(diagQuadForm5)`. -/
 def dimFiveQ1ToEvenClifford {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E) :
     ℍ[E, -(a₀ * a₁), -(a₁ * a₂)] →ₐ[E]
       CliffordAlgebra.even (diagQuadForm5 a₀ a₁ a₂ a₃ a₄) :=
@@ -355,7 +355,7 @@ def dimFiveQ1ToEvenClifford {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E
       module
     commutes' := fun r ↦ by simp [QuaternionAlgebra.algebraMap_eq] }
 
-/-- İkinci kuaterniyon faktörü `Q₂ →ₐ[E] Cl⁺_E(diagQuadForm5)` (`i₂ ↦ e₀e₁e₂e₃, j₂ ↦ e₃e₄`). -/
+/-- Second quaternion factor `Q₂ →ₐ[E] Cl⁺_E(diagQuadForm5)` (`i₂ ↦ e₀e₁e₂e₃, j₂ ↦ e₃e₄`). -/
 def dimFiveQ2ToEvenClifford {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E) :
     ℍ[E, a₀ * a₁ * a₂ * a₃, -(a₃ * a₄)] →ₐ[E]
       CliffordAlgebra.even (diagQuadForm5 a₀ a₁ a₂ a₃ a₄) :=
@@ -499,7 +499,7 @@ def dimFiveQ2ToEvenClifford {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E
       module
     commutes' := fun r ↦ by simp [QuaternionAlgebra.algebraMap_eq] }
 
-/-- `Q₁` ve `Q₂` imgelerinin `Cl⁺_E(diagQuadForm5)` içinde değişmeli olduğu. -/
+/-- Commutativity of the images of `Q₁` and `Q₂` inside `Cl⁺_E(diagQuadForm5)`. -/
 lemma dimFive_q1_q2_comm {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E)
     (q₁ : ℍ[E,-(a₀ * a₁),-(a₁ * a₂)]) (q₂ : ℍ[E,a₀ * a₁ * a₂ * a₃,-(a₃ * a₄)]) :
     Commute (dimFiveQ1ToEvenClifford a₀ a₁ a₂ a₃ a₄ q₁)
@@ -511,7 +511,7 @@ lemma dimFive_q1_q2_comm {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E)
   have h10 := hanti 1 0 (by decide)
   have h20 := hanti 2 0 (by decide)
   have h21 := hanti 2 1 (by decide)
-  -- `w3 = e₀e₁e₂` ile `e₀, e₁, e₂` değişmelidir (`w3 * e_i = e_i * w3` for `i < 3`)!
+  -- `w3 = e₀e₁e₂` must commute with `e₀, e₁, e₂` (`w3 * e_i = e_i * w3` for `i < 3`)!
   have hw3_0 : (e 0 * e 1 * e 2) * e 0 = e 0 * (e 0 * e 1 * e 2) := by
     calc (e 0 * e 1 * e 2) * e 0 = e 0 * e 1 * (e 2 * e 0) := by simp only [mul_assoc]
       _ = -(e 0 * (e 1 * e 0) * e 2) := by rw [h20]; simp only [mul_neg, mul_assoc]
@@ -536,7 +536,7 @@ lemma dimFive_q1_q2_comm {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E)
     · exact hw3_2
     · simp at hi
     · simp at hi
-  -- Her `i, j < 3` ve `m ∈ {3, 4}` için `(e_i e_j)` ile `(w3 * e_m)` değişmelidir!
+  -- For every `i, j < 3` and `m ∈ {3, 4}`, `(e_i e_j)` must commute with `(w3 * e_m)`!
   have hcomm_w3m : ∀ (i j m : Fin 5), i.val < 3 → j.val < 3 → 3 ≤ m.val →
       (e i * e j) * ((e 0 * e 1) * (e 2 * e m)) = ((e 0 * e 1) * (e 2 * e m)) * (e i * e j) := by
     intro i j m hi hj hm
@@ -549,7 +549,7 @@ lemma dimFive_q1_q2_comm {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E)
           rw [← hw3_comm i hi, hjm]; simp only [mul_neg, mul_assoc]
       _ = ((e 0 * e 1) * (e 2 * e m)) * (e i * e j) := by
           rw [him]; simp only [mul_neg, neg_mul, neg_neg, mul_assoc]
-  -- Her `i, j < 3` için `(e_i e_j)` ile `(e_3 e_4)` değişmelidir!
+  -- For every `i, j < 3`, `(e_i e_j)` must commute with `(e_3 e_4)`!
   have hcomm_34 : ∀ (i j : Fin 5), i.val < 3 → j.val < 3 →
       (e i * e j) * (e 3 * e 4) = (e 3 * e 4) * (e i * e j) := by
     intro i j hi hj
@@ -585,7 +585,7 @@ lemma dimFive_q1_q2_comm {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E)
     hcomm_34 0 2 (by decide) (by decide)]
   module
 
-/-- Ters cebir homomorfizması `Q₁ ⊗_E Q₂ →ₐ[E] Cl⁺_E(diagQuadForm5)`. -/
+/-- Inverse algebra homomorphism `Q₁ ⊗_E Q₂ →ₐ[E] Cl⁺_E(diagQuadForm5)`. -/
 def dimFiveBiquatToEvenClifford {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E) :
     (ℍ[E, -(a₀ * a₁), -(a₁ * a₂)] ⊗[E] ℍ[E, a₀ * a₁ * a₂ * a₃, -(a₃ * a₄)]) →ₐ[E]
       CliffordAlgebra.even (diagQuadForm5 a₀ a₁ a₂ a₃ a₄) :=
@@ -596,9 +596,9 @@ def dimFiveBiquatToEvenClifford {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄
 
 set_option maxHeartbeats 600000 in
 -- 16-component biquaternion equivalence expansion needs extra heartbeats
-/-- **`dim_E T = 5` (`ρ = 2`) AÇIK BİKUATERNİYON ÇİFT CLIFFORD İZOMORFİZMASI
+/-- **`dim_E T = 5` (`ρ = 2`) EXPLICIT BIQUATERNION EVEN CLIFFORD ISOMORPHISM
 (`dimFive_evenClifford_equiv_biquaternion`)**:
-Her `E` cismi ve `a₀, a₁, a₂, a₃ ≠ 0` için:
+For any field `E` and `a₀, a₁, a₂, a₃ ≠ 0`:
 `Cl⁺_E(diag(a₀,a₁,a₂,a₃,a₄)) ≃ₐ[E] ℍ[E, -(a₀a₁), -(a₁a₂)] ⊗_E ℍ[E, a₀a₁a₂a₃, -(a₃a₄)]`! -/
 def dimFive_evenClifford_equiv_biquaternion {E : Type u} [Field E] (a₀ a₁ a₂ a₃ a₄ : E)
     (ha₀ : a₀ ≠ 0) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) (ha₃ : a₃ ≠ 0) :
@@ -869,13 +869,13 @@ def dimFive_evenClifford_equiv_biquaternion {E : Type u} [Field E] (a₀ a₁ a�
     module
   exact AlgEquiv.ofAlgHom φ ψ hφψ hψφ
 
-/-- **`dim_E T = 5` ÇİFT CLIFFORD EVRENSEL BOYUT YASASI
+/-- **`dim_E T = 5` EVEN CLIFFORD UNIVERSAL DIMENSION LAW
 (`dimFive_evenClifford_finrank_eq_sixteen`)**:
-Her `E` cismi (`Algebra ℚ E`, `Module.Finite ℚ E`) ve `a₀, a₁, a₂, a₃ ≠ 0` için:
+For any field `E` (`Algebra ℚ E`, `Module.Finite ℚ E`) and `a₀, a₁, a₂, a₃ ≠ 0`:
 1. `Module.finrank E (Cl⁺_E(diag(a₀..a₄))) = 16`,
 2. `Module.finrank ℚ (Cl⁺_E(diag(a₀..a₄))) = 16 * Module.finrank ℚ E`
-(özelde `ρ = 2, m = 4` K3 yüzeyinde `dim_ℚ Cl⁺_E = 64`, yani indirgenmiş bikuaterniyon
-Kuga–Satake boyutu klasik `2^{18} = 262.144`'ten **`32`**'ye — **`8.192×`** — çöker!). -/
+(in particular, on a `ρ = 2, m = 4` K3 surface, `dim_ℚ Cl⁺_E = 64`, so the reduced biquaternion
+Kuga–Satake dimension collapses from the classical `2^{18} = 262.144` to **`32`** — **`8.192×`**!). -/
 theorem dimFive_evenClifford_finrank_eq_sixteen {E : Type u} [Field E]
     [Algebra ℚ E] [Module.Finite ℚ E] (a₀ a₁ a₂ a₃ a₄ : E)
     (ha₀ : a₀ ≠ 0) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) (ha₃ : a₃ ≠ 0) :
@@ -891,7 +891,7 @@ theorem dimFive_evenClifford_finrank_eq_sixteen {E : Type u} [Field E]
   rw [hE, mul_comm] at hmul
   exact hmul.symm
 
-/-- `ℍ[ℝ, p, q] ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ` (`p > 0, q < 0` ayrık kuaterniyon cebiri). -/
+/-- `ℍ[ℝ, p, q] ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ` (`p > 0, q < 0` split quaternion algebra). -/
 private def splitQuatPosNegEquivMat2 (p q : ℝ) (hp : 0 < p) (hq : q < 0) :
     ℍ[ℝ, p, q] ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ := by
   let α : ℝ := Real.sqrt p
@@ -928,7 +928,7 @@ private def splitQuatPosNegEquivMat2 (p q : ℝ) (hp : 0 < p) (hq : q < 0) :
         fin_cases i <;> fin_cases j <;>
           simp [Matrix.algebraMap_eq_diagonal, QuaternionAlgebra.algebraMap_eq] }
 
-/-- `A ⊗_ℝ Matrix (Fin 2) (Fin 2) ℝ ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) A` genel `ℝ`-cebir eşliği. -/
+/-- General `ℝ`-algebra equivalence `A ⊗_ℝ Matrix (Fin 2) (Fin 2) ℝ ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) A`. -/
 private def algTensorMat2Equiv {A : Type*} [Ring A] [Algebra ℝ A] :
     (A ⊗[ℝ] Matrix (Fin 2) (Fin 2) ℝ) ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) A := by
   let f₁ : A →ₐ[ℝ] Matrix (Fin 2) (Fin 2) A :=
@@ -1027,12 +1027,12 @@ private def mat2Mat2EquivMat4 :
         apply Matrix.ext; intro i j
         fin_cases i <;> fin_cases j <;> simp [idx, Matrix.algebraMap_eq_diagonal] }
 
-/-- **`dim_E T = 5` GERÇEL İMZA İKİLİĞİ: `(2, 3) → M₄(ℝ)` vs. `(0, 5) → M₂(ℍ[ℝ])`
+/-- **`dim_E T = 5` REAL SIGNATURE DICHOTOMY: `(2, 3) → M₄(ℝ)` vs. `(0, 5) → M₂(ℍ[ℝ])`
 (`dimFive_biquaternion_signature_23_mat4_and_05_mat2Quat`)**:
-`ρ = 2` (`m = 4, dim_E T = 5`) K3 yüzeyinin 4 gerçel yerinde:
-1. Aktif Hodge yeri `(2, 3)` (`a₀, a₁ > 0`, `a₂, a₃, a₄ < 0`):
+At the 4 real places of a `ρ = 2` (`m = 4, dim_E T = 5`) K3 surface:
+1. Active Hodge place `(2, 3)` (`a₀, a₁ > 0`, `a₂, a₃, a₄ < 0`):
    `Cl⁺_ℝ(diag(a₀..a₄)) ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℝ`,
-2. 3 kesin yer `(0, 5)` (`a₀, a₁, a₂, a₃, a₄ < 0`):
+2. 3 definite places `(0, 5)` (`a₀, a₁, a₂, a₃, a₄ < 0`):
    `Cl⁺_ℝ(diag(a₀..a₄)) ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℍ[ℝ]`! -/
 theorem dimFive_biquaternion_signature_23_mat4_and_05_mat2Quat (a₀ a₁ a₂ a₃ a₄ : ℝ) :
     ((0 < a₀ ∧ 0 < a₁ ∧ a₂ < 0 ∧ a₃ < 0 ∧ a₄ < 0) →
@@ -1073,20 +1073,20 @@ theorem dimFive_biquaternion_signature_23_mat4_and_05_mat2Quat (a₀ a₁ a₂ a
 
 end DimFiveBiquaternionClifford
 
--- === BÖLÜM 2: dim_E T = 4 (ρ = 6) Yarı-Spin A_+ × A_- (8 + 8) Ayrışımı & Aktif J₁ ===
+-- === SECTION 2: dim_E T = 4 (ρ = 6) Half-Spin A_+ × A_- (8 + 8) Decomposition & Active J₁ ===
 
 section DimFourHalfSpinSplitting
 
-/-- **`dim_E T = 4` (`ρ = 6`) YARI-SPİN MERKEZÎ İDEMPOTENTLER, İMZA İKİLİĞİ, EŞZAMANLI `J₁`
-KOMPLEKS YAPISI & `T_E` YARI-SPİN TAKASI (`dimFour_halfSpin_idempotents_and_complexStructure`)**:
-1. İmza `(2, 2)` (`a₀, a₁ > 0, a₂, a₃ < 0`) ve `(0, 4)` (`a₀, …, a₃ < 0`) gerçel yerlerinde:
-   - `Cl⁺_ℝ(2, 2) ≃ₐ[ℝ] M₂(ℝ) × M₂(ℝ)` ve `Cl⁺_ℝ(0, 4) ≃ₐ[ℝ] ℍ[ℝ] × ℍ[ℝ]`,
-2. Kare diskriminant `a₀ a₁ a₂ a₃ = d²` (`d ≠ 0, 2 ≠ 0`) halinde merkezî idempotentler
-   `e_± = (1 ± d⁻¹ ω₄) / 2 ∈ Cl⁺_E` dik parçalanma (`e_+ + e_- = 1`, `e_+ e_- = 0`, `e_±² = e_±`)
-   verir; ve `T_E ⊂ Cl(Q)` içindeki her `v : Fin 4 → E` vektörü iki yarı-spin modülünü takas
-   eder: **`ι(v) * e_+ = e_- * ι(v)`** ve **`ι(v) * e_- = e_+ * ι(v)`**!
-3. İmza `(2, 2)` aktif yerinde `j₁ = (√(a₀a₁))⁻¹ • (e₀ e₁) ∈ Cl⁺_ℝ` her iki yarı-spin bileşeninde
-   eşzamanlı sıfırsız ağırlık-1 kompleks yapı kurar:
+/-- **`dim_E T = 4` (`ρ = 6`) HALF-SPIN CENTRAL IDEMPOTENTS, SIGNATURE DICHOTOMY, SIMULTANEOUS `J₁`
+COMPLEX STRUCTURE & `T_E` HALF-SPIN SWAP (`dimFour_halfSpin_idempotents_and_complexStructure`)**:
+1. At real places of signature `(2, 2)` (`a₀, a₁ > 0, a₂, a₃ < 0`) and `(0, 4)` (`a₀, …, a₃ < 0`):
+   - `Cl⁺_ℝ(2, 2) ≃ₐ[ℝ] M₂(ℝ) × M₂(ℝ)` and `Cl⁺_ℝ(0, 4) ≃ₐ[ℝ] ℍ[ℝ] × ℍ[ℝ]`,
+2. In the square-discriminant case `a₀ a₁ a₂ a₃ = d²` (`d ≠ 0, 2 ≠ 0`), central idempotents
+   `e_± = (1 ± d⁻¹ ω₄) / 2 ∈ Cl⁺_E` give an orthogonal splitting (`e_+ + e_- = 1`, `e_+ e_- = 0`, `e_±² = e_±`),
+   and every vector `v : Fin 4 → E` in `T_E ⊂ Cl(Q)` swaps the two half-spin modules:
+   **`ι(v) * e_+ = e_- * ι(v)`** and **`ι(v) * e_- = e_+ * ι(v)`**!
+3. At the active signature `(2, 2)` place, `j₁ = (√(a₀a₁))⁻¹ • (e₀ e₁) ∈ Cl⁺_ℝ` establishes a
+   simultaneous nonzero weight-1 complex structure on both half-spin components:
    `(j₁ * e_+)² = -e_+`, `(j₁ * e_-)² = -e_-`, `j₁ * e_+ ≠ 0`, `j₁ * e_- ≠ 0`! -/
 theorem dimFour_halfSpin_idempotents_and_complexStructure :
     (∀ a₀ a₁ a₂ a₃ : ℝ, 0 < a₀ → 0 < a₁ → a₂ < 0 → a₃ < 0 →
@@ -1164,7 +1164,7 @@ theorem dimFour_halfSpin_idempotents_and_complexStructure :
     have heM2 : eM * eM = eM := by
       have h := congrArg (fun u ↦ u * eM) hsum
       rw [add_mul, hprod, zero_add, one_mul] at h; exact h
-    -- `ι(v) * ω = -ω * ι(v)` tüm `v : Fin 4 → E` için!
+    -- `ι(v) * ω = -ω * ι(v)` for all `v : Fin 4 → E`!
     let e : Fin 4 → CliffordAlgebra Q := fun i ↦ CliffordAlgebra.ι Q (Pi.single i 1)
     have hanti : ∀ i j : Fin 4, i ≠ j → e i * e j = -(e j * e i) :=
       diagQuadForm4_iota_anticomm a₀ a₁ a₂ a₃
@@ -1270,7 +1270,7 @@ theorem dimFour_halfSpin_idempotents_and_complexStructure :
     have hjKS_ne : jKS ≠ 0 := fun h ↦ by
       have h0' : s⁻¹ = 0 := congrArg QuaternionAlgebra.imI h
       exact inv_ne_zero hs h0'
-    -- `eS` altında `eP ↦ (1, 0)`, `eM ↦ (0, 1)`, `j₁ ↦ (jKS, jKS)`!
+    -- Under `eS`, `eP ↦ (1, 0)`, `eM ↦ (0, 1)`, `j₁ ↦ (jKS, jKS)`!
     have heM_01 : (dimFour_evenClifford_equiv_model a₀ a₁ a₂ a₃ (ne_of_gt h0) (ne_of_gt h1)
         (ne_of_lt h2) ((CliffordAlgebra.even.ι Q).bilin (Pi.single 0 1) (Pi.single 1 1))).val =
         Matrix.of ![![(⟨0, 1, 0, 0⟩ : ℍ[ℝ, -(a₀ * a₁), -(a₁ * a₂)]), 0],
@@ -1352,23 +1352,23 @@ theorem dimFour_halfSpin_idempotents_and_complexStructure :
 
 end DimFourHalfSpinSplitting
 
--- === BÖLÜM 3: Tüm 20/20 K3 Picard Rankının (4/4 Bileşik-RM!) Eksiksiz Clifford Ana Sentezi ===
+-- === SECTION 3: Complete Clifford Master Synthesis of All 20/20 K3 Picard Ranks (4/4 Composite-RM!) ===
 
 section AllTwentyK3RanksCompleteClifford
 
-/-- **FAZ 56C ANA SENTEZİ: TÜM `20/20` K3 PİCARD RANKININ (`4/4` BİLEŞİK-RM DÂHİL!) EKSİKSİZ
-`E`-CLIFFORD SINIFLANDIRMASI & RESMİ CLAY KUGA–SATAKE İNİŞİ
+/-- **PHASE 56C MASTER SYNTHESIS: COMPLETE `E`-CLIFFORD CLASSIFICATION OF ALL `20/20` K3 PICARD RANKS
+(INCLUDING `4/4` COMPOSITE-RM!) & FORMAL CLAY KUGA–SATAKE DESCENT
 (`k3_all_twenty_picard_ranks_complete_clifford_master_synthesis`)**:
-Her `b₂ = 22`, `h^{2,0} = 1`, `1 ≤ ρ ≤ 20` K3 yüzeyi `S` için:
-1. **Bileşik-RM olan tüm `4/4` rank (`ρ ∈ {10, 4, 6, 2}`) 100% açık `E`-Clifford cebiriyle
-   sınıflandırılır**:
-   - `ρ = 10` (`dim_E T = 3, m = 4`): kuaterniyon `ℍ_E` (`dim_E = 4`), KS `1024 → 8`,
-   - `ρ = 4` (`dim_E T = 3, m = 6`): kuaterniyon `ℍ_E` (`dim_E = 4`), KS `65536 → 12`,
-   - `ρ = 6` (`dim_E T = 4, m = 4`): yarı-spin `B_+ × B_-` (`dim_E = 8`), KS `16384 → 8 + 8`,
-   - **`ρ = 2` (`dim_E T = 5, m = 4`): bikuaterniyon `Q₁ ⊗_E Q₂` (`dim_E = 16`), KS
-     `262.144 → 32` (`8.192×` çöküş!)** — tüm `4/4` rankta `KS_E < 2^{20 - ρ}`!
-2. `E`-endomorfizmalarının cebirselliği (Kuga–Satake inişi) altında resmi sıfır-serbest-alanlı
-   **`SatisfiesClayHodgeConjecture 4 (S × S)`** koşulsuz sağlanır! -/
+For every K3 surface `S` with `b₂ = 22`, `h^{2,0} = 1`, `1 ≤ ρ ≤ 20`:
+1. **All `4/4` composite-RM ranks (`ρ ∈ {10, 4, 6, 2}`) are 100% classified by explicit `E`-Clifford
+   algebras**:
+   - `ρ = 10` (`dim_E T = 3, m = 4`): quaternion `ℍ_E` (`dim_E = 4`), KS `1024 → 8`,
+   - `ρ = 4` (`dim_E T = 3, m = 6`): quaternion `ℍ_E` (`dim_E = 4`), KS `65536 → 12`,
+   - `ρ = 6` (`dim_E T = 4, m = 4`): half-spin `B_+ × B_-` (`dim_E = 8`), KS `16384 → 8 + 8`,
+   - **`ρ = 2` (`dim_E T = 5, m = 4`): biquaternion `Q₁ ⊗_E Q₂` (`dim_E = 16`), KS
+     `262.144 → 32` (`8.192×` collapse!)** — across all `4/4` ranks `KS_E < 2^{20 - ρ}`!
+2. Under algebraicity of `E`-endomorphisms (Kuga–Satake descent), formal zero-free-field
+   **`SatisfiesClayHodgeConjecture 4 (S × S)`** holds unconditionally! -/
 theorem k3_all_twenty_picard_ranks_complete_clifford_master_synthesis {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -1391,13 +1391,13 @@ theorem k3_all_twenty_picard_ranks_complete_clifford_master_synthesis {S : Schem
     let m := Module.finrank ℚ (surfaceTranscendentalHodgeEndAlg toSpecS)
     letI : SmoothOfRelativeDimension 4 (fiberProdToSpecC toSpecS toSpecS) :=
       instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 2)
-    -- 1. Tüm `4/4` bileşik-RM K3 rankının eksiksiz Clifford & KS boyut çöküşü:
+    -- 1. Complete Clifford & KS dimension collapse across all `4/4` composite-RM K3 ranks:
     ((t = 3 * m ∧ ρ = 10 ∧ m = 4 ∧ 2 * m = 8 ∧ 2 ^ (20 - ρ) = 1024) ∨
      (t = 3 * m ∧ ρ = 4 ∧ m = 6 ∧ 2 * m = 12 ∧ 2 ^ (20 - ρ) = 65536) ∨
      (t = 4 * m ∧ ρ = 6 ∧ m = 4 ∧ 2 * m = 8 ∧ 4 * m = 16 ∧ 2 ^ (20 - ρ) = 16384) ∨
      (t = 5 * m ∧ ρ = 2 ∧ m = 4 ∧ 8 * m = 32 ∧ 2 ^ (20 - ρ) = 262144 ∧
        262144 = 8192 * 32)) ∧
-    -- 2. Kuga–Satake `E`-endomorfizma cebirselliği ⇒ koşulsuz resmi `ClayHodge(S × S)`:
+    -- 2. Kuga–Satake `E`-endomorphism algebraicity ⇒ unconditional formal `ClayHodge(S × S)`:
     ((∀ f ∈ surfaceTranscendentalHodgeEndAlg toSpecS,
         ∃ α : surfaceProdTranscendentalHodge toSpecS toSpecS,
           α.val ∈ canonicalAlgebraicClasses (2 + 2) (fiberProdToSpecC toSpecS toSpecS) 2 ∧

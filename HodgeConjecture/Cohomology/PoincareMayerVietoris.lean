@@ -68,7 +68,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1A: Gerçel C^∞ Manifold Formları, Pürüzsüz Haritalar & Kompleks Köprü ===
+-- === SECTION 1A: Real C^∞ Manifold Forms, Smooth Maps & Complex Bridge ===
 
 /-- Any chart transition on a real `C^∞` manifold is `ContDiffOn ℝ ∞` on its open source. -/
 lemma realChartTransition_contDiffOn {E M : Type*}
@@ -926,7 +926,7 @@ lemma realCInfDeRhamPullback_comp {E₁ E₂ E₃ M₁ M₂ M₃ : Type*}
   change Submodule.Quotient.mk _ = Submodule.Quotient.mk _
   congr 1; apply Subtype.ext; exact realCInfPullbackForm_comp g f k α.val
 
--- === BÖLÜM 1B: Gerçel Pürüzsüz Tekil Simpleksler, Stokes & Karşılaştırma Köprüsü ===
+-- === SECTION 1B: Real Smooth Singular Simplices, Stokes & Comparison Bridge ===
 
 /-- A singular `k`-simplex `σ : Δ^k → M` in a real `C^∞` manifold `M` is **smooth** if it extends
 to a `C^∞` map `g : U → M` on an open neighborhood `U ⊇ stdEuclideanSimplex k`.
@@ -1874,7 +1874,7 @@ theorem realSingularToSmoothSingular_pullback {E₁ E₂ : Type*}
       realSingularToSmoothSingular_mk, map_smul]
     congr 1
 
--- === BÖLÜM 1C: Kompleks Manifoldlarda C^∞ de Rham Kohomolojisi & Harmonik Enjeksiyon ===
+-- === SECTION 1C: C^∞ de Rham Cohomology on Complex Manifolds & Harmonic Injection ===
 
 /-- Closed `C^∞` `k`-forms `Z^k_{dR,C^∞}(M) = ker(cinfExtDeriv)` on a complex manifold `M`. -/
 def CInfClosedForms (n : ℕ) (M : Type*)
@@ -2232,7 +2232,7 @@ theorem harmonicToSmoothSingular_injective_of_cinfDeRham_injective {n k : ℕ} {
   rw [hfac]
   exact hinj.comp (harmonicToCInfDeRham_injective g)
 
--- === BÖLÜM 1D: Homotopi Değişmezliği (3 Teori), Nokta/Boş Manifold & Yıldız-Şekilli Poincaré ===
+-- === SECTION 1D: Homotopy Invariance (3 Theories), Point/Empty Manifold & Star-Shaped Poincaré ===
 
 /-- Product `ChartedSpace (E₀ × E₁) (M₀ × M₁)` (unwrapping `ModelProd`). -/
 @[instance_reducible]
@@ -4109,9 +4109,9 @@ theorem realSingularToSmoothSingular_starShaped_bijective {E : Type u}
   ((starShapedHomotopyEquiv U x₀ hstar).realSingularToSmoothSingular_bijective_iff k).mpr
     (realSingularToSmoothSingular_punit_bijective.{u} k)
 
--- === BÖLÜM 2: Afin Barisentrik Altbölüm (`affSd`, `affT`) ve Küçük Simpleksler Teoremi ===
+-- === SECTION 2: Affine Barycentric Subdivision (`affSd`, `affT`) and Small Simplices Theorem ===
 
--- === BÖLÜM 2A: Afin Simpleksler, Değerlendirme ve Pürüzsüz Bileşim ===
+-- === SECTION 2A: Affine Simplices, Evaluation, and Smooth Composition ===
 
 /-- An affine `k`-simplex inside the standard `m`-simplex `Δ^m`, specified by its `k + 1`
 vertices in `StdSimplex ℝ (Fin (m + 1))`. -/
@@ -4343,7 +4343,7 @@ theorem isRealSmoothSimplex_affComp {E : Type*} [NormedAddCommGroup E] [NormedSp
     exact hagree (affEuclideanMap v x) (affEuclideanMap_mapsTo v hx)
   · exact (hg_cd e he).comp (contDiff_affEuclideanMap v).contDiffOn fun x hx ↦ ⟨hx.1, hx.2⟩
 
--- === BÖLÜM 2B: Afin Sınır, Koni, Barisentrik Altbölüm (`affSd`) ve Zincir Homotopisi (`affT`) ===
+-- === SECTION 2B: Affine Boundary, Cone, Barycentric Subdivision (`affSd`), and Chain Homotopy (`affT`) ===
 
 /-- Simplicial identity for `Fin.succAbove`: if `j < i`, then `i.succAbove ∘ j.succAbove =
 j.castSucc.succAbove ∘ (i - 1).succAbove`. -/
@@ -4774,7 +4774,7 @@ lemma affBd_affTIter_succ (r m k : ℕ) (c : AffChain m (k + 1)) :
           rw [ih, hstep]
       _ = affSdIter (r + 1) m (k + 1) c - c := by rw [affSdIter_succ]; abel
 
--- === BÖLÜM 2C: `k / (k + 1)` Çap Daralması, Lebesgue Sayısı ve Hatcher `ρ`–`D` Kesip Çıkarma ===
+-- === SECTION 2C: `k / (k + 1)` Diameter Contraction, Lebesgue Number, and Hatcher `ρ`–`D` Excision ===
 
 open Classical in
 /-- Support over-approximation of 1-step barycentric subdivision of `v : AffSimplex m k`. -/
@@ -5744,7 +5744,7 @@ theorem hatcherRho_support_small {U V : Opens M} (hUV : U ⊔ V = ⊤) {k : ℕ}
                 have hV' := hV z'; rwa [affCompSimplex_apply] at hV'
       exact hstep_small hle (subdivCount_spec hUV (F.face i σ).val) hi'
 
--- === BÖLÜM 2D: Genel `K`-Katsayılı Küçük Simpleksler Kesip Çıkarma İzomorfizması ===
+-- === SECTION 2D: General `K`-Coefficient Small Simplices Excision Isomorphism ===
 
 section GenericExcision
 
@@ -6186,9 +6186,9 @@ theorem contSmallRestrictCohom_bijective {M : Type u} [TopologicalSpace M]
     Function.Bijective ((contSimplexFamily M).smallRestrictCohom ℚ U V k) :=
   (contSimplexFamily M).smallRestrictCohom_bijective ℚ hUV k
 
--- === BÖLÜM 3: Soyut Zincir Kompleksleri, Yılan Lemması, Beş Lemma ve Mayer–Vietoris ===
+-- === SECTION 3: Abstract Chain Complexes, Snake Lemma, Five Lemma, and Mayer–Vietoris ===
 
--- === BÖLÜM 3A: Kısa Tam Diziler, Uzun Tam Kohomoloji Dizisi ve Cebirsel Beş Lemma ===
+-- === SECTION 3A: Short Exact Sequences, Long Exact Cohomology Sequence, and Algebraic Five Lemma ===
 
 /-- A `ℕ`-graded cochain complex over a field `K`. -/
 structure SimpleCochainComplex (K : Type*) [Field K] where
@@ -6748,7 +6748,7 @@ theorem complexified_SES_fiveLemma
       (hcomm_p k') (hcomm_δ k') (hcomm_i (k' + 1)) (hcomm_p (k' + 1))
       (hB_bij k').2 (hC_bij k') (hB_bij (k' + 1)) (hC_bij (k' + 1)).1
 
--- === BÖLÜM 3B: İki Elemanlı Pürüzsüz Birlik Bölüntüsü ve de Rham Mayer–Vietoris SES ===
+-- === SECTION 3B: Two-Element Smooth Partition of Unity and de Rham Mayer–Vietoris SES ===
 
 /-- Existence of a `C^∞` 2-element partition of unity subordinate to `U ⊔ V = ⊤` on any Hausdorff
 σ-compact real `C^∞` manifold `M`. -/
@@ -7666,7 +7666,7 @@ def deRhamMayerVietorisSES {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
           apply RealSmoothMap.ext; intro _; rfl
         rw [heq_maps, sub_self] }
 
--- === BÖLÜM 3C: Küçük Simpleksler Mayer–Vietoris SES ve Beş Lemma Karşılaştırma Teoremleri ===
+-- === SECTION 3C: Small Simplices Mayer–Vietoris SES and Five Lemma Comparison Theorems ===
 
 /-- Restrict a `SimplexFamily M` to an open subset `U : Opens M`: a singular simplex in `U` belongs
 to `F.restrictOpens U` iff its pushforward along `Subtype.val : U → M` belongs to `F`. -/
@@ -8578,7 +8578,7 @@ theorem mayerVietoris_fiveLemma_singular {E : Type*} [NormedAddCommGroup E] [Nor
   rw [← hcomp_M] at hRHS_bij
   exact (Function.Bijective.of_comp_iff' eS_M.bijective _).mp hRHS_bij
 
--- === BÖLÜM 3D: Açık Birleşimler Mayer–Vietoris ve Pürüzsüz Tekil Tam Dizi Yardımcıları ===
+-- === SECTION 3D: Open Unions Mayer–Vietoris and Smooth Singular Exact Sequence Helpers ===
 
 /-- Diffeomorphism between `U : Opens M` and `Subtype.val ⁻¹' U : Opens W` when `U ≤ W`. -/
 def opensPullbackDiffeo {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -8935,7 +8935,7 @@ def linearEquiv_of_exact_subsingleton_sides {K : Type*} [Field K] {A B C D : Typ
     rw [Subsingleton.elim a 0, map_zero] at ha; exact ha.symm,
     fun c ↦ (hgh c).mp (Subsingleton.elim _ _)⟩
 
--- === BÖLÜM 4: İyi Örtü (Good Cover) İndüksiyonu ve Genel de Rham İzomorfizması ===
+-- === SECTION 4: Good Cover Induction and General de Rham Isomorphism ===
 
 /-- A finite open cover `U : Fin r → Opens M` is a **good cover** if `⋃ i, U i = M` and every
 nonempty finite intersection `⋂_{i ∈ s} U i` (`s.Nonempty`) is smoothly contractible (`≃ PUnit`). -/
@@ -9147,9 +9147,9 @@ def deRhamIsomorphism_of_goodCover {n : ℕ} {M : Type u}
     (LinearEquiv.ofBijective (singularToSmoothSingular n M k)
       (singularToSmoothSingular_bijective_of_goodCover k hgood)).symm
 
--- === BÖLÜM 5: Delinmiş Öklid Uzayları ℝ^m \ {0} ve Koşulsuz ℙ^N_ℂ(ℂ) (∀ N, k : ℕ) ===
+-- === SECTION 5: Punctured Euclidean Spaces ℝ^m \ {0} and Unconditional ℙ^N_ℂ(ℂ) (∀ N, k : ℕ) ===
 
--- === BÖLÜM 5A: Evren-Yükseltilmiş ULift E Manifoldu ve Derece-0 Sabit Kokozincir Aracı ===
+-- === SECTION 5A: Universe-Lifted ULift E Manifold and Degree-0 Constant Cocycle Tool ===
 
 /-- Global chart `ULift.{u} E ≃ₜ E` for the universe-lifted real normed space `ULift.{u} E`. -/
 def uliftRealChart (E : Type) [TopologicalSpace E] :
@@ -9459,7 +9459,7 @@ lemma mvSmooth_H1_equiv_C_of_two_components {E : Type*} [NormedAddCommGroup E] [
     exact hker.symm
   exact ⟨(LinearEquiv.ofBijective φ ⟨hinj, hsurj⟩).symm⟩
 
--- === BÖLÜM 5B: Delinmiş Öklid Uzayları `puncturedRn m = ℝ^m \ {0}` (`m ≥ 1`) ===
+-- === SECTION 5B: Punctured Euclidean Spaces `puncturedRn m = ℝ^m \ {0}` (`m ≥ 1`) ===
 
 /-- Punctured Euclidean space `ℝ^m \ {0}` lifted to `Type u` as an open subset of
 `ULift.{u} (Fin m → ℝ)`. -/
@@ -10043,7 +10043,7 @@ theorem puncturedRn_singularToSmoothSingular_bijective (m k : ℕ) :
   | zero => exact puncturedRn_one_props.{u}.2.1 k
   | succ n => exact (puncturedRn_succ_succ_props.{u} n).2.1 k
 
--- === BÖLÜM 5C: Koşulsuz ℙ^N_ℂ(ℂ) İndüksiyonu, Harmonik Karşılaştırma & Saf Hodge Yapısı ===
+-- === SECTION 5C: Unconditional ℙ^N_ℂ(ℂ) Induction, Harmonic Comparison & Pure Hodge Structure ===
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 

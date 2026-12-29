@@ -9,35 +9,35 @@ public import HodgeConjecture.Cohomology.BertiniAndLowDimHodge
 public import HodgeConjecture.Research.NormalFunctionSingularityBridge
 
 /-!
-# Faz 27A: İlkel Hodge–Riemann Kesin İşaret İndeksi ve Evrensel Üst-Yarı Bertini İndirgemesi
+# Phase 27A: Primitive Hodge–Riemann Definite Sign Index and Universal Upper-Half Bertini Reduction
 # (`PrimitiveIndexAndBertiniReduction`)
 
-Bu modül, Faz 25A (`CanonicalHardLefschetz`), Faz 26B (`BertiniAndLowDimHodge`) ve Faz 26C
-(`NormalFunctionSingularityBridge`) sonuçlarını tüm boyutlara ve eşboyutlara yayarak genel
-`ClayMillenniumHodgeConjecture` hedefini keskin biçimde daraltır:
+This module extends the results of Phase 25A (`CanonicalHardLefschetz`), Phase 26B (`BertiniAndLowDimHodge`), and Phase 26C
+(`NormalFunctionSingularityBridge`) to all dimensions and codimensions, sharply narrowing the general
+`ClayMillenniumHodgeConjecture` target:
 
-1. **Evrensel Çift-Boyutlu İlkel Hodge–Riemann Kesin İşaret İndeksi
+1. **Universal Even-Dimensional Primitive Hodge–Riemann Definite Sign Index
    (`primitive_hodgeClasses_poincareSelfPairing_pos`)**:
-   Her pürüzsüz kompleks projektif `2m`-katlı `X / Spec ℂ` ve her sıfırdan farklı ilkel orta Hodge
-   sınıfı `γ ∈ P^{2m}(X, ℚ) ∩ Hdg^m(X)` için
+   For every smooth complex projective `2m`-fold `X / Spec ℂ` and every nonzero primitive middle Hodge
+   class `γ ∈ P^{2m}(X, ℚ) ∩ Hdg^m(X)`,
    $$0 < (-1)^m \cdot \langle \gamma, \gamma \rangle_X.$$
-   Özelde her 4-katlıda (`m = 2`) öz-kesişim kesin pozitiftir (`0 < ⟨γ, γ⟩_X`), `γ = 0` ancak ve
-   ancak `⟨γ, γ⟩_X = 0` iken sağlanır ve her `W ≤ P^{2m}(X) ∩ Hdg^m(X)` dik tümleyenle ayrışır.
-2. **Bertini Hiperdüzlem Enjektivitesi (`bertini_pullback_injective_of_lt_dim`)**:
-   Hard Lefschetz + Gysin projeksiyon formülüyle (Morse teorisi olmadan, 3 satırda) her
-   `i : Y^{d'} ⟶ X^{d'+1}` (`i_*(1_Y) = H`) ve her `k ≤ d'` için `i^* : H^k(X, ℚ) → H^k(Y, ℚ)`
-   enjektiftir.
-3. **Evrensel Üst-Yarı Çöküşü (`satisfiesClayHodgeConjectureAt_upperHalf_of_evenMiddle`) ve
-   Tüm Boyutlarda Yüzey Sınıfları (`surfaceClasses_allDims_of_fourfold_hodge`)**:
-   Sabit `q : ℕ` için `(2q)`-katlılarda orta-eşboyut Hodge Varsayımı `HC(2q, q)` doğruysa,
-   `d ≥ 2q` sağlayan **TÜM** boyutlarda `HC(d, d - q)` koşulsuz doğrudur! Özelde `q = 2` ile:
-   **4-katlılarda Hodge Varsayımı $\implies$ TÜM `d ≥ 4` boyutlarındaki tüm cebirsel yüzey sınıfları
-   (`p = d - 2`) koşulsuz doğrudur!**
-4. **Alt-Yarı Açık Çekirdek İndirgemesi
+   In particular, on every 4-fold (`m = 2`) the self-intersection is strictly positive (`0 < ⟨γ, γ⟩_X`), `γ = 0` if and
+   only if `⟨γ, γ⟩_X = 0`, and every `W ≤ P^{2m}(X) ∩ Hdg^m(X)` splits via its orthogonal complement.
+2. **Bertini Hyperplane Injectivity (`bertini_pullback_injective_of_lt_dim`)**:
+   By Hard Lefschetz + the Gysin projection formula (without Morse theory, in 3 lines), for every
+   `i : Y^{d'} ⟶ X^{d'+1}` (`i_*(1_Y) = H`) and every `k ≤ d'`, `i^* : H^k(X, ℚ) → H^k(Y, ℚ)` is
+   injective.
+3. **Universal Upper-Half Collapse (`satisfiesClayHodgeConjectureAt_upperHalf_of_evenMiddle`) and
+   Surface Classes in All Dimensions (`surfaceClasses_allDims_of_fourfold_hodge`)**:
+   If the middle-codimension Hodge Conjecture `HC(2q, q)` holds for `(2q)`-folds for a fixed `q : ℕ`,
+   then `HC(d, d - q)` holds unconditionally in **ALL** dimensions `d ≥ 2q`! In particular, for `q = 2`:
+   **Hodge Conjecture on 4-folds $\implies$ all algebraic surface classes (`p = d - 2`) in ALL dimensions `d ≥ 4`
+   hold unconditionally!**
+4. **Lower-Half Open Core Reduction
    (`clayMillennium_of_lowerHalf_normalFunctionSingularityDetection`)**:
-   Açık Clay Milenyum üçgeni (`4 ≤ d, 2 ≤ p ≤ d - 2`) yarıya indirgenerek tam
-   `ClayMillenniumHodgeConjecture` yalnızca **alt yarıya (`4 ≤ d ∧ 2 ≤ p ∧ 2 * p ≤ d`)** ve orta
-   çizgide (`2 * p = d`) yalnızca **ilkel sınıflara** indirgenir!
+   The open Clay Millennium triangle (`4 ≤ d, 2 ≤ p ≤ d - 2`) is cut in half, reducing the full
+   `ClayMillenniumHodgeConjecture` exclusively to the **lower half (`4 ≤ d ∧ 2 ≤ p ∧ 2 * p ≤ d`)** and, on the middle
+   line (`2 * p = d`), exclusively to **primitive classes**!
 -/
 
 @[expose] public section
@@ -52,7 +52,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Evrensel Çift-Boyutlu İlkel Hodge–Riemann Kesin İşaret İndeksi ===
+-- === SECTION 1: Universal Even-Dimensional Primitive Hodge–Riemann Definite Sign Index ===
 
 section PrimitiveHodgeRiemannIndex
 
@@ -348,7 +348,7 @@ theorem primitiveMiddleHodge_isCompl_ortho {X : Scheme.{u}} {m : ℕ}
 
 end PrimitiveHodgeRiemannIndex
 
--- === BÖLÜM 2: Bertini Hiperdüzlem Enjektivitesi ve Lefschetz Cebirsellik Aktarımı ===
+-- === SECTION 2: Bertini Hyperplane Injectivity and Lefschetz Algebraicity Transfer ===
 
 section BertiniInjectivityAndLefschetzTransfer
 
@@ -493,7 +493,7 @@ theorem bertini_lefschetzStep_mem_algebraicClasses {Y X : Scheme.{u}} {d' p : �
 
 end BertiniInjectivityAndLefschetzTransfer
 
--- === BÖLÜM 3: Evrensel Üst-Yarı Çöküşü (`2p > d`) & Yüzey Sınıfları (`p = d - 2`) ===
+-- === SECTION 3: Universal Upper-Half Collapse (`2p > d`) & Surface Classes (`p = d - 2`) ===
 
 section UniversalUpperHalfCollapse
 
@@ -645,7 +645,7 @@ theorem sixfold_codimFour_of_fourfold_hodge
 
 end UniversalUpperHalfCollapse
 
--- === BÖLÜM 4: Alt-Yarı (`2 ≤ p ≤ d/2`) ve Orta-İlkel Açık Çekirdek İndirgemesi ===
+-- === SECTION 4: Lower-Half (`2 ≤ p ≤ d/2`) and Middle-Primitive Open Core Reduction ===
 
 section LowerHalfOpenCoreReduction
 

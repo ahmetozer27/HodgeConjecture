@@ -64,7 +64,7 @@ open scoped TensorProduct BigOperators
 
 universe u
 
--- === BÖLÜM 1: Polarize Hodge–Poincaré Fonksiyonel Ayrışması ve Dejenere Olmama Teoremi ===
+-- === SECTION 1: Polarized Hodge–Poincaré Functional Decomposition and Non-Degeneracy Theorem ===
 
 section PolarizedHodgePairingNondegeneracy
 
@@ -612,7 +612,7 @@ theorem hodgeClasses_poincarePairing_nondegenerate {X : Scheme.{u}} {d p : ℕ}
 
 end PolarizedHodgePairingNondegeneracy
 
--- === BÖLÜM 2: Polarize Hodge–Çekirdek Diklik Teoremi (im(f_*) ↔ (ker f^* ∩ Hdg)^⊥) ===
+-- === SECTION 2: Polarized Hodge–Kernel Orthogonality Theorem (im(f_*) ↔ (ker f^* ∩ Hdg)^⊥) ===
 
 section PolarizedHodgeKernelOrthogonality
 
@@ -1072,7 +1072,7 @@ theorem mem_finset_sum_gysin_iff_ortho_inter_ker_hodgeClasses {ι : Type*}
 
 end PolarizedHodgeKernelOrthogonality
 
--- === BÖLÜM 3: Geniş Hiperyüzey İlkel Sönüm Yasası (Ample Hypersurface Primitive Vanishing) ===
+-- === SECTION 3: Ample Hypersurface Primitive Vanishing Law (Ample Hypersurface Primitive Vanishing) ===
 
 section AmpleHypersurfacePrimitiveVanishing
 
@@ -1154,7 +1154,7 @@ theorem primitive_mem_ker_ampleHypersurface_pullback {Y X : Scheme.{u}} {m : ℕ
 
 end AmpleHypersurfacePrimitiveVanishing
 
--- === BÖLÜM 4: Hayalet Hodge Sınıfı (Phantom Hodge Class) Yokluğu ⇔ Küresel Eşdüzey-1 ===
+-- === SECTION 4: Absence of Phantom Hodge Classes (Phantom Hodge Class) ⇔ Global Coniveau-1 ===
 
 section PhantomHodgeClassDuality
 

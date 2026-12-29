@@ -11,13 +11,13 @@ public import Mathlib.Analysis.SpecialFunctions.PolarCoord
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-!
-# Faz 26B (Modül 26B-2): Eliptik `∂̄`-Çözücüsü ve Sabit `ε`-Ağırlıklı Hörmander Global Kesitleri
+# Phase 26B (Module 26B-2): Elliptic `∂̄`-Solver and Fixed `ε`-Weighted Hörmander Global Sections
 
-Bu modül, `TwistedBochnerKodairaNakano` üzerine inşa ederek:
-1. Bükülmüş `∂̄`-Laplasyeni için `L²` varlık ve eliptik düzenlilik
+Building on `TwistedBochnerKodairaNakano`, this module proves:
+1. `L²` existence and elliptic regularity for the twisted `∂̄`-Laplacian
    (`exists_smooth_dbar_sol_of_pos_curv`),
-2. Sabit pürüzsüz `ε`-ağırlıklı Hörmander global holomorf kesit teoremi
-   (`exists_nonzero_holomorphic_section_twist`) sonuçlarını kanıtlar.
+2. The fixed smooth `ε`-weighted Hörmander global holomorphic section theorem
+   (`exists_nonzero_holomorphic_section_twist`).
 -/
 
 @[expose] public section
@@ -31,7 +31,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 3: Bükülmüş ∂̄-Laplasyeni İçin L² Varlık ve Eliptik Düzenlilik ===
+-- === SECTION 3: L² Existence and Elliptic Regularity for the Twisted ∂̄-Laplacian ===
 
 section TwistedDbarEllipticRegularity
 
@@ -1745,7 +1745,7 @@ lemma manifoldH1ToL2_lbEnergyToManifoldH1 [CompactSpace M] [T2Space M]
   rw [lbEnergyToManifoldH1_lbBidegToEnergy, manifoldH1ToL2_smoothToH1,
     lbEnergyToL2_lbBidegToEnergy, lbL2ToManifoldL2_lbSmoothToL2]
 
--- === BÖLÜM 3C: Bükülmüş Eliptik Veri, Lokalizasyon, Global Düzenlilik ve Hörmander L² ===
+-- === SECTION 3C: Twisted Elliptic Data, Localization, Global Regularity, and Hörmander L² ===
 
 /-- Constant-coefficient first-order Euclidean symbol of `∂̄` in direction `a : Fin (2 * d)`. -/
 def dbarEucSymbolCLM (d k : ℕ) (a : Fin (2 * d)) :
@@ -4218,7 +4218,7 @@ theorem exists_smooth_dbar_sol_of_pos_curv [CompactSpace M] [T2Space M]
 
 end TwistedDbarEllipticRegularity
 
--- === BÖLÜM 4: Sabit ε-Ağırlıklı Hörmander Global Holomorf Kesit Teoremi ===
+-- === SECTION 4: Fixed ε-Weighted Hörmander Global Holomorphic Section Theorem ===
 
 section HormanderGlobalSection
 

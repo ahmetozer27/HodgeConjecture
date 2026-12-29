@@ -54,7 +54,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u
 
--- === BÖLÜM 1: Kırmızı Takım Kanonik `cl_p ≠ 0` Varlık Teoremi ===
+-- === SECTION 1: Red-Team Canonical `cl_p ≠ 0` Existence Theorem ===
 
 /-- **Red-Team Non-Vanishing Theorem (Zero-Free-Field Canonical `cl_p`)**:
 there exists a smooth complex projective variety `X / Spec ℂ` and codimension `p` such that
@@ -68,7 +68,7 @@ theorem exists_canonicalCycleClassMap_ne_zero :
   have h1 := LinearMap.congr_fun h0 projSpace1_pointCycle.{u}
   exact projSpace1_pointCycle_cycleClassMap_ne_zero.{u} h1
 
--- === BÖLÜM 2: Fermat Kuartik K3 Yüzeyi `S = V(X₀⁴ + X₁⁴ + X₂⁴ + X₃⁴) ⊂ ℙ³_ℂ` ===
+-- === SECTION 2: Fermat Quartic K3 Surface `S = V(X₀⁴ + X₁⁴ + X₂⁴ + X₃⁴) ⊂ ℙ³_ℂ` ===
 
 /-- Homogeneous Fermat quartic polynomial `F = X₀⁴ + X₁⁴ + X₂⁴ + X₃⁴ ∈ ℂ[X₀, X₁, X₂, X₃]`. -/
 def fermatQuarticHomPoly : ProjRing.{u} 3 :=
@@ -740,7 +740,7 @@ instance instSmoothFermatQuartic : SmoothOfRelativeDimension 2 fermatQuarticToSp
       ext z; simp
     rwa [hcancel_eR] at hfinal
 
--- === BÖLÜM 3: Fermat Kuartik K3 Yüzeyi Üzerinde Global Holomorf `(2, 0)`-Formu `Ω` ===
+-- === SECTION 3: Global Holomorphic `(2, 0)`-Form `Ω` on the Fermat Quartic K3 Surface ===
 
 section FermatHolomorphicTwoForm
 
@@ -1689,7 +1689,7 @@ lemma fermatHolomorphicTwoForm_inChart_eq
   exact fermatLocalForm_indep_chart.{u} hex.choose i hex.choose_spec.choose a he hw
     hex.choose_spec.choose_spec.1 hi hex.choose_spec.choose_spec.2 ha
 
--- === BÖLÜM 4: `(2, 0)`-Çift Derece, Kapalılık, Harmoniklik ve Sıfırdan Farklılık ===
+-- === SECTION 4: `(2, 0)`-Bidegree, Closedness, Harmonicity, and Nonvanishing ===
 
 /-- `fermatHolomorphicTwoForm` has pure `(2, 0)`-bidegree (`∈ CInfBidegreeForms 2 S(ℂ) 2 2`). -/
 lemma fermatHolomorphicTwoForm_mem_bidegree :
@@ -2024,7 +2024,7 @@ theorem fermatHolomorphicTwoForm_ne_zero :
 
 end FermatHolomorphicTwoForm
 
--- === BÖLÜM 5: Kanonik `hodgePiece` Çökmeme Teoremleri (H^{2,0} ≠ ⊥, H^{0,2} ≠ ⊥, H^{1,1} ≠ ⊥) ===
+-- === SECTION 5: Canonical `hodgePiece` Non-Collapse Theorems (H^{2,0} ≠ ⊥, H^{0,2} ≠ ⊥, H^{1,1} ≠ ⊥) ===
 
 /-- General non-vanishing criterion: any nonzero harmonic `(r, 2p - r)`-form on a smooth projective
 variety yields a strictly nonzero canonical Hodge piece `H^{r, 2p - r}(X) ≠ ⊥`. -/

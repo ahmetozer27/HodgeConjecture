@@ -9,49 +9,52 @@ public import HodgeConjecture.Research.RMK3DoubledKugaSatakeMixerBridge
 public import Mathlib.RingTheory.Trace.Basic
 
 /-!
-# Faz 51C: Resmi Clay Rosati–Zarhin İkiliği, Keskin RM Eşiği `dim_E T ≥ 3` & Tek-Asal `dim T(S)`
-# K3 `S × S` Koşulsuz Clay Hodge
+# Phase 51C: Official Clay Rosati–Zarhin Dichotomy, Sharp RM Threshold `dim_E T ≥ 3` & Odd-Prime `dim T(S)`
+# K3 `S × S` Unconditional Clay Hodge
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture`
-hedefi üzerinde yüzeylerin aşkın endomorfizma cismi `E(S)` için **Zarhin (1983) Rosati ikiliğini**
-ve **koşulsuz tek-asal `dim_ℚ T(S)` Clay Hodge** sonucunu ilk ilkelerden kanıtlar:
+This standalone research module, **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`), proves from first principles on the official
+zero-free-field `ClayMillenniumHodgeConjecture` target **Zarhin's (1983) Rosati dichotomy** for the
+transcendental endomorphism field `E(S)` of surfaces and **unconditional odd-prime `dim_ℚ T(S)`
+Clay Hodge**:
 
-1. **Bölüm 1 — Resmi Clay Yüzeylerde Rosati İnvolüsyonu & Özdeğer Eşleniği**:
-   - `surface_poincare_nondegenerate_on_transcendental`: `H²(S) = Hdg¹(S) ⊕ T(S)` dik ayrışması
-     üzerinden Poincaré eşleşmesi `Q_T` aşkın kafes `T(S)` üzerinde simetrik ve dejeneresizdir.
-   - `surfaceEndTRosati` & `surface_endT_rosati_adjoint_and_conj_eigenvalue`: `h^{2,0}(S) = 1`
-     olan her pürüzsüz projektif yüzey `S / Spec ℂ` için her `φ ∈ E(S)`'nin benzersiz `Q_T`-eşleniği
-     `φ* ∈ E(S)` mevcuttur, `(φ*)* = φ` bir `ℚ`-cebir involüsyonudur ve Hodge–Riemann pozitifliği
-     (`Q_ℂ(ω, ω̄).re > 0`) üzerinden **`λ(φ*) = conj(λ(φ))`** sağlanır!
-2. **Bölüm 2 — Resmi Clay Zarhin İkiliği (RM vs. CM) & Keskin Gerçek-RM Eşiği `dim_E T ≥ 3`**:
-   - `surface_endT_rosati_dichotomy`: Her `h^{2,0}(S) = 1` yüzeyinde:
-     - Ya `∀ φ ∈ E(S), φ* = φ` (RM: `λ(E(S)) ⊆ ℝ` ve **`2 * dim_ℚ E(S) ≤ dim_ℚ T(S)`**),
-     - Ya da `∃ φ ∈ E(S), φ* ≠ φ` (CM: `[E(S) : E(S)^{Rosati}] = 2` ve **`2 ∣ dim_ℚ E(S)`**)!
-   - `surface_trueRM_forces_dim_over_endT_ge_three`: `∀ φ ∈ E(S), φ* = φ` (RM) iken
-     `dim_E T(S) = 2` olamaz (açık çarpık-eşlenik `J(e₁) = α e₂, J(e₂) = -β e₁` Hodge
-     endomorfizması `J ∈ E(S)` ve `J* = -J ≠ J` çelişkisi verir!); dolayısıyla her RM yüzeyinde
-     **`3 * dim_ℚ E(S) ≤ dim_ℚ T(S)`**!
-   - `surface_no_trueRM_of_dimT_le_five`: `dim_ℚ T(S) ≤ 5` (tüm K3 Picard rankları
-     `ρ ∈ {17, 18, 19, 20}`!) için gerçek RM (`dim E ≥ 2` ve `∀ φ, φ* = φ`) imkânsızdır;
-     ayrıca `dim_ℚ T(S) = 2` (`ρ = 20`) her zaman zorunlu CM'dir (`dim E = 2`)!
-3. **Bölüm 3 — Koşulsuz Tek-Asal `dim T(S)` Yüzeyleri (7 K3 Picard Rankı!) Resmi Clay Hodge**:
-   - `surface_endT_dim_eq_one_of_oddPrime_dimT`: `h^{2,0}(S) = 1` ve `dim_ℚ T(S) = p` tek asal
-     (`p.Prime ∧ p ≠ 2`) ise **koşulsuz `dim_ℚ E(S) = 1`**!
-   - `surface_selfProd_clayHodge_of_oddPrime_dimT_unconditional`: `h^{2,0}(S) = 1` ve tek-asal
-     `dim_ℚ T(S)` sağlayan **HER** pürüzsüz projektif yüzeyde (sıfır ek varsayım!):
-     tam resmi `SatisfiesClayHodgeConjecture 4 (S × S)`, her gömülmede `DefectAlgebra = 0`,
-     tüm boyutlarda `T_HT × (S × S)`, `(S × S) × T_HT`, `SmoothBlowupChainGeneral 4` ve
-     `ClayHodgeCenter`!
-   - `k3_seven_picard_ranks_unconditional_clayHodge`: `b₂(S) = 22`, `h^{2,0}(S) = 1` ve
-     **`ρ(S) ∈ {3, 5, 9, 11, 15, 17, 19}`** (7 tam K3 Picard rankı!) için doğrudan koşulsuz
-     `SatisfiesClayHodgeConjecture 4 (S × S)` + `DefectAlgebra = 0`!
-4. **Bölüm 4 — Eşit-Picard `S₁ × S₂` Morfizma Aktarımı & Ana Sentez**:
-   - `surface_prod_equalPicard_clayHodge_of_morphism_and_algEnd`: `h^{2,0}(S₁) = h^{2,0}(S₂) = 1`,
-     `dim_ℚ T(S₁) = dim_ℚ T(S₂)`, `f : S₁ ⟶ S₂` (`f^*|_{T(S₂)} ≠ 0`) ve `S₁ × S₁` resmi Clay Hodge
-     (özelde tek-asal `dim T(S₁)` veya bileşik dereceli üreteç endomorfizmalı `S₁`) altında
-     **`S₁ × S₂` üzerinde tam resmi `SatisfiesClayHodgeConjecture 4` + `DefectAlgebra = 0`**!
-   - `zarhin_rosati_dichotomy_and_oddPrime_k3_master_synthesis`: Faz 51C ana sentezi.
+1. **Section 1 — Rosati Involution & Eigenvalue Conjugation on Official Clay Surfaces**:
+   - `surface_poincare_nondegenerate_on_transcendental`: Over the orthogonal decomposition
+     `H²(S) = Hdg¹(S) ⊕ T(S)`, the Poincaré pairing `Q_T` is symmetric and nondegenerate on the
+     transcendental lattice `T(S)`.
+   - `surfaceEndTRosati` & `surface_endT_rosati_adjoint_and_conj_eigenvalue`: For every smooth
+     projective surface `S / Spec ℂ` with `h^{2,0}(S) = 1`, every `φ ∈ E(S)` admits a unique
+     `Q_T`-adjoint `φ* ∈ E(S)`, `(φ*)* = φ` is a `ℚ`-algebra involution, and via Hodge–Riemann
+     positivity (`Q_ℂ(ω, ω̄).re > 0`) one obtains **`λ(φ*) = conj(λ(φ))`**!
+2. **Section 2 — Official Clay Zarhin Dichotomy (RM vs. CM) & Sharp True-RM Threshold `dim_E T ≥ 3`**:
+   - `surface_endT_rosati_dichotomy`: On every `h^{2,0}(S) = 1` surface:
+     - Either `∀ φ ∈ E(S), φ* = φ` (RM: `λ(E(S)) ⊆ ℝ` and **`2 * dim_ℚ E(S) ≤ dim_ℚ T(S)`**),
+     - Or `∃ φ ∈ E(S), φ* ≠ φ` (CM: `[E(S) : E(S)^{Rosati}] = 2` and **`2 ∣ dim_ℚ E(S)`**)!
+   - `surface_trueRM_forces_dim_over_endT_ge_three`: When `∀ φ ∈ E(S), φ* = φ` (RM), one cannot
+     have `dim_E T(S) = 2` (the explicit skew-adjoint Hodge endomorphism `J(e₁) = α e₂,
+     J(e₂) = -β e₁` gives `J ∈ E(S)` and `J* = -J ≠ J`, a contradiction!); hence on every RM
+     surface, **`3 * dim_ℚ E(S) ≤ dim_ℚ T(S)`**!
+   - `surface_no_trueRM_of_dimT_le_five`: For `dim_ℚ T(S) ≤ 5` (all K3 Picard ranks
+     `ρ ∈ {17, 18, 19, 20}`!), true RM (`dim E ≥ 2` and `∀ φ, φ* = φ`) is impossible;
+     moreover `dim_ℚ T(S) = 2` (`ρ = 20`) is always necessarily CM (`dim E = 2`)!
+3. **Section 3 — Unconditional Odd-Prime `dim T(S)` Surfaces (7 K3 Picard Ranks!) Official Clay Hodge**:
+   - `surface_endT_dim_eq_one_of_oddPrime_dimT`: If `h^{2,0}(S) = 1` and `dim_ℚ T(S) = p` is an
+     odd prime (`p.Prime ∧ p ≠ 2`), then **unconditionally `dim_ℚ E(S) = 1`**!
+   - `surface_selfProd_clayHodge_of_oddPrime_dimT_unconditional`: On **EVERY** smooth projective
+     surface satisfying `h^{2,0}(S) = 1` and odd-prime `dim_ℚ T(S)` (zero extra assumptions!):
+     full official `SatisfiesClayHodgeConjecture 4 (S × S)`, `DefectAlgebra = 0` in every
+     embedding, `T_HT × (S × S)`, `(S × S) × T_HT`, `SmoothBlowupChainGeneral 4`, and
+     `ClayHodgeCenter` in all dimensions!
+   - `k3_seven_picard_ranks_unconditional_clayHodge`: Direct unconditional
+     `SatisfiesClayHodgeConjecture 4 (S × S)` + `DefectAlgebra = 0` for `b₂(S) = 22`,
+     `h^{2,0}(S) = 1`, and **`ρ(S) ∈ {3, 5, 9, 11, 15, 17, 19}`** (7 full K3 Picard ranks!)!
+4. **Section 4 — Equal-Picard `S₁ × S₂` Morphism Transfer & Master Synthesis**:
+   - `surface_prod_equalPicard_clayHodge_of_morphism_and_algEnd`: Under `h^{2,0}(S₁) = h^{2,0}(S₂) = 1`,
+     `dim_ℚ T(S₁) = dim_ℚ T(S₂)`, `f : S₁ ⟶ S₂` (`f^*|_{T(S₂)} ≠ 0`), and official Clay Hodge
+     for `S₁ × S₁` (in particular, `S₁` with odd-prime `dim T(S₁)` or a composite-degree
+     generator endomorphism), **full official `SatisfiesClayHodgeConjecture 4` + `DefectAlgebra = 0`
+     on `S₁ × S₂`**!
+   - `zarhin_rosati_dichotomy_and_oddPrime_k3_master_synthesis`: Phase 51C master synthesis.
 -/
 
 @[expose] public section
@@ -66,14 +69,14 @@ open scoped BigOperators TensorProduct DirectSum
 
 universe u
 
--- === BÖLÜM 1: Yüzey Aşkın Kafesinde Poincaré Dejeneresizliği & Rosati İnvolüsyonu ===
+-- === SECTION 1: Poincaré Nondegeneracy & Rosati Involution on the Surface Transcendental Lattice ===
 
 section SurfaceRosatiInvolution
 
 variable {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
   [SmoothOfRelativeDimension 2 toSpecS] [hprojS : IsProjectiveOverSpecC toSpecS]
 
-/-- Yüzey aşkın altuzayı `T(S)` üzerindeki kısıtlanmış rasyonel Poincaré eşleşmesi `Q_T`. -/
+/-- The restricted rational Poincaré pairing `Q_T` on the surface transcendental subspace `T(S)`. -/
 def surfaceTranscendentalPairing :
     LinearMap.BilinForm ℚ (surfaceTranscendentalSubspace toSpecS) where
   toFun x :=
@@ -100,7 +103,7 @@ def surfaceTranscendentalPairing :
         (by omega) x.val y.val
     rw [map_smul, LinearMap.smul_apply]
 
-/-- Yardımcı: `Hdg⁰(S) = ⊤` (kısa yerel kurulum). -/
+/-- Helper: `Hdg⁰(S) = ⊤` (short local setup). -/
 private lemma zr_hodgeClasses_zero_top :
     (smoothProjective_canonicalPureHodgeStructureEven (d := 2)
       (toSpecC := toSpecS) 0).hodgeClasses = ⊤ := by
@@ -133,7 +136,7 @@ private lemma zr_hodgeClasses_zero_top :
   change complexificationMap _ v ∈ V.hodgePiece 0
   rw [hpiece0]; trivial
 
-/-- Yardımcı: Yüzeyde her aşkın sınıf `x ∈ T(S)` her projektif gömülme `e` için ilkeldir
+/-- Helper: On a surface, every transcendental class `x ∈ T(S)` is primitive for every projective embedding `e`
 (`T(S) ≤ P²(S, ℚ)`). -/
 private lemma zr_transcendental_le_primitive (e : ProjectiveEmbedding toSpecS) :
     surfaceTranscendentalSubspace toSpecS ≤
@@ -182,7 +185,7 @@ private lemma zr_transcendental_le_primitive (e : ProjectiveEmbedding toSpecS) :
       (p₁ := 1) (p₂ := 0) hH1 hc0
   exact hxT _ hHc_mem
 
-/-- Yardımcı: `e` için `P_prim.form` kısıtlaması `T(S)` üzerinde `-Q_T`'ye eşittir. -/
+/-- Helper: The restriction of `P_prim.form` for `e` on `T(S)` equals `-Q_T`. -/
 private lemma zr_primPolarization_eq_neg_transcendentalPairing
     (e : ProjectiveEmbedding toSpecS) (x y : surfaceTranscendentalSubspace toSpecS) :
     (smoothProjective_primitivePolarization (d := 2) e (le_rfl : 2 ≤ 2)).form
@@ -200,12 +203,12 @@ private lemma zr_primPolarization_eq_neg_transcendentalPairing
   rw [hpow, neg_one_mul]
   rfl
 
-/-- **AŞKIN KAFES `T(S)` ÜZERİNDE POİNCARÉ EŞLEŞMESİ SİMETRİK VE DEJENERESİZDİR
+/-- **THE POINCARÉ PAIRING ON THE TRANSCENDENTAL LATTICE `T(S)` IS SYMMETRIC AND NONDEGENERATE
 (`surface_poincare_nondegenerate_on_transcendental`)**:
-Her pürüzsüz projektif yüzey `S² / Spec ℂ` için `Q_T := surfaceTranscendentalPairing toSpecS`:
-1. **Simetriktir**: `∀ x y : T(S), Q_T x y = Q_T y x`,
-2. **Dejeneresizdir**: `(∀ y : T(S), Q_T x y = 0) → x = 0`,
-3. Eşleşme haritası `T(S) →ₗ[ℚ] Module.Dual ℚ T(S)` birebirdir (ve sonlu boyutta örten/eşyapı)! -/
+For every smooth projective surface `S² / Spec ℂ`, `Q_T := surfaceTranscendentalPairing toSpecS`:
+1. **Is symmetric**: `∀ x y : T(S), Q_T x y = Q_T y x`,
+2. **Is nondegenerate**: `(∀ y : T(S), Q_T x y = 0) → x = 0`,
+3. The pairing map `T(S) →ₗ[ℚ] Module.Dual ℚ T(S)` is injective (and surjective/an isomorphism in finite dimension)! -/
 theorem surface_poincare_nondegenerate_on_transcendental :
     (∀ x y : surfaceTranscendentalSubspace toSpecS,
       surfaceTranscendentalPairing toSpecS x y = surfaceTranscendentalPairing toSpecS y x) ∧
@@ -256,14 +259,14 @@ theorem surface_poincare_nondegenerate_on_transcendental :
     exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp hinj
   exact ⟨hsymm, hnondeg, hbij⟩
 
-/-- `T(S)` üzerinde `Q_T` eşleşmesinin eşyapısı `T(S) ≃ₗ[ℚ] Dual ℚ T(S)`. -/
+/-- The isomorphism `T(S) ≃ₗ[ℚ] Dual ℚ T(S)` of the pairing `Q_T` on `T(S)`. -/
 def surfaceTranscendentalDualEquiv :
     surfaceTranscendentalSubspace toSpecS ≃ₗ[ℚ]
       Module.Dual ℚ (surfaceTranscendentalSubspace toSpecS) :=
   LinearEquiv.ofBijective (surfaceTranscendentalPairing toSpecS)
     (surface_poincare_nondegenerate_on_transcendental toSpecS).2.2
 
-/-- Herhangi bir `ℚ`-doğrusal `f : T(S) →ₗ[ℚ] T(S)` için benzersiz `Q_T`-eşleniği
+/-- For any `ℚ`-linear `f : T(S) →ₗ[ℚ] T(S)`, the unique `Q_T`-adjoint
 `f* : T(S) →ₗ[ℚ] T(S)` (`Q_T (f* x) y = Q_T x (f y)`). -/
 def surfaceTranscendentalAdjoint
     (f : Module.End ℚ (surfaceTranscendentalSubspace toSpecS)) :
@@ -288,7 +291,7 @@ lemma surfaceTranscendentalAdjoint_spec
     ((surfaceTranscendentalPairing toSpecS x).comp f)
   exact congrArg (fun φ ↦ φ y) h
 
-/-- Yardımcı: `Q_T` karmaşıklaştırması `P_prim.form` karmaşıklaştırmasının eksisidir. -/
+/-- Helper: The complexification of `Q_T` is the negation of the complexification of `P_prim.form`. -/
 private lemma zr_baseChange_prim_incl_comp (e : ProjectiveEmbedding toSpecS)
     (u : Complexification (surfaceTranscendentalSubspace toSpecS)) :
     let W := smoothProjective_rationalPrimitiveHodgeSubstructure (d := 2) e (le_rfl : 2 ≤ 2)
@@ -328,7 +331,7 @@ private lemma zr_complexifyBilinForm_prim_eq_neg (e : ProjectiveEmbedding toSpec
         zr_primPolarization_eq_neg_transcendentalPairing toSpecS e x y
       rw [hform]; push_cast; ring
 
-/-- Yardımcı: `complexifyBilinForm Q_T` için `f*` eşlenikliği `T_ℂ` üzerinde korunur. -/
+/-- Helper: Adjointness of `f*` for `complexifyBilinForm Q_T` is preserved on `T_ℂ`. -/
 private lemma zr_complexifyBilinForm_adjoint
     (f : Module.End ℚ (surfaceTranscendentalSubspace toSpecS))
     (u v : Complexification (surfaceTranscendentalSubspace toSpecS)) :
@@ -346,7 +349,7 @@ private lemma zr_complexifyBilinForm_adjoint
         complexifyBilinForm_tmul, complexifyBilinForm_tmul,
         surfaceTranscendentalAdjoint_spec toSpecS f x y]
 
-/-- Yardımcı: `LinearMap.baseChange ℂ` karmaşık eşlenik `complexificationConj` ile değişir. -/
+/-- Helper: `LinearMap.baseChange ℂ` commutes with the complex conjugation `complexificationConj`. -/
 private lemma zr_baseChange_conj {V W : Type*} [AddCommGroup V] [Module ℚ V]
     [AddCommGroup W] [Module ℚ W] (g : V →ₗ[ℚ] W) (u : Complexification V) :
     LinearMap.baseChange ℂ g (complexificationConj V u) =
@@ -358,7 +361,7 @@ private lemma zr_baseChange_conj {V W : Type*} [AddCommGroup V] [Module ℚ V]
       complexificationConj W (c ⊗ₜ[ℚ] g x)
     rw [LinearMap.baseChange_tmul]; rfl
 
-/-- Yardımcı: `complexificationConj` skaler çarpmayı eşlenik-doğrusal taşır. -/
+/-- Helper: `complexificationConj` carries scalar multiplication conjugate-linearly. -/
 private lemma zr_complexificationConj_smul {V : Type*} [AddCommGroup V] [Module ℚ V]
     (c : ℂ) (u : Complexification V) :
     complexificationConj V (c • u) = (starRingEnd ℂ c) • complexificationConj V u := by
@@ -370,7 +373,7 @@ private lemma zr_complexificationConj_smul {V : Type*} [AddCommGroup V] [Module 
     change (starRingEnd ℂ (c * z)) ⊗ₜ[ℚ] x = ((starRingEnd ℂ c) * (starRingEnd ℂ z)) ⊗ₜ[ℚ] x
     rw [map_mul]
 
-/-- Yardımcı: `surfaceTranscendentalSubspace.subtype` karmaşıklaştırması birebirdir. -/
+/-- Helper: The complexification of `surfaceTranscendentalSubspace.subtype` is injective. -/
 private lemma zr_baseChange_subtype_injective {V : Type*} [AddCommGroup V] [Module ℚ V]
     (W : Submodule ℚ V) :
     Function.Injective (LinearMap.baseChange ℂ W.subtype) := by
@@ -382,7 +385,7 @@ private lemma zr_baseChange_subtype_injective {V : Type*} [AddCommGroup V] [Modu
     LinearMap.baseChange_id, LinearMap.id_apply, LinearMap.id_apply] at h1
   exact h1
 
-/-- Yardımcı: `surfaceTranscendentalProj` `H²(S, ℚ)`'nin her `H^{r, 2-r}` Hodge parçasını korur. -/
+/-- Helper: `surfaceTranscendentalProj` preserves every Hodge component `H^{r, 2-r}` of `H²(S, ℚ)`. -/
 private lemma zr_proj_preserves_hodgePiece (r : ℤ)
     (z : Complexification (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2))
     (hz : z ∈ (smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS)
@@ -394,7 +397,7 @@ private lemma zr_proj_preserves_hodgePiece (r : ℤ)
   have hmem := h1 r z hz
   rwa [surfaceTranscendentalEndExt_one] at hmem
 
-/-- Yardımcı: `H^{2,0}(S)` tamamen `T(S)_ℂ` içine gömülür. -/
+/-- Helper: `H^{2,0}(S)` embeds completely into `T(S)_ℂ`. -/
 private lemma zr_h20_mem_range_T
     (z : Complexification (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2))
     (hz : z ∈ (smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS)
@@ -454,8 +457,8 @@ private lemma zr_h20_mem_range_T
       (surfaceTranscendentalSubspace toSpecS).subtype.comp pT_onto := rfl
   rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp, ← hcomp, hfix]
 
-/-- Yardımcı: `T(S)_ℂ` içindeki her vektör sonlu bir `S : Finset ℤ` üzerinde saf
-`H^{s, 2-s} ∩ T(S)_ℂ` parçalarının toplamı olarak ayrışır. -/
+/-- Helper: Every vector in `T(S)_ℂ` decomposes as a sum of pure
+`H^{s, 2-s} ∩ T(S)_ℂ` components over a finite `S : Finset ℤ`. -/
 private lemma zr_exists_T_hodgePiece_sum
     (yT : Complexification (surfaceTranscendentalSubspace toSpecS)) :
     let H := smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS) 2
@@ -513,7 +516,7 @@ private lemma zr_exists_T_hodgePiece_sum
             congrArg (LinearMap.baseChange ℂ pT_onto) hsum_y.symm
       _ = ∑ s ∈ decomp.support, w s := map_sum (LinearMap.baseChange ℂ pT_onto) _ _
 
-/-- Yardımcı: `yT ∈ T(S)_ℂ`, her `s ≠ r` için `H^{s, 2-s} ∩ T(S)_ℂ` eşleniklerine `Q_T,ℂ`-dik ise
+/-- Helper: If `yT ∈ T(S)_ℂ` is `Q_T,ℂ`-orthogonal to the conjugates of `H^{s, 2-s} ∩ T(S)_ℂ` for every `s ≠ r`, then
 `ιT yT ∈ H^{r, 2-r}(S)`! -/
 private lemma zr_mem_hodgePiece_of_ortho_T (r : ℤ)
     (yT : Complexification (surfaceTranscendentalSubspace toSpecS))
@@ -596,7 +599,7 @@ private lemma zr_mem_hodgePiece_of_ortho_T (r : ℤ)
   · exact hw_piece r hrm
   · rw [map_zero]; exact Submodule.zero_mem _
 
-/-- Yardımcı: `f ∈ E(S)` ise `Q_T`-eşleniği `f*` de `E(S)`'dedir (`H^{r, 2-r}` korur). -/
+/-- Helper: If `f ∈ E(S)`, then its `Q_T`-adjoint `f*` is also in `E(S)` (preserves `H^{r, 2-r}`). -/
 lemma surfaceTranscendentalAdjoint_mem_hodgeEndAlg
     (f : surfaceTranscendentalHodgeEndAlg toSpecS) :
     surfaceTranscendentalAdjoint toSpecS f.val ∈ surfaceTranscendentalHodgeEndAlg toSpecS := by
@@ -673,8 +676,8 @@ def surfaceEndTRosati (f : surfaceTranscendentalHodgeEndAlg toSpecS) :
   ⟨surfaceTranscendentalAdjoint toSpecS f.val,
     surfaceTranscendentalAdjoint_mem_hodgeEndAlg toSpecS f⟩
 
-/-- Yardımcı: `surfaceEndTEigenvalueHom toSpecS h20 f` değeri `H^{2,0}(S)` üzerindeki
-tek özdeğerdir. -/
+/-- Helper: The value `surfaceEndTEigenvalueHom toSpecS h20 f` is the
+unique eigenvalue on `H^{2,0}(S)`. -/
 private lemma zr_endTEigenvalueHom_apply_h20
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -716,15 +719,15 @@ private lemma zr_endTEigenvalueHom_apply_h20
   rcases hgen z hz with ⟨c, rfl⟩
   rw [map_smul, hspec, smul_comm]
 
-/-- **RESMİ CLAY ROSATİ EŞLENİĞİ & ÖZDEĞER EŞLENİĞİ TEOREMİ
+/-- **FORMAL CLAY ROSATI ADJOINT & EIGENVALUE CONJUGATION THEOREM
 (`surface_endT_rosati_adjoint_and_conj_eigenvalue`)**:
-`dim_ℂ H^{2,0}(S) = 1` olan her pürüzsüz projektif yüzey `S² / Spec ℂ` için
+For every smooth projective surface `S² / Spec ℂ` with `dim_ℂ H^{2,0}(S) = 1`,
 `surfaceEndTRosati toSpecS : E(S) → E(S)`:
-1. `Q_T`-eşleniktir: `Q_T (φ* x) y = Q_T x (φ y)`,
-2. İnvolüsyondur: `(φ*)* = φ`,
-3. `ℚ`-cebir otomorfizmasıdır: `(1)* = 1`, `(φ + ψ)* = φ* + ψ*`, `(q • φ)* = q • φ*`,
-   `(φ * ψ)* = φ* * ψ*` (çünkü `E(S)` değişmelidir!),
-4. **Hodge–Riemann Özdeğer Eşleniği**: **`λ(φ*) = starRingEnd ℂ (λ(φ))`**! -/
+1. Is `Q_T`-adjoint: `Q_T (φ* x) y = Q_T x (φ y)`,
+2. Is an involution: `(φ*)* = φ`,
+3. Is a `ℚ`-algebra automorphism: `(1)* = 1`, `(φ + ψ)* = φ* + ψ*`, `(q • φ)* = q • φ*`,
+   `(φ * ψ)* = φ* * ψ*` (since `E(S)` is commutative!),
+4. **Hodge–Riemann Eigenvalue Conjugation**: **`λ(φ*) = starRingEnd ℂ (λ(φ))`**! -/
 theorem surface_endT_rosati_adjoint_and_conj_eigenvalue
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1) :
@@ -773,7 +776,7 @@ theorem surface_endT_rosati_adjoint_and_conj_eigenvalue
     change surfaceTranscendentalPairing toSpecS x (g.val (f.val y)) =
       surfaceTranscendentalPairing toSpecS ((ros f).val ((ros g).val x)) y
     rw [hadj, hadj]
-  -- Özdeğer eşleniği: `ω ∈ H^{2,0}(S) \ {0}` üzerinde `Q_ℂ(ω_T, conj ω_T) ≠ 0`!
+  -- Eigenvalue conjugation: `Q_ℂ(ω_T, conj ω_T) ≠ 0` on `ω ∈ H^{2,0}(S) \ {0}`!
   have hconj_lam : ∀ f, lam (ros f) = starRingEnd ℂ (lam f) := by
     let H := smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS) 2
     have hne_bot : H.hodgePiece 2 ≠ ⊥ := by
@@ -824,7 +827,7 @@ theorem surface_endT_rosati_adjoint_and_conj_eigenvalue
       dsimp only [ιT]
       rw [hωT, hlam_act g]
       rfl
-    -- `Q_T,ℂ(ωT, conj ωT) ≠ 0` (`Hodge–Riemann` pozitifliğinden!):
+    -- `Q_T,ℂ(ωT, conj ωT) ≠ 0` (by `Hodge–Riemann` positivity!):
     have hQω_ne : complexifyBilinForm (surfaceTranscendentalPairing toSpecS) ωT
         (complexificationConj (surfaceTranscendentalSubspace toSpecS) ωT) ≠ 0 := by
       have hcomp_ω : LinearMap.baseChange ℂ W.toSubmodule.subtype
@@ -878,15 +881,15 @@ theorem surface_endT_rosati_adjoint_and_conj_eigenvalue
 
 end SurfaceRosatiInvolution
 
--- === BÖLÜM 2: Zarhin RM/CM İkiliği & Keskin Gerçek-RM Eşiği `3 * dim E ≤ dim T` ===
+-- === SECTION 2: Zarhin RM/CM Dichotomy & Sharp True-RM Threshold `3 * dim E ≤ dim T` ===
 
 section ZarhinDichotomyAndSharpRMThreshold
 
 variable {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
   [SmoothOfRelativeDimension 2 toSpecS] [hprojS : IsProjectiveOverSpecC toSpecS]
 
-/-- Yardımcı: Karakteristik `0` sonlu `ℚ`-cismi `E` için karmaşıklaştırılmış iz formu `E_ℂ`
-üzerinde dejenere değildir ve her `λ : E →ₐ[ℚ] ℂ` özuzayı `V_λ(E_ℂ)` en fazla `1`-boyutludur. -/
+/-- Helper: For a finite `ℚ`-field `E` of characteristic `0`, the complexified trace form on `E_ℂ`
+is nondegenerate and every `λ : E →ₐ[ℚ] ℂ` eigenspace `V_λ(E_ℂ)` is at most `1`-dimensional. -/
 private lemma zr_field_eigenspace_dim_le_one {E : Type u} [Field E] [Algebra ℚ E]
     [Module.Finite ℚ E] (lam : E →ₐ[ℚ] ℂ) :
     let lamC : Complexification E →ₗ[ℂ] ℂ :=
@@ -902,7 +905,7 @@ private lemma zr_field_eigenspace_dim_le_one {E : Type u} [Field E] [Algebra ℚ
   intro lamC
   let lamAlg : Complexification E →ₐ[ℂ] ℂ :=
     Algebra.TensorProduct.lift (Algebra.ofId ℂ ℂ) lam (fun _ _ ↦ mul_comm _ _)
-  -- `z * u = lamAlg z • u` her `z ∈ E_ℂ` için:
+  -- `z * u = lamAlg z • u` for every `z ∈ E_ℂ`:
   have h1f_all : ∀ (f : E) (v : Complexification E),
       ((1 : ℂ) ⊗ₜ[ℚ] f : Complexification E) * v =
         LinearMap.baseChange ℂ (LinearMap.mulLeft ℚ f) v := fun f v ↦ by
@@ -924,7 +927,7 @@ private lemma zr_field_eigenspace_dim_le_one {E : Type u} [Field E] [Algebra ℚ
       have h1 : lamAlg ((1 : ℂ) ⊗ₜ[ℚ] f) = lam f := by
         change (Algebra.ofId ℂ ℂ 1) * lam f = lam f; simp
       rw [h1, smul_eq_mul]
-  -- `Algebra.traceForm ℚ E` karmaşıklaştırması da dejenere değildir:
+  -- The complexification of `Algebra.traceForm ℚ E` is also nondegenerate:
   have htr_nondeg : ∀ u : Complexification E,
       (∀ z : Complexification E, complexifyBilinForm (Algebra.traceForm ℚ E) z u = 0) →
       u = 0 := by
@@ -938,7 +941,7 @@ private lemma zr_field_eigenspace_dim_le_one {E : Type u} [Field E] [Algebra ℚ
       exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp hinj⟩
     let eB := Module.finBasis ℚ E
     intro u hu
-    -- `u = ∑ i, c_i ⊗ eB i` ⇒ her `j` için `∑ i, c_i * traceForm(eB j, eB i) = 0`:
+    -- `u = ∑ i, c_i ⊗ eB i` ⇒ for every `j`, `∑ i, c_i * traceForm(eB j, eB i) = 0`:
     let eC : Module.Basis (Fin (Module.finrank ℚ E)) ℂ (Complexification E) := eB.baseChange ℂ
     have hu_eq : u = ∑ i, eC.repr u i • ((1 : ℂ) ⊗ₜ[ℚ] eB i) := by
       conv_lhs => rw [← eC.sum_repr u]
@@ -961,7 +964,7 @@ private lemma zr_field_eigenspace_dim_le_one {E : Type u} [Field E] [Algebra ℚ
       exact h0
     rw [hu_eq]
     exact Finset.sum_eq_zero fun i _ ↦ by rw [hc0 i, zero_smul]
-  -- `complexifyBilinForm (traceForm) z u = traceForm_ℂ(z * u)` kimliği:
+  -- Identity `complexifyBilinForm (traceForm) z u = traceForm_ℂ(z * u)`:
   have htr_mul : ∀ (z u : Complexification E),
       complexifyBilinForm (Algebra.traceForm ℚ E) z u =
         complexifyBilinForm (Algebra.traceForm ℚ E) (1 ⊗ₜ[ℚ] (1 : E)) (z * u) := by
@@ -1027,11 +1030,11 @@ private lemma zr_field_eigenspace_dim_le_one {E : Type u} [Field E] [Algebra ℚ
   refine ⟨lamAlg v / lamAlg u, ?_⟩
   rw [div_eq_mul_inv, mul_comm, mul_smul, ← h1, smul_smul, inv_mul_cancel₀ hlu, one_smul]
 
-/-- Yardımcı: Altcebir üzerinde elmas-olmayan (diamond-free) cisim taşıyıcısı (`0 structure`!). -/
+/-- Helper: Diamond-free field carrier over a subalgebra (`0 structure`!). -/
 private def ZrFieldWrap (α : Type u) : Type u := α
 
-/-- Yardımcı: Değişmeli bölme `ℚ`-cebiri `E` için elmas-olmayan soyut bir cisim `K` ve
-`K ≃ₐ[ℚ] E` eşyapısı üretir (`Field` / `Subalgebra` tip-sınıfı çakışmasını sıfırlar!). -/
+/-- Helper: Produces a diamond-free abstract field `K` and an isomorphism
+`K ≃ₐ[ℚ] E` for a commutative division `ℚ`-algebra `E` (eliminates `Field` / `Subalgebra` typeclass clashes!). -/
 private lemma zr_exists_field_algEquiv {E : Type u} [Ring E] [Algebra ℚ E]
     [Module.Finite ℚ E] (hcomm : ∀ a b : E, a * b = b * a) (h1ne : (1 : E) ≠ 0)
     (hinv : ∀ a : E, a ≠ 0 → ∃ b : E, a * b = 1 ∧ b * a = 1) :
@@ -1071,7 +1074,7 @@ private lemma zr_exists_field_algEquiv {E : Type u} [Ring E] [Algebra ℚ E]
       commutes' := fun _ ↦ rfl }
   exact ⟨ZrFieldWrap E, fK, aK, finK, ⟨eqv⟩⟩
 
-/-- Yardımcı: CM durumunda (`∃ f0, ros f0 ≠ f0`) `E = E₀ ⊕ η • E₀` ⇒ `2 ∣ dim_ℚ E`. -/
+/-- Helper: In the CM case (`∃ f0, ros f0 ≠ f0`), `E = E₀ ⊕ η • E₀` ⇒ `2 ∣ dim_ℚ E`. -/
 private lemma zr_cm_endT_even_finrank {E : Type u} [Ring E] [Algebra ℚ E] [Module.Finite ℚ E]
     (ros : E → E) (hros_inv : ∀ x, ros (ros x) = x) (hros_one : ros 1 = 1)
     (hros_add : ∀ x y, ros (x + y) = ros x + ros y)
@@ -1166,15 +1169,15 @@ private lemma zr_cm_endT_even_finrank {E : Type u} [Ring E] [Algebra ℚ E] [Mod
   rw [Module.finrank_prod, ← two_mul] at hfin
   exact ⟨Module.finrank ℚ E0, hfin.symm⟩
 
-/-- **RESMİ CLAY ZARHİN ROSATİ İKİLİĞİ (RM vs. CM) (`surface_endT_rosati_dichotomy`)**:
-`dim_ℂ H^{2,0}(S) = 1` olan her pürüzsüz projektif yüzey `S² / Spec ℂ` için kesin ikilik geçerlidir:
-1. **RM Durumu** (`∀ f : E(S), f* = f`):
+/-- **FORMAL CLAY ZARHIN ROSATI DICHOTOMY (RM vs. CM) (`surface_endT_rosati_dichotomy`)**:
+For every smooth projective surface `S² / Spec ℂ` with `dim_ℂ H^{2,0}(S) = 1`, the exact dichotomy holds:
+1. **RM Case** (`∀ f : E(S), f* = f`):
    - `∀ f : E(S), (λ f).im = 0` (`λ(E(S)) ⊆ ℝ`),
    - **`2 * Module.finrank ℚ E(S) ≤ Module.finrank ℚ T(S)`**!
-2. **CM Durumu** (`∃ f : E(S), f* ≠ f`):
-   - Rosati-sabit altcisim `E₀ := {f ∈ E(S) | f* = f}` için
+2. **CM Case** (`∃ f : E(S), f* ≠ f`):
+   - For the Rosati-fixed subfield `E₀ := {f ∈ E(S) | f* = f}`,
      `Module.finrank ℚ E(S) = 2 * Module.finrank ℚ E₀`,
-   - Dolayısıyla **`2 ∣ Module.finrank ℚ E(S)`**! -/
+   - Consequently **`2 ∣ Module.finrank ℚ E(S)`**! -/
 theorem surface_endT_rosati_dichotomy
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1) :
@@ -1205,7 +1208,7 @@ theorem surface_endT_rosati_dichotomy
       have him := congrArg Complex.im h
       simp only [Complex.conj_im] at him
       linarith
-    -- `dim_ℚ E ∣ dim_ℚ T` ve `dim_ℚ T ≥ 1`; `dim_ℚ T ≠ dim_ℚ E` olduğunu göster!
+    -- `dim_ℚ E ∣ dim_ℚ T` and `dim_ℚ T ≥ 1`; show that `dim_ℚ T ≠ dim_ℚ E`!
     have hH20_ne : (smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS)
         2).hodgePiece 2 ≠ ⊥ := by
       intro hb; rw [hb, finrank_bot] at h20; omega
@@ -1264,7 +1267,7 @@ theorem surface_endT_rosati_dichotomy
           congr 1
           change (eK f).val ((eK g).val ⟨v0, hv0_mem⟩) = (eK (f * g)).val ⟨v0, hv0_mem⟩
           rw [map_mul]; rfl
-      -- `ωT` ve `conj ωT` ikisi de `lamK`-özvektörü (çünkü `lam f ∈ ℝ`)!
+      -- `ωT` and `conj ωT` are both `lamK`-eigenvectors (since `lam f ∈ ℝ`)!
       let lamK : K →ₐ[ℚ] ℂ := lam.comp eK.toAlgHom
       let ιT := LinearMap.baseChange ℂ T.subtype
       have hιT_inj : Function.Injective ιT := zr_baseChange_subtype_injective T
@@ -1344,8 +1347,8 @@ theorem surface_endT_rosati_dichotomy
     exact ⟨⟨f0, hf0⟩, zr_cm_endT_even_finrank ros hRos.2.1 hRos.2.2.1.1 hRos.2.2.1.2.1
       hRos.2.2.1.2.2.1 hRos.2.2.1.2.2.2 hE.2.1 f0 hf0⟩
 
-/-- Yardımcı (RM-2a): `dim_ℚ T = 2 · dim_ℚ E` ve RM altında `B_E`-dik taban üzerinden çarpık `J` ve
-`K × K ≃ T` koordinat dönüşümleri. -/
+/-- Helper (RM-2a): Skew `J` and `K × K ≃ T` coordinate transformations over a `B_E`-orthogonal basis
+under `dim_ℚ T = 2 · dim_ℚ E` and RM. -/
 private lemma zr_trueRM_rank2_skew_data
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -1602,8 +1605,8 @@ private lemma zr_trueRM_rank2_skew_data
       have hJf : J (f • e₂) = f • J e₂ := J_K.map_smul f e₂
       rw [hin2, hin1, hJf, hJ_e2, smul_smul, mul_comm]
 
-/-- Yardımcı (RM-2b): `dim_ℚ T = 2 · dim_ℚ E` ve RM altında sıfırsız, `Q_T`-çarpık ve `ωT`'yi
-özvektör olarak koruyan `J : End_ℚ(T)` vardır. -/
+/-- Helper (RM-2b): Under `dim_ℚ T = 2 · dim_ℚ E` and RM, there exists a nonzero, `Q_T`-skew `J : End_ℚ(T)`
+preserving `ωT` as an eigenvector. -/
 private lemma zr_trueRM_rank2_skew_eigenvector
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -1785,13 +1788,13 @@ private lemma zr_trueRM_rank2_skew_eigenvector
   · congr 1; rw [map_neg]; field_simp [hc2_ne]; linear_combination -hquad0
   · congr 1; field_simp [hc2_ne]
 
-/-- **KESKİN GERÇEK-RM EŞİĞİ: `∀ φ, φ* = φ ⇒ 3 * dim_ℚ E(S) ≤ dim_ℚ T(S)`
+/-- **SHARP TRUE-RM THRESHOLD: `∀ φ, φ* = φ ⇒ 3 * dim_ℚ E(S) ≤ dim_ℚ T(S)`
 (`surface_trueRM_forces_dim_over_endT_ge_three`)**:
-`dim_ℂ H^{2,0}(S) = 1` olan bir yüzeyde Rosati involüsyonu `E(S)` üzerinde özdeşlik ise
-(`∀ φ ∈ E(S), φ* = φ`, yani RM durumu!), `dim_E T(S) = 2` **ASLA OLAMAZ** (aksi hâlde `E(S)`-dik
-taban `{e₁, e₂}` üzerindeki çarpık-eşlenik `E`-endomorfizması `J(e₁) = α e₂, J(e₂) = -β e₁` tüm
-Hodge parçalarını koruyup `J ∈ E(S)` ve `J* = -J ≠ J` çelişkisi verir!).
-Dolayısıyla her RM yüzeyinde **`3 * Module.finrank ℚ E(S) ≤ Module.finrank ℚ T(S)`**! -/
+On a surface with `dim_ℂ H^{2,0}(S) = 1`, if the Rosati involution is the identity on `E(S)`
+(`∀ φ ∈ E(S), φ* = φ`, i.e., the RM case!), `dim_E T(S) = 2` **CAN NEVER OCCUR** (otherwise the skew-adjoint
+`E`-endomorphism `J(e₁) = α e₂, J(e₂) = -β e₁` on an `E(S)`-orthogonal basis `{e₁, e₂}` preserves all
+Hodge components, yielding `J ∈ E(S)` and the contradiction `J* = -J ≠ J`!).
+Therefore, on every RM surface, **`3 * Module.finrank ℚ E(S) ≤ Module.finrank ℚ T(S)`**! -/
 theorem surface_trueRM_forces_dim_over_endT_ge_three
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -1976,13 +1979,12 @@ theorem surface_trueRM_forces_dim_over_endT_ge_three
   have hJ0 : Jelt = 0 := (smul_eq_zero.mp h2J).resolve_left (by norm_num)
   exact hJ_ne_zero (congrArg Subtype.val hJ0)
 
-/-- **`dim_ℚ T(S) ≤ 5` (K3 `ρ ∈ {17, 18, 19, 20}`) İÇİN GERÇEK RM İMKÂNSIZLIĞI &
-`dim_ℚ T(S) = 2` (`ρ = 20`) ZORUNLU CM TEOREMİ (`surface_no_trueRM_of_dimT_le_five`)**:
-1. `h^{2,0}(S) = 1` ve `dim_ℚ T(S) ≤ 5` iken `E(S)` asla gerçek RM (`∀ φ, φ* = φ` ve
-   `2 ≤ dim_ℚ E(S)`) olamaz — gerçek RM en erken **`dim_ℚ T(S) = 6` (K3 `ρ = 16`)** düzeyinde
-   başlar!
-2. Özelde `dim_ℚ T(S) = 2` (tekil K3 `ρ = 20`!) olan her yüzeyde `E(S)` **koşulsuz CM cisimdir**
-   (`∃ φ, φ* ≠ φ` ve `Module.finrank ℚ E(S) = 2`)! -/
+/-- **IMPOSSIBILITY OF TRUE RM FOR `dim_ℚ T(S) ≤ 5` (K3 `ρ ∈ {17, 18, 19, 20}`) &
+FORCED CM THEOREM FOR `dim_ℚ T(S) = 2` (`ρ = 20`) (`surface_no_trueRM_of_dimT_le_five`)**:
+1. When `h^{2,0}(S) = 1` and `dim_ℚ T(S) ≤ 5`, `E(S)` can never be true RM (`∀ φ, φ* = φ` and
+   `2 ≤ dim_ℚ E(S)`) — true RM starts at earliest at **`dim_ℚ T(S) = 6` (K3 `ρ = 16`)**!
+2. In particular, on every surface with `dim_ℚ T(S) = 2` (singular K3 `ρ = 20`!), `E(S)` is **unconditionally a CM field**
+   (`∃ φ, φ* ≠ φ` and `Module.finrank ℚ E(S) = 2`)! -/
 theorem surface_no_trueRM_of_dimT_le_five
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1) :
@@ -2021,17 +2023,17 @@ theorem surface_no_trueRM_of_dimT_le_five
 
 end ZarhinDichotomyAndSharpRMThreshold
 
--- === BÖLÜM 3: Koşulsuz Tek-Asal `dim T(S)` (7 K3 Picard Rankı!) Resmi Clay Hodge ===
+-- === SECTION 3: Unconditional Odd-Prime `dim T(S)` (7 K3 Picard Ranks!) Formal Clay Hodge ===
 
 section OddPrimeDimTUnconditionalClayHodge
 
 variable {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
   [SmoothOfRelativeDimension 2 toSpecS] [hprojS : IsProjectiveOverSpecC toSpecS]
 
-/-- **TEK-ASAL `dim_ℚ T(S) = p` ⇒ KOŞULSUZ `dim_ℚ E(S) = 1`
+/-- **ODD-PRIME `dim_ℚ T(S) = p` ⇒ UNCONDITIONAL `dim_ℚ E(S) = 1`
 (`surface_endT_dim_eq_one_of_oddPrime_dimT`)**:
-`dim_ℂ H^{2,0}(S) = 1` ve `dim_ℚ T(S) = p` tek asal (`p.Prime ∧ p ≠ 2`) olan **HER** pürüzsüz
-projektif yüzey `S² / Spec ℂ` için (hiçbir ek otomorfizma veya endomorfizma varsayımı olmadan!):
+For **EVERY** smooth projective surface `S² / Spec ℂ` with `dim_ℂ H^{2,0}(S) = 1` and odd prime `dim_ℚ T(S) = p`
+(`p.Prime ∧ p ≠ 2`) (with no additional automorphism or endomorphism assumptions!):
 **`Module.finrank ℚ (surfaceTranscendentalHodgeEndAlg toSpecS) = 1`**! -/
 theorem surface_endT_dim_eq_one_of_oddPrime_dimT
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
@@ -2051,17 +2053,16 @@ theorem surface_endT_dim_eq_one_of_oddPrime_dimT
       · omega
       · exact hOdd h2p.symm
 
-/-- **KOŞULSUZ TEK-ASAL `dim_ℚ T(S)` YÜZEYLERİ İÇİN TAM RESMİ CLAY HODGE, `DefectAlgebra = 0`,
-HODGE–TATE MONOİDİ & PATLATMA ZİNCİRİ
+/-- **FULL FORMAL CLAY HODGE, `DefectAlgebra = 0`, HODGE–TATE MONOID & BLOWUP CHAIN FOR
+UNCONDITIONAL ODD-PRIME `dim_ℚ T(S)` SURFACES
 (`surface_selfProd_clayHodge_of_oddPrime_dimT_unconditional`)**:
-`dim_ℂ H^{2,0}(S) = 1` ve `dim_ℚ T(S) = p` tek asal (`p ∈ {3, 5, 7, 11, 13, 17, 19, ...}`) olan
-**HER** pürüzsüz projektif yüzey `S² / Spec ℂ` için **HİÇBİR EK VARSAYIM OLMADAN**:
-1. Tam resmi 4-katlı **`SatisfiesClayHodgeConjecture 4 (S × S)`** (`ClayHodgeCenter` üyesi!),
-2. `Hdg¹(S) ≤ N¹_sm H²(S)` altında **HER projektif gömülme `e` için `DefectAlgebra(S × S, e) = 0`**
+For **EVERY** smooth projective surface `S² / Spec ℂ` with `dim_ℂ H^{2,0}(S) = 1` and odd prime `dim_ℚ T(S) = p`
+(`p ∈ {3, 5, 7, 11, 13, 17, 19, ...}`), **WITH NO ADDITIONAL ASSUMPTIONS**:
+1. Full formal 4-fold **`SatisfiesClayHodgeConjecture 4 (S × S)`** (member of `ClayHodgeCenter`!),
+2. Under `Hdg¹(S) ≤ N¹_sm H²(S)`, **`DefectAlgebra(S × S, e) = 0` for EVERY projective embedding `e`**
    (`e_Ph = z_Ph = e_br = e_ind = 0`, `P = ⊥`, `R = ⊤`, `e_alg = 1`),
-3. Her Hodge–Tate çeşidi `T_HT^{d_T}` için tüm boyutlarda `(S × S) × T_HT` ve `T_HT × (S × S)`
-   resmi Clay Hodge,
-4. `S × S`'ye sonlu `SmoothBlowupChainGeneral 4` ile bağlı her 4-katlı resmi Clay Hodge! -/
+3. Formal Clay Hodge for `(S × S) × T_HT` and `T_HT × (S × S)` in all dimensions for every Hodge–Tate variety `T_HT^{d_T}`,
+4. Formal Clay Hodge for every 4-fold connected to `S × S` by a finite `SmoothBlowupChainGeneral 4`! -/
 theorem surface_selfProd_clayHodge_of_oddPrime_dimT_unconditional
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -2111,13 +2112,13 @@ theorem surface_selfProd_clayHodge_of_oddPrime_dimT_unconditional
      hodgeTate_left_prod_clayHodge_of_base hHT.1 hHT.2.1 hHT.2.2 hMain.1⟩,
     fun X toSpecX _ _ hChain ↦ allDim_smoothBlowupChain_clayHodge hChain hMain.1, hMain.1⟩
 
-/-- **YEDİ K3 PİCARD RANKI (`ρ ∈ {3, 5, 9, 11, 15, 17, 19}`) KOŞULSUZ RESMİ CLAY HODGE TEOREMİ
+/-- **UNCONDITIONAL FORMAL CLAY HODGE THEOREM FOR SEVEN K3 PICARD RANKS (`ρ ∈ {3, 5, 9, 11, 15, 17, 19}`)
 (`k3_seven_picard_ranks_unconditional_clayHodge`)**:
-`b₂(S) = 22`, `h^{2,0}(S) = 1` olan herhangi bir K3 yüzeyi `S / Spec ℂ` için Picard sayısı
-`ρ(S) := dim_ℚ Hdg¹(S) ∈ {3, 5, 9, 11, 15, 17, 19}` ise
+For any K3 surface `S / Spec ℂ` with `b₂(S) = 22` and `h^{2,0}(S) = 1`, if the Picard number
+`ρ(S) := dim_ℚ Hdg¹(S) ∈ {3, 5, 9, 11, 15, 17, 19}`, then
 `dim_ℚ T(S) = 22 - ρ(S) ∈ {19, 17, 13, 11, 7, 5, 3}`
-tek asaldır ⇒ **koşulsuz tam `SatisfiesClayHodgeConjecture 4 (S × S)`** ve `Hdg¹(S) ≤ N¹_sm H²(S)`
-altında her gömülmede **`DefectAlgebra(S × S, e) = 0`**! -/
+is an odd prime ⇒ **unconditional full `SatisfiesClayHodgeConjecture 4 (S × S)`** and under `Hdg¹(S) ≤ N¹_sm H²(S)`
+**`DefectAlgebra(S × S, e) = 0`** for every embedding! -/
 theorem k3_seven_picard_ranks_unconditional_clayHodge
     (hb2 : Module.finrank ℚ
       (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) = 22)
@@ -2190,12 +2191,12 @@ theorem k3_seven_picard_ranks_unconditional_clayHodge
 
 end OddPrimeDimTUnconditionalClayHodge
 
--- === BÖLÜM 4: Eşit-Picard `S₁ × S₂` Morfizma Aktarımı & Faz 51C Ana Sentezi ===
+-- === SECTION 4: Equal-Picard `S₁ × S₂` Morphism Transfer & Phase 51C Main Synthesis ===
 
 section EqualPicardMorphismTransferAndSynthesis
 
-/-- Yardımcı: Her yüzey morfizması `f : S₁ ⟶ S₂` için `f^*` aşkın kafesi korur (`T(S₂) → T(S₁)`)
-ve `f_*` aşkın kafesi korur (`T(S₁) → T(S₂)`). -/
+/-- Helper: For every surface morphism `f : S₁ ⟶ S₂`, `f^*` preserves the transcendental lattice (`T(S₂) → T(S₁)`)
+and `f_*` preserves the transcendental lattice (`T(S₁) → T(S₂)`). -/
 private lemma zr_morphism_preserves_transcendental {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2278,8 +2279,8 @@ private lemma zr_morphism_preserves_transcendental {S₁ S₂ : Scheme.{u}}
       smoothProjective_pullback_mem_hodgeClasses (d₁ := 2) (d₂ := 2) f hf 1 hz
     exact hx _ hfz
 
-/-- Yardımcı: `h^{2,0}(S₂) = 1` yüzeyinde `f^* : T(S₂) → T(S₁)` sıfırsız ise birebirdir
-(ve `dim_ℚ T(S₁) = dim_ℚ T(S₂)` iken hem `f^*` hem `f_*` aşkın eşyapıdır!). -/
+/-- Helper: On a surface with `h^{2,0}(S₂) = 1`, if `f^* : T(S₂) → T(S₁)` is nonzero then it is injective
+(and when `dim_ℚ T(S₁) = dim_ℚ T(S₂)`, both `f^*` and `f_*` are transcendental isomorphisms!). -/
 private lemma zr_morphism_transcendental_bijective {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2306,7 +2307,7 @@ private lemma zr_morphism_transcendental_bijective {S₁ S₂ : Scheme.{u}}
     Function.Bijective fPullT ∧ Function.Bijective fPushT := by
   classical
   intro hpr fPullT fPushT
-  -- `g := fPushT ∘ fPullT : T(S₂) → T(S₂)` bir Hodge endomorfizmasıdır (`∈ E(S₂)`)!
+  -- `g := fPushT ∘ fPullT : T(S₂) → T(S₂)` is a Hodge endomorphism (`∈ E(S₂)`)!
   let g : Module.End ℚ (surfaceTranscendentalSubspace toSpecS₂) := fPushT.comp fPullT
   have hg_mem : g ∈ surfaceTranscendentalHodgeEndAlg toSpecS₂ := by
     intro r z hz
@@ -2345,13 +2346,13 @@ private lemma zr_morphism_transcendental_bijective {S₁ S₂ : Scheme.{u}}
       change x = ginv.val (g x) at h1
       rw [hgx, map_zero] at h1
       exact hx0 h1
-    -- `g = 0` ⇒ tüm `u, v ∈ T(S₂)` için `Q_{S₁}(f^* u, f^* v) = Q_{S₂}(g u, v) = 0`!
-    -- Özelde `f^*(H^{2,0}(S₂))` ve `f^*(H^{0,2}(S₂))` üzerinde `Q₁,ℂ(f^* ω₂, conj(f^* ω₂)) = 0`!
-    -- Hodge–Riemann pozitifliği ⇒ `f^*(ω₂) = 0`!
-    -- Ve `f^*(T(S₂))` üzerinde her `v ∈ T(S₂)` için `f^* v` `H^{2,0}(S₁)` ve `H^{0,2}(S₁)`'e
-    -- değil, tüm `f^* T(S₂)`'ye `Q_{S₁}`-diktir; ama `f^*(T(S₂)) ⊆ P²(S₁)` saf `H^{1,1}`
-    -- üzerinde `-Q_{S₁}` kesin pozitiftir! Yani `f^* v ∈ H^{1,1}` ve `Q₁(f^* v, f^* v) = 0`
-    -- ⇒ `f^* v = 0`, `hNonZero` ile çelişki!
+    -- `g = 0` ⇒ for all `u, v ∈ T(S₂)`, `Q_{S₁}(f^* u, f^* v) = Q_{S₂}(g u, v) = 0`!
+    -- In particular, on `f^*(H^{2,0}(S₂))` and `f^*(H^{0,2}(S₂))`, `Q₁,ℂ(f^* ω₂, conj(f^* ω₂)) = 0`!
+    -- Hodge–Riemann positivity ⇒ `f^*(ω₂) = 0`!
+    -- And on `f^*(T(S₂))`, for every `v ∈ T(S₂)`, `f^* v` is orthogonal not only to `H^{2,0}(S₁)` and `H^{0,2}(S₁)`
+    -- but `Q_{S₁}`-orthogonal to all of `f^* T(S₂)`; yet on `f^*(T(S₂)) ⊆ P²(S₁)` pure `H^{1,1}`
+    -- has `-Q_{S₁}` positive definite! That is, `f^* v ∈ H^{1,1}` and `Q₁(f^* v, f^* v) = 0`
+    -- ⇒ `f^* v = 0`, contradicting `hNonZero`!
     obtain ⟨v, hvT, hfv_ne⟩ := hNonZero
     have hQ1_zero : ∀ a b : surfaceTranscendentalSubspace toSpecS₂,
         surfaceTranscendentalPairing toSpecS₁ (fPullT a) (fPullT b) = 0 := fun a b ↦ by
@@ -2465,8 +2466,8 @@ private lemma zr_morphism_transcendental_bijective {S₁ S₂ : Scheme.{u}}
     ⟨hfPush_inj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hDimEq).mp hfPush_inj⟩
   exact ⟨hfPull_bij, hfPush_bij⟩
 
-/-- Yardımcı: Yüzey çarpımında `(x ⊠ y, w₁ ⊠ w₂)` Poincaré eşleşmesinin `a = 2` dışında sıfır
-ve `a = 2`'de `Q_{S₁}(x, w₁) * Q_{Z}(y, w₂)` olduğu özdeşliği (`whnf`-sıfır ayrı lemma!). -/
+/-- Helper: Identity on a product of surfaces that the Poincaré pairing of `(x ⊠ y, w₁ ⊠ w₂)` is zero
+outside `a = 2` and equals `Q_{S₁}(x, w₁) * Q_{Z}(y, w₂)` at `a = 2` (separate `whnf`-free lemma!). -/
 private lemma zr_surfaceProd_pairing_extProd {S₁ Z : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecZ : Z ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecZ]
@@ -2563,7 +2564,7 @@ private lemma zr_surfaceProd_pairing_extProd {S₁ Z : Scheme.{u}}
       (hcast2 toSpecZ (4 - a.val) (by rw [ha2]; rfl) w₂ y)
   · rfl
 
-/-- Yardımcı: `a = 2` özel durumu (`cohomCast`'sız doğrudan `H² ⊠ H²` eşleşmesi). -/
+/-- Helper: Special case `a = 2` (direct `H² ⊠ H²` pairing without `cohomCast`). -/
 private lemma zr_surfaceProd_pairing_extProd_22 {S₁ Z : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecZ : Z ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecZ]
@@ -2583,7 +2584,7 @@ private lemma zr_surfaceProd_pairing_extProd_22 {S₁ Z : Scheme.{u}}
   have h := zr_surfaceProd_pairing_extProd toSpecS₁ toSpecZ ⟨2, by omega⟩ p q x y
   simpa [cohomCast] using h
 
-/-- Yardımcı: `Q_{S₁ × Z}` eşleşmesi `T(S₁) ⊠ T(Z)` üzerinde dejeneresizdir. -/
+/-- Helper: The pairing `Q_{S₁ × Z}` is nondegenerate on `T(S₁) ⊠ T(Z)`. -/
 private lemma zr_surfaceProd_TT_nondeg {S₁ Z : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecZ : Z ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecZ]
@@ -2686,8 +2687,8 @@ private lemma zr_surfaceProd_TT_nondeg {S₁ Z : Scheme.{u}}
         simp only [ha2, ↓reduceDIte] at h0
         exact h0
 
-/-- Yardımcı: Eşit-Picard sıfırsız morfizma `f : S₁ ⟶ S₂` için `(id × f)_*` aşkın Hodge sınıfları
-üzerinde örtendir (`TrH(S₁ × S₁) ↠ TrH(S₁ × S₂)`). -/
+/-- Helper: For an equal-Picard nonzero morphism `f : S₁ ⟶ S₂`, `(id × f)_*` is surjective
+on transcendental Hodge classes (`TrH(S₁ × S₁) ↠ TrH(S₁ × S₂)`). -/
 private lemma zr_surfaceProd_pushforward_transcendental_surj {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2881,7 +2882,7 @@ private lemma zr_surfaceProd_pushforward_transcendental_surj {S₁ S₂ : Scheme
   obtain ⟨⟨α, hα⟩, hαβ⟩ := hFPushTr_surj ⟨β, hβ⟩
   exact ⟨α, hα, congrArg Subtype.val hαβ⟩
 
-/-- Yardımcı: `d₁ = d₂` için `Hdg^p ≤ N^c_sm` boyut çevirisi (sıfır çekirdek açılımı). -/
+/-- Helper: Dimension translation `Hdg^p ≤ N^c_sm` for `d₁ = d₂` (zero kernel unfolding). -/
 private lemma zr_hodge_le_coniveau_cast_dim {X : Scheme.{u}} {d₁ d₂ c p : ℕ} (hd : d₁ = d₂)
     {toSpecX : X ⟶ SpecComplex.{u}}
     [h1 : SmoothOfRelativeDimension d₁ toSpecX] [h2 : SmoothOfRelativeDimension d₂ toSpecX]
@@ -2895,7 +2896,7 @@ private lemma zr_hodge_le_coniveau_cast_dim {X : Scheme.{u}} {d₁ d₂ c p : �
   subst heq
   exact hle
 
-/-- Yardımcı: `S₁ × S₂` için `Hdg² ≤ N¹_sm` taşıyıcı tip sabitleyici. -/
+/-- Helper: Carrier type stabilizer `Hdg² ≤ N¹_sm` for `S₁ × S₂`. -/
 private lemma zr_hodge2_le_coniveau_of {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2910,13 +2911,13 @@ private lemma zr_hodge2_le_coniveau_of {S₁ S₂ : Scheme.{u}}
       smoothConiveauSubspace 1 (2 + 2) 2 (fiberProdToSpecC toSpecS₁ toSpecS₂) :=
   h
 
-/-- **EŞİT-PİCARD `S₁ × S₂` MORFİZMA AKTARIMI: RESMİ CLAY HODGE & `DefectAlgebra = 0`
+/-- **EQUAL-PICARD `S₁ × S₂` MORPHISM TRANSFER: OFFICIAL CLAY HODGE & `DefectAlgebra = 0`
 (`surface_prod_equalPicard_clayHodge_of_morphism_and_algEnd`)**:
-`h^{2,0}(S₂) = 1`, `dim_ℚ T(S₁) = dim_ℚ T(S₂)`, aşkın kafeste sıfırsız bir morfizma
-`f : S₁ ⟶ S₂` (`∃ v ∈ T(S₂), f^* v ≠ 0`) ve `S₁ × S₁` resmi Clay Hodge (özelde herhangi bir
-tek-asal `dim_ℚ T(S₁)` yüzeyi veya bileşik dereceli üreteç endomorfizmalı yüzey!) sağlanıyorsa:
-1. **`SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`** koşulsuz sağlanır,
-2. `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` ve `TrH(S₁ × S₁) ≤ N¹_sm H⁴(S₁ × S₁)` altında **HER gömülme `e` için
+If `h^{2,0}(S₂) = 1`, `dim_ℚ T(S₁) = dim_ℚ T(S₂)`, a morphism nonzero on the transcendental lattice
+`f : S₁ ⟶ S₂` (`∃ v ∈ T(S₂), f^* v ≠ 0`), and `S₁ × S₁` official Clay Hodge (in particular, any
+odd-prime `dim_ℚ T(S₁)` surface or surface with a composite-degree generating endomorphism!) hold:
+1. **`SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`** holds unconditionally,
+2. Under `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` and `TrH(S₁ × S₁) ≤ N¹_sm H⁴(S₁ × S₁)`, **for EVERY embedding `e`,
    `DefectAlgebra(S₁ × S₂, e) = 0`**! -/
 theorem surface_prod_equalPicard_clayHodge_of_morphism_and_algEnd {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -2991,16 +2992,16 @@ theorem surface_prod_equalPicard_clayHodge_of_morphism_and_algEnd {S₁ S₂ : S
     (instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 2)) _ e hCon4
   exact ⟨h0.1, h0.2.1, h0.2.2.1, h0.2.2.2.1, h0.2.2.2.2.2⟩
 
-/-- **FAZ 51C ANA SENTEZİ (`zarhin_rosati_dichotomy_and_oddPrime_k3_master_synthesis`)**:
-Resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture` hedefi üzerinde:
-1. `h^{2,0}(S) = 1` olan her yüzeyde Rosati involüsyonu `φ* ∈ E(S)` özdeğer eşleniği
-   `λ(φ*) = conj(λ(φ))` sağlar,
-2. Kesin Zarhin ikiliği geçerlidir: ya RM (`∀ φ, φ* = φ` ve `3 * dim E ≤ dim T`),
-   ya da CM (`∃ φ, φ* ≠ φ` ve `2 ∣ dim E`),
-3. `dim T(S) ≤ 5` (K3 `ρ ∈ {17, 18, 19, 20}`) için gerçek RM imkânsızdır (`dim T = 2` zorunlu CM!),
-4. Tek-asal `dim T(S)` (tüm 7 K3 Picard rankı `ρ ∈ {3, 5, 9, 11, 15, 17, 19}`!) için
-   **koşulsuz `dim E(S) = 1`**, **`SatisfiesClayHodgeConjecture 4 (S × S)`** ve
-   **`DefectAlgebra(S × S) = 0`** sağlanır! -/
+/-- **PHASE 51C MASTER SYNTHESIS (`zarhin_rosati_dichotomy_and_oddPrime_k3_master_synthesis`)**:
+On the official zero-free-field `ClayMillenniumHodgeConjecture` target:
+1. On every surface with `h^{2,0}(S) = 1`, the Rosati involution `φ* ∈ E(S)` satisfies eigenvalue conjugation
+   `λ(φ*) = conj(λ(φ))`,
+2. The strict Zarhin dichotomy holds: either RM (`∀ φ, φ* = φ` and `3 * dim E ≤ dim T`),
+   or CM (`∃ φ, φ* ≠ φ` and `2 ∣ dim E`),
+3. For `dim T(S) ≤ 5` (K3 `ρ ∈ {17, 18, 19, 20}`), genuine RM is impossible (`dim T = 2` forced CM!),
+4. For odd-prime `dim T(S)` (all 7 K3 Picard ranks `ρ ∈ {3, 5, 9, 11, 15, 17, 19}`!),
+   **unconditional `dim E(S) = 1`**, **`SatisfiesClayHodgeConjecture 4 (S × S)`**, and
+   **`DefectAlgebra(S × S) = 0`** hold! -/
 theorem zarhin_rosati_dichotomy_and_oddPrime_k3_master_synthesis {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]

@@ -1,4 +1,4 @@
-﻿param(
+param(
     [Parameter(Mandatory = $true)]
     [ValidateSet('info', 'experiment', 'milestone', 'counterexample', 'solution',
                  'novel_theorem', 'novel_reduction', 'novel_counterexample', 'novel_conjecture')]
@@ -31,21 +31,21 @@ $entryLines = @(
     "## [$timestamp] [$tag] $Title"
 )
 if (-not [string]::IsNullOrWhiteSpace($Theorem)) {
-    $entryLines += "- **Teorem / Tanım**: ``$Theorem``"
+    $entryLines += "- **Theorem / Definition**: ``$Theorem``"
 }
 if (-not [string]::IsNullOrWhiteSpace($File)) {
-    $entryLines += "- **Dosya**: ``$File``"
+    $entryLines += "- **File**: ``$File``"
 }
 if (-not [string]::IsNullOrWhiteSpace($Axioms)) {
-    $entryLines += "- **Aksiyom Doğrulaması (`#print axioms`)**: ``$Axioms``"
+    $entryLines += "- **Axiom Verification (`#print axioms`)**: ``$Axioms``"
 }
 if (-not [string]::IsNullOrWhiteSpace($TestLog)) {
-    $entryLines += "- **Test Logu**: ``$TestLog``"
+    $entryLines += "- **Test Log**: ``$TestLog``"
 }
 if (-not [string]::IsNullOrWhiteSpace($NoveltyNote)) {
-    $entryLines += "- **Özgünlük / Literatür Farkı**: $NoveltyNote"
+    $entryLines += "- **Novelty / Literature Distinction**: $NoveltyNote"
 }
-$entryLines += "- **Açıklama**: $Details"
+$entryLines += "- **Description**: $Details"
 
 $entryText = ($entryLines -join "`r`n") + "`r`n"
 

@@ -8,45 +8,45 @@ module
 public import HodgeConjecture.Research.MarkmanRealRankQSpinorN5WallAndDeligneCY4Closure
 
 /-!
-# Faz 124 (Rapor 34): Evrensel `su(2)` Pozitif-Eğrilik Boyut Duvarı (`n ≥ 5`),
-# `J(C₅)` Kanonik `D < 0` `Sec₂(𝕊₅⁺)` Çekirdek Kırılması, Prym `V²` & Birleşik `K_{2,2,2}` CY4
+# Phase 124 (Report 34): Universal `su(2)` Positive-Curvature Dimension Wall (`n ≥ 5`),
+# `J(C₅)` Canonical `D < 0` `Sec₂(𝕊₅⁺)` Kernel Breakthrough, Prym `V²` & Unified `K_{2,2,2}` CY4
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 124'te keşfedilen üç ana pozitif/yapısal çekirdek sonucunu Lean 4
-çekirdeğinde kesin olarak biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) rigorously formalizes in the Lean 4 kernel three main positive/structural
+core results discovered in Phase 124:
 
-## Ana Teoremler
+## Main Theorems
 
-1. `su2_rank_k_positive_c2_curvature_nogo_universal_and_sharp_witnesses` (`Teorem 124-THM-1`):
-   Her `n, k : ℕ` (`k + 2 ≤ n`), her `k` matrisli aile `A : Fin k → Matrix (Fin n) (Fin n) ℂ`
-   ve `∀ a, star u ⬝ᵥ (A a *ᵥ u) = 0` sağlayan her sıfırdan farklı `u : Fin n → ℂ` için
-   `dim ker(L_u) ≥ n - (k + 1) ≥ 1` olup, `u`'ya dik öyle bir sıfırdan farklı `v` vardır ki
-   ikinci bileşik eğrilik eşleşmesi `compoundCurvature2 A u v = 0` olur; dolayısıyla hiçbir `c > 0`
-   için noktasal pozitif-tanımlı `c · I_{C(n,2)}` elde edilemez (`k = 3 = dim su(2)` iken TÜM
-   `n ≥ 5` boyutlarında rank-2 HYM pozitif-eğrilik engeli!). Buna karşılık `n = 3, k = 3`,
-   `n = 4, k = 3` (tetrahedron) ve `n = 5, k = 4` (Helmert-simpleks, `su(3)` rank 3!) için kesin
-   tamsayı pozitif tanıkları ile `c(E) = 1 + θ² ↔ ch(E) = e^{iθ} + e^{-iθ}` özdeşliği kanıtlanır.
-2. `n5_canonical_w3_normal_and_tautological_sec2_neg_disc_breakthrough` (`Teorem 124-THM-2A`):
-   Rapor 33'teki (`122-A1`) `W₃(C₅)` reel-üstel `D ≥ 0` duvarını kırar: Macdonald GRR
-   `ch(i_* O_{W₃}(a x))`, Mattuck totolojik formülü (`∀ m, χ(E_L) = 6(m - 4)`), ve `W₃(C₅)`
-   üzerindeki üç kanonik pürüzsüz vektör demeti konisi (`N_{W₃}(2x)` `D = -4` + izsiz Euler
-   sıfırlanması `χ(End₀ N) = χ(End₀ N ⊗ N) = χ(End₀ N ⊗ K) = 0`; konormal/Lazarsfeld–Mukai
-   `N^*_{W₃}(-x+θ)` `D = -4`; totolojik `E_{O(p)}(2x)` `D = -1/3` ve FM-dual `(1,0,-1,1,0,-1)`
-   `D = -3`) ile evrensel `n = 5` tek-boyutlu Mukai eşleşmesi sıfırlanması.
-3. `prym_a5_v2_fulton_pragacz_invariants_and_codim3_sec2_exclusion` (`Teorem 124-THM-2B`):
-   Tüm 15-boyutlu `A₅` üzerinde egemen olan genel Prym `V²(C̃₆/C₆) ⊂ P₅` yüzeyi için kesin
-   Schur `P`-fonksiyonu / Fulton–Pragacz değişmezleri (`K² = 160, c₂ = 104, χ = 22`,
-   `ch(i_* O_{V²}) = (0,0,0,2,-8,22)`, `K ≡ 2θ`) ve her `CommRing R` üzerinde kodim-3
-   `H₀(r, 0, 0, m, s₄, s₅) = -r m²` dışlaması.
-4. `unified_k222_fibration_dwork_sextic_x224_and_hadamard_identities` (`Teorem 124-THM-3A`):
-   Dwork sekstiği `X₆(ψ)` için yeni `C₂³`-eşleme (`X₆/G_Dw ~ E_Hesse(ψ³/T) ×_{ℙ¹} K_{2,2,2}(T²)`),
-   `S₃`-simetrik `(u²-1)(v²-1)(w²-1) = (e₁+T)² - (1+e₂)²` özdeşliği, `K_{2,2,2}` `O(p)` indirgemesi,
-   Kummer `j`-çarpanlaşması `64(4-β)³ - 1728β² = 64(1-β)(8+β)²`, evrensel `∀ k : ℕ` Hadamard
-   faktöriyel sadeleşmeleri (`X₆` ve `X_{2,2,4}`) ve Clausen kuadratik özdeşliği (`k = 0..6`).
+1. `su2_rank_k_positive_c2_curvature_nogo_universal_and_sharp_witnesses` (`Theorem 124-THM-1`):
+   For every `n, k : ℕ` (`k + 2 ≤ n`), every `k`-matrix family `A : Fin k → Matrix (Fin n) (Fin n) ℂ`,
+   and every nonzero `u : Fin n → ℂ` satisfying `∀ a, star u ⬝ᵥ (A a *ᵥ u) = 0`, we have
+   `dim ker(L_u) ≥ n - (k + 1) ≥ 1`, so there exists a nonzero `v` orthogonal to `u` such that
+   the second compound curvature pairing satisfies `compoundCurvature2 A u v = 0`; hence no
+   pointwise positive-definite `c · I_{C(n,2)}` can be obtained for any `c > 0` (the rank-2 HYM
+   positive-curvature obstruction in ALL dimensions `n ≥ 5` when `k = 3 = dim su(2)`!). Conversely,
+   for `n = 3, k = 3`, `n = 4, k = 3` (tetrahedron), and `n = 5, k = 4` (Helmert-simplex, `su(3)` rank 3!),
+   exact integer positive witnesses and the identity `c(E) = 1 + θ² ↔ ch(E) = e^{iθ} + e^{-iθ}` are proved.
+2. `n5_canonical_w3_normal_and_tautological_sec2_neg_disc_breakthrough` (`Theorem 124-THM-2A`):
+   Breaks the `W₃(C₅)` real-exponential `D ≥ 0` wall from Report 33 (`122-A1`): Macdonald GRR
+   `ch(i_* O_{W₃}(a x))`, the Mattuck tautological formula (`∀ m, χ(E_L) = 6(m - 4)`), and three
+   canonical smooth vector bundle cones on `W₃(C₅)` (`N_{W₃}(2x)` with `D = -4` + traceless Euler
+   vanishing `χ(End₀ N) = χ(End₀ N ⊗ N) = χ(End₀ N ⊗ K) = 0`; conormal/Lazarsfeld–Mukai
+   `N^*_{W₃}(-x+θ)` with `D = -4`; tautological `E_{O(p)}(2x)` with `D = -1/3` and FM-dual `(1,0,-1,1,0,-1)`
+   with `D = -3`) together with universal `n = 5` odd-dimensional Mukai pairing vanishing.
+3. `prym_a5_v2_fulton_pragacz_invariants_and_codim3_sec2_exclusion` (`Theorem 124-THM-2B`):
+   Exact Schur `P`-function / Fulton–Pragacz invariants (`K² = 160, c₂ = 104, χ = 22`,
+   `ch(i_* O_{V²}) = (0,0,0,2,-8,22)`, `K ≡ 2θ`) for the generic Prym surface `V²(C̃₆/C₆) ⊂ P₅`
+   dominant over all of 15-dimensional `A₅`, and codim-3 `H₀(r, 0, 0, m, s₄, s₅) = -r m²` exclusion
+   over every `CommRing R`.
+4. `unified_k222_fibration_dwork_sextic_x224_and_hadamard_identities` (`Theorem 124-THM-3A`):
+   New `C₂³`-matching (`X₆/G_Dw ~ E_Hesse(ψ³/T) ×_{ℙ¹} K_{2,2,2}(T²)`) for the Dwork sextic `X₆(ψ)`,
+   `S₃`-symmetric identity `(u²-1)(v²-1)(w²-1) = (e₁+T)² - (1+e₂)²`, `K_{2,2,2}` `O(p)` reduction,
+   Kummer `j`-factorization `64(4-β)³ - 1728β² = 64(1-β)(8+β)²`, universal `∀ k : ℕ` Hadamard
+   factorial cancellations (`X₆` and `X_{2,2,4}`), and the Clausen quadratic identity (`k = 0..6`).
 5. `x22222_p9_five_quadric_diagonalization_f2f3_twist_and_thin1_x46_discriminants` (`124-THM-3B`):
-   `X_{2,2,2,2,2}(-1/4) ⊂ ℙ⁹` 5-kuadrik köşegenleştirmesi (altın-oran diskriminant `+5` ve HPD),
-   `F2`/`F3` `ℚ(√5)` `√β`-büküm kimliği ve 4 yeni açık non-CM CY4 motifinin kesin diskriminant /
-   büküm kimlikleri (`X_{2,2,2,2,2}` `D=5, 41`; `X_{4,6}` `χ₃, D=123`; `THIN-1` `χ₇, D=42`).
+   5-quadric diagonalization of `X_{2,2,2,2,2}(-1/4) ⊂ ℙ⁹` (golden-ratio discriminant `+5` and HPD),
+   `F2`/`F3` `ℚ(√5)` `√β`-twist identity, and exact discriminant / twist identities for 4 new explicit
+   non-CM CY4 motives (`X_{2,2,2,2,2}` `D=5, 41`; `X_{4,6}` `χ₃, D=123`; `THIN-1` `χ₇, D=42`).
 6. `phase124_su2_curvature_wall_canonical_n5_secant_and_unified_cy4_master_synthesis` (`TEST 68`).
 -/
 
@@ -56,19 +56,17 @@ namespace HodgeConjecture.Research
 
 open scoped BigOperators Matrix
 
--- === 1. Teorem 124-THM-1: Evrensel su(2) / Rank-k Pozitif Eğrilik Boyut Duvarı (n ≥ 5) ===
+-- === 1. Theorem 124-THM-1: Universal su(2) / Rank-k Positive Curvature Dimension Wall (n ≥ 5) ===
 
-/-- `k` adet `n × n` karmaşık matrisin `u, v ∈ ℂⁿ` üzerindeki negatif ikinci-bileşik
-(Chern–Weil `c₂`) eğrilik eşleşmesi `-(∑_a (A_a ∧ A_a))(u ∧ v, u ∧ v)`. -/
+/-- Negative second-compound (Chern–Weil `c₂`) curvature pairing `-(∑_a (A_a ∧ A_a))(u ∧ v, u ∧ v)` of `k` `n × n` complex matrices on `u, v ∈ ℂⁿ`. -/
 def compoundCurvature2 {n k : ℕ} (A : Fin k → Matrix (Fin n) (Fin n) ℂ)
     (u v : Fin n → ℂ) : ℂ :=
   -∑ a : Fin k,
     ((star u ⬝ᵥ (A a *ᵥ u)) * (star v ⬝ᵥ (A a *ᵥ v)) -
      (star u ⬝ᵥ (A a *ᵥ v)) * (star v ⬝ᵥ (A a *ᵥ u)))
 
-/-- `v ↦ (star u ⬝ᵥ (A_0 v), ..., star u ⬝ᵥ (A_{k-1} v), star u ⬝ᵥ v)` doğrusal gönderimi
-(`ℂⁿ →ₗ[ℂ] ℂ^{k+1}`). Çekirdeği hem `u`'ya dik hem de tüm `A_a u` vektörlerine dik `v`'lerden
-oluşur. -/
+/-- Linear map `v ↦ (star u ⬝ᵥ (A_0 v), ..., star u ⬝ᵥ (A_{k-1} v), star u ⬝ᵥ v)`
+(`ℂⁿ →ₗ[ℂ] ℂ^{k+1}`). Its kernel consists of vectors `v` orthogonal both to `u` and to all `A_a u`. -/
 def curvatureAnnihilatorMap {n k : ℕ} (A : Fin k → Matrix (Fin n) (Fin n) ℂ)
     (u : Fin n → ℂ) : (Fin n → ℂ) →ₗ[ℂ] (Fin (k + 1) → ℂ) where
   toFun v j :=
@@ -80,8 +78,8 @@ def curvatureAnnihilatorMap {n k : ℕ} (A : Fin k → Matrix (Fin n) (Fin n) �
     ext j
     by_cases hj : j.val < k <;> simp [hj, Matrix.mulVec_smul, dotProduct_smul]
 
-/-- Sıfırdan farklı her `w : Fin n → ℂ` için `star w ⬝ᵥ w`'nin gerçel kısmı kesin pozitiftir
-ve sanal kısmı sıfırdır. -/
+/-- For every nonzero `w : Fin n → ℂ`, the real part of `star w ⬝ᵥ w` is strictly positive
+and its imaginary part is zero. -/
 lemma star_dotProduct_self_re_pos_and_im_zero {n : ℕ} {w : Fin n → ℂ} (hw : w ≠ 0) :
     0 < (star w ⬝ᵥ w).re ∧ (star w ⬝ᵥ w).im = 0 := by
   have hre : (star w ⬝ᵥ w).re = ∑ i : Fin n, ((w i).re ^ 2 + (w i).im ^ 2) := by
@@ -110,44 +108,44 @@ lemma star_dotProduct_self_re_pos_and_im_zero {n : ℕ} {w : Fin n → ℂ} (hw 
     have hsq2 : 0 ≤ (w i₀).im ^ 2 := sq_nonneg _
     linarith
 
-/-- `n = 3, k = 3` tamsayı köşegen izsiz tanıkları `diag(1,-1,0), diag(0,1,-1), diag(-1,0,1)`. -/
+/-- `n = 3, k = 3` integer diagonal traceless witnesses `diag(1,-1,0), diag(0,1,-1), diag(-1,0,1)`. -/
 def diagWitnessN3K3 : Fin 3 → Fin 3 → ℤ
   | ⟨0, _⟩ => ![1, -1, 0]
   | ⟨1, _⟩ => ![0, 1, -1]
   | ⟨2, _⟩ => ![-1, 0, 1]
 
-/-- `n = 4, k = 3` tamsayı köşegen tetrahedron izsiz tanıkları `ZI, IZ, ZZ`. -/
+/-- `n = 4, k = 3` integer diagonal tetrahedron traceless witnesses `ZI, IZ, ZZ`. -/
 def diagWitnessN4K3 : Fin 3 → Fin 4 → ℤ
   | ⟨0, _⟩ => ![1, 1, -1, -1]
   | ⟨1, _⟩ => ![1, -1, 1, -1]
   | ⟨2, _⟩ => ![1, -1, -1, 1]
 
-/-- `n = 5, k = 4` tamsayı Helmert-simpleks izsiz tanıkları (`su(3)` rank 3 için keskin!). -/
+/-- `n = 5, k = 4` integer Helmert-simplex traceless witnesses (sharp for `su(3)` rank 3!). -/
 def diagWitnessN5K4 : Fin 4 → Fin 5 → ℤ
   | ⟨0, _⟩ => ![1, -1, 0, 0, 0]
   | ⟨1, _⟩ => ![1, 1, -2, 0, 0]
   | ⟨2, _⟩ => ![1, 1, 1, -3, 0]
   | ⟨3, _⟩ => ![1, 1, 1, 1, -4]
 
-/-- `n = 5, k = 4` Helmert ağırlıkları `(30, 10, 5, 3)` (`-(∑ w_a A_a ∧ A_a) = 12 I₁₀`). -/
+/-- `n = 5, k = 4` Helmert weights `(30, 10, 5, 3)` (`-(∑ w_a A_a ∧ A_a) = 12 I₁₀`). -/
 def helmertWeightsN5K4 : Fin 4 → ℤ := ![30, 10, 5, 3]
 
-/-- Teorem `124-THM-1` (Evrensel `su(2)` / Rank-`k` Pozitif `c₂` Eğrilik Boyut Duvarı `n ≥ 5` &
-Keskin Tamsayı Tanıkları):
-1. **Evrensel Negatif Çekirdek Duvarı (HER `n, k : ℕ`, `k + 2 ≤ n`):**
-   Her `A : Fin k → Matrix (Fin n) (Fin n) ℂ` ailesi ve `∀ a, star u ⬝ᵥ (A a *ᵥ u) = 0` sağlayan
-   her `u ≠ 0` için `n - (k + 1) ≤ finrank ℂ (ker L_u)` olup, `v ≠ 0`, `star u ⬝ᵥ v = 0`,
-   `compoundCurvature2 A u v = 0` ve her `c : ℝ` (`0 < c`) için
-   `compoundCurvature2 A u v ≠ c · (‖u‖² ‖v‖² - |⟨u, v⟩|²)` sağlayan bir `v : Fin n → ℂ` vardır.
-   Özellikle `k = 3 = dim su(2)` için TÜM `n ≥ 5` boyutlarında hiçbir rank-2 HYM eğrilik 2-formu
-   noktasal pozitif-tanımlı `c · θ²` (`c > 0`) olamaz!
-2. **Keskin Pozitif Tanıklar (`n = 3, 4` için `k = 3` ve `n = 5` için `k = 4`):**
-   - `n = 3, k = 3`: izsiz ve `∀ i < j, -(∑_a A_a(i) A_a(j)) = 1`;
-   - `n = 4, k = 3`: tetrahedron izsiz ve `∀ i < j, -(∑_a A_a(i) A_a(j)) = 1`;
-   - `n = 5, k = 4`: Helmert-simpleks izsiz ve `∀ i < j, -(∑_a w_a A_a(i) A_a(j)) = 12`.
-3. **Rank-2 `2 cos(θ)` Chern Özdeşliği (`c(E) = 1 + θ²`):**
-   `ch(E) = (2, 0, -2, 0, 2, 0)` Newton özdeşlikleriyle `c₁ = c₃ = c₄ = c₅ = 0, c₂ = θ²` verir
-   ve her `m : ℂ` için `(m + I)⁵ + (m - I)⁵ = 2 m⁵ - 20 m³ + 10 m`. -/
+/-- Theorem `124-THM-1` (Universal `su(2)` / Rank-`k` Positive `c₂` Curvature Dimension Wall `n ≥ 5` &
+Sharp Integer Witnesses):
+1. **Universal Negative Kernel Wall (EVERY `n, k : ℕ`, `k + 2 ≤ n`):**
+   For every family `A : Fin k → Matrix (Fin n) (Fin n) ℂ` and every `u ≠ 0` satisfying
+   `∀ a, star u ⬝ᵥ (A a *ᵥ u) = 0`, we have `n - (k + 1) ≤ finrank ℂ (ker L_u)`, and there exists
+   `v : Fin n → ℂ` satisfying `v ≠ 0`, `star u ⬝ᵥ v = 0`, `compoundCurvature2 A u v = 0`, and
+   `compoundCurvature2 A u v ≠ c · (‖u‖² ‖v‖² - |⟨u, v⟩|²)` for every `c : ℝ` (`0 < c`).
+   In particular, for `k = 3 = dim su(2)`, in ALL dimensions `n ≥ 5`, no rank-2 HYM curvature 2-form
+   can be pointwise positive-definite `c · θ²` (`c > 0`)!
+2. **Sharp Positive Witnesses (`k = 3` for `n = 3, 4` and `k = 4` for `n = 5`):**
+   - `n = 3, k = 3`: traceless and `∀ i < j, -(∑_a A_a(i) A_a(j)) = 1`;
+   - `n = 4, k = 3`: tetrahedron traceless and `∀ i < j, -(∑_a A_a(i) A_a(j)) = 1`;
+   - `n = 5, k = 4`: Helmert-simplex traceless and `∀ i < j, -(∑_a w_a A_a(i) A_a(j)) = 12`.
+3. **Rank-2 `2 cos(θ)` Chern Identity (`c(E) = 1 + θ²`):**
+   `ch(E) = (2, 0, -2, 0, 2, 0)` gives `c₁ = c₃ = c₄ = c₅ = 0, c₂ = θ²` via Newton's identities,
+   and for every `m : ℂ`, `(m + I)⁵ + (m - I)⁵ = 2 m⁵ - 20 m³ + 10 m`. -/
 theorem su2_rank_k_positive_c2_curvature_nogo_universal_and_sharp_witnesses :
     (∀ (n k : ℕ), k + 2 ≤ n → ∀ (A : Fin k → Matrix (Fin n) (Fin n) ℂ) (u : Fin n → ℂ),
       u ≠ 0 → (∀ a : Fin k, star u ⬝ᵥ (A a *ᵥ u) = 0) →
@@ -229,14 +227,14 @@ theorem su2_rank_k_positive_c2_curvature_nogo_universal_and_sharp_witnesses :
           = 2 * m ^ 5 + 20 * m ^ 3 * Complex.I ^ 2 + 10 * m * Complex.I ^ 4 := by ring
         _ = 2 * m ^ 5 - 20 * m ^ 3 + 10 * m := by rw [hi2, hi4]; ring
 
--- === 2. Teorem 124-THM-2A: J(C₅) Kanonik W₃ Normal & Totolojik D < 0 Sec₂(𝕊₅⁺) Kırılması ===
+-- === 2. Theorem 124-THM-2A: J(C₅) Canonical W₃ Normal & Tautological D < 0 Sec₂(𝕊₅⁺) Breakthrough ===
 
-/-- `3 × 3` matris determinantı (`Sec₂(𝕊₅⁺)` Hankel `H₀, H₁` doğrulaması için). -/
+/-- `3 × 3` matrix determinant (for `Sec₂(𝕊₅⁺)` Hankel `H₀, H₁` verification). -/
 def det3Ring {R : Type*} [CommRing R] (a b c d e f g h i : R) : R :=
   a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
 
-/-- `W₃(C₅) = C₅^{(3)} ⊂ J(C₅)` üzerinde Macdonald GRR itme-ileri formülü
-`ch(i_* O_{W₃}(a x))` (`e_k = θ^k / k!` tabanında). -/
+/-- Macdonald GRR pushforward formula `ch(i_* O_{W₃}(a x))` on `W₃(C₅) = C₅^{(3)} ⊂ J(C₅)`
+(in the basis `e_k = θ^k / k!`). -/
 def macdonaldW3Pushforward (a : ℚ) : Fin 6 → ℚ
   | ⟨0, _⟩ => 0
   | ⟨1, _⟩ => 0
@@ -245,7 +243,7 @@ def macdonaldW3Pushforward (a : ℚ) : Fin 6 → ℚ
   | ⟨4, _⟩ => 3 - (5 / 2) * a + (1 / 2) * a ^ 2
   | ⟨5, _⟩ => -4 + (13 / 3) * a - (3 / 2) * a ^ 2 + (1 / 6) * a ^ 3
 
-/-- `n = 5` Fourier–Mukai dönüşümü `Φ_P : (v₀..v₅) ↦ (v₅, -v₄, v₃, -v₂, v₁, -v₀)`. -/
+/-- `n = 5` Fourier–Mukai transform `Φ_P : (v₀..v₅) ↦ (v₅, -v₄, v₃, -v₂, v₁, -v₀)`. -/
 def fmTransform5 (v : Fin 6 → ℚ) : Fin 6 → ℚ
   | ⟨0, _⟩ => v 5
   | ⟨1, _⟩ => -v 4
@@ -254,36 +252,36 @@ def fmTransform5 (v : Fin 6 → ℚ) : Fin 6 → ℚ
   | ⟨4, _⟩ => v 1
   | ⟨5, _⟩ => -v 0
 
-/-- `W₃(C₅) = C₅^{(3)}` üzerinde `(x, θ)` derece-`≤ 3` polinomlarını `J(C₅)`'e iten integral
+/-- Integral pushing degree-`≤ 3` polynomials in `(x, θ)` on `W₃(C₅) = C₅^{(3)}` down to `J(C₅)`:
 `∫_{W₃} (p₀ x³ + p₁ x² θ + p₂ x θ² + p₃ θ³) = p₀ + 5 p₁ + 20 p₂ + 60 p₃`. -/
 def intW3Deg3 (c30 c21 c12 c03 : ℚ) : ℚ :=
   c30 + 5 * c21 + 20 * c12 + 60 * c03
 
-/-- `n = 5` tek-boyutlu Mukai eşleşmesi `∑_{k=0}^5 (-1)^k C(5, k) v_k v_{5-k}`. -/
+/-- `n = 5` odd-dimensional Mukai pairing `∑_{k=0}^5 (-1)^k C(5, k) v_k v_{5-k}`. -/
 def mukaiPairing5 {R : Type*} [CommRing R] (v : Fin 6 → R) : R :=
   ∑ k : Fin 6, (-1 : R) ^ k.val * (Nat.choose 5 k.val : R) * v k * v ⟨5 - k.val, by omega⟩
 
-/-- Teorem `124-THM-2A` (`J(C₅)` Kanonik `W₃(C₅)` Normal & Totolojik `D < 0` `Sec₂(𝕊₅⁺)`
-Kırılması ve Tek-Boyutlu Mukai Eşleşmesi Sıfırlanması):
-1. **Evrensel Tek-Boyutlu Mukai Sıfırlanması:** HER `CommRing R` ve HER `v : Fin 6 → R` için
-   `mukaiPairing5 v = 0` (`χ(E, E) = 0` her `n = 5` nesnesi için otomatik!).
-2. **Macdonald & Mattuck Kesin Formülleri (`W₃(C₅) = C₅^{(3)}`):**
-   - `a = 0, 1, 2, 3` için `ch(i_* O_{W₃}(a x))` tam değerleri;
-   - `a = 3, b = -1` için `twistCh5 (macdonaldW3Pushforward 3) (-1) = (0, 0, 1, -2, 2, 0)`;
-   - Mattuck totolojik demeti `E_L` (`deg L = m`) için HER `m : ℚ`'de
-     `χ(C₅^{(3)}, E_L) = 6 (m - 4)`!
-3. **Üç Kanonik Pürüzsüz Vektör Demeti Konisinde Kesin `Sec₂(𝕊₅⁺)` (`H₀ = H₁ = 0`, `D < 0`):**
-   - **Kanonik Normal Demeti Konisi** `E_N = Cone(O → i_* N_{W₃}(2x))[-1]`:
+/-- Theorem `124-THM-2A` (`J(C₅)` Canonical `W₃(C₅)` Normal & Tautological `D < 0` `Sec₂(𝕊₅⁺)`
+Breakthrough and Odd-Dimensional Mukai Pairing Vanishing):
+1. **Universal Odd-Dimensional Mukai Vanishing:** For EVERY `CommRing R` and EVERY `v : Fin 6 → R`,
+   `mukaiPairing5 v = 0` (`χ(E, E) = 0` automatically for every `n = 5` object!).
+2. **Macdonald & Mattuck Exact Formulas (`W₃(C₅) = C₅^{(3)}`):**
+   - Exact values of `ch(i_* O_{W₃}(a x))` for `a = 0, 1, 2, 3`;
+   - `twistCh5 (macdonaldW3Pushforward 3) (-1) = (0, 0, 1, -2, 2, 0)` for `a = 3, b = -1`;
+   - For the Mattuck tautological bundle `E_L` (`deg L = m`), `χ(C₅^{(3)}, E_L) = 6 (m - 4)`
+     at EVERY `m : ℚ`!
+3. **Exact `Sec₂(𝕊₅⁺)` (`H₀ = H₁ = 0`, `D < 0`) in Three Canonical Smooth Vector Bundle Cones:**
+   - **Canonical Normal Bundle Cone** `E_N = Cone(O → i_* N_{W₃}(2x))[-1]`:
      `v_N = (1, 0, -2, -4, -4, 0)`, `S = 2, P = 2, D = -4 < 0` (`ℚ(i)`!),
-     `H₀ = H₁ = 0`, tüm 4 özyineleme `v_{k+2} = 2 v_{k+1} - 2 v_k` tam ve izsiz Euler
-     özellikleri `χ(End₀ N) = χ(End₀ N ⊗ N) = χ(End₀ N ⊗ K_{W₃}) = 0`!
-   - **Kanonik Konormal / Lazarsfeld–Mukai Konisi**
+     `H₀ = H₁ = 0`, all 4 recurrences `v_{k+2} = 2 v_{k+1} - 2 v_k` exact, and traceless Euler
+     characteristics `χ(End₀ N) = χ(End₀ N ⊗ N) = χ(End₀ N ⊗ K_{W₃}) = 0`!
+   - **Canonical Conormal / Lazarsfeld–Mukai Cone**
      `E_{N^*} = Cone(O → i_* N^*_{W₃}(-x+θ))[-1]`:
      `v_{N^*} = (1, 0, -2, 4, -4, 0)`, `S = -2, P = 2, D = -4 < 0` (`ℚ(i)`!), `H₀ = H₁ = 0`;
-   - **Kanonik Rank-3 Totolojik Demet Konisi** `E_{E₁} = Cone(O⁹ → i_* E_{O(p)}(2x))[-1]`:
+   - **Canonical Rank-3 Tautological Bundle Cone** `E_{E₁} = Cone(O⁹ → i_* E_{O(p)}(2x))[-1]`:
      `v_{E₁} = (9, 0, -3, 3, -2, 1)`, `S = -1, P = 1/3, D = -1/3 < 0` (`ℚ(√-3)`!), `H₀ = H₁ = 0`;
-     FM + `-2θ` bükümü `twistCh5 (fmTransform5 v_{E₁}) (-2) = (1, 0, -1, 1, 0, -1)`
-     (`S = -1, P = 1, D = -3 < 0`, 6. birim kökü üstel `Sec₂(𝕊₅⁺)` vektörü!). -/
+     FM + `-2θ` twist `twistCh5 (fmTransform5 v_{E₁}) (-2) = (1, 0, -1, 1, 0, -1)`
+     (`S = -1, P = 1, D = -3 < 0`, 6th root of unity exponential `Sec₂(𝕊₅⁺)` vector!). -/
 theorem n5_canonical_w3_normal_and_tautological_sec2_neg_disc_breakthrough :
     (∀ {R : Type*} [CommRing R] (v : Fin 6 → R), mukaiPairing5 v = 0) ∧
     (macdonaldW3Pushforward 0 = ![0, 0, 1, -2, 3, -4] ∧
@@ -374,41 +372,41 @@ theorem n5_canonical_w3_normal_and_tautological_sec2_neg_disc_breakthrough :
         fin_cases k <;>
           norm_num [twistCh5, fmTransform5, Fin.sum_univ_six, Nat.choose]
 
--- === 3. Teorem 124-THM-2B: Genel A₅ Prym V²(C̃₆/C₆) Fulton–Pragacz & Kodim-3 Dışlaması ===
+-- === 3. Theorem 124-THM-2B: Generic A₅ Prym V²(C̃₆/C₆) Fulton–Pragacz & Codim-3 Exclusion ===
 
-/-- `q(t) = exp(2 θ t)` üreteci için Schur `Q`-katsayısı `q_k = 2^k / k!`. -/
+/-- Schur `Q`-coefficient `q_k = 2^k / k!` for the generator `q(t) = exp(2 θ t)`. -/
 def schurQ1 (k : ℕ) : ℚ := (2 : ℚ) ^ k / (Nat.factorial k : ℚ)
 
-/-- İki-satırlı Schur `Q_{a, b}` katsayısı (`a > b ≥ 0`). -/
+/-- Two-row Schur `Q_{a, b}` coefficient (`a > b ≥ 0`). -/
 def schurQ2 (a b : ℕ) : ℚ :=
   if b = 0 then schurQ1 a
   else schurQ1 a * schurQ1 b +
     2 * ∑ i ∈ Finset.range b, (-1 : ℚ) ^ (i + 1) * schurQ1 (a + i + 1) * schurQ1 (b - (i + 1))
 
-/-- 1-satırlı Schur `P_a = (1/2) Q_a`. -/
+/-- 1-row Schur `P_a = (1/2) Q_a`. -/
 def schurP1 (a : ℕ) : ℚ := schurQ1 a / 2
 
-/-- 2-satırlı Schur `P_{a, b} = (1/4) Q_{a, b}`. -/
+/-- 2-row Schur `P_{a, b} = (1/4) Q_{a, b}`. -/
 def schurP2 (a b : ℕ) : ℚ := schurQ2 a b / 4
 
-/-- 3-satırlı Schur `P_{a, b, c} = (1/8) Pf(Q_{a,b,c})`. -/
+/-- 3-row Schur `P_{a, b, c} = (1/8) Pf(Q_{a,b,c})`. -/
 def schurP3 (a b c : ℕ) : ℚ :=
   (schurQ2 a b * schurQ1 c - schurQ2 a c * schurQ1 b + schurQ2 b c * schurQ1 a) / 8
 
-/-- Teorem `124-THM-2B` (Tüm 15B `A₅` Genel Prym–Brill–Noether Yüzeyi `V²(C̃₆/C₆) ⊂ P₅`
-Fulton–Pragacz Değişmezleri ve Evrensel Kodim-3 `Sec₂(𝕊₅⁺)` Dışlaması):
-1. **Schur `P`-Fonksiyonu & `Ξ = Θ` (`m = 2`) Kalibrasyonları:**
+/-- Theorem `124-THM-2B` (All-15D `A₅` Generic Prym–Brill–Noether Surface `V²(C̃₆/C₆) ⊂ P₅`
+Fulton–Pragacz Invariants and Universal Codim-3 `Sec₂(𝕊₅⁺)` Exclusion):
+1. **Schur `P`-Function & `Ξ = Θ` (`m = 2`) Calibrations:**
    `P₁ = 1`, `P_{2,1} = 1/3` (`[V²] = 2 θ³/3!`), `P_{3,2,1} = 1/45` (`6! · P_{3,2,1} = 16`),
-   `P₄ + 2 P_{3,1} = 1` ve `P₅ + 3 P_{4,1} + 2 P_{3,2} = 1`.
-2. **Genel `A₅` Prym Yüzeyi `V²(C̃₆/C₆)` Kesin Chern Değişmezleri:**
-   `s₁₀₀ = P_{3,1}`, `s₂₀₀ = P_{4,1}`, `s₁₁₀ = P_{3,2}` ile:
+   `P₄ + 2 P_{3,1} = 1`, and `P₅ + 3 P_{4,1} + 2 P_{3,2} = 1`.
+2. **Exact Chern Invariants of the Generic `A₅` Prym Surface `V²(C̃₆/C₆)`:**
+   With `s₁₀₀ = P_{3,1}`, `s₂₀₀ = P_{4,1}`, `s₁₁₀ = P_{3,2}`:
    `K_{V²}² = 160`, `c₂(V²) = 104`, `χ(O_{V²}) = 22 = (K² + c₂)/12`,
-   `ch(i_* O_{V²}) = (0, 0, 0, 2, -8, 22)` ve kesişim matrisi
-   `(y², y·θ, θ²) = (40, 40, 40)` (`det = 0`, yani `K_{V²} ≡_num 2 θ|_{V²}`).
-3. **Evrensel Kodim-3 Yüzey `Sec₂(𝕊₅⁺)` Dışlaması (HER `CommRing R`):**
-   Her `r, m, s₄, s₅ : R` için `(r, 0, 0, m, s₄, s₅)` vektörünün ilk `3 × 3` Hankel determinantı
-   `H₀ = -r · m²`'dir; dolayısıyla herhangi bir tamlık bölgesinde `r ≠ 0` ve `m ≠ 0` iken hiçbir
-   saf kodim-3 yüzey + `O_{X⁵}^{⊕ r}` bileşimi `Sec₂(𝕊₅⁺)` içine düşemez! -/
+   `ch(i_* O_{V²}) = (0, 0, 0, 2, -8, 22)`, and intersection matrix
+   `(y², y·θ, θ²) = (40, 40, 40)` (`det = 0`, i.e., `K_{V²} ≡_num 2 θ|_{V²}`).
+3. **Universal Codim-3 Surface `Sec₂(𝕊₅⁺)` Exclusion (EVERY `CommRing R`):**
+   For every `r, m, s₄, s₅ : R`, the first `3 × 3` Hankel determinant of `(r, 0, 0, m, s₄, s₅)` is
+   `H₀ = -r · m²`; hence in any integral domain, when `r ≠ 0` and `m ≠ 0`, no
+   pure codim-3 surface + `O_{X⁵}^{⊕ r}` combination can lie in `Sec₂(𝕊₅⁺)`! -/
 theorem prym_a5_v2_fulton_pragacz_invariants_and_codim3_sec2_exclusion :
     (schurP1 1 = 1 ∧ schurP2 2 1 = 1 / 3 ∧ schurP3 3 2 1 = 1 / 45 ∧
      720 * schurP3 3 2 1 = 16 ∧
@@ -435,9 +433,9 @@ theorem prym_a5_v2_fulton_pragacz_invariants_and_codim3_sec2_exclusion :
   intro R _ r m s₄ s₅
   constructor <;> simp only [det3Ring] <;> ring
 
--- === 4. Teorem 124-THM-3A: Dwork X₆(ψ) & X_{2,2,4} Birleşik K_{2,2,2} Liflemesi & Clausen ===
+-- === 4. Theorem 124-THM-3A: Dwork X₆(ψ) & X_{2,2,4} Unified K_{2,2,2} Fibration & Clausen ===
 
-/-- `₂F₁(1/4, 1/4; 1; 4λ(1-λ))` katsayısı `[λ^k]` (kesin rasyonel). -/
+/-- Coefficient `[λ^k]` of `₂F₁(1/4, 1/4; 1; 4λ(1-λ))` (exact rational). -/
 def clausenLhsCoeff (k : ℕ) : ℚ :=
   ∑ n ∈ Finset.range (k + 1),
     if k ≤ 2 * n then
@@ -446,24 +444,24 @@ def clausenLhsCoeff (k : ℕ) : ℚ :=
         (-1 : ℚ) ^ (k - n) * (Nat.choose n (k - n) : ℚ)
     else 0
 
-/-- `₂F₁(1/2, 1/2; 1; λ)` katsayısı `[λ^k]` (kesin rasyonel). -/
+/-- Coefficient `[λ^k]` of `₂F₁(1/2, 1/2; 1; λ)` (exact rational). -/
 def clausenRhsCoeff (k : ℕ) : ℚ :=
   (∏ j ∈ Finset.range k, ((1 / 2 : ℚ) + j) ^ 2) / ((Nat.factorial k : ℚ) ^ 2)
 
-/-- Teorem `124-THM-3A` (Dwork Sekstiği `X₆(ψ)` & `X_{2,2,4}(z)` Birleşik `K_{2,2,2}`
-Geometrik Liflemesi, Evrensel Hadamard Faktöriyel Sadeleşmesi ve Clausen Özdeşliği):
-1. **Dwork `X₆(ψ)` `C₂³`-Eşleme & `S₃`-Simetrik Özdeşlikleri (HER `CommRing R`):**
-   - `p_k = x_{2k} x_{2k+1}`, `A_k = x_{2k}⁶ + x_{2k+1}⁶ = 2 p_k³ u_k` ile
-     `∑_{i=0}^5 x_i⁶ - 6 ψ ∏ x_i = A₁ + A₂ + A₃ - 6 ψ p₁ p₂ p₃` ve
-     `(x_{2k}⁶ - x_{2k+1}⁶)² = A_k² - 4 p_k⁶` (böylece `X₆/G_Dw`
-     `E_Hesse(ψ³/T) ×_{ℙ¹} K_{2,2,2}(T²)` olarak ayrışır!);
-   - `S₃`-simetrik özdeşlik: `(u² - 1)(v² - 1)(w² - 1) = (e₁ + T)² - (1 + e₂)²`;
-   - `K_{2,2,2}` `O(p)` indirgemesi (`U V = w ⇒ U · U(U-1)V(V-1) = w(U-1)(w-U)`) ve Kummer
-     `j`-çarpanlaşması `64 (4 - β)³ - 1728 β² = 64 (1 - β)(8 + β)²`.
-2. **Evrensel Hadamard Faktöriyel Sadeleşmeleri (TÜM `k : ℕ`):**
-   - `X₆`: `((6k)! / ((2k)!)³) · ((2k)! / (k!)²)³ = (6k)! / (k!)⁶` (`ℚ` üzerinde!);
+/-- Theorem `124-THM-3A` (Dwork Sextic `X₆(ψ)` & `X_{2,2,4}(z)` Unified `K_{2,2,2}`
+Geometric Fibration, Universal Hadamard Factorial Cancellation, and Clausen Identity):
+1. **Dwork `X₆(ψ)` `C₂³`-Matching & `S₃`-Symmetric Identities (EVERY `CommRing R`):**
+   - With `p_k = x_{2k} x_{2k+1}`, `A_k = x_{2k}⁶ + x_{2k+1}⁶ = 2 p_k³ u_k`:
+     `∑_{i=0}^5 x_i⁶ - 6 ψ ∏ x_i = A₁ + A₂ + A₃ - 6 ψ p₁ p₂ p₃` and
+     `(x_{2k}⁶ - x_{2k+1}⁶)² = A_k² - 4 p_k⁶` (so `X₆/G_Dw` splits as
+     `E_Hesse(ψ³/T) ×_{ℙ¹} K_{2,2,2}(T²)`!);
+   - `S₃`-symmetric identity: `(u² - 1)(v² - 1)(w² - 1) = (e₁ + T)² - (1 + e₂)²`;
+   - `K_{2,2,2}` `O(p)` reduction (`U V = w ⇒ U · U(U-1)V(V-1) = w(U-1)(w-U)`) and Kummer
+     `j`-factorization `64 (4 - β)³ - 1728 β² = 64 (1 - β)(8 + β)²`.
+2. **Universal Hadamard Factorial Cancellations (ALL `k : ℕ`):**
+   - `X₆`: `((6k)! / ((2k)!)³) · ((2k)! / (k!)²)³ = (6k)! / (k!)⁶` (over `ℚ`!);
    - `X_{2,2,4}`: `((4k)! / ((2k)! (k!)²)) · ((2k)! / (k!)²)³ = ((4k)! / (k!)⁴) · ((2k)! / (k!)²)²`.
-3. **Clausen Kuadratik Hipergeometrik Özdeşliği (`k = 0..6`):**
+3. **Clausen Quadratic Hypergeometric Identity (`k = 0..6`):**
    `∀ k : Fin 7, clausenLhsCoeff k.val = clausenRhsCoeff k.val` (`decide +kernel`,
    `₂F₁(1/4, 1/4; 1; 4λ(1-λ)) = ₂F₁(1/2, 1/2; 1; λ)`). -/
 theorem unified_k222_fibration_dwork_sextic_x224_and_hadamard_identities :
@@ -497,26 +495,26 @@ theorem unified_k222_fibration_dwork_sextic_x224_and_hadamard_identities :
       Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
     constructor <;> field_simp [hf2, hf1]
 
--- === 5. Teorem 124-THM-3B: X_{2,2,2,2,2} ℙ⁹ 5-Kuadrik Köşegenleştirme & 4 Yeni CY4 Motifi ===
+-- === 5. Theorem 124-THM-3B: X_{2,2,2,2,2} ℙ⁹ 5-Quadric Diagonalization & 4 New CY4 Motives ===
 
-/-- Teorem `124-THM-3B` (`X_{2,2,2,2,2}(-1/4) ⊂ ℙ⁹` 5-Kuadrik Köşegenleştirme, `F2/F3`
-`ℚ(√5)` `√β`-Büküm Kimliği & 4 Yeni Açık Non-CM CY4 Motifinin Kesin Aritmetik Kimlikleri):
-1. **5-Kuadrik `ℙ⁹` Köşegenleştirme & Altın-Oran Faktörleşmesi (HER `CommRing R`):**
-   `x₀,x₁..u₀,u₁` değişkenlerinden `x₊ = x₀+x₁, x₋ = x₀-x₁, ...` dönüşümüyle 5 kuadrik
-   doğrudan köşegenleşir; doğrusal eleme
-   `2 x₊² = (u₊² + u₊ u₋ - u₋²) - 2(y₋² + z₋² + w₋²)` ve
-   `2 x₋² = (u₊² - u₊ u₋ - u₋²) - 2(y₋² + z₋² + w₋²)` (diskriminant `+5`!) verir.
-2. **`F2`/`F3` `ℚ(√5)` & `√β`-Büküm Kimliği (HER `CommRing R`):**
-   `4 m (m s² + (1-m) s - x) - (2 m s + 1 - m)² = -(4 m x + (1 - m)²)` (dolayısıyla
-   `x = -1/4` iken `(1 - m)² = m ↔ (2 m - 3)² = 5`, ve `-4 k(k-1) = -1/4 ↔ (4k - 2)² = 5`).
-3. **4 Yeni Açık Non-CM CY4 Motifinin Kesin Diskriminant & Kuadratik Büküm Kimlikleri:**
+/-- Theorem `124-THM-3B` (`X_{2,2,2,2,2}(-1/4) ⊂ ℙ⁹` 5-Quadric Diagonalization, `F2/F3`
+`ℚ(√5)` `√β`-Twist Identity & Exact Arithmetic Identities of 4 New Explicit Non-CM CY4 Motives):
+1. **5-Quadric `ℙ⁹` Diagonalization & Golden-Ratio Factorization (EVERY `CommRing R`):**
+   Via the change of variables `x₊ = x₀+x₁, x₋ = x₀-x₁, ...` from `x₀,x₁..u₀,u₁`, the 5 quadrics
+   diagonalize directly; linear elimination yields
+   `2 x₊² = (u₊² + u₊ u₋ - u₋²) - 2(y₋² + z₋² + w₋²)` and
+   `2 x₋² = (u₊² - u₊ u₋ - u₋²) - 2(y₋² + z₋² + w₋²)` (discriminant `+5`!).
+2. **`F2`/`F3` `ℚ(√5)` & `√β`-Twist Identity (EVERY `CommRing R`):**
+   `4 m (m s² + (1-m) s - x) - (2 m s + 1 - m)² = -(4 m x + (1 - m)²)` (so when
+   `x = -1/4`, `(1 - m)² = m ↔ (2 m - 3)² = 5`, and `-4 k(k-1) = -1/4 ↔ (4k - 2)² = 5`).
+3. **Exact Discriminant & Quadratic Twist Identities of 4 New Explicit Non-CM CY4 Motives:**
    - `X_{2,2,2,2,2}(-1/4)`: `-1024/4096 = -1/4`, `1 - (-1/4) = 5 · (1/2)²` (`D = 5`, `χ₁`);
    - `X_{2,2,2,2,2}(-1/1024)`: `1 - (-1/1024) = 41 · (5/32)²` (`D = 41`, `χ₁`);
-   - `X_{4,6}(1⁵, 2, 3)(-1/1024)`: `28311552/25 = 3 · (3072/5)²`, `χ₃` bükümü, gerçek Hecke
-     diskriminantı `D = 3 · 41 = 123` (`6⁶·4⁴/(3³·2²) = 110592`);
-   - İnce-monodromili **`THIN-1 (1/8, 3/8, 5/8, 7/8, 1/2)` (`x = 1/2401`)**:
-     `1 - 1/2401 = 6 · (20/49)²`, `D₂² = 151263/100 = 7 · (147/10)²`, `χ₇` bükümü, gerçek
-     Hecke diskriminantı `D = 6 · 7 = 42` (`2¹⁸ = 262144`). -/
+   - `X_{4,6}(1⁵, 2, 3)(-1/1024)`: `28311552/25 = 3 · (3072/5)²`, `χ₃` twist, true Hecke
+     discriminant `D = 3 · 41 = 123` (`6⁶·4⁴/(3³·2²) = 110592`);
+   - Thin-monodromy **`THIN-1 (1/8, 3/8, 5/8, 7/8, 1/2)` (`x = 1/2401`)**:
+     `1 - 1/2401 = 6 · (20/49)²`, `D₂² = 151263/100 = 7 · (147/10)²`, `χ₇` twist, true
+     Hecke discriminant `D = 6 · 7 = 42` (`2¹⁸ = 262144`). -/
 theorem x22222_p9_five_quadric_diagonalization_f2f3_twist_and_thin1_x46_discriminants :
     (∀ {R : Type*} [CommRing R] (x₀ x₁ y₀ y₁ z₀ z₁ w₀ w₁ u₀ u₁ : R),
       let xp := x₀ + x₁; let xm := x₀ - x₁
@@ -559,19 +557,19 @@ theorem x22222_p9_five_quadric_diagonalization_f2f3_twist_and_thin1_x46_discrimi
   · intro R _ m s x k
     refine ⟨by ring, by ring, by ring⟩
 
--- === 6. Faz 124 (Rapor 34) Birleştirici Ana Sentez Teoremi (TEST 68) ===
+-- === 6. Phase 124 (Report 34) Unifying Master Synthesis Theorem (TEST 68) ===
 
-/-- Faz 124 (Rapor 34) Ana Sentez Teoremi (`TEST 68`):
-1. Evrensel `su(2)` / rank-`k` pozitif-eğrilik boyut duvarı (`∀ n ≥ 5, k = 3`, `dim ker ≥ n - 4`
-   ve sıfır bileşik eğrilik tanığı) + keskin tamsayı `n = 4, k = 3` ve `n = 5, k = 4` tanıkları;
-2. `J(C₅)` kanonik normal demeti konisi `E_N` (`v = (1, 0, -2, -4, -4, 0)`, `D = -4 < 0`) ve
-   totolojik FM-dual `v_FM = (1, 0, -1, 1, 0, -1)` (`D = -3 < 0`) ile evrensel `n = 5` Mukai
-   sıfırlanması;
-3. Genel `A₅` Prym yüzeyi `V²(C̃₆/C₆)` (`K² = 160, c₂ = 104, χ = 22`) ve kodim-3 `H₀ = -r m²`
-   dışlaması;
-4. Dwork `X₆(ψ)` `C₂³`-eşleme & `S₃` özdeşliği + Clausen kuadratik özdeşliği (`k = 0..6`);
-5. `X_{2,2,2,2,2}(-1/4)` 5-kuadrik köşegenleştirme (altın-oran `+5`) & `THIN-1` (`D = 42, χ₇`) +
-   `X_{4,6}` (`D = 123, χ₃`) kesin diskriminant kimlikleri. -/
+/-- Phase 124 (Report 34) Master Synthesis Theorem (`TEST 68`):
+1. Universal `su(2)` / rank-`k` positive-curvature dimension wall (`∀ n ≥ 5, k = 3`, `dim ker ≥ n - 4`
+   and zero composite curvature witness) + sharp integer `n = 4, k = 3` and `n = 5, k = 4` witnesses;
+2. Universal `n = 5` Mukai vanishing via the `J(C₅)` canonical normal bundle cone `E_N`
+   (`v = (1, 0, -2, -4, -4, 0)`, `D = -4 < 0`) and tautological FM-dual `v_FM = (1, 0, -1, 1, 0, -1)`
+   (`D = -3 < 0`);
+3. General `A₅` Prym surface `V²(C̃₆/C₆)` (`K² = 160, c₂ = 104, χ = 22`) and codim-3 `H₀ = -r m²`
+   exclusion;
+4. Dwork `X₆(ψ)` `C₂³`-mapping & `S₃` identity + Clausen quadratic identity (`k = 0..6`);
+5. `X_{2,2,2,2,2}(-1/4)` 5-quadric diagonalization (golden-ratio `+5`) & `THIN-1` (`D = 42, χ₇`) +
+   `X_{4,6}` (`D = 123, χ₃`) exact discriminant identities. -/
 theorem phase124_su2_curvature_wall_canonical_n5_secant_and_unified_cy4_master_synthesis :
     (∀ (n : ℕ), 5 ≤ n → ∀ (A : Fin 3 → Matrix (Fin n) (Fin n) ℂ) (u : Fin n → ℂ),
       u ≠ 0 → (∀ a : Fin 3, star u ⬝ᵥ (A a *ᵥ u) = 0) →

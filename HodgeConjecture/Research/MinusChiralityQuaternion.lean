@@ -49,7 +49,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: B₁², B₂², (B₁B₂)² = 1 ve K² = -4 P_- Evrensel Kare Özdeşliği ===
+-- === SECTION 1: B₁², B₂², (B₁B₂)² = 1 and the Universal Square Identity K² = -4 P_- ===
 
 /-- Square laws for the cross-summand bivectors `B₁`, `B₂`, and their product `B₁ * B₂` inside
 `Cl⁺(V ⊕ V)`:
@@ -182,7 +182,7 @@ theorem doubledK_sq_eq_neg_four_minusIdempotent {k : ℤ} {V : PolarizedHodgeStr
     norm_num
   exact ⟨by rw [hK2, hP], hK2⟩
 
--- === BÖLÜM 2: M_- Üzerinde Hamilton Kuaterniyon Cebiri ℍ_- = (J_-, K_-, IJ_-) ===
+-- === SECTION 2: Hamilton Quaternion Algebra ℍ_- = (J_-, K_-, IJ_-) on M_- ===
 
 /-- Second normalized quaternion generator `K_- := (1/2) • K ∈ M_-`. -/
 def doubledKMinus {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
@@ -235,7 +235,7 @@ theorem minusChirality_quaternion_relations {k : ℤ} {V : PolarizedHodgeStructu
             rw [neg_mul_neg, (doubledMinusIdempotent_ortho_and_sq P).2.2]
   exact ⟨hJsq, hKsq, hanti, hIJsq⟩
 
--- === BÖLÜM 3: Küresel Cayley–Spin Normu Σ(μ) * Σ̄(μ) = (1 + μ²)² ve İki Yönlü Tersinirlik ===
+-- === SECTION 3: Global Cayley–Spin Norm Σ(μ) * Σ̄(μ) = (1 + μ²)² and Two-Sided Invertibility ===
 
 /-- `K` commutes with `B₁ * B₂` inside `Cl⁺(V ⊕ V)`. -/
 lemma doubledK_comm_B1B2 {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :

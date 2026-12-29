@@ -43,7 +43,7 @@ open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Statement
 
 universe u
 
--- === BÖLÜM 1: Keyfi Diskriminant d > 0 İçin Somut 12-Boyutlu Model (Q¹²) ===
+-- === SECTION 1: Concrete 12-Dimensional Model (Q¹²) for Arbitrary Discriminant d > 0 ===
 
 /-- Concrete 12-dimensional `ℚ`-vector space `Q12 = Fin 6 → (ℚ × ℚ)` modeling `H¹(A, ℚ)` of a
 6-dimensional abelian variety (`g = 6`, `2g = 12`). -/
@@ -171,7 +171,7 @@ theorem q12RiemannForm_nondegenerate : q12RiemannForm.Nondegenerate := by
       rw [hsingle] at h
       exact h
 
--- === BÖLÜM 2: İmza (3, 3) Weil Tipi Abelian Sixfold ve Weil (3, 3) Bidegree Teoremi ===
+-- === SECTION 2: Signature (3, 3) Weil-Type Abelian Sixfold and Weil (3, 3) Bidegree Theorem ===
 
 /-- A **Weil-type abelian sixfold** (`g = 6`, `dim_ℚ H¹ = 12`) with imaginary quadratic
 multiplication `K = ℚ(√-d)` (`d > 0`) of **signature `(3, 3)`** on `H^{1,0}`. -/
@@ -265,7 +265,7 @@ theorem weilSixfoldSpace_le_exteriorH33 (W : WeilTypeAbelianSixfold) :
     exact Submodule.subset_span
       ⟨u₁, u₂, u₃, v₁, v₂, v₃, hu₁.1, hu₂.1, hu₃.1, hv₁.1, hv₂.1, hv₃.1, rfl⟩
 
--- === BÖLÜM 3: Açık 6-Katlı Hedefi ve Markman–Schoen İniş Prensibi ===
+-- === SECTION 3: Open 6-Fold Target and Markman–Schoen Descent Principle ===
 
 /-- **Open Sixfold Frontier Target (2026)**: For a smooth projective Weil-type abelian sixfold
 `X / Spec ℂ` of arbitrary discriminant `d`, prove that its rational Weil subspace

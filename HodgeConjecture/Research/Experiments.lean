@@ -25,8 +25,8 @@ or Weil classes on abelian fourfolds) before promoting verified results into `Fo
 
 namespace HodgeConjecture.Research.Experiments
 
--- === AKTİF ARAŞTIRMA VE DENEME ALANI ===
--- Yeni çözüm fikirleri veya karşıt örnek adayları önce burada prototiplenir,
--- doğrulandıktan sonra Tests/SolutionHarness.lean ile test edilir.
+-- === ACTIVE RESEARCH AND EXPERIMENTATION AREA ===
+-- New solution ideas or counterexample candidates are prototyped here first,
+-- and tested with Tests/SolutionHarness.lean once verified.
 
 end HodgeConjecture.Research.Experiments

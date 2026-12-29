@@ -7,63 +7,59 @@ module
 public import HodgeConjecture.Research.DiagonalDegenerationAttack
 
 /-!
-# Faz 34: Çarpım-Dışı Pürüzsüz Bölen (`A × Θ`), Kutuplaşma-Bağımsızlık ve Weil Projektörü
+# Phase 34: Non-Product Smooth Divisor (`A × Θ`), Polarization-Independence, and the Weil Projector
 
-Bu bağımsız araştırma modülü, Faz 33'ün (`DiagonalDegenerationAttack.lean`) açtığı en yüksek
-sinyalli kapıdan ilerler:
-- `X` üzerinde hayalet sınıfların tüm alt-boyutlu Gysin sınıflarıyla çarpımda yok olmasını ve
-  **kutuplaşma/gömme bağımsızlığını** kanıtlar;
-- Abelian `2m`-katlılardaki çarpım-dışı pürüzsüz köşegen böleni `Φ : A × Θ ↪ A × A`
-  (`(x, t) ↦ (x, x - t)`, özellikle `m = 2` için 3-katlı `Θ` üzerinden `A × Θ`) üzerinde
-  Künneth yutma/körlük teoremlerini kurar;
-- Endomorfizm grafik karşılıklarını (`[Γ_φ^t] ∈ canonicalAlgebraicClasses`) ve polinom cebirsel
-  karşılıklarını (`polyEndoCorr P φ`) biçimselleştirerek **Weil tipi Abelian dört-katlılarda**
-  `H^{4, 0}(A) ≠ 0` engelini yok eden somut cebirsel projektörü (`Π_W ∈ ℚ[[Γ_x^t]]`) inşa eder
-  ve geriye kalan tam açık engeli (çift-baskın cebirsel projektörün sağ-destekli coniveau-1
-  karşılığa indirgenmesi) izole eder.
+This standalone research module advances through the highest-signal gate opened by Phase 33 (`DiagonalDegenerationAttack.lean`):
+- proves the annihilation of phantom classes under cup product with all lower-dimensional Gysin classes on `X` and
+  **polarization/embedding independence**;
+- establishes Künneth absorption/blindness theorems on the non-product smooth diagonal divisor `Φ : A × Θ ↪ A × A`
+  (`(x, t) ↦ (x, x - t)`, especially `A × Θ` over the 3-fold `Θ` for `m = 2`) in abelian `2m`-folds;
+- formalizes endomorphism graph correspondences (`[Γ_φ^t] ∈ canonicalAlgebraicClasses`) and polynomial algebraic
+  correspondences (`polyEndoCorr P φ`) to construct the concrete algebraic projector (`Π_W ∈ ℚ[[Γ_x^t]]`) that annihilates
+  the `H^{4, 0}(A) ≠ 0` obstruction on **Weil-type abelian fourfolds**, and isolates the remaining exact open
+  obstruction (reducing the bi-dominant algebraic projector to a right-supported coniveau-1 correspondence).
 
-## Bu Modülün Dört Temel Bilimsel Kazanımı (`0 sorry`, `0 axiom`, `0 opaque`)
+## Four Core Scientific Results of This Module (`0 sorry`, `0 axiom`, `0 opaque`)
 
-1. **Bölüm 1 — Evrensel Hayalet Yutma ve Kutuplaşma-Bağımsızlık Teoremi**:
-   - `phantom_cup_gysinPushforward_eq_zero`: Her `d_W < 2m` pürüzsüz morfizması `j : W → X` ve
-     her `ξ ∈ H^{k₁}(W, ℚ)` için `j_*(ξ) ⌣ α = 0`!
-   - `phantom_cup_hyperplaneClass_eq_zero` & `phantom_eq_of_projectiveEmbeddings`: Bertini
-     hiperdüzlem kesitiyle her projektif gömme `e₂` için `e₂.hyperplaneClass ⌣ α = 0` olur;
-     dolayısıyla `Phantom_{2m}(X, e₁) = Phantom_{2m}(X, e₂)` — **hayalet uzay kutuplaşma
-     seçiminden tamamen bağımsız, içsel (intrinsic) bir değişmezdir!**
+1. **Section 1 — Universal Phantom Absorption and Polarization-Independence Theorem**:
+   - `phantom_cup_gysinPushforward_eq_zero`: For every smooth morphism `j : W → X` with `d_W < 2m` and
+     every `ξ ∈ H^{k₁}(W, ℚ)`, `j_*(ξ) ⌣ α = 0`!
+   - `phantom_cup_hyperplaneClass_eq_zero` & `phantom_eq_of_projectiveEmbeddings`: Via Bertini
+     hyperplane sections, `e₂.hyperplaneClass ⌣ α = 0` holds for every projective embedding `e₂`;
+     hence `Phantom_{2m}(X, e₁) = Phantom_{2m}(X, e₂)` — **the phantom space is an intrinsic invariant,
+     completely independent of the choice of polarization!**
 
-2. **Bölüm 2 — Çarpım-Dışı Pürüzsüz Bölen (`Φ : A × Θ ↪ A × A`) ve Künneth Körlüğü**:
-   - `NonProductTranslationDivisor`: `A × Θ ⟶ A × A`, `(x, t) ↦ (x, x - t)` çarpım-dışı pürüzsüz
-     köşegen bölenini aksiyomsuz modeller (`j_0 ≫ Φ = Δ_A`).
-   - `nonProductDivisor_detects_selfLift_and_not_productAmple`: `Φ^*(α ⊠ α) ≠ 0` olduğunu ve
-     (Faz 33 Bölüm 1 ile) `[Φ(A × Θ)]` sınıfının asla pozitif bir çarpım kutuplaşması
-     `k • H_{prod}` olamayacağını kanıtlar.
-   - `nonProductDivisor_kunneth_blind_to_lowerDim_firstFactor`: `A` üzerindeki **her** alt-boyutlu
-     Gysin sınıfı `u = j_*(ξ)` (özellikle her pürüzsüz bölen ve her `e₂.hyperplaneClass`) ve `Θ`
-     üzerindeki **her** `v` için `⟨u ⊠ v, Φ^*(α ⊠ α)⟩_{A × Θ} = 0`! Böylece `A × Θ` üzerinde
-     tespit yalnızca `1_A ⊠ [pt_Θ]` (`Δ_A`), `tek ⊗ tek` Künneth homomorfizmaları veya `K(A)`
-     bileşenlerinden gelebilir.
+2. **Section 2 — Non-Product Smooth Divisor (`Φ : A × Θ ↪ A × A`) and Künneth Blindness**:
+   - `NonProductTranslationDivisor`: Models the non-product smooth diagonal divisor `A × Θ ⟶ A × A`,
+     `(x, t) ↦ (x, x - t)` without axioms (`j_0 ≫ Φ = Δ_A`).
+   - `nonProductDivisor_detects_selfLift_and_not_productAmple`: Proves that `Φ^*(α ⊠ α) ≠ 0` and
+     (with Phase 33 Section 1) that the class `[Φ(A × Θ)]` can never be a positive product polarization
+     `k • H_{prod}`.
+   - `nonProductDivisor_kunneth_blind_to_lowerDim_firstFactor`: For **every** lower-dimensional
+     Gysin class `u = j_*(ξ)` on `A` (in particular every smooth divisor and every `e₂.hyperplaneClass`) and
+     **every** `v` on `Θ`, `⟨u ⊠ v, Φ^*(α ⊠ α)⟩_{A × Θ} = 0`! Thus detection on `A × Θ` can only come
+     from `1_A ⊠ [pt_Θ]` (`Δ_A`), `odd ⊗ odd` Künneth homomorphisms, or `K(A)` components.
 
-3. **Bölüm 3 — Grafik ve Polinom Cebirsel Karşılıklar (Weil Projektörü İnşası)**:
-   - `transposeGraphClass φ hφ`: Her endomorfizm `φ : X^d → X^d` için devrik grafik karşılığı
-     `[Γ_φ^t] := (φ, id)_*(1_X)` koşulsuz olarak `canonicalAlgebraicClasses (d + d) (X × X) d`
-     içindedir (`transposeGraphClass_mem_canonicalAlgebraicClasses`) ve kohomoloji üzerindeki
-     etkisi tam olarak `([Γ_φ^t])_* = φ^*` olur (`transposeGraphClass_correspondenceAction`).
-   - `polyEndoCorr P φ hφ`: Her rasyonel polinom `P ∈ ℚ[X]` için `P([Γ_φ^t])` koşulsuz cebirsel
-     bir öz-karşılıktır (`polyEndoCorr_mem_canonicalAlgebraicClasses`) ve etkisi tam olarak
-     `Polynomial.aeval (φ^*) P` olur (`polyEndoCorr_correspondenceAction`).
-   - `polyEndoCorr_kills_topHolomorphic_and_acts_nontrivially`: `P(φ^*_ℂ)` tüm `H^{2m, 0}(X)`'i
-     sıfırlarken `P(φ^*)(α) ≠ 0` oluyorsa (ör. Weil tipi Abelian 4-katlıda `x = 1 + √(-d)` ve
-     `P(T) = T - (1 + d)^2`!), somut cebirsel karşılık `Γ_P` tüm `H^{2m, 0}(X)` bariyerini yok
-     ederken `α` üzerinde sıfırdan farklı etki eder.
+3. **Section 3 — Graph and Polynomial Algebraic Correspondences (Construction of the Weil Projector)**:
+   - `transposeGraphClass φ hφ`: For every endomorphism `φ : X^d → X^d`, the transposed graph correspondence
+     `[Γ_φ^t] := (φ, id)_*(1_X)` lies unconditionally in `canonicalAlgebraicClasses (d + d) (X × X) d`
+     (`transposeGraphClass_mem_canonicalAlgebraicClasses`) and its action on cohomology is precisely
+     `([Γ_φ^t])_* = φ^*` (`transposeGraphClass_correspondenceAction`).
+   - `polyEndoCorr P φ hφ`: For every rational polynomial `P ∈ ℚ[X]`, `P([Γ_φ^t])` is an unconditionally
+     algebraic self-correspondence (`polyEndoCorr_mem_canonicalAlgebraicClasses`) whose action is precisely
+     `Polynomial.aeval (φ^*) P` (`polyEndoCorr_correspondenceAction`).
+   - `polyEndoCorr_kills_topHolomorphic_and_acts_nontrivially`: Whenever `P(φ^*_ℂ)` kills all of
+     `H^{2m, 0}(X)` while `P(φ^*)(α) ≠ 0` (e.g., on a Weil-type abelian 4-fold with `x = 1 + √(-d)` and
+     `P(T) = T - (1 + d)^2`!), the concrete algebraic correspondence `Γ_P` annihilates the entire `H^{2m, 0}(X)`
+     barrier while acting nontrivially on `α`.
 
-4. **Bölüm 4 — Weil Projektörünün Coniveau-1 Denkliği ve Kapanış Teşhisi**:
-   - `phantom_eq_zero_of_polyEndo_rightConiveauOne`: `P(φ^*)(α) ≠ 0` olan bir polinom cebirsel
-     karşılığı `polyEndoCorr P φ hφ` sağ-destekli alt-boyutlu bir karşılığa (`RightCorr_{< 2m}`)
-     denk etki ediyorsa, `α = 0` zorlanır.
-   - `subspace_le_smoothConiveauOne_iff_projector_in_rightCorr`: Bir `W ≤ P^{2m}(X) ∩ Hdg^m(X)`
-     alt-uzayı üzerine cebirsel bir `Π_W` projektörü varsa, `W ≤ N^1_sm H^{2m}(X)` koşulu tam
-     olarak `(Π_W)_*`'in sağ-destekli alt-boyutlu bir karşılıkla gerçekleştirilebilmesine denktir.
+4. **Section 4 — Coniveau-1 Equivalence of the Weil Projector and Closure Diagnosis**:
+   - `phantom_eq_zero_of_polyEndo_rightConiveauOne`: If a polynomial algebraic correspondence
+     `polyEndoCorr P φ hφ` with `P(φ^*)(α) ≠ 0` acts equivalently to a right-supported lower-dimensional
+     correspondence (`RightCorr_{< 2m}`), then `α = 0` is forced.
+   - `subspace_le_smoothConiveauOne_iff_projector_in_rightCorr`: Given an algebraic projector `Π_W` onto a
+     subspace `W ≤ P^{2m}(X) ∩ Hdg^m(X)`, the condition `W ≤ N^1_sm H^{2m}(X)` is strictly equivalent
+     to `(Π_W)_*` being realizable by a right-supported lower-dimensional correspondence.
 -/
 
 @[expose] public section
@@ -78,7 +74,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Evrensel Hayalet Yutma ve Kutuplaşma-Bağımsızlık Teoremi ===
+-- === SECTION 1: Universal Phantom Absorption and Polarization-Independence Theorem ===
 
 section StrongPhantomCupAnnihilation
 
@@ -204,7 +200,7 @@ theorem phantom_eq_of_projectiveEmbeddings {X : Scheme.{u}} {m : ℕ} (hm : 2 �
 
 end StrongPhantomCupAnnihilation
 
--- === BÖLÜM 2: Çarpım-Dışı Pürüzsüz Bölen (Φ : A × Θ ↪ A × A) ve Künneth Körlüğü ===
+-- === SECTION 2: Non-Product Smooth Divisor (Φ : A × Θ ↪ A × A) and Künneth Blindness ===
 
 section NonProductSmoothDivisorKunneth
 
@@ -392,7 +388,7 @@ theorem nonProductDivisor_kunneth_blind_to_lowerDim_firstFactor {A W : Scheme.{u
         (smoothProjective_pullback (d₁ := 2 * m + (2 * m - 1)) (d₂ := 2 * m + 2 * m) D.Φ D.Φ_comm
           (2 * (2 * m)) (externalProdClass toSpecA α.val α.val))) = 0 := by
   intro u
-  -- Step 1: `u ⌣ α = 0` on `A` by Bölüm 1 (`phantom_cup_gysinPushforward_eq_zero`)!
+  -- Step 1: `u ⌣ α = 0` on `A` by Section 1 (`phantom_cup_gysinPushforward_eq_zero`)!
   have huα0 : rationalSingularCupProduct (TopCat.of (ComplexPoints toSpecA)) k_A (2 * m) u α.val =
       0 :=
     phantom_cup_gysinPushforward_eq_zero eA hα j hj hd_lt hk₁ hk_A hdeg ξ
@@ -486,7 +482,7 @@ theorem nonProductDivisor_kunneth_blind_to_hyperplane_firstFactor {A : Scheme.{u
 
 end NonProductSmoothDivisorKunneth
 
--- === BÖLÜM 3: Grafik ve Polinom Cebirsel Karşılıklar (Weil Projektörü İnşası) ===
+-- === SECTION 3: Graph and Polynomial Algebraic Correspondences (Construction of the Weil Projector) ===
 
 section EndomorphismAlgebraAndWeilProjector
 
@@ -699,7 +695,7 @@ theorem polyEndoCorr_kills_topHolomorphic_and_acts_nontrivially {X : Scheme.{u}}
 
 end EndomorphismAlgebraAndWeilProjector
 
--- === BÖLÜM 4: Weil Projektörünün Coniveau-1 Denkliği ve Kapanış Teşhisi ===
+-- === SECTION 4: Coniveau-1 Equivalence of the Weil Projector and Closure Diagnosis ===
 
 section WeilProjectorConiveauBridge
 

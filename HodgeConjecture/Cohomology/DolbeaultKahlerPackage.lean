@@ -33,7 +33,7 @@ namespace HodgeConjecture.Cohomology
 
 universe u
 
--- === BÖLÜM 1: Dolbeault Çift Kompleksi (∂, ∂̄) ve de Rham Türevi (d = ∂ + ∂̄, d² = 0) ===
+-- === SECTION 1: Dolbeault Double Complex (∂, ∂̄) and de Rham Differential (d = ∂ + ∂̄, d² = 0) ===
 
 /-- **Dolbeault Double Complex Package**: models the space of complex differential forms on an
 integrable complex manifold equipped with `∂` and `∂̄` satisfying `∂² = 0`, `∂̄² = 0`, and
@@ -79,7 +79,7 @@ theorem biclosed_le_deRhamClosed (D : DolbeaultComplexPackage.{u}) :
   rw [LinearMap.mem_ker, DolbeaultComplexPackage.deRhamD, LinearMap.add_apply,
     hω.1, hω.2, add_zero]
 
--- === BÖLÜM 2: Temel Kähler Laplace Özdeşliği (Δ_d = 2 Δ_{∂̄}) ve Harmonik Form Eşitliği ===
+-- === SECTION 2: Fundamental Kähler Laplacian Identity (Δ_d = 2 Δ_{∂̄}) and Harmonic Form Equality ===
 
 /-- **Kähler Laplacian Package**: extends `DolbeaultComplexPackage` with formal adjoints `∂*`, `∂̄*`
 satisfying the Kähler cross-vanishing relations `∂ ∂̄* + ∂̄* ∂ = 0`, `∂̄ ∂* + ∂* ∂̄ = 0`
@@ -162,7 +162,7 @@ theorem kahler_harmonic_deRham_eq_dolbeault (K : KahlerLaplacianPackage.{u}) :
   · ext ω
     simp only [LinearMap.mem_ker, h2del, LinearMap.smul_apply, smul_eq_zero, htwo, false_or]
 
--- === BÖLÜM 3: İki-Dereceli Kähler Harmonik Ayrışması ve Frölicher E₁-Dejenerasyonu ===
+-- === SECTION 3: Bigraded Kähler Harmonic Decomposition and Frölicher E₁-Degeneration ===
 
 /-- **Bigraded Kähler Harmonic Package**: extends `KahlerLaplacianPackage` with bidegree projection
 operators `bidegreeProj p q : Forms →ₗ[ℂ] Forms` (`π_{p,q} : A• → A^{p,q}`) that are idempotent

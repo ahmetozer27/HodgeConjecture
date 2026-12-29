@@ -8,35 +8,34 @@ module
 public import HodgeConjecture.Research.ProjProductAllDimClayHodge
 
 /-!
-# Faz 44B-2: Baskın Aktarım, Manin Patlatma Formülü ve Birasyonel 4-Katlı Kapatması
+# Phase 44B-2: Dominant Transfer, Manin Blowup Formula, and Birational 4-Fold Closure
 
-Bu modül, **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 axiom`,
-`0 opaque`), doğrudan resmi sıfır-serbest-alanlı `SatisfiesClayHodgeConjecture` hedefi üzerinde
-baskın morfizma aktarımını, genel koniveau-`c` korunumunu, Manin patlatma kohomoloji yasasını ve
-sonlu pürüzsüz patlatma/indirme zincirleriyle birasyonel 4-katlı kapatmasını kanıtlar:
+This module, **without defining any new `structure`** (`0 structure`, `0 sorry`, `0 axiom`,
+`0 opaque`), proves directly on the official zero-free-field `SatisfiesClayHodgeConjecture` target
+dominant morphism transfer, general coniveau-`c` preservation, the Manin blowup cohomology law, and
+birational 4-fold closure via finite chains of smooth blowups/blowdowns:
 
-1. **Bölüm 1 — Baskın Morfizma Altında Clay Hodge ve Genel Koniveau Aktarımı**:
-   - `gysinPushforward_pullback_eq_smul_of_dominant`: `f_*(1_X) = deg • 1_Y` sağlayan her
-     `f : X^d ⟶ Y^d` için `f_*(f^* α) = deg • α` (`∀ p ≤ d`).
-   - `satisfiesClayHodgeConjectureAt_of_dominated` ve `satisfiesClayHodgeConjecture_of_dominated`:
-     HER boyut `d`, HER eşboyut `p`, `deg ≠ 0` için `X` üzerinde Clay HC → `Y` üzerinde Clay HC!
-   - `smoothConiveauSubspace_pushforward_le`, `smoothConiveauSubspace_le_of_dominated` ve
-     `smoothConiveauSubspace_eq_top_of_dominated`: HER `c, d, p` için `N^c_sm H^{2p}` baskın
-     morfizmalar altında korunur!
-2. **Bölüm 2 — Manin Patlatma Kohomolojisi ve 4-Katlı Çift-Yönlü Patlatma Değişmezliği**:
-   - `HasManinBlowupCohomology` (`Prop`): `π_*(1_X̃) = 1_X` ve her `p ≤ d` için
-     `α - π^*(π_* α) ∈ smoothConiveauSubspace 1 d p toSpecXt` (istisnai bölen desteği).
-   - `clayHodge_blowup_forward`: HER boyutta `d`, `X̃ → X` yönü **%100 koşulsuz** aktarılır.
-   - `fourfold_clayHodge_blowup_backward` ve `fourfold_clayHodge_blowup_iff`: `d = 4` için Faz
-     43B'nin `hodgeClasses_mem_algebraic_of_mem_smoothConiveau` motoru ile geri çekme koşulu
-     altında çift-yönlü `SatisfiesClayHodgeConjecture 4 X̃ ↔ SatisfiesClayHodgeConjecture 4 X`!
-3. **Bölüm 3 — Sonlu Pürüzsüz Patlatma Zinciri (`SmoothBlowupChain4`) ve Birasyonel Kapatma**:
-   - `SmoothBlowupChain4` (`Prop`): Pürüzsüz 4-katlılar arasında sonlu patlatma/indirme zikzak
-     zinciri.
-   - `fourfold_clayHodge_of_smoothBlowupChain4` ve
-     `fourfold_clayHodge_of_birational_chain_to_uniruled`: `B^{d_B} × ℙ^{4 - d_B}` (`d_B ≤ 3`)
-     tarafından baskınlanan herhangi bir 4-katlıya sonlu bir patlatma/indirme zinciriyle bağlı
-     **HER** pürüzsüz projektif 4-katlı tam resmi `SatisfiesClayHodgeConjecture 4` sağlar!
+1. **Section 1 — Clay Hodge and General Coniveau Transfer Under Dominant Morphisms**:
+   - `gysinPushforward_pullback_eq_smul_of_dominant`: For every `f : X^d ⟶ Y^d` satisfying
+     `f_*(1_X) = deg • 1_Y`, we have `f_*(f^* α) = deg • α` (`∀ p ≤ d`).
+   - `satisfiesClayHodgeConjectureAt_of_dominated` and `satisfiesClayHodgeConjecture_of_dominated`:
+     For ALL dimensions `d`, ALL codimensions `p`, and `deg ≠ 0`, Clay HC on `X` → Clay HC on `Y`!
+   - `smoothConiveauSubspace_pushforward_le`, `smoothConiveauSubspace_le_of_dominated`, and
+     `smoothConiveauSubspace_eq_top_of_dominated`: For ALL `c, d, p`, `N^c_sm H^{2p}` is preserved
+     under dominant morphisms!
+2. **Section 2 — Manin Blowup Cohomology and 4-Fold Bidirectional Blowup Invariance**:
+   - `HasManinBlowupCohomology` (`Prop`): `π_*(1_X̃) = 1_X` and for every `p ≤ d`,
+     `α - π^*(π_* α) ∈ smoothConiveauSubspace 1 d p toSpecXt` (exceptional divisor support).
+   - `clayHodge_blowup_forward`: In ALL dimensions `d`, the direction `X̃ → X` transfers **100% unconditionally**.
+   - `fourfold_clayHodge_blowup_backward` and `fourfold_clayHodge_blowup_iff`: For `d = 4`, via Phase
+     43B's `hodgeClasses_mem_algebraic_of_mem_smoothConiveau` engine, under the pullback condition,
+     bidirectional `SatisfiesClayHodgeConjecture 4 X̃ ↔ SatisfiesClayHodgeConjecture 4 X`!
+3. **Section 3 — Finite Smooth Blowup Chain (`SmoothBlowupChain4`) and Birational Closure**:
+   - `SmoothBlowupChain4` (`Prop`): Finite zigzag chain of blowups/blowdowns between smooth 4-folds.
+   - `fourfold_clayHodge_of_smoothBlowupChain4` and
+     `fourfold_clayHodge_of_birational_chain_to_uniruled`: **EVERY** smooth projective 4-fold
+     connected by a finite blowup/blowdown chain to any 4-fold dominated by `B^{d_B} × ℙ^{4 - d_B}` (`d_B ≤ 3`)
+     satisfies the full official `SatisfiesClayHodgeConjecture 4`!
 -/
 
 @[expose] public section
@@ -50,13 +49,13 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
--- === BÖLÜM 1: Baskın Morfizma Altında Clay Hodge ve Genel Koniveau Aktarımı ===
+-- === SECTION 1: Clay Hodge and General Coniveau Transfer Under Dominant Morphisms ===
 
 section DominantTransferAndConiveau
 
-/-- **BASKIN İTME–ÇEKME ÖZDEŞLİĞİ (`gysinPushforward_pullback_eq_smul_of_dominant`)**:
-`f : X^d ⟶ Y^d` morfizması `f_*(1_X) = deg • 1_Y` sağlıyorsa, her `p ≤ d` ve her
-`α ∈ H^{2p}(Y, ℚ)` için `f_*(f^* α) = deg • α` özdeşliği geçerlidir. -/
+/-- **DOMINANT PUSH–PULL IDENTITY (`gysinPushforward_pullback_eq_smul_of_dominant`)**:
+If a morphism `f : X^d ⟶ Y^d` satisfies `f_*(1_X) = deg • 1_Y`, then for all `p ≤ d` and all
+`α ∈ H^{2p}(Y, ℚ)`, the identity `f_*(f^* α) = deg • α` holds. -/
 theorem gysinPushforward_pullback_eq_smul_of_dominant {X Y : Scheme.{u}} {d : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -108,10 +107,10 @@ theorem gysinPushforward_pullback_eq_smul_of_dominant {X Y : Scheme.{u}} {d : �
     exact hcast_g (by omega : 2 * p = 0 + 2 * p) _ _ _
   rwa [hpush_eq] at h2
 
-/-- **BASKIN MORFİZMA ALTINDA TEK EŞBOYUT CLAY HODGE AKTARIMI
+/-- **SINGLE-CODIMENSION CLAY HODGE TRANSFER UNDER DOMINANT MORPHISMS
 (`satisfiesClayHodgeConjectureAt_of_dominated`)**:
-Her `d, p : ℕ` ve `f_*(1_X) = deg • 1_Y` (`deg ≠ 0`) sağlayan her `f : X^d ⟶ Y^d` için
-`X` üzerinde `p` eşboyutunda Clay HC sağlanıyorsa, `Y` üzerinde de sağlanır. -/
+For all `d, p : ℕ` and every `f : X^d ⟶ Y^d` satisfying `f_*(1_X) = deg • 1_Y` (`deg ≠ 0`),
+if Clay HC holds on `X` in codimension `p`, then it also holds on `Y`. -/
 theorem satisfiesClayHodgeConjectureAt_of_dominated {X Y : Scheme.{u}} {d p : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -138,9 +137,9 @@ theorem satisfiesClayHodgeConjectureAt_of_dominated {X Y : Scheme.{u}} {d p : �
     rwa [hinv_eq] at hinv
   · exact satisfiesClayHodgeConjectureAt_of_gt_dim d toSpecY (by omega) α0 hα
 
-/-- **BASKIN MORFİZMA ALTINDA TAM CLAY HODGE AKTARIMI
+/-- **FULL CLAY HODGE TRANSFER UNDER DOMINANT MORPHISMS
 (`satisfiesClayHodgeConjecture_of_dominated`)**:
-Her `d : ℕ` ve `f_*(1_X) = deg • 1_Y` (`deg ≠ 0`) için
+For all `d : ℕ` and `f_*(1_X) = deg • 1_Y` (`deg ≠ 0`),
 `SatisfiesClayHodgeConjecture d toSpecX → SatisfiesClayHodgeConjecture d toSpecY`. -/
 theorem satisfiesClayHodgeConjecture_of_dominated {X Y : Scheme.{u}} {d : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -155,8 +154,8 @@ theorem satisfiesClayHodgeConjecture_of_dominated {X Y : Scheme.{u}} {d : ℕ}
     SatisfiesClayHodgeConjecture d toSpecY :=
   fun p ↦ satisfiesClayHodgeConjectureAt_of_dominated f hf deg hdeg hdom (hX p)
 
-/-- **GYSİN İTMESİ ALTINDA KONİVEAU KORUNUMU (`smoothConiveauSubspace_pushforward_le`)**:
-Aynı boyutlu her `f : X^d ⟶ Y^d` morfizması ve her `c, p : ℕ` (`p ≤ d`) için
+/-- **CONIVEAU PRESERVATION UNDER GYSIN PUSHFORWARD (`smoothConiveauSubspace_pushforward_le`)**:
+For every equidimensional morphism `f : X^d ⟶ Y^d` and all `c, p : ℕ` (`p ≤ d`),
 `f_*(N^c_sm H^{2p}(X)) ≤ N^c_sm H^{2p}(Y)`. -/
 theorem smoothConiveauSubspace_pushforward_le {X Y : Scheme.{u}} {c d p : ℕ} (hp : p ≤ d)
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -180,9 +179,9 @@ theorem smoothConiveauSubspace_pushforward_le {X Y : Scheme.{u}} {c d p : ℕ} (
     g hg f hf (by rw [Category.assoc, hf, hg])
     (by omega) (by omega) (by omega) (by omega) rfl γ
 
-/-- **BASKIN MORFİZMA ALTINDA HODGE KONİVEAU AKTARIMI
+/-- **HODGE CONIVEAU TRANSFER UNDER DOMINANT MORPHISMS
 (`smoothConiveauSubspace_le_of_dominated`)**:
-Her `c, d, p : ℕ` ve `f_*(1_X) = deg • 1_Y` (`deg ≠ 0`) için:
+For all `c, d, p : ℕ` and `f_*(1_X) = deg • 1_Y` (`deg ≠ 0`):
 `Hdg^p(X) ≤ N^c_sm H^{2p}(X) → Hdg^p(Y) ≤ N^c_sm H^{2p}(Y)`! -/
 theorem smoothConiveauSubspace_le_of_dominated {X Y : Scheme.{u}} {c d p : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -215,9 +214,9 @@ theorem smoothConiveauSubspace_le_of_dominated {X Y : Scheme.{u}} {c d p : ℕ}
     rw [Subsingleton.elim α0 0]
     exact Submodule.zero_mem _
 
-/-- **BASKIN MORFİZMA ALTINDA TAM KONİVEAU AKTARIMI
+/-- **FULL CONIVEAU TRANSFER UNDER A DOMINANT MORPHISM
 (`smoothConiveauSubspace_eq_top_of_dominated`)**:
-Her `c, d, p : ℕ` için `N^c_sm H^{2p}(X) = ⊤ → N^c_sm H^{2p}(Y) = ⊤`! -/
+For all `c, d, p : ℕ`, `N^c_sm H^{2p}(X) = ⊤ → N^c_sm H^{2p}(Y) = ⊤`! -/
 theorem smoothConiveauSubspace_eq_top_of_dominated {X Y : Scheme.{u}} {c d p : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -246,14 +245,14 @@ theorem smoothConiveauSubspace_eq_top_of_dominated {X Y : Scheme.{u}} {c d p : �
 
 end DominantTransferAndConiveau
 
--- === BÖLÜM 2: Manin Patlatma Kohomolojisi ve 4-Katlı Çift-Yönlü Değişmezlik ===
+-- === SECTION 2: Manin Blowup Cohomology and 4-Fold Two-Way Invariance ===
 
 section ManinBlowupInvariance
 
-/-- **MANİN PATLATMA KOHOMOLOJİ KOŞULU (`HasManinBlowupCohomology`)**:
-Pürüzsüz projektif `d`-katlılar arasındaki bir `π : X̃ ⟶ X` morfizması için:
-1. Derece-1 birasyonellik: `π_*(1_X̃) = 1_X`,
-2. İstisnai bölen koniveau-1 desteği: Her `p ≤ d` ve her `α ∈ H^{2p}(X̃, ℚ)` için
+/-- **MANIN BLOWUP COHOMOLOGY CONDITION (`HasManinBlowupCohomology`)**:
+For a morphism `π : X̃ ⟶ X` between smooth projective `d`-folds:
+1. Degree-1 birationality: `π_*(1_X̃) = 1_X`,
+2. Exceptional divisor coniveau-1 support: For all `p ≤ d` and all `α ∈ H^{2p}(X̃, ℚ)`,
    `α - π^*(π_* α) ∈ N^1_sm H^{2p}(X̃, ℚ)`. -/
 def HasManinBlowupCohomology {Xt X : Scheme.{u}} {d : ℕ}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -271,9 +270,9 @@ def HasManinBlowupCohomology {Xt X : Scheme.{u}} {d : ℕ}
           (by omega : 2 * p ≤ 2 * d) (by omega : 2 * p ≤ 2 * d) rfl α) ∈
       smoothConiveauSubspace 1 d p toSpecXt
 
-/-- **TÜM BOYUTLARDA PATLATMA İLERİ AKTARIMI (`clayHodge_blowup_forward`)**:
-Her boyut `d : ℕ` için `π : X̃^d ⟶ X^d` Manin patlatma koşulunu sağlıyorsa,
-`SatisfiesClayHodgeConjecture d toSpecXt → SatisfiesClayHodgeConjecture d toSpecX` koşulsuzdur! -/
+/-- **FORWARD BLOWUP TRANSFER IN ALL DIMENSIONS (`clayHodge_blowup_forward`)**:
+If `π : X̃^d ⟶ X^d` satisfies the Manin blowup condition for any dimension `d : ℕ`,
+then `SatisfiesClayHodgeConjecture d toSpecXt → SatisfiesClayHodgeConjecture d toSpecX` holds unconditionally! -/
 theorem clayHodge_blowup_forward {Xt X : Scheme.{u}} {d : ℕ}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecXt] [IsProjectiveOverSpecC toSpecXt]
@@ -284,7 +283,7 @@ theorem clayHodge_blowup_forward {Xt X : Scheme.{u}} {d : ℕ}
     SatisfiesClayHodgeConjecture d toSpecX :=
   satisfiesClayHodgeConjecture_of_dominated π hπ 1 one_ne_zero (by simpa using hManin.1) hXt
 
-/-- Yardımcı: `d = 4, p = 2` için her `γ ∈ Hdg²(X⁴) ∩ N¹_sm H⁴(X⁴)` koşulsuz cebirseldir. -/
+/-- Helper lemma: for `d = 4, p = 2`, every `γ ∈ Hdg²(X⁴) ∩ N¹_sm H⁴(X⁴)` is unconditionally algebraic. -/
 private lemma fourfold_hodge_mem_algebraic_of_coniveauOne {X : Scheme.{u}}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -301,10 +300,10 @@ private lemma fourfold_hodge_mem_algebraic_of_coniveauOne {X : Scheme.{u}}
       · rw [h1]; exact clay_lefschetz_one_one_unconditional d_Y toSpecY)
     hγ_hdg hγ_con
 
-/-- **4-KATLI GERİ PATLATMA DEĞİŞMEZLİĞİ (`fourfold_clayHodge_blowup_backward`)**:
-Manin patlatma koşulunu sağlayan bir 4-katlı patlatması `π : X̃⁴ ⟶ X⁴` altında, tabandaki
-cebirsel sınıfların geri çekimleri `Alg²(X̃) ⊔ N¹_sm H⁴(X̃)` içinde yatıyorsa (özel hâl:
-`π^*(Alg²(X)) ≤ Alg²(X̃)` veya `π^*(Alg²(X)) ≤ N¹_sm H⁴(X̃)`):
+/-- **4-FOLD BACKWARD BLOWUP INVARIANCE (`fourfold_clayHodge_blowup_backward`)**:
+Under a 4-fold blowup `π : X̃⁴ ⟶ X⁴` satisfying the Manin blowup condition, if the pullbacks
+of algebraic classes on the base lie in `Alg²(X̃) ⊔ N¹_sm H⁴(X̃)` (special case:
+`π^*(Alg²(X)) ≤ Alg²(X̃)` or `π^*(Alg²(X)) ≤ N¹_sm H⁴(X̃)`):
 `SatisfiesClayHodgeConjecture 4 toSpecX → SatisfiesClayHodgeConjecture 4 toSpecXt`! -/
 theorem fourfold_clayHodge_blowup_backward {Xt X : Scheme.{u}}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -373,7 +372,7 @@ theorem fourfold_clayHodge_blowup_backward {Xt X : Scheme.{u}}
   · subst hp4; exact satisfiesClayHodgeConjectureAt_dim 4 toSpecXt
   · exact satisfiesClayHodgeConjectureAt_of_gt_dim 4 toSpecXt (by omega)
 
-/-- **4-KATLI ÇİFT-YÖNLÜ PATLATMA DENKLİĞİ (`fourfold_clayHodge_blowup_iff`)**:
+/-- **4-FOLD TWO-WAY BLOWUP EQUIVALENCE (`fourfold_clayHodge_blowup_iff`)**:
 `SatisfiesClayHodgeConjecture 4 toSpecXt ↔ SatisfiesClayHodgeConjecture 4 toSpecX`! -/
 theorem fourfold_clayHodge_blowup_iff {Xt X : Scheme.{u}}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -390,13 +389,13 @@ theorem fourfold_clayHodge_blowup_iff {Xt X : Scheme.{u}}
 
 end ManinBlowupInvariance
 
--- === BÖLÜM 3: Sonlu Pürüzsüz Patlatma Zinciri ve Birasyonel 4-Katlı Kapatması ===
+-- === SECTION 3: Finite Smooth Blowup Chain and Birational 4-Fold Closure ===
 
 section BirationalFourfoldChain
 
-/-- **SONLU PÜRÜZSÜZ 4-KATLI PATLATMA/İNDİRME ZİNCİRİ (`SmoothBlowupChain4`)**:
-İki pürüzsüz projektif 4-katlıyı sonlu sayıda Manin patlatması (`blowup`) ve indirmesi
-(`blowdown`) ile birbirine bağlayan tümevarımlı birasyonel zikzak bağıntısı (`Prop`). -/
+/-- **FINITE SMOOTH 4-FOLD BLOWUP/BLOWDOWN CHAIN (`SmoothBlowupChain4`)**:
+Inductive birational zigzag relation (`Prop`) connecting two smooth projective 4-folds via finitely many
+Manin blowups (`blowup`) and blowdowns (`blowdown`). -/
 inductive SmoothBlowupChain4 :
     ∀ (X : Scheme.{u}) (toSpecX : X ⟶ SpecComplex.{u})
       [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -429,10 +428,10 @@ inductive SmoothBlowupChain4 :
       SmoothBlowupChain4 Xt toSpecXt Y toSpecY →
       SmoothBlowupChain4 X toSpecX Y toSpecY
 
-/-- **SONLU ZİNCİRDE 4-KATLI CLAY HODGE AKTARIMI
+/-- **4-FOLD CLAY HODGE TRANSFER ALONG A FINITE CHAIN
 (`fourfold_clayHodge_of_smoothBlowupChain4`)**:
-`SmoothBlowupChain4 X Y` varsa ve hedef `Y` tam `SatisfiesClayHodgeConjecture 4` sağlıyorsa,
-başlangıç 4-katlısı `X` de tam `SatisfiesClayHodgeConjecture 4` sağlar! -/
+If `SmoothBlowupChain4 X Y` holds and the target `Y` satisfies the full `SatisfiesClayHodgeConjecture 4`,
+then the initial 4-fold `X` also satisfies the full `SatisfiesClayHodgeConjecture 4`! -/
 theorem fourfold_clayHodge_of_smoothBlowupChain4 {X Y : Scheme.{u}}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -447,11 +446,11 @@ theorem fourfold_clayHodge_of_smoothBlowupChain4 {X Y : Scheme.{u}}
   | blowup π hπ hManin _ ih =>
     exact clayHodge_blowup_forward π hπ hManin (ih hY)
 
-/-- **BİRASYONEL UNIRULED 4-KATLI CLAY HODGE KAPATMASI
+/-- **BIRATIONAL UNIRULED 4-FOLD CLAY HODGE CLOSURE
 (`fourfold_clayHodge_of_birational_chain_to_uniruled`)**:
-`B^{d_B} × ℙ^r` (`d_B ≤ 3`, `d_B + r = 4`) tarafından baskınlanan herhangi bir 4-katlı `Y`'ye
-sonlu bir pürüzsüz patlatma/indirme zikzak zinciri (`SmoothBlowupChain4 X Y`) ile bağlı **HER**
-pürüzsüz projektif 4-katlı `X`, tam resmi `SatisfiesClayHodgeConjecture 4 toSpecX` sağlar! -/
+**EVERY** smooth projective 4-fold `X` connected by a finite smooth blowup/blowdown zigzag chain
+(`SmoothBlowupChain4 X Y`) to any 4-fold `Y` dominated by `B^{d_B} × ℙ^r` (`d_B ≤ 3`, `d_B + r = 4`)
+satisfies the full formal `SatisfiesClayHodgeConjecture 4 toSpecX`! -/
 theorem fourfold_clayHodge_of_birational_chain_to_uniruled
     {X Y B : Scheme.{u}} {d_B r : ℕ} (hd : d_B ≤ 3) (hdim : d_B + r = 4)
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}

@@ -10,51 +10,51 @@ public import HodgeConjecture.Cohomology.BertiniAndLowDimHodge
 public import HodgeConjecture.Research.FermatD70ThreefoldJoinAndHighDegreeCompleteness
 
 /-!
-# Faz 56D: Genel Fermat Hiperyüzeyi Şeması `X_d^n ⊂ ℙ^{n+1}_ℂ` (`∀ n, d ≥ 1`),
-# `d = 70 #3*` Çok-Seviyeli (`m = 1..6`) Duvarı, `d = 33 → X₁₃₂⁴` İlk Seviye-Kaldırma
-# Kurtarımı & `8` Yeni (`17` Toplam!) `m > 100` Evrensel (`∀ α`) Fermat 4-Katlı Sertifikası
+# Phase 56D: General Fermat Hypersurface Scheme `X_d^n ⊂ ℙ^{n+1}_ℂ` (`∀ n, d ≥ 1`),
+# `d = 70 #3*` Multi-Level (`m = 1..6`) Wall, `d = 33 → X₁₃₂⁴` First Level-Lifting
+# Rescue & `8` New (`17` Total!) `m > 100` Universal (`∀ α`) Fermat 4-Fold Certificate
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, Python'a sıfır bağımlılık!), Fermat
-hiperyüzeyleri cephesinde üç ana sonuç kanıtlar:
+This standalone research module proves three main results on the Fermat hypersurfaces front
+**without defining any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom
+`axiom`, `0 opaque`, `0 native_decide`, zero Python dependencies!):
 
-1. **Bölüm 1 — Genel Fermat Hiperyüzeyi Şeması `X_d^n ⊂ ℙ^{n+1}_ℂ` (`∀ n ≥ 0, d ≥ 1`)**:
+1. **Section 1 — General Fermat Hypersurface Scheme `X_d^n ⊂ ℙ^{n+1}_ℂ` (`∀ n ≥ 0, d ≥ 1`)**:
    - `fermatHomPoly n d`, `fermatHypersurfaceScheme n d`, `fermatHypersurfaceToSpecC n d`:
-     Her boyut `n : ℕ` ve her derece `d ≥ 1` için `X_d^n = V(∑_{i=0}^{n+1} X_i^d) ⊂ ℙ^{n+1}_ℂ`
-     indirgenmiş kapalı alt-şeması.
+     For every dimension `n : ℕ` and every degree `d ≥ 1`, the reduced closed subscheme
+     `X_d^n = V(∑_{i=0}^{n+1} X_i^d) ⊂ ℙ^{n+1}_ℂ`.
    - `instIsProjectiveFermatHypersurface` & `fermatHypersurface_smoothOfRelativeDimension`:
-     **TÜM** `n : ℕ` ve `1 ≤ d` için tam projektiflik (`IsProjectiveOverSpecC`) ve göreceli
-     boyut `n` düzgünlüğü (`SmoothOfRelativeDimension n`)!
-   - `fermatHypersurface_lowDim_clayHodge_unconditional`: **TÜM** `n ≤ 3` ve `1 ≤ d` için
-     (tüm Fermat eğrileri, yüzeyleri ve 3-katlıları!) resmi Clay Hodge Varsayımı'nın
-     koşulsuz doğruluğu (`SatisfiesClayHodgeConjecture n`).
-   - `fermatHomPoly_diagAction_invariant`: Köşegen `μ_d^{n+2}` halka otomorfizması değişmezliği.
-2. **Bölüm 2 — Evrensel İki-Çiftli Adım İkiliği, `d = 70 #3*` `m = 1..6` Çok-Seviyeli Çıkmaz
-   Duvarı & İlk Seviye-Kaldırma Kurtarım Ayrımı (`d = 33 → X₁₃₂⁴`)**:
-   - `twoPairStep_dichotomy_of_noOpp_no33`: Karşıt-çiftsiz ve `3+3`-yoksun herhangi bir
-     Shioda–Hodge 6-lısı üzerinde her `IsShiodaTwoPairStep` ya önemsiz permütasyondur ya da
-     tam 2 koordinatı değiştirir.
-   - `fermat_d70_thirdStar_multilevel_m1_to_m6_dead_end`: **`m ∈ {1, 2, 3, 4, 5, 6}`**
-     (`D ∈ {70, 140, 210, 280, 350, 420}`) seviyelerinin **TAMAMINDA** ve **TÜM `k : ℕ`** için
+     Full projectivity (`IsProjectiveOverSpecC`) and smoothness of relative dimension `n`
+     (`SmoothOfRelativeDimension n`) for **ALL** `n : ℕ` and `1 ≤ d`!
+   - `fermatHypersurface_lowDim_clayHodge_unconditional`: Unconditional truth of the formal
+     Clay Hodge Conjecture (`SatisfiesClayHodgeConjecture n`) for **ALL** `n ≤ 3` and `1 ≤ d`
+     (all Fermat curves, surfaces, and 3-folds!).
+   - `fermatHomPoly_diagAction_invariant`: Diagonal `μ_d^{n+2}` ring automorphism invariance.
+2. **Section 2 — Universal Two-Pair Step Dichotomy, `d = 70 #3*` `m = 1..6` Multi-Level Dead-End
+   Wall & First Level-Lifting Rescue Separation (`d = 33 → X₁₃₂⁴`)**:
+   - `twoPairStep_dichotomy_of_noOpp_no33`: On any opposite-pair-free and `3+3`-free
+     Shioda–Hodge 6-tuple, every `IsShiodaTwoPairStep` is either a trivial permutation or
+     modifies exactly 2 coordinates.
+   - `fermat_d70_thirdStar_multilevel_m1_to_m6_dead_end`: Across **ALL** levels **`m ∈ {1, 2, 3, 4, 5, 6}`**
+     (`D ∈ {70, 140, 210, 280, 350, 420}`) and for **ALL `k : ℕ`**,
      `¬ ClosesToPure33ByTwoPairSteps k (70 * m) (fun i ↦ m * ![1, 20, 24, 42, 61, 62] i)`!
-     (`m ∈ {1, 2, 4, 5}`: 1-elemanlı kapalı bileşen; `m ∈ {3, 6}`: 2-elemanlı kapalı bileşen!)
-   - `fermat_d33_openOrbit_isolated_yet_rescued_in_X132`: `α₃₃ = ![1, 4, 16, 22, 25, 31]`
-     **`X₃₃⁴` içinde TÜM `k : ℕ` için kapanamazken**, `× 4` seviye-kaldırmasıyla **`X₁₃₂⁴`
-     içinde 1 adımda** saf `3+3`'e kapanır!
-3. **Bölüm 3 — `8` Yeni (`17` Toplam!) `m > 100` Tüm-Bölenli Evrensel (`∀ α`) Fermat 4-Katlı
-   Kapanışı (`X₁₁₁⁴, X₁₁₉⁴, X₁₂₃⁴, X₁₂₉⁴, X₁₃₂⁴, X₁₃₃⁴, X₁₃₄⁴, X₁₃₆⁴`)**:
-   - İlk `5` tek bileşik `m > 100` derece (`111, 119, 123, 129, 133`) + `3` çift bileşik derece
-     (`132, 134, 136`, `X₁₃₂⁴` seviye-kaldırma kurtarımıyla `≤ 2` adımda %100 kapalı!).
+     (`m ∈ {1, 2, 4, 5}`: 1-element closed component; `m ∈ {3, 6}`: 2-element closed component!)
+   - `fermat_d33_openOrbit_isolated_yet_rescued_in_X132`: While `α₃₃ = ![1, 4, 16, 22, 25, 31]`
+     **cannot close inside `X₃₃⁴` for ALL `k : ℕ`**, it closes to pure `3+3` **in 1 step
+     inside `X₁₃₂⁴`** via `× 4` level-lifting!
+3. **Section 3 — `8` New (`17` Total!) `m > 100` All-Divisor Universal (`∀ α`) Fermat 4-Fold
+   Closure (`X₁₁₁⁴, X₁₁₉⁴, X₁₂₃⁴, X₁₂₉⁴, X₁₃₂⁴, X₁₃₃⁴, X₁₃₄⁴, X₁₃₆⁴`)**:
+   - First `5` odd composite `m > 100` degrees (`111, 119, 123, 129, 133`) + `3` even composite degrees
+     (`132, 134, 136`, 100% closed in `≤ 2` steps via `X₁₃₂⁴` level-lifting rescue!).
 
-## Hakem-Şeffaf Kapsam Ayrımı
-- **Lean 4 çekirdeğinde koşulsuz kanıtlananlar**: Bölüm 1'in tüm `(n, d ≥ 1)` şema düzgünlüğü,
-  projektifliği ve `n ≤ 3` resmi Clay Hodge teoremi; Bölüm 2'nin `d = 70 #3*` `m = 1..6` tam
-  iki-çiftli çıkmazı ve `d = 33 → X₁₃₂⁴` seviye-kaldırma ayrımı; Bölüm 3'ün `8` yeni (`17` toplam)
-  `m > 100` evrensel `∀ α` kapanış sertifikaları.
-- **Literatür köprüsü (Shioda 1979)**: `ClosesToPure33ByTwoPairSteps → Alg²(X_d⁴)` aktarımı
-  Shioda (1979) koni-birleşimi + iptal teoremine dayanır; somut `X_d⁴` üzerinde bu iptal köprüsü
-  Faz 56B'nin soyut `shioda_subspace_correspondence_cancellation_algebraicity` teoremiyle
-  birleştirilmiştir.
+## Referee-Transparent Scope Separation
+- **Unconditionally proved in the Lean 4 kernel**: All `(n, d ≥ 1)` scheme smoothness,
+  projectivity, and `n ≤ 3` formal Clay Hodge theorem of Section 1; the `d = 70 #3*` `m = 1..6` full
+  two-pair dead end and `d = 33 → X₁₃₂⁴` level-lifting separation of Section 2; the `8` new (`17` total)
+  `m > 100` universal `∀ α` closure certificates of Section 3.
+- **Literature bridge (Shioda 1979)**: The transfer `ClosesToPure33ByTwoPairSteps → Alg²(X_d⁴)`
+  relies on Shioda's (1979) cone-union + cancellation theorem; on concrete `X_d⁴`, this cancellation
+  bridge is combined with Phase 56B's abstract `shioda_subspace_correspondence_cancellation_algebraicity`
+  theorem.
 -/
 
 @[expose] public section
@@ -67,7 +67,7 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Genel Fermat Hiperyüzeyi Şeması `X_d^n ⊂ ℙ^{n+1}_ℂ` (`∀ n, d ≥ 1`) ===
+-- === SECTION 1: General Fermat Hypersurface Scheme `X_d^n ⊂ ℙ^{n+1}_ℂ` (`∀ n, d ≥ 1`) ===
 
 section GeneralFermatHypersurfaceScheme
 
@@ -85,7 +85,7 @@ lemma fermatHomPoly_mem_grading (n d : ℕ) :
     MvPolynomial.isHomogeneous_X (ULift.{u} ℂ) i
   simpa using hX.pow d
 
-/-- `ℙ^{n+1}_ℂ` içindeki kapalı altküme `V(X₀^d + ⋯ + X_{n+1}^d)`. -/
+/-- Closed subset `V(X₀^d + ⋯ + X_{n+1}^d)` inside `ℙ^{n+1}_ℂ`. -/
 noncomputable def fermatHypersurfaceClosed (n d : ℕ) :
     TopologicalSpace.Closeds (ProjSpaceComplex.{u} (n + 1)) :=
   ⟨ProjectiveSpectrum.zeroLocus (projGrading.{u} (n + 1)) {fermatHomPoly.{u} n d},
@@ -96,11 +96,11 @@ noncomputable def fermatHypersurfaceIdeal (n d : ℕ) :
     (ProjSpaceComplex.{u} (n + 1)).IdealSheafData :=
   Scheme.IdealSheafData.vanishingIdeal (fermatHypersurfaceClosed.{u} n d)
 
-/-- Genel indirgenmiş kapalı Fermat hiperyüzeyi alt-şeması `X_d^n ⊂ ℙ^{n+1}_ℂ`. -/
+/-- General reduced closed Fermat hypersurface subscheme `X_d^n ⊂ ℙ^{n+1}_ℂ`. -/
 noncomputable def fermatHypersurfaceScheme (n d : ℕ) : Scheme.{u} :=
   (fermatHypersurfaceIdeal.{u} n d).subscheme
 
-/-- Kapalı daldırma `ι : X_d^n ↪ ℙ^{n+1}_ℂ`. -/
+/-- Closed immersion `ι : X_d^n ↪ ℙ^{n+1}_ℂ`. -/
 noncomputable def fermatHypersurfaceIncl (n d : ℕ) :
     fermatHypersurfaceScheme.{u} n d ⟶ ProjSpaceComplex.{u} (n + 1) :=
   (fermatHypersurfaceIdeal.{u} n d).subschemeι
@@ -109,12 +109,12 @@ instance instIsClosedImmersionFermatHypersurfaceIncl (n d : ℕ) :
     IsClosedImmersion (fermatHypersurfaceIncl.{u} n d) :=
   inferInstanceAs (IsClosedImmersion (fermatHypersurfaceIdeal.{u} n d).subschemeι)
 
-/-- Yapısal morfizma `X_d^n ⟶ Spec ℂ`. -/
+/-- Structural morphism `X_d^n ⟶ Spec ℂ`. -/
 noncomputable def fermatHypersurfaceToSpecC (n d : ℕ) :
     fermatHypersurfaceScheme.{u} n d ⟶ SpecComplex.{u} :=
   fermatHypersurfaceIncl.{u} n d ≫ projSpaceToSpecC.{u} (n + 1)
 
-/-- Kanonik projektif gömme `X_d^n ↪ ℙ^{n+1}_ℂ`. -/
+/-- Canonical projective embedding `X_d^n ↪ ℙ^{n+1}_ℂ`. -/
 noncomputable def fermatHypersurfaceEmbedding (n d : ℕ) :
     ProjectiveEmbedding (fermatHypersurfaceToSpecC.{u} n d) where
   ambientDim := n + 1
@@ -130,7 +130,7 @@ instance instIsProjectiveFermatHypersurface (n d : ℕ) :
 noncomputable def fermatAffPolyGen (n d : ℕ) : MvPolynomial (Fin (n + 1)) (ULift.{u} ℂ) :=
   1 + ∑ i : Fin (n + 1), (MvPolynomial.X i) ^ d
 
-/-- Her `n : ℕ` ve `1 ≤ d` için `fermatAffPolyGen n d` karesizdir (*squarefree*). -/
+/-- For every `n : ℕ` and `1 ≤ d`, `fermatAffPolyGen n d` is squarefree. -/
 lemma squarefree_fermatAffPolyGen (n d : ℕ) (hd : 1 ≤ d) :
     Squarefree (fermatAffPolyGen.{u} n d) := by
   let A := MvPolynomial (Fin n) (ULift.{u} ℂ)
@@ -235,7 +235,7 @@ lemma fermatAffPolyGen_radical (n d : ℕ) (hd : 1 ≤ d) :
     rcases hp_c with ⟨q, rfl⟩
     exact ⟨q, by ring⟩
 
-/-- Standart afin harita indis eşlemesi `Fin (n + 1) ≃ { j : Fin (n + 2) // j ≠ i }`. -/
+/-- Standard affine chart index equivalence `Fin (n + 1) ≃ { j : Fin (n + 2) // j ≠ i }`. -/
 noncomputable def fermatGenChartIdxEquiv (n : ℕ) (i : Fin (n + 2)) :
     Fin (n + 1) ≃ { j : Fin (n + 2) // j ≠ i } where
   toFun k := ⟨i.succAbove k, Fin.succAbove_ne i k⟩
@@ -244,7 +244,7 @@ noncomputable def fermatGenChartIdxEquiv (n : ℕ) (i : Fin (n + 2)) :
     Fin.succAbove_right_injective (Fin.exists_succAbove_eq (Fin.succAbove_ne i k)).choose_spec
   right_inv j := Subtype.ext (Fin.exists_succAbove_eq j.prop).choose_spec
 
-/-- Standart afin harita halka izomorfizması `ℂ[t₀, …, t_n] ≃+* Γ(ℙ^{n+1}_ℂ, D₊(X_i))`. -/
+/-- Standard affine chart ring isomorphism `ℂ[t₀, …, t_n] ≃+* Γ(ℙ^{n+1}_ℂ, D₊(X_i))`. -/
 noncomputable def fermatGenChartRingEquiv (n : ℕ) (i : Fin (n + 2)) :
     MvPolynomial (Fin (n + 1)) (ULift.{u} ℂ) ≃+*
       Γ(ProjSpaceComplex.{u} (n + 1), projBasicOpen.{u} (n + 1) i) :=
@@ -408,8 +408,8 @@ private lemma projSpaceToSpecC_appLE_C_gen (n : ℕ) (i : Fin (n + 2)) (c : ULif
   rw [hrenC, mvPolyEquivAway_C]
   exact h1
 
-/-- Her standart afin harita `U_i = D₊(X_i) ⊂ ℙ^{n+1}_ℂ` üzerinde `fermatHypersurfaceIdeal n d`
-tek üreticili `Ideal.span {e_i(fermatAffPolyGen n d)}` idealidir (`1 ≤ d`). -/
+/-- On each standard affine chart `U_i = D₊(X_i) ⊂ ℙ^{n+1}_ℂ`, `fermatHypersurfaceIdeal n d`
+is the principal ideal `Ideal.span {e_i(fermatAffPolyGen n d)}` (`1 ≤ d`). -/
 lemma fermatHypersurfaceIdeal_on_chart (n d : ℕ) (hd : 1 ≤ d) (i : Fin (n + 2)) :
     let U : (ProjSpaceComplex.{u} (n + 1)).affineOpens :=
       ⟨projBasicOpen.{u} (n + 1) i,
@@ -485,8 +485,8 @@ lemma fermatHypersurfaceIdeal_on_chart (n d : ℕ) (hd : 1 ≤ d) (i : Fin (n + 
   simp only [hmem_map]
   rw [← Ideal.mem_radical_iff, fermatAffPolyGen_radical.{u} n d hd]
 
-/-- Her afin harita ve her `a : Fin (n + 1)` üzerinde `d · t_a^{d-1}` yerelleştirmesinin
-`n`-boyutlu standart düzgünlüğü (`∀ n : ℕ, 1 ≤ d`). -/
+/-- Standard `n`-dimensional smoothness of the localization at `d · t_a^{d-1}` on each affine
+chart and each `a : Fin (n + 1)` (`∀ n : ℕ, 1 ≤ d`). -/
 lemma fermatHypersurface_isStandardSmooth_away (n d : ℕ) (hd : 1 ≤ d) (a : Fin (n + 1)) :
     let I : Ideal (MvPolynomial (Fin (n + 1)) (ULift.{u} ℂ)) :=
       Ideal.span {fermatAffPolyGen.{u} n d}
@@ -590,9 +590,9 @@ lemma fermatHypersurface_isStandardSmooth_away (n d : ℕ) (hd : 1 ≤ d) (a : F
     rw [hI_eq, hh_eq] at hsm
     exact hsm
 
-/-- **GENEL FERMAT HİPERYÜZEYİ KOŞULSUZ DÜZGÜNLÜĞÜ (`∀ n : ℕ, 1 ≤ d`)**:
-Her `n : ℕ` ve `1 ≤ d` için `fermatHypersurfaceToSpecC n d : X_d^n ⟶ Spec ℂ` göreceli
-boyutu `n` olan düzgün bir kompleks projektif varyetedir! -/
+/-- **UNCONDITIONAL SMOOTHNESS OF THE GENERAL FERMAT HYPERSURFACE (`∀ n : ℕ, 1 ≤ d`)**:
+For every `n : ℕ` and `1 ≤ d`, `fermatHypersurfaceToSpecC n d : X_d^n ⟶ Spec ℂ` is a smooth
+complex projective variety of relative dimension `n`! -/
 theorem fermatHypersurface_smoothOfRelativeDimension (n d : ℕ) (hd : 1 ≤ d) :
     SmoothOfRelativeDimension n (fermatHypersurfaceToSpecC.{u} n d) where
   exists_isStandardSmoothOfRelativeDimension x := by
@@ -765,11 +765,11 @@ theorem fermatHypersurface_smoothOfRelativeDimension (n d : ℕ) (hd : 1 ≤ d) 
     rw [heq_hom] at hfinal
     exact hfinal
 
-/-- **TÜM DÜŞÜK BOYUTLU (`n ≤ 3`) FERMAT HİPERYÜZEYLERİ İÇİN RESMİ CLAY HODGE VARSAYIMI
+/-- **FORMAL CLAY HODGE CONJECTURE FOR ALL LOW-DIMENSIONAL (`n ≤ 3`) FERMAT HYPERSURFACES
 (`fermatHypersurface_lowDim_clayHodge_unconditional`)**:
-Her boyut `n ≤ 3` (noktalar, tüm Fermat eğrileri `C_d`, tüm Fermat yüzeyleri `X_d²`, tüm
-Fermat 3-katlıları `X_d³`) ve **HER DERECE `d ≥ 1`** için resmi Clay Hodge Varsayımı koşulsuz
-olarak geçerlidir! -/
+For every dimension `n ≤ 3` (points, all Fermat curves `C_d`, all Fermat surfaces `X_d²`, all
+Fermat 3-folds `X_d³`) and **EVERY DEGREE `d ≥ 1`**, the formal Clay Hodge Conjecture holds
+unconditionally! -/
 theorem fermatHypersurface_lowDim_clayHodge_unconditional (n d : ℕ) (hn : n ≤ 3) (hd : 1 ≤ d) :
     letI : SmoothOfRelativeDimension n (fermatHypersurfaceToSpecC.{u} n d) :=
       fermatHypersurface_smoothOfRelativeDimension.{u} n d hd
@@ -779,8 +779,8 @@ theorem fermatHypersurface_lowDim_clayHodge_unconditional (n d : ℕ) (hn : n �
   exact clayHodgeConjecture_of_dim_le_three_unconditional n
     (fermatHypersurfaceToSpecC.{u} n d) hn
 
-/-- Köşegen `μ_d^{n+2}` eylemi (`X_i ↦ ζ_i · X_i`, `ζ_i^d = 1`) genel homojen Fermat
-polinomu `fermatHomPoly n d`'yi kesin korur. -/
+/-- The diagonal `μ_d^{n+2}` action (`X_i ↦ ζ_i · X_i`, `ζ_i^d = 1`) preserves the general homogeneous
+Fermat polynomial `fermatHomPoly n d` identically. -/
 theorem fermatHomPoly_diagAction_invariant (n d : ℕ) (ζ : Fin (n + 2) → ULift.{u} ℂ)
     (hζ : ∀ i : Fin (n + 2), ζ i ^ d = 1) :
     MvPolynomial.aeval (fun i : Fin (n + 2) ↦
@@ -793,7 +793,7 @@ theorem fermatHomPoly_diagAction_invariant (n d : ℕ) (ζ : Fin (n + 2) → ULi
 
 end GeneralFermatHypersurfaceScheme
 
--- === BÖLÜM 2: İki-Çiftli Adım İkiliği, d = 70 #3* m = 1..6 Duvarı & d = 33 → X₁₃₂⁴ Kurtarımı ===
+-- === SECTION 2: Two-Pair Step Dichotomy, d = 70 #3* m = 1..6 Wall & d = 33 → X₁₃₂⁴ Rescue ===
 
 section MultiLevelDeadEndAndLevelLiftRescue
 
@@ -911,12 +911,12 @@ private lemma s56_exists_ne_eq_of_count_ge_two_fin4 (f : Fin 4 → ℕ) (x : ℕ
   · exact hno 1 3 (by decide) h1 h3
   · exact hno 2 3 (by decide) h2 h3
 
-/-- **EVRENSEL İKİ-ÇİFTLİ ADIM İKİLİĞİ (`twoPairStep_dichotomy_of_noOpp_no33`)**:
-Karşıt-çiftsiz (`∀ i j, α i + α j ≠ D`) ve `3+3`-yoksun (`¬ HasShioda33SurfaceJoin D α`) bir
-Shioda–Hodge 6-lısı `α` üzerindeki **HER** `IsShiodaTwoPairStep D α β v c₁ c₂` adımı ya:
-1. Önemsiz bir permütasyondur (`List.Perm (toList6 α) (toList6 β)`), **YA DA**
-2. `α`'dan kesin 2 farklı indis `i < j` seçip bunları `(D - x, D - y)` ile değiştiren,
-   karşıt-çiftsiz bir saf `(1,1)` yüzeyi `![α i, α j, x, y]` üretir! -/
+/-- **UNIVERSAL TWO-PAIR STEP DICHOTOMY (`twoPairStep_dichotomy_of_noOpp_no33`)**:
+On an opposite-pair-free (`∀ i j, α i + α j ≠ D`) and `3+3`-free (`¬ HasShioda33SurfaceJoin D α`)
+Shioda–Hodge 6-tuple `α`, **EVERY** `IsShiodaTwoPairStep D α β v c₁ c₂` step is either:
+1. A trivial permutation (`List.Perm (toList6 α) (toList6 β)`), **OR**
+2. Picks 2 distinct indices `i < j` from `α` and replaces them with `(D - x, D - y)`,
+   producing an opposite-pair-free pure `(1,1)` surface `![α i, α j, x, y]`! -/
 theorem twoPairStep_dichotomy_of_noOpp_no33 {D : ℕ} (hD : 3 ≤ D) {α β : Fin 6 → ℕ}
     {v : Fin 4 → ℕ} {c₁ c₂ : ℕ}
     (hα : IsShiodaHodgeGeneral 2 D α)
@@ -944,7 +944,7 @@ theorem twoPairStep_dichotomy_of_noOpp_no33 {D : ℕ} (hD : 3 ≤ D) {α β : Fi
       rw [one_mul, Nat.mod_eq_of_lt]; have := (hv.1 a).2; omega
     simpa only [hmod, add_assoc] using h1
   by_cases hv_opp : ∃ a b : Fin 4, a ≠ b ∧ v a + v b = D
-  · -- Durum 1: `v` karşıt-çift içeriyor ⇒ `v ~ [p, D-p, q, D-q]` ⇒ `α ~ β`!
+  · -- Case 1: `v` contains an opposite pair ⇒ `v ~ [p, D-p, q, D-q]` ⇒ `α ~ β`!
     left
     rcases hv_opp with ⟨a, b, hab, hvab⟩
     have hpair_split : ∃ x y : ℕ, 1 ≤ x ∧ x < D ∧ 1 ≤ y ∧ y < D ∧
@@ -1109,7 +1109,7 @@ theorem twoPairStep_dichotomy_of_noOpp_no33 {D : ℕ} (hD : 3 ≤ D) {α β : Fi
             (List.perm_append_comm (l₁ := [x, D - x]) (l₂ := [y, D - y]))
         exact hL.trans (hperm_xy.trans hR)
       exact hcancel_one c₁ hc1_1 hc1_D ((List.perm_append_right_iff [x, D - x]).mp h1)
-  · -- Durum 2: `v` karşıt-çiftsiz ⇒ `V` `Fin 6`'dan 2, `{6,7}` ve `{8,9}`'dan 1'er eleman alır!
+  · -- Case 2: `v` is opposite-pair-free ⇒ `V` takes 2 elements from `Fin 6`, and 1 each from `{6,7}` and `{8,9}`!
     right
     push Not at hv_opp
     let lhsF : Fin 10 → ℕ :=
@@ -1467,7 +1467,7 @@ theorem twoPairStep_dichotomy_of_noOpp_no33 {D : ℕ} (hD : 3 ≤ D) {α β : Fi
       have hv_pair_no : ∀ a b : Fin 4, a ≠ b →
           (![α i, α j, x, y] : Fin 4 → ℕ) a + (![α i, α j, x, y] : Fin 4 → ℕ) b ≠ D := by
         intro a b hab heq
-        -- `a ≠ b` ⇒ `(v'_a, v'_b)` elemanları `[v 0..v 3]` içinde farklı indislerde gelir!
+        -- `a ≠ b` ⇒ the elements `(v'_a, v'_b)` come from distinct indices within `[v 0..v 3]`!
         have h2 : List.Perm [v 0, v 1, v 2, v 3] [α i, α j, x, y] := hV_perm_v.symm
         let v' : Fin 4 → ℕ := ![α i, α j, x, y]
         have hcnt_a :
@@ -1514,7 +1514,7 @@ theorem twoPairStep_dichotomy_of_noOpp_no33 {D : ℕ} (hD : 3 ≤ D) {α β : Fi
         simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hsum_map
         simpa only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, add_assoc] using
           hsum_map.trans (by simpa only [add_assoc] using hvt)
-    -- `toList6 β` ile kalan 6 elemanın permütasyonu:
+    -- Permutation of the remaining 6 elements with `toList6 β`:
     have hβ_perm : List.Perm (toList6 β)
         ((((List.finRange 6).filter (fun k ↦ decide (k ≠ i ∧ k ≠ j))).map α) ++
           [D - x, D - y]) := by
@@ -1583,8 +1583,8 @@ theorem twoPairStep_dichotomy_of_noOpp_no33 {D : ℕ} (hD : 3 ≤ D) {α β : Fi
         (hfull_R.symm.trans (hperm10.symm.trans hfull_L)))
     exact ⟨i, j, hij, x, y, hx_rng.1, hx_rng.2, hy_rng.1, hy_rng.2, hV_no_opp, hV_p11, hβ_perm⟩
 
-/-- Hızlı çekirdek denetleyicisi: verilen `D, U` üzerinde `α`'dan çıkan tüm önemsiz-olmayan
-iki-çiftli adımların `targets` içindeki bir 6-lının permütasyonu olduğunu doğrular. -/
+/-- Fast kernel checker: verifies on given `D, U` that all non-trivial two-pair steps
+emerging from `α` are permutations of a 6-tuple in `targets`. -/
 def checkClosedComponentBool (D : Nat) (U : List Nat) (α : List Nat)
     (targets : List (List Nat)) : Bool :=
   let pairs : List (Nat × Nat) :=
@@ -1791,8 +1791,8 @@ private lemma s56_has33_of_perm {D : ℕ} {α β : Fin 6 → ℕ}
   have hcl' := closesToPure33_perm σ hcl
   rwa [hσ] at hcl'
 
-/-- 1-elemanlı kapalı bileşen duvarı: `α` karşıt-çiftsiz, `3+3`-yoksun ve `targets = []` iken
-TÜM `k : ℕ` için `¬ ClosesToPure33ByTwoPairSteps k D α`! -/
+/-- 1-element closed component wall: when `α` is opposite-pair-free, `3+3`-free, and `targets = []`,
+`¬ ClosesToPure33ByTwoPairSteps k D α` for ALL `k : ℕ`! -/
 private lemma s56_never_closes_singleton {D : ℕ} (hD : 3 ≤ D) {U : List ℕ}
     (hU : ∀ t ∈ U, 1 ≤ t ∧ t < D ∧ Nat.Coprime t D) {α : Fin 6 → ℕ}
     (hα : IsShiodaHodgeGeneral 2 D α)
@@ -1816,8 +1816,8 @@ private lemma s56_never_closes_singleton {D : ℕ} (hD : 3 ≤ D) {U : List ℕ}
     · exact ih β hpermβ hRest
     · exact absurd hmem (List.not_mem_nil)
 
-/-- 2-elemanlı kapalı bileşen duvarı (`{α, β₀}`): her iki eleman karşıt-çiftsiz, `3+3`-yoksun ve
-birbirine kapalı iken TÜM `k : ℕ` için `¬ ClosesToPure33ByTwoPairSteps k D α`! -/
+/-- 2-element closed component wall (`{α, β₀}`): when both elements are opposite-pair-free, `3+3`-free,
+and closed under each other, `¬ ClosesToPure33ByTwoPairSteps k D α` for ALL `k : ℕ`! -/
 private lemma s56_never_closes_pair {D : ℕ} (hD : 3 ≤ D) {U : List ℕ}
     (hU : ∀ t ∈ U, 1 ≤ t ∧ t < D ∧ Nat.Coprime t D) {α β₀ : Fin 6 → ℕ}
     (hα : IsShiodaHodgeGeneral 2 D α) (hβ₀ : IsShiodaHodgeGeneral 2 D β₀)
@@ -1855,7 +1855,7 @@ private lemma s56_never_closes_pair {D : ℕ} (hD : 3 ≤ D) {U : List ℕ}
       · simp only [List.mem_singleton] at ht; subst ht
         exact ih δ (Or.inl hp) hRest
 
-/-- Yardımcı: `¬ HasShioda33SurfaceJoin D α` için hızlı çekirdek kanıtı. -/
+/-- Helper: fast kernel proof for `¬ HasShioda33SurfaceJoin D α`. -/
 private lemma s56_not_has33_of_check {D : ℕ} (hD : 3 ≤ D) {U : List ℕ}
     (hU : ∀ t ∈ U, 1 ≤ t ∧ t < D ∧ Nat.Coprime t D) {α : Fin 6 → ℕ}
     (hchk : hasShioda33Bool D (1 :: U) (ofFin6 α) = false) :
@@ -1958,8 +1958,8 @@ private lemma s56_isShiodaHodge_of_check {D : ℕ} {α : Fin 6 → ℕ}
     · exact absurd hcop.gcd_eq_one hncop
     · exact hsum
 
-/-- `d = 70 #3*` (`![1, 20, 24, 42, 61, 62]`) `m = 1..6` çok-seviyeli kanıt verisi (minimal birim
-altkümeleri). -/
+/-- `d = 70 #3*` (`![1, 20, 24, 42, 61, 62]`) `m = 1..6` multi-level proof data (minimal unit
+subsets). -/
 private def uCheck70 : List ℕ := [3, 9, 11, 13, 17, 19, 23, 27, 29, 31, 33]
 private def uCheck140 : List ℕ := [3, 9, 11, 13, 17, 19, 23, 27, 29, 31, 33, 37, 39, 41]
 private def uCheck210 : List ℕ := [11, 13, 17, 19, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71]
@@ -1968,13 +1968,13 @@ private def uCheck350 : List ℕ := [23, 27, 31, 37, 39, 41, 43, 47, 51, 53, 57,
 private def uCheck420 : List ℕ :=
   [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73]
 
-/-- **`d = 70 #3*` ÇOK-SEVİYELİ (`m = 1..6`) İKİ-ÇİFTLİ ÇIKMAZ DUVARI
+/-- **`d = 70 #3*` MULTI-LEVEL (`m = 1..6`) TWO-PAIR DEAD-END WALL
 (`fermat_d70_thirdStar_multilevel_m1_to_m6_dead_end`)**:
-`α₇₀ := ![1, 20, 24, 42, 61, 62]` için **`m ∈ {1, 2, 3, 4, 5, 6}`** (`D = 70, 140, 210, 280,
-350, 420`) seviyelerinin **TAMAMINDA** ve **TÜM `k : ℕ`** için:
+For `α₇₀ := ![1, 20, 24, 42, 61, 62]`, across **ALL** levels **`m ∈ {1, 2, 3, 4, 5, 6}`**
+(`D = 70, 140, 210, 280, 350, 420`) and for **ALL `k : ℕ`**:
 **`¬ ClosesToPure33ByTwoPairSteps k (70 * m) (fun i ↦ m * α₇₀ i)`**!
-- `m ∈ {1, 2, 4, 5}`: tek elemanlı kapalı bileşen (`0` önemsiz-olmayan iki-çiftli kenar!),
-- `m ∈ {3, 6}`: 2 elemanlı kapalı bileşen (`{m·α₇₀, (m/3)·![3, 60, 94, 126, 164, 183]}`). -/
+- `m ∈ {1, 2, 4, 5}`: single-element closed component (`0` non-trivial two-pair edges!),
+- `m ∈ {3, 6}`: 2-element closed component (`{m·α₇₀, (m/3)·![3, 60, 94, 126, 164, 183]}`). -/
 theorem fermat_d70_thirdStar_multilevel_m1_to_m6_dead_end :
     ∀ m ∈ ({1, 2, 3, 4, 5, 6} : Finset ℕ), ∀ k : ℕ,
       ¬ ClosesToPure33ByTwoPairSteps k (70 * m)
@@ -2005,7 +2005,7 @@ theorem fermat_d70_thirdStar_multilevel_m1_to_m6_dead_end :
     have hU : ∀ t ∈ uCheck140, 1 ≤ t ∧ t < 140 ∧ Nat.Coprime t 140 := by decide +kernel
     exact s56_never_closes_singleton (by decide) hU (hsh_mul 2 (by omega)) (by decide +kernel)
       (s56_not_has33_of_check (by decide) hU (by decide +kernel)) (by decide +kernel)
-  · -- m = 3 (D = 210, 2-elemanlı kapalı bileşen!)
+  · -- m = 3 (D = 210, 2-element closed component!)
     have hU : ∀ t ∈ uCheck210, 1 ≤ t ∧ t < 210 ∧ Nat.Coprime t 210 := by decide +kernel
     exact s56_never_closes_pair (by decide) hU (hsh_mul 3 (by omega)) hsh210b
       (by decide +kernel) (by decide +kernel)
@@ -2020,7 +2020,7 @@ theorem fermat_d70_thirdStar_multilevel_m1_to_m6_dead_end :
     have hU : ∀ t ∈ uCheck350, 1 ≤ t ∧ t < 350 ∧ Nat.Coprime t 350 := by decide +kernel
     exact s56_never_closes_singleton (by decide) hU (hsh_mul 5 (by omega)) (by decide +kernel)
       (s56_not_has33_of_check (by decide) hU (by decide +kernel)) (by decide +kernel)
-  · -- m = 6 (D = 420, 2-elemanlı kapalı bileşen!)
+  · -- m = 6 (D = 420, 2-element closed component!)
     have hU : ∀ t ∈ uCheck420, 1 ≤ t ∧ t < 420 ∧ Nat.Coprime t 420 := by decide +kernel
     exact s56_never_closes_pair (by decide) hU (hsh_mul 6 (by omega)) hsh420b
       (by decide +kernel) (by decide +kernel)
@@ -2028,10 +2028,10 @@ theorem fermat_d70_thirdStar_multilevel_m1_to_m6_dead_end :
       (s56_not_has33_of_check (by decide) hU (by decide +kernel))
       (by decide +kernel) (by decide +kernel)
 
-/-- **İLK SEVİYE-KALDIRMA KURTARIM AYRIMI (`fermat_d33_openOrbit_isolated_yet_rescued_in_X132`)**:
-`α₃₃ := ![1, 4, 16, 22, 25, 31]` üzerinde:
-1. **`X₃₃⁴` içinde TÜM `k : ℕ` için kapanamaz** (`∀ k, ¬ ClosesToPure33ByTwoPairSteps k 33 α₃₃`),
-2. **ANCAK `× 4` seviye-kaldırmasıyla `X₁₃₂⁴` içinde TEK ADIMDA kapanır**:
+/-- **FIRST LEVEL-LIFTING RESCUE SEPARATION (`fermat_d33_openOrbit_isolated_yet_rescued_in_X132`)**:
+On `α₃₃ := ![1, 4, 16, 22, 25, 31]`:
+1. **Cannot close inside `X₃₃⁴` for ALL `k : ℕ`** (`∀ k, ¬ ClosesToPure33ByTwoPairSteps k 33 α₃₃`),
+2. **HOWEVER, closes in a SINGLE STEP inside `X₁₃₂⁴` via `× 4` level-lifting**:
    `ClosesToPure33ByTwoPairSteps 1 132 (fun i ↦ 4 * α₃₃ i)` (`v = ![4, 64, 66, 130]` →
    `β = ![2, 16, 66, 88, 100, 124]`, `S₁ = {0, 3, 4}`, `c₁ = 74`)! -/
 theorem fermat_d33_openOrbit_isolated_yet_rescued_in_X132 :
@@ -2049,7 +2049,7 @@ theorem fermat_d33_openOrbit_isolated_yet_rescued_in_X132 :
 
 end MultiLevelDeadEndAndLevelLiftRescue
 
--- === BÖLÜM 3: 8 Yeni (`17` Toplam!) `m > 100` Evrensel (`∀ α`) Fermat 4-Katlı Kapanışı ===
+-- === SECTION 3: 8 New (`17` Total!) `m > 100` Universal (`∀ α`) Fermat 4-Fold Closure ===
 
 section Phase56HighDegreeUniversalCompleteness
 
@@ -2186,9 +2186,8 @@ private lemma s56_primitive_universal_closure_of_split {d K : ℕ} (hd : 3 ≤ d
     rwa [heq] at h1
   exact closesToPure33_of_scale (by omega) ht_cop hα.1 hcl_sc
 
-/-- `d = 33 → D = 132` seviye-kaldırma kurtarım sarmalayıcısı: her `s ∈ (ℤ/33ℤ)^×` için
-`s' := if s % 2 = 1 then s else s + 33` doğrudan `(ℤ/132ℤ)^×` içinde yer alır ve `× 4` ile
-komüte eder! -/
+/-- `d = 33 → D = 132` level-lifting rescue wrapper: for every `s ∈ (ℤ/33ℤ)^×`,
+`s' := if s % 2 = 1 then s else s + 33` lies directly in `(ℤ/132ℤ)^×` and commutes with `× 4`! -/
 private lemma s56_lift33_coprime_and_scale (s : ℕ) (hs : Nat.Coprime s 33) :
     let s' := if s % 2 = 1 then s else s + 33
     Nat.Coprime s' 132 ∧ ∀ x : ℕ, (s' * (4 * x)) % 132 = 4 * ((s * x) % 33) := by
@@ -2412,7 +2411,7 @@ private lemma s56_close_two_hop {d : ℕ} {α β₁ β₂ : Fin 6 → ℕ} {v₁
     ClosesToPure33ByTwoPairSteps 2 d α :=
   ⟨β₁, v₁, c₁, c₂, h1, ⟨β₂, v₂, c₃, c₄, h2, ⟨S₁, h33⟩⟩⟩
 
--- --- Bölen d = 3 (K = 0, tanık = 0) ---
+-- --- Divisor d = 3 (K = 0, witness = 0) ---
 private lemma prim_closed_d3 :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 3 α →
       (∀ i j : Fin 6, α i + α j ≠ 3) → tupleGcd 3 α = 1 →
@@ -2438,7 +2437,7 @@ private lemma prim_closed_d3 :
     (Or.inr (Or.inr ⟨rfl, by decide, by decide⟩)) hU hUrest hUall hW hps
     (by decide +kernel) (by decide +kernel)
 
--- --- Bölen d = 4 (K = 0, tanık = 0) ---
+-- --- Divisor d = 4 (K = 0, witness = 0) ---
 private lemma prim_closed_d4 :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 4 α →
       (∀ i j : Fin 6, α i + α j ≠ 4) → tupleGcd 4 α = 1 →
@@ -2464,7 +2463,7 @@ private lemma prim_closed_d4 :
     (Or.inr (Or.inl ⟨rfl, by decide⟩)) hU hUrest hUall hW hps
     (by decide +kernel) (by decide +kernel)
 
--- --- Bölen d = 6 (K = 0, tanık = 0) ---
+-- --- Divisor d = 6 (K = 0, witness = 0) ---
 private lemma prim_closed_d6 :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 6 α →
       (∀ i j : Fin 6, α i + α j ≠ 6) → tupleGcd 6 α = 1 →
@@ -2490,7 +2489,7 @@ private lemma prim_closed_d6 :
     (Or.inl rfl) hU hUrest hUall hW hps
     (by decide +kernel) (by decide +kernel)
 
--- --- Bölen d = 7 (K = 0, tanık = 0) ---
+-- --- Divisor d = 7 (K = 0, witness = 0) ---
 private lemma prim_closed_d7 :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 7 α →
       (∀ i j : Fin 6, α i + α j ≠ 7) → tupleGcd 7 α = 1 →
@@ -2516,7 +2515,7 @@ private lemma prim_closed_d7 :
     (Or.inl rfl) hU hUrest hUall hW hps
     (by decide +kernel) (by decide +kernel)
 
--- --- Bölen d = 8 (K = 0, tanık = 0) ---
+-- --- Divisor d = 8 (K = 0, witness = 0) ---
 private lemma prim_closed_d8 :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 8 α →
       (∀ i j : Fin 6, α i + α j ≠ 8) → tupleGcd 8 α = 1 →
@@ -2542,7 +2541,7 @@ private lemma prim_closed_d8 :
     (Or.inr (Or.inl ⟨rfl, by decide⟩)) hU hUrest hUall hW hps
     (by decide +kernel) (by decide +kernel)
 
--- --- Bölen d = 11 (K = 0, tanık = 0) ---
+-- --- Divisor d = 11 (K = 0, witness = 0) ---
 private lemma prim_closed_d11 :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 11 α →
       (∀ i j : Fin 6, α i + α j ≠ 11) → tupleGcd 11 α = 1 →
@@ -2568,7 +2567,7 @@ private lemma prim_closed_d11 :
     (Or.inl rfl) hU hUrest hUall hW hps
     (by decide +kernel) (by decide +kernel)
 
--- --- Bölen d = 12 (K = 0, tanık = 0) ---
+-- --- Divisor d = 12 (K = 0, witness = 0) ---
 private lemma prim_closed_d12 :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 12 α →
       (∀ i j : Fin 6, α i + α j ≠ 12) → tupleGcd 12 α = 1 →
@@ -2594,7 +2593,7 @@ private lemma prim_closed_d12 :
     (Or.inr (Or.inl ⟨rfl, by decide⟩)) hU hUrest hUall hW hps
     (by decide +kernel) (by decide +kernel)
 
--- --- Bölen d = 17 (K = 0, tanık = 0) ---
+-- --- Divisor d = 17 (K = 0, witness = 0) ---
 private lemma prim_closed_d17 :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 17 α →
       (∀ i j : Fin 6, α i + α j ≠ 17) → tupleGcd 17 α = 1 →
@@ -2620,7 +2619,7 @@ private lemma prim_closed_d17 :
     (Or.inl rfl) hU hUrest hUall hW hps
     (by decide +kernel) (by decide +kernel)
 
--- --- Bölen d = 19 (K = 0, tanık = 0) ---
+-- --- Divisor d = 19 (K = 0, witness = 0) ---
 private lemma prim_closed_d19 :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 19 α →
       (∀ i j : Fin 6, α i + α j ≠ 19) → tupleGcd 19 α = 1 →
@@ -2646,7 +2645,7 @@ private lemma prim_closed_d19 :
     (Or.inl rfl) hU hUrest hUall hW hps
     (by decide +kernel) (by decide +kernel)
 
--- --- Bölen d = 22 (K = 0, tanık = 0) ---
+-- --- Divisor d = 22 (K = 0, witness = 0) ---
 private lemma prim_closed_d22 :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 22 α →
       (∀ i j : Fin 6, α i + α j ≠ 22) → tupleGcd 22 α = 1 →
@@ -2672,7 +2671,7 @@ private lemma prim_closed_d22 :
     (Or.inl rfl) hU hUrest hUall hW hps
     (by decide +kernel) (by decide +kernel)
 
--- --- Bölen d = 33 (K = 1, tanık = 1) ---
+-- --- Divisor d = 33 (K = 1, witness = 1) ---
 private def inv33 (x : Nat) : Nat :=
   (bif Nat.ble x 16 then
     (bif Nat.ble x 8 then
@@ -2788,7 +2787,7 @@ private lemma prim_lifted_d33_in_X132 :
       hps hU.1 hUrest chk_d33_g3_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 34 (K = 0, tanık = 0) ---
+-- --- Divisor d = 34 (K = 0, witness = 0) ---
 private def inv34 (x : Nat) : Nat :=
   (bif Nat.ble x 16 then
     (bif Nat.ble x 8 then
@@ -2897,7 +2896,7 @@ private lemma prim_closed_d34 :
       hps hU.1 hUrest chk_d34_g2_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 37 (K = 0, tanık = 0) ---
+-- --- Divisor d = 37 (K = 0, witness = 0) ---
 private def inv37 (x : Nat) : Nat :=
   (bif Nat.ble x 18 then
     (bif Nat.ble x 9 then
@@ -2990,7 +2989,7 @@ private lemma prim_closed_d37 :
     (fun _ h ↦ by cases h) hU.1 hUrest chk_d37_g1_p0
     hmono hα hopp hprim hmem_g hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 41 (K = 0, tanık = 0) ---
+-- --- Divisor d = 41 (K = 0, witness = 0) ---
 private def inv41 (x : Nat) : Nat :=
   (bif Nat.ble x 20 then
     (bif Nat.ble x 10 then
@@ -3084,7 +3083,7 @@ private lemma prim_closed_d41 :
     (fun _ h ↦ by cases h) hU.1 hUrest chk_d41_g1_p0
     hmono hα hopp hprim hmem_g hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 43 (K = 0, tanık = 0) ---
+-- --- Divisor d = 43 (K = 0, witness = 0) ---
 private def inv43 (x : Nat) : Nat :=
   (bif Nat.ble x 21 then
     (bif Nat.ble x 10 then
@@ -3179,7 +3178,7 @@ private lemma prim_closed_d43 :
     (fun _ h ↦ by cases h) hU.1 hUrest chk_d43_g1_p0
     hmono hα hopp hprim hmem_g hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 44 (K = 1, tanık = 1) ---
+-- --- Divisor d = 44 (K = 1, witness = 1) ---
 private def inv44 (x : Nat) : Nat :=
   (bif Nat.ble x 21 then
     (bif Nat.ble x 10 then
@@ -3311,7 +3310,7 @@ private lemma prim_closed_d44 :
       hps hU.1 hUrest chk_d44_g4_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 66 (K = 2, tanık = 23) ---
+-- --- Divisor d = 66 (K = 2, witness = 23) ---
 private def inv66 (x : Nat) : Nat :=
   (bif Nat.ble x 32 then
     (bif Nat.ble x 16 then
@@ -3623,7 +3622,7 @@ private lemma prim_closed_d66 :
       hps hU.1 hUrest chk_d66_g6_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 67 (K = 0, tanık = 0) ---
+-- --- Divisor d = 67 (K = 0, witness = 0) ---
 private def inv67 (x : Nat) : Nat :=
   (bif Nat.ble x 33 then
     (bif Nat.ble x 16 then
@@ -3768,7 +3767,7 @@ private lemma prim_closed_d67 :
     (fun _ h ↦ by cases h) hU.1 hUrest chk_d67_g1_p0
     hmono hα hopp hprim hmem_g hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 68 (K = 1, tanık = 1) ---
+-- --- Divisor d = 68 (K = 1, witness = 1) ---
 private def inv68 (x : Nat) : Nat :=
   (bif Nat.ble x 33 then
     (bif Nat.ble x 16 then
@@ -3948,7 +3947,7 @@ private lemma prim_closed_d68 :
       hps hU.1 hUrest chk_d68_g4_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 111 (K = 0, tanık = 0) ---
+-- --- Divisor d = 111 (K = 0, witness = 0) ---
 private def inv111 (x : Nat) : Nat :=
   (bif Nat.ble x 55 then
     (bif Nat.ble x 27 then
@@ -4167,7 +4166,7 @@ private lemma prim_closed_d111 :
       hps hU.1 hUrest chk_d111_g3_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 119 (K = 0, tanık = 0) ---
+-- --- Divisor d = 119 (K = 0, witness = 0) ---
 private def inv119 (x : Nat) : Nat :=
   (bif Nat.ble x 59 then
     (bif Nat.ble x 29 then
@@ -4413,7 +4412,7 @@ private lemma prim_closed_d119 :
       hps hU.1 hUrest chk_d119_g7_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 123 (K = 0, tanık = 0) ---
+-- --- Divisor d = 123 (K = 0, witness = 0) ---
 private def inv123 (x : Nat) : Nat :=
   (bif Nat.ble x 61 then
     (bif Nat.ble x 30 then
@@ -4668,7 +4667,7 @@ private lemma prim_closed_d123 :
       hps hU.1 hUrest chk_d123_g3_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 129 (K = 0, tanık = 0) ---
+-- --- Divisor d = 129 (K = 0, witness = 0) ---
 private def inv129 (x : Nat) : Nat :=
   (bif Nat.ble x 64 then
     (bif Nat.ble x 32 then
@@ -4940,7 +4939,7 @@ private lemma prim_closed_d129 :
       hps hU.1 hUrest chk_d129_g3_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 132 (K = 1, tanık = 30) ---
+-- --- Divisor d = 132 (K = 1, witness = 30) ---
 private def inv132 (x : Nat) : Nat :=
   (bif Nat.ble x 65 then
     (bif Nat.ble x 32 then
@@ -5574,7 +5573,7 @@ private lemma prim_closed_d132 :
       hps hU.1 hUrest chk_d132_g12_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 133 (K = 0, tanık = 0) ---
+-- --- Divisor d = 133 (K = 0, witness = 0) ---
 private def inv133 (x : Nat) : Nat :=
   (bif Nat.ble x 66 then
     (bif Nat.ble x 33 then
@@ -5848,7 +5847,7 @@ private lemma prim_closed_d133 :
       hps hU.1 hUrest chk_d133_g7_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
--- --- Bölen d = 134 (K = 0, tanık = 0) ---
+-- --- Divisor d = 134 (K = 0, witness = 0) ---
 private def inv134 (x : Nat) : Nat :=
   (bif Nat.ble x 66 then
     (bif Nat.ble x 33 then
@@ -6142,7 +6141,7 @@ private lemma prim_closed_d134 :
       hps hU.1 hUrest chk_d134_g2_p1
       hmono hα hopp hprim hg0 hgcd' hlex1 (by omega) (hb.2)
 
--- --- Bölen d = 136 (K = 1, tanık = 1) ---
+-- --- Divisor d = 136 (K = 1, witness = 1) ---
 private def inv136 (x : Nat) : Nat :=
   (bif Nat.ble x 67 then
     (bif Nat.ble x 33 then
@@ -6486,17 +6485,17 @@ private lemma prim_closed_d136 :
       hps hU.1 hUrest chk_d136_g8_p0
       hmono hα hopp hprim hg0 hgcd' hlex1 (hb.1) (hb.2)
 
-/-- **`X₆₆⁴` PRİMİTİF (`75/75`, `≤ 2` ADIM!) EVRENSEL `∀ α` SERTİFİKASI
+/-- **`X₆₆⁴` PRIMITIVE (`75/75`, `≤ 2` STEPS!) UNIVERSAL `∀ α` CERTIFICATE
 (`fermat_X66_primitive_exhaustive_universal_closure`)**:
-`d = 66` üzerindeki tüm primitif karşıt-çiftsiz Shioda–Hodge 6-lıları (`(1, 25, 31, 37, 49, 55)`
-dahil!) `X₆₆⁴` içinde en fazla `2` iki-çiftli adımda saf `3 + 3`'e kapanır. -/
+All primitive opposite-pair-free Shioda–Hodge 6-tuples over `d = 66` (including
+`(1, 25, 31, 37, 49, 55)`!) close to pure `3 + 3` in `X₆₆⁴` in at most `2` two-pair steps. -/
 theorem fermat_X66_primitive_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 66 α → (∀ i j : Fin 6, α i + α j ≠ 66) →
       tupleGcd 66 α = 1 → ∃ k ≤ 2, ClosesToPure33ByTwoPairSteps k 66 α :=
   prim_closed_d66
 
-/-- **`X₁₁₁⁴` (`111 = 3 · 37`) TÜM BÖLENLER (`{3, 37, 111}`) EVRENSEL `∀ α` SERTİFİKASI
-(`0` ADIM — SAF `3 + 3`!) (`fermat_X111_exhaustive_universal_closure`)**. -/
+/-- **`X₁₁₁⁴` (`111 = 3 · 37`) ALL DIVISORS (`{3, 37, 111}`) UNIVERSAL `∀ α` CERTIFICATE
+(`0` STEPS — PURE `3 + 3`!) (`fermat_X111_exhaustive_universal_closure`)**. -/
 theorem fermat_X111_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 111 α → (∀ i j : Fin 6, α i + α j ≠ 111) →
       ∃ k ≤ 0, ClosesToPure33ByTwoPairSteps k 111 α := by
@@ -6509,8 +6508,8 @@ theorem fermat_X111_exhaustive_universal_closure :
   · exact prim_closed_d37 α' hsh' hopp' hprim'
   · exact prim_closed_d111 α' hsh' hopp' hprim'
 
-/-- **`X₁₁₉⁴` (`119 = 7 · 17`) TÜM BÖLENLER (`{7, 17, 119}`) EVRENSEL `∀ α` SERTİFİKASI
-(`0` ADIM — SAF `3 + 3`!) (`fermat_X119_exhaustive_universal_closure`)**. -/
+/-- **`X₁₁₉⁴` (`119 = 7 · 17`) ALL DIVISORS (`{7, 17, 119}`) UNIVERSAL `∀ α` CERTIFICATE
+(`0` STEPS — PURE `3 + 3`!) (`fermat_X119_exhaustive_universal_closure`)**. -/
 theorem fermat_X119_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 119 α → (∀ i j : Fin 6, α i + α j ≠ 119) →
       ∃ k ≤ 0, ClosesToPure33ByTwoPairSteps k 119 α := by
@@ -6523,8 +6522,8 @@ theorem fermat_X119_exhaustive_universal_closure :
   · exact prim_closed_d17 α' hsh' hopp' hprim'
   · exact prim_closed_d119 α' hsh' hopp' hprim'
 
-/-- **`X₁₂₃⁴` (`123 = 3 · 41`) TÜM BÖLENLER (`{3, 41, 123}`) EVRENSEL `∀ α` SERTİFİKASI
-(`0` ADIM — SAF `3 + 3`!) (`fermat_X123_exhaustive_universal_closure`)**. -/
+/-- **`X₁₂₃⁴` (`123 = 3 · 41`) ALL DIVISORS (`{3, 41, 123}`) UNIVERSAL `∀ α` CERTIFICATE
+(`0` STEPS — PURE `3 + 3`!) (`fermat_X123_exhaustive_universal_closure`)**. -/
 theorem fermat_X123_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 123 α → (∀ i j : Fin 6, α i + α j ≠ 123) →
       ∃ k ≤ 0, ClosesToPure33ByTwoPairSteps k 123 α := by
@@ -6537,8 +6536,8 @@ theorem fermat_X123_exhaustive_universal_closure :
   · exact prim_closed_d41 α' hsh' hopp' hprim'
   · exact prim_closed_d123 α' hsh' hopp' hprim'
 
-/-- **`X₁₂₉⁴` (`129 = 3 · 43`) TÜM BÖLENLER (`{3, 43, 129}`) EVRENSEL `∀ α` SERTİFİKASI
-(`0` ADIM — SAF `3 + 3`!) (`fermat_X129_exhaustive_universal_closure`)**. -/
+/-- **`X₁₂₉⁴` (`129 = 3 · 43`) ALL DIVISORS (`{3, 43, 129}`) UNIVERSAL `∀ α` CERTIFICATE
+(`0` STEPS — PURE `3 + 3`!) (`fermat_X129_exhaustive_universal_closure`)**. -/
 theorem fermat_X129_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 129 α → (∀ i j : Fin 6, α i + α j ≠ 129) →
       ∃ k ≤ 0, ClosesToPure33ByTwoPairSteps k 129 α := by
@@ -6551,13 +6550,13 @@ theorem fermat_X129_exhaustive_universal_closure :
   · exact prim_closed_d43 α' hsh' hopp' hprim'
   · exact prim_closed_d129 α' hsh' hopp' hprim'
 
-/-- **`X₁₃₂⁴` (`132 = 2² · 3 · 11`) TÜM 10 BÖLEN (`{3, 4, 6, 11, 12, 22, 33, 44, 66, 132}`)
-EVRENSEL `∀ α` SERTİFİKASI (`≤ 2` ADIM, İLK `d = 33 → 132` SEVİYE-KALDIRMA KURTARIMIYLA!)
+/-- **`X₁₃₂⁴` (`132 = 2² · 3 · 11`) ALL 10 DIVISORS (`{3, 4, 6, 11, 12, 22, 33, 44, 66, 132}`)
+UNIVERSAL `∀ α` CERTIFICATE (`≤ 2` STEPS, WITH FIRST `d = 33 → 132` LEVEL-LIFTING RESCUE!)
 (`fermat_X132_exhaustive_universal_closure`)**:
-`d = 33` böleninde `α₃₃ = ![1, 4, 16, 22, 25, 31]` tek başına `X₃₃⁴` içinde kapanamadığı hâlde,
-`× 4` seviye-kaldırmasıyla `X₁₃₂⁴` içinde `1` adımda kurtarılır (`prim_lifted_d33_in_X132`);
-diğer 9 bölenin tamamı (primitif `d = 66` dahil `75/75 ≤ 2` adım, primitif `d = 132` `124/124 ≤ 1`
-adım) doğrudan geri-çekimle kapanır! -/
+At the divisor `d = 33`, although `α₃₃ = ![1, 4, 16, 22, 25, 31]` cannot close inside `X₃₃⁴` alone,
+it is rescued in `1` step inside `X₁₃₂⁴` via `× 4` level-lifting (`prim_lifted_d33_in_X132`);
+all other 9 divisors (including primitive `d = 66` with `75/75 ≤ 2` steps, primitive `d = 132` with `124/124 ≤ 1`
+step) close directly by pullback! -/
 theorem fermat_X132_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 132 α → (∀ i j : Fin 6, α i + α j ≠ 132) →
       ∃ k ≤ 2, ClosesToPure33ByTwoPairSteps k 132 α := by
@@ -6589,8 +6588,8 @@ theorem fermat_X132_exhaustive_universal_closure :
   · obtain ⟨k, hk, h⟩ := prim_closed_d132 α' hsh' hopp' hprim'
     exact ⟨k, by omega, by simpa using h⟩
 
-/-- **`X₁₃₃⁴` (`133 = 7 · 19`) TÜM BÖLENLER (`{7, 19, 133}`) EVRENSEL `∀ α` SERTİFİKASI
-(`0` ADIM — SAF `3 + 3`!) (`fermat_X133_exhaustive_universal_closure`)**. -/
+/-- **`X₁₃₃⁴` (`133 = 7 · 19`) ALL DIVISORS (`{7, 19, 133}`) UNIVERSAL `∀ α` CERTIFICATE
+(`0` STEPS — PURE `3 + 3`!) (`fermat_X133_exhaustive_universal_closure`)**. -/
 theorem fermat_X133_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 133 α → (∀ i j : Fin 6, α i + α j ≠ 133) →
       ∃ k ≤ 0, ClosesToPure33ByTwoPairSteps k 133 α := by
@@ -6603,8 +6602,8 @@ theorem fermat_X133_exhaustive_universal_closure :
   · exact prim_closed_d19 α' hsh' hopp' hprim'
   · exact prim_closed_d133 α' hsh' hopp' hprim'
 
-/-- **`X₁₃₄⁴` (`134 = 2 · 67`) TÜM BÖLENLER (`{67, 134}`) EVRENSEL `∀ α` SERTİFİKASI
-(`0` ADIM — SAF `3 + 3`!) (`fermat_X134_exhaustive_universal_closure`)**. -/
+/-- **`X₁₃₄⁴` (`134 = 2 · 67`) ALL DIVISORS (`{67, 134}`) UNIVERSAL `∀ α` CERTIFICATE
+(`0` STEPS — PURE `3 + 3`!) (`fermat_X134_exhaustive_universal_closure`)**. -/
 theorem fermat_X134_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 134 α → (∀ i j : Fin 6, α i + α j ≠ 134) →
       ∃ k ≤ 0, ClosesToPure33ByTwoPairSteps k 134 α := by
@@ -6616,8 +6615,8 @@ theorem fermat_X134_exhaustive_universal_closure :
   · exact prim_closed_d67 α' hsh' hopp' hprim'
   · exact prim_closed_d134 α' hsh' hopp' hprim'
 
-/-- **`X₁₃₆⁴` (`136 = 8 · 17`) TÜM BÖLENLER (`{4, 8, 17, 34, 68, 136}`) EVRENSEL `∀ α` SERTİFİKASI
-(`≤ 1` ADIM!) (`fermat_X136_exhaustive_universal_closure`)**. -/
+/-- **`X₁₃₆⁴` (`136 = 8 · 17`) ALL DIVISORS (`{4, 8, 17, 34, 68, 136}`) UNIVERSAL `∀ α` CERTIFICATE
+(`≤ 1` STEP!) (`fermat_X136_exhaustive_universal_closure`)**. -/
 theorem fermat_X136_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 136 α → (∀ i j : Fin 6, α i + α j ≠ 136) →
       ∃ k ≤ 1, ClosesToPure33ByTwoPairSteps k 136 α := by
@@ -6633,19 +6632,19 @@ theorem fermat_X136_exhaustive_universal_closure :
   · exact prim_closed_d68 α' hsh' hopp' hprim'
   · exact prim_closed_d136 α' hsh' hopp' hprim'
 
-/-- **FAZ 56D ANA SENTEZİ: GENEL FERMAT HİPERYÜZEYİ ŞEMASI (`∀ n, d ≥ 1`) + `d = 70 #3*`
-`m = 1..6` ÇOK-SEVİYELİ ÇIKMAZ DUVARI + `d = 33 → X₁₃₂⁴` İLK SEVİYE-KALDIRMA KURTARIMI +
-8 YENİ (`17` TOPLAM!) `m > 100` EVRENSEL (`∀ α`) FERMAT 4-KATLI SERTİFİKASI
+/-- **PHASE 56D MASTER SYNTHESIS: GENERAL FERMAT HYPERSURFACE SCHEME (`∀ n, d ≥ 1`) + `d = 70 #3*`
+`m = 1..6` MULTI-LEVEL DEAD-END WALL + `d = 33 → X₁₃₂⁴` FIRST LEVEL-LIFTING RESCUE +
+8 NEW (`17` TOTAL!) `m > 100` UNIVERSAL (`∀ α`) FERMAT 4-FOLD CERTIFICATES
 (`fermat_phase56_general_scheme_d70_wall_and_eight_highDegree_master_synthesis`)**:
-1. Her `n ≤ 3` ve `d ≥ 1` için genel düzgün projektif Fermat hiperyüzeyi şeması
-   `fermatHypersurfaceToSpecC n d` üzerinde resmi Clay Hodge Varsayımı koşulsuz geçerlidir,
-2. `d = 70 #3*` için `m ∈ {1, 2, 3, 4, 5, 6}` (`D ∈ {70, 140, 210, 280, 350, 420}`) seviyelerinin
-   tamamında tüm `k : ℕ` için iki-çiftli saf `3 + 3` kapanışı imkânsızdır,
-3. `α₃₃ = ![1, 4, 16, 22, 25, 31]` `X₃₃⁴` içinde hiçbir `k : ℕ` için kapanamazken, `× 4` ile
-   `X₁₃₂⁴` içinde tam `1` adımda saf `3 + 3`'e kurtarılır,
-4. `8` yeni yüksek dereceli (`m > 100`) Fermat 4-katlısının (`111, 119, 123, 129, 132, 133,
-   134, 136`) tamamı — Faz 54–55'teki `9` dereceyle birlikte toplam **`17` adet `m > 100`
-   derece**! — tüm bölenleri boyunca evrensel `∀ α` olarak kapanır! -/
+1. For every `n ≤ 3` and `d ≥ 1`, the formal Clay Hodge Conjecture holds unconditionally on the
+   general smooth projective Fermat hypersurface scheme `fermatHypersurfaceToSpecC n d`,
+2. For `d = 70 #3*`, across all levels `m ∈ {1, 2, 3, 4, 5, 6}` (`D ∈ {70, 140, 210, 280, 350, 420}`),
+   two-pair pure `3 + 3` closure is impossible for all `k : ℕ`,
+3. While `α₃₃ = ![1, 4, 16, 22, 25, 31]` cannot close inside `X₃₃⁴` for any `k : ℕ`, it is
+   rescued to pure `3 + 3` in `X₁₃₂⁴` via `× 4` in exactly `1` step,
+4. All `8` new high-degree (`m > 100`) Fermat 4-folds (`111, 119, 123, 129, 132, 133,
+   134, 136`) — together with the `9` degrees from Phases 54–55, a total of **`17` degrees
+   with `m > 100`**! — close universally `∀ α` across all their divisors! -/
 theorem fermat_phase56_general_scheme_d70_wall_and_eight_highDegree_master_synthesis :
     (∀ (n d : ℕ), n ≤ 3 → ∀ (hd : 1 ≤ d),
       letI : SmoothOfRelativeDimension n (fermatHypersurfaceToSpecC.{0} n d) :=

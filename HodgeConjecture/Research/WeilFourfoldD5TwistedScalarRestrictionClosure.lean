@@ -8,44 +8,44 @@ module
 public import HodgeConjecture.Research.WeilGeneralFieldD11D6AndUniversalWallsClosure
 
 /-!
-# Faz 67-A: `K = ℚ(√(-5))` (`D = 5`, `m = 2`) Bükümlü Skaler Kısıtlama Çift Pozitif Kapanışı —
-# `G_{H₄}` (`d = 8`, Açık `4/4`) ve `G₄₈₀` (`d = 4`, Kodim-1 `3/4` & 1-Terimli Étale `C₂₀`)
+# Phase 67-A: `K = ℚ(√(-5))` (`D = 5`, `m = 2`) Twisted Scalar Restriction Dual Positive Closure —
+# `G_{H₄}` (`d = 8`, Open `4/4`) and `G₄₈₀` (`d = 4`, Codim-1 `3/4` & 1-Term Étale `C₂₀`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, sıfır koherent demet / `Ext²₀` /
-`ch₂(E)` / Milne / Markman!), `K = ℚ(√(-5))` (`D = 5`, sınıf sayısı `h = 2`) cismi üzerindeki
-**bölünmüş Weil 4-katlıları** için **Bükümlü Skaler Kısıtlama** (Twisted Scalar Restriction:
-`L = ℚ(i, √5) / K = ℚ(√(-5))` üzerinde `τ : i ↦ -i, √5 ↦ -√5` Galois involüsyonu ile
-`G ⊂ U(d, K)`) mekanizmasının iki pozitif çekirdek kapanışını biçimselleştirir:
+This standalone research module **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, zero coherent sheaves / `Ext²₀` /
+`ch₂(E)` / Milne / Markman!) formalizes two positive kernel closures of the **Twisted Scalar
+Restriction** mechanism (`G ⊂ U(d, K)` via the Galois involution `τ : i ↦ -i, √5 ↦ -√5` on
+`L = ℚ(i, √5) / K = ℚ(√(-5))`) for **split Weil 4-folds** over `K = ℚ(√(-5))` (`D = 5`,
+class number `h = 2`):
 
-1. **Bölüm 1 — `K = ℚ(√(-5))` TÜM Bölünmüş Weil 4-Katlıları (`G_{H₄} = ⟨Z₈, W(H₄), TAU₈⟩`,
-   `|G| = 57.600`, `d = 8`, AÇIK BASKINLIK `4/4`)**:
-   - `wh4_twisted_scalar_restriction_unitary_and_split_parabolicH`: `H_V = I₈` standart üniter
-     `8×8` `ℤ[√(-5)]` gösterimi (`Z₈² = -I`, `TAU₈² = I`, `TAU₈ Z₈ TAU₈ = -Z₈`), `7`-dallı açık
-     monodromi (`r_a, r_b, t₁, t₂, u`, `t₁ t₂ u = I`, `tr(r_a) = tr(r_b) = 4`,
-     `tr(t₁) = tr(t₂) = tr(u) = 0`), `(2, 2)` imzalı `H_par` ve
-     `det(H_par) = 75/32 = 25 · (1/8)² · Nm(1 + √(-5))` (**%100 bölünmüş**!).
-   - `wh4_fayMsum_posDef_and_open_rank_four`: `M_sum` Cholesky pozitif tanımlılığı
-     (`d = [29/6, 28/29] > 0`) ve `4×4` Fay Jacobian'ı **`finrank = 4 / 4`** (açık baskınlık).
-   - `wh4_brauer_2term_h1_h2_z20_exact_m1_certificate`: `ℤ[ζ₂₀]` içinde `z20SqrtM5² = -5`,
-     `H₁` (`200` elemanlı étale alt-grup) `= (1, 0, 1, 1)` ve `H₂` (`120` elemanlı alt-grup)
-     `= (0, 0, 1, 1)` kesin karakter iç-çarpım toplamlarıyla **`H₁ - H₂ = (1, 0, 0, 0)`**
-     (2-terimli `±1` tamsayı `m = 1` Brauer sertifikası), `2 ≢ 0 (mod 20)` ve
+1. **Section 1 — `K = ℚ(√(-5))` ALL Split Weil 4-Folds (`G_{H₄} = ⟨Z₈, W(H₄), TAU₈⟩`,
+   `|G| = 57,600`, `d = 8`, OPEN DOMINANCE `4/4`)**:
+   - `wh4_twisted_scalar_restriction_unitary_and_split_parabolicH`: `H_V = I₈` standard unitary
+     `8×8` `ℤ[√(-5)]`-representation (`Z₈² = -I`, `TAU₈² = I`, `TAU₈ Z₈ TAU₈ = -Z₈`), `7`-branch open
+     monodromy (`r_a, r_b, t₁, t₂, u`, `t₁ t₂ u = I`, `tr(r_a) = tr(r_b) = 4`,
+     `tr(t₁) = tr(t₂) = tr(u) = 0`), `H_par` of signature `(2, 2)`, and
+     `det(H_par) = 75/32 = 25 · (1/8)² · Nm(1 + √(-5))` (**100% split**!).
+   - `wh4_fayMsum_posDef_and_open_rank_four`: `M_sum` Cholesky positive definiteness
+     (`d = [29/6, 28/29] > 0`) and `4×4` Fay Jacobian **`finrank = 4 / 4`** (open dominance).
+   - `wh4_brauer_2term_h1_h2_z20_exact_m1_certificate`: Within `ℤ[ζ₂₀]`, `z20SqrtM5² = -5`,
+     `H₁` (`200`-element étale subgroup) `= (1, 0, 1, 1)` and `H₂` (`120`-element subgroup)
+     `= (0, 0, 1, 1)` with exact character inner-product sums yielding **`H₁ - H₂ = (1, 0, 0, 0)`**
+     (2-term `±1` integer `m = 1` Brauer certificate), `2 ≢ 0 (mod 20)`, and
      `(1 + √(-5))⁴ = -4 - 16√(-5) ∉ ℚ`!
 
-2. **Bölüm 2 — `K = ℚ(√(-5))` Kodim-1 Bölünmüş Weil 4-Katlıları (`G₄₈₀ = ⟨Z₄, SL₂(5), TAU₄⟩`,
-   `|G| = 480`, `d = 4`, Kodim-1 `3/4` & 1-Terimli %100-Étale `C₂₀`)**:
-   - `g480_twisted_sl25_generators_unitary_and_split_parabolicH`: `H_V = I₄` standart üniter
-     `4×4` `ℤ[√(-5)]` gösterimi (`Z₄² = -I`, `TAU₄² = I`, `TAU₄ Z₄ TAU₄ = -Z₄`), `3` üreten
-     çift-yansıma `g₁, g₂, g₃` (`gᵢ² = I`, `tr = 0`, tüm `G₄₈₀` üreteçlerinin açık kelimeleri),
-     `(2, 2)` imzalı `H_par` ve `det(H_par) = 75/2 = 25 · (1/2)² · Nm(1 + √(-5))`!
-   - `g480_fayMsum_posDef_and_codim1_rank_three`: `M_sum` Cholesky pozitif tanımlılığı
-     (`d = [7/2, 124/21] > 0`) ve `4×3` Fay Jacobian'ının sol-tersiyle **`finrank = 3 / 3`**!
-   - `g480_charTable_18x18_fs_and_etale_c20_identity`: Tam `18×18` karakter tablosu dikliği
-     (`∑ |C_k| = 480`, `324/324` çift), `V₄` dışındaki tüm `16/16` indirgenemez için **`FS = +1`**,
-     tüm `18/18` sınıfta 1-terimli `Ind_{C₂₀}^{G₄₈₀}(ψ₁) = V₄ ⊕ W₁(8) ⊕ W₂(12)` özdeşliği ve
-     `C₂₀` elemanlarının çift-yansıma sınıfları `{2, 3, 4}` ile kesin ayrıklığı (%100 étale).
-   - `weilFourfold_phase67_d5_twisted_scalar_restriction_master_synthesis`: Ana sentez teoremi.
+2. **Section 2 — `K = ℚ(√(-5))` Codim-1 Split Weil 4-Folds (`G₄₈₀ = ⟨Z₄, SL₂(5), TAU₄⟩`,
+   `|G| = 480`, `d = 4`, Codim-1 `3/4` & 1-Term 100%-Étale `C₂₀`)**:
+   - `g480_twisted_sl25_generators_unitary_and_split_parabolicH`: `H_V = I₄` standard unitary
+     `4×4` `ℤ[√(-5)]`-representation (`Z₄² = -I`, `TAU₄² = I`, `TAU₄ Z₄ TAU₄ = -Z₄`), `3` generating
+     bireflections `g₁, g₂, g₃` (`gᵢ² = I`, `tr = 0`, explicit words for all `G₄₈₀` generators),
+     `H_par` of signature `(2, 2)`, and `det(H_par) = 75/2 = 25 · (1/2)² · Nm(1 + √(-5))`!
+   - `g480_fayMsum_posDef_and_codim1_rank_three`: `M_sum` Cholesky positive definiteness
+     (`d = [7/2, 124/21] > 0`) and `4×3` Fay Jacobian with left-inverse **`finrank = 3 / 3`**!
+   - `g480_charTable_18x18_fs_and_etale_c20_identity`: Full `18×18` character table orthogonality
+     (`∑ |C_k| = 480`, `324/324` pairs), **`FS = +1`** for all `16/16` irreducibles other than `V₄`,
+     1-term identity `Ind_{C₂₀}^{G₄₈₀}(ψ₁) = V₄ ⊕ W₁(8) ⊕ W₂(12)` on all `18/18` classes, and
+     exact disjointness of `C₂₀` elements from the bireflection classes `{2, 3, 4}` (100% étale).
+   - `weilFourfold_phase67_d5_twisted_scalar_restriction_master_synthesis`: Master synthesis theorem.
 -/
 
 @[expose] public section
@@ -55,11 +55,11 @@ open HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 0: `ℤ[ζ₂₀]` Siklotomik Halkası & `ℤ[√(-5)]` Yardımcıları ===
+-- === SECTION 0: `ℤ[ζ₂₀]` Cyclotomic Ring & `ℤ[√(-5)]` Helpers ===
 
 section Phase67Z20Helpers
 
-/-- `ℤ[ζ₂₀]` (`Φ₂₀(x) = x⁸ - x⁶ + x⁴ - x² + 1`) birim elemanı `1`. -/
+/-- Unit element `1` of `ℤ[ζ₂₀]` (`Φ₂₀(x) = x⁸ - x⁶ + x⁴ - x² + 1`). -/
 def z20One : Fin 8 → ℤ := ![1, 0, 0, 0, 0, 0, 0, 0]
 
 /-- `ℤ[ζ₂₀]` üreteci `ζ₂₀`. -/
@@ -68,13 +68,13 @@ def z20Gen : Fin 8 → ℤ := ![0, 1, 0, 0, 0, 0, 0, 0]
 /-- `ℤ[ζ₂₀]` toplama. -/
 def z20Add (u v : Fin 8 → ℤ) : Fin 8 → ℤ := fun i ↦ u i + v i
 
-/-- `ℤ[ζ₂₀]` çıkarma. -/
+/-- Subtraction in `ℤ[ζ₂₀]`. -/
 def z20Sub (u v : Fin 8 → ℤ) : Fin 8 → ℤ := fun i ↦ u i - v i
 
-/-- `ℤ[ζ₂₀]` tamsayı skaler çarpımı. -/
+/-- Integer scalar multiplication in `ℤ[ζ₂₀]`. -/
 def z20Scale (c : ℤ) (u : Fin 8 → ℤ) : Fin 8 → ℤ := fun i ↦ c * u i
 
-/-- `ℤ[ζ₂₀]` (`Φ₂₀(x) = x⁸ - x⁶ + x⁴ - x² + 1`, `ζ₂₀¹⁰ = -1`) halkasında kesin çarpım. -/
+/-- Exact multiplication in the ring `ℤ[ζ₂₀]` (`Φ₂₀(x) = x⁸ - x⁶ + x⁴ - x² + 1`, `ζ₂₀¹⁰ = -1`). -/
 def z20Mul (u v : Fin 8 → ℤ) : Fin 8 → ℤ := fun k ↦
   let r0 := u 0 * v 0
   let r1 := u 0 * v 1 + u 1 * v 0
@@ -104,12 +104,12 @@ def z20Mul (u v : Fin 8 → ℤ) : Fin 8 → ℤ := fun k ↦
   | 6 => r6 + r8
   | 7 => r7 + r9
 
-/-- `ℤ[ζ₂₀]` içinde `ζ₂₀^k` kuvveti. -/
+/-- Power `ζ₂₀^k` in `ℤ[ζ₂₀]`. -/
 def z20Pow : ℕ → (Fin 8 → ℤ)
   | 0 => z20One
   | k + 1 => z20Mul (z20Pow k) z20Gen
 
-/-- `ζ₂₀^k` (`k : Fin 20`) için `O(1)` kesin tablo. -/
+/-- `O(1)` exact table for `ζ₂₀^k` (`k : Fin 20`). -/
 def z20PowTable (k : Fin 20) : Fin 8 → ℤ :=
   let r := k.val % 10
   let sgn : ℤ := if k.val < 10 then 1 else -1
@@ -135,14 +135,14 @@ lemma z20Pow_eq_table (k : Fin 20) : z20Pow k.val = z20PowTable k := by
     rw [ih (by omega)]
     exact hnext ⟨n, by omega⟩
 
-/-- `ℤ[ζ₂₀]` içinde `√(-5) = 2 ζ₂₀³ - ζ₂₀⁵ + 2 ζ₂₀⁷` (`(z20SqrtM5)² = -5`). -/
+/-- `√(-5) = 2 ζ₂₀³ - ζ₂₀⁵ + 2 ζ₂₀⁷` in `ℤ[ζ₂₀]` (`(z20SqrtM5)² = -5`). -/
 def z20SqrtM5 : Fin 8 → ℤ := ![0, 0, 0, 2, 0, -1, 0, 2]
 
-/-- `ℤ[√(-5)] → ℤ[ζ₂₀]` kanonik halka gömülmesi `(a, b) ↦ a · 1 + b · √(-5)`. -/
+/-- Canonical ring embedding `ℤ[√(-5)] → ℤ[ζ₂₀]` given by `(a, b) ↦ a · 1 + b · √(-5)`. -/
 def q5ToZ20 (x : ℤ × ℤ) : Fin 8 → ℤ :=
   fun i ↦ x.1 * z20One i + x.2 * z20SqrtM5 i
 
-/-- `ℤ[√(-5)]` içinde Hermit iç-çarpım bileşeni `x · conj(y)`. -/
+/-- Hermitian inner-product component `x · conj(y)` in `ℤ[√(-5)]`. -/
 def q5Inner (x y : ℤ × ℤ) : ℤ × ℤ :=
   (x.1 * y.1 + 5 * x.2 * y.2, x.2 * y.1 - x.1 * y.2)
 
@@ -161,7 +161,7 @@ lemma z20Mul_assoc_scale (c : ℤ) (u v : Fin 8 → ℤ) :
 lemma z20Mul_comm (u v : Fin 8 → ℤ) : z20Mul u v = z20Mul v u := by
   funext k; fin_cases k <;> (simp only [z20Mul]; ring)
 
-/-- `ζ₂₀^{5 az} ∈ {±1, ±ζ₂₀⁵}` ile çarpımda birleşmelilik (`O(1)`). -/
+/-- Associativity under multiplication by `ζ₂₀^{5 az} ∈ {±1, ±ζ₂₀⁵}` (`O(1)`). -/
 lemma z20Mul_iPow_assoc (az : Fin 4) (u w : Fin 8 → ℤ) :
     z20Mul (z20Mul (z20PowTable ⟨(5 * az.val) % 20, by omega⟩) u) w =
       z20Mul u (z20Mul (z20PowTable ⟨(5 * az.val) % 20, by omega⟩) w) := by
@@ -180,8 +180,8 @@ lemma z20Mul_iNegPow_assoc (az : Fin 4) (u w : Fin 8 → ℤ) :
   · funext k; fin_cases k <;> simp [z20Mul, z20PowTable]
   · funext k; fin_cases k <;> (simp [z20Mul, z20PowTable]; ring)
 
-/-- `H₁` (`az ∈ Fin 4`) karakter toplamında `ζ₂₀^{±5 az} · (ζ₂₀^{-(5 az + e)} - ζ₂₀^{5 az + e})`
-    toplamının `4 ζ₂₀^{-e}` ve `-4 ζ₂₀^e` olarak kapalı çöküşü (`O(1)`). -/
+/-- Closed-form collapse of the sum `ζ₂₀^{±5 az} · (ζ₂₀^{-(5 az + e)} - ζ₂₀^{5 az + e})`
+    to `4 ζ₂₀^{-e}` and `-4 ζ₂₀^e` in the `H₁` (`az ∈ Fin 4`) character sum (`O(1)`). -/
 lemma z20_az4_collapse (tp tm : Fin 8 → ℤ) (e : Fin 20) (i : Fin 8) :
     (∑ az : Fin 4,
       z20Mul
@@ -235,7 +235,7 @@ lemma z20_az4_collapse (tp tm : Fin 8 → ℤ) (e : Fin 20) (i : Fin 8) :
   simp only [z20Scale]
   ring
 
-/-- `H₂` (`az ∈ Fin 2`) karakter toplamında `2 ζ₂₀^{-e}` ve `-2 ζ₂₀^e` kapalı çöküşü (`O(1)`). -/
+/-- Closed-form collapse to `2 ζ₂₀^{-e}` and `-2 ζ₂₀^e` in the `H₂` (`az ∈ Fin 2`) character sum (`O(1)`). -/
 lemma z20_az2_collapse (tp tm : Fin 8 → ℤ) (e : Fin 20) (i : Fin 8) :
     (∑ az : Fin 2,
       z20Mul
@@ -293,7 +293,7 @@ lemma z20_az2_collapse (tp tm : Fin 8 → ℤ) (e : Fin 20) (i : Fin 8) :
 
 end Phase67Z20Helpers
 
--- === BÖLÜM 1: `K = ℚ(√(-5))` — `G_{H₄}` (`d = 8`, Açık `4/4` & 2-Terimli `±1` Brauer) ===
+-- === SECTION 1: `K = ℚ(√(-5))` — `G_{H₄}` (`d = 8`, Open `4/4` & 2-Term `±1` Brauer) ===
 
 section GH4D5OpenClosure
 
@@ -319,7 +319,7 @@ def wh4Tau8Int : Matrix (Fin 8) (Fin 8) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (0, 0), (0, 0), (1, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (-1, 0), (0, 0), (0, 0)]
 
-/-- `4 · r_a` (`W(H₄)` yansıması, `tr = 4`, `r_a² = I`). -/
+/-- `4 · r_a` (`W(H₄)` reflection, `tr = 4`, `r_a² = I`). -/
 def wh4RaInt : Matrix (Fin 8) (Fin 8) (ℤ × ℤ) := !![
   (1, 0), (0, -1), (-2, 0), (0, 0), (0, 0), (0, 0), (-1, 0), (0, -1);
   (0, 1), (1, 0), (0, 0), (-2, 0), (0, 0), (0, 0), (0, 1), (-1, 0);
@@ -330,7 +330,7 @@ def wh4RaInt : Matrix (Fin 8) (Fin 8) (ℤ × ℤ) := !![
   (-1, 0), (0, -1), (1, 0), (0, -1), (0, 0), (0, 0), (2, 0), (0, 0);
   (0, 1), (-1, 0), (0, 1), (1, 0), (0, 0), (0, 0), (0, 0), (2, 0)]
 
-/-- `4 · r_b` (`W(H₄)` yansıması, `tr = 4`, `r_b² = I`). -/
+/-- `4 · r_b` (`W(H₄)` reflection, `tr = 4`, `r_b² = I`). -/
 def wh4RbInt : Matrix (Fin 8) (Fin 8) (ℤ × ℤ) := !![
   (1, 0), (0, -1), (-2, 0), (0, 0), (0, 0), (0, 0), (1, 0), (0, 1);
   (0, 1), (1, 0), (0, 0), (-2, 0), (0, 0), (0, 0), (0, -1), (1, 0);
@@ -374,52 +374,52 @@ def wh4UInt : Matrix (Fin 8) (Fin 8) (ℤ × ℤ) := !![
   (0, 1), (1, 0), (0, -1), (1, 0), (0, 0), (-2, 0), (0, 0), (0, 0);
   (-1, 0), (0, 1), (-1, 0), (0, -1), (2, 0), (0, 0), (0, 0), (0, 0)]
 
-/-- `4 · H_par` (`G_{H₄}` 7-dallı parabolik Hermit formu, `(2, 2)`). -/
+/-- `4 · H_par` (`G_{H₄}` 7-branch parabolic Hermitian form, `(2, 2)`). -/
 def wh4HparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (5, 1), (5, -1);
   (0, 0), (0, 0), (0, 0), (0, -2);
   (5, -1), (0, 0), (0, 0), (10, -2);
   (5, 1), (0, 2), (10, 2), (0, 0)]
 
-/-- `30 · P_par` (`G_{H₄}` köşegenleştirme geçiş matrisi). -/
+/-- `30 · P_par` (`G_{H₄}` diagonalization transition matrix). -/
 def wh4PparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (30, 0), (0, 0), (30, 0), (0, 0);
   (-15, 3), (0, 0), (15, 3), (0, 0);
   (-60, 0), (0, 0), (-20, -10), (30, 0);
   (0, 6), (30, 0), (-5, 2), (0, -3)]
 
-/-- `70 · L_par` (`G_{H₄}` `PLU` alt-üçgensel çarpanı). -/
+/-- `70 · L_par` (`G_{H₄}` `PLU` lower-triangular factor). -/
 def wh4LparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (70, 0), (0, 0), (0, 0), (0, 0);
   (0, 14), (70, 0), (0, 0), (0, 0);
   (-140, 0), (0, 0), (70, 0), (0, 0);
   (-35, 7), (0, 0), (40, 10), (70, 0)]
 
-/-- `210 · U_par` (`G_{H₄}` `PLU` üst-üçgensel çarpanı). -/
+/-- `210 · U_par` (`G_{H₄}` `PLU` upper-triangular factor). -/
 def wh4UparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (210, 0), (0, 0), (210, 0), (0, 0);
   (0, 0), (210, 0), (-35, -28), (0, -21);
   (0, 0), (0, 0), (280, -70), (210, 0);
   (0, 0), (0, 0), (0, 0), (-120, -30)]
 
-/-- `6 · M_sum` (`G_{H₄}` 2-düğümlü Fay monodromi toplamı). -/
+/-- `6 · M_sum` (`G_{H₄}` 2-node Fay monodromy sum). -/
 def wh4MsumInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (29, 0), (-6, -9);
   (-6, 9), (21, 0)]
 
-/-- `29 · U_Msum` (`G_{H₄}` `M_sum` Cholesky üst-üçgensel çarpanı). -/
+/-- `29 · U_Msum` (`G_{H₄}` `M_sum` Cholesky upper-triangular factor). -/
 def wh4MsumUInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (29, 0), (-6, -9);
   (0, 0), (29, 0)]
 
-/-- Sütun-ölçekli `4×4` Fay Jacobian matrisi `J₄` (`G_{H₄}`). -/
+/-- Column-scaled `4×4` Fay Jacobian matrix `J₄` (`G_{H₄}`). -/
 def wh4J4RawInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (10, 0), (3, 0), (-59175, 0), (-1583825, 0);
   (-3, -3), (0, -1), (32274, 19314), (-3250, 490150);
   (-3, 3), (0, 1), (32274, -19314), (-3250, -490150);
   (6, 0), (3, 0), (-51813, 0), (-1149075, 0)]
 
-/-- `wh4J4RawInt` için tam sağ-ters (`prod = 298620000 · I₄`). -/
+/-- Exact right-inverse for `wh4J4RawInt` (`prod = 298620000 · I₄`). -/
 def wh4J4InvInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (10391976000, 0), (-149310000, -4216514400),
     (-149310000, 4216514400), (3663072000, 0);
@@ -430,7 +430,7 @@ def wh4J4InvInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (78435, 0), (-1215, -32103),
     (-1215, 32103), (28575, 0)]
 
-/-- `ℂ` üzerinde normalize `G_{H₄}` üreteçleri, Hermit formlar ve `J₄`. -/
+/-- Normalized `G_{H₄}` generators, Hermitian forms, and `J₄` over `ℂ`. -/
 noncomputable def wh4Z8C : Matrix (Fin 8) (Fin 8) ℂ := qMatToC 5 wh4Z8Int
 noncomputable def wh4Tau8C : Matrix (Fin 8) (Fin 8) ℂ := qMatToC 5 wh4Tau8Int
 noncomputable def wh4RaC : Matrix (Fin 8) (Fin 8) ℂ := (4 : ℂ)⁻¹ • qMatToC 5 wh4RaInt
@@ -443,14 +443,14 @@ noncomputable def wh4MsumC : Matrix (Fin 2) (Fin 2) ℂ := (6 : ℂ)⁻¹ • qM
 noncomputable def wh4J4RawC : Matrix (Fin 4) (Fin 4) ℂ := qMatToC 5 wh4J4RawInt
 noncomputable def wh4J4InvC : Matrix (Fin 4) (Fin 4) ℂ := qMatToC 5 wh4J4InvInt
 
-/-- **TEOREM 1A (`wh4_twisted_scalar_restriction_unitary_and_split_parabolicH`)**:
-`K = ℚ(√(-5))` üzerinde `G_{H₄} = ⟨Z₈, W(H₄), TAU₈⟩` (`d = 8`) için:
-1. Tüm `7` matris `H_V = I₈` altında kesin üniterdir (`Mᴴ * M = 1`),
-2. Bükümlü skaler kısıtlama cebiri: `Z₈² = -I`, `TAU₈² = I`, `TAU₈ Z₈ TAU₈ = -Z₈`,
-3. `7`-dallı monodromi: `r_a² = r_b² = t₁² = t₂² = u² = I`, `t₁ t₂ u = I`,
+/-- **THEOREM 1A (`wh4_twisted_scalar_restriction_unitary_and_split_parabolicH`)**:
+For `G_{H₄} = ⟨Z₈, W(H₄), TAU₈⟩` (`d = 8`) over `K = ℚ(√(-5))`:
+1. All `7` matrices are strictly unitary under `H_V = I₈` (`Mᴴ * M = 1`),
+2. Twisted scalar restriction algebra: `Z₈² = -I`, `TAU₈² = I`, `TAU₈ Z₈ TAU₈ = -Z₈`,
+3. `7`-branch monodromy: `r_a² = r_b² = t₁² = t₂² = u² = I`, `t₁ t₂ u = I`,
    `tr(r_a) = tr(r_b) = 4`, `tr(t₁) = tr(t₂) = tr(u) = 0`,
-4. `(2, 2)` imzalı `H_par` için **`det(H_par) = 75/32 = 25 · (1/8)² · Nm(1 + √(-5))`**
-   (**%100 bölünmüş**!). -/
+4. For `H_par` of signature `(2, 2)`, **`det(H_par) = 75/32 = 25 · (1/8)² · Nm(1 + √(-5))`**
+   (**100% split**!). -/
 theorem wh4_twisted_scalar_restriction_unitary_and_split_parabolicH :
     (wh4Z8Cᴴ * wh4Z8C = 1 ∧ wh4Tau8Cᴴ * wh4Tau8C = 1 ∧
       wh4RaCᴴ * wh4RaC = 1 ∧ wh4RbCᴴ * wh4RbC = 1 ∧
@@ -626,10 +626,10 @@ theorem wh4_twisted_scalar_restriction_unitary_and_split_parabolicH :
     ⟨hTrRa, hTrRb, hTrT1, hTrT2, hTrU⟩,
     hDetPar, hSplit⟩
 
-/-- **TEOREM 1B (`wh4_fayMsum_posDef_and_open_rank_four`)**:
-`G_{H₄}` 2-düğümlü Fay dejenerasyonunda `M_sum = M₁ + M₂` kesin pozitif tanımlıdır
-(`d = [29/6, 28/29] > 0`), `J₄`'ün ilk iki sütunundan doğrudan üretilir ve `4×4` Fay
-Jacobian'ı **`Module.finrank ℂ (LinearMap.range wh4J4RawC.mulVecLin) = 4`** (**AÇIK `4/4`**)! -/
+/-- **THEOREM 1B (`wh4_fayMsum_posDef_and_open_rank_four`)**:
+In the `G_{H₄}` 2-node Fay degeneration, `M_sum = M₁ + M₂` is strictly positive definite
+(`d = [29/6, 28/29] > 0`), is generated directly from the first two columns of `J₄`, and the
+`4×4` Fay Jacobian satisfies **`Module.finrank ℂ (LinearMap.range wh4J4RawC.mulVecLin) = 4`** (**OPEN `4/4`**)! -/
 theorem wh4_fayMsum_posDef_and_open_rank_four :
     (∀ i j : Fin 2, wh4MsumInt i j =
       qAdd (qScale 2 (wh4J4RawInt ⟨2 * i.val + j.val, by omega⟩ 0))
@@ -670,7 +670,7 @@ theorem wh4_fayMsum_posDef_and_open_rank_four :
     (298620000 : ℂ) (by norm_num) hJ4C
   exact ⟨hLink, hMpos, hJ4C, hRank.1, hRank.2⟩
 
-/-- `2I` mertebe-5 alt-grubu `⟨g₅⟩` için `ℤ[ζ₂₀]` iz tabloları (`2a, 2b, 4', 6`). -/
+/-- `ℤ[ζ₂₀]` trace tables for the order-5 subgroup `⟨g₅⟩` of `2I` (`2a, 2b, 4', 6`). -/
 def g5Tr_2a : Fin 5 → Fin 8 → ℤ
   | 0 => ![2, 0, 0, 0, 0, 0, 0, 0]
   | 1 => ![0, 0, 0, 0, 1, 0, -1, 0]
@@ -699,7 +699,7 @@ def g5Tr_6 : Fin 5 → Fin 8 → ℤ
   | 3 => ![1, 0, 0, 0, 0, 0, 0, 0]
   | 4 => ![1, 0, 0, 0, 0, 0, 0, 0]
 
-/-- `2I` içindeki `Dic₁₂` (`12` elemanlı) alt-grubu için `ℤ[ζ₂₀]` iz tabloları. -/
+/-- `ℤ[ζ₂₀]` trace tables for the `Dic₁₂` (`12`-element) subgroup inside `2I`. -/
 def dic12Tr_2a : Fin 12 → Fin 8 → ℤ
   | 0 => ![2, 0, 0, 0, 0, 0, 0, 0]
   | 1 => ![1, 0, 0, 0, 0, 0, 0, 0]
@@ -725,8 +725,8 @@ def dic12Tr_6 : Fin 12 → Fin 8 → ℤ
   | 3 => ![-6, 0, 0, 0, 0, 0, 0, 0]
   | _ => ![0, 0, 0, 0, 0, 0, 0, 0]
 
-/-- `H₁` (`|H₁| = 200`) üzerinde `4` karmaşık indirgenemezin (`V₈, V₈', U₃₂, U₄₈`)
-    `tp` ve `tm` iz çiftleri. -/
+/-- Trace pairs `tp` and `tm` of the `4` complex irreducibles (`V₈, V₈', U₃₂, U₄₈`)
+    on `H₁` (`|H₁| = 200`). -/
 def wh4H1Tp (mode : Fin 4) (a b : Fin 5) (sw : Fin 2) : Fin 8 → ℤ :=
   if sw.val = 0 then
     match mode with
@@ -751,7 +751,7 @@ def wh4H1Tm (mode : Fin 4) (a b : Fin 5) (sw : Fin 2) : Fin 8 → ℤ :=
     | 1 => g5Tr_2b ⟨(a.val + b.val) % 5, by omega⟩
     | 2 | 3 => fun _ ↦ 0
 
-/-- `H₂` (`|H₂| = 120`) üzerinde `4` karmaşık indirgenemezin `tp` ve `tm` iz çiftleri. -/
+/-- Trace pairs `tp` and `tm` of the `4` complex irreducibles on `H₂` (`|H₂| = 120`). -/
 def wh4H2Tp (mode : Fin 4) (d : Fin 12) (k : Fin 5) : Fin 8 → ℤ :=
   match mode with
   | 0 | 1 => z20Mul (dic12Tr_2a d) (g5Tr_2a k)
@@ -764,7 +764,7 @@ def wh4H2Tm (mode : Fin 4) (d : Fin 12) (k : Fin 5) : Fin 8 → ℤ :=
   | 2 => z20Add (z20Mul (dic12Tr_2b d) (g5Tr_4p k)) (z20Mul (dic12Tr_4p d) (g5Tr_2b k))
   | 3 => z20Add (z20Mul (dic12Tr_2b d) (g5Tr_6 k)) (z20Mul (dic12Tr_6 d) (g5Tr_2b k))
 
-/-- `H₁` (`200` eleman) tam karakter iç-çarpım toplamı (`∑_{H₁} χ(h) (ψ̄₁(h) - ψ₁(h))`). -/
+/-- `H₁` (`200` elements) full character inner-product sum (`∑_{H₁} χ(h) (ψ̄₁(h) - ψ₁(h))`). -/
 def wh4H1Sum (mode : Fin 4) (i : Fin 8) : ℤ :=
   ∑ a : Fin 5, ∑ b : Fin 5, ∑ sw : Fin 2, ∑ az : Fin 4,
     let e := (4 * a.val + 4 * b.val + 10 * sw.val) % 20
@@ -775,7 +775,7 @@ def wh4H1Sum (mode : Fin 4) (i : Fin 8) : ℤ :=
       (z20Sub (z20PowTable ⟨(20 - (5 * az.val + e) % 20) % 20, by omega⟩)
               (z20PowTable ⟨(5 * az.val + e) % 20, by omega⟩)) i
 
-/-- `H₂` (`120` eleman) tam karakter iç-çarpım toplamı (`∑_{H₂} χ(h) (ψ̄₁(h) - ψ₁(h))`). -/
+/-- `H₂` (`120` elements) full character inner-product sum (`∑_{H₂} χ(h) (ψ̄₁(h) - ψ₁(h))`). -/
 def wh4H2Sum (mode : Fin 4) (i : Fin 8) : ℤ :=
   ∑ d : Fin 12, ∑ k : Fin 5, ∑ az : Fin 2,
     let e := (10 * (d.val % 6) + 5 * (d.val / 6) + 4 * k.val) % 20
@@ -815,13 +815,13 @@ lemma wh4H2Sum_eval (mode : Fin 4) (i : Fin 8) :
   rw [hred]
   fin_cases mode <;> fin_cases i <;> decide
 
-/-- **TEOREM 1C (`wh4_brauer_2term_h1_h2_z20_exact_m1_certificate`)**:
-`G_{H₄}` için **2-terimli `±1` tamsayı `m = 1` Brauer–Schoen sertifikası**:
-1. `ℤ[ζ₂₀]` içinde `z20SqrtM5² = -5`,
-2. `H₁` (`|H₁| = 200`, %100 étale) iç-çarpım vektörü `= 200 · (1, 0, 1, 1)` (`(1, 0, 1, 1)`),
-3. `H₂` (`|H₂| = 120`, `r_u = 24`) iç-çarpım vektörü `= 120 · (0, 0, 1, 1)` (`(0, 0, 1, 1)`),
-4. Fark **`H₁ - H₂ = (1, 0, 0, 0) = V₈ - conj(V₈)`** (sıfır payda `D = 1`, `m = 1` kesin!),
-5. `2 ≢ 0 (mod 20)` ve `(1 + √(-5))⁴ = -4 - 16√(-5) ∉ ℚ`! -/
+/-- **THEOREM 1C (`wh4_brauer_2term_h1_h2_z20_exact_m1_certificate`)**:
+**2-term `±1` integer `m = 1` Brauer–Schoen certificate** for `G_{H₄}`:
+1. In `ℤ[ζ₂₀]`, `z20SqrtM5² = -5`,
+2. `H₁` (`|H₁| = 200`, 100% étale) inner-product vector `= 200 · (1, 0, 1, 1)` (`(1, 0, 1, 1)`),
+3. `H₂` (`|H₂| = 120`, `r_u = 24`) inner-product vector `= 120 · (0, 0, 1, 1)` (`(0, 0, 1, 1)`),
+4. Difference **`H₁ - H₂ = (1, 0, 0, 0) = V₈ - conj(V₈)`** (zero denominator `D = 1`, `m = 1` exact!),
+5. `2 ≢ 0 (mod 20)` and `(1 + √(-5))⁴ = -4 - 16√(-5) ∉ ℚ`! -/
 theorem wh4_brauer_2term_h1_h2_z20_exact_m1_certificate :
     z20Mul z20SqrtM5 z20SqrtM5 = ![-5, 0, 0, 0, 0, 0, 0, 0] ∧
     (∀ mode : Fin 4, ∀ i : Fin 8,
@@ -848,7 +848,7 @@ theorem wh4_brauer_2term_h1_h2_z20_exact_m1_certificate :
 
 end GH4D5OpenClosure
 
--- === BÖLÜM 2: `K = ℚ(√(-5))` — `G₄₈₀` (`d = 4`, Kodim-1 `3/4` & 1-Terimli Étale `C₂₀`) ===
+-- === SECTION 2: `K = ℚ(√(-5))` — `G₄₈₀` (`d = 4`, Codim-1 `3/4` & 1-Term Étale `C₂₀`) ===
 
 section G480D5Codim1Closure
 
@@ -880,75 +880,75 @@ def g480Tau4Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (-1, 0), (0, 0);
   (0, 0), (0, 0), (0, 0), (1, 0)]
 
-/-- `4 · g₁` (`G₄₈₀` 1. üreten çift-yansıma). -/
+/-- `4 · g₁` (`G₄₈₀` 1st generating bireflection). -/
 def g480G1Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (-2, 0), (0, 0), (-1, 1), (-1, 1);
   (0, 0), (-2, 0), (1, -1), (-1, 1);
   (-1, -1), (1, 1), (2, 0), (0, 0);
   (-1, -1), (-1, -1), (0, 0), (2, 0)]
 
-/-- `4 · g₂` (`G₄₈₀` 2. üreten çift-yansıma). -/
+/-- `4 · g₂` (`G₄₈₀` 2nd generating bireflection). -/
 def g480G2Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (2, 0), (1, -1), (-1, 1);
   (2, 0), (0, 0), (-1, 1), (-1, 1);
   (1, 1), (-1, -1), (2, 0), (0, 0);
   (-1, -1), (-1, -1), (0, 0), (-2, 0)]
 
-/-- `2 · g₃` (`G₄₈₀` 3. üreten çift-yansıma). -/
+/-- `2 · g₃` (`G₄₈₀` 3rd generating bireflection). -/
 def g480G3Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (1, 0), (-1, 0), (1, 0), (-1, 0);
   (-1, 0), (-1, 0), (-1, 0), (-1, 0);
   (1, 0), (-1, 0), (-1, 0), (1, 0);
   (-1, 0), (-1, 0), (1, 0), (1, 0)]
 
-/-- `4 · (g₁ g₂ g₃)` (kısa ara kelime matrisi). -/
+/-- `4 · (g₁ g₂ g₃)` (short intermediate word matrix). -/
 def g480W123Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (-2, 1), (-1, 0), (0, -1), (-1, 0);
   (1, 0), (-2, 1), (1, 0), (0, -1);
   (0, 1), (1, 0), (2, 1), (-1, 0);
   (-1, 0), (0, 1), (1, 0), (2, 1)]
 
-/-- `4 · (g₁ g₂ g₃)²` (kısa ara kelime matrisi). -/
+/-- `4 · (g₁ g₂ g₃)²` (short intermediate word matrix). -/
 def g480W123SqInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (1, -1), (1, -1), (2, 0), (0, 0);
   (-1, 1), (1, -1), (0, 0), (2, 0);
   (-2, 0), (0, 0), (1, 1), (-1, -1);
   (0, 0), (-2, 0), (1, 1), (1, 1)]
 
-/-- `12 · H_par` (`G₄₈₀` 6-çift-yansımalı parabolik Hermit formu, `(2, 2)`). -/
+/-- `12 · H_par` (`G₄₈₀` 6-bireflection parabolic Hermitian form, `(2, 2)`). -/
 def g480HparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (15, -6), (0, -15);
   (0, 0), (0, 0), (0, -9), (15, -18);
   (15, 6), (0, 9), (15, 0), (20, -1);
   (0, 15), (15, 18), (20, 1), (35, 0)]
 
-/-- `90 · P_par` (`G₄₈₀` köşegenleştirme geçiş matrisi). -/
+/-- `90 · P_par` (`G₄₈₀` diagonalization transition matrix). -/
 def g480PparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (90, 0), (0, 0);
   (0, 0), (90, 0), (0, 54), (0, 0);
   (0, 0), (60, 20), (-180, 30), (90, 0);
   (90, 0), (0, 18), (-315, -9), (135, 27)]
 
-/-- `27 · L_par` (`G₄₈₀` `PLU` alt-üçgensel çarpanı). -/
+/-- `27 · L_par` (`G₄₈₀` `PLU` lower-triangular factor). -/
 def g480LparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (27, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (27, 0), (0, 0), (0, 0);
   (0, 0), (18, 6), (27, 0), (0, 0);
   (0, 0), (0, 0), (-20, 1), (27, 0)]
 
-/-- `270 · U_par` (`G₄₈₀` `PLU` üst-üçgensel çarpanı). -/
+/-- `270 · U_par` (`G₄₈₀` `PLU` upper-triangular factor). -/
 def g480UparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (270, 0), (0, 54), (-945, -27), (405, 81);
   (0, 0), (270, 0), (0, 162), (0, 0);
   (0, 0), (0, 0), (-360, -18), (270, 0);
   (0, 0), (0, 0), (0, 0), (200, -10)]
 
-/-- `6 · M_sum` (`G₄₈₀` 3-düğümlü Fay monodromi toplamı). -/
+/-- `6 · M_sum` (`G₄₈₀` 3-node Fay monodromy sum). -/
 def g480MsumInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (21, 0), (24, -3);
   (24, 3), (65, 0)]
 
-/-- `7 · U_Msum` (`G₄₈₀` `M_sum` Cholesky üst-üçgensel çarpanı). -/
+/-- `7 · U_Msum` (`G₄₈₀` `M_sum` Cholesky upper-triangular factor). -/
 def g480MsumUInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (7, 0), (8, -1);
   (0, 0), (7, 0)]
@@ -966,7 +966,7 @@ def g480J3LInvInt : Matrix (Fin 3) (Fin 4) (ℤ × ℤ) := !![
   (10, 0), (-5, 5), (-5, -5), (0, 0);
   (40, 0), (-10, -8), (-10, 8), (0, 0)]
 
-/-- `ℂ` üzerinde normalize `G₄₈₀` üreteçleri, Hermit formlar ve `J₃`. -/
+/-- Normalized `G₄₈₀` generators, Hermitian forms, and `J₃` over `ℂ`. -/
 noncomputable def g480Z4C : Matrix (Fin 4) (Fin 4) ℂ := qMatToC 5 g480Z4Int
 noncomputable def g480GA4C : Matrix (Fin 4) (Fin 4) ℂ := (2 : ℂ)⁻¹ • qMatToC 5 g480GA4Int
 noncomputable def g480GB4C : Matrix (Fin 4) (Fin 4) ℂ := (4 : ℂ)⁻¹ • qMatToC 5 g480GB4Int
@@ -979,14 +979,14 @@ noncomputable def g480MsumC : Matrix (Fin 2) (Fin 2) ℂ := (6 : ℂ)⁻¹ • q
 noncomputable def g480J3RawC : Matrix (Fin 4) (Fin 3) ℂ := qMatToC 5 g480J3RawInt
 noncomputable def g480J3LInvC : Matrix (Fin 3) (Fin 4) ℂ := qMatToC 5 g480J3LInvInt
 
-/-- **TEOREM 2A (`g480_twisted_sl25_generators_unitary_and_split_parabolicH`)**:
-`K = ℚ(√(-5))` üzerinde `G₄₈₀ = ⟨Z₄, SL₂(5), TAU₄⟩` (`d = 4`) için:
-1. Tüm `7` matris `H_V = I₄` altında kesin üniterdir (`Mᴴ * M = 1`),
-2. Bükümlü cebir: `Z₄² = -I`, `TAU₄² = I`, `TAU₄ Z₄ TAU₄ = -Z₄`,
-3. `3` çift-yansıma (`gᵢ² = I`, `tr = 0`) tüm `G₄₈₀` üreteçlerini üretir
+/-- **THEOREM 2A (`g480_twisted_sl25_generators_unitary_and_split_parabolicH`)**:
+For `G₄₈₀ = ⟨Z₄, SL₂(5), TAU₄⟩` (`d = 4`) over `K = ℚ(√(-5))`:
+1. All `7` matrices are strictly unitary under `H_V = I₄` (`Mᴴ * M = 1`),
+2. Twisted algebra: `Z₄² = -I`, `TAU₄² = I`, `TAU₄ Z₄ TAU₄ = -Z₄`,
+3. `3` bireflections (`gᵢ² = I`, `tr = 0`) generate all `G₄₈₀` generators
    (`g₁ g₂ g₁ = TAU₄`, `g₁ g₃ g₂ g₁ = GB₄`, `g₃ (g₁ g₂ g₃) TAU₄ g₁ GB₄ = GA₄`,
    `(g₁ g₂ g₃)⁴ g₁ g₃ g₂ = Z₄`),
-4. `(2, 2)` imzalı `H_par` için **`det(H_par) = 75/2 = 25 · (1/2)² · Nm(1 + √(-5))`**! -/
+4. For `H_par` of signature `(2, 2)`, **`det(H_par) = 75/2 = 25 · (1/2)² · Nm(1 + √(-5))`**! -/
 theorem g480_twisted_sl25_generators_unitary_and_split_parabolicH :
     (g480Z4Cᴴ * g480Z4C = 1 ∧ g480GA4Cᴴ * g480GA4C = 1 ∧
       g480GB4Cᴴ * g480GB4C = 1 ∧ g480Tau4Cᴴ * g480Tau4C = 1 ∧
@@ -1195,10 +1195,10 @@ theorem g480_twisted_sl25_generators_unitary_and_split_parabolicH :
     ⟨hWTauC, hWGBC, hWGAC, hWZC⟩,
     hDetPar, hSplit⟩
 
-/-- **TEOREM 2B (`g480_fayMsum_posDef_and_codim1_rank_three`)**:
-`G₄₈₀` 3-düğümlü Fay dejenerasyonunda `M_sum = M₁ + M₂ + M₃` kesin pozitif tanımlıdır
-(`d = [7/2, 124/21] > 0`), `g480J3RawInt` sütun toplamıdır ve `4×3` Fay Jacobian'ı
-sol-tersiyle **`Module.finrank ℂ (LinearMap.range g480J3RawC.mulVecLin) = 3`** (kodim-1)! -/
+/-- **THEOREM 2B (`g480_fayMsum_posDef_and_codim1_rank_three`)**:
+In the `G₄₈₀` 3-node Fay degeneration, `M_sum = M₁ + M₂ + M₃` is strictly positive definite
+(`d = [7/2, 124/21] > 0`), is the column sum of `g480J3RawInt`, and via the left inverse of the `4×3` Fay Jacobian,
+**`Module.finrank ℂ (LinearMap.range g480J3RawC.mulVecLin) = 3`** (codim-1)! -/
 theorem g480_fayMsum_posDef_and_codim1_rank_three :
     (∀ i j : Fin 2, g480MsumInt i j =
       qSum Finset.univ fun c : Fin 3 ↦ g480J3RawInt ⟨2 * i.val + j.val, by omega⟩ c) ∧
@@ -1236,19 +1236,19 @@ theorem g480_fayMsum_posDef_and_codim1_rank_three :
     (120 : ℂ) (by norm_num) hL3C
   exact ⟨hLink, hMpos, hL3C, hRank.1, hRank.2⟩
 
-/-- `G₄₈₀` eşlenik sınıf büyüklükleri (`∑ = 480`). -/
+/-- `G₄₈₀` conjugacy class sizes (`∑ = 480`). -/
 def g480Sizes : Fin 18 → ℤ :=
   ![1, 1, 20, 20, 30, 20, 2, 30, 24, 20, 40, 40, 60, 60, 24, 40, 24, 24]
 
-/-- `G₄₈₀` kare alma sınıf haritası (`g ↦ g²`). -/
+/-- `G₄₈₀` squaring class map (`g ↦ g²`). -/
 def g480SqClass : Fin 18 → Fin 18 :=
   ![0, 0, 0, 0, 0, 5, 1, 1, 8, 5, 5, 5, 7, 7, 8, 9, 14, 14]
 
-/-- `C₂₀ = ⟨g₂₀⟩ ⊂ G₄₈₀` elemanlarının eşlenik sınıf indeksleri (`{2, 3, 4}` ile ayrık!). -/
+/-- Conjugacy class indices of elements of `C₂₀ = ⟨g₂₀⟩ ⊂ G₄₈₀` (disjoint from `{2, 3, 4}`!). -/
 def g480C20Class : Fin 20 → Fin 18 :=
   ![0, 17, 14, 17, 8, 6, 14, 17, 8, 17, 1, 16, 8, 16, 14, 6, 8, 16, 14, 16]
 
-/-- `G₄₈₀` tam `18×18` karakter tablosu (`ℤ[√(-5)]` katsayılı; `14 = V₄`, `15 = V̄₄`,
+/-- Full `18×18` character table of `G₄₈₀` (with `ℤ[√(-5)]` entries; `14 = V₄`, `15 = V̄₄`,
     `16 = W₁(8)`, `17 = W₂(12)`). -/
 def g480Char : Fin 18 → Fin 18 → ℤ × ℤ
   | 0 => ![(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0),
@@ -1288,14 +1288,14 @@ def g480Char : Fin 18 → Fin 18 → ℤ × ℤ
   | _ => ![(12, 0), (-12, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (2, 0),
            (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (-2, 0), (0, 0), (0, 0), (0, 0)]
 
-/-- **TEOREM 2C (`g480_charTable_18x18_fs_and_etale_c20_identity`)**:
-`G₄₈₀` için 1-terimli %100-étale `C₂₀` Schoen sertifikası:
-1. `∑ |C_k| = 480` ve tam `18×18` karakter dikliği (`324/324` çift),
-2. `V₄, V̄₄` (`14, 15`) dışında kalan **TÜM `16/16` indirgenemez için `FS = +1`**
-   (`W₁(8), W₂(12)` dahil — kesin gerçek `ℚ`-indirgenemezler!),
-3. Tüm `18/18` eşlenik sınıfında `ℤ[ζ₂₀]` içinde kesin 1-terimli özdeşlik:
+/-- **THEOREM 2C (`g480_charTable_18x18_fs_and_etale_c20_identity`)**:
+1-term 100%-étale `C₂₀` Schoen certificate for `G₄₈₀`:
+1. `∑ |C_k| = 480` and full `18×18` character orthogonality (`324/324` pairs),
+2. **`FS = +1` for ALL `16/16` irreducibles** other than `V₄, V̄₄` (`14, 15`)
+   (including `W₁(8), W₂(12)` — strictly real `ℚ`-irreducibles!),
+3. Exact 1-term identity in `ℤ[ζ₂₀]` across all `18/18` conjugacy classes:
    `Ind_{C₂₀}^{G₄₈₀}(ψ₁) = V₄ ⊕ W₁(8) ⊕ W₂(12)`,
-4. `C₂₀` elemanları çift-yansıma sınıfları `{2, 3, 4}` ile kesin ayrıktır (%100 étale)! -/
+4. Elements of `C₂₀` are strictly disjoint from the bireflection classes `{2, 3, 4}` (100% étale)! -/
 theorem g480_charTable_18x18_fs_and_etale_c20_identity :
     (∑ k : Fin 18, g480Sizes k) = 480 ∧
     (∀ i j : Fin 18,
@@ -1337,11 +1337,11 @@ theorem g480_charTable_18x18_fs_and_etale_c20_identity :
       g480C20Class k ≠ 2 ∧ g480C20Class k ≠ 3 ∧ g480C20Class k ≠ 4 := by decide
   exact ⟨hSum, hOrtho, hFS, hInd, hEtale⟩
 
-/-- **FAZ 67-A POZİTİF ANA SENTEZ TEOREMİ**
+/-- **PHASE 67-A POSITIVE MASTER SYNTHESIS THEOREM**
 (`weilFourfold_phase67_d5_twisted_scalar_restriction_master_synthesis`):
-`K = ℚ(√(-5))` (`D = 5`, `m = 2`) için Bükümlü Skaler Kısıtlama çift pozitif kapanışını
-(`G_{H₄}` açık `4/4` + 2-terimli `±1` Brauer ve `G₄₈₀` kodim-1 `3/4` + 1-terimli %100-étale `C₂₀`)
-tek çatıda birleştirir. -/
+Unifies the Twisted Scalar Restriction dual positive closure for `K = ℚ(√(-5))` (`D = 5`, `m = 2`)
+(`G_{H₄}` open `4/4` + 2-term `±1` Brauer and `G₄₈₀` codim-1 `3/4` + 1-term 100%-étale `C₂₀`)
+under one roof. -/
 theorem weilFourfold_phase67_d5_twisted_scalar_restriction_master_synthesis :
     wh4ParabolicHC.det = (75 / 32 : ℂ) ∧
     Module.finrank ℂ (LinearMap.range wh4J4RawC.mulVecLin) = 4 ∧

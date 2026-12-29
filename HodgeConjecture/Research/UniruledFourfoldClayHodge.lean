@@ -9,45 +9,44 @@ public import HodgeConjecture.Research.ConiveauGeneralClosure
 public import HodgeConjecture.Cohomology.FermatQuarticNonCollapse
 
 /-!
-# Faz 43A: Koşulsuz Leray–Hirsch, Tek-Yönlü (`Uniruled`) 4-Katlılarda Tam Clay Hodge ve
-  `2m`-Katlı Hayalet Yokluğu (`UniruledFourfoldClayHodge`)
+# Phase 43A: Unconditional Leray–Hirsch, Full Clay Hodge on Uniruled 4-Folds, and
+  Phantom Vanishing in `2m`-Folds (`UniruledFourfoldClayHodge`)
 
-Bu modül, **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 axiom`,
-`0 opaque`), yalnızca temel tekil Mayer–Vietoris + doğrusal homotopi + Faz 27B Fubini izi +
-Faz 43B Lefschetz-B'siz koniveau kapatması üzerine kurulu şu **koşulsuz** sonuçları kanıtlar:
+This module proves, **without defining any new `structure`** (`0 structure`, `0 sorry`, `0 axiom`,
+`0 opaque`), the following **unconditional** results built solely on basic singular Mayer–Vietoris +
+linear homotopy + Phase 27B Fubini trace + Phase 43B Lefschetz-B-free coniveau closure:
 
-1. **Evrensel Rasyonel Tekil Mayer–Vietoris ve Tam-5 Boyut Formülü (`BÖLÜM 1`)**:
-   - Keyfi topolojik uzay `M` ve `U ⊔ V = ⊤` açık örtüsü için tam `ℚ`-tekil Mayer–Vietoris uzun
-     dizisi (`mvRatI`, `mvRatP`, `mvRatDelta`), ayrık birleşim izomorfizması ve büzülebilir çarpan
-     homotopi değişmezliği (`rationalCohom_prod_contractible_equiv`).
-2. **2-Adımlı Mayer–Vietoris ile `M × ℙ¹(ℂ)` Boyut Formülü ve `B × ℙ¹` Leray–Hirsch İzomorfizması
-   (`BÖLÜM 2`)**:
-   - `M × ℂ^\times` (`U_+`, `U_-` yıldız-şekilli örtü) ve `M × ℙ¹(ℂ)` (`U₀`, `U₁` afin kart örtüsü)
-     üzerinden `finrank H^{n+2}(M × ℙ¹(ℂ), ℚ) = b_{n+2}(M) + b_n(M)`.
-   - Her pürüzsüz projektif `B^{d_B}` ve her `k ≥ 2` için açık Leray–Hirsch izomorfizması
+1. **Universal Rational Singular Mayer–Vietoris and Exact-5 Dimension Formula (`SECTION 1`)**:
+   - For an arbitrary topological space `M` and open cover `U ⊔ V = ⊤`, the exact `ℚ`-singular
+     Mayer–Vietoris long sequence (`mvRatI`, `mvRatP`, `mvRatDelta`), disjoint union isomorphism,
+     and contractible-factor homotopy invariance (`rationalCohom_prod_contractible_equiv`).
+2. **`M × ℙ¹(ℂ)` Dimension Formula via 2-Step Mayer–Vietoris and `B × ℙ¹` Leray–Hirsch Isomorphism
+   (`SECTION 2`)**:
+   - Via `M × ℂ^\times` (`U_+`, `U_-` star-shaped cover) and `M × ℙ¹(ℂ)` (`U₀`, `U₁` affine chart cover),
+     `finrank H^{n+2}(M × ℙ¹(ℂ), ℚ) = b_{n+2}(M) + b_n(M)`.
+   - For every smooth projective `B^{d_B}` and every `k ≥ 2`, the explicit Leray–Hirsch isomorphism
      `Φ_k : H^k(B, ℚ) × H^{k-2}(B, ℚ) ≃ₗ[ℚ] H^k(B × ℙ¹, ℚ)`,
      `(β₀, β₁) ↦ pr₁^* β₀ + pr₁^* β₁ ⌣ pr₂^* τ`.
-   - Kesit itme kimliği `(i₀)_*(1_B) = pr₂^* τ` ve yatay Gysin komütasyonu
+   - Section pushforward identity `(i₀)_*(1_B) = pr₂^* τ` and horizontal Gysin commutation
      `pr₁^*(f_* u) = (f × id_{ℙ¹})_*(pr₁^* u)`.
-3. **Tüm Çift Boyutlarda `N^1_sm = ⊤`, Hayalet Yokluğu ve 4-Katlılarda Koşulsuz Tam Clay Hodge
-   (`BÖLÜM 3`)**:
+3. **`N^1_sm = ⊤` in All Even Dimensions, Phantom Vanishing, and Unconditional Full Clay Hodge on 4-Folds
+   (`SECTION 3`)**:
    - **`prod_projLine_coniveauOne_eq_top`** & **`prod_projLine_unpolarizedPhantom_eq_bot`**:
-     HER `m ≥ 1` ve HER pürüzsüz projektif `B^{2m+1}` (indirgenemezlik gerekmeden!) için
-     `N^1_sm H^{2(m+1)}(B^{2m+1} × ℙ¹) = ⊤` ve `unpolarizedPhantomSubspace (m + 1) = ⊥`!
+     For EVERY `m ≥ 1` and EVERY smooth projective `B^{2m+1}` (without requiring irreducibility!),
+     `N^1_sm H^{2(m+1)}(B^{2m+1} × ℙ¹) = ⊤` and `unpolarizedPhantomSubspace (m + 1) = ⊥`!
    - **`dominated_by_prod_projLine_coniveauOne_eq_top`** &
      **`dominated_by_prod_projLine_unpolarizedPhantom_eq_bot`**:
-     Herhangi bir `B^{2m+1} × ℙ¹`'den sıfırdan farklı dereceli morfizma (`h_*(1) = d • 1`, `d ≠ 0`)
-     kabul eden **HER** düzenli tek-yönlü `X^{2(m+1)}` için `N^1_sm = ⊤` ve `Phantom = ⊥`!
-   - **`fourfold_clayHodge_of_prod_projLine`**: HER pürüzsüz projektif 3-katlı `B³` için
-     `SatisfiesClayHodgeConjecture 4 (B³ × ℙ¹)` **KOŞULSUZ**!
-   - **`fourfold_clayHodge_of_dominated_by_prod_projLine`**: Herhangi bir `B³ × ℙ¹` tarafından
-     baskınlanan HER pürüzsüz projektif 4-katlı `X⁴` için `SatisfiesClayHodgeConjecture 4 X⁴`
-     **KOŞULSUZ**!
-   - **`fermatQuartic_prod_projLine_sq_clayHodge`**: Somut, sıfır-varsayımlı, rasyonel olmayan
-     4-katlı `((fermatQuarticScheme × ℙ¹) × ℙ¹)` üzerinde **KOŞULSUZ** tam
-     `SatisfiesClayHodgeConjecture 4` tanığı!
-   - **`prod_projLine_sixfold_hodge_equiv_fivefold`**: `m = 2` (`d = 6`) karşıtlığı —
-     `Phantom_3(B⁵ × ℙ¹) = ⊥` koşulsuz iken, `∀ B⁵, HC(B⁵ × ℙ¹, 3) ↔ ∀ B⁵, HC(B⁵, 2)`.
+     For **EVERY** smooth uniruled `X^{2(m+1)}` admitting a nonzero-degree morphism
+     (`h_*(1) = d • 1`, `d ≠ 0`) from any `B^{2m+1} × ℙ¹`, `N^1_sm = ⊤` and `Phantom = ⊥`!
+   - **`fourfold_clayHodge_of_prod_projLine`**: For EVERY smooth projective 3-fold `B³`,
+     `SatisfiesClayHodgeConjecture 4 (B³ × ℙ¹)` **UNCONDITIONALLY**!
+   - **`fourfold_clayHodge_of_dominated_by_prod_projLine`**: For EVERY smooth projective 4-fold `X⁴`
+     dominated by any `B³ × ℙ¹`, `SatisfiesClayHodgeConjecture 4 X⁴` **UNCONDITIONALLY**!
+   - **`fermatQuartic_prod_projLine_sq_clayHodge`**: An **UNCONDITIONAL** full
+     `SatisfiesClayHodgeConjecture 4` witness on the concrete, zero-hypothesis, non-rational 4-fold
+     `((fermatQuarticScheme × ℙ¹) × ℙ¹)`!
+   - **`prod_projLine_sixfold_hodge_equiv_fivefold`**: The `m = 2` (`d = 6`) contrast —
+     while `Phantom_3(B⁵ × ℙ¹) = ⊥` unconditionally, `∀ B⁵, HC(B⁵ × ℙ¹, 3) ↔ ∀ B⁵, HC(B⁵, 2)`.
 -/
 
 @[expose] public section
@@ -62,19 +61,19 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Evrensel Rasyonel Tekil Mayer–Vietoris ve Tam-5 Boyut Formülü ===
+-- === SECTION 1: Universal Rational Singular Mayer–Vietoris and Exact-5 Dimension Formula ===
 
 section UniversalRationalMV
 
-/-- `((contSimplexFamily M).restrictOpens W).cochainComplex ℚ` ile `H^k(W, ℚ)` arasındaki
-kanonik `ℚ`-doğrusal eşdeğerlik. -/
+/-- Canonical `ℚ`-linear equivalence between `((contSimplexFamily M).restrictOpens W).cochainComplex ℚ`
+and `H^k(W, ℚ)`. -/
 def contOpensRatEquiv {M : Type u} [TopologicalSpace M] (W : Opens M) (k : ℕ) :
     (((contSimplexFamily M).restrictOpens W).cochainComplex ℚ).H k ≃ₗ[ℚ]
       RationalSingularCohomology (TopCat.of W) k :=
   (singularCohomologyGroupEquivFamily W k).symm.trans
     (singularCohomologyEquivRational (TopCat.of W) k)
 
-/-- Sürekli açınım geri çekmesinin `contCohomEquivRationalSingular` ile uyumluluğu. -/
+/-- Compatibility of continuous nerve pullback with `contCohomEquivRationalSingular`. -/
 private lemma contCohomEquivRationalSingular_pullback {M₁ M₂ : Type u}
     [TopologicalSpace M₁] [TopologicalSpace M₂] (f : C(M₁, M₂)) (k : ℕ)
     (x : ((contSimplexFamily M₂).cochainComplex ℚ).H k) :
@@ -94,17 +93,17 @@ private lemma contCohomEquivRationalSingular_pullback {M₁ M₂ : Type u}
     (TopCat.ofHom f : TopCat.of M₁ ⟶ TopCat.of M₂) k]
   rfl
 
-/-- Açık gömme `W ↪ M` boyunca kısıtlama morfizması `TopCat.of W ⟶ TopCat.of M`. -/
+/-- Restriction morphism `TopCat.of W ⟶ TopCat.of M` along the open embedding `W ↪ M`. -/
 def opensValTop {M : Type u} [TopologicalSpace M] (W : Opens M) :
     TopCat.of W ⟶ TopCat.of M :=
   TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩
 
-/-- Açık içerme `W₁ ≤ W₂` boyunca morfizma `TopCat.of W₁ ⟶ TopCat.of W₂`. -/
+/-- Morphism `TopCat.of W₁ ⟶ TopCat.of W₂` along the open inclusion `W₁ ≤ W₂`. -/
 def opensInclTop {M : Type u} [TopologicalSpace M] {W₁ W₂ : Opens M} (h : W₁ ≤ W₂) :
     TopCat.of W₁ ⟶ TopCat.of W₂ :=
   TopCat.ofHom ⟨Set.inclusion h, continuous_inclusion h⟩
 
-/-- Rasyonel tekil Mayer–Vietoris kısıtlama haritası
+/-- Rational singular Mayer–Vietoris restriction map
 `i_k : H^k(M, ℚ) →ₗ[ℚ] H^k(U, ℚ) × H^k(V, ℚ)`. -/
 def mvRatI {M : Type u} [TopologicalSpace M] (U V : Opens M) (k : ℕ) :
     RationalSingularCohomology (TopCat.of M) k →ₗ[ℚ]
@@ -113,7 +112,7 @@ def mvRatI {M : Type u} [TopologicalSpace M] (U V : Opens M) (k : ℕ) :
   (singularCohomologyPullback (opensValTop U) k).prod
     (singularCohomologyPullback (opensValTop V) k)
 
-/-- Rasyonel tekil Mayer–Vietoris fark haritası
+/-- Rational singular Mayer–Vietoris difference map
 `p_k : H^k(U, ℚ) × H^k(V, ℚ) →ₗ[ℚ] H^k(U ⊓ V, ℚ)`. -/
 def mvRatP {M : Type u} [TopologicalSpace M] (U V : Opens M) (k : ℕ) :
     RationalSingularCohomology (TopCat.of U) k ×
@@ -124,7 +123,7 @@ def mvRatP {M : Type u} [TopologicalSpace M] (U V : Opens M) (k : ℕ) :
   (singularCohomologyPullback (opensInclTop (inf_le_right : U ⊓ V ≤ V)) k).comp
     (LinearMap.snd ℚ _ _)
 
-/-- Rasyonel tekil Mayer–Vietoris bağlayıcı homomorfizması
+/-- Rational singular Mayer–Vietoris connecting homomorphism
 `δ_k : H^k(U ⊓ V, ℚ) →ₗ[ℚ] H^{k+1}(M, ℚ)`. -/
 def mvRatDelta {M : Type u} [TopologicalSpace M] {U V : Opens M}
     (hUV : U ⊔ V = ⊤) (k : ℕ) :
@@ -372,8 +371,8 @@ lemma mvRat_exact_δi {M : Type u} [TopologicalSpace M]
     change eB (S.i.cohom (k + 1) (eA (eA.symm (S.δ k (eC.symm z))))) = 0
     rw [eA.apply_symm_apply, (S.exact_δ_i k _).mpr ⟨eC.symm z, rfl⟩, map_zero]
 
-/-- Tam-5 dizisi `A -f→ B -g→ C -h→ D -k→ E` için ortadaki uzayın sonlu boyutluluğu ve tam
-`finrank` formülü: `dim C = (dim B - dim (im f)) + dim (ker k)`. -/
+/-- Finite-dimensionality of the middle space and exact `finrank` formula for an exact-5 sequence
+`A -f→ B -g→ C -h→ D -k→ E`: `dim C = (dim B - dim (im f)) + dim (ker k)`. -/
 lemma finrank_middle_of_exact_five {A B C D E : Type*}
     [AddCommGroup A] [Module ℚ A] [Module.Finite ℚ A]
     [AddCommGroup B] [Module ℚ B] [Module.Finite ℚ B]
@@ -405,7 +404,7 @@ lemma finrank_middle_of_exact_five {A B C D E : Type*}
   rw [hrange_h, hker_h] at hC
   omega
 
-/-- Homeomorfizma altında rasyonel tekil kohomoloji eşdeğerliği. -/
+/-- Rational singular cohomology equivalence under a homeomorphism. -/
 def rationalCohomEquivOfHomeomorph {M₁ M₂ : Type u}
     [TopologicalSpace M₁] [TopologicalSpace M₂] (e : M₁ ≃ₜ M₂) (k : ℕ) :
     RationalSingularCohomology (TopCat.of M₂) k ≃ₗ[ℚ]
@@ -430,7 +429,7 @@ def rationalCohomEquivOfHomeomorph {M₁ M₂ : Type u}
           𝟙 (TopCat.of M₂) := by ext y; exact e.apply_symm_apply y
       rw [hid, Cohomology.singularCohomologyPullback_id])
 
-/-- Boş uzayda tüm derecelerde rasyonel tekil kohomoloji sıfırdır. -/
+/-- On the empty space, rational singular cohomology vanishes in all degrees. -/
 private lemma rationalCohom_subsingleton_of_isEmpty {M : Type u} [TopologicalSpace M]
     [IsEmpty M] (k : ℕ) :
     Subsingleton (RationalSingularCohomology (TopCat.of M) k) := by
@@ -449,7 +448,7 @@ private lemma rationalCohom_subsingleton_of_isEmpty {M : Type u} [TopologicalSpa
       (TopCat.toSSetObjEquiv (TopCat.of M) (op (SimplexCategory.mk k)) σ.val v0)
   exact (contCohomEquivRationalSingular M k).symm.injective.subsingleton
 
-/-- Ayrık iki açık kümenin birleşiminde rasyonel tekil kohomoloji direkt çarpıma ayrışır. -/
+/-- On the union of two disjoint open sets, rational singular cohomology splits into a direct product. -/
 private def rationalCohomDisjointUnionEquiv {M : Type u} [TopologicalSpace M]
     {U V : Opens M} (hUV : U ⊔ V = ⊤) (hEmpty : IsEmpty (U ⊓ V : Opens M)) (k : ℕ) :
     RationalSingularCohomology (TopCat.of M) k ≃ₗ[ℚ]
@@ -473,8 +472,8 @@ private def rationalCohomDisjointUnionEquiv {M : Type u} [TopologicalSpace M]
     have hp0 : mvRatP U V k y = 0 := Subsingleton.elim _ _
     exact (mvRat_exact_ip hUV k y).mp hp0
 
-/-- Büzülebilir çarpanla çarpımda `pr₁^* : H^k(M, ℚ) → H^k(M × W, ℚ)` izomorfizmadır ve tersi
-sabit dilim `x ↦ (x, w₀)` geri çekmesidir. -/
+/-- Under product with a contractible factor, `pr₁^* : H^k(M, ℚ) → H^k(M × W, ℚ)` is an isomorphism,
+with inverse given by pullback along the constant slice `x ↦ (x, w₀)`. -/
 def rationalCohomProdContractibleEquiv {M W : Type u}
     [TopologicalSpace M] [TopologicalSpace W] (w₀ : W)
     (H : C(unitInterval × W, W))
@@ -502,7 +501,7 @@ def rationalCohomProdContractibleEquiv {M W : Type u}
     rw [LinearMap.comp_apply, LinearMap.id_apply, ← Cohomology.singularCohomologyPullback_comp,
       hcomp₁, Cohomology.singularCohomologyPullback_id]
 
-/-- Bir noktalı uzay `PUnit` üzerinde `H^2(PUnit, ℚ) = 0`. -/
+/-- On the one-point space `PUnit`, `H^2(PUnit, ℚ) = 0`. -/
 private lemma rationalCohom_punit_two_subsingleton :
     Subsingleton (RationalSingularCohomology (TopCat.of PUnit.{u + 1}) 2) := by
   have hsub : Subsingleton (((contSimplexFamily PUnit.{u + 1}).cochainComplex ℚ).H 2) := by
@@ -527,15 +526,15 @@ private lemma rationalCohom_punit_two_subsingleton :
 
 end UniversalRationalMV
 
--- === BÖLÜM 2: `M × ℙ¹(ℂ)` Boyut Formülü ve `B × ℙ¹` Leray–Hirsch İzomorfizması ===
+-- === SECTION 2: `M × ℙ¹(ℂ)` Dimension Formula and `B × ℙ¹` Leray–Hirsch Isomorphism ===
 
 section ProjLineLerayHirsch
 
-/-- Evren-`u` delikli karmaşık düzlem `ℂ^\times`. -/
+/-- Universe-`u` punctured complex plane `ℂ^\times`. -/
 abbrev PuncturedPlaneU : Type u := { z : ULift.{u} ℂ // z.down ≠ 0 }
 
-/-- `M × PuncturedPlaneU` kohomoloji boyut formülü (`b_{n+1}(M × ℂ^\times) = b_{n+1}(M) + b_n(M)`
-ve `b_0(M × ℂ^\times) = b_0(M)`). -/
+/-- Cohomology dimension formula for `M × PuncturedPlaneU` (`b_{n+1}(M × ℂ^\times) = b_{n+1}(M) + b_n(M)`
+and `b_0(M × ℂ^\times) = b_0(M)`). -/
 lemma prod_puncturedPlane_finrank {M : Type u} [TopologicalSpace M]
     (hfin : ∀ k, Module.Finite ℚ (RationalSingularCohomology (TopCat.of M) k)) :
     (∀ k, Module.Finite ℚ (RationalSingularCohomology (TopCat.of (M × PuncturedPlaneU.{u})) k)) ∧
@@ -932,7 +931,7 @@ lemma prod_puncturedPlane_finrank {M : Type u} [TopologicalSpace M]
   | zero => exact h0.1
   | succ n => exact (hsucc n).1
 
-/-- `M × ℙ¹(ℂ)` için 2-adımlı Mayer–Vietoris `finrank` formülü:
+/-- 2-step Mayer–Vietoris `finrank` formula for `M × ℙ¹(ℂ)`:
 `dim H^{n+2}(M × ℙ¹(ℂ), ℚ) = dim H^{n+2}(M, ℚ) + dim H^n(M, ℚ)`. -/
 private lemma prod_projLine_top_finrank {M : Type u} [TopologicalSpace M]
     (hfin : ∀ k, Module.Finite ℚ (RationalSingularCohomology (TopCat.of M) k))
@@ -1189,15 +1188,15 @@ private lemma sliceRight_pullback_snd_two_eq_zero {B : Scheme.{u}} {d_B : ℕ}
   have := rationalCohom_punit_two_subsingleton.{u}
   rw [Subsingleton.elim (singularCohomologyPullback fromPt 2 τ) 0, map_zero]
 
-/-- `ℙ¹(ℂ)` üzerinde kanonik bir nokta `y₀ = [1 : 0]`. -/
+/-- A canonical point `y₀ = [1 : 0]` on `ℙ¹(ℂ)`. -/
 private noncomputable def projLineBasePoint : ComplexPoints (projSpaceToSpecC.{u} 1) :=
   (projComplexPointsEquiv.{u} 1).symm
     (Projectivization.mk ℂ (Pi.single (0 : Fin 2) 1) (fun h ↦ by
       have := congrFun h 0; simp at this))
 
-/-- **KOŞULSUZ `B × ℙ¹` LERAY–HIRSCH İZOMORFİZMASI (`prod_projLine_lerayHirsch_equiv`)**:
-Her pürüzsüz projektif `B^{d_B}`, her `n : ℕ` (`n + 2 ≤ 2 * (d_B + 1)`), ve `Tr_{ℙ¹}(τ) = 1`
-özellikli her `τ ∈ H²(ℙ¹, ℚ)` için:
+/-- **UNCONDITIONAL `B × ℙ¹` LERAY–HIRSCH ISOMORPHISM (`prod_projLine_lerayHirsch_equiv`)**:
+For every smooth projective `B^{d_B}`, every `n : ℕ` (`n + 2 ≤ 2 * (d_B + 1)`), and every
+`τ ∈ H²(ℙ¹, ℚ)` with `Tr_{ℙ¹}(τ) = 1`:
 $$\Phi_{n+2} : H^{n+2}(B, \mathbb{Q}) \times H^n(B, \mathbb{Q}) \xrightarrow{\;\sim\;}
   H^{n+2}(B \times \mathbb{P}^1, \mathbb{Q}),$$
 $$(\beta_0, \beta_1) \longmapsto \mathrm{pr}_1^*\beta_0 +
@@ -1313,9 +1312,9 @@ theorem prod_projLine_lerayHirsch_equiv {B : Scheme.{u}} {d_B : ℕ}
         (toSpecC := toSpecB) k) n).symm
   exact ⟨hΦ_inj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin_eq).mp hΦ_inj⟩
 
-/-- **KESİT İTME KİMLİĞİ (`sliceRight_gysinPushforward_one_eq_snd_tau`)**:
-Her pürüzsüz projektif `B^{d_B}`, her nokta `y₀ : ℙ¹(ℂ)` ve `Tr_{ℙ¹}(τ) = 1` özellikli her
-`τ ∈ H²(ℙ¹, ℚ)` için yatay dilim `i₀ : B ⟶ B × ℙ¹` altında `(i₀)_*(1_B) = pr₂^* τ`! -/
+/-- **SECTION PUSHFORWARD IDENTITY (`sliceRight_gysinPushforward_one_eq_snd_tau`)**:
+For every smooth projective `B^{d_B}`, every point `y₀ : ℙ¹(ℂ)`, and every `τ ∈ H²(ℙ¹, ℚ)` with
+`Tr_{ℙ¹}(τ) = 1`, under the horizontal slice `i₀ : B ⟶ B × ℙ¹`, `(i₀)_*(1_B) = pr₂^* τ`! -/
 theorem sliceRight_gysinPushforward_one_eq_snd_tau {B : Scheme.{u}} {d_B : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d_B toSpecB]
     [IsProjectiveOverSpecC toSpecB] (y₀ : ComplexPoints (projSpaceToSpecC.{u} 1))
@@ -1615,9 +1614,9 @@ private lemma sliceRight_gysinPushforward_eq_cup_snd_tau {B : Scheme.{u}} {d_B k
     rationalSingularCupProduct_one_left] at h1
   exact h1
 
-/-- **YATAY GYSİN KOMÜTASYONU (`prod_projLine_pullback_gysinPushforward_eq`)**:
-Her `f : D^{d_D} ⟶ B^{d_B}` (`d_D + 1 = d_B`) morfizması ve her `u ∈ H^{2p-2}(D, ℚ)` (`p ≤ d_B`,
-`1 ≤ p`) için:
+/-- **HORIZONTAL GYSIN COMMUTATION (`prod_projLine_pullback_gysinPushforward_eq`)**:
+For every morphism `f : D^{d_D} ⟶ B^{d_B}` (`d_D + 1 = d_B`) and every `u ∈ H^{2p-2}(D, ℚ)`
+(`p ≤ d_B`, `1 ≤ p`):
 $$\mathrm{pr}_1^*(f_* u) = (f \times \mathrm{id}_{\mathbb{P}^1})_*(\mathrm{pr}_{1,D}^* u)
   \in H^{2p}(B \times \mathbb{P}^1, \mathbb{Q}).$$ -/
 private lemma prod_projLine_pullback_gysinPushforward_eq {D B : Scheme.{u}} {d_D p : ℕ}
@@ -1941,35 +1940,35 @@ private lemma prod_projLine_pullback_gysinPushforward_eq {D B : Scheme.{u}} {d_D
 
 end ProjLineLerayHirsch
 
--- === BÖLÜM 3: Çift Boyutlarda `N^1_sm = ⊤`, Hayalet Yokluğu ve 4-Katlılarda Tam Clay Hodge ===
+-- === SECTION 3: `N^1_sm = ⊤` in Even Dimensions, Phantom Vanishing, and Full Clay Hodge on 4-Folds ===
 
 section UniruledFourfoldAndEvenDim
 
-/-- Tip-sınıfı yardımcısı: `B^{2m+1} × ℙ¹` pürüzsüz göreli boyutu `2 * (m + 1)`. -/
+/-- Typeclass helper: `B^{2m+1} × ℙ¹` has smooth relative dimension `2 * (m + 1)`. -/
 instance instSmoothOfRelativeDimension_prodProjLine_even {B : Scheme.{u}} {m : ℕ}
     {toSpecB : B ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension (2 * m + 1) toSpecB] :
     SmoothOfRelativeDimension (2 * (m + 1)) (fiberProdToSpecC toSpecB (projSpaceToSpecC.{u} 1)) :=
   instSmoothOfRelativeDimension_fiberProd (d₁ := 2 * m + 1) (d₂ := 1)
 
-/-- Tip-sınıfı yardımcısı: `S² × ℙ¹` pürüzsüz göreli boyutu `3`. -/
+/-- Typeclass helper: `S² × ℙ¹` has smooth relative dimension `3`. -/
 instance instSmoothOfRelativeDimension_prodProjLine_three {S : Scheme.{u}}
     {toSpecS : S ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension 2 toSpecS] :
     SmoothOfRelativeDimension 3 (fiberProdToSpecC toSpecS (projSpaceToSpecC.{u} 1)) :=
   instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 1)
 
-/-- Tip-sınıfı yardımcısı: `B³ × ℙ¹` pürüzsüz göreli boyutu `4`. -/
+/-- Typeclass helper: `B³ × ℙ¹` has smooth relative dimension `4`. -/
 instance instSmoothOfRelativeDimension_prodProjLine_four {B : Scheme.{u}}
     {toSpecB : B ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension 3 toSpecB] :
     SmoothOfRelativeDimension 4 (fiberProdToSpecC toSpecB (projSpaceToSpecC.{u} 1)) :=
   instSmoothOfRelativeDimension_fiberProd (d₁ := 3) (d₂ := 1)
 
-/-- Tip-sınıfı yardımcısı: `B⁵ × ℙ¹` pürüzsüz göreli boyutu `6`. -/
+/-- Typeclass helper: `B⁵ × ℙ¹` has smooth relative dimension `6`. -/
 instance instSmoothOfRelativeDimension_prodProjLine_six {B : Scheme.{u}}
     {toSpecB : B ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension 5 toSpecB] :
     SmoothOfRelativeDimension 6 (fiberProdToSpecC toSpecB (projSpaceToSpecC.{u} 1)) :=
   instSmoothOfRelativeDimension_fiberProd (d₁ := 5) (d₂ := 1)
 
-/-- Yardımcı: `N¹_sm H^{2m}(X) = ⊤` ise `unpolarizedPhantomSubspace m X = ⊥`. -/
+/-- Helper: if `N¹_sm H^{2m}(X) = ⊤`, then `unpolarizedPhantomSubspace m X = ⊥`. -/
 private lemma unpolarizedPhantom_eq_bot_of_coniveauOne_eq_top {X : Scheme.{u}} {m : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension (2 * m) toSpecX]
     [IsProjectiveOverSpecC toSpecX]
@@ -2019,8 +2018,8 @@ private lemma unpolarizedPhantom_eq_bot_of_coniveauOne_eq_top {X : Scheme.{u}} {
     exact haux (by omega : 2 * (2 * m) - 2 * m = 2 * m) _ β
   rw [hEq, hsymm]
 
-/-- Yardımcı: İndirgenemez pürüzsüz projektif `(2m + 1)`-katlı `Z` için her `γZ ∈ H^{2(m+1)}(Z)`
-düzgün bir Bertini hiperdüzlem kesitinden `i : D^{2m} ↪ Z` Gysin itmesidir. -/
+/-- Helper: for an irreducible smooth projective `(2m + 1)`-fold `Z`, every `γZ ∈ H^{2(m+1)}(Z)`
+is the Gysin pushforward from a smooth Bertini hyperplane section `i : D^{2m} ↪ Z`. -/
 private lemma irred_oddDim_upperMiddle_eq_hyperplanePushforward {Z : Scheme.{u}} {m : ℕ}
     (toSpecZ : Z ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension (2 * m + 1) toSpecZ]
     [hprojZ : IsProjectiveOverSpecC toSpecZ] [IrreducibleSpace Z]
@@ -2086,9 +2085,9 @@ private lemma irred_oddDim_upperMiddle_eq_hyperplanePushforward {Z : Scheme.{u}}
   rw [hcast_push (Nat.zero_add (2 * m)) (by omega : 2 + 2 * m = 2 * (m + 1)),
     rationalSingularCupProduct_one_left]
 
-/-- Yardımcı: Her pürüzsüz projektif `(2m + 1)`-katlı `B` (indirgenemezlik gerekmeden!) için
-üst-yarı kohomolojisindeki HER `β₀ ∈ H^{2(m+1)}(B, ℚ)` sınıfı, pürüzsüz projektif
-`(2m)`-katlılardan (`D^{2m} ⟶ B`) gelen Gysin itmelerinin sonlu toplamıdır! -/
+/-- Helper: for every smooth projective `(2m + 1)`-fold `B` (without requiring irreducibility!),
+EVERY class `β₀ ∈ H^{2(m+1)}(B, ℚ)` in upper-middle cohomology is a finite sum of Gysin
+pushforwards from smooth projective `(2m)`-folds (`D^{2m} ⟶ B`)! -/
 lemma oddDim_upperMiddle_mem_hyperplanePushforwards {B : Scheme.{u}} {m : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension (2 * m + 1) toSpecB]
     [IsProjectiveOverSpecC toSpecB]
@@ -2209,9 +2208,9 @@ lemma oddDim_upperMiddle_mem_hyperplanePushforwards {B : Scheme.{u}} {m : ℕ}
   exact Submodule.subset_span ⟨D, i ≫ toSpecZ, inferInstance, inferInstance, i ≫ j,
     by rw [Category.assoc]; rfl, u, rfl⟩
 
-/-- **EVRENSEL `B^{2m+1} × ℙ¹` KONİVEAU-1 KAPATMASI (`prod_projLine_coniveauOne_eq_top`)**:
-HER `m : ℕ` ve HER pürüzsüz projektif `(2m + 1)`-katlı `B` (indirgenemezlik varsayımı olmadan!)
-için `B × ℙ¹` üzerinde TÜM orta-dereceli rasyonel kohomoloji `N¹_sm` içindedir:
+/-- **UNIVERSAL `B^{2m+1} × ℙ¹` CONIVEAU-1 CLOSURE (`prod_projLine_coniveauOne_eq_top`)**:
+For EVERY `m : ℕ` and EVERY smooth projective `(2m + 1)`-fold `B` (without irreducibility
+hypothesis!), ALL middle-degree rational cohomology on `B × ℙ¹` lies in `N¹_sm`:
 $$N^1_{\mathrm{sm}} H^{2(m+1)}(B^{2m+1} \times \mathbb{P}^1, \mathbb{Q}) = \top!$$ -/
 theorem prod_projLine_coniveauOne_eq_top {B : Scheme.{u}} {m : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension (2 * m + 1) toSpecB]
@@ -2284,9 +2283,9 @@ theorem prod_projLine_coniveauOne_eq_top {B : Scheme.{u}} {m : ℕ}
     exact hcast_push (fiberProdSliceRight toSpecB toSpecP1 y₀)
       (fiberProdSliceRight_comm toSpecB toSpecP1 y₀) hdeg_eq _ _ β₁
 
-/-- **EVRENSEL `B^{2m+1} × ℙ¹` HAYALET YOKLUĞU (`prod_projLine_unpolarizedPhantom_eq_bot`)**:
-HER `m ≥ 1` (`d = 2(m + 1) ≥ 4`, yani `4, 6, 8, ...` boyutlarının TAMAMI!) ve HER pürüzsüz
-projektif `B^{2m+1}` için `B^{2m+1} × ℙ¹` üzerinde kutupsuz hayalet altuzayı özdeş olarak sıfırdır:
+/-- **UNIVERSAL `B^{2m+1} × ℙ¹` PHANTOM VANISHING (`prod_projLine_unpolarizedPhantom_eq_bot`)**:
+For EVERY `m ≥ 1` (`d = 2(m + 1) ≥ 4`, i.e., ALL dimensions `4, 6, 8, ...`!), and EVERY smooth
+projective `B^{2m+1}`, the unpolarized phantom subspace on `B^{2m+1} × ℙ¹` vanishes identically:
 $$\mathrm{Phantom}_{m+1}(B^{2m+1} \times \mathbb{P}^1) = \perp!$$ -/
 theorem prod_projLine_unpolarizedPhantom_eq_bot {B : Scheme.{u}} {m : ℕ}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension (2 * m + 1) toSpecB]
@@ -2294,11 +2293,11 @@ theorem prod_projLine_unpolarizedPhantom_eq_bot {B : Scheme.{u}} {m : ℕ}
     unpolarizedPhantomSubspace (m + 1) (fiberProdToSpecC toSpecB (projSpaceToSpecC.{u} 1)) = ⊥ :=
   unpolarizedPhantom_eq_bot_of_coniveauOne_eq_top _ (prod_projLine_coniveauOne_eq_top toSpecB)
 
-/-- **BASKINLANAN HER TEK-YÖNLÜ `2(m+1)`-KATLIDA `N^1_sm = ⊤`
+/-- **`N^1_sm = ⊤` ON EVERY DOMINATED UNIRULED `2(m+1)`-FOLD
 (`dominated_by_prod_projLine_coniveauOne_eq_top`)**:
-Herhangi bir `B^{2m+1} × ℙ¹` çarpımından `h_*(1) = deg • 1` (`deg ≠ 0`) özellikli bir morfizma
-`h : B^{2m+1} × ℙ¹ ⟶ X^{2(m+1)}` kabul eden **HER** pürüzsüz projektif `X^{2(m+1)}` için
-`N^1_sm H^{2(m+1)}(X, ℚ) = ⊤`! -/
+For **EVERY** smooth projective `X^{2(m+1)}` admitting a morphism
+`h : B^{2m+1} × ℙ¹ ⟶ X^{2(m+1)}` with `h_*(1) = deg • 1` (`deg ≠ 0`) from any `B^{2m+1} × ℙ¹`
+product, `N^1_sm H^{2(m+1)}(X, ℚ) = ⊤`! -/
 theorem dominated_by_prod_projLine_coniveauOne_eq_top {B X : Scheme.{u}} {m : ℕ}
     {toSpecB : B ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m + 1) toSpecB] [IsProjectiveOverSpecC toSpecB]
@@ -2352,7 +2351,7 @@ theorem dominated_by_prod_projLine_coniveauOne_eq_top {B X : Scheme.{u}} {m : �
       by rw [Category.assoc, hh, hf], hdrop, hcod, hpd, γ, rfl⟩
   exact hmap_le ⟨_, hpull_mem, rfl⟩
 
-/-- **BASKINLANAN HER TEK-YÖNLÜ `2(m+1)`-KATLIDA HAYALET YOKLUĞU
+/-- **PHANTOM VANISHING ON EVERY DOMINATED UNIRULED `2(m+1)`-FOLD
 (`dominated_by_prod_projLine_unpolarizedPhantom_eq_bot`)**: -/
 theorem dominated_by_prod_projLine_unpolarizedPhantom_eq_bot {B X : Scheme.{u}} {m : ℕ}
     {toSpecB : B ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -2370,10 +2369,10 @@ theorem dominated_by_prod_projLine_unpolarizedPhantom_eq_bot {B X : Scheme.{u}} 
   unpolarizedPhantom_eq_bot_of_coniveauOne_eq_top toSpecX
     (dominated_by_prod_projLine_coniveauOne_eq_top h hh deg hdeg hdom)
 
-/-- **KOŞULSUZ TAM 4-KATLI CLAY HODGE TEOREMİ — `B³ × ℙ¹` AİLESİ
+/-- **UNCONDITIONAL FULL 4-FOLD CLAY HODGE THEOREM — THE `B³ × ℙ¹` FAMILY
 (`fourfold_clayHodge_of_prod_projLine`)**:
-**HER** pürüzsüz projektif 3-katlı `B³` için `B³ × ℙ¹` 4-katlısı resmi sıfır-serbest-alanlı
-**TAM Clay Hodge Varsayımı**nı (`SatisfiesClayHodgeConjecture 4`) **KOŞULSUZ** olarak sağlar! -/
+For **EVERY** smooth projective 3-fold `B³`, the 4-fold `B³ × ℙ¹` **UNCONDITIONALLY** satisfies
+the official zero-free-field **FULL Clay Hodge Conjecture** (`SatisfiesClayHodgeConjecture 4`)! -/
 theorem fourfold_clayHodge_of_prod_projLine {B : Scheme.{u}}
     (toSpecB : B ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension 3 toSpecB]
     [IsProjectiveOverSpecC toSpecB] :
@@ -2383,11 +2382,11 @@ theorem fourfold_clayHodge_of_prod_projLine {B : Scheme.{u}}
   rw [prod_projLine_coniveauOne_eq_top (m := 1) toSpecB]
   exact le_top
 
-/-- **KOŞULSUZ TAM 4-KATLI CLAY HODGE TEOREMİ — DÜZENLİ TEK-YÖNLÜ (`UNIRULED`) 4-KATLILAR
+/-- **UNCONDITIONAL FULL 4-FOLD CLAY HODGE THEOREM — SMOOTH UNIRULED 4-FOLDS
 (`fourfold_clayHodge_of_dominated_by_prod_projLine`)**:
-Herhangi bir `B³ × ℙ¹` çarpımından sıfırdan farklı dereceli morfizma (`h_*(1) = deg • 1`, `deg ≠ 0`)
-kabul eden **HER** pürüzsüz projektif 4-katlı `X⁴`, resmi sıfır-serbest-alanlı **TAM Clay Hodge
-Varsayımı**nı (`SatisfiesClayHodgeConjecture 4 toSpecX`) **KOŞULSUZ** olarak sağlar! -/
+**EVERY** smooth projective 4-fold `X⁴` admitting a nonzero-degree morphism (`h_*(1) = deg • 1`,
+`deg ≠ 0`) from any `B³ × ℙ¹` product **UNCONDITIONALLY** satisfies the official zero-free-field
+**FULL Clay Hodge Conjecture** (`SatisfiesClayHodgeConjecture 4 toSpecX`)! -/
 theorem fourfold_clayHodge_of_dominated_by_prod_projLine {B X : Scheme.{u}}
     {toSpecB : B ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 3 toSpecB] [IsProjectiveOverSpecC toSpecB]
@@ -2405,11 +2404,11 @@ theorem fourfold_clayHodge_of_dominated_by_prod_projLine {B X : Scheme.{u}}
   rw [dominated_by_prod_projLine_coniveauOne_eq_top (m := 1) h hh deg hdeg hdom]
   exact le_top
 
-/-- **SOMUT SIFIR-VARSAYIMLI RASYONEL OLMAYAN 4-KATLI TANIĞI
+/-- **CONCRETE ZERO-HYPOTHESIS NON-RATIONAL 4-FOLD WITNESS
 (`fermatQuartic_prod_projLine_sq_clayHodge`)**:
-Fermat kuartik K3 yüzeyi ile `ℙ¹ × ℙ¹` çarpımının oluşturduğu somut pürüzsüz projektif 4-katlı
-`(X_4^2 × ℙ¹) × ℙ¹`, **HİÇBİR ek varsayım olmadan** resmi tam `SatisfiesClayHodgeConjecture 4`
-sağlar! -/
+The concrete smooth projective 4-fold `(X_4^2 × ℙ¹) × ℙ¹`, formed by the product of the Fermat
+quartic K3 surface with `ℙ¹ × ℙ¹`, **WITHOUT ANY additional hypothesis**, satisfies the official
+full `SatisfiesClayHodgeConjecture 4`! -/
 theorem fermatQuartic_prod_projLine_sq_clayHodge :
     SatisfiesClayHodgeConjecture 4
       (fiberProdToSpecC
@@ -2418,10 +2417,10 @@ theorem fermatQuartic_prod_projLine_sq_clayHodge :
   fourfold_clayHodge_of_prod_projLine
     (fiberProdToSpecC fermatQuarticToSpecC.{u} (projSpaceToSpecC.{u} 1))
 
-/-- **6-KATLI vs 5-KATLI KESKİN KARŞITLIĞI (`prod_projLine_sixfold_hodge_equiv_fivefold`)**:
-`m = 2` (`d = 6`) boyutunda `B⁵ × ℙ¹` için `unpolarizedPhantomSubspace 3 (B⁵ × ℙ¹) = ⊥` koşulsuz
-olmasına rağmen, `B⁵ × ℙ¹` ailesindeki orta Clay Hodge Varsayımı tam olarak **tüm 5-katlılarda
-eşboyut-2 Clay Hodge Varsayımı** ile denktir:
+/-- **SHARP 6-FOLD vs 5-FOLD CONTRAST (`prod_projLine_sixfold_hodge_equiv_fivefold`)**:
+Although in dimension `m = 2` (`d = 6`), `unpolarizedPhantomSubspace 3 (B⁵ × ℙ¹) = ⊥` holds
+unconditionally for `B⁵ × ℙ¹`, the middle Clay Hodge Conjecture on the `B⁵ × ℙ¹` family is
+equivalent precisely to the **codimension-2 Clay Hodge Conjecture on all 5-folds**:
 $$\bigl(\forall B^5,\;\mathrm{HC}(B^5 \times \mathbb{P}^1, 3)\bigr)
   \;\Longleftrightarrow\;
   \bigl(\forall B^5,\;\mathrm{HC}(B^5, 2)\bigr).$$ -/

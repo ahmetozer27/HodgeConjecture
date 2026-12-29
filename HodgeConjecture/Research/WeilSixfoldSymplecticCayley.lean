@@ -52,7 +52,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Q¹² Üzerinde J_K Çarpık-Simetrisi ve Norm-1 Rasyonel Cayley Özdeşliği ===
+-- === SECTION 1: Skew-Symmetry of J_K on Q¹² and Norm-1 Rational Cayley Identity ===
 
 /-- **Rosati Skew-Symmetry of `q12ImagQuadOp d`**:
 With respect to the alternating Riemann form `E = q12RiemannForm` on `Q12`, `J_K` is skew-adjoint:
@@ -72,7 +72,7 @@ theorem q12Cayley_norm_eq_one {d : ℚ} (hd : 1 + d ≠ 0) :
   field_simp [hd]
   ring
 
--- === BÖLÜM 2: 5. ÖZGÜN TEOREM — Keyfi Diskriminant d > 0 İçin Simplektik Cayley İzometrisi ===
+-- === SECTION 2: 5th ORIGINAL THEOREM — Symplectic Cayley Isometry for Arbitrary Discriminant d > 0 ===
 
 /-- The **Rational Cayley Symplectic Operator**
 `U_K(d) := ((1 - d)/(1 + d)) • 1 - (2/(1 + d)) • J_K`
@@ -170,7 +170,7 @@ theorem q12CayleySymplecticOp_mul_inv_and_generates {d : ℚ} (hd : 1 + d ≠ 0)
     rw [h1, h2, one_smul, sub_sub_cancel]
   exact ⟨hR, hL, hgen⟩
 
--- === BÖLÜM 3: Soyut WeilTypeAbelianSixfold Üzerinde Özuzay Denklik Teoremi ===
+-- === SECTION 3: Eigenspace Equivalence Theorem on Abstract WeilTypeAbelianSixfold ===
 
 namespace WeilTypeAbelianSixfold
 

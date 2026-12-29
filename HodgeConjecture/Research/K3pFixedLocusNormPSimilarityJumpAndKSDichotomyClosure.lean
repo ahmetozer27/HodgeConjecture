@@ -8,61 +8,61 @@ module
 public import HodgeConjecture.Research.UniversalCoreReductionsAndObstructionsClosure
 
 /-!
-# Faz 141 (Rapor 47): Evrensel `K3^{[p]}` Sabit-Yeri Norm-`p` Hodge Benzerliği Sıçrama Teoremi
-# (`141-THM-K3P-SIM`), Tüm Mukai Grupları Diskriminant Kimliği, Rank-6 Kuga–Satake İkilemi,
-# `SO(3,4)` Hiperkähler Metriği, `CY5` Leray–Atiyah & Ayna Lawlor Engelleri
+# Phase 141 (Report 47): Universal `K3^{[p]}` Fixed-Locus Norm-`p` Hodge Similitude Jump Theorem
+# (`141-THM-K3P-SIM`), Discriminant Identity for All Mukai Groups, Rank-6 Kuga–Satake Dichotomy,
+# `SO(3,4)` Hyperkähler Metric, `CY5` Leray–Atiyah & Mirror Lawlor Obstructions
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 141'de keşfedilen özgün pozitif teoremi (`141-THM-K3P-SIM` — Mauro
-Varesco'nun *Math. Z.* 2023 `arXiv:2304.02519` K3 tavanını tüm 4 asalda $p \in \{2, 3, 5, 7\}$
-birden aşan $K3^{[p]}$ sabit-yeri mekanizması) ve eşlik eden kesin yapısal engelleri Lean 4 +
-Mathlib4 çekirdeğinde biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in the Lean 4 + Mathlib4 kernel the original positive theorem
+discovered in Phase 141 (`141-THM-K3P-SIM` — the $K3^{[p]}$ fixed-locus mechanism surpassing Mauro
+Varesco's *Math. Z.* 2023 `arXiv:2304.02519` K3 ceiling across all 4 primes $p \in \{2, 3, 5, 7\}$
+simultaneously) along with the accompanying exact structural obstructions:
 
-## Ana Teoremler
+## Main Theorems
 
 1. `phase141_mckay_discriminant_cartan_inverse_and_mukai_group_identity` (`141-THM-K3P-SIM` I):
-   - **Evrensel McKay / Ito–Nakamura Diskriminant Cartan-Tersi Yasası (`∀ p ≥ 2, ∀ 1 ≤ a ≤ p-1`):**
-     `x_a = a(p - a) / 2` ağırlıkları her `A_{p-1}` düğümünde `2 x_a - x_{a-1} - x_{a+1} = 1`
-     sağlar ve toplamı tüm `p ≥ 2` için `∑_{a=0}^{p-1} a(p-a)/2 = p(p² - 1)/12` olur;
-   - **Nikulin Asal Norm-`p` Eşitliği (`∀ p k : ℕ, k(p + 1) = 24`):**
-     `-k · p(p² - 1)/12 = p · (-2(p - 1))`, yani `q_{Z₀}(i_{Z₀}^* δ) = p · q_{S₀^[p]}(δ)`
-     ve tüm `x ∈ L_p = H²(S₀)^{σ_p} ⊕ ℤδ` üzerinde kesin norm-`p` ölçeklemesi;
-   - **Evrensel Mukai Sonlu Simplektik Grup Kimliği (11 Grup):**
-     `Z/2, Z/3, Z/4, (Z/2)², Z/5, Z/6, S₃, Z/7, Z/8, D₈, A₄` gruplarının tamamında
+   - **Universal McKay / Ito–Nakamura Discriminant Inverse-Cartan Law (`∀ p ≥ 2, ∀ 1 ≤ a ≤ p-1`):**
+     the weights `x_a = a(p - a) / 2` satisfy `2 x_a - x_{a-1} - x_{a+1} = 1` at every `A_{p-1}` node,
+     and their sum equals `∑_{a=0}^{p-1} a(p-a)/2 = p(p² - 1)/12` for all `p ≥ 2`;
+   - **Nikulin Prime Norm-`p` Equality (`∀ p k : ℕ, k(p + 1) = 24`):**
+     `-k · p(p² - 1)/12 = p · (-2(p - 1))`, i.e., `q_{Z₀}(i_{Z₀}^* δ) = p · q_{S₀^[p]}(δ)`
+     and exact norm-`p` scaling on all `x ∈ L_p = H²(S₀)^{σ_p} ⊕ ℤδ`;
+   - **Universal Mukai Finite Symplectic Group Identity (11 Groups):**
+     across all of the groups `Z/2, Z/3, Z/4, (Z/2)², Z/5, Z/6, S₃, Z/7, Z/8, D₈, A₄`,
      `∑_j (m / |H_j|)² (1ᵀ C_{R_j}⁻¹ 1) = 2 m (m - 1)`.
 2. `phase141_k3p_plus_one_rank_jump_nonisometry_and_rm_certificates` (`141-THM-K3P-SIM` II):
-   - **Varesco Sınırını 4 Asalda Birden Kıran `+1` Rank Sıçraması:**
-     `p = 2` (`13 → 14`, 5B `ℚ(√2)` RM), `p = 3` (`9 → 10`, 3B `ℚ(√3)` RM),
-     `p = 5` (`5 → 6`, ilk 4B `ρ = 16` norm-5 benzerliği + 1B `ℚ(√5)` RM + KS transferi),
-     `p = 7` (`3 → 4`, ilk 2B `ρ = 18` norm-7 benzerliği);
-   - **Koşulsuz Rasyonel İzometrisizlik (Norm-Dışı İniş):**
+   - **`+1` Rank Jump Breaking the Varesco Bound Across All 4 Primes:**
+     `p = 2` (`13 → 14`, 5D `ℚ(√2)` RM), `p = 3` (`9 → 10`, 3D `ℚ(√3)` RM),
+     `p = 5` (`5 → 6`, first 4D `ρ = 16` norm-5 similitude + 1D `ℚ(√5)` RM + KS transfer),
+     `p = 7` (`3 → 4`, first 2D `ρ = 18` norm-7 similitude);
+   - **Unconditional Rational Non-Isometry (Non-Norm Descent):**
      `5 ∉ Nm(ℚ(√-3)×)`, `5 ∉ Nm(ℚ(√-2)×)`, `5 ∉ Nm(ℚ(√-7)×)`, `7 ∉ Nm(ℚ(i)×)`;
-   - **Evrensel `U` & `B(a, p)` Norm-`p` Eşleniklemeleri + `p = 5, 7` RM Kafes Gömmeleri:**
+   - **Universal `U` & `B(a, p)` Norm-`p` Conjugations + `p = 5, 7` RM Lattice Embeddings:**
      `S_Uᵀ U S_U = p • U`, `S_Bᵀ B(a,p) S_B = p • B(a,p)`,
-     `p = 5` (`T_RM ⊕ ⟨10⟩ ≅ L₅`) ve `p = 7` (`T_RM ⊕ ⟨1⟩ ≅ L₇`) açık matris sertifikaları.
+     explicit matrix certificates for `p = 5` (`T_RM ⊕ ⟨10⟩ ≅ L₅`) and `p = 7` (`T_RM ⊕ ⟨1⟩ ≅ L₇`).
 3. `phase141_ks_rank6_weil4_nonsplit_impossibility_and_so34_metric_theorem` (`141-W2`):
-   - **Bölünmemiş Weil 4-Katlısı ≠ Rank-6 Kuga–Satake İmkânsızlığı (`∀ Field K`):**
-     `τ_λ² = (u² + d v²)/δ = 1 ↔ u² + d v² = δ` (`δ = 3, d = 1` ve `δ = 2, d = 3` çözümsüz!);
-   - **Kesin `SO(3, 4)` Hiperkähler Metriği (`∀ c₀ c₁ c₂ c₃ c₄ : ℂ`):**
-     Dört blok-Pauli Hermit matrisi `H₁..H₄` için
+   - **Nonsplit Weil 4-Fold ≠ Rank-6 Kuga–Satake Impossibility (`∀ Field K`):**
+     `τ_λ² = (u² + d v²)/δ = 1 ↔ u² + d v² = δ` (`δ = 3, d = 1` and `δ = 2, d = 3` have no solutions!);
+   - **Exact `SO(3, 4)` Hyperkähler Metric (`∀ c₀ c₁ c₂ c₃ c₄ : ℂ`):**
+     For the four block-Pauli Hermitian matrices `H₁..H₄`,
      `(c₀ I₄ + ∑ c_k H_k)ᵀ W (c₀ I₄ + ∑ c_k H_k) = (c₀² - c₁² - c₂² - c₃² - c₄²) • W`;
-   - **Kesin Noktasal `sp(2)` / `sp(3)` Eğrilik Konisi (`Δ_{A₄} = (3/2) S_off + S_diag`).**
+   - **Exact Pointwise `sp(2)` / `sp(3)` Curvature Cone (`Δ_{A₄} = (3/2) S_off + S_diag`).**
 4. `phase141_cy5_leray_atiyah_nogo_and_mirror_lawlor_angle_obstruction` (`141-W1` & `141-W3`):
-   - **`CY5` $S₁ × S₂ × C$ Leray + Atiyah Kapanışı (`141-W1`):**
-     `g = 0` (`ℙ¹`) için her rank-`2n` (`n = 10`) ayrışmada `h⁰ ≥ 20 > 19`;
-     `g ≥ 1` için `dim ker σ_{X₅} ≥ 1`;
-   - **Ayna Özel Lagrangian $T^{2n}$ $n = 3$ vs $n = 4$ Lawlor Açı & `τ` Engeli (`141-W3`):**
+   - **`CY5` $S₁ × S₂ × C$ Leray + Atiyah Closure (`141-W1`):**
+     for `g = 0` (`ℙ¹`), `h⁰ ≥ 20 > 19` in every rank-`2n` (`n = 10`) splitting;
+     for `g ≥ 1`, `dim ker σ_{X₅} ≥ 1`;
+   - **Mirror Special Lagrangian $T^{2n}$ $n = 3$ vs $n = 4$ Lawlor Angle & `τ` Obstruction (`141-W3`):**
      `0 + π/2 + π/2 = π` vs `π/2 + π/2 + π/2 + π/2 = 2π > π`, `n ≥ 4 ⇒ n - 3 ≥ 1`,
-     `χ(L₄) = 8 r² > 0`, `b₂ = 8 r² + 14 ≥ 22`, ve `τ(x, y) = (x, -y)` geri-çekiminin çarpık-Hermit
-     $B$-alanında `+1` (simplektik!) kalması.
-5. `phase141_rm_a6_unbalanced_sec4_universal_trace_and_b1_identity` (`Yol 3`):
-   - **Evrensel Dengesiz RM `A₆` İz-Sıfır Eğrilik-Karesi Özdeşliği (`α + β ≠ 0, 2 ≠ 0`):**
-     `4(α-β) - (4/(α+β))((α+β)(α-β)) = 0` ve
+     `χ(L₄) = 8 r² > 0`, `b₂ = 8 r² + 14 ≥ 22`, and the pullback `τ(x, y) = (x, -y)` remaining `+1`
+     (symplectic!) on the skew-Hermitian $B$-field.
+5. `phase141_rm_a6_unbalanced_sec4_universal_trace_and_b1_identity` (`Path 3`):
+   - **Universal Unbalanced RM `A₆` Trace-Zero Curvature-Square Identity (`α + β ≠ 0, 2 ≠ 0`):**
+     `4(α-β) - (4/(α+β))((α+β)(α-β)) = 0` and
      `6(α+β) - (4/(α+β))((α+β)²/2 + (α-β)²) = 16αβ/(α+β)`;
-   - **Evrensel `B₁(ch₂)` Polinomu (`∀ R d t : ℝ`):**
-     Doğru demetinde (`R = d = 1`) bile `t = 3`'te `-304 < 0`.
+   - **Universal `B₁(ch₂)` Polynomial (`∀ R d t : ℝ`):**
+     Even for a line bundle (`R = d = 1`), it evaluates to `-304 < 0` at `t = 3`.
 6. `phase141_k3p_fixed_locus_norm_p_similarity_and_ks_dichotomy_master`:
-   - Tüm beş evrensel Faz 141 teoreminin birleşik ana sentezi.
+   - Unified master synthesis of all five universal Phase 141 theorems.
 -/
 
 open scoped BigOperators
@@ -70,14 +70,13 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: MCKAY DİSKRİMİNANTI, CARTAN TERSİ & MUKAİ GRUP KİMLİĞİ (`141-THM-K3P-SIM` I) ===
+-- === SECTION 1: MCKAY DISCRIMINANT, INVERSE CARTAN & MUKAI GROUP IDENTITY (`141-THM-K3P-SIM` I) ===
 
-/-- `Hilb^{ℤ/p}(ℂ²)` evrensel küme idealinin `E_a` boyunca yarı-diskriminant ağırlığı
-`x_a = a(p - a) / 2` (`0 ≤ a ≤ p`). -/
+/-- Half-discriminant weight `x_a = a(p - a) / 2` (`0 ≤ a ≤ p`) along `E_a` of the universal cluster ideal of `Hilb^{ℤ/p}(ℂ²)`. -/
 public def p141McKayWeight (p a : ℕ) : ℚ :=
   ((a : ℚ) * ((p : ℚ) - (a : ℚ))) / 2
 
-/-- `A_{n-1}` Cartan matrisi tersinin giriş toplamı `1ᵀ C_{A_{n-1}}⁻¹ 1 = n(n² - 1) / 12`. -/
+/-- Sum of entries of the inverse `A_{n-1}` Cartan matrix `1ᵀ C_{A_{n-1}}⁻¹ 1 = n(n² - 1) / 12`. -/
 public def p141CartanAInvSum (n : ℕ) : ℚ :=
   ((n : ℚ) * ((n : ℚ) ^ 2 - 1)) / 12
 
@@ -111,15 +110,15 @@ private lemma p141_mckay_sum_formula (p : ℕ) :
     push_cast
     ring
 
-/-- **141-THM-K3P-SIM (I — Evrensel McKay Diskriminantı, Norm-`p` Eşitliği & Mukai Grupları):**
-(i) Her `p ≥ 2` ve her `1 ≤ a ≤ p - 1` için `x_a = a(p - a)/2` kesin Cartan-tersi denklemini
-    `2 x_a - x_{a-1} - x_{a+1} = 1` (sınırlar `x_0 = x_p = 0` dahil) sağlar;
-(ii) Her `p : ℕ` için `∑_{a < p} a(p - a)/2 = p(p² - 1)/12`;
-(iii) Nikulin sabit-nokta yasası `k · (p + 1) = 24` sağlayan her `(p, k)` için
-      `-k · p(p² - 1)/12 = p · (-2(p - 1))`, ve `L_p = H²(S₀)^{σ_p} ⊕ ℤδ` üzerinde
+/-- **141-THM-K3P-SIM (I — Universal McKay Discriminant, Norm-`p` Equality & Mukai Groups):**
+(i) For all `p ≥ 2` and all `1 ≤ a ≤ p - 1`, `x_a = a(p - a)/2` satisfies the exact inverse-Cartan
+    equation `2 x_a - x_{a-1} - x_{a+1} = 1` (including the boundary conditions `x_0 = x_p = 0`);
+(ii) For all `p : ℕ`, `∑_{a < p} a(p - a)/2 = p(p² - 1)/12`;
+(iii) For every `(p, k)` satisfying Nikulin's fixed-point law `k · (p + 1) = 24`,
+      `-k · p(p² - 1)/12 = p · (-2(p - 1))`, and on `L_p = H²(S₀)^{σ_p} ⊕ ℤδ`,
       `p · (q_S + (-2(p-1)) b²) = (p · q_S) + (-k · p(p²-1)/12) b²`;
-(iv) Tüm 11 Mukai sonlu simplektik grubu (`ℤ/2, ℤ/3, ℤ/4, (ℤ/2)², ℤ/5, ℤ/6, S₃, ℤ/7, ℤ/8, D₈, A₄`)
-     için evrensel `∑_j (m / |H_j|)² (1ᵀ C_{R_j}⁻¹ 1) = 2 m (m - 1)` diskriminant kimliği. -/
+(iv) Universal discriminant identity `∑_j (m / |H_j|)² (1ᵀ C_{R_j}⁻¹ 1) = 2 m (m - 1)` for all 11
+     Mukai finite symplectic groups (`ℤ/2, ℤ/3, ℤ/4, (ℤ/2)², ℤ/5, ℤ/6, S₃, ℤ/7, ℤ/8, D₈, A₄`). -/
 public theorem phase141_mckay_discriminant_cartan_inverse_and_mukai_group_identity :
     (∀ p a : ℕ, 2 ≤ p → 1 ≤ a → a ≤ p - 1 →
       2 * p141McKayWeight p a - p141McKayWeight p (a - 1) - p141McKayWeight p (a + 1) = 1 ∧
@@ -167,17 +166,17 @@ public theorem phase141_mckay_discriminant_cartan_inverse_and_mukai_group_identi
     ring
   · refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [p141CartanAInvSum]
 
--- === BÖLÜM 2: `+1` RANK SIÇRAMASI, İZOMETRİSİZLİK & RM KAFESLERİ (`141-THM-K3P-SIM` II) ===
+-- === SECTION 2: `+1` RANK JUMP, NON-ISOMETRY & RM LATTICES (`141-THM-K3P-SIM` II) ===
 
-/-- Hiperbolik düzlem `U = diag(1, -1)` üzerinde evrensel norm-`p` eşlenikleme matrisi. -/
+/-- Universal norm-`p` conjugation matrix on the hyperbolic plane `U = diag(1, -1)`. -/
 public def p141NormPU {K : Type*} [Field K] (p : K) : Matrix (Fin 2) (Fin 2) K :=
   !![(p + 1) / 2, (p - 1) / 2; (p - 1) / 2, (p + 1) / 2]
 
-/-- `diag(a, a·p)` üzerinde evrensel norm-`p` eşlenikleme matrisi `[[0, p], [1, 0]]`. -/
+/-- Universal norm-`p` conjugation matrix `[[0, p], [1, 0]]` on `diag(a, a·p)`. -/
 public def p141NormPB {K : Type*} [CommRing K] (p : K) : Matrix (Fin 2) (Fin 2) K :=
   !![0, p; 1, 0]
 
-/-- `p = 7` `ℚ(√7)` RM gömülmesi (`⟨7, -12⟩ ≅_ℚ ⟨1, -21⟩`) için açık rasyonel matris. -/
+/-- Explicit rational matrix for the `p = 7` `ℚ(√7)` RM embedding (`⟨7, -12⟩ ≅_ℚ ⟨1, -21⟩`). -/
 public def p141RM7Cong : Matrix (Fin 2) (Fin 2) ℚ :=
   !![1 / 2, 3 / 2; 1 / 4, 7 / 4]
 
@@ -391,15 +390,15 @@ private lemma p141_not_norm_5_d7 (x y : ℚ) : x ^ 2 + 7 * y ^ 2 ≠ 5 := by
 private lemma p141_not_norm_7_d1 (x y : ℚ) : x ^ 2 + 1 * y ^ 2 ≠ 7 :=
   p141_not_norm_mod4 (n := 7) (by decide) x y
 
-/-- **141-THM-K3P-SIM (II — 4 Asalda Varesco Tavanı Kırılışı, İzometrisizlik & RM Gömmeleri):**
-(i) `K3^{[p]}` `+1` rank sıçraması & RM modüli boyutları (`p = 2`: `14 / 5B`, `p = 3`: `10 / 3B`,
-    `p = 5`: `6 / 4B norm-5 & 1B RM`, `p = 7`: `4 / 2B norm-7`);
-(ii) Koşulsuz norm-dışı iniş kanıtları (`5 ∉ Nm(ℚ(√-3)×)`, `5 ∉ Nm(ℚ(√-2)×)`, `5 ∉ Nm(ℚ(√-7)×)`,
-     `7 ∉ Nm(ℚ(i)×)` — gerçek izometrik-olmayan benzerliklerin varlığı!);
-(iii) Her `Field K` (`2 ≠ 0`) ve her `p, a : K` için `S_Uᵀ diag(1, -1) S_U = p • diag(1, -1)`
-      ve `S_Bᵀ diag(a, a·p) S_B = p • diag(a, a·p)` (tüm RM blokları `T_RM(p) ≅_ℚ T_RM`);
-(iv) `p = 5` (`⟨-10, 10⟩ ≅_ℚ ⟨1, -1⟩`, `2²·(-2) = -8`) ve
-     `p = 7` (`Mᵀ diag(7, -12) M = diag(1, -21)`) kesin RM kafes gömülme sertifikaları. -/
+/-- **141-THM-K3P-SIM (II — Breaking the Varesco Ceiling at 4 Primes, Non-Isometry & RM Embeddings):**
+(i) `K3^{[p]}` `+1` rank jump & RM moduli dimensions (`p = 2`: `14 / 5D`, `p = 3`: `10 / 3D`,
+    `p = 5`: `6 / 4D norm-5 & 1D RM`, `p = 7`: `4 / 2D norm-7`);
+(ii) Unconditional non-norm descent proofs (`5 ∉ Nm(ℚ(√-3)×)`, `5 ∉ Nm(ℚ(√-2)×)`, `5 ∉ Nm(ℚ(√-7)×)`,
+     `7 ∉ Nm(ℚ(i)×)` — existence of genuine non-isometric similitudes!);
+(iii) For every `Field K` (`2 ≠ 0`) and all `p, a : K`, `S_Uᵀ diag(1, -1) S_U = p • diag(1, -1)`
+      and `S_Bᵀ diag(a, a·p) S_B = p • diag(a, a·p)` (all RM blocks `T_RM(p) ≅_ℚ T_RM`);
+(iv) Exact RM lattice embedding certificates for `p = 5` (`⟨-10, 10⟩ ≅_ℚ ⟨1, -1⟩`, `2²·(-2) = -8`) and
+     `p = 7` (`Mᵀ diag(7, -12) M = diag(1, -21)`). -/
 public theorem phase141_k3p_plus_one_rank_jump_nonisometry_and_rm_certificates :
     ((22 - 8 * 1 + 1 = 15 ∧ 15 - 1 = 14 ∧ 14 / 2 - 2 = 5) ∧
      (22 - 6 * 2 + 1 = 11 ∧ 11 - 1 = 10 ∧ 10 / 2 - 2 = 3) ∧
@@ -437,14 +436,13 @@ public theorem phase141_k3p_plus_one_rank_jump_nonisometry_and_rm_certificates :
       fin_cases i <;> fin_cases j <;>
         norm_num [p141RM7Cong, Matrix.mul_apply, Fin.sum_univ_two]
 
--- === BÖLÜM 3: RANK-6 KUGA–SATAKE İKİLEMİ & `SO(3,4)` HİPERKÄHLER METRİĞİ (`141-W2`) ===
+-- === SECTION 3: RANK-6 KUGA–SATAKE DICHOTOMY & `SO(3,4)` HYPERKÄHLER METRIC (`141-W2`) ===
 
 /-- `A₄` üzerinde holomorf simplektik `2`-form matrisi `W = diag(J₂, J₂)`. -/
 public def p141SympW : Matrix (Fin 4) (Fin 4) ℂ :=
   !![0, 1, 0, 0; -1, 0, 0, 0; 0, 0, 0, 1; 0, 0, -1, 0]
 
-/-- `sp(2)` içindeki dört blok-Pauli Hermit matrisinin genel `SO(3,4)` Lorentz bileşimi
-`H(c₀, c₁, c₂, c₃, c₄) = c₀ I₄ + c₁ H₁ + c₂ H₂ + c₃ H₃ + c₄ H₄`. -/
+/-- General `SO(3,4)` Lorentz combination `H(c₀, c₁, c₂, c₃, c₄) = c₀ I₄ + c₁ H₁ + c₂ H₂ + c₃ H₃ + c₄ H₄` of the four block-Pauli Hermitian matrices in `sp(2)`. -/
 public def p141SO34Metric (c₀ c₁ c₂ c₃ c₄ : ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   !![c₀, 0, c₁ * Complex.I + c₄, c₂ - c₃ * Complex.I;
      0, c₀, c₂ + c₃ * Complex.I, c₁ * Complex.I - c₄;
@@ -457,14 +455,14 @@ private lemma p141_not_norm_3_d1 (x y : ℚ) : x ^ 2 + 1 * y ^ 2 ≠ 3 :=
 private lemma p141_not_norm_2_d3 (x y : ℚ) : x ^ 2 + 3 * y ^ 2 ≠ 2 :=
   p141_not_norm_mod3 (n := 2) (by decide) x y
 
-/-- **141-W2 (Rank-6 Kuga–Satake Bölünmemiş Weil-4 İmkânsızlığı & `SO(3,4)` Hiperkähler Metriği):**
-(i) Her `Field K` ve `δ ≠ 0` için `Λ²_K(K⁴)` üzerinde `τ_λ² = (u² + d v²)/δ = 1` involüsyonu
-    ancak ve ancak `δ = u² + d v² ∈ Nm(K×)` olduğunda vardır (`(d=1, δ=3)` ve `(d=3, δ=2)` için
-    imkânsız!);
-(ii) Her `c₀, c₁, c₂, c₃, c₄ : ℂ` için kesin `SO(3,4)` hiperkähler uyumluluğu:
+/-- **141-W2 (Rank-6 Kuga–Satake Non-Split Weil-4 Impossibility & `SO(3,4)` Hyperkähler Metric):**
+(i) For every `Field K` and `δ ≠ 0`, an involution `τ_λ² = (u² + d v²)/δ = 1` on `Λ²_K(K⁴)` exists
+    if and only if `δ = u² + d v² ∈ Nm(K×)` (impossible for `(d=1, δ=3)` and
+    `(d=3, δ=2)`!);
+(ii) Exact `SO(3,4)` hyperkähler compatibility for all `c₀, c₁, c₂, c₃, c₄ : ℂ`:
      `H(c)ᵀ W H(c) = (c₀² - c₁² - c₂² - c₃² - c₄²) • W`;
-(iii) Kesin noktasal `sp(2)` ve `sp(3)` eğrilik konisi oranları (`w_trip = (1/2) S_off + S_diag`,
-      `Δ_{A₄} = (3/2) S_off + S_diag`, eşlemeler `3, 21` ve `6, 14`, `sp(3)` karışık oranı
+(iii) Exact pointwise `sp(2)` and `sp(3)` curvature cone ratios (`w_trip = (1/2) S_off + S_diag`,
+      `Δ_{A₄} = (3/2) S_off + S_diag`, matchings `3, 21` and `6, 14`, `sp(3)` mixed ratio
       `32 / 8 = 4`, `24 * 2 = 48`). -/
 public theorem phase141_ks_rank6_weil4_nonsplit_impossibility_and_so34_metric_theorem :
     ((∀ {K : Type} [Field K] (d δ : K), δ ≠ 0 →
@@ -497,21 +495,21 @@ public theorem phase141_ks_rank6_weil4_nonsplit_impossibility_and_so34_metric_th
       simp [Complex.I_sq] <;>
       ring
 
--- === BÖLÜM 4: `CY5` LERAY–ATİYAH NO-GO & AYNA LAWLOR AÇI / `τ` ENGELİ (`141-W1`, `141-W3`) ===
+-- === SECTION 4: `CY5` LERAY–ATIYAH NO-GO & MIRROR LAWLOR ANGLE / `τ` OBSTRUCTION (`141-W1`, `141-W3`) ===
 
-/-- `τ(x, y) = (x, -y)` involüsyonu için `2 × 2` reel-simetrik ve çarpık-Hermit blok matrisi. -/
+/-- `2 × 2` real-symmetric and skew-Hermitian block matrix for the involution `τ(x, y) = (x, -y)`. -/
 public def p141TauBlock : Matrix (Fin 2) (Fin 2) ℚ := !![1, 0; 0, -1]
 
-/-- **141-W1 & 141-W3 (`CY5` Leray + Atiyah Kapanışı & Ayna Özel Lagrangian $T^{2n}$ Engeli):**
-(i) `ℙ¹` (`g = 0`) üzerinde her rank-`2n` öz-ikili demet `⨁_{i < n} (𝒪(aᵢ) ⊕ 𝒪(-aᵢ))` için
-    `∑_i (max(aᵢ + 1, 0) + max(-aᵢ + 1, 0)) ≥ 2n` (`n = 10 ⇒ h⁰ ≥ 20 > 19`), ve `g ≥ 1` için
+/-- **141-W1 & 141-W3 (`CY5` Leray + Atiyah Closure & Mirror Special Lagrangian $T^{2n}$ Obstruction):**
+(i) For every rank-`2n` self-dual bundle `⨁_{i < n} (𝒪(aᵢ) ⊕ 𝒪(-aᵢ))` over `ℙ¹` (`g = 0`),
+    `∑_i (max(aᵢ + 1, 0) + max(-aᵢ + 1, 0)) ≥ 2n` (`n = 10 ⇒ h⁰ ≥ 20 > 19`), and for `g ≥ 1`,
     `dim ker σ_{X₅} ≥ 1`;
-(ii) Ayna Özel Lagrangian $T^{2n}$: `n = 3` Lawlor toplamı `0 + 1/2 + 1/2 = 1` (`π`),
-     `n = 4` tümleyen toplamı `1/2 + 1/2 + 1/2 + 1/2 = 2 > 1` (`2π > π`, boyun yok!),
-     her `n ≥ 4` için Maslov-0 beklenen boyutu `n - 3 ≥ 1`, her `r ≥ 1` için `χ(L₄) = 8 r² ≥ 8`
-     ve `b₂(L₄) = 8 r² + 14 ≥ 22`;
-(iii) `τ(x, y) = (x, -y)` geri-çekimi simetrik `dx ∧ dy` bloklarında `-1` (anti-simplektik),
-      çarpık-Hermit $B$-alanı `dx ∧ dx + dy ∧ dy` bloklarında ise `+1` (simplektik!) verir. -/
+(ii) Mirror Special Lagrangian $T^{2n}$: `n = 3` Lawlor sum `0 + 1/2 + 1/2 = 1` (`π`),
+     `n = 4` complementary sum `1/2 + 1/2 + 1/2 + 1/2 = 2 > 1` (`2π > π`, no neck!),
+     Maslov-0 expected dimension `n - 3 ≥ 1` for all `n ≥ 4`, `χ(L₄) = 8 r² ≥ 8`
+     and `b₂(L₄) = 8 r² + 14 ≥ 22` for all `r ≥ 1`;
+(iii) Pullback by `τ(x, y) = (x, -y)` gives `-1` (anti-symplectic) on symmetric `dx ∧ dy` blocks,
+      and `+1` (symplectic!) on skew-Hermitian $B$-field `dx ∧ dx + dy ∧ dy` blocks. -/
 public theorem phase141_cy5_leray_atiyah_nogo_and_mirror_lawlor_angle_obstruction :
     ((∀ (n : ℕ) (a : Fin n → ℤ),
         (2 * n : ℤ) ≤ ∑ i : Fin n, (max (a i + 1) 0 + max (-a i + 1) 0)) ∧
@@ -552,13 +550,13 @@ public theorem phase141_cy5_leray_atiyah_nogo_and_mirror_lawlor_angle_obstructio
     fin_cases i <;> fin_cases j <;>
       simp [p141TauBlock, Matrix.mul_apply, Fin.sum_univ_two]
 
--- === BÖLÜM 5: RM `A₆` DENGESİZ `Sec₄` EVRENSEL İZ-SIFIR & `B₁(ch₂)` ÖZDEŞLİĞİ (`Yol 3`) ===
+-- === SECTION 5: RM `A₆` UNBALANCED `Sec₄` UNIVERSAL TRACE-ZERO & `B₁(ch₂)` IDENTITY (`Path 3`) ===
 
-/-- **Yol 3 Evrensel Özdeşliği (RM `A₆` Dengesiz `Sec₄` İz-Sıfır Eğrilik-Karesi & `B₁(ch₂)`):**
-(i) Her `Field K` ve `α + β ≠ 0` için `Tr((M²)₀²) = 24 ch₄ - (4/R) ch₂²` üzerinde `x³ y` ve `x y³`
-    katsayıları özdeşçe `0`, `x² y²` katsayısı ise tam `16 α β / (α + β)`'dir;
-(ii) Evrensel `B₁(ch₂)` polinomu: `20 t³ P₂(t) - P₁(t)² = t²(-4 R² t⁴ - 4 R d t³ + (12 R² + 4 d²) t²
-     - 4 R d t - 4 R²)`, ki tek doğru demetinde (`R = d = 1`) bile `t = 3`'te `-304 < 0` verir. -/
+/-- **Path 3 Universal Identity (RM `A₆` Unbalanced `Sec₄` Trace-Zero Curvature-Squared & `B₁(ch₂)`):**
+(i) For every `Field K` and `α + β ≠ 0`, on `Tr((M²)₀²) = 24 ch₄ - (4/R) ch₂²` the coefficients of
+    `x³ y` and `x y³` vanish identically (`0`), while the `x² y²` coefficient is exactly `16 α β / (α + β)`;
+(ii) Universal `B₁(ch₂)` polynomial: `20 t³ P₂(t) - P₁(t)² = t²(-4 R² t⁴ - 4 R d t³ + (12 R² + 4 d²) t²
+     - 4 R d t - 4 R²)`, which even for a single line bundle (`R = d = 1`) yields `-304 < 0` at `t = 3`. -/
 public theorem phase141_rm_a6_unbalanced_sec4_universal_trace_and_b1_identity :
     (∀ {K : Type} [Field K] (α β : K), (2 : K) ≠ 0 → α + β ≠ 0 →
       let R : K := α + β
@@ -577,14 +575,14 @@ public theorem phase141_rm_a6_unbalanced_sec4_universal_trace_and_b1_identity :
   dsimp only
   refine ⟨?_, ?_⟩ <;> field_simp [h2, hne] <;> ring
 
--- === BÖLÜM 6: BİRLEŞİK FAZ 141 ANA SENTEZ TEOREMİ ===
+-- === SECTION 6: UNIFIED PHASE 141 MAIN SYNTHESIS THEOREM ===
 
-/-- **Faz 141 (Rapor 47) Birleşik Ana Teoremi:**
-`141-THM-K3P-SIM` McKay diskriminant + Nikulin norm-`p` eşitliği + 11 Mukai grubu kimliği,
-4 asalda Varesco sınırını kıran `+1` rank sıçraması + norm-dışı izometrisizlik + RM gömmeleri,
-rank-6 Kuga–Satake bölünmemiş Weil-4 imkânsızlığı + `SO(3,4)` hiperkähler metriği (`141-W2`),
-`CY5` Leray–Atiyah (`141-W1`) + ayna Lawlor açı / `τ` engeli (`141-W3`), ve RM `A₆` dengesiz
-`Sec₄` evrensel iz-sıfır özdeşliğinin sıfır `sorry` ile birleşik özeti. -/
+/-- **Phase 141 (Report 47) Unified Main Theorem:**
+Unified zero-`sorry` summary of `141-THM-K3P-SIM` McKay discriminant + Nikulin norm-`p` equality + 11 Mukai group identities,
+`+1` rank jump breaking the Varesco bound at 4 primes + non-norm non-isometry + RM embeddings,
+rank-6 Kuga–Satake non-split Weil-4 impossibility + `SO(3,4)` hyperkähler metric (`141-W2`),
+`CY5` Leray–Atiyah (`141-W1`) + mirror Lawlor angle / `τ` obstruction (`141-W3`), and the RM `A₆` unbalanced
+`Sec₄` universal trace-zero identity. -/
 public theorem phase141_k3p_fixed_locus_norm_p_similarity_and_ks_dichotomy_master :
     (∀ (p k : ℕ) (qS b : ℚ), k * (p + 1) = 24 →
       -(k : ℚ) * p141CartanAInvSum p = (p : ℚ) * (-2 * ((p : ℚ) - 1)) ∧

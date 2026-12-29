@@ -9,72 +9,72 @@ public import HodgeConjecture.Research.RMA6GlobalComplexesMukaiIndexConstantCurv
 import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!
-# Faz 144 (Rapor 50): Evrensel ADE McKay Kaydırma & Tüm-`W_aff` Yansıma Tümevarımı
-(`144-THM-ADE-SHIFT` + `144-THM-K3-ALL-N`), 19B `K3 ↪ K3^{[2]}` Tam Engeli (`144-THM-K3-IN-K32`),
-20B `K3^{[2]} ↪ K3^{[3]}` Mod-5 Tam Engeli (`144-THM-K32-IN-K33`), Düzgün `OG6` Durum-II Brauer
-Ölçütü + Leech–Hermite Tavanı (`144-THM-OG6-CASE2` + `144-THM-LEECH-CEILING`) & `THIN-1(+1/2401)`
-Minimal `p_g = 2` Yüzeyi `M₂` Koşulsuz Van Luijk `rk MW(M₂) = 0` Kapanışı (`144-THM-THIN1-M2`)
+# Phase 144 (Report 50): Universal ADE McKay Shift & All-`W_aff` Reflection Induction
+(`144-THM-ADE-SHIFT` + `144-THM-K3-ALL-N`), 19D `K3 ↪ K3^{[2]}` Full Obstruction (`144-THM-K3-IN-K32`),
+20D `K3^{[2]} ↪ K3^{[3]}` Mod-5 Full Obstruction (`144-THM-K32-IN-K33`), Smooth `OG6` Case-II Brauer
+Criterion + Leech–Hermite Ceiling (`144-THM-OG6-CASE2` + `144-THM-LEECH-CEILING`) & `THIN-1(+1/2401)`
+Minimal `p_g = 2` Surface `M₂` Unconditional Van Luijk `rk MW(M₂) = 0` Closure (`144-THM-THIN1-M2`)
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 144'te kanıtlanan beş ana teoremi Lean 4 + Mathlib4 çekirdeğinde
-sıfır-kayan-nokta olarak biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes the five main theorems proved in Phase 144 in the Lean 4 + Mathlib4 kernel
+with zero floating-point arithmetic:
 
-## Ana Teoremler
+## Main Theorems
 
 1. `phase144_ade_mckay_shift_all_waff_reflection_and_k3_all_n_theorem` (`144-THM-ADE-SHIFT` +
-   `144-THM-K3-ALL-N` — ÖZGÜN POZİTİF ATILIM):
-   - **3-Satırlık Evrensel ADE McKay Kaydırma Kimliği (`∀ CommRing K, ∀ r`):**
+   `144-THM-K3-ALL-N` — ORIGINAL POSITIVE BREAKTHROUGH):
+   - **3-Line Universal ADE McKay Shift Identity (`∀ CommRing K, ∀ r`):**
      `(d + v_adj)ᵀ B (d + v_adj) - dᵀ B d = 2 s (1 + dᵀ d)` (`C_Rᵀ = C_R, C_R d = v_adj,
-     v_adjᵀ d = 2, B C_R = s I, C_R B = s I`), artı tüm 9 ADE tipinde (`A₁, A₂, A₄, A₆, D₄,
-     D₅, E₆, E₇, E₈`) somut matris & kaydırma doğrulaması (`E₇: |H|=48, 1532 → 1628`,
+     v_adjᵀ d = 2, B C_R = s I, C_R B = s I`), plus explicit matrix & shift verification across all 9 ADE types
+     (`A₁, A₂, A₄, A₆, D₄, D₅, E₆, E₇, E₈`) (`E₇: |H|=48, 1532 → 1628`,
      `E₈: |H|=120, 10790 → 11030`).
-   - **5-Satırlık Tüm-`W_aff` Yansıma-Funktörü Tümevarımı (`∀ CommRing K`, keyfî `W_aff` kelimesi
-     `w : List (Fin (r + 1))`):** Her basit yansıma `s_i` hem Gram matrisini `B(u_k, u_ℓ) = -Ĉ_{kℓ}`
-     hem de totolojik değişmez `B(c_taut, u_k) + d_k = |H|(δ_{k,0} - (Ĉ v)_k)` özdeşliğini korur ve
-     `B(c', c') - B(c, c) = -2 |H| ΔN` verir; ayrıca Nakajima ok-çeşitliliği boyutu
-     `2 v₀ - vᵀ Ĉ v` tüm `W_aff` altında değişmezdir ve `v = k d + m e₀` için
+   - **5-Line All-`W_aff` Reflection-Functor Induction (`∀ CommRing K`, arbitrary `W_aff` word
+     `w : List (Fin (r + 1))`):** Each simple reflection `s_i` preserves both the Gram matrix `B(u_k, u_ℓ) = -Ĉ_{kℓ}`
+     and the tautological invariant identity `B(c_taut, u_k) + d_k = |H|(δ_{k,0} - (Ĉ v)_k)`, yielding
+     `B(c', c') - B(c, c) = -2 |H| ΔN`; moreover, the Nakajima quiver-variety dimension
+     `2 v₀ - vᵀ Ĉ v` is invariant under all of `W_aff`, and for `v = k d + m e₀`,
      `2 k - 2 m(m - 1) = 2 k ↔ m ∈ {0, 1}`.
-   - **Küresel Yörünge-Çokluk Formülü (`[G : H_j] = |G| / |H_j]`):**
-     `n = k'|G| + ∑ (|G|/|H_j|) Δn_j` ve `q_{Z₀}(i_{Z₀}^* δ_n) = -2|G|(n - 1) = |G| q(δ_n)`.
-   - **RM Öz-Benzerlik Tekliği, Tüm Kare-Serbest `e` Erişimi & `L₃(n)` `p = 3` Kesinleştirme:**
-     `(a² + D b² = D ∧ 2 a b = 0) ↔ (a = 0 ∧ b = ±1)`, evrensel kongrüanslar `⟨-2, 2e²⟩ ≅ U` ve
-     `⟨-e, e⟩ ≅ U`, mod-7 QR/QNR ikiliği ve `A₂(-1)²`'nin `ℚ₃`-anizotropi inişi.
+   - **Global Orbit-Multiplicity Formula (`[G : H_j] = |G| / |H_j]`):**
+     `n = k'|G| + ∑ (|G|/|H_j|) Δn_j` and `q_{Z₀}(i_{Z₀}^* δ_n) = -2|G|(n - 1) = |G| q(δ_n)`.
+   - **RM Self-Similarity Uniqueness, All Square-Free `e` Access & `L₃(n)` `p = 3` Sharpening:**
+     `(a² + D b² = D ∧ 2 a b = 0) ↔ (a = 0 ∧ b = ±1)`, universal congruences `⟨-2, 2e²⟩ ≅ U` and
+     `⟨-e, e⟩ ≅ U`, mod-7 QR/QNR dichotomy, and `ℚ₃`-anisotropy descent of `A₂(-1)²`.
 2. `phase144_k3_in_k32_universal_conic_and_all_19d_obstruction_theorem` (`144-THM-K3-IN-K32`):
-   - Evrensel konik `D² - (30c+5)D + (288c²+12c+4) = 0` (`25 Δ(D) = 9(-7D² + 140D - 124)`) ve
-     kesin 8 tamsayı `(24c, D)` çözümü; unimodüler `H⁴(K3^{[2]}, ℤ)` indeksi `2²³·5`;
-     `S^{[2]}` & tüm bölünebilirlik-2 kafeslerinde koşulsuz kapanış (`strictly D ∈ {4, 16}`,
-     2-adik `2 k q² - 1, 2 k q² + 17` & `p² - 2q² ≠ 10` mod 5); `v₀ ∈ T(X)` & bölünebilirlik-1
-     kafeslerinde `3c ∈ ℤ ⇒ D = 10` ölümü, `D = 1 ⇒ Δ = 1` (kare), `D = 19 ⇒ Δ = 57` Sınıf-1
-     `G = [[28,1],[1,-2]]` (Sınıf-2 mod 19 ile ölür), benzersiz 2 yörünge `W₁ (k=3, q=24)` ve
-     `W₃ (k=12, q=6)`, Lagrangian lif çelişkisi `[Z]·F² ∈ {-72, -18} < 0` ve tüm `m ≥ 1` için
+   - Universal conic `D² - (30c+5)D + (288c²+12c+4) = 0` (`25 Δ(D) = 9(-7D² + 140D - 124)`) and
+     exact 8 integer `(24c, D)` solutions; unimodular `H⁴(K3^{[2]}, ℤ)` index `2²³·5`;
+     unconditional closure on `S^{[2]}` & all divisibility-2 lattices (`strictly D ∈ {4, 16}`,
+     2-adic `2 k q² - 1, 2 k q² + 17` & `p² - 2q² ≠ 10` mod 5); on `v₀ ∈ T(X)` & divisibility-1
+     lattices, `3c ∈ ℤ ⇒ D = 10` elimination, `D = 1 ⇒ Δ = 1` (square), `D = 19 ⇒ Δ = 57` Class-1
+     `G = [[28,1],[1,-2]]` (Class-2 eliminated mod 19), unique 2 orbits `W₁ (k=3, q=24)` and
+     `W₃ (k=12, q=6)`, Lagrangian fiber contradiction `[Z]·F² ∈ {-72, -18} < 0`, and for all `m ≥ 1`,
      `(m q - 3)² < q(m² q - 2)` (`3 ∤ 23, 5`).
 3. `phase144_k32_in_k33_hodge_lehn_sorger_and_mod5_obstruction_theorem` (`144-THM-K32-IN-K33`):
    - `b₄ = 276 + 23 = 299`, `(26a+b, 24a+3b, 22a+5b) = (D², DM_u, M_u²) ⇒ M_u = D, a = b = D²/27`;
-   - Lehn–Sorger `v_{e₁} = 2 A_{e₁} - B_{e₁}`: oran `-8 / (+8) = -1 ⇒ C₂ = -2 C₁ ≠ 0 ⇒ c = 0`;
-   - Chern-sayısı çarpanlaşması + mod-5 değerleme kanıtıyla
+   - Lehn–Sorger `v_{e₁} = 2 A_{e₁} - B_{e₁}`: ratio `-8 / (+8) = -1 ⇒ C₂ = -2 C₁ ≠ 0 ⇒ c = 0`;
+   - Chern-number factorization + mod-5 valuation proof showing
      `∀ D : ℚ, (575/729) D⁶ ≠ 828(10D/9 - 1)²`.
 4. `phase144_og6_case2_brauer_split_weil8_and_leech_hermite_ceiling_theorem` (`144-THM-OG6-CASE2`
    + `144-THM-LEECH-CEILING`):
-   - Floccari (`2501.02315`) Durum-II `p = 3` tanığı `U ⊕ ⟨15,-3,-2,-2⟩` + evrensel düzgün `OG6`
-     `p ≡ 1 (mod 4)` Brauer engeli (`i² = -1 ⇒ ⟨a, b⟩ ≅ U, ⟨-2,-2⟩ ≅ U`): `OG6`'ya gömülemeyen
-     `p ≡ 1 (mod 4)` tanıkları `T₀` (`p = 5`), `T₁` (`p = 13`) ile `OG6`'ya gömülebilen `p = 3`
-     tanığı `T_{OG6-II}` (`⟨-12, 6⟩` `ℚ₃`-anizotropik);
-   - Bölünmüş `K`-Weil 8-katlısı apolarite matrisi `antidiag(1,-4,6,-4,1)` (kesin `det = +96 ≠ 0`),
-     kuaterniyon `det_K(H) = (u₁² u₂² a² b²)²` (`16², 5184², 186624²`), 5B `OG6` `det V₈ = (4d)²`;
-   - Leech–Conway + Fu–Wang–Zheng (`2610.11109`) `max rk T = 22 - rk(S_g)` tablosu (`14,10,6,4,2`,
-     `p = 23` imkânsız) ve Hermite `γ_r^r < 2^r` (`1 ≤ r ≤ 7`, `γ₇⁷ = 64 < 128`, `r = 8` keskin).
+   - Floccari (`2501.02315`) Case-II `p = 3` witness `U ⊕ ⟨15,-3,-2,-2⟩` + universal smooth `OG6`
+     `p ≡ 1 (mod 4)` Brauer obstruction (`i² = -1 ⇒ ⟨a, b⟩ ≅ U, ⟨-2,-2⟩ ≅ U`): `p ≡ 1 (mod 4)` witnesses
+     `T₀` (`p = 5`), `T₁` (`p = 13`) non-embeddable into `OG6`, versus `p = 3` witness `T_{OG6-II}`
+     (`⟨-12, 6⟩` `ℚ₃`-anisotropic) embeddable into `OG6`;
+   - Split `K`-Weil 8-fold apolarity matrix `antidiag(1,-4,6,-4,1)` (exact `det = +96 ≠ 0`),
+     quaternion `det_K(H) = (u₁² u₂² a² b²)²` (`16², 5184², 186624²`), 5D `OG6` `det V₈ = (4d)²`;
+   - Leech–Conway + Fu–Wang–Zheng (`2610.11109`) `max rk T = 22 - rk(S_g)` table (`14,10,6,4,2`,
+     `p = 23` impossible) and Hermite `γ_r^r < 2^r` (`1 ≤ r ≤ 7`, `γ₇⁷ = 64 < 128`, `r = 8` sharp).
 5. `phase144_thin1_rational_total_space_m2_weierstrass_and_van_luijk_closure_theorem`
    (`144-THM-THIN1-M2`):
-   - Rasyonel toplam uzay `t(x, u) = x / (196² x³(1-x)² - u²)`, taban-değişimi
-     `49 - 196 x(1-x) = (7(1-2x))²`, minimal Weierstrass diskriminantı
-     `Δ(x) = 256·196² x⁸(1-x)²(196² x²(1-x)² - 1)`, Kodaira toplamı `e(M₂) = 8 + 2 + 4 + 22 = 36`
+   - Rational total space `t(x, u) = x / (196² x³(1-x)² - u²)`, base-change
+     `49 - 196 x(1-x) = (7(1-2x))²`, minimal Weierstrass discriminant
+     `Δ(x) = 256·196² x⁸(1-x)²(196² x²(1-x)² - 1)`, Kodaira sum `e(M₂) = 8 + 2 + 4 + 22 = 36`
      (`χ = 3, p_g = 2, rk T_triv = 29, rk H²_tr ≤ 5`);
-   - İlk-ilkelerden `decide +kernel` `𝔽₁₁, 𝔽₁₂₁, 𝔽₁₃, 𝔽₁₆₉` Frobenius izleri (hem `X = x Z` hem
-     ölçeklemesiz doğrudan Weierstrass toplamıyla: `-3, -71, -9, 141`), kesin Artin–Tate
-     polinomları `f₁₁, f₁₃` (`744·128 = 93·32²`, `256·464 = 29·64²`), `ℤ[X]` siklotomik-çarpan
-     yokluğu, Weil-RH birim-çember kanıtı ve 29-adik `∀ q : ℚ, q² ≠ 93 / 29 ⇒ rk MW(M₂)(ℚ̄) = 0`.
+   - First-principles `decide +kernel` `𝔽₁₁, 𝔽₁₂₁, 𝔽₁₃, 𝔽₁₆₉` Frobenius traces (both via `X = x Z` and
+     unscaled direct Weierstrass sum: `-3, -71, -9, 141`), exact Artin–Tate
+     polynomials `f₁₁, f₁₃` (`744·128 = 93·32²`, `256·464 = 29·64²`), absence of cyclotomic factors in `ℤ[X]`,
+     Weil-RH unit-circle proof, and 29-adic `∀ q : ℚ, q² ≠ 93 / 29 ⇒ rk MW(M₂)(ℚ̄) = 0`.
 6. `phase144_all_waff_ade_shift_k3_in_k3n_og6_case2_and_thin1_m2_master`:
-   - Tüm beş Faz 144 teoreminin birleşik ana sentezi.
+   - Unified master synthesis of all five Phase 144 theorems.
 -/
 
 open scoped BigOperators
@@ -82,13 +82,13 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: EVRENSEL ADE MCKAY KAYDIRMA & TÜM-`W_aff` YANSIMA TÜMEVARIMI ===
+-- === SECTION 1: UNIVERSAL ADE MCKAY SHIFT & ALL-`W_aff` REFLECTION INDUCTION ===
 
 /-- `A₁` Cartan matrisi `[2]`. -/
 public def p144CartanA1 : Matrix (Fin 1) (Fin 1) ℤ := !![2]
 /-- `2 · C_{A₁}⁻¹`. -/
 public def p144InvA1Scaled : Matrix (Fin 1) (Fin 1) ℤ := !![1]
-/-- `A₁` McKay irrep boyut vektörü `(1)` ve afin komşuluk vektörü `(2)`. -/
+/-- `A₁` McKay irrep dimension vector `(1)` and affine adjacency vector `(2)`. -/
 public def p144VecA1 : Fin 1 → ℤ := ![1]
 public def p144AdjA1 : Fin 1 → ℤ := ![2]
 
@@ -96,7 +96,7 @@ public def p144AdjA1 : Fin 1 → ℤ := ![2]
 public def p144CartanA2 : Matrix (Fin 2) (Fin 2) ℤ := !![2, -1; -1, 2]
 /-- `3 · C_{A₂}⁻¹`. -/
 public def p144InvA2Scaled : Matrix (Fin 2) (Fin 2) ℤ := !![2, 1; 1, 2]
-/-- `A₂` McKay boyut & komşuluk vektörleri. -/
+/-- `A₂` McKay dimension & adjacency vectors. -/
 public def p144VecA2 : Fin 2 → ℤ := ![1, 1]
 public def p144AdjA2 : Fin 2 → ℤ := ![1, 1]
 
@@ -106,7 +106,7 @@ public def p144CartanA4 : Matrix (Fin 4) (Fin 4) ℤ :=
 /-- `5 · C_{A₄}⁻¹`. -/
 public def p144InvA4Scaled : Matrix (Fin 4) (Fin 4) ℤ :=
   !![4, 3, 2, 1; 3, 6, 4, 2; 2, 4, 6, 3; 1, 2, 3, 4]
-/-- `A₄` McKay boyut & komşuluk vektörleri. -/
+/-- `A₄` McKay dimension & adjacency vectors. -/
 public def p144VecA4 : Fin 4 → ℤ := ![1, 1, 1, 1]
 public def p144AdjA4 : Fin 4 → ℤ := ![1, 0, 0, 1]
 
@@ -118,17 +118,17 @@ public def p144CartanA6 : Matrix (Fin 6) (Fin 6) ℤ :=
 public def p144InvA6Scaled : Matrix (Fin 6) (Fin 6) ℤ :=
   !![6, 5, 4, 3, 2, 1; 5, 10, 8, 6, 4, 2; 4, 8, 12, 9, 6, 3;
      3, 6, 9, 12, 8, 4; 2, 4, 6, 8, 10, 5; 1, 2, 3, 4, 5, 6]
-/-- `A₆` McKay boyut & komşuluk vektörleri. -/
+/-- `A₆` McKay dimension & adjacency vectors. -/
 public def p144VecA6 : Fin 6 → ℤ := ![1, 1, 1, 1, 1, 1]
 public def p144AdjA6 : Fin 6 → ℤ := ![1, 0, 0, 0, 0, 1]
 
 /-- `D₄` Cartan matrisi (`|H| = 8`). -/
 public def p144CartanD4 : Matrix (Fin 4) (Fin 4) ℤ :=
   !![2, -1, 0, 0; -1, 2, -1, -1; 0, -1, 2, 0; 0, -1, 0, 2]
-/-- `2 · C_{D₄}⁻¹` kesin tamsayı matrisi. -/
+/-- Exact integer matrix `2 · C_{D₄}⁻¹`. -/
 public def p144InvD4Scaled : Matrix (Fin 4) (Fin 4) ℤ :=
   !![2, 2, 1, 1; 2, 4, 2, 2; 1, 2, 2, 1; 1, 2, 1, 2]
-/-- `D₄` McKay boyut & afin komşuluk vektörleri. -/
+/-- `D₄` McKay dimension & affine adjacency vectors. -/
 public def p144VecD4 : Fin 4 → ℤ := ![1, 2, 1, 1]
 public def p144AdjD4 : Fin 4 → ℤ := ![0, 1, 0, 0]
 
@@ -136,11 +136,11 @@ public def p144AdjD4 : Fin 4 → ℤ := ![0, 1, 0, 0]
 public def p144CartanD5 : Matrix (Fin 5) (Fin 5) ℤ :=
   !![2, -1, 0, 0, 0; -1, 2, -1, 0, 0; 0, -1, 2, -1, -1;
      0, 0, -1, 2, 0; 0, 0, -1, 0, 2]
-/-- `4 · C_{D₅}⁻¹` kesin tamsayı matrisi. -/
+/-- Exact integer matrix `4 · C_{D₅}⁻¹`. -/
 public def p144InvD5Scaled : Matrix (Fin 5) (Fin 5) ℤ :=
   !![4, 4, 4, 2, 2; 4, 8, 8, 4, 4; 4, 8, 12, 6, 6;
      2, 4, 6, 5, 3; 2, 4, 6, 3, 5]
-/-- `D₅` McKay boyut & afin komşuluk vektörleri. -/
+/-- `D₅` McKay dimension & affine adjacency vectors. -/
 public def p144VecD5 : Fin 5 → ℤ := ![1, 2, 2, 1, 1]
 public def p144AdjD5 : Fin 5 → ℤ := ![0, 1, 0, 0, 0]
 
@@ -148,11 +148,11 @@ public def p144AdjD5 : Fin 5 → ℤ := ![0, 1, 0, 0, 0]
 public def p144CartanE6 : Matrix (Fin 6) (Fin 6) ℤ :=
   !![2, -1, 0, 0, 0, 0; -1, 2, -1, 0, 0, 0; 0, -1, 2, -1, 0, -1;
      0, 0, -1, 2, -1, 0; 0, 0, 0, -1, 2, 0; 0, 0, -1, 0, 0, 2]
-/-- `3 · C_{E₆}⁻¹` kesin tamsayı matrisi. -/
+/-- Exact integer matrix `3 · C_{E₆}⁻¹`. -/
 public def p144InvE6Scaled : Matrix (Fin 6) (Fin 6) ℤ :=
   !![4, 5, 6, 4, 2, 3; 5, 10, 12, 8, 4, 6; 6, 12, 18, 12, 6, 9;
      4, 8, 12, 10, 5, 6; 2, 4, 6, 5, 4, 3; 3, 6, 9, 6, 3, 6]
-/-- `E₆` McKay boyut & afin komşuluk vektörleri. -/
+/-- `E₆` McKay dimension & affine adjacency vectors. -/
 public def p144VecE6 : Fin 6 → ℤ := ![1, 2, 3, 2, 1, 2]
 public def p144AdjE6 : Fin 6 → ℤ := ![0, 0, 0, 0, 0, 1]
 
@@ -161,12 +161,12 @@ public def p144CartanE7 : Matrix (Fin 7) (Fin 7) ℤ :=
   !![2, -1, 0, 0, 0, 0, 0; -1, 2, -1, 0, 0, 0, 0; 0, -1, 2, -1, 0, 0, -1;
      0, 0, -1, 2, -1, 0, 0; 0, 0, 0, -1, 2, -1, 0; 0, 0, 0, 0, -1, 2, 0;
      0, 0, -1, 0, 0, 0, 2]
-/-- `2 · C_{E₇}⁻¹` kesin tamsayı matrisi. -/
+/-- Exact integer matrix `2 · C_{E₇}⁻¹`. -/
 public def p144InvE7Scaled : Matrix (Fin 7) (Fin 7) ℤ :=
   !![4, 6, 8, 6, 4, 2, 4; 6, 12, 16, 12, 8, 4, 8; 8, 16, 24, 18, 12, 6, 12;
      6, 12, 18, 15, 10, 5, 9; 4, 8, 12, 10, 8, 4, 6; 2, 4, 6, 5, 4, 3, 3;
      4, 8, 12, 9, 6, 3, 7]
-/-- `E₇` McKay irrep boyut vektörü ve afin komşuluk vektörü. -/
+/-- `E₇` McKay irrep dimension vector and affine adjacency vector. -/
 public def p144VecE7 : Fin 7 → ℤ := ![2, 3, 4, 3, 2, 1, 2]
 public def p144AdjE7 : Fin 7 → ℤ := ![1, 0, 0, 0, 0, 0, 0]
 
@@ -176,17 +176,17 @@ public def p144CartanE8 : Matrix (Fin 8) (Fin 8) ℤ :=
      0, -1, 2, -1, 0, 0, 0, -1; 0, 0, -1, 2, -1, 0, 0, 0;
      0, 0, 0, -1, 2, -1, 0, 0; 0, 0, 0, 0, -1, 2, -1, 0;
      0, 0, 0, 0, 0, -1, 2, 0; 0, 0, -1, 0, 0, 0, 0, 2]
-/-- `C_{E₈}⁻¹` kesin tamsayı matrisi. -/
+/-- Exact integer matrix `C_{E₈}⁻¹`. -/
 public def p144InvE8 : Matrix (Fin 8) (Fin 8) ℤ :=
   !![4, 7, 10, 8, 6, 4, 2, 5; 7, 14, 20, 16, 12, 8, 4, 10;
      10, 20, 30, 24, 18, 12, 6, 15; 8, 16, 24, 20, 15, 10, 5, 12;
      6, 12, 18, 15, 12, 8, 4, 9; 4, 8, 12, 10, 8, 6, 3, 6;
      2, 4, 6, 5, 4, 3, 2, 3; 5, 10, 15, 12, 9, 6, 3, 8]
-/-- `E₈` McKay irrep boyut vektörü ve afin komşuluk vektörü. -/
+/-- `E₈` McKay irrep dimension vector and affine adjacency vector. -/
 public def p144VecE8 : Fin 8 → ℤ := ![2, 4, 6, 5, 4, 3, 2, 3]
 public def p144AdjE8 : Fin 8 → ℤ := ![0, 0, 0, 0, 0, 0, 1, 0]
 
-/-- Basit afin Weyl yansıması `s_i`'nin `(v, c_taut, u)` üçlüsüne tek-adım eylemi. -/
+/-- Single-step action of the simple affine Weyl reflection `s_i` on the triple `(v, c_taut, u)`. -/
 public def p144WaffStep {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M]
     {r : ℕ} (Chat : Matrix (Fin (r + 1)) (Fin (r + 1)) K) (d : Fin (r + 1) → K)
     (i : Fin (r + 1)) (state : (Fin (r + 1) → K) × M × (Fin (r + 1) → M)) :
@@ -201,7 +201,7 @@ public def p144WaffStep {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [M
   let u' : Fin (r + 1) → M := fun k ↦ u k - Chat k i • u i
   (v', c', u')
 
-/-- Keyfî bir afin Weyl kelimesi `w : List (Fin (r + 1))` boyunca yinelemeli yansıma eylemi. -/
+/-- Recursive reflection action along an arbitrary affine Weyl word `w : List (Fin (r + 1))`. -/
 public def p144WaffWord {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M]
     {r : ℕ} (Chat : Matrix (Fin (r + 1)) (Fin (r + 1)) K) (d : Fin (r + 1) → K) :
     List (Fin (r + 1)) →
@@ -210,7 +210,7 @@ public def p144WaffWord {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [M
   | [], st => st
   | i :: rest, st => p144WaffWord Chat d rest (p144WaffStep Chat d i st)
 
-/-- Nakajima ok-çeşitliliği boyutu `dim(v, e₀) = 2 v₀ - vᵀ Ĉ v`. -/
+/-- Nakajima quiver-variety dimension `dim(v, e₀) = 2 v₀ - vᵀ Ĉ v`. -/
 public def p144NakajimaDim {K : Type*} [CommRing K] {r : ℕ}
     (Chat : Matrix (Fin (r + 1)) (Fin (r + 1)) K) (v : Fin (r + 1) → K) : K :=
   2 * v 0 - ∑ k : Fin (r + 1), v k * (Chat.mulVec v) k
@@ -219,12 +219,12 @@ public def p144NakajimaDim {K : Type*} [CommRing K] {r : ℕ}
 public def p144CongMatTwoE {K : Type*} [Field K] (e : K) : Matrix (Fin 2) (Fin 2) K :=
   !![1 / 2, -(1 / 2); 1 / (2 * e), 1 / (2 * e)]
 
-/-- `⟨a, -a⟩ ≅_K (a / 2) • U` evrensel rasyonel eşlenikleme matrisi. -/
+/-- Universal rational congruence matrix for `⟨a, -a⟩ ≅_K (a / 2) • U`. -/
 public def p144HyperbolicSplit {K : Type*} [Field K] : Matrix (Fin 2) (Fin 2) K :=
   !![1 / 2, 1 / 2; 1 / 2, -(1 / 2)]
 
-/-- **3-Satırlık Evrensel ADE McKay Kaydırma Kimliği (`∀ CommRing K, ∀ r`):**
-`C_Rᵀ = C_R`, `C_R d = v_adj`, `v_adjᵀ d = 2`, `B C_R = s I`, `C_R B = s I` ise
+/-- **3-Line Universal ADE McKay Shift Identity (`∀ CommRing K, ∀ r`):**
+If `C_Rᵀ = C_R`, `C_R d = v_adj`, `v_adjᵀ d = 2`, `B C_R = s I`, and `C_R B = s I`, then
 `(d + v_adj)ᵀ B (d + v_adj) - dᵀ B d = 2 s (1 + dᵀ d)`. -/
 private lemma p144_universal_ade_shift_identity
     {K : Type*} [CommRing K] {r : ℕ}
@@ -298,7 +298,7 @@ private lemma p144_universal_ade_shift_identity
   rw [hexp, hterm1, hterm2, hterm3]
   ring
 
-/-- Tek-adım `s_i` yansıma değişmezlik ve BBF karesi artışı lemması. -/
+/-- Single-step `s_i` reflection invariance and BBF-square increment lemma. -/
 private lemma p144_waff_step_invariants
     {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M] {r : ℕ}
     (B : M →ₗ[K] M →ₗ[K] K) (hBsym : ∀ x y, B x y = B y x)
@@ -405,7 +405,7 @@ private lemma p144_waff_step_invariants
     rw [hv0, hq]; ring
   exact ⟨hGram', hInv', hBBF, hN, hNak⟩
 
-/-- Tek-adım `s_i` yansıması involütiftir (`s_i² = id`, gerçek `W_aff` yansıma eylemi). -/
+/-- Single-step `s_i` reflection is involutive (`s_i² = id`, genuine `W_aff` reflection action). -/
 private lemma p144_waff_step_involutive
     {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M] {r : ℕ}
     (Chat : Matrix (Fin (r + 1)) (Fin (r + 1)) K) (hCdiag : ∀ i, Chat i i = 2)
@@ -445,7 +445,7 @@ private lemma p144_waff_step_involutive
       dsimp only
       rw [hui, smul_neg, sub_neg_eq_add, sub_add_cancel]
 
-/-- `v = d` taban durumunda totolojik değişmezin doğrudan sağlanması (`|H| = 1 + ∑_{j≠0} d_j²`). -/
+/-- Direct verification of the tautological invariant in the base case `v = d` (`|H| = 1 + ∑_{j≠0} d_j²`). -/
 private lemma p144_waff_base_case
     {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M] {r : ℕ}
     (B : M →ₗ[K] M →ₗ[K] K) (Chat : Matrix (Fin (r + 1)) (Fin (r + 1)) K)
@@ -473,7 +473,7 @@ private lemma p144_waff_base_case
     rw [hsum]; ring
   · simp only [hk0, ↓reduceIte, mul_zero, hBc k hk0, neg_add_cancel]
 
-/-- Herhangi bir sonlu `W_aff` kelimesi boyunca tümevarım. -/
+/-- Induction along any finite `W_aff` word. -/
 private lemma p144_waff_word_induction
     {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M] {r : ℕ}
     (B : M →ₗ[K] M →ₗ[K] K) (hBsym : ∀ x y, B x y = B y x)
@@ -508,7 +508,7 @@ private lemma p144_waff_word_induction
     dsimp only [p144WaffWord] at h3 ⊢
     linear_combination h3 + h1 + 2 * Hord * h2
 
-/-- `A₂(-1)²` mod-9 inişi (`ℚ₃` yerel anizotropisi):
+/-- `A₂(-1)²` mod-9 descent (`ℚ₃` local anisotropy):
 `9 ∣ x² + y² + 3(z² + w²) ⇒ 3 ∣ x, y, z, w`. -/
 private lemma p144_a2_sq_mod9_descent (x y z w : ℤ)
     (h : (x ^ 2 + y ^ 2 + 3 * (z ^ 2 + w ^ 2)) % 9 = 0) :
@@ -553,16 +553,16 @@ private lemma p144_a2_sq_mod9_descent (x y z w : ℤ)
     · omega
   exact ⟨hx0, hy0, hz0, hw0⟩
 
-/-- **144-THM-ADE-SHIFT + 144-THM-K3-ALL-N (Evrensel ADE McKay Kaydırma, Tüm-`W_aff` Yansıma
-Tümevarımı, Küresel Yörünge-Çokluk Yasası & Tüm-`n` `K3^{[n]}` Erişimi):**
-(i) Evrensel 3-satırlık ADE McKay kaydırma kimliği (`∀ CommRing K, ∀ r`) ve 9 somut ADE tipi
-    (`A₁, A₂, A₄, A₆, D₄, D₅, E₆, E₇, E₈`, her birinde açık kaydırma doğrulaması);
-(ii) Evrensel 5-satırlık tüm-`W_aff` yansıma tümevarımı (`∀ w : List (Fin (r + 1))`) + Nakajima
-     ok-çeşitliliği boyut değişmezliği & `2k - 2m(m-1) = 2k ↔ m ∈ {0, 1}`;
-(iii) Düzeltilmiş `[G : H_j] = |G|/|H_j|` küresel yörünge-çokluk formülü (`∀ k'`, tüm `Δn_j`);
-(iv) RM öz-benzerlik tekliği (`a² + D b² = D ∧ 2 a b = 0 ↔ a = 0 ∧ b = ±1`), tüm kare-serbest `e`
-     için evrensel rasyonel kongrüanslar `⟨-2, 2e²⟩ ≅ U` & `⟨-e, e⟩ ≅ U`, mod-7 QR/QNR ikiliği,
-     ve `L₃(n)` `A₂(-1)²` `ℚ₃`-anizotropi keskinleştirmesi. -/
+/-- **144-THM-ADE-SHIFT + 144-THM-K3-ALL-N (Universal ADE McKay Shift, All-`W_aff` Reflection
+Induction, Global Orbit-Multiplicity Law & All-`n` `K3^{[n]}` Access):**
+(i) Universal 3-line ADE McKay shift identity (`∀ CommRing K, ∀ r`) and 9 concrete ADE types
+    (`A₁, A₂, A₄, A₆, D₄, D₅, E₆, E₇, E₈`, with explicit shift verification for each);
+(ii) Universal 5-line all-`W_aff` reflection induction (`∀ w : List (Fin (r + 1))`) + Nakajima
+     quiver-variety dimension invariance & `2k - 2m(m-1) = 2k ↔ m ∈ {0, 1}`;
+(iii) Corrected `[G : H_j] = |G|/|H_j|` global orbit-multiplicity formula (`∀ k'`, all `Δn_j`);
+(iv) RM self-similarity uniqueness (`a² + D b² = D ∧ 2 a b = 0 ↔ a = 0 ∧ b = ±1`), universal rational
+     congruences `⟨-2, 2e²⟩ ≅ U` & `⟨-e, e⟩ ≅ U` for all square-free `e`, mod-7 QR/QNR dichotomy,
+     and `L₃(n)` `A₂(-1)²` `ℚ₃`-anisotropy sharpening. -/
 public theorem phase144_ade_mckay_shift_all_waff_reflection_and_k3_all_n_theorem :
     (∀ {K : Type} [CommRing K] {r : ℕ}
       (C B : Matrix (Fin r) (Fin r) K) (d v : Fin r → K) (s : K),
@@ -838,9 +838,9 @@ public theorem phase144_ade_mckay_shift_all_waff_reflection_and_k3_all_n_theorem
     · right; exact ⟨3, by decide⟩
     · right; exact ⟨1, by decide⟩
 
--- === BÖLÜM 2: 19B `K3 ↪ K3^{[2]}` EVRENSEL KONİK & TAM ENGEL (`144-THM-K3-IN-K32`) ===
+-- === SECTION 2: 19D `K3 ↪ K3^{[2]}` UNIVERSAL CONIC & FULL OBSTRUCTION (`144-THM-K3-IN-K32`) ===
 
-/-- Yardımcı asal-kuvvet bölünebilirlik lemması (`p ∣ x^k ⇒ p ∣ x`). -/
+/-- Helper prime-power divisibility lemma (`p ∣ x^k ⇒ p ∣ x`). -/
 private lemma p144_prime_dvd_of_dvd_pow (p : ℕ) (hp : Nat.Prime p) (x : ℤ) (k : ℕ)
     (h : (p : ℤ) ∣ x ^ k) : (p : ℤ) ∣ x := by
   have hnat : p ∣ x.natAbs ^ k := by
@@ -848,7 +848,7 @@ private lemma p144_prime_dvd_of_dvd_pow (p : ℕ) (hp : Nat.Prime p) (x : ℤ) (
     simpa using Int.natAbs_dvd_natAbs.mpr h
   exact Int.natAbs_dvd_natAbs.mp (by simpa using hp.dvd_of_dvd_pow hnat)
 
-/-- Yardımcı ardışık tam-kare engeli: `k² < y² < (k + 1)²` (`k ≥ 0`) imkânsızdır. -/
+/-- Helper consecutive-square obstruction: `k² < y² < (k + 1)²` (`k ≥ 0`) is impossible. -/
 private lemma p144_sq_not_between (y k : ℤ) (hk : 0 ≤ k)
     (h1 : k ^ 2 < y ^ 2) (h2 : y ^ 2 < (k + 1) ^ 2) : False := by
   by_cases hy : 0 ≤ y
@@ -859,7 +859,7 @@ private lemma p144_sq_not_between (y k : ℤ) (hk : 0 ≤ k)
     have hgt : -y < k + 1 := by nlinarith
     omega
 
-/-- `150`'nin pozitif tamsayı bölenlerinin kesin listesi. -/
+/-- Exact list of positive integer divisors of `150`. -/
 private lemma p144_dvd_150_cases (n : ℤ) (hn : 0 < n) (hd : n ∣ 150) :
     n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 5 ∨ n = 6 ∨ n = 10 ∨
     n = 15 ∨ n = 25 ∨ n = 30 ∨ n = 50 ∨ n = 75 ∨ n = 150 := by
@@ -875,7 +875,7 @@ private lemma p144_dvd_150_cases (n : ℤ) (hn : 0 < n) (hd : n ∣ 150) :
   dsimp only at hcases
   rcases hcases with h | h | h | h | h | h | h | h | h | h | h | h <;> omega
 
-/-- `57`'nin pozitif tamsayı bölenlerinin kesin listesi. -/
+/-- Exact list of positive integer divisors of `57`. -/
 private lemma p144_dvd_57_cases (n : ℤ) (hn : 0 < n) (hd : n ∣ 57) :
     n = 1 ∨ n = 3 ∨ n = 19 ∨ n = 57 := by
   have hdNat : n.natAbs ∣ 57 := by simpa using Int.natAbs_dvd_natAbs.mpr hd
@@ -888,7 +888,7 @@ private lemma p144_dvd_57_cases (n : ℤ) (hn : 0 < n) (hd : n ∣ 57) :
   dsimp only at hcases
   rcases hcases with h | h | h | h <;> omega
 
-/-- `16`'nın pozitif tamsayı bölenlerinin kesin listesi. -/
+/-- Exact list of positive integer divisors of `16`. -/
 private lemma p144_dvd_16_cases (n : ℤ) (hn : 0 < n) (hd : n ∣ 16) :
     n = 1 ∨ n = 2 ∨ n = 4 ∨ n = 8 ∨ n = 16 := by
   have hdNat : n.natAbs ∣ 16 := by simpa using Int.natAbs_dvd_natAbs.mpr hd
@@ -901,7 +901,7 @@ private lemma p144_dvd_16_cases (n : ℤ) (hn : 0 < n) (hd : n ∣ 16) :
   dsimp only at hcases
   rcases hcases with h | h | h | h | h <;> omega
 
-/-- Yardımcı mod-4 kare tekliği: tek tam sayıların karesi `≡ 1 (mod 4)`. -/
+/-- Helper mod-4 square uniqueness: the square of any odd integer is `≡ 1 (mod 4)`. -/
 private lemma p144_sq_emod4 (x : ℤ) :
     (x % 2 = 0 ∧ x ^ 2 % 4 = 0) ∨ (x % 2 = 1 ∧ x ^ 2 % 4 = 1) := by
   have h : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega
@@ -913,7 +913,7 @@ private lemma p144_sq_emod4 (x : ℤ) :
   · left; exact ⟨by omega, by simp [h]⟩
   · right; exact ⟨by omega, by simp [h]⟩
 
-/-- Yardımcı mod-8 kare kümesi: `x² % 8 ∈ {0, 1, 4}`. -/
+/-- Helper mod-8 square set: `x² % 8 ∈ {0, 1, 4}`. -/
 private lemma p144_sq_emod8 (x : ℤ) :
     (x % 2 = 0 ∧ (x ^ 2 % 8 = 0 ∨ x ^ 2 % 8 = 4)) ∨ (x % 2 = 1 ∧ x ^ 2 % 8 = 1) := by
   have h : x % 8 = 0 ∨ x % 8 = 1 ∨ x % 8 = 2 ∨ x % 8 = 3 ∨
@@ -930,7 +930,7 @@ private lemma p144_sq_emod8 (x : ℤ) :
   · left; exact ⟨by omega, Or.inr (by simp [h])⟩
   · right; exact ⟨by omega, by simp [h]⟩
 
-/-- Yardımcı: `a * k = s²` ve tek `k` için `a`'nın mod-4 uyumu. -/
+/-- Helper: mod-4 congruence of `a` for `a * k = s²` with `k` odd. -/
 private lemma p144_odd_mul_eq_sq_mod4 (a k s : ℤ) (hk_odd : k % 2 = 1)
     (h : a * k = s ^ 2) :
     (a % 2 = 1 → a % 4 = k % 4) ∧
@@ -956,7 +956,7 @@ private lemma p144_odd_mul_eq_sq_mod4 (a k s : ℤ) (hk_odd : k % 2 = 1)
       rcases hk4 with hk4 | hk4 <;> simp [hk4]
     rcases p144_sq_emod4 s with ⟨_, hs4⟩ | ⟨_, hs4⟩ <;> omega
 
-/-- Yardımcı: `c²` çarpanı sadeleştirildikten sonra `a * k = s²` (`k` tek) mod-4 çelişkisi. -/
+/-- Helper: mod-4 contradiction for `a * k = s²` (`k` odd) after canceling the `c²` factor. -/
 private lemma p144_not_sq_of_factor (c a k s : ℤ) (hc : 0 < c)
     (h : (c ^ 2 * a) * k = s ^ 2) (hk_odd : k % 2 = 1)
     (hbad : a % 4 = 2 ∨ (a % 2 = 1 ∧ a % 4 ≠ k % 4)) : False := by
@@ -976,8 +976,8 @@ private lemma p144_not_sq_of_factor (c a k s : ℤ) (hc : 0 < c)
   · exact hmod.2 h2
   · exact hne (hmod.1 hodd)
 
-/-- Bölünebilirlik-2 kafeslerinde (`S^{[2]}` + tüm karışık bölünebilirlik-2 kafesleri) dört
-geçersiz konik noktasının `(0,1), (3/4,10), (1,19), (1/4,10)` tam kapanışı. -/
+/-- Full closure of the four invalid conic points `(0,1), (3/4,10), (1,19), (1/4,10)` in
+divisibility-2 lattices (`S^{[2]}` + all mixed divisibility-2 lattices). -/
 private lemma p144_div2_kill_four_conic_points :
     (∀ Δ0 u v m : ℤ, 0 < Δ0 → Δ0 * (v ^ 2 - 8 * u * m) = -3 → False) ∧
     (∀ Δ0 k u v m q s : ℤ, 0 < Δ0 → 0 < k →
@@ -1108,10 +1108,10 @@ private lemma p144_div2_kill_four_conic_points :
     · exact p144_not_sq_of_factor 10 15 k s (by decide) (by linarith) hk_odd
         (Or.inr ⟨by decide, by omega⟩)
 
-/-- `G_{NS} = [[28, 1], [1, -2]]` (`Δ = 57` Sınıf-1) Gram matrisi. -/
+/-- Gram matrix `G_{NS} = [[28, 1], [1, -2]]` (`Δ = 57` Class-1). -/
 public def p144Class1G57 : Matrix (Fin 2) (Fin 2) ℚ := !![28, 1; 1, -2]
 
-/-- `SL₂(ℤ/8ℤ)` eleman sayısı (kesin `384 = 8³·(1 - 1/4)` matris). -/
+/-- Cardinality of `SL₂(ℤ/8ℤ)` (exact `384 = 8³·(1 - 1/4)` matrices). -/
 public def p144SL2ZMod8Count : Nat :=
   (List.range 8).foldl (fun accA a ↦
     (List.range 8).foldl (fun accB b ↦
@@ -1119,7 +1119,7 @@ public def p144SL2ZMod8Count : Nat :=
         (List.range 8).foldl (fun accD d ↦
           if (a * d + 64 - b * c) % 8 == 1 then accD + 1 else accD) accC) accB) accA) 0
 
-/-- Genel `2 × 2` simetrik `G_{NS}` için evrensel geri-çekme, iz & ana diskriminant özdeşliği. -/
+/-- Universal pullback, trace & main discriminant identity for a general `2 × 2` symmetric `G_{NS}`. -/
 private lemma p144_general_g_master_identity
     {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
     (g11 g12 g22 c D k p q : K) (hΔ : g12 ^ 2 - g11 * g22 ≠ 0)
@@ -1154,10 +1154,10 @@ private lemma p144_general_g_master_identity
   · field_simp [h2, hΔ]
     rw [hΔ_def]; ring
 
-/-- Markman `H⁴(K3^{[2]}, ℤ)` üç-yörüngeli tam-sayılık sınıflandırması (`Λ = M ⊕ ℤδ`):
-(a) Bölünebilirlik-1 & tüm karışık yörüngeler (`h₁ = e₁, h₂ = e₂ + p₂ δ`) ⇒ `B₁₁, B₁₂, B₂₂ ∈ ℤ`
-    ve `8 ∣ 24c` (`3c ∈ ℤ`);
-(b) Bölünebilirlik-2 yörüngesi (`h₁ = e₁, h₂ = 2 e₂ + p₂ δ`, `p₂` tek) ⇒ `u ≡ v (mod 2)` ve
+/-- Markman three-orbit integrality classification in `H⁴(K3^{[2]}, ℤ)` (`Λ = M ⊕ ℤδ`):
+(a) Divisibility-1 & all mixed orbits (`h₁ = e₁, h₂ = e₂ + p₂ δ`) ⇒ `B₁₁, B₁₂, B₂₂ ∈ ℤ`
+    and `8 ∣ 24c` (`3c ∈ ℤ`);
+(b) Divisibility-2 orbit (`h₁ = e₁, h₂ = 2 e₂ + p₂ δ`, `p₂` odd) ⇒ `u ≡ v (mod 2)` and
     `B₂₂ - 3c ∈ ℤ` (`p₂² ≡ 1 (mod 8)`). -/
 private lemma p144_markman_three_orbits_integrality :
     (∀ (p2 b11_2 b12 b22_2 k_int u_c : ℤ),
@@ -1204,24 +1204,24 @@ private lemma p144_markman_three_orbits_integrality :
       omega
     exact ⟨huv2, hdiff, by omega⟩
 
-/-- **144-THM-K3-IN-K32 (19B `K3 ↪ K3^{[2]}` Evrensel Konik & Tam Çok-Genel Engel Teoremi):**
-(i) Evrensel konik türetimi (`[Z]² - ([Z]·c₂ - 24) = 6(D² - (30c+5)D + 288c² + 12c + 4)`),
-    `25 Δ(D) = 9(-7D² + 140D - 124)` ve `24c ∈ ℤ, D ∈ ℤ_{>0}` için tam 8 çözüm;
-(ii) Kesin unimodüler `H⁴(K3^{[2]}, ℤ)` indeksi `2²⁴·2²²·25 = (2²³·5)²`, **tüm genel `2×2`
-     simetrik `G_{NS}` için** evrensel geri-çekme/iz/ana-diskriminant özdeşliği + `S^{[2]}`
-     `B₂₂ - 3c = (k q² + D - 12c) / 4` ve Markman 3-yörüngeli tam-sayılık sınıflandırması;
-(iii) Tüm bölünebilirlik-2 kafeslerinde (`S^{[2]}` & tüm karışık `p₂`-çift kafesleri):
-      `(3/8, 4), (5/8, 16)` 2-adik & parite ölümü, `(0, 1), (3/4, 10), (1, 19), (1/4, 10)` mod-8
-      + Witt tam ölümü (artı mod-5 `p² - 2q² ≠ 10`) ⇒ kesin olarak yalnızca `D ∈ {4, 16}` kalır;
-(iv) `v₀ ∈ T(X)` & bölünebilirlik-1/karışık kafeslerde (`3c ∈ ℤ ⇔ 8 ∣ u, B_{ij} ∈ ℤ`):
-     - `8 ∣ u` derhal `D = 10`'u (`u ∈ {6, 18}`) öldürür; `(0, 1)` tüm `Δ ≥ 2`'de ölür;
-     - `(1, 19)`: `Δ = 1`'de `B₁₂ = -11 ⇒ B₁₁ B₂₂ = 16, k ∣ 4 ⇒ 19 k ≠ s²`, dolayısıyla `Δ = 57`
-       zorunlu; Sınıf-2 `G₂ = [[2,1],[1,-28]]` mod-19 QR-dışı (`10, 12 ∉ QR₁₉`) ile ölür;
-       Sınıf-1 `G₁ = [[28,1],[1,-2]]`'de benzersiz 2 yörünge `W₁ (k=3, B=(0,-1,5), w=(9,1),
-       v=(1,-1), q=24)` ve `W₃ (k=12, B=(21,-139,230), w=(33,10), v=(4,-13), q=6)` açık
-       `19 G₁ + 2 G₁ B G₁ = 2 k w wᵀ` + `G₁ v = 3 w` matris eşitlikleriyle doğrulanır ve
-       Lagrangian uzmanlaşması `[Z]·F² = 2k(w·v)² - 19 q(v) ∈ {-72, -18} < 0` + `(m q - 3)² <
-       q(m² q - 2)` (`3 ∤ 23, 5`) ile kapatılır; + `|SL₂(ℤ/8ℤ)| = 384` ve `SL₂`-değişmezliği. -/
+/-- **144-THM-K3-IN-K32 (19D `K3 ↪ K3^{[2]}` Universal Conic & Full Very-General Obstruction Theorem):**
+(i) Derivation of the universal conic (`[Z]² - ([Z]·c₂ - 24) = 6(D² - (30c+5)D + 288c² + 12c + 4)`),
+    `25 Δ(D) = 9(-7D² + 140D - 124)` and the exact 8 solutions for `24c ∈ ℤ, D ∈ ℤ_{>0}`;
+(ii) Exact unimodular `H⁴(K3^{[2]}, ℤ)` index `2²⁴·2²²·25 = (2²³·5)²`, universal pullback/trace/main-discriminant
+     identity **for all general `2×2` symmetric `G_{NS}`** + `S^{[2]}`
+     `B₂₂ - 3c = (k q² + D - 12c) / 4` and Markman 3-orbit integrality classification;
+(iii) In all divisibility-2 lattices (`S^{[2]}` & all mixed `p₂`-even lattices):
+      2-adic & parity elimination of `(3/8, 4), (5/8, 16)`, mod-8 + Witt full elimination of `(0, 1), (3/4, 10), (1, 19), (1/4, 10)`
+      (plus mod-5 `p² - 2q² ≠ 10`) ⇒ strictly only `D ∈ {4, 16}` remain;
+(iv) In `v₀ ∈ T(X)` & divisibility-1/mixed lattices (`3c ∈ ℤ ⇔ 8 ∣ u, B_{ij} ∈ ℤ`):
+     - `8 ∣ u` immediately eliminates `D = 10` (`u ∈ {6, 18}`); `(0, 1)` is eliminated for all `Δ ≥ 2`;
+     - `(1, 19)`: at `Δ = 1`, `B₁₂ = -11 ⇒ B₁₁ B₂₂ = 16, k ∣ 4 ⇒ 19 k ≠ s²`, so `Δ = 57`
+       is forced; Class-2 `G₂ = [[2,1],[1,-28]]` is eliminated via mod-19 non-QR (`10, 12 ∉ QR₁₉`);
+       in Class-1 `G₁ = [[28,1],[1,-2]]`, the unique 2 orbits `W₁ (k=3, B=(0,-1,5), w=(9,1),
+       v=(1,-1), q=24)` and `W₃ (k=12, B=(21,-139,230), w=(33,10), v=(4,-13), q=6)` are verified
+       by explicit matrix equalities `19 G₁ + 2 G₁ B G₁ = 2 k w wᵀ` + `G₁ v = 3 w` and closed via
+       Lagrangian specialization `[Z]·F² = 2k(w·v)² - 19 q(v) ∈ {-72, -18} < 0` + `(m q - 3)² <
+       q(m² q - 2)` (`3 ∤ 23, 5`); + `|SL₂(ℤ/8ℤ)| = 384` and `SL₂`-invariance. -/
 public theorem phase144_k3_in_k32_universal_conic_and_all_19d_obstruction_theorem :
     ((∀ {K : Type} [Field K] (c D : K),
         let T := D - 30 * c
@@ -1501,10 +1501,10 @@ public theorem phase144_k3_in_k32_universal_conic_and_all_19d_obstruction_theore
         (a * d - b * c) ^ 2 * (v ^ 2 - 4 * u * w) := by ring
     rw [hid, hdet]; ring
 
--- === BÖLÜM 3: 20B `K3^{[2]} ↪ K3^{[3]}` HODGE, LEHN–SORGER & MOD-5 ENGELİ ===
+-- === SECTION 3: 20D `K3^{[2]} ↪ K3^{[3]}` HODGE, LEHN–SORGER & MOD-5 OBSTRUCTION ===
 
-/-- Mod-5 değerleme inişi: `5 p³ ± (180 p q² - 162 q³) = 0` denklemlerinin aralarında asal
-hiçbir tamsayı çözümü yoktur. -/
+/-- Mod-5 valuation descent: the equations `5 p³ ± (180 p q² - 162 q³) = 0` have no
+coprime integer solutions. -/
 private lemma p144_k32_in_k33_cubic_mod5_no_coprime (p q : ℤ) (hcop : Int.gcd p q = 1) :
     5 * p ^ 3 - 180 * p * q ^ 2 + 162 * q ^ 3 ≠ 0 ∧
     5 * p ^ 3 + 180 * p * q ^ 2 - 162 * q ^ 3 ≠ 0 := by
@@ -1533,15 +1533,15 @@ private lemma p144_k32_in_k33_cubic_mod5_no_coprime (p q : ℤ) (hcop : Int.gcd 
   exact ⟨fun h ↦ hkill 1 (Or.inl rfl) (by linarith),
     fun h ↦ hkill (-1) (Or.inr rfl) (by linarith)⟩
 
-/-- **144-THM-K32-IN-K33 (20B `K3^{[2]} ↪ K3^{[3]}` Tam Engel Teoremi — Sıfır Rasyonel `D ∈ ℚ`):**
-(i) `b₄(K3^{[3]}) = 276 + 23 = 299` ve 3-sınıflı Hodge ayrışımında
+/-- **144-THM-K32-IN-K33 (20D `K3^{[2]} ↪ K3^{[3]}` Full Obstruction Theorem — Zero Rational `D ∈ ℚ`):**
+(i) `b₄(K3^{[3]}) = 276 + 23 = 299` and in the 3-class Hodge decomposition
     `26a + b = D², 24a + 3b = D M_u, 22a + 5b = M_u² ⇒ (M_u - D)² = 0, M_u = D, a = b = D²/27`;
-(ii) Lehn–Sorger `v_{e₁} = 2 A_{e₁} - B_{e₁}`: `Sym⁴(H²)` dikliği (`2(-12)-(-24)=0`,
-     `2(-4)-(-8)=0`), kesin eşleşmeler `∫ v_{e₁}² E₁² = +16`, `∫ v_{e₁}² E₂² = -16`,
-     oran `-8/(+8) = -1`, `4 C₁ = -16 ∧ 4(C₁ + C₂) = 16 ⇒ C₂ = -2 C₁ = 8 ≠ 0 ⇒ c = 0`;
-(iii) Chern-sayısı özdeşliği `(575/729) D⁶ - 828(10D/9 - 1)² =
-      (23/729)(5D³ - 180D + 162)(5D³ + 180D - 162)` ve mod-5 değerleme kanıtıyla
-      `∀ D : ℚ, (575/729) D⁶ ≠ 828(10D/9 - 1)²` (sıfır rasyonel `D ∈ ℚ`!). -/
+(ii) Lehn–Sorger `v_{e₁} = 2 A_{e₁} - B_{e₁}`: `Sym⁴(H²)` orthogonality (`2(-12)-(-24)=0`,
+     `2(-4)-(-8)=0`), exact pairings `∫ v_{e₁}² E₁² = +16`, `∫ v_{e₁}² E₂² = -16`,
+     ratio `-8/(+8) = -1`, `4 C₁ = -16 ∧ 4(C₁ + C₂) = 16 ⇒ C₂ = -2 C₁ = 8 ≠ 0 ⇒ c = 0`;
+(iii) Via the Chern-number identity `(575/729) D⁶ - 828(10D/9 - 1)² =
+      (23/729)(5D³ - 180D + 162)(5D³ + 180D - 162)` and the mod-5 valuation proof,
+      `∀ D : ℚ, (575/729) D⁶ ≠ 828(10D/9 - 1)²` (zero rational `D ∈ ℚ`!). -/
 public theorem phase144_k32_in_k33_hodge_lehn_sorger_and_mod5_obstruction_theorem :
     ((23 * 24 / 2 = 276 ∧ 276 + 23 = 299) ∧
      (∀ {K : Type} [Field K] [CharZero K] (a b D M_u : K),
@@ -1620,10 +1620,10 @@ public theorem phase144_k32_in_k33_hodge_lehn_sorger_and_mod5_obstruction_theore
         linarith
       exact (p144_k32_in_k33_cubic_mod5_no_coprime p q hcop).2 (by exact_mod_cast hq0)
 
--- === BÖLÜM 4: DÜZGÜN `OG6` DURUM-II BRAUER ÖLÇÜTÜ, BÖLÜNMÜŞ WEİL-8 & LEECH–HERMİTE ===
+-- === SECTION 4: SMOOTH `OG6` CASE-II BRAUER CRITERION, SPLIT WEIL-8 & LEECH–HERMITE ===
 
-/-- Bölünmüş `K`-Weil 8-katlısı `Sym⁴(W₂⁺) × Sym⁴(W₂⁺) ↠ W_K^{4,+}(A₈)` apolarite matrisi
-`antidiag(1, -4, 6, -4, 1)` (kesin determinantı `+96 ≠ 0`). -/
+/-- Apolarity matrix of the split `K`-Weil 8-fold `Sym⁴(W₂⁺) × Sym⁴(W₂⁺) ↠ W_K^{4,+}(A₈)`:
+`antidiag(1, -4, 6, -4, 1)` (exact determinant `+96 ≠ 0`). -/
 public def p144ApolarMat : Matrix (Fin 5) (Fin 5) ℤ :=
   !![0, 0, 0, 0, 1;
      0, 0, 0, -4, 0;
@@ -1631,13 +1631,13 @@ public def p144ApolarMat : Matrix (Fin 5) (Fin 5) ℤ :=
      0, -4, 0, 0, 0;
      1, 0, 0, 0, 0]
 
-/-- Kuaterniyon cebiri `Q_K = (a, b)_K` üzerinde `Q_K²` için köşegen `Q_K`-Hermit formu
+/-- Diagonal `Q_K`-Hermitian form on `Q_K²` over the quaternion algebra `Q_K = (a, b)_K`:
 `diag(u₁, -u₁ a, -u₁ b, u₁ a b, u₂, -u₂ a, -u₂ b, u₂ a b)`. -/
 public def p144SplitWeil8Gram {K : Type*} [CommRing K] (a b u1 u2 : K) :
     Matrix (Fin 8) (Fin 8) K :=
   Matrix.diagonal ![u1, -u1 * a, -u1 * b, u1 * a * b, u2, -u2 * a, -u2 * b, u2 * a * b]
 
-/-- `p144ApolarMat` determinantının kesin hesaplanması (`det = +96`). -/
+/-- Exact computation of the determinant of `p144ApolarMat` (`det = +96`). -/
 private lemma p144_apolar_mat_det : p144ApolarMat.det = 96 := by
   have h1 : p144ApolarMat.det =
       ∑ j : Fin 5, (-1 : ℤ) ^ (j : ℕ) * p144ApolarMat 0 j *
@@ -1666,7 +1666,7 @@ private lemma p144_apolar_mat_det : p144ApolarMat.det = 96 := by
   rw [hM3, Matrix.det_fin_three]
   norm_num
 
-/-- Yardımcı mod-13 kare kümesi (`8` ve `11` mod 13 kuadratik kalıntı değildir). -/
+/-- Helper mod-13 squares set (`8` and `11` are quadratic non-residues mod 13). -/
 private lemma p144_mod13_nonqr (x y : ℤ) :
     ((x ^ 2 - 8 * y ^ 2) % 13 = 0 → x % 13 = 0 ∧ y % 13 = 0) ∧
     ((x ^ 2 - 11 * y ^ 2) % 13 = 0 → x % 13 = 0 ∧ y % 13 = 0) := by
@@ -1700,9 +1700,9 @@ private lemma p144_mod13_nonqr (x y : ℤ) :
     · exact ⟨hzero x hx, hzero y hy⟩
     all_goals omega
 
-/-- Evrensel `i² = -1` hiperbolik bölünme lemması (`p ≡ 1 (mod 4)` `OG6` Brauer engeli):
-`i² = -1` içeren her cisimde (`2 ≠ 0`) `a b = s²` (`a, s ≠ 0`) sağlayan her `⟨a, b⟩` tümleyeni
-hiperbolik `U`'ya eşleniktir ve `⟨-2, -2⟩ ≅ U` bölünür. -/
+/-- Universal `i² = -1` hyperbolic splitting lemma (`p ≡ 1 (mod 4)` `OG6` Brauer obstruction):
+in any field (`2 ≠ 0`) containing `i² = -1`, every complement `⟨a, b⟩` satisfying `a b = s²` (`a, s ≠ 0`)
+is isometric to the hyperbolic plane `U`, and `⟨-2, -2⟩ ≅ U` splits. -/
 private lemma p144_og6_p1mod4_hyperbolic_split
     {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (i : K) (hi : i ^ 2 = -1) :
     (∀ a b s : K, a ≠ 0 → s ≠ 0 → a * b = s ^ 2 →
@@ -1730,23 +1730,23 @@ private lemma p144_og6_p1mod4_hyperbolic_split
       simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
       field_simp [h2] <;> linear_combination -hi
 
-/-- **144-THM-OG6-CASE2 + 144-THM-LEECH-CEILING (Floccari Durum-I/II Ayrımı, Düzgün `OG6`
-Kesin `p ≡ 1 (mod 4)` Brauer Engel Ölçütü, Bölünmüş `K`-Weil 8 & Leech–Hermite Tavanı):**
-(i) Floccari (`arXiv:2501.02315`) Durum-II `p = 3` tanığı `U ⊕ ⟨15, -3, -2, -2⟩` (`det = 6²·5`,
-    `ℚ₃`-anizotropi) + **evrensel** tek-asal `OG6` Brauer ölçütü
-    `(∀ p asal, p ≠ 2 ⇒ (∃ r : ZMod p, r² = -1) ↔ p % 4 = 1)` + `i² = -1` altında her
-    `a b = s²` tümleyeninin `⟨a, b⟩ ≅ U` ve `⟨-2, -2⟩ ≅ U` hiperbolik bölünmesi:
-    - **Engelli (`OG6`'ya gömülemeyen) Durum-II K3 tanıkları (`p ≡ 1 (mod 4)`):**
-      `T₀ = U ⊕ ⟨2, -4, -10, -20⟩` (`det = 40²·1`, `1 = 1²` mod 5, `ℚ₅`-anizotropi) ve
-      `T₁ = U ⊕ ⟨4, -6, -26, -52⟩` (`det = 104²·3`, `3 = 4²` mod 13, `ℚ₁₃`-anizotropi);
-    - **Pozitif (`OG6`'ya gömülebilen) Durum-II K3 tanığı (`p = 3 ≡ 3 (mod 4)`):**
-      `T_{OG6-II} = U ⊕ ⟨12, -6, -2, -2⟩` (`det = 12²·2`, `2` mod 3 kare-değil, `ℚ₃`-anizotropi,
-      tümleyeni `⟨-12, 6⟩` `ℚ₃`-anizotropik ve `T_{OG6-II} ⊕ ⟨-12, 6⟩ ≅_ℚ Λ_{OG6} ⊗ ℚ`);
-(ii) Bölünmüş `K`-Weil 8-katlısı (`p144ApolarMat.det = 96 ≠ 0`, `det_K(H) = (u₁² u₂² a² b²)²`)
-     ve 5B kutuplu `OG6` (`det V₇ = -8 d`, `det V₈ = (4 d)²`);
-(iii) Leech–Conway + Fu–Wang–Zheng (`2610.11109`) `max rk T = 22 - rk(S_g)` tablosu
-      (`14, 10, 6, 4, 2`, `ρ = 21`, `p = 23` imkânsız) + Hermite `γ_r^r < 2^r` (`1 ≤ r ≤ 7`,
-      `r = 8` keskin `256 = 2⁸`). -/
+/-- **144-THM-OG6-CASE2 + 144-THM-LEECH-CEILING (Floccari Case-I/II Dichotomy, Smooth `OG6`
+Sharp `p ≡ 1 (mod 4)` Brauer Obstruction Criterion, Split `K`-Weil 8 & Leech–Hermite Ceiling):**
+(i) Floccari (`arXiv:2501.02315`) Case-II `p = 3` witness `U ⊕ ⟨15, -3, -2, -2⟩` (`det = 6²·5`,
+    `ℚ₃`-anisotropy) + **universal** odd-prime `OG6` Brauer criterion
+    `(∀ p prime, p ≠ 2 ⇒ (∃ r : ZMod p, r² = -1) ↔ p % 4 = 1)` + hyperbolic splitting of every
+    `a b = s²` complement `⟨a, b⟩ ≅ U` and `⟨-2, -2⟩ ≅ U` under `i² = -1`:
+    - **Obstructed (non-embeddable into `OG6`) Case-II K3 witnesses (`p ≡ 1 (mod 4)`):**
+      `T₀ = U ⊕ ⟨2, -4, -10, -20⟩` (`det = 40²·1`, `1 = 1²` mod 5, `ℚ₅`-anisotropy) and
+      `T₁ = U ⊕ ⟨4, -6, -26, -52⟩` (`det = 104²·3`, `3 = 4²` mod 13, `ℚ₁₃`-anisotropy);
+    - **Positive (embeddable into `OG6`) Case-II K3 witness (`p = 3 ≡ 3 (mod 4)`):**
+      `T_{OG6-II} = U ⊕ ⟨12, -6, -2, -2⟩` (`det = 12²·2`, `2` non-square mod 3, `ℚ₃`-anisotropy,
+      its complement `⟨-12, 6⟩` is `ℚ₃`-anisotropic and `T_{OG6-II} ⊕ ⟨-12, 6⟩ ≅_ℚ Λ_{OG6} ⊗ ℚ`);
+(ii) Split `K`-Weil 8-fold (`p144ApolarMat.det = 96 ≠ 0`, `det_K(H) = (u₁² u₂² a² b²)²`)
+     and 5D polarized `OG6` (`det V₇ = -8 d`, `det V₈ = (4 d)²`);
+(iii) Leech–Conway + Fu–Wang–Zheng (`2610.11109`) `max rk T = 22 - rk(S_g)` table
+      (`14, 10, 6, 4, 2`, `ρ = 21`, `p = 23` impossible) + Hermite `γ_r^r < 2^r` (`1 ≤ r ≤ 7`,
+      `r = 8` sharp `256 = 2⁸`). -/
 public theorem phase144_og6_case2_brauer_split_weil8_and_leech_hermite_ceiling_theorem :
     ((15 * (-3) * (-2) * (-2) = -(6 ^ 2 * 5) ∧
       (∀ a b c d : ℤ, (15 * a ^ 2 - 3 * b ^ 2 - 2 * c ^ 2 - 2 * d ^ 2) % 9 = 0 →
@@ -1912,10 +1912,10 @@ public theorem phase144_og6_case2_brauer_split_weil8_and_leech_hermite_ceiling_t
   · rw [p144SplitWeil8Gram, Matrix.det_diagonal, Fin.prod_univ_eight]; decide
   · rw [p144SplitWeil8Gram, Matrix.det_diagonal, Fin.prod_univ_eight]; decide
 
--- === BÖLÜM 5: `THIN-1(+1/2401)` MİNİMAL `p_g = 2` YÜZEYİ `M₂` & VAN LUIJK ===
+-- === SECTION 5: `THIN-1(+1/2401)` MINIMAL `p_g = 2` SURFACE `M₂` & VAN LUIJK ===
 
-/-- `𝔽_p` üzerinde `M₂` esas kohomolojisi `H²_ess(M₂)` Frobenius izi
-`-∑_{x ∈ 𝔽_p^*} a_p(x)` (`X = x Z` ölçeklemesiyle saf tamsayı Legendre toplamı). -/
+/-- Frobenius trace on the essential cohomology `H²_ess(M₂)` of `M₂` over `𝔽_p`:
+`-∑_{x ∈ 𝔽_p^*} a_p(x)` (pure integer Legendre sum via the scaling `X = x Z`). -/
 public def p144M2TraceFp (p : Nat) : Int :=
   let c196 : Int := (196 * 196) % (p : Int)
   let sumAp : Int :=
@@ -1931,7 +1931,7 @@ public def p144M2TraceFp (p : Nat) : Int :=
       acc + (-(p127Leg x p) * fiberS)) 0
   0 - sumAp
 
-/-- `𝔽_{p²} = 𝔽_p[√d]` (`d = 2` kare-olmayan, `p = 11, 13`) çarpımı. -/
+/-- Multiplication in `𝔽_{p²} = 𝔽_p[√d]` (`d = 2` non-square, `p = 11, 13`). -/
 def p144Fq2Mul (p : Nat) (u v : Nat × Nat) : Nat × Nat :=
   ((u.1 * v.1 + 2 * u.2 * v.2) % p, (u.1 * v.2 + u.2 * v.1) % p)
 
@@ -1943,7 +1943,7 @@ public def p144Fq2Chi (p : Nat) (u : Nat × Nat) : Int :=
     let normVal : Int := (u.1 : Int) * (u.1 : Int) - 2 * (u.2 : Int) * (u.2 : Int)
     p127Leg normVal p
 
-/-- `𝔽_{p²}` üzerinde sabit `c = 4 U - 2` için lif toplamı
+/-- Fiber sum over `𝔽_{p²}` for constant `c = 4 U - 2`:
 `∑_{Z ∈ 𝔽_{p²}} χ₂(Z(Z² + c Z + 1))`. -/
 def p144M2FiberSumFq2 (p : Nat) (c : Nat × Nat) : Int :=
   (List.range p).foldl (fun accA za ↦
@@ -1954,8 +1954,8 @@ def p144M2FiberSumFq2 (p : Nat) (c : Nat × Nat) : Int :=
       let qpart : Nat × Nat := ((z2.1 + cz.1 + 1) % p, (z2.2 + cz.2) % p)
       accB + p144Fq2Chi p (p144Fq2Mul p z qpart)) accA) 0
 
-/-- `𝔽_{p²}` üzerinde `M₂` esas kohomolojisi Frobenius izi `Tr(Fr_{p²} | H²_ess(M₂))`
-(`X = x Z` ve `c`-gruplamasıyla doğrudan çekirdekte indirgenir). -/
+/-- Frobenius trace `Tr(Fr_{p²} | H²_ess(M₂))` on the essential cohomology of `M₂` over `𝔽_{p²}`
+(reduces directly in the kernel via `X = x Z` and `c`-grouping). -/
 public def p144M2TraceFq2 (p : Nat) : Int :=
   let c196 : Nat := (196 * 196) % p
   let weights : List ((Nat × Nat) × Int) :=
@@ -1976,7 +1976,7 @@ public def p144M2TraceFq2 (p : Nat) : Int :=
   weights.foldl (fun acc kv ↦
     if kv.2 == 0 then acc else acc + kv.2 * p144M2FiberSumFq2 p kv.1) 0
 
-/-- `𝔽_p` üzerinde ölçeklemesiz doğrudan Weierstrass Legendre toplamı (`X = x Z` kullanmadan!). -/
+/-- Direct unscaled Weierstrass Legendre sum over `𝔽_p` (without using `X = x Z`!). -/
 public def p144M2TraceFpDirect (p : Nat) : Int :=
   let c196 : Int := (196 * 196) % (p : Int)
   (List.range (p - 1)).foldl (fun acc idx ↦
@@ -1990,19 +1990,19 @@ public def p144M2TraceFpDirect (p : Nat) : Int :=
         fAcc + p127Leg (xi * (xi * xi + aval * xi + bval)) p) 0
     acc + fiberS) 0
 
-/-- Van Luijk `p = 11` Artin–Tate tamsayı polinomu `121 X⁴ + 154 X³ + 194 X² + 154 X + 121`. -/
+/-- Van Luijk `p = 11` Artin–Tate integer polynomial `121 X⁴ + 154 X³ + 194 X² + 154 X + 121`. -/
 public noncomputable def p144F11Poly : Polynomial ℤ :=
   Polynomial.C 121 * Polynomial.X ^ 4 + Polynomial.C 154 * Polynomial.X ^ 3 +
     Polynomial.C 194 * Polynomial.X ^ 2 + Polynomial.C 154 * Polynomial.X + Polynomial.C 121
 
-/-- Van Luijk `p = 13` Artin–Tate tamsayı polinomu `169 X⁴ - 52 X³ + 22 X² - 52 X + 169`. -/
+/-- Van Luijk `p = 13` Artin–Tate integer polynomial `169 X⁴ - 52 X³ + 22 X² - 52 X + 169`. -/
 public noncomputable def p144F13Poly : Polynomial ℤ :=
   Polynomial.C 169 * Polynomial.X ^ 4 - Polynomial.C 52 * Polynomial.X ^ 3 +
     Polynomial.C 22 * Polynomial.X ^ 2 - Polynomial.C 52 * Polynomial.X + Polynomial.C 169
 
-/-- Evrensel siklotomik-çarpan yokluğu lemması: `f ≡ a₂ X² (mod p)` (`p` asal, `p ∤ a₂`) ise
-sabit terimi `±1` olan hiçbir sabit-olmayan monik tamsayı polinomu (özellikle tüm `Φ_m(X)`)
-`f`'yi `ℤ[X]`'te bölemez. -/
+/-- Universal no-cyclotomic-factor lemma: if `f ≡ a₂ X² (mod p)` (`p` prime, `p ∤ a₂`), then
+no non-constant monic integer polynomial with constant term `±1` (in particular all `Φ_m(X)`)
+can divide `f` in `ℤ[X]`. -/
 private lemma p144_no_monic_unit_const_factor_mod_p (p : ℕ) [hp : Fact p.Prime]
     (f r : Polynomial ℤ) (a2 : ℤ)
     (hform : f = Polynomial.C (p : ℤ) * r + Polynomial.C a2 * Polynomial.X ^ 2)
@@ -2068,7 +2068,7 @@ public def p144VanLuijkF11 (x : ℚ) : ℚ :=
 public def p144VanLuijkF13 (x : ℚ) : ℚ :=
   169 * x ^ 4 - 52 * x ^ 3 + 22 * x ^ 2 - 52 * x + 169
 
-/-- 29-adik değerleme kanıtı: `∀ q : ℚ, q² ≠ 93 / 29`. -/
+/-- 29-adic valuation proof: `∀ q : ℚ, q² ≠ 93 / 29`. -/
 private lemma p144_not_sq_93_div_29 (q : ℚ) : q ^ 2 ≠ (93 : ℚ) / 29 := by
   intro h
   let a : ℤ := q.num
@@ -2095,18 +2095,18 @@ private lemma p144_not_sq_93_div_29 (q : ℚ) : q ^ 2 ≠ (93 : ℚ) / 29 := by
   rw [hcop] at hg29
   exact absurd (Nat.le_of_dvd Nat.one_pos hg29) (by decide)
 
-/-- **144-THM-THIN1-M2 (`THIN-1(+1/2401)` Rasyonel Toplam Uzay, Minimal Weierstrass `p_g = 2`
-Eliptik Yüzeyi `M₂` & Koşulsuz Van Luijk `rk MW(M₂) = 0` Kapanışı):**
-(i) Rasyonel toplam uzay `t(x, u) = x / (196² x³(1-x)² - u²)` ve `y = t u` kesin olarak
-    `Ĉ₂(t) : y² = -t x(1 - 196² t x²(1-x)²)` sağlar; taban-değişimi
-    `49 - 196 x(1-x) = (7(1-2x))²` ve `X = x Z` çarpanlaşması `S_untw → E_s^{(49-s)}`;
-(ii) Minimal Weierstrass `E_J^{(-1)} : Y² = X(X² + 2x(2·196² x²(1-x)² - 1)X + x²)`
-     diskriminantı `Δ(x) = 256·196² x⁸(1-x)²(196² x²(1-x)² - 1)` ve Kodaira toplamı
+/-- **144-THM-THIN1-M2 (`THIN-1(+1/2401)` Rational Total Space, Minimal Weierstrass `p_g = 2`
+Elliptic Surface `M₂` & Unconditional Van Luijk `rk MW(M₂) = 0` Closure):**
+(i) The rational total space `t(x, u) = x / (196² x³(1-x)² - u²)` and `y = t u` satisfy
+    `Ĉ₂(t) : y² = -t x(1 - 196² t x²(1-x)²)` identically; base-change identity
+    `49 - 196 x(1-x) = (7(1-2x))²` and `X = x Z` factorization `S_untw → E_s^{(49-s)}`;
+(ii) Minimal Weierstrass model `E_J^{(-1)} : Y² = X(X² + 2x(2·196² x²(1-x)² - 1)X + x²)`
+     has discriminant `Δ(x) = 256·196² x⁸(1-x)²(196² x²(1-x)² - 1)` and Kodaira Euler sum
      `e(M₂) = 8 + 2 + 4 + 22 = 36` (`χ = 3, p_g = 2, b₂ = 34, rk T_triv = 29, rk H²_tr ≤ 5`);
-(iii) İlk-ilkelerden `decide +kernel` Frobenius izleri (`Tr(Fr₁₁) = -3, Tr(Fr₁₂₁) = -71,
-      Tr(Fr₁₃) = -9, Tr(Fr₁₆₉) = 141`), kesin Newton–Girard polinom eşleşmesi
-      (`f₁₁` `ε = +1`, `f₁₃` `ε = -1`), kesin Artin–Tate değerleri `f₁₁(1) f₁₁(-1) = 744·128 =
-      93·32²`, `f₁₃(1) f₁₃(-1) = 256·464 = 29·64²`, Weil-RH pozitifliği, ve koşulsuz 29-adik
+(iii) First-principles `decide +kernel` Frobenius traces (`Tr(Fr₁₁) = -3, Tr(Fr₁₂₁) = -71,
+      Tr(Fr₁₃) = -9, Tr(Fr₁₆₉) = 141`), exact Newton–Girard polynomial matching
+      (`f₁₁` `ε = +1`, `f₁₃` `ε = -1`), exact Artin–Tate values `f₁₁(1) f₁₁(-1) = 744·128 =
+      93·32²`, `f₁₃(1) f₁₃(-1) = 256·464 = 29·64²`, Weil-RH positivity, and unconditional 29-adic
       `∀ q : ℚ, q² ≠ 93 / 29` (`⇒ rk MW(M₂)(ℚ̄) = 0`, `rk H²_tr(M₂) = 5`). -/
 public theorem phase144_thin1_rational_total_space_m2_weierstrass_and_van_luijk_closure_theorem :
     ((∀ {K : Type} [Field K] (x u : K),
@@ -2183,15 +2183,15 @@ public theorem phase144_thin1_rational_total_space_m2_weierstrass_and_van_luijk_
     exact p144_no_monic_unit_const_factor_mod_p 13 p144F13Poly r 22 hform
       (by decide) g hg_monic hg0 hdiv
 
--- === BÖLÜM 6: BİRLEŞİK FAZ 144 ANA SENTEZ TEOREMİ ===
+-- === SECTION 6: UNIFIED PHASE 144 MAIN SYNTHESIS THEOREM ===
 
-/-- **Faz 144 (Rapor 50) Birleşik Ana Teoremi:**
-Evrensel ADE McKay kaydırma + tüm-`W_aff` yansıma tümevarımı + küresel yörünge-çokluk formülü
-(`144-THM-ADE-SHIFT` + `144-THM-K3-ALL-N`), 19B `K3 ↪ K3^{[2]}` tam engeli (`144-THM-K3-IN-K32`),
-20B `K3^{[2]} ↪ K3^{[3]}` sıfır-rasyonel-`D` engeli (`144-THM-K32-IN-K33`), düzgün `OG6` Durum-II
-Brauer ölçütü + bölünmüş Weil-8 + Leech–Hermite tavanı (`144-THM-OG6-CASE2` +
-`144-THM-LEECH-CEILING`), ve `THIN-1(+1/2401)` `M₂` koşulsuz Van Luijk `rk MW(M₂) = 0`
-kapanışının (`144-THM-THIN1-M2`) birleşik sentezi. -/
+/-- **Phase 144 (Report 50) Unified Main Theorem:**
+Unified synthesis of universal ADE McKay shifting + all-`W_aff` reflection induction + spherical orbit-multiplicity formula
+(`144-THM-ADE-SHIFT` + `144-THM-K3-ALL-N`), 19D `K3 ↪ K3^{[2]}` full obstruction (`144-THM-K3-IN-K32`),
+20D `K3^{[2]} ↪ K3^{[3]}` zero-rational-`D` obstruction (`144-THM-K32-IN-K33`), smooth `OG6` Case-II
+Brauer criterion + split Weil-8 + Leech–Hermite ceiling (`144-THM-OG6-CASE2` +
+`144-THM-LEECH-CEILING`), and `THIN-1(+1/2401)` `M₂` unconditional Van Luijk `rk MW(M₂) = 0`
+closure (`144-THM-THIN1-M2`). -/
 public theorem phase144_all_waff_ade_shift_k3_in_k3n_og6_case2_and_thin1_m2_master :
     ((∀ {K : Type} [CommRing K] {r : ℕ}
         (C B : Matrix (Fin r) (Fin r) K) (d v : Fin r → K) (s : K),

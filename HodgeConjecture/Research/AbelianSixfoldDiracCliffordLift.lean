@@ -8,36 +8,36 @@ module
 public import HodgeConjecture.Research.AbelianSixfoldHyperholomorphicLift
 
 /-!
-# Faz 51A: Weil 6-Katlı Clifford/Spin-1 Yarı-Düzenlilik Duvarları, `Omega3` `AE` Çekirdeği &
-# Rank-4 Dirac `Cl₅` / Kırılmış-Clifford `g₄₅` (`χ = -44544/5`) Lorentz Kaldırmaları
+# Phase 51A: Weil 6-Fold Clifford/Spin-1 Semiregularity Walls, `Omega3` `AE` Kernel &
+# Rank-4 Dirac `Cl₅` / Broken-Clifford `g₄₅` (`χ = -44544/5`) Lorentz Lifts
 
-Bu modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`, `0 axiom`,
-`0 opaque`), Faz 50A'nın açtığı `r ∈ {3, 4, 5}` 6-katlı `B_t = A_t × E²` penceresinde hem yeni
-evrensel yarı-düzenlilik/simetri katılık duvarlarını hem de ilk `r = 4` Dirac `Cl₅` ve
-Clifford-kıran `SU(2,2)`-değişmez negatif-`χ` kaldırmalarını kanıtlar:
+Without defining any new `structure` (`0 structure`, `0 sorry`, `0 admit`, `0 axiom`,
+`0 opaque`), this module proves within the `r ∈ {3, 4, 5}` 6-fold `B_t = A_t × E²` window opened by
+Phase 50A both new universal semiregularity/symmetry rigidity walls and the first `r = 4` Dirac `Cl₅` and
+Clifford-breaking `SU(2,2)`-invariant negative-`χ` lifts:
 
-1. **Bölüm 1 — Evrensel Ayrık-Clifford `EE` Yarı-Düzenlilik Alt Sınırı**:
-   - `clifford_even_odd_powers_collapse`: `Ω² = s • 1` sağlayan her eğrilikte `Ω^{2k} = s^k • 1`
-     ve `Ω^{2k+1} = s^k • Ω`.
-   - `clifford_split_ee_semireg_lower_bound`: `Span{Γ₁, ..., Γ_m}`'ye iz-dik her `η ∈ sl_r(ℚ)`
-     için `∀ k, tr(η · Ω^k) = 0` ve `r² ≤ dim_ℚ(ker σ_EE) + (m + 1)`.
-2. **Bölüm 2 — Evrensel Spin-1 `so(3) ⊂ su(3)` `EE`-Sıfırlama vs. `SU(2,2)`-Katılık Duvarı**:
-   - `spin1_so3_A_part_ee_semireg_injective`: `r = 3` Spin-1 `Ω_A = X₁ L_x + Y₁ L_y + Z₁ L_z`
-     eğriliği `EE`-sektörü çekirdeğini **tamamen sıfırlar** (`ker σ_EE = ⊥`, `0/8`)!
-   - `spin1_so3_su22_partner_rigidity_wall`: `tr((Ω_A + Ω_E)²)` ve `tr((Ω_A + Ω_E)³)`'ün
-     eşzamanlı `SU(2,2)`-değişmezliği **`Ω_E = 0`** dayatır!
-3. **Bölüm 3 — Faz 50A `Omega3` `AE`-Sektörü Sıfır-Holomorf Çekirdek Duvarı**:
-   - `omega3_ae_sector_null_kernel_wall`: `(e₂ ∓ i e₃) ∧ d\bar{z}_{4,5} = 0` özdeşlikleriyle
-     `η_± = ∓ i E₀₂ - E₁₂ ± i E₂₀ + E₂₁ ∈ sl₃` matrisinin her 8 `AE` sektöründe çekirdek ürettiği.
-4. **Bölüm 4 — Rank-4 Dirac `Cl₅`, Clifford-Kıran `g₄₅` (`χ = -44544/5`) & `r = 5` Karışık `AE`**:
+1. **Section 1 — Universal Split-Clifford `EE` Semiregularity Lower Bound**:
+   - `clifford_even_odd_powers_collapse`: For any curvature satisfying `Ω² = s • 1`, `Ω^{2k} = s^k • 1`
+     and `Ω^{2k+1} = s^k • Ω`.
+   - `clifford_split_ee_semireg_lower_bound`: For every `η ∈ sl_r(ℚ)` trace-orthogonal to `Span{Γ₁, ..., Γ_m}`,
+     `∀ k, tr(η · Ω^k) = 0` and `r² ≤ dim_ℚ(ker σ_EE) + (m + 1)`.
+2. **Section 2 — Universal Spin-1 `so(3) ⊂ su(3)` `EE`-Vanishing vs. `SU(2,2)`-Rigidity Wall**:
+   - `spin1_so3_A_part_ee_semireg_injective`: The `r = 3` Spin-1 curvature `Ω_A = X₁ L_x + Y₁ L_y + Z₁ L_z`
+     **completely annihilates** the `EE`-sector kernel (`ker σ_EE = ⊥`, `0/8`)!
+   - `spin1_so3_su22_partner_rigidity_wall`: Simultaneous `SU(2,2)`-invariance of `tr((Ω_A + Ω_E)²)` and
+     `tr((Ω_A + Ω_E)³)` forces **`Ω_E = 0`**!
+3. **Section 3 — Phase 50A `Omega3` `AE`-Sector Null-Holomorphic Kernel Wall**:
+   - `omega3_ae_sector_null_kernel_wall`: Via the identities `(e₂ ∓ i e₃) ∧ d\bar{z}_{4,5} = 0`, the matrix
+     `η_± = ∓ i E₀₂ - E₁₂ ± i E₂₀ + E₂₁ ∈ sl₃` generates a kernel in each of the 8 `AE` sectors.
+4. **Section 4 — Rank-4 Dirac `Cl₅`, Clifford-Breaking `g₄₅` (`χ = -44544/5`) & `r = 5` Mixed `AE`**:
    - `diracCl5_anticommutation_and_square_scalar`: `M_Dirac² = (s_A + e₁² + e₂²) I₄`.
-   - `weilSixfold_rank4_diracCl5_exact_su22_and_neg_euler`: `%100` `SU(2,2)`-değişmez, Weil `-32`,
+   - `weilSixfold_rank4_diracCl5_exact_su22_and_neg_euler`: `100%` `SU(2,2)`-invariant, Weil `-32`,
      **`χ = -7168 / 15 < 0`**!
    - `weilSixfold_rank4_dirac_g45_exact_traces` &
      `weilSixfold_rank4_dirac_g45_breaks_clifford_wall_and_neg_euler`: `(2X₁, 2Y₁, 2Z₁, e₁, e₂,
-     (e₃ + ω_A) γ₄₅)` `%100` `SU(2,2)`-değişmez, Weil `-128`, **`χ = -44544 / 5 < 0`** ve
-     Clifford `EE` duvarını kırar!
-   - `weilSixfold_rank5_mixedAE_su22_invariant_norm`: İlk saf karışık `(A_t, E²)` `SU(2,2)` bloğu!
+     (e₃ + ω_A) γ₄₅)` is `100%` `SU(2,2)`-invariant, Weil `-128`, **`χ = -44544 / 5 < 0`**, and
+     breaks the Clifford `EE` wall!
+   - `weilSixfold_rank5_mixedAE_su22_invariant_norm`: First pure mixed `(A_t, E²)` `SU(2,2)` block!
 -/
 
 @[expose] public section
@@ -49,13 +49,13 @@ namespace HodgeConjecture.Research
 open HodgeConjecture.Cohomology HodgeConjecture.DefectAlgebra
 open scoped BigOperators Matrix
 
--- === BÖLÜM 1: Evrensel Ayrık-Clifford EE Yarı-Düzenlilik Alt Sınırı ===
+-- === SECTION 1: Universal Split-Clifford EE Semiregularity Lower Bound ===
 
 section CliffordSplitEESemiregWall
 
-/-- **CLİFFORD EĞRİLİĞİ ÇİFT/TEK KUVVET ÇÖKÜŞÜ (`clifford_even_odd_powers_collapse`)**:
-Her değişmeli halka `R` üzerinde `Ω² = s • 1` (skaler kare!) sağlayan her `Ω : Matrix (Fin r)
-(Fin r) R` ve her `k : ℕ` için `Ω ^ (2 * k) = s ^ k • 1` ve `Ω ^ (2 * k + 1) = s ^ k • Ω`. -/
+/-- **CLIFFORD CURVATURE EVEN/ODD POWER COLLAPSE (`clifford_even_odd_powers_collapse`)**:
+Over any commutative ring `R`, for every `Ω : Matrix (Fin r) (Fin r) R` satisfying `Ω² = s • 1`
+(scalar square!) and every `k : ℕ`, `Ω ^ (2 * k) = s ^ k • 1` and `Ω ^ (2 * k + 1) = s ^ k • Ω`. -/
 theorem clifford_even_odd_powers_collapse {R : Type*} [CommRing R] {r : ℕ}
     (Ω : Matrix (Fin r) (Fin r) R) (s : R) (hsq : Ω ^ 2 = s • (1 : Matrix (Fin r) (Fin r) R)) :
     ∀ k : ℕ, Ω ^ (2 * k) = s ^ k • (1 : Matrix (Fin r) (Fin r) R) ∧
@@ -71,14 +71,14 @@ theorem clifford_even_odd_powers_collapse {R : Type*} [CommRing R] {r : ℕ}
       rw [pow_succ, heven, Matrix.smul_mul, one_mul]
     exact ⟨heven, hodd⟩
 
-/-- **EVRENSEL AYRIK-CLİFFORD `EE` YARI-DÜZENLİLİK ALT SINIRI
+/-- **UNIVERSAL SPLIT-CLIFFORD `EE` SEMIREGULARITY LOWER BOUND
 (`clifford_split_ee_semireg_lower_bound`)**:
-Her `r, m : ℕ`, değişmeli `ℚ`-cebiri `R` ve `Ω = ∑_{a : Fin m} ω a • (Γ a).map` Clifford
-eğriliği (`Ω² = s • 1`) için:
-1. `W_perp := ker(η ↦ (tr η, (tr(η * Γ a))_a))` içindeki **HER `η ∈ W_perp`** ve **HER `k : ℕ`**
-   için `tr η = 0` ve **`tr(η · Ω^k) = 0`**,
-2. Boyut alt sınırı: **`r ^ 2 ≤ Module.finrank ℚ W_perp + (m + 1)`** (yani
-   `dim_ℚ(ker σ_EE) ≥ (r² - 1) - m`; özelde `r = 4, m = 3` için `dim_ℚ(ker σ_EE) ≥ 12`!). -/
+For any `r, m : ℕ`, commutative `ℚ`-algebra `R`, and Clifford curvature
+`Ω = ∑_{a : Fin m} ω a • (Γ a).map` (`Ω² = s • 1`):
+1. For **EVERY `η ∈ W_perp`** in `W_perp := ker(η ↦ (tr η, (tr(η * Γ a))_a))` and **EVERY `k : ℕ`**,
+   `tr η = 0` and **`tr(η · Ω^k) = 0`**,
+2. Dimension lower bound: **`r ^ 2 ≤ Module.finrank ℚ W_perp + (m + 1)`** (i.e.,
+   `dim_ℚ(ker σ_EE) ≥ (r² - 1) - m`; in particular, for `r = 4, m = 3`, `dim_ℚ(ker σ_EE) ≥ 12`!). -/
 theorem clifford_split_ee_semireg_lower_bound {R : Type*} [CommRing R] [Algebra ℚ R]
     {r m : ℕ} (Γ : Fin m → Matrix (Fin r) (Fin r) ℚ) (ω : Fin m → R) (s : R)
     (hsq : (∑ a : Fin m, ω a • (Γ a).map (algebraMap ℚ R)) ^ 2 =
@@ -136,11 +136,11 @@ theorem clifford_split_ee_semireg_lower_bound {R : Type*} [CommRing R] [Algebra 
 
 end CliffordSplitEESemiregWall
 
--- === BÖLÜM 2: Evrensel Spin-1 so(3) ⊂ su(3) EE-Sıfırlama vs. SU(2,2)-Katılık Duvarı ===
+-- === SECTION 2: Universal Spin-1 so(3) ⊂ su(3) EE-Vanishing vs. SU(2,2)-Rigidity Wall ===
 
 section Spin1SO3RigidityWall
 
-/-- `3 × 3` gerçel `so(3)` Spin-1 eğrilik matrisi: `Ω_A = x L_x + y L_y + z L_z`. -/
+/-- `3 × 3` real `so(3)` Spin-1 curvature matrix: `Ω_A = x L_x + y L_y + z L_z`. -/
 def spin1SO3Matrix {R : Type*} [Ring R] (x y z : R) : Matrix (Fin 3) (Fin 3) R :=
   !![0, -z, y; z, 0, -x; -y, x, 0]
 
@@ -392,11 +392,11 @@ private lemma quat1_quad_and_su22_evals :
     (simp only [map_add, map_sub, map_neg, map_smul, Pi.add_apply, Pi.sub_apply, Pi.neg_apply,
       Pi.smul_apply, smul_eq_mul, extCoord8_quad]; norm_cast)
 
-/-- **SPİN-1 `so(3)` `A_t`-EĞRİLİĞİ `EE` YARI-DÜZENLİLİK ÇEKİRDEĞİNİ TAMAMEN SIFIRLAR
+/-- **SPIN-1 `so(3)` `A_t`-CURVATURE COMPLETELY ANNIHILATES THE `EE` SEMIREGULARITY KERNEL
 (`spin1_so3_A_part_ee_semireg_injective`)**:
-`Ω_A = spin1SO3Matrix quatX1A quatY1A quatZ1A` (`r = 3`) için `q = 1, 2` yarı-düzenlilik izleri
-`tr(η · Ω_A) = 0 ∧ tr(η · Ω_A²) = 0` sağlayan **HER `η ∈ sl₃(ℚ)`** için **`η = 0`**
-(`ker σ_EE = ⊥`, `0/8` — Faz 50A `2+1` blok-köşegen duvarının aksine!)! -/
+For `Ω_A = spin1SO3Matrix quatX1A quatY1A quatZ1A` (`r = 3`), **EVERY `η ∈ sl₃(ℚ)`** satisfying the
+`q = 1, 2` semiregularity traces `tr(η · Ω_A) = 0 ∧ tr(η · Ω_A²) = 0` satisfies **`η = 0`**
+(`ker σ_EE = ⊥`, `0/8` — in contrast to the Phase 50A `2+1` block-diagonal wall!)! -/
 theorem spin1_so3_A_part_ee_semireg_injective :
     let ΩA : Matrix (Fin 3) (Fin 3) CohA := spin1SO3Matrix quatX1A quatY1A quatZ1A
     ∀ η : Matrix (Fin 3) (Fin 3) ℚ, Matrix.trace η = 0 →
@@ -470,12 +470,12 @@ theorem spin1_so3_A_part_ee_semireg_injective :
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> linarith
 
-/-- **EVRENSEL SPİN-1 `so(3)` `SU(2,2)`-ORTAK KATILIK DUVARI
+/-- **UNIVERSAL SPIN-1 `so(3)` `SU(2,2)`-PARTNER RIGIDITY WALL
 (`spin1_so3_su22_partner_rigidity_wall`)**:
-`r = 3` Spin-1 `Ω_A = spin1SO3Matrix quatX1A quatY1A quatZ1A` `EE`-çekirdeğini sıfırlamasına
-karşın, **HERHANGİ bir** izsiz ortak matris `E ∈ sl₃(ℚ)` için `tr(E · Ω_A) = 0` (`ch₂`
-`SU(2,2)`-sızıntısızlığı) ve `tr(E · Ω_A²) ∈ Span{(kahlerA 1)², weilReA, weilImA}` (`ch₃`
-`SU(2,2)`-değişmezliği) birlikte **`E = 0`** dayatır! -/
+Even though the `r = 3` Spin-1 curvature `Ω_A = spin1SO3Matrix quatX1A quatY1A quatZ1A` annihilates
+the `EE`-kernel, for **ANY** traceless partner matrix `E ∈ sl₃(ℚ)`, `tr(E · Ω_A) = 0` (no `ch₂`
+`SU(2,2)`-leakage) together with `tr(E · Ω_A²) ∈ Span{(kahlerA 1)², weilReA, weilImA}` (`ch₃`
+`SU(2,2)`-invariance) forces **`E = 0`**! -/
 theorem spin1_so3_su22_partner_rigidity_wall :
     let ΩA : Matrix (Fin 3) (Fin 3) CohA := spin1SO3Matrix quatX1A quatY1A quatZ1A
     ∀ E : Matrix (Fin 3) (Fin 3) ℚ, Matrix.trace E = 0 →
@@ -561,25 +561,25 @@ theorem spin1_so3_su22_partner_rigidity_wall :
 
 end Spin1SO3RigidityWall
 
--- === BÖLÜM 3: Faz 50A Omega3 AE-Sektörü Sıfır-Holomorf Çekirdek Duvarı ===
+-- === SECTION 3: Phase 50A Omega3 AE-Sector Null-Holomorphic Kernel Wall ===
 
 section Omega3AENullKernelWall
 
-/-- `E²` üzerinde `(0,1)`-formları `d\bar{z}_4 = e₀ - i e₁` ve `d\bar{z}_5 = e₂ - i e₃`. -/
+/-- `(0,1)`-forms `d\bar{z}_4 = e₀ - i e₁` and `d\bar{z}_5 = e₂ - i e₃` on `E²`. -/
 def db4E : CohE × CohE := (eE 0, -eE 1)
 def db5E : CohE × CohE := (eE 2, -eE 3)
 
-/-- Karmaşık `CohE × CohE` dış çarpımı. -/
+/-- Complexified `CohE × CohE` exterior product. -/
 def cmulE (a b : CohE × CohE) : CohE × CohE :=
   (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + a.2 * b.1)
 
-/-- **`Omega3` `AE`-SEKTÖRÜ SIFIR-HOLOMORF ÇEKİRDEK DUVARI
+/-- **`Omega3` `AE`-SECTOR NULL-HOLOMORPHIC KERNEL WALL
 (`omega3_ae_sector_null_kernel_wall`)**:
-1. `(lorE2, -lorE3) ∧ d\bar{z}_4 = 0` ve `(lorE2, +lorE3) ∧ d\bar{z}_5 = 0` özdeşlikleri
-   `CohE × CohE` içinde tam olarak sağlanır,
-2. İzsiz `η_4 = -i E₀₂ - E₁₂ + i E₂₀ + E₂₁` ve `η_5 = +i E₀₂ - E₁₂ - i E₂₀ + E₂₁` matrisleri
-   sıfırsız ve izsizdir (`tr = 0`), böylece `Omega3`'ün 8 `AE` sektörünün her birinde tam
-   1 boyutlu (`8/64`) yarı-düzenlilik çekirdeğini açıklar! -/
+1. The identities `(lorE2, -lorE3) ∧ d\bar{z}_4 = 0` and `(lorE2, +lorE3) ∧ d\bar{z}_5 = 0` hold
+   identically in `CohE × CohE`,
+2. The traceless matrices `η_4 = -i E₀₂ - E₁₂ + i E₂₀ + E₂₁` and `η_5 = +i E₀₂ - E₁₂ - i E₂₀ + E₂₁`
+   are nonzero and traceless (`tr = 0`), thus explaining the exact 1-dimensional (`8/64`)
+   semiregularity kernel in each of the 8 `AE` sectors of `Omega3`! -/
 theorem omega3_ae_sector_null_kernel_wall :
     cmulE (lorE2, -lorE3) db4E = (0, 0) ∧
     cmulE (lorE2, lorE3) db5E = (0, 0) ∧
@@ -632,29 +632,29 @@ theorem omega3_ae_sector_null_kernel_wall :
 
 end Omega3AENullKernelWall
 
--- === BÖLÜM 4: Rank-4 Dirac Cl₅, Clifford-Kıran g₄₅ (χ = -44544/5) & r = 5 Saf Karışık AE ===
+-- === SECTION 4: Rank-4 Dirac Cl₅, Clifford-Breaking g₄₅ (χ = -44544/5) & r = 5 Pure Mixed AE ===
 
 section DiracCl5Rank4AndMixedAELift
 
-/-- Karmaşıklaştırılmış `4 × 4` matris çarpımı (`Matrix (Fin 4) (Fin 4) (R × R)`). -/
+/-- Complexified `4 × 4` matrix multiplication (`Matrix (Fin 4) (Fin 4) (R × R)`). -/
 def cMat4Mul {R : Type*} [CommRing R] (M N : Matrix (Fin 4) (Fin 4) (R × R)) :
     Matrix (Fin 4) (Fin 4) (R × R) :=
   fun i j ↦
     (∑ k : Fin 4, ((M i k).1 * (N k j).1 - (M i k).2 * (N k j).2),
      ∑ k : Fin 4, ((M i k).1 * (N k j).2 + (M i k).2 * (N k j).1))
 
-/-- Karmaşıklaştırılmış `4 × 4` matris kuvveti (`cMat4Pow M n`). -/
+/-- Complexified `4 × 4` matrix power (`cMat4Pow M n`). -/
 def cMat4Pow {R : Type*} [CommRing R] (M : Matrix (Fin 4) (Fin 4) (R × R)) :
     ℕ → Matrix (Fin 4) (Fin 4) (R × R)
   | 0 => fun i j ↦ if i = j then (1, 0) else (0, 0)
   | n + 1 => cMat4Mul (cMat4Pow M n) M
 
-/-- Karmaşıklaştırılmış `4 × 4` matris izi (`(Re tr, Im tr)`). -/
+/-- Complexified `4 × 4` matrix trace (`(Re tr, Im tr)`). -/
 def cMat4Trace {R : Type*} [CommRing R] (M : Matrix (Fin 4) (Fin 4) (R × R)) : R × R :=
   (∑ i : Fin 4, (M i i).1, ∑ i : Fin 4, (M i i).2)
 
-/-- Soyut değişmeli halka `R` üzerinde Rank-4 Dirac `Cl₅` + `g₄₅` Hermitian matrisi:
-`x·γ₁ + y·γ₂ + z·γ₃ + e₁·γ₄ + e₂·γ₅ + a·γ₄₅`, burada `γ₁=σ₁⊗σ₁`, `γ₂=σ₁⊗σ₂`, `γ₃=σ₁⊗σ₃`,
+/-- Rank-4 Dirac `Cl₅` + `g₄₅` Hermitian matrix over an abstract commutative ring `R`:
+`x·γ₁ + y·γ₂ + z·γ₃ + e₁·γ₄ + e₂·γ₅ + a·γ₄₅`, where `γ₁=σ₁⊗σ₁`, `γ₂=σ₁⊗σ₂`, `γ₃=σ₁⊗σ₃`,
 `γ₄=σ₂⊗I₂`, `γ₅=σ₃⊗I₂`, `γ₄₅=σ₁⊗I₂`. -/
 def diracG45Matrix {R : Type*} [CommRing R] (x y z e1 e2 a : R) :
     Matrix (Fin 4) (Fin 4) (R × R) :=
@@ -663,7 +663,7 @@ def diracG45Matrix {R : Type*} [CommRing R] (x y z e1 e2 a : R) :
      (a + z, e1),(x, -y),    (-e2, 0),     (0, 0);
      (x, y),     (a - z, e1),(0, 0),       (-e2, 0)]
 
-/-- `b_k = I₂ ⊗ σ_k` bloğundan kurulan `P·I₄ + Q·(x b₁ + y b₂ + z b₃)` matrisi. -/
+/-- Matrix `P·I₄ + Q·(x b₁ + y b₂ + z b₃)` built from the block `b_k = I₂ ⊗ σ_k`. -/
 def diracSquareForm {R : Type*} [CommRing R] (P Q x y z : R) :
     Matrix (Fin 4) (Fin 4) (R × R) :=
   !![(P + Q * z, 0), (Q * x, -Q * y), (0, 0),          (0, 0);
@@ -671,11 +671,11 @@ def diracSquareForm {R : Type*} [CommRing R] (P Q x y z : R) :
      (0, 0),         (0, 0),          (P + Q * z, 0),  (Q * x, -Q * y);
      (0, 0),         (0, 0),          (Q * x, Q * y),  (P - Q * z, 0)]
 
-/-- **DİRAC `Cl₅` + `g₄₅` KARE ÖZDEŞLİĞİ (`diracCl5_anticommutation_and_square_scalar`)**:
-Her değişmeli halka `R` üzerinde `M = diracG45Matrix x y z e1 e2 a` matrisi için
+/-- **DIRAC `Cl₅` + `g₄₅` SQUARE IDENTITY (`diracCl5_anticommutation_and_square_scalar`)**:
+Over any commutative ring `R`, for `M = diracG45Matrix x y z e1 e2 a`,
 `M² = diracSquareForm (x² + y² + z² + e1² + e2² + a²) (2 * a) x y z`!
-Özelde `a = 0` (`diracCl5`) iken **`M² = (x² + y² + z² + e1² + e2²) · I₄`** saf skalerdir;
-`a ≠ 0` iken `(0,1)` bloğundaki `(2 a x, -2 a y)` terimi skaler Clifford duvarını kırar! -/
+In particular, when `a = 0` (`diracCl5`), **`M² = (x² + y² + z² + e1² + e2²) · I₄`** is purely scalar;
+when `a ≠ 0`, the `(2 a x, -2 a y)` term in the `(0,1)` block breaks the scalar Clifford wall! -/
 theorem diracCl5_anticommutation_and_square_scalar {R : Type*} [CommRing R]
     (x y z e1 e2 a : R) :
     cMat4Pow (diracG45Matrix x y z e1 e2 a) 2 =
@@ -717,10 +717,10 @@ private lemma cMat4Mul_assoc {R : Type*} [CommRing R]
   · simp only [cMat4Mul, Fin.sum_univ_four]; ring
   · simp only [cMat4Mul, Fin.sum_univ_four]; ring
 
-/-- **DİRAC `Cl₅` + `g₄₅` 6 KUVVETLİ TAM İZ FORMÜLÜ
+/-- **DIRAC `Cl₅` + `g₄₅` EXACT 6-POWER TRACE FORMULA
 (`weilSixfold_rank4_dirac_g45_exact_traces`)**:
-Her değişmeli halka `R` üzerinde `M = diracG45Matrix x y z e1 e2 a`, `s = x² + y² + z²`,
-`P = s + e1² + e2² + a²`, `Q = 2 * a` için tüm tek izler `0`, tüm çift izler tam kapalı:
+Over any commutative ring `R`, for `M = diracG45Matrix x y z e1 e2 a`, `s = x² + y² + z²`,
+`P = s + e1² + e2² + a²`, `Q = 2 * a`, all odd traces are `0` and all even traces are in exact closed form:
 - `tr(M¹) = tr(M³) = tr(M⁵) = (0, 0)`,
 - `tr(M²) = (4 * P, 0)`,
 - `tr(M⁴) = (4 * (P² + Q² * s), 0)`,
@@ -1019,7 +1019,7 @@ private lemma pullA_wA_pow4_and_intB_helpers :
     have hkw4 : (kahlerA 1) ^ 4 * weilReA = 0 := by
       rw [show (4 : ℕ) = 3 + 1 by rfl, pow_add, pow_one, mul_assoc, (hid.1 1).1, mul_zero]
     rw [hk6, hkw4, neg_zero, smul_zero, sub_self, smul_zero, map_zero]
-  -- `intB` değerlendirmeleri (`volA * volE = volB` ve `intB volB = 1` üzerinden!)
+  -- `intB` evaluations (via `volA * volE = volB` and `intB volB = 1`!)
   let volA : CohA := (eA 0 * eA 1) * (eA 2 * eA 3) * (eA 4 * eA 5) * (eA 6 * eA 7)
   have hvolAB : pullA volA * pullE volE = volB := by
     dsimp only [volA, volE, volB, wB]
@@ -1139,12 +1139,12 @@ private lemma pullA_wA_pow4_and_intB_helpers :
   · rw [hwA5, zero_mul]; exact map_zero _
   · rw [hs1_cube, zero_mul]; exact map_zero _
 
-/-- **RANK-4 SAF DİRAC `Cl₅` KALDIRMASI (`r = 4 ∈ {3, 4, 5}`, `χ = -7168 / 15 < 0`)
+/-- **RANK-4 PURE DIRAC `Cl₅` LIFT (`r = 4 ∈ {3, 4, 5}`, `χ = -7168 / 15 < 0`)
 (`weilSixfold_rank4_diracCl5_exact_su22_and_neg_euler`)**:
-`M_Dirac = X₁ γ₁ + Y₁ γ₂ + Z₁ γ₃ + e₁ γ₄ + e₂ γ₅` (`r = 4`) için:
-1. `ch₁..ch₆` **%100 `SU(2,2)`-değişmezdir** (`∈ su22FullHorizontalAlgebra 1`),
-2. `ch₂` Weil eşleşmesi `-32 ≠ 0`,
-3. HRR Euler karakteristiği **`χ(M_Dirac) = -7168 / 15 < 0`**! -/
+For `M_Dirac = X₁ γ₁ + Y₁ γ₂ + Z₁ γ₃ + e₁ γ₄ + e₂ γ₅` (`r = 4`):
+1. `ch₁..ch₆` are **100% `SU(2,2)`-invariant** (`∈ su22FullHorizontalAlgebra 1`),
+2. the `ch₂` Weil pairing is `-32 ≠ 0`,
+3. the HRR Euler characteristic is **`χ(M_Dirac) = -7168 / 15 < 0`**! -/
 theorem weilSixfold_rank4_diracCl5_exact_su22_and_neg_euler :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := diracG45Matrix
@@ -1286,15 +1286,15 @@ theorem weilSixfold_rank4_diracCl5_exact_su22_and_neg_euler :
     dsimp only [χ]; rw [hch6_int, hch24_int, hch3_zero, mul_zero, map_zero]; norm_num
   exact ⟨hsu22, hch2_weil, hchi_eq, by linarith⟩
 
-/-- **RANK-4 CLİFFORD-KIRAN `Dirac Cl₅ + (e₃ + ω_A) γ₄₅` KALDIRMASI (`χ = -44544 / 5 < 0`)
+/-- **RANK-4 CLIFFORD-BREAKING `Dirac Cl₅ + (e₃ + ω_A) γ₄₅` LIFT (`χ = -44544 / 5 < 0`)
 (`weilSixfold_rank4_dirac_g45_breaks_clifford_wall_and_neg_euler`)**:
-`M = diracG45Matrix (2·X₁) (2·Y₁) (2·Z₁) e₁ e₂ (e₃ + ω_A)` (`r = 4 ∈ {3, 4, 5}`) için:
-1. `ch₁..ch₆` **%100 `SU(2,2)`-değişmezdir** (`∈ su22FullHorizontalAlgebra 1`),
-2. `ch₂` Weil eşleşmesi `-128 ≠ 0`,
-3. HRR Euler karakteristiği **`χ(M) = -44544 / 5 < 0`** (tam sayı ölçeğinde `5·χ = -44544 < 0`!),
-4. **Clifford `EE` Duvarı Kırılımı**: `A_t`-parçası
-   `M_A = diracG45Matrix (2·X₁) (2·Y₁) (2·Z₁) 0 0 ω_A` için `M_A²`'nin köşegen-dışı `(0, 1)`
-   girdisi `(4·ω_A·X₁, -4·ω_A·Y₁) ≠ (0, 0)` olup saf skaler Clifford koşulunu kırar
+For `M = diracG45Matrix (2·X₁) (2·Y₁) (2·Z₁) e₁ e₂ (e₃ + ω_A)` (`r = 4 ∈ {3, 4, 5}`):
+1. `ch₁..ch₆` are **100% `SU(2,2)`-invariant** (`∈ su22FullHorizontalAlgebra 1`),
+2. the `ch₂` Weil pairing is `-128 ≠ 0`,
+3. the HRR Euler characteristic is **`χ(M) = -44544 / 5 < 0`** (on the integer scale, `5·χ = -44544 < 0`!),
+4. **Breaking of the Clifford `EE` Wall**: for the `A_t`-part
+   `M_A = diracG45Matrix (2·X₁) (2·Y₁) (2·Z₁) 0 0 ω_A`, the off-diagonal `(0, 1)` entry of `M_A²`
+   is `(4·ω_A·X₁, -4·ω_A·Y₁) ≠ (0, 0)`, breaking the purely scalar Clifford condition
    (`EE: 12/15 → 8/15`)! -/
 theorem weilSixfold_rank4_dirac_g45_breaks_clifford_wall_and_neg_euler :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
@@ -1371,7 +1371,7 @@ theorem weilSixfold_rank4_dirac_g45_breaks_clifford_wall_and_neg_euler :
       Subalgebra.smul_mem _ (mul_mem (ofNat_mem _ 4)
         (add_mem (pow_mem hP_mem 3) (mul_mem (mul_mem (mul_mem (ofNat_mem _ 3) hP_mem) hQ2_mem)
           (mul_mem (ofNat_mem _ 4) hA.1.1)))) _⟩
-  -- `intB (P^3)` ve `intB (P * Q2 * (4 * s1))` kesin değerlendirme:
+  -- Exact evaluation of `intB (P^3)` and `intB (P * Q2 * (4 * s1))`:
   have hP3_exp : P ^ 3 = -288 * (s1 ^ 2 * vE) - 240 * (s1 * wA ^ 2 * vE) - 42 * (wA ^ 4 * vE) +
       96 * (s1 ^ 2 * wA) * e3 + 48 * (s1 * wA ^ 3) * e3 + 6 * wA ^ 5 * e3 +
       64 * s1 ^ 3 + 48 * (s1 ^ 2 * wA) * wA + 12 * (s1 * wA ^ 3) * wA + wA ^ 5 * wA := by
@@ -1542,14 +1542,14 @@ theorem weilSixfold_rank4_dirac_g45_breaks_clifford_wall_and_neg_euler :
     linarith
   exact ⟨hsu22, hch2_weil, hchi_eq, by linarith, hMA_01, hMA_ne⟩
 
-/-- **İLK SAF KARIŞIK `(A_t, E²)` `SU(2,2)`-DEĞİŞMEZ `r = 5` BLOĞU
+/-- **FIRST PURE MIXED `(A_t, E²)` `SU(2,2)`-INVARIANT `r = 5` BLOCK
 (`weilSixfold_rank5_mixedAE_su22_invariant_norm`)**:
-Karmaşık `B_t = A_t × E²` üzerinde `4`-bileşenli karışık `(1, 1)`-formu vektörü
+On complexified `B_t = A_t × E²`, for the `4`-component mixed `(1, 1)`-form vector
 `a_0 = dz₀∧d\bar{z}_4, a_1 = dz₁∧d\bar{z}_4, a_2 = d\bar{z}_2∧dz_4, a_3 = d\bar{z}_3∧dz_4`
-(`a_k` ve eşleniği `a_k*`) için:
+(`a_k` and its conjugate `a_k*`):
 `∑_{k=0}^3 a_k ∧ a_k* = (-4 • pullA(kahlerA 1) * pullE(eE 0 * eE 1), 0)` —
-yani **`%100` `SU(2,2)`-değişmez** olup `r = 5` (`4+1` blok) saf karışık `(A_t, E²)` eğriliği
-`ch₂`'de tam `SU(2,2)`-değişmez kalır! -/
+that is, it is **`100%` `SU(2,2)`-invariant**, so an `r = 5` (`4+1` block) pure mixed `(A_t, E²)` curvature
+remains fully `SU(2,2)`-invariant in `ch₂`! -/
 theorem weilSixfold_rank5_mixedAE_su22_invariant_norm :
     let cmB (a b : CohB × CohB) : CohB × CohB :=
       (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + a.2 * b.1)
@@ -1663,14 +1663,14 @@ theorem weilSixfold_rank5_mixedAE_su22_invariant_norm :
     exact Subalgebra.smul_mem _ (mul_mem hK h01) (-4)
   exact ⟨⟨hre, him⟩, hmem⟩
 
-/-- **FAZ 51A ANA SENTEZİ (`abelianSixfold_diracClifford_master_synthesis`)**:
-1. Evrensel ayrık-Clifford eğrilikleri `Ω² = s • 1` altında `Ω^{2k} = s^k • 1` ve
-   `r² ≤ dim ker σ_EE + (m + 1)` zorlar,
-2. Rank-3 Spin-1 `so(3)` `EE`-çekirdeğini tamamen sıfırlar (`ker σ_EE = ⊥`), ancak hiçbir sıfırsız
-   izsiz ortak matris `E ∈ sl₃` ile `ch₂, ch₃`'ü eşzamanlı `SU(2,2)`-değişmez tutamaz,
-3. `Omega3` `AE` sektöründe `(lorE2, ∓ lorE3) ∧ d\bar{z}_{4,5} = 0` sıfır-holomorf çekirdeği taşır,
-4. Rank-4 Dirac `Cl₅` (`χ = -7168/15 < 0`) ve Clifford-kıran `Cl₅ + (e₃ + ω_A) γ₄₅`
-   (`χ = -44544/5 < 0`, `M_A²(0,1) = 4 ω_A X₁ ≠ 0`) `%100` `SU(2,2)`-değişmez ve Weil-aktiftir! -/
+/-- **PHASE 51A MASTER SYNTHESIS (`abelianSixfold_diracClifford_master_synthesis`)**:
+1. Universal split-Clifford curvatures under `Ω² = s • 1` force `Ω^{2k} = s^k • 1` and
+   `r² ≤ dim ker σ_EE + (m + 1)`,
+2. Rank-3 Spin-1 `so(3)` completely kills the `EE`-kernel (`ker σ_EE = ⊥`), yet no nonzero
+   traceless partner matrix `E ∈ sl₃` can simultaneously keep `ch₂, ch₃` `SU(2,2)`-invariant,
+3. `Omega3` carries a zero-holomorphic kernel `(lorE2, ∓ lorE3) ∧ d\bar{z}_{4,5} = 0` in the `AE` sector,
+4. Rank-4 Dirac `Cl₅` (`χ = -7168/15 < 0`) and Clifford-breaking `Cl₅ + (e₃ + ω_A) γ₄₅`
+   (`χ = -44544/5 < 0`, `M_A²(0,1) = 4 ω_A X₁ ≠ 0`) are `100%` `SU(2,2)`-invariant and Weil-active! -/
 theorem abelianSixfold_diracClifford_master_synthesis :
     (∀ {R : Type*} [CommRing R] {r : ℕ} (Ω : Matrix (Fin r) (Fin r) R) (s : R),
       Ω ^ 2 = s • 1 → ∀ k : ℕ, Ω ^ (2 * k) = s ^ k • 1) ∧

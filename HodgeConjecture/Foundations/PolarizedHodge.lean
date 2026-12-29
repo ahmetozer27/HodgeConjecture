@@ -35,7 +35,7 @@ open scoped TensorProduct
 
 namespace HodgeConjecture
 
--- === BÖLÜM 1: Altuzayların Kompleksleştirilmesi ve Retraksiyon Karakterizasyonu ===
+-- === SECTION 1: Complexification of Subspaces and Retraction Characterization ===
 
 /-- Canonical `DirectSum.Decomposition` instance associated to a pure Hodge structure. -/
 instance PureHodgeStructure.instDecomposition {k : ℤ} (V : PureHodgeStructure k) :
@@ -192,7 +192,7 @@ lemma complexificationConj_mem_complexifySubmodule
   rw [hcomp]
   exact hx π'
 
--- === BÖLÜM 2: Hodge Alt-Yapıları (HodgeSubstructure) ===
+-- === SECTION 2: Hodge Substructures (HodgeSubstructure) ===
 
 /-- A **Hodge substructure** of a pure `ℚ`-Hodge structure `V` of weight `k` is a `ℚ`-subspace
 `W ≤ V_ℚ` whose complexification `W_ℂ` is closed under projection onto every `H^{p, k - p}`. -/
@@ -206,7 +206,7 @@ structure HodgeSubstructure {k : ℤ} (V : PureHodgeStructure k) where
         ((DirectSum.decompose V.hodgePiece x) p : Complexification V.carrier) ∈
           complexifySubmodule toSubmodule
 
--- === BÖLÜM 3: Weil Operatörü C (H^{p, k - p} Üzerinde i^{2p - k} Çarpması) ===
+-- === SECTION 3: Weil Operator C (Multiplication by i^{2p - k} on H^{p, k - p}) ===
 
 /-- The **Weil operator** `C : V_ℂ →ₗ[ℂ] V_ℂ` of a pure Hodge structure of weight `k`,
 acting on each Hodge component `H^{p, k - p}` by scalar multiplication by `i^{2p - k}`. -/
@@ -252,7 +252,7 @@ lemma HodgeSubstructure.weilOperator_mem {k : ℤ} {V : PureHodgeStructure k}
   rw [V.weilOperator_apply_of_mem (d p).property]
   exact (complexifySubmodule W.toSubmodule).smul_mem _ (W.hodge_decomp x hx p)
 
--- === BÖLÜM 4: Kompleksleştirilmiş İkili Form Q_ℂ ve Polarizasyon ===
+-- === SECTION 4: Complexified Bilinear Form Q_ℂ and Polarization ===
 
 /-- Extension of a `ℚ`-bilinear form `Q : BilinForm ℚ V` to a `ℂ`-bilinear form
 `Q_ℂ : BilinForm ℂ (ℂ ⊗[ℚ] V)` satisfying `Q_ℂ (z₁ ⊗ v₁) (z₂ ⊗ v₂) = (z₁ * z₂) * (Q v₁ v₂)`. -/
@@ -349,7 +349,7 @@ structure PolarizedHodgeStructure (k : ℤ) where
   /-- Polarization form satisfying the Hodge–Riemann bilinear relations. -/
   polarization : Polarization toPureHodgeStructure
 
--- === BÖLÜM 5: Yarı-Basitlik Teoremi (Semisimplicity of Polarized Hodge Structures) ===
+-- === SECTION 5: Semisimplicity Theorem (Semisimplicity of Polarized Hodge Structures) ===
 
 namespace PolarizedHodgeStructure
 

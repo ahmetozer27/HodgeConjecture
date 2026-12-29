@@ -11,27 +11,27 @@ public import HodgeConjecture.Research.FivefoldBirationalAndHigherBlowupInvarian
 public import HodgeConjecture.Research.NonUniruledProductAndAllDimProjClayHodge
 
 /-!
-# Faz 46D — Hodge–Tate Kapanış Monoidi, Tek-Yönlü-Olmayan 5/6-Katlı Aileler & Tüm-Boyutlu Patlatma
+# Phase 46D — Hodge–Tate Closure Monoid, Non-Uniruled 5/6-Fold Families & All-Dimensional Blowups
 
-Bu modül, projenin **TEK RESMİ** sıfır serbest alanlı `ClayMillenniumHodgeConjecture` hedefi
-üzerinde dört yeni kapatma katmanını sıfır yeni `structure` (`0 sorry`, `0 admit`, `0` özel
-`axiom`, `0 opaque`) ile kanıtlar:
+This module proves four new closure layers on the project's **SOLE OFFICIAL** zero-free-field
+`ClayMillenniumHodgeConjecture` target with zero new `structure`s (`0 sorry`, `0 admit`, `0` custom
+`axiom`s, `0 opaque`s):
 
-1. **Hodge–Tate Kapanış Monoidi (`IsHodgeTateVariety`, `Prop`)**:
-   - `ℙ^r`, `b₁ = p_g = 0` yüzeyleri (Enriques, Del Pezzo, Godeaux, rasyonel yüzeyler), keyfi
-     sonlu çarpımlar `X × Y` ve Hodge–Tate merkezli Manin patlatmaları altında kapalıdır.
-   - Boş olmayan her Hodge–Tate `T^{d_T}` için evrensel çift-yönlü denklik:
-     `HC(d_X, X) ↔ HC(d_X + d_T, X × T)` ve `HC(d_Y, Y) ↔ HC(d_T + d_Y, T × Y)`!
-2. **Koşulsuz Tek-Yönlü-Olmayan 5-Katlı ve 6-Katlı Aileleri**:
-   - `S_HT × Y³`: Her Hodge–Tate yüzey × **HER** pürüzsüz projektif 3-katlı (tüm Calabi–Yau
-     3-katlıları `h^{3,0} = 1` ve tüm Abelyen 3-katlıları dahil!) + `SmoothBlowupChain5` kapanışı!
-   - `S_HT × X⁴`: Her Hodge–Tate yüzey × her Clay-Hodge 4-katlı — özellikle `S_HT × E⁴` (her
-     eliptik eğri `E`), `S_HT × (S × S)` (jenerik & CM `K3 × K3`), `S_HT × (S₁ × S₂)` (`p_g = 0`,
-     keyfi `b₁`), ve `S_HT × (C × Y³)` (`b₃ = 0`) için koşulsuz tam 6-katlı Clay Hodge!
-3. **Tüm Boyutlarda Birasyonel Patlatma Zinciri (`SmoothBlowupChainGeneral`)**:
-   - Merkezleri `SatisfiesClayHodgeConjecture` sağlayan sonlu patlatma/daraltma zikzak zincirleri
-     tüm boyutlarda `d : ℕ` tam Clay Hodge Varsayımını korur!
-4. **Somut Sıfır-Varsayımlı Çok-Çarpanlı 5- ve 6-Katlı Tanıklar**:
+1. **Hodge–Tate Closure Monoid (`IsHodgeTateVariety`, `Prop`)**:
+   - Closed under `ℙ^r`, `b₁ = p_g = 0` surfaces (Enriques, Del Pezzo, Godeaux, rational surfaces),
+     arbitrary finite products `X × Y`, and Manin blowups along Hodge–Tate centers.
+   - Universal bidirectional equivalence for every nonempty Hodge–Tate `T^{d_T}`:
+     `HC(d_X, X) ↔ HC(d_X + d_T, X × T)` and `HC(d_Y, Y) ↔ HC(d_T + d_Y, T × Y)`!
+2. **Unconditional Non-Uniruled 5-Fold and 6-Fold Families**:
+   - `S_HT × Y³`: Every Hodge–Tate surface × **EVERY** smooth projective 3-fold (including all
+     Calabi–Yau 3-folds `h^{3,0} = 1` and all Abelian 3-folds!) + `SmoothBlowupChain5` closure!
+   - `S_HT × X⁴`: Every Hodge–Tate surface × every Clay-Hodge 4-fold — in particular, unconditional
+     full 6-fold Clay Hodge for `S_HT × E⁴` (every elliptic curve `E`), `S_HT × (S × S)` (generic &
+     CM `K3 × K3`), `S_HT × (S₁ × S₂)` (`p_g = 0`, arbitrary `b₁`), and `S_HT × (C × Y³)` (`b₃ = 0`)!
+3. **All-Dimensional Birational Blowup Chain (`SmoothBlowupChainGeneral`)**:
+   - Finite blowup/blowdown zigzag chains whose centers satisfy `SatisfiesClayHodgeConjecture`
+     preserve the full Clay Hodge Conjecture in all dimensions `d : ℕ`!
+4. **Concrete Zero-Assumption Multi-Factor 5- and 6-Fold Witnesses**:
    - `(ℙ² × ℙ¹) × X₄²` (`d = 5`), `(ℙ² × ℙ²) × X₄²` (`d = 6`), `X₄² × (ℙ¹ × (ℙ¹ × ℙ¹))` (`d = 5`).
 -/
 
@@ -49,11 +49,11 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Hodge–Tate Kapanış Monoidi (`IsHodgeTateVariety`) ===
+-- === SECTION 1: Hodge–Tate Closure Monoid (`IsHodgeTateVariety`) ===
 
 section HodgeTateMonoid
 
-/-- Yardımcı: Eşit boyutlar arasında `SatisfiesClayHodgeConjecture` aktarımı (`d₁ = d₂`). -/
+/-- Helper: Transport of `SatisfiesClayHodgeConjecture` between equal dimensions (`d₁ = d₂`). -/
 private lemma ht_cast_clayHodge {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{u})
     [IsProjectiveOverSpecC toSpecX] {d₁ d₂ : ℕ} (hd : d₁ = d₂)
     (h1 : SmoothOfRelativeDimension d₁ toSpecX)
@@ -65,7 +65,7 @@ private lemma ht_cast_clayHodge {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{u
   subst heq
   exact Iff.rfl
 
-/-- Yardımcı: Eşit boyutlar arasında `hodgeClasses` aktarımı (`d₁ = d₂`). -/
+/-- Helper: Transport of `hodgeClasses` between equal dimensions (`d₁ = d₂`). -/
 private lemma ht_cast_hodgeClasses {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{u})
     [IsProjectiveOverSpecC toSpecX] {d₁ d₂ : ℕ} (hd : d₁ = d₂)
     (h1 : SmoothOfRelativeDimension d₁ toSpecX)
@@ -77,8 +77,7 @@ private lemma ht_cast_hodgeClasses {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex
   subst heq
   rfl
 
-/-- Yardımcı: Herhangi bir pürüzsüz projektif `X^d` için `r < 0` veya `r > k` iken
-`H^{r, k - r}(X) = ⊥`. -/
+/-- Helper: For any smooth projective `X^d`, `H^{r, k - r}(X) = ⊥` when `r < 0` or `r > k`. -/
 private lemma ht_hodgePiece_eq_bot_of_out {X : Scheme.{u}} {d k : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -101,7 +100,7 @@ private lemma ht_hodgePiece_eq_bot_of_out {X : Scheme.{u}} {d k : ℕ}
     have h1 := congrArg (complexificationConj V.carrier) hzc
     rwa [complexificationConj_involutive, map_zero] at h1
 
-/-- Yardımcı: Her pürüzsüz projektif `X^d` üzerinde `Hdg⁰(X) = ⊤`. -/
+/-- Helper: `Hdg⁰(X) = ⊤` on any smooth projective `X^d`. -/
 private lemma ht_hodgeClasses_zero_eq_top {X : Scheme.{u}} {d : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX] :
@@ -120,7 +119,7 @@ private lemma ht_hodgeClasses_zero_eq_top {X : Scheme.{u}} {d : ℕ}
   change complexificationMap H0.carrier α ∈ H0.hodgePiece 0
   rw [htop]; trivial
 
-/-- Yardımcı: Her pürüzsüz projektif `X^d` üzerinde üst derecede `Hdg^d(X) = ⊤`. -/
+/-- Helper: `Hdg^d(X) = ⊤` in the top degree on any smooth projective `X^d`. -/
 private lemma ht_hodgeClasses_top_eq_top {X : Scheme.{u}} {d : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX] :
@@ -161,11 +160,11 @@ private lemma ht_hodgeClasses_top_eq_top {X : Scheme.{u}} {d : ℕ}
   change complexificationMap Hd.carrier α ∈ Hd.hodgePiece (d : ℤ)
   rw [htop]; trivial
 
-/-- **HODGE–TATE VARYETE YÜKLEMİ (`IsHodgeTateVariety`, `0` yeni `structure`)**:
-Pürüzsüz projektif `X^d / Spec ℂ` şu üç koşulu sağladığında **Hodge–Tate**'tir:
-1. Tüm tek dereceli rasyonel kohomolojileri sıfırdır (`∀ m, Subsingleton H^{2m+1}(X)`),
-2. Tüm çift dereceli kohomolojileri saf `(q, q)`-Hodge sınıflarıdır (`∀ q, Hdg^q(X) = ⊤`),
-3. Resmi tam `SatisfiesClayHodgeConjecture d toSpecX` sağlanır. -/
+/-- **HODGE–TATE VARIETY PREDICATE (`IsHodgeTateVariety`, `0` new `structure`s)**:
+A smooth projective `X^d / Spec ℂ` is **Hodge–Tate** when it satisfies these three conditions:
+1. All odd-degree rational cohomologies vanish (`∀ m, Subsingleton H^{2m+1}(X)`),
+2. All even-degree cohomologies are pure `(q, q)`-Hodge classes (`∀ q, Hdg^q(X) = ⊤`),
+3. The official full `SatisfiesClayHodgeConjecture d toSpecX` holds. -/
 def IsHodgeTateVariety (X : Scheme.{u}) (d : ℕ) (toSpecX : X ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX] : Prop :=
   (∀ m : ℕ, Subsingleton
@@ -174,7 +173,7 @@ def IsHodgeTateVariety (X : Scheme.{u}) (d : ℕ) (toSpecX : X ⟶ SpecComplex.{
     (toSpecC := toSpecX) q).hodgeClasses = ⊤) ∧
   SatisfiesClayHodgeConjecture d toSpecX
 
-/-- Yardımcı: Eşit boyutlar arasında `IsHodgeTateVariety` aktarımı (`d₁ = d₂`). -/
+/-- Helper: Transport of `IsHodgeTateVariety` between equal dimensions (`d₁ = d₂`). -/
 private lemma ht_cast_isHodgeTate {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{u})
     [IsProjectiveOverSpecC toSpecX] {d₁ d₂ : ℕ} (hd : d₁ = d₂)
     (h1 : SmoothOfRelativeDimension d₁ toSpecX)
@@ -185,18 +184,18 @@ private lemma ht_cast_isHodgeTate {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.
   subst heq
   exact Iff.rfl
 
-/-- **PROJEKTİF UZAY HODGE–TATE ÜYELİĞİ (`isHodgeTateVariety_projSpace`)**:
-Her `r : ℕ` için `ℙ^r_ℂ` koşulsuz olarak `IsHodgeTateVariety` sağlar. -/
+/-- **PROJECTIVE SPACE HODGE–TATE MEMBERSHIP (`isHodgeTateVariety_projSpace`)**:
+For every `r : ℕ`, `ℙ^r_ℂ` unconditionally satisfies `IsHodgeTateVariety`. -/
 theorem isHodgeTateVariety_projSpace (r : ℕ) :
     IsHodgeTateVariety (ProjSpaceComplex.{u} r) r (projSpaceToSpecC.{u} r) :=
   ⟨projSpace_hodgeTate_odd_subsingleton.{u} r,
    projSpace_hodgeTate_even_hodgeClasses_eq_top.{u} r,
    projSpace_clayHodge_unconditional.{u} r⟩
 
-/-- **`b₁ = p_g = 0` YÜZEYLERİ HODGE–TATE ÜYELİĞİ (`isHodgeTateVariety_surface_of_b1_pg_zero`)**:
-`Subsingleton H¹(S)` (`b₁ = 0`) ve `H^{2, 0}(S) = ⊥` (`p_g = 0`) sağlayan **HER** pürüzsüz
-projektif yüzey `S²` (Enriques, Del Pezzo, Godeaux, rasyonel yüzeyler!) koşulsuz
-`IsHodgeTateVariety S 2 toSpecS` sağlar! -/
+/-- **`b₁ = p_g = 0` SURFACES HODGE–TATE MEMBERSHIP (`isHodgeTateVariety_surface_of_b1_pg_zero`)**:
+**EVERY** smooth projective surface `S²` satisfying `Subsingleton H¹(S)` (`b₁ = 0`) and
+`H^{2, 0}(S) = ⊥` (`p_g = 0`) (Enriques, Del Pezzo, Godeaux, rational surfaces!) unconditionally
+satisfies `IsHodgeTateVariety S 2 toSpecS`! -/
 theorem isHodgeTateVariety_surface_of_b1_pg_zero {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [hprojS : IsProjectiveOverSpecC toSpecS]
@@ -230,9 +229,10 @@ theorem isHodgeTateVariety_surface_of_b1_pg_zero {S : Scheme.{u}}
       rw [hsub.elim α 0]
       exact Submodule.zero_mem _
 
-/-- **HODGE–TATE ÇARPIM KAPALILIĞI (`isHodgeTateVariety_prod`)**:
-`X^{d₁}` ve `Y^{d₂}` Hodge–Tate ise `X × Y` de `(d₁ + d₂)`-boyutlu bir Hodge–Tate varyetedir!
-(Keyfi sonlu çarpımlar `ℙ^{r₁} × … × ℙ^{r_k}`, `S_HT × ℙ^r`, `S_{HT,1} × S_{HT,2}`!) -/
+/-- **HODGE–TATE PRODUCT CLOSURE (`isHodgeTateVariety_prod`)**:
+If `X^{d₁}` and `Y^{d₂}` are Hodge–Tate, then `X × Y` is also a `(d₁ + d₂)`-dimensional
+Hodge–Tate variety!
+(Arbitrary finite products `ℙ^{r₁} × … × ℙ^{r_k}`, `S_HT × ℙ^r`, `S_{HT,1} × S_{HT,2}`!) -/
 theorem isHodgeTateVariety_prod {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -335,9 +335,9 @@ theorem isHodgeTateVariety_prod {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
       rw [ht0, map_zero]
       exact Submodule.zero_mem _
 
-/-- **MANİN MERKEZ-PATLATMA TEK-DERECELİ İSTİSNAİ ALTUZAYI (`centerBlowupOddExceptionalSpan`)**:
-`P` koşulunu sağlayan patlatma merkezlerinden (`d_Z + 2 ≤ d`) tek dereceli `H^{2j+1}(Z) →
-H^{2m+1}(X̃)` Manin yazışmalarıyla gelen `ℚ`-altuzayı (`0` yeni `structure`). -/
+/-- **MANIN CENTER-BLOWUP ODD-DEGREE EXCEPTIONAL SUBSPACE (`centerBlowupOddExceptionalSpan`)**:
+The `ℚ`-subspace arising via Manin correspondences `H^{2j+1}(Z) → H^{2m+1}(X̃)` from blowup
+centers (`d_Z + 2 ≤ d`) satisfying condition `P` (`0` new `structure`s). -/
 def centerBlowupOddExceptionalSpan {Xt : Scheme.{u}} (d m : ℕ)
     (toSpecXt : Xt ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecXt]
     [IsProjectiveOverSpecC toSpecXt]
@@ -353,9 +353,9 @@ def centerBlowupOddExceptionalSpan {Xt : Scheme.{u}} (d m : ℕ)
           RationalSingularCohomology (TopCat.of (ComplexPoints toSpecXt)) (2 * m + 1)),
         β ∈ LinearMap.range T)
 
-/-- **HODGE–TATE MERKEZLİ PATLATMA KAPALILIĞI (`isHodgeTateVariety_blowup_of_hodgeTate_center`)**:
-Hodge–Tate bir `X^d` varyetesinin Hodge–Tate merkezler boyunca Manin patlatması `π : X̃^d ⟶ X^d`
-(hem çift hem tek dereceli Manin merkez ayrışımı ile) yeniden **Hodge–Tate**'tir! -/
+/-- **HODGE–TATE CENTERED BLOWUP CLOSURE (`isHodgeTateVariety_blowup_of_hodgeTate_center`)**:
+The Manin blowup `π : X̃^d ⟶ X^d` of a Hodge–Tate variety `X^d` along Hodge–Tate centers
+(with both even- and odd-degree Manin center decomposition) is again **Hodge–Tate**! -/
 theorem isHodgeTateVariety_blowup_of_hodgeTate_center {Xt X : Scheme.{u}} {d : ℕ}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecXt] [IsProjectiveOverSpecC toSpecXt]
@@ -443,8 +443,8 @@ theorem isHodgeTateVariety_blowup_of_hodgeTate_center {Xt X : Scheme.{u}} {d : �
       rw [hsub.elim α 0]
       exact Submodule.zero_mem _
 
-/-- Yardımcı: Boş olmayan her Hodge–Tate varyete `T^{d_T}` üzerinde `traceTop τ = 1` sağlayan
-cebirsel nokta sınıfı `τ ∈ Alg^{d_T}(T)` vardır! -/
+/-- Helper: On every nonempty Hodge–Tate variety `T^{d_T}`, there exists an algebraic point class
+`τ ∈ Alg^{d_T}(T)` satisfying `traceTop τ = 1`! -/
 private lemma hodgeTate_exists_unitTrace_algebraicPointClass {T : Scheme.{u}} {d_T : ℕ}
     (toSpecT : T ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d_T toSpecT] [IsProjectiveOverSpecC toSpecT]
@@ -466,9 +466,9 @@ private lemma hodgeTate_exists_unitTrace_algebraicPointClass {T : Scheme.{u}} {d
   refine ⟨c⁻¹ • α, Submodule.smul_mem _ c⁻¹ hα_alg, ?_⟩
   rw [map_smul, smul_eq_mul, inv_mul_cancel₀ hα_ne]
 
-/-- **EVRENSEL `X × T ↔ X` HODGE–TATE DENKLİĞİ (`clayHodge_prod_hodgeTate_iff`)**:
-Boş olmayan **HER** Hodge–Tate varyete `T^{d_T}` ve **HER** boyut `d_X : ℕ`'de **HER** pürüzsüz
-projektif `X^{d_X}` için:
+/-- **UNIVERSAL `X × T ↔ X` HODGE–TATE EQUIVALENCE (`clayHodge_prod_hodgeTate_iff`)**:
+For **EVERY** nonempty Hodge–Tate variety `T^{d_T}` and **EVERY** smooth projective `X^{d_X}` in
+**EVERY** dimension `d_X : ℕ`:
 `SatisfiesClayHodgeConjecture d_X toSpecX ↔ SatisfiesClayHodgeConjecture (d_X + d_T) (X × T)`! -/
 theorem clayHodge_prod_hodgeTate_iff {X T : Scheme.{u}} {d_X d_T : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecT : T ⟶ SpecComplex.{u}}
@@ -543,9 +543,9 @@ theorem clayHodge_prod_hodgeTate_iff {X T : Scheme.{u}} {d_X d_T : ℕ}
       rwa [hpush_eq] at hpush_alg'
     · exact satisfiesClayHodgeConjectureAt_of_gt_dim d_X toSpecX (by omega) α hα
 
-/-- **SOL HODGE–TATE ÇARPANLI EVRENSEL `T × Y ↔ Y` DENKLİĞİ
+/-- **UNIVERSAL `T × Y ↔ Y` EQUIVALENCE WITH LEFT HODGE–TATE FACTOR
 (`clayHodge_left_hodgeTate_prod_iff`)**:
-Boş olmayan **HER** Hodge–Tate varyete `T^{d_T}` ve **HER** pürüzsüz projektif `Y^{d_Y}` için:
+For **EVERY** nonempty Hodge–Tate variety `T^{d_T}` and **EVERY** smooth projective `Y^{d_Y}`:
 `SatisfiesClayHodgeConjecture d_Y toSpecY ↔ SatisfiesClayHodgeConjecture (d_T + d_Y) (T × Y)`! -/
 theorem clayHodge_left_hodgeTate_prod_iff {T Y : Scheme.{u}} {d_T d_Y : ℕ}
     {toSpecT : T ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -622,17 +622,17 @@ theorem clayHodge_left_hodgeTate_prod_iff {T Y : Scheme.{u}} {d_T d_Y : ℕ}
 
 end HodgeTateMonoid
 
--- === BÖLÜM 2: Koşulsuz Tek-Yönlü-Olmayan 5/6-Katlı Aileler, Tüm-Boyutlu Patlatma & Tanıklar ===
+-- === SECTION 2: Unconditional Non-Uniruled 5/6-Fold Families, All-Dimensional Blowups & Witnesses ===
 
 section HigherDimFamiliesAndWitnesses
 
-/-- **KOŞULSUZ 5-KATLI `S_HT × Y³` CLAY HODGE + BİRASYONEL KAPANMA
+/-- **UNCONDITIONAL 5-FOLD `S_HT × Y³` CLAY HODGE + BIRATIONAL CLOSURE
 (`hodgeTateSurface_prod_threefold_clayHodge`)**:
-**HER** Hodge–Tate yüzey `S_HT` (Enriques, Del Pezzo, Godeaux, `ℙ²`, `ℙ¹ × ℙ¹`, rasyonel
-yüzeyler!) ve **HER** pürüzsüz projektif 3-katlı `Y³` (tüm **Calabi–Yau 3-katlıları**
-`h^{3,0} = 1` ve tüm **Abelyen 3-katlıları** dahil!) için:
-1. 5-katlı `S_HT × Y³` koşulsuz tam `SatisfiesClayHodgeConjecture 5` sağlar,
-2. `S_HT × Y³`'e sonlu `SmoothBlowupChain5` ile bağlı **HER** 5-katlı tam Clay Hodge sağlar! -/
+For **EVERY** Hodge–Tate surface `S_HT` (Enriques, Del Pezzo, Godeaux, `ℙ²`, `ℙ¹ × ℙ¹`, rational
+surfaces!) and **EVERY** smooth projective 3-fold `Y³` (including all **Calabi–Yau 3-folds**
+`h^{3,0} = 1` and all **Abelian 3-folds**!):
+1. The 5-fold `S_HT × Y³` unconditionally satisfies full `SatisfiesClayHodgeConjecture 5`,
+2. **EVERY** 5-fold connected to `S_HT × Y³` by a finite `SmoothBlowupChain5` satisfies full Clay Hodge! -/
 theorem hodgeTateSurface_prod_threefold_clayHodge {S Y : Scheme.{u}}
     {toSpecS : S ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 2 toSpecS] [SmoothOfRelativeDimension 3 toSpecY]
@@ -658,9 +658,9 @@ theorem hodgeTateSurface_prod_threefold_clayHodge {S Y : Scheme.{u}}
     (ht_cast_clayHodge toSpec5 (by omega : 2 + 3 = 5) _ _).mp h5'
   exact ⟨h5, fun X toSpecX _ _ hChain ↦ fivefold_clayHodge_of_smoothBlowupChain5 hChain h5⟩
 
-/-- **KOŞULSUZ 6-KATLI `S_HT × X⁴` CLAY HODGE (`hodgeTateSurface_prod_clayFourfold_clayHodge`)**:
-**HER** Hodge–Tate yüzey `S_HT` ve tam Clay Hodge sağlayan **HER** pürüzsüz projektif 4-katlı
-`X⁴` için 6-katlı `S_HT × X⁴` koşulsuz tam `SatisfiesClayHodgeConjecture 6` sağlar! -/
+/-- **UNCONDITIONAL 6-FOLD `S_HT × X⁴` CLAY HODGE (`hodgeTateSurface_prod_clayFourfold_clayHodge`)**:
+For **EVERY** Hodge–Tate surface `S_HT` and **EVERY** smooth projective 4-fold `X⁴` satisfying full
+Clay Hodge, the 6-fold `S_HT × X⁴` unconditionally satisfies full `SatisfiesClayHodgeConjecture 6`! -/
 theorem hodgeTateSurface_prod_clayFourfold_clayHodge {S X : Scheme.{u}}
     {toSpecS : S ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 2 toSpecS] [SmoothOfRelativeDimension 4 toSpecX]
@@ -676,10 +676,10 @@ theorem hodgeTateSurface_prod_clayFourfold_clayHodge {S X : Scheme.{u}}
     hodgeTate_left_prod_clayHodge_of_base hHT.1 hHT.2.1 hHT.2.2 hX
   exact (ht_cast_clayHodge toSpec6 (by omega : 2 + 4 = 6) _ _).mp h6'
 
-/-- **6-KATLI `S_HT × E⁴` KOŞULSUZ CLAY HODGE
+/-- **6-FOLD `S_HT × E⁴` UNCONDITIONAL CLAY HODGE
 (`hodgeTateSurface_prod_ellipticFourthPower_clayHodge`)**:
-Her Hodge–Tate yüzey `S_HT` ve **HER** eliptik eğri `E` (CM veya CM-olmayan!) için 6-katlı
-`S_HT × ((E × E) × (E × E))` koşulsuz tam `SatisfiesClayHodgeConjecture 6` sağlar! -/
+For every Hodge–Tate surface `S_HT` and **EVERY** elliptic curve `E` (CM or non-CM!), the 6-fold
+`S_HT × ((E × E) × (E × E))` unconditionally satisfies full `SatisfiesClayHodgeConjecture 6`! -/
 theorem hodgeTateSurface_prod_ellipticFourthPower_clayHodge {S E : Scheme.{u}}
     {toSpecS : S ⟶ SpecComplex.{u}} {toSpecE : E ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -705,11 +705,11 @@ theorem hodgeTateSurface_prod_ellipticFourthPower_clayHodge {S E : Scheme.{u}}
   have hE4 := ellipticCurve_fourthPower_clayHodge_unconditional toSpecE hdim
   exact hodgeTateSurface_prod_clayFourfold_clayHodge hHT hE4
 
-/-- **6-KATLI `S_HT × (S × S)` JENERİK `K3 × K3` KOŞULSUZ CLAY HODGE
+/-- **6-FOLD `S_HT × (S × S)` GENERIC `K3 × K3` UNCONDITIONAL CLAY HODGE
 (`hodgeTateSurface_prod_genericK3SelfProd_clayHodge`)**:
-Her Hodge–Tate yüzey `S_HT` ve `dim_ℚ((T(S) ⊗ T(S)) ∩ Hdg²(S × S)) ≤ 1` sağlayan her yüzey `S`
-(jenerik K3, jenerik `d ≥ 4` yüzey!) için 6-katlı `S_HT × (S × S)` koşulsuz tam Clay Hodge
-sağlar! -/
+For every Hodge–Tate surface `S_HT` and every surface `S` satisfying
+`dim_ℚ((T(S) ⊗ T(S)) ∩ Hdg²(S × S)) ≤ 1` (generic K3, generic `d ≥ 4` surface!), the 6-fold
+`S_HT × (S × S)` unconditionally satisfies full Clay Hodge! -/
 theorem hodgeTateSurface_prod_genericK3SelfProd_clayHodge {S_HT S : Scheme.{u}}
     {toSpecHT : S_HT ⟶ SpecComplex.{u}} {toSpecS : S ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 2 toSpecHT] [IsProjectiveOverSpecC toSpecHT]
@@ -732,10 +732,10 @@ theorem hodgeTateSurface_prod_genericK3SelfProd_clayHodge {S_HT S : Scheme.{u}}
     (ht_cast_clayHodge toSpec4 (by omega : 2 + 2 = 4) _ _).mp h4'
   exact hodgeTateSurface_prod_clayFourfold_clayHodge hHT h4
 
-/-- **6-KATLI `S_HT × (S × S)` TEKİL/CM `K3 × K3` KOŞULSUZ CLAY HODGE
+/-- **6-FOLD `S_HT × (S × S)` SINGULAR/CM `K3 × K3` UNCONDITIONAL CLAY HODGE
 (`hodgeTateSurface_prod_cmK3SelfProd_clayHodge`)**:
-Her Hodge–Tate yüzey `S_HT` ve skaler-olmayan otomorfizmalı `dim T(S) = 2, h^{2,0} = 1` tekil/CM
-yüzeyi `S` için 6-katlı `S_HT × (S × S)` koşulsuz tam Clay Hodge sağlar! -/
+For every Hodge–Tate surface `S_HT` and every singular/CM surface `S` with `dim T(S) = 2, h^{2,0} = 1`
+and a non-scalar automorphism, the 6-fold `S_HT × (S × S)` unconditionally satisfies full Clay Hodge! -/
 theorem hodgeTateSurface_prod_cmK3SelfProd_clayHodge {S_HT S : Scheme.{u}}
     {toSpecHT : S_HT ⟶ SpecComplex.{u}} {toSpecS : S ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 2 toSpecHT] [IsProjectiveOverSpecC toSpecHT]
@@ -764,11 +764,11 @@ theorem hodgeTateSurface_prod_cmK3SelfProd_clayHodge {S_HT S : Scheme.{u}}
     (ht_cast_clayHodge toSpec4 (by omega : 2 + 2 = 4) _ _).mp h4'
   exact hodgeTateSurface_prod_clayFourfold_clayHodge hHT h4
 
-/-- **6-KATLI `S_HT × (S₁ × S₂)` (`p_g(S₁) = 0`, KEYFİ `b₁`) KOŞULSUZ CLAY HODGE
+/-- **6-FOLD `S_HT × (S₁ × S₂)` (`p_g(S₁) = 0`, ARBITRARY `b₁`) UNCONDITIONAL CLAY HODGE
 (`hodgeTateSurface_prod_pgZeroSurfaceProd_clayHodge`)**:
-Her Hodge–Tate yüzey `S_HT`, `p_g(S₁) = 0` sağlayan her yüzey `S₁` (keyfi `b₁`!) ve **HER**
-pürüzsüz projektif yüzey `S₂` (K3, Abelyen, genel tip!) için 6-katlı `S_HT × (S₁ × S₂)`
-koşulsuz tam Clay Hodge sağlar! -/
+For every Hodge–Tate surface `S_HT`, every surface `S₁` satisfying `p_g(S₁) = 0` (arbitrary `b₁`!),
+and **EVERY** smooth projective surface `S₂` (K3, Abelian, general type!), the 6-fold `S_HT × (S₁ × S₂)`
+unconditionally satisfies full Clay Hodge! -/
 theorem hodgeTateSurface_prod_pgZeroSurfaceProd_clayHodge {S_HT S₁ S₂ : Scheme.{u}}
     {toSpecHT : S_HT ⟶ SpecComplex.{u}} {toSpecS₁ : S₁ ⟶ SpecComplex.{u}}
     {toSpecS₂ : S₂ ⟶ SpecComplex.{u}}
@@ -794,10 +794,10 @@ theorem hodgeTateSurface_prod_pgZeroSurfaceProd_clayHodge {S_HT S₁ S₂ : Sche
     (ht_cast_clayHodge toSpec4 (by omega : 2 + 2 = 4) _ _).mp h4'
   exact hodgeTateSurface_prod_clayFourfold_clayHodge hHT h4
 
-/-- **6-KATLI `S_HT × (C × Y³)` (`b₃(Y³) = 0`) KOŞULSUZ CLAY HODGE
+/-- **6-FOLD `S_HT × (C × Y³)` (`b₃(Y³) = 0`) UNCONDITIONAL CLAY HODGE
 (`hodgeTateSurface_prod_curveZeroB3Threefold_clayHodge`)**:
-Her Hodge–Tate yüzey `S_HT`, her cinsten eğri `C` ve `b₃(Y³) = 0` sağlayan her 3-katlı `Y³` için
-6-katlı `S_HT × (C × Y³)` koşulsuz tam Clay Hodge sağlar! -/
+For every Hodge–Tate surface `S_HT`, curve `C` of arbitrary genus, and 3-fold `Y³` satisfying
+`b₃(Y³) = 0`, the 6-fold `S_HT × (C × Y³)` unconditionally satisfies full Clay Hodge! -/
 theorem hodgeTateSurface_prod_curveZeroB3Threefold_clayHodge {S_HT C Y : Scheme.{u}}
     {toSpecHT : S_HT ⟶ SpecComplex.{u}} {toSpecC : C ⟶ SpecComplex.{u}}
     {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -822,17 +822,17 @@ theorem hodgeTateSurface_prod_curveZeroB3Threefold_clayHodge {S_HT C Y : Scheme.
     (ht_cast_clayHodge toSpec4 rfl _ _).mp h4'
   exact hodgeTateSurface_prod_clayFourfold_clayHodge hHT h4
 
-/-- **CLAY-HODGE PATLATMA MERKEZİ YÜKLEMİ (`ClayHodgeCenter`)**:
-Her boyutta patlatma merkezi `Z^{d_Z}` üzerinde `SatisfiesClayHodgeConjecture d_Z toSpecZ`
-isteyen merkez yüklemi (`0` yeni `structure`). -/
+/-- **CLAY-HODGE BLOWUP CENTER PREDICATE (`ClayHodgeCenter`)**:
+Center predicate in any dimension requiring `SatisfiesClayHodgeConjecture d_Z toSpecZ` on the blowup
+center `Z^{d_Z}` (`0` new `structure`s). -/
 def ClayHodgeCenter : ∀ (Z : Scheme.{u}) (d_Z : ℕ) (toSpecZ : Z ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d_Z toSpecZ] [IsProjectiveOverSpecC toSpecZ], Prop :=
   fun _ d_Z toSpecZ _ _ ↦ SatisfiesClayHodgeConjecture d_Z toSpecZ
 
-/-- **TÜM BOYUTLARDA SONLU PÜRÜZSÜZ PATLATMA/İNDİRME ZİNCİRİ (`SmoothBlowupChainGeneral`)**:
-Herhangi bir `d : ℕ` boyutunda, iki pürüzsüz projektif `d`-katlıyı merkezleri Clay Hodge sağlayan
-sonlu sayıda Manin patlatması (`blowup`) ve daraltması (`blowdown`) ile bağlayan tümevarımlı
-birasyonel zikzak bağıntısı (`Prop`, `0` yeni `structure`). -/
+/-- **FINITE SMOOTH BLOWUP/BLOWDOWN CHAIN IN ALL DIMENSIONS (`SmoothBlowupChainGeneral`)**:
+In any dimension `d : ℕ`, the inductive birational zigzag relation connecting two smooth projective
+`d`-folds via finitely many Manin blowups (`blowup`) and blowdowns (`blowdown`) whose centers
+satisfy Clay Hodge (`Prop`, `0` new `structure`s). -/
 inductive SmoothBlowupChainGeneral (d : ℕ) :
     ∀ (X : Scheme.{u}) (toSpecX : X ⟶ SpecComplex.{u})
       [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -866,10 +866,10 @@ inductive SmoothBlowupChainGeneral (d : ℕ) :
       SmoothBlowupChainGeneral d Xt toSpecXt Y toSpecY →
       SmoothBlowupChainGeneral d X toSpecX Y toSpecY
 
-/-- **TÜM BOYUTLARDA PATLATMA ZİNCİRİ CLAY HODGE DEĞİŞMEZLİĞİ
+/-- **ALL-DIMENSIONAL BLOWUP-CHAIN CLAY HODGE INVARIANCE
 (`allDim_smoothBlowupChain_clayHodge`)**:
-**HER** boyut `d : ℕ` için `SmoothBlowupChainGeneral d X Y` varsa ve `Y^d` tam Clay Hodge
-sağlıyorsa `X^d` de tam `SatisfiesClayHodgeConjecture d toSpecX` sağlar! -/
+In **EVERY** dimension `d : ℕ`, if `SmoothBlowupChainGeneral d X Y` holds and `Y^d` satisfies full
+Clay Hodge, then `X^d` also satisfies full `SatisfiesClayHodgeConjecture d toSpecX`! -/
 theorem allDim_smoothBlowupChain_clayHodge {d : ℕ} {X Y : Scheme.{u}}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -885,9 +885,9 @@ theorem allDim_smoothBlowupChain_clayHodge {d : ℕ} {X Y : Scheme.{u}}
   | blowup π hπ hManin _ ih =>
     exact general_clayHodge_blowup_forward_of_center π hπ ClayHodgeCenter hManin (ih hY)
 
-/-- **SOMUT SIFIR-VARSAYIMLI ÇOK-ÇARPANLI 5-KATLI TANIĞI (`(ℙ² × ℙ¹) × X₄²`, `d = 5`)**:
-Hodge–Tate monoidi `(ℙ² × ℙ¹)` ile Fermat kuartik K3 yüzeyi `X₄²`'nin çarpımı `(ℙ² × ℙ¹) × X₄²`
-sıfır ek hipotezle tam `SatisfiesClayHodgeConjecture 5` sağlar! -/
+/-- **CONCRETE ZERO-ASSUMPTION MULTI-FACTOR 5-FOLD WITNESS (`(ℙ² × ℙ¹) × X₄²`, `d = 5`)**:
+The product `(ℙ² × ℙ¹) × X₄²` of the Hodge–Tate monoid `(ℙ² × ℙ¹)` and the Fermat quartic K3
+surface `X₄²` satisfies full `SatisfiesClayHodgeConjecture 5` with zero additional hypotheses! -/
 theorem projPlane_prod_projLine_prod_fermatQuartic_clayHodge :
     let toSpecHT := fiberProdToSpecC (projSpaceToSpecC.{u} 2) (projSpaceToSpecC.{u} 1)
     let toSpec5 := fiberProdToSpecC toSpecHT fermatQuarticToSpecC.{u}
@@ -904,9 +904,9 @@ theorem projPlane_prod_projLine_prod_fermatQuartic_clayHodge :
     hodgeTate_left_prod_clayHodge_of_base hHT.1 hHT.2.1 hHT.2.2 hQ
   exact (ht_cast_clayHodge toSpec5 (by omega : (2 + 1) + 2 = 5) _ _).mp h5'
 
-/-- **SOMUT SIFIR-VARSAYIMLI ÇOK-ÇARPANLI 6-KATLI TANIĞI (`(ℙ² × ℙ²) × X₄²`, `d = 6`)**:
-Hodge–Tate 4-katlısı `ℙ² × ℙ²` ile Fermat kuartik K3 yüzeyi `X₄²`'nin çarpımı `(ℙ² × ℙ²) × X₄²`
-sıfır ek hipotezle tam `SatisfiesClayHodgeConjecture 6` sağlar! -/
+/-- **CONCRETE ZERO-ASSUMPTION MULTI-FACTOR 6-FOLD WITNESS (`(ℙ² × ℙ²) × X₄²`, `d = 6`)**:
+The product `(ℙ² × ℙ²) × X₄²` of the Hodge–Tate 4-fold `ℙ² × ℙ²` and the Fermat quartic K3
+surface `X₄²` satisfies full `SatisfiesClayHodgeConjecture 6` with zero additional hypotheses! -/
 theorem projPlane_prod_projPlane_prod_fermatQuartic_clayHodge :
     let toSpecHT := fiberProdToSpecC (projSpaceToSpecC.{u} 2) (projSpaceToSpecC.{u} 2)
     let toSpec6 := fiberProdToSpecC toSpecHT fermatQuarticToSpecC.{u}
@@ -923,9 +923,9 @@ theorem projPlane_prod_projPlane_prod_fermatQuartic_clayHodge :
     hodgeTate_left_prod_clayHodge_of_base hHT.1 hHT.2.1 hHT.2.2 hQ
   exact (ht_cast_clayHodge toSpec6 (by omega : (2 + 2) + 2 = 6) _ _).mp h6'
 
-/-- **SOMUT SIFIR-VARSAYIMLI 3-KÜPLÜ 5-KATLI TANIĞI (`X₄² × (ℙ¹ × (ℙ¹ × ℙ¹))`, `d = 5`)**:
-Fermat kuartik K3 yüzeyi `X₄²` ile 3-katlı Hodge–Tate küpü `ℙ¹ × (ℙ¹ × ℙ¹)` çarpımı sıfır ek
-hipotezle tam `SatisfiesClayHodgeConjecture 5` sağlar! -/
+/-- **CONCRETE ZERO-ASSUMPTION 3-CUBE 5-FOLD WITNESS (`X₄² × (ℙ¹ × (ℙ¹ × ℙ¹))`, `d = 5`)**:
+The product of the Fermat quartic K3 surface `X₄²` and the 3-fold Hodge–Tate cube
+`ℙ¹ × (ℙ¹ × ℙ¹)` satisfies full `SatisfiesClayHodgeConjecture 5` with zero additional hypotheses! -/
 theorem fermatQuartic_prod_projLineCubed_clayHodge :
     let toSpecP11 := fiberProdToSpecC (projSpaceToSpecC.{u} 1) (projSpaceToSpecC.{u} 1)
     let toSpecP111 := fiberProdToSpecC (projSpaceToSpecC.{u} 1) toSpecP11

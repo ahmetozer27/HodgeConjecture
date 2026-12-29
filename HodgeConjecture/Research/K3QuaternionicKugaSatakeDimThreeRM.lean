@@ -11,38 +11,38 @@ public import Mathlib.Algebra.Quaternion
 public import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Faz 54C: Van Geemen–Schlickewei `dim_E T = 3` Kuaterniyonik Kuga–Satake (`Cl⁺_E(T_E) ≃ₐ[E] B_E`)
-# & Bileşik-RM K3 Ranklarında (`ρ ∈ {10, 4}`) Boyut Çöküşü (`1024 → 8`, `65536 → 12`)
+# Phase 54C: Van Geemen–Schlickewei `dim_E T = 3` Quaternionic Kuga–Satake (`Cl⁺_E(T_E) ≃ₐ[E] B_E`)
+# & Dimension Collapse (`1024 → 8`, `65536 → 12`) in Composite-RM K3 Ranks (`ρ ∈ {10, 4}`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), Faz 53C'nin 20 K3 Picard rankı ve 4 bileşik-RM rankı
-(`ρ ∈ {2, 4, 6, 10}`) sınıflandırmasını Van Geemen–Schlickewei'nin (2000/2008) `dim_E T = 3`
-kuaterniyonik Kuga–Satake kuramına bağlar:
+This standalone research module, **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`), connects Phase 53C's classification of the 20 K3 Picard ranks
+and 4 composite-RM ranks (`ρ ∈ {2, 4, 6, 10}`) to Van Geemen–Schlickewei's (2000/2008) `dim_E T = 3`
+quaternionic Kuga–Satake theory:
 
-1. **Bölüm 1 — `dim_E V = 3` Çift Clifford ↔ Kuaterniyon Cebiri İzomorfizması & İmza İkiliği**:
-   - `dimThree_evenClifford_equiv_quaternionAlgebra`: Her `E` cismi ve `a₀, a₁, a₂ ≠ 0` için
-     3-boyutlu ortogonal kuadratik formun çift Clifford cebiri `Cl⁺_E(diag(a₀, a₁, a₂))` kesin
-     olarak `ℍ[E, -(a₀ * a₁), -(a₁ * a₂)]` kuaterniyon cebirine `E`-izomorfiktir (`dim_E = 4`).
+1. **Section 1 — `dim_E V = 3` Even Clifford ↔ Quaternion Algebra Isomorphism & Signature Dichotomy**:
+   - `dimThree_evenClifford_equiv_quaternionAlgebra`: For every field `E` and `a₀, a₁, a₂ ≠ 0`,
+     the even Clifford algebra `Cl⁺_E(diag(a₀, a₁, a₂))` of the 3-dimensional orthogonal quadratic form is
+     strictly `E`-isomorphic to the quaternion algebra `ℍ[E, -(a₀ * a₁), -(a₁ * a₂)]` (`dim_E = 4`).
    - `dimThree_quaternion_split_at_signature_21_and_definite_at_03`:
-     - İmza `(2, 1)` (`a₀ > 0, a₁ > 0, a₂ < 0`, K3 aşkın kafesinin belirsiz Hodge yeri):
-       açık `ℝ`-cebir izomorfizması `ℍ[ℝ, -(a₀*a₁), -(a₁*a₂)] ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ`
-       (ayrık matris cebiri `M₂(ℝ)` ve sıfırsız izotropik sıfır-bölenler!),
-     - İmza `(0, 3)` (`a₀ < 0, a₁ < 0, a₂ < 0`, diğer `m - 1` tamamen gerçel yer):
-       açık `ℝ`-cebir izomorfizması **`ℍ[ℝ, -(a₀*a₁), -(a₁*a₂)] ≃ₐ[ℝ] ℍ[ℝ]`** ve her `q ≠ 0`
-       için kesin pozitif indirgenmiş norm **`0 < (q * star q).re`** (Hamilton bölme cebiri `ℍ`)!
-2. **Bölüm 2 — 20 K3 Picard Rankında `dim_E T = 3` Sınıflandırması & `2 + 2` Bileşik-RM Ayrımı**:
-   - `k3_six_dimThree_rm_ranks_exact_classification`: Tüm 20 cebirsel K3 Picard rankı içinde
-     gerçek RM (`2 ≤ dim_ℚ E`) ve `dim_E T = 3` sağlayan kesin 6 rank
-     **`ρ ∈ {1, 4, 7, 10, 13, 16}`** (`m = (22 - ρ) / 3 ∈ {7, 6, 5, 4, 3, 2}`) olarak sınıflanır.
-   - `k3_composite_rm_dimThree_vs_higher_exact_split`: Faz 53C'nin 4 bileşik-RM rankı kesin
-     `2 + 2` biçiminde ayrılır:
-     - **Kuaterniyonik (`dim_E T = 3`)**: `ρ = 10` (`m = 4`, KS çöküşü `2¹⁰ = 1024 → 8`) ve
-       `ρ = 4` (`m = 6`, KS çöküşü `2¹⁶ = 65536 → 12`),
-     - **Yüksek (`dim_E T ∈ {4, 5}`)**: `ρ = 6` (`dim_E T = 4`) ve `ρ = 2` (`dim_E T = 5`).
-3. **Bölüm 3 — Saf Kuaterniyon Gömülmesi `T_E ≃ₗ[E] B_E⁰`, RM Eylemi & Resmi Clay Sentezi**:
-   - `dimThree_pure_quaternion_embedding_and_rm_action`: `T_E ≃ₗ[E] B_E⁰` benzerlik gömülmesi
-     (`ι(x)² = -(a₀ a₁ a₂) Q(x)`) ve `[E : ℚ] = m` iken `dim_ℚ B_E = 4 * m`.
-   - `k3_quaternionic_kugaSatake_phase54_master_synthesis`: Faz 54C resmi Clay ana sentezi.
+     - Signature `(2, 1)` (`a₀ > 0, a₁ > 0, a₂ < 0`, the indefinite Hodge place of the K3 transcendental lattice):
+       explicit `ℝ`-algebra isomorphism `ℍ[ℝ, -(a₀*a₁), -(a₁*a₂)] ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ`
+       (split matrix algebra `M₂(ℝ)` with nonzero isotropic zero-divisors!),
+     - Signature `(0, 3)` (`a₀ < 0, a₁ < 0, a₂ < 0`, the remaining `m - 1` totally real places):
+       explicit `ℝ`-algebra isomorphism **`ℍ[ℝ, -(a₀*a₁), -(a₁*a₂)] ≃ₐ[ℝ] ℍ[ℝ]`** and strictly positive
+       reduced norm **`0 < (q * star q).re`** for every `q ≠ 0` (Hamilton division algebra `ℍ`)!
+2. **Section 2 — `dim_E T = 3` Classification Across 20 K3 Picard Ranks & `2 + 2` Composite-RM Split**:
+   - `k3_six_dimThree_rm_ranks_exact_classification`: Among all 20 algebraic K3 Picard ranks,
+     the exact 6 ranks satisfying genuine RM (`2 ≤ dim_ℚ E`) and `dim_E T = 3` are classified as
+     **`ρ ∈ {1, 4, 7, 10, 13, 16}`** (`m = (22 - ρ) / 3 ∈ {7, 6, 5, 4, 3, 2}`).
+   - `k3_composite_rm_dimThree_vs_higher_exact_split`: Phase 53C's 4 composite-RM ranks split
+     sharply as `2 + 2`:
+     - **Quaternionic (`dim_E T = 3`)**: `ρ = 10` (`m = 4`, KS collapse `2¹⁰ = 1024 → 8`) and
+       `ρ = 4` (`m = 6`, KS collapse `2¹⁶ = 65536 → 12`),
+     - **Higher (`dim_E T ∈ {4, 5}`)**: `ρ = 6` (`dim_E T = 4`) and `ρ = 2` (`dim_E T = 5`).
+3. **Section 3 — Pure Quaternion Embedding `T_E ≃ₗ[E] B_E⁰`, RM Action & Official Clay Synthesis**:
+   - `dimThree_pure_quaternion_embedding_and_rm_action`: Similarity embedding `T_E ≃ₗ[E] B_E⁰`
+     (`ι(x)² = -(a₀ a₁ a₂) Q(x)`) and `dim_ℚ B_E = 4 * m` when `[E : ℚ] = m`.
+   - `k3_quaternionic_kugaSatake_phase54_master_synthesis`: Phase 54C official Clay main synthesis.
 -/
 
 @[expose] public section
@@ -57,7 +57,7 @@ open scoped BigOperators Quaternion
 
 universe u
 
--- === BÖLÜM 1: dim_E V = 3 Çift Clifford ↔ Kuaterniyon Cebiri & (2,1) vs (0,3) İmza İkiliği ===
+-- === SECTION 1: dim_E V = 3 Even Clifford ↔ Quaternion Algebra & (2,1) vs (0,3) Signature Dichotomy ===
 
 section DimThreeEvenCliffordQuaternion
 
@@ -72,7 +72,7 @@ lemma diagQuadForm3_apply {E : Type u} [CommRing E] (a₀ a₁ a₂ : E) (x : Fi
     diagQuadForm3 a₀ a₁ a₂ x = a₀ * (x 0 * x 0) + a₁ * (x 1 * x 1) + a₂ * (x 2 * x 2) := by
   simp [diagQuadForm3, QuadraticMap.sq_apply, smul_eq_mul]
 
-/-- `Cl⁺_E(diagQuadForm3) → ℍ[E, -(a₀*a₁), -(a₁*a₂)]` için `CliffordAlgebra.EvenHom` çekirdeği. -/
+/-- `CliffordAlgebra.EvenHom` kernel for `Cl⁺_E(diagQuadForm3) → ℍ[E, -(a₀*a₁), -(a₁*a₂)]`. -/
 def diagQuad3EvenHom {E : Type u} [Field E] (a₀ a₁ a₂ : E) (ha₁ : a₁ ≠ 0) :
     CliffordAlgebra.EvenHom (diagQuadForm3 a₀ a₁ a₂) ℍ[E, -(a₀ * a₁), -(a₁ * a₂)] where
   bilin :=
@@ -91,7 +91,7 @@ def diagQuad3EvenHom {E : Type u} [Field E] (a₀ a₁ a₂ : E) (ha₁ : a₁ �
   contract_mid x y z := by
     ext <;> simp <;> field_simp [ha₁] <;> ring
 
-/-- Ters yön `ℍ[E, -(a₀*a₁), -(a₁*a₂)] →ₐ[E] Cl⁺_E(diagQuadForm3)` cebir morfizması. -/
+/-- Reverse-direction algebra morphism `ℍ[E, -(a₀*a₁), -(a₁*a₂)] →ₐ[E] Cl⁺_E(diagQuadForm3)`. -/
 def quaternionToDiagCliffordEven {E : Type u} [Field E] (a₀ a₁ a₂ : E) :
     ℍ[E, -(a₀ * a₁), -(a₁ * a₂)] →ₐ[E] CliffordAlgebra.even (diagQuadForm3 a₀ a₁ a₂) :=
   let Q := diagQuadForm3 a₀ a₁ a₂
@@ -258,10 +258,10 @@ def quaternionToDiagCliffordEven {E : Type u} [Field E] (a₀ a₁ a₂ : E) :
       module
     commutes' := fun r ↦ by simp [QuaternionAlgebra.algebraMap_eq] }
 
-/-- **VAN GEEMEN–SCHLICKEWEI `dim_E V = 3` ÇİFT CLIFFORD ↔ KUATERNİYON İZOMORFİZMASI
+/-- **VAN GEEMEN–SCHLICKEWEI `dim_E V = 3` EVEN CLIFFORD ↔ QUATERNION ISOMORPHISM
 (`dimThree_evenClifford_equiv_quaternionAlgebra`)**:
-Her `E` cismi ve `a₀, a₁, a₂ : E` (`a₁ ≠ 0`) için 3-boyutlu ortogonal kuadratik uzayın çift
-Clifford cebiri, kuaterniyon cebirine kesin olarak `E`-cebir izomorfiktir:
+For every field `E` and `a₀, a₁, a₂ : E` (`a₁ ≠ 0`), the even Clifford algebra of the 3-dimensional
+orthogonal quadratic space is strictly `E`-algebra isomorphic to the quaternion algebra:
 1. **`Cl⁺_E(diag(a₀, a₁, a₂)) ≃ₐ[E] ℍ[E, -(a₀ * a₁), -(a₁ * a₂)]`**,
 2. **`Module.finrank E (Cl⁺_E(diag(a₀, a₁, a₂))) = 4`**! -/
 def dimThree_evenClifford_equiv_quaternionAlgebra {E : Type u} [Field E]
@@ -324,21 +324,21 @@ def dimThree_evenClifford_equiv_quaternionAlgebra {E : Type u} [Field E]
       simp only [smul_smul]
       module)
 
-/-- `Cl⁺_E(diag(a₀, a₁, a₂))` cebirinin `E` üzerindeki boyutu kesin olarak `4`'tür. -/
+/-- The dimension of the algebra `Cl⁺_E(diag(a₀, a₁, a₂))` over `E` is strictly `4`. -/
 theorem dimThree_evenClifford_finrank_eq_four {E : Type u} [Field E]
     (a₀ a₁ a₂ : E) (ha₁ : a₁ ≠ 0) :
     Module.finrank E (CliffordAlgebra.even (diagQuadForm3 a₀ a₁ a₂)) = 4 := by
   rw [(dimThree_evenClifford_equiv_quaternionAlgebra a₀ a₁ a₂ ha₁).toLinearEquiv.finrank_eq]
   exact QuaternionAlgebra.finrank_eq_four _ _ _
 
-/-- **İMZA `(2, 1)` AYRIK `M₂(ℝ)` vs. İMZA `(0, 3)` KESİN HAMİLTON `ℍ` İKİLİĞİ
+/-- **SIGNATURE `(2, 1)` SPLIT `M₂(ℝ)` vs. SIGNATURE `(0, 3)` DEFINITE HAMILTON `ℍ` DICHOTOMY
 (`dimThree_quaternion_split_at_signature_21_and_definite_at_03`)**:
-1. **İmza `(2, 1)` (`a₀ > 0, a₁ > 0, a₂ < 0`)**:
-   - `ℍ[ℝ, -(a₀ * a₁), -(a₁ * a₂)] ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ` (açık `ℝ`-cebir izomorfizması!),
-   - Sıfırsız izotropik eleman `∃ q ≠ 0, q * star q = 0` (`nrd(q) = 0`) vardır!
-2. **İmza `(0, 3)` (`a₀ < 0, a₁ < 0, a₂ < 0`)**:
-   - `ℍ[ℝ, -(a₀ * a₁), -(a₁ * a₂)] ≃ₐ[ℝ] ℍ[ℝ]` (açık Hamilton kuaterniyon izomorfizması!),
-   - Her `q ≠ 0` için indirgenmiş norm **`0 < (q * star q).re`** (bölme cebiri, sıfır-bölen yok)! -/
+1. **Signature `(2, 1)` (`a₀ > 0, a₁ > 0, a₂ < 0`)**:
+   - `ℍ[ℝ, -(a₀ * a₁), -(a₁ * a₂)] ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ` (explicit `ℝ`-algebra isomorphism!),
+   - There exists a nonzero isotropic element `∃ q ≠ 0, q * star q = 0` (`nrd(q) = 0`)!
+2. **Signature `(0, 3)` (`a₀ < 0, a₁ < 0, a₂ < 0`)**:
+   - `ℍ[ℝ, -(a₀ * a₁), -(a₁ * a₂)] ≃ₐ[ℝ] ℍ[ℝ]` (explicit Hamilton quaternion isomorphism!),
+   - For every `q ≠ 0`, the reduced norm satisfies **`0 < (q * star q).re`** (division algebra, no zero-divisors)! -/
 theorem dimThree_quaternion_split_at_signature_21_and_definite_at_03 (a₀ a₁ a₂ : ℝ) :
     ((0 < a₀ ∧ 0 < a₁ ∧ a₂ < 0) →
       Nonempty (ℍ[ℝ, -(a₀ * a₁), -(a₁ * a₂)] ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ) ∧
@@ -427,19 +427,19 @@ theorem dimThree_quaternion_split_at_signature_21_and_definite_at_03 (a₀ a₁ 
 
 end DimThreeEvenCliffordQuaternion
 
--- === BÖLÜM 2: 20 K3 Picard Rankında dim_E T = 3 Sınıflandırması & 2 + 2 Bileşik-RM Ayrımı ===
+-- === SECTION 2: dim_E T = 3 Classification Across 20 K3 Picard Ranks & 2 + 2 Composite-RM Split ===
 
 section K3DimThreeRMClassification
 
-/-- **20 K3 PİCARD RANKINDA `dim_E T = 3` OLAN KESİN 6 RM RANKININ SINIFLANDIRMASI
+/-- **CLASSIFICATION OF THE EXACT 6 RM RANKS WITH `dim_E T = 3` AMONG 20 K3 PICARD RANKS
 (`k3_six_dimThree_rm_ranks_exact_classification`)**:
-`b₂(S) = 22`, `1 ≤ ρ(S) ≤ 20`, `h^{2,0}(S) = 1` olan bir K3 yüzeyinde gerçek RM (`2 ≤ dim_ℚ E`)
-ve kuaterniyonik Kuga–Satake koşulu `dim_ℚ T(S) = 3 * dim_ℚ E(S)` (`dim_E T = 3`) sağlanıyorsa,
-`(ρ, dim_ℚ T, dim_ℚ E)` kesin olarak şu **6 profilden** biridir:
-- Asal-dereceli RM (`4` rank): `(16, 6, 2)`, `(13, 9, 3)`, `(7, 15, 5)`, `(1, 21, 7)`,
-- Bileşik-dereceli RM (`2` rank): **`(10, 12, 4)`** ve **`(4, 18, 6)`**!
-Ayrıca her birinde indirgenmiş Kuga–Satake boyutu `2 * dim_ℚ E` olup klasik `2^{20 - ρ}` boyutuna
-göre kesin küçülme sağlar (`ρ = 10: 1024 → 8`, `ρ = 4: 65536 → 12`)! -/
+On a K3 surface with `b₂(S) = 22`, `1 ≤ ρ(S) ≤ 20`, `h^{2,0}(S) = 1`, if genuine RM (`2 ≤ dim_ℚ E`)
+and the quaternionic Kuga–Satake condition `dim_ℚ T(S) = 3 * dim_ℚ E(S)` (`dim_E T = 3`) hold,
+then `(ρ, dim_ℚ T, dim_ℚ E)` is strictly one of the following **6 profiles**:
+- Prime-degree RM (`4` ranks): `(16, 6, 2)`, `(13, 9, 3)`, `(7, 15, 5)`, `(1, 21, 7)`,
+- Composite-degree RM (`2` ranks): **`(10, 12, 4)`** and **`(4, 18, 6)`**!
+Moreover, in each case the reduced Kuga–Satake dimension is `2 * dim_ℚ E`, yielding a strict
+reduction compared to the classical `2^{20 - ρ}` dimension (`ρ = 10: 1024 → 8`, `ρ = 4: 65536 → 12`)! -/
 theorem k3_six_dimThree_rm_ranks_exact_classification {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -488,13 +488,13 @@ theorem k3_six_dimThree_rm_ranks_exact_classification {S : Scheme.{u}}
   rcases hprof with ⟨hρ, _, hm⟩ | ⟨hρ, _, hm⟩ | ⟨hρ, _, hm⟩ |
     ⟨hρ, _, hm⟩ | ⟨hρ, _, hm⟩ | ⟨hρ, _, hm⟩ <;> rw [hρ, hm] <;> decide
 
-/-- **4 BİLEŞİK-RM K3 RANKININ KESİN `2 + 2` AYRIMI & İNDİRGENMİŞ KUGA–SATAKE ÇÖKÜŞÜ
+/-- **EXACT `2 + 2` SPLIT OF THE 4 COMPOSITE-RM K3 RANKS & REDUCED KUGA–SATAKE COLLAPSE
 (`k3_composite_rm_dimThree_vs_higher_exact_split`)**:
-Faz 53C'nin 4 bileşik-RM K3 Picard rankı (`ρ ∈ {2, 4, 6, 10}`) tam olarak iki sınıfa ayrılır:
-1. **Kuaterniyonik `dim_E T = 3` (`2` rank)**:
-   - `ρ = 10` (`m = 4`, `dim_ℚ Cl⁺_E = 16`, indirgenmiş KS boyutu `8`, klasik `2¹⁰ = 1024`),
-   - `ρ = 4` (`m = 6`, `dim_ℚ Cl⁺_E = 24`, indirgenmiş KS boyutu `12`, klasik `2¹⁶ = 65536`),
-2. **Yüksek-boyutlu `dim_E T ∈ {4, 5}` (`2` rank)**:
+Phase 53C's 4 composite-RM K3 Picard ranks (`ρ ∈ {2, 4, 6, 10}`) partition strictly into two classes:
+1. **Quaternionic `dim_E T = 3` (`2` ranks)**:
+   - `ρ = 10` (`m = 4`, `dim_ℚ Cl⁺_E = 16`, reduced KS dimension `8`, classical `2¹⁰ = 1024`),
+   - `ρ = 4` (`m = 6`, `dim_ℚ Cl⁺_E = 24`, reduced KS dimension `12`, classical `2¹⁶ = 65536`),
+2. **Higher-dimensional `dim_E T ∈ {4, 5}` (`2` ranks)**:
    - `ρ = 6` (`m = 4`, `dim_E T = 4`),
    - `ρ = 2` (`m = 4`, `dim_E T = 5`)! -/
 theorem k3_composite_rm_dimThree_vs_higher_exact_split {S : Scheme.{u}}
@@ -530,26 +530,26 @@ theorem k3_composite_rm_dimThree_vs_higher_exact_split {S : Scheme.{u}}
 
 end K3DimThreeRMClassification
 
--- === BÖLÜM 3: Saf Kuaterniyon Gömülmesi T_E ≃ₗ[E] B_E⁰, RM Eylemi & Resmi Clay Sentezi ===
+-- === SECTION 3: Pure Quaternion Embedding T_E ≃ₗ[E] B_E⁰, RM Action & Official Clay Synthesis ===
 
 section PureQuaternionEmbeddingAndClaySynthesis
 
-/-- `T_E = (Fin 3 → E)` uzayının `B_E = ℍ[E, -(a₀*a₁), -(a₁*a₂)]` saf kuaterniyon altuzayına
-benzerlik gömülmesi: `x ↦ ⟨0, a₂ * x 2, a₀ * x 0, x 1⟩`. -/
+/-- Similarity embedding of `T_E = (Fin 3 → E)` into the pure quaternion subspace of
+`B_E = ℍ[E, -(a₀*a₁), -(a₁*a₂)]`: `x ↦ ⟨0, a₂ * x 2, a₀ * x 0, x 1⟩`. -/
 def dimThreePureQuatEmbed {E : Type u} [Field E] (a₀ a₁ a₂ : E) :
     (Fin 3 → E) →ₗ[E] ℍ[E, -(a₀ * a₁), -(a₁ * a₂)] where
   toFun x := ⟨0, a₂ * x 2, a₀ * x 0, x 1⟩
   map_add' x y := by ext <;> simp <;> ring
   map_smul' c x := by ext <;> simp <;> ring
 
-/-- **SAF KUATERNİYON BENZERLİK GÖMÜLMESİ & RM BOYUT YASASI
+/-- **PURE QUATERNION SIMILARITY EMBEDDING & RM DIMENSION LAW
 (`dimThree_pure_quaternion_embedding_and_rm_action`)**:
-Her `E` cismi (`Algebra ℚ E`, `Module.Finite ℚ E`) ve `a₀, a₁, a₂ ≠ 0` için:
-1. `ι := dimThreePureQuatEmbed a₀ a₁ a₂` enjektif olup görüntüsü tam olarak saf kuaterniyonlar
-   `{q : B_E | q.re = 0}` altuzayıdır,
-2. Kesin kuadratik benzerlik özdeşliği: **`(ι x)^2 = algebraMap E _ (-(a₀ * a₁ * a₂) * Q(x))`**,
-3. `ℚ` üzerinde `dim_ℚ B_E = 4 * dim_ℚ E` (dolayısıyla `Cl⁺_E(T_E)` üzerinde `E`-eylemli ağırlık-1
-   Kuga–Satake varyetesi karmaşık `2 * [E : ℚ]` boyutludur)! -/
+For every field `E` (`Algebra ℚ E`, `Module.Finite ℚ E`) and `a₀, a₁, a₂ ≠ 0`:
+1. `ι := dimThreePureQuatEmbed a₀ a₁ a₂` is injective and its image is precisely the pure quaternion
+   subspace `{q : B_E | q.re = 0}`,
+2. Exact quadratic similarity identity: **`(ι x)^2 = algebraMap E _ (-(a₀ * a₁ * a₂) * Q(x))`**,
+3. Over `ℚ`, `dim_ℚ B_E = 4 * dim_ℚ E` (hence the weight-1 Kuga–Satake variety with `E`-action
+   on `Cl⁺_E(T_E)` has complex dimension `2 * [E : ℚ]`)! -/
 theorem dimThree_pure_quaternion_embedding_and_rm_action {E : Type u} [Field E]
     [Algebra ℚ E] [Module.Finite ℚ E] (a₀ a₁ a₂ : E) (ha₀ : a₀ ≠ 0) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) :
     Function.Injective (dimThreePureQuatEmbed a₀ a₁ a₂) ∧
@@ -586,13 +586,13 @@ theorem dimThree_pure_quaternion_embedding_and_rm_action {E : Type u} [Field E]
     rw [QuaternionAlgebra.finrank_eq_four, mul_comm] at hmul
     exact hmul.symm
 
-/-- **FAZ 54C ANA SENTEZİ: K3 KUATERNİYONİK KUGA–SATAKE (`dim_E T = 3`) & RESMİ CLAY KÖPRÜSÜ
+/-- **PHASE 54C MAIN SYNTHESIS: K3 QUATERNIONIC KUGA–SATAKE (`dim_E T = 3`) & OFFICIAL CLAY BRIDGE
 (`k3_quaternionic_kugaSatake_phase54_master_synthesis`)**:
-Her `h^{2,0} = 1`, `b₂ = 22`, `1 ≤ ρ ≤ 20` K3 yüzeyi `S` için:
-1. Gerçek RM ve `dim_E T = 3` iken `ρ ∈ {1, 4, 7, 10, 13, 16}` ve `2 * [E : ℚ] < 2^{20 - ρ}`,
-2. Bileşik RM iken kesin `2 + 2` ayrımı: `ρ = 10` (`1024 → 8`) & `ρ = 4` (`65536 → 12`)
-   kuaterniyonik Kuga–Satake çöküşü; ayrıca 2-adımlı cebirsel altcebir kulesi `ℚ ⊊ K ⊊ A ≤ E(S)`
-   altında koşulsuz resmi **`SatisfiesClayHodgeConjecture 4 (S × S)`**! -/
+For every K3 surface `S` with `h^{2,0} = 1`, `b₂ = 22`, `1 ≤ ρ ≤ 20`:
+1. Under genuine RM and `dim_E T = 3`, `ρ ∈ {1, 4, 7, 10, 13, 16}` and `2 * [E : ℚ] < 2^{20 - ρ}`,
+2. Under composite RM, exact `2 + 2` split: `ρ = 10` (`1024 → 8`) & `ρ = 4` (`65536 → 12`)
+   quaternionic Kuga–Satake collapse; moreover, under a 2-step algebraic subalgebra tower `ℚ ⊊ K ⊊ A ≤ E(S)`,
+   unconditional official **`SatisfiesClayHodgeConjecture 4 (S × S)`**! -/
 theorem k3_quaternionic_kugaSatake_phase54_master_synthesis {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -615,11 +615,11 @@ theorem k3_quaternionic_kugaSatake_phase54_master_synthesis {S : Scheme.{u}}
     let m := Module.finrank ℚ (surfaceTranscendentalHodgeEndAlg toSpecS)
     letI : SmoothOfRelativeDimension 4 (fiberProdToSpecC toSpecS toSpecS) :=
       instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 2)
-    -- 1. Kesin `2 + 2` bileşik-RM kuaterniyonik vs. yüksek-boyut ayrımı (`1024→8`, `65536→12`):
+    -- 1. Exact `2 + 2` composite-RM quaternionic vs. higher-dimension split (`1024→8`, `65536→12`):
     ((t = 3 * m ∧ ((ρ = 10 ∧ m = 4 ∧ 2 ^ (20 - ρ) = 1024 ∧ 2 * m = 8) ∨
                    (ρ = 4 ∧ m = 6 ∧ 2 ^ (20 - ρ) = 65536 ∧ 2 * m = 12))) ∨
      ((t = 4 * m ∧ ρ = 6 ∧ m = 4) ∨ (t = 5 * m ∧ ρ = 2 ∧ m = 4))) ∧
-    -- 2. Her 4 bileşik-RM K3 rankında 2-adımlı kuleyle koşulsuz resmi `ClayHodge(S × S)`:
+    -- 2. Unconditional official `ClayHodge(S × S)` via 2-step tower across all 4 composite-RM K3 ranks:
     (∀ (K A : Subalgebra ℚ (Module.End ℚ (surfaceTranscendentalSubspace toSpecS))),
       K ≤ A → A ≤ surfaceTranscendentalHodgeEndAlg toSpecS →
       1 < Module.finrank ℚ K → Module.finrank ℚ K < Module.finrank ℚ A →

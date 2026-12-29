@@ -8,41 +8,42 @@ module
 public import HodgeConjecture.Research.HigherDimDefectAndLefschetzPencilFrontier
 
 /-!
-# Faz 42B: Fermat Hiperyüzeyleri `X_d^{2m}` — Shioda–Aoki Egzotik Sınıfları ve Weil–Stickelberger
+# Phase 42B: Fermat Hypersurfaces `X_d^{2m}` — Shioda–Aoki Exotic Classes and Weil–Stickelberger
 
-Bu bağımsız araştırma modülü **tek bir yeni `structure` dahi tanımlamadan** (`0 structure`,
-`0 sorry`, `0 admit`, `0 axiom`, `0 opaque`), Abelian 6-katlı hattından tamamen bağımsız olan
-Fermat hiperyüzeyleri `X_D^{2m} : x_0^D + … + x_{2m+1}^D = 0 ⊂ ℙ^{2m+1}` ailesinde
-Shioda–Aoki indüktif yapısı, Weil Jacobi-toplamı / Stickelberger `p`-adik Newton eğimleri (§2.5)
-ve ilk gerçek indüktif-dışı ("egzotik") 4-katlı Hodge tanıklarını koşulsuz kanıtlar:
+This independent research module proves unconditionally, **without defining even a single
+new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0 axiom`, `0 opaque`), the
+Shioda–Aoki inductive structure, Weil Jacobi-sum / Stickelberger `p`-adic Newton slopes
+(§2.5), and the first genuinely non-inductive ("exotic") 4-fold Hodge witnesses in the
+family of Fermat hypersurfaces `X_D^{2m} : x_0^D + … + x_{2m+1}^D = 0 ⊂ ℙ^{2m+1}`,
+completely independent of the Abelian 6-fold track:
 
-1. **Bölüm 1 — Genel `2m`-Boyutlu Shioda Hodge Kriteri, Bölen Geri-Çekmesi ve Join Koruması**:
-   - `IsShiodaHodgeGeneral m D α` ve `isShiodaHodgeGeneral_two_iff` (`m = 2`'de mevcut
-     `IsShiodaHodgeTuple` ile tam denklik).
-   - `shiodaHodge_divisorPullback`: Her `k ≥ 1` için `X_D^{2m} → X_{kD}^{2m}` geri-çekmesi
-     `IsShiodaHodgeGeneral`'ı korur.
-   - `shiodaHodge_join_preserves`: Genel Shioda–Aoki rasyonel birleşimi
-     `X_D^{2m₁} × X_D^{2m₂} ⤏ X_D^{2(m₁+m₂+1)}` her `m₁, m₂, D` için Hodge karakterini korur.
+1. **Section 1 — General `2m`-Dimensional Shioda Hodge Criterion, Divisor Pullback, and Join Preservation**:
+   - `IsShiodaHodgeGeneral m D α` and `isShiodaHodgeGeneral_two_iff` (exact equivalence with
+     the existing `IsShiodaHodgeTuple` at `m = 2`).
+   - `shiodaHodge_divisorPullback`: For every `k ≥ 1`, pullback along `X_D^{2m} → X_{kD}^{2m}`
+     preserves `IsShiodaHodgeGeneral`.
+   - `shiodaHodge_join_preserves`: The general Shioda–Aoki rational join
+     `X_D^{2m₁} × X_D^{2m₂} ⤏ X_D^{2(m₁+m₂+1)}` preserves Hodge characters for all `m₁, m₂, D`.
 
-2. **Bölüm 2 — Weil Jacobi Toplamı & Stickelberger `p`-Adik Newton Eğimi (§2.5)**:
+2. **Section 2 — Weil Jacobi Sum & Stickelberger `p`-Adic Newton Slope (§2.5)**:
    - `stickelbergerWeight`, `stickelbergerOrbitSum`.
-   - `shiodaHodge_stickelberger_weight_eq_mid` ve `shiodaHodge_stickelberger_orbit_slope_eq_mid`:
-     Her `IsShiodaHodgeGeneral m D α` karakteri için `D` ile aralarında asal **tüm** `p`
-     asallarında Frobenius yörüngesi ortalama `p`-adik Newton eğimi tam olarak `m`'dir
-     (`m ≥ 1` için Mazur–Ogus / Katz `N¹` koniveau-1 aritmetik koşulunu evrensel olarak sağlar!).
+   - `shiodaHodge_stickelberger_weight_eq_mid` and `shiodaHodge_stickelberger_orbit_slope_eq_mid`:
+     For every `IsShiodaHodgeGeneral m D α` character, at **all** primes `p` coprime to `D`,
+     the average `p`-adic Newton slope over the Frobenius orbit is exactly `m`
+     (universally satisfying the Mazur–Ogus / Katz `N¹` coniveau-1 arithmetic condition for `m ≥ 1`!).
 
-3. **Bölüm 3 — 4-Katlı Fermat Egzotik Tanıklar Hiyerarşisi (`d = 12, 16, 24, 30`)**:
-   - `IsIndecomposableExoticFourfoldTuple D α`: `IsShiodaHodgeTuple D α` + ilkel (`gcd = 1`) +
-     karşıt çift yok (`2+4` yüzey join yok) + `3+3` eğri join yok!
-   - `fermat_d12_first_exotic_witness`: `d = 12`, `α = (1, 1, 8, 8, 9, 9)` — ilk gerçek
-     indüktif-dışı egzotik 4-katlı tanığı (ancak kuadrik ilişkisi `1 + 8 = 1 + 8` taşır).
+3. **Section 3 — Hierarchy of 4-Fold Fermat Exotic Witnesses (`d = 12, 16, 24, 30`)**:
+   - `IsIndecomposableExoticFourfoldTuple D α`: `IsShiodaHodgeTuple D α` + primitive (`gcd = 1`) +
+     no opposite pair (no `2+4` surface join) + no `3+3` curve join!
+   - `fermat_d12_first_exotic_witness`: `d = 12`, `α = (1, 1, 8, 8, 9, 9)` — first genuinely
+     non-inductive exotic 4-fold witness (still carries the quadric relation `1 + 8 = 1 + 8`).
    - `fermat_d16_first_allDistinct_exotic_witness`: `d = 16`, `α = (1, 3, 9, 10, 11, 14)` —
-     tüm girdileri farklı ilk indüktif-dışı egzotik tanık.
+     first non-inductive exotic witness with all entries distinct.
    - `fermat_d24_first_noCoset_exotic_witness`: `d = 24`, `α = (1, 2, 12, 18, 19, 20)` —
-     tüm girdileri farklı, `d/2`-kaydırmasız ve `d/3`-kümelenmesiz ilk egzotik tanık.
+     first exotic witness with all entries distinct, no `d/2`-shifts, and no `d/3`-clusters.
    - `fermat_d30_first_zeroQuadric_exotic_witness`: `d = 30`, `α = (1, 1, 12, 24, 25, 27)` —
-     tüm ayrık kuadrik ilişkilerinden (`a_i + a_j ≡ a_k + a_l`) VE tüm kuadrik koni
-     ilişkilerinden (`2 a_i ≡ a_j + a_k`) kaçan ilk sert egzotik 4-katlı tanığı!
+     first hard exotic 4-fold witness escaping all disjoint quadric relations
+     (`a_i + a_j ≡ a_k + a_l`) AND all quadric cone relations (`2 a_i ≡ a_j + a_k`)!
 -/
 
 @[expose] public section
@@ -51,25 +52,25 @@ namespace HodgeConjecture.Research
 
 open scoped BigOperators
 
--- === BÖLÜM 1: Genel 2m-Boyutlu Shioda Hodge Kriteri, Bölen Geri-Çekmesi ve Join Koruması ===
+-- === SECTION 1: General 2m-Dimensional Shioda Hodge Criterion, Divisor Pullback, and Join Preservation ===
 
 section GeneralShiodaHodgeAndJoins
 
-/-- Genel çift-boyutlu Fermat hiperyüzeyi `X_D^{2m} : ∑_{i=0}^{2m+1} x_i^D = 0 ⊂ ℙ^{2m+1}`
-üzerinde Shioda'nın tam siklotomik `(m, m)` Hodge karakteri kriteri:
-`∀ i, 1 ≤ α i ≤ D - 1` ve her `t ∈ (ℤ / D ℤ)^×` için `∑_i (t * α i) % D = (m + 1) * D`. -/
+/-- Shioda's exact cyclotomic `(m, m)` Hodge character criterion on a general even-dimensional
+Fermat hypersurface `X_D^{2m} : ∑_{i=0}^{2m+1} x_i^D = 0 ⊂ ℙ^{2m+1}`:
+`∀ i, 1 ≤ α i ≤ D - 1` and for every `t ∈ (ℤ / D ℤ)^×`, `∑_i (t * α i) % D = (m + 1) * D`. -/
 def IsShiodaHodgeGeneral (m D : ℕ) (α : Fin (2 * m + 2) → ℕ) : Prop :=
   (∀ i : Fin (2 * m + 2), 1 ≤ α i ∧ α i ≤ D - 1) ∧
   ∀ t : ℕ, 1 ≤ t → t < D → Nat.Coprime t D →
     ∑ i : Fin (2 * m + 2), (t * α i) % D = (m + 1) * D
 
-/-- `m = 2` (4-katlı) için `IsShiodaHodgeGeneral` mevcut `IsShiodaHodgeTuple` ile özdeştir. -/
+/-- For `m = 2` (4-folds), `IsShiodaHodgeGeneral` is identical to the existing `IsShiodaHodgeTuple`. -/
 theorem isShiodaHodgeGeneral_two_iff (D : ℕ) (α : Fin 6 → ℕ) :
     IsShiodaHodgeGeneral 2 D α ↔ IsShiodaHodgeTuple D α :=
   Iff.rfl
 
-/-- `IsShiodaHodgeGeneral` koşulu `t < D` kısıtlaması olmaksızın `Nat.Coprime t D` sağlayan
-**her** `t : ℕ` için geçerlidir (`t % D` indirgemesi). -/
+/-- The `IsShiodaHodgeGeneral` condition holds for **every** `t : ℕ` satisfying `Nat.Coprime t D`,
+without restricting to `t < D` (via `t % D` reduction). -/
 theorem shiodaHodgeGeneral_forall_coprime {m D : ℕ} {α : Fin (2 * m + 2) → ℕ}
     (hD : 2 ≤ D) (hα : IsShiodaHodgeGeneral m D α) {t : ℕ} (hcop : Nat.Coprime t D) :
     ∑ i : Fin (2 * m + 2), (t * α i) % D = (m + 1) * D := by
@@ -88,10 +89,9 @@ theorem shiodaHodgeGeneral_forall_coprime {m D : ℕ} {α : Fin (2 * m + 2) → 
     simp [Nat.mul_mod]
   simpa only [hterm] using hsum
 
-/-- **BÖLEN GERİ-ÇEKMESİ KORUMASI (`shiodaHodge_divisorPullback`)**:
-Her `k ≥ 1`, `D ≥ 2` için `X_D^{2m}` üzerindeki bir Shioda Hodge karakteri `α`,
-`X_{kD}^{2m} → X_D^{2m}` sonlu örtüsü altında `k · α` olarak yine geçerli bir Shioda Hodge
-karakteri verir. -/
+/-- **DIVISOR PULLBACK PRESERVATION (`shiodaHodge_divisorPullback`)**:
+For every `k ≥ 1`, `D ≥ 2`, a Shioda Hodge character `α` on `X_D^{2m}` pulls back under
+the finite cover `X_{kD}^{2m} → X_D^{2m}` to a valid Shioda Hodge character `k · α`. -/
 theorem shiodaHodge_divisorPullback {m D k : ℕ} (hD : 2 ≤ D) (hk : 1 ≤ k)
     {α : Fin (2 * m + 2) → ℕ} (hα : IsShiodaHodgeGeneral m D α) :
     IsShiodaHodgeGeneral m (k * D) (fun i ↦ k * α i) := by
@@ -114,18 +114,18 @@ theorem shiodaHodge_divisorPullback {m D k : ℕ} (hD : 2 ≤ D) (hk : 1 ≤ k)
     rw [shiodaHodgeGeneral_forall_coprime hD hα hcopD]
     ring
 
-/-- İki Fermat karakterinin Shioda–Aoki join birleşimi:
-`α₁ : Fin (2 m₁ + 2) → ℕ` ve `α₂ : Fin (2 m₂ + 2) → ℕ` birleşip
-`Fin (2 (m₁ + m₂ + 1) + 2) → ℕ` verir (`X_D^{2m₁} × X_D^{2m₂} ⤏ X_D^{2(m₁+m₂+1)}`). -/
+/-- Shioda–Aoki join composition of two Fermat characters:
+`α₁ : Fin (2 m₁ + 2) → ℕ` and `α₂ : Fin (2 m₂ + 2) → ℕ` combine to yield
+`Fin (2 (m₁ + m₂ + 1) + 2) → ℕ` (`X_D^{2m₁} × X_D^{2m₂} ⤏ X_D^{2(m₁+m₂+1)}`). -/
 def shiodaJoinTuple {m₁ m₂ : ℕ} (α₁ : Fin (2 * m₁ + 2) → ℕ) (α₂ : Fin (2 * m₂ + 2) → ℕ) :
     Fin (2 * (m₁ + m₂ + 1) + 2) → ℕ :=
   fun i ↦
     if h : i.val < 2 * m₁ + 2 then α₁ ⟨i.val, h⟩
     else α₂ ⟨i.val - (2 * m₁ + 2), by omega⟩
 
-/-- **EVRENSEL SHİODA–AOKİ JOİN KORUMA TEOREMİ (`shiodaHodge_join_preserves`)**:
-Her `m₁, m₂, D : ℕ` için iki geçerli Shioda Hodge karakterinin join birleşimi
-`shiodaJoinTuple α₁ α₂` koşulsuz olarak `IsShiodaHodgeGeneral (m₁ + m₂ + 1) D` sağlar! -/
+/-- **UNIVERSAL SHIODA–AOKI JOIN PRESERVATION THEOREM (`shiodaHodge_join_preserves`)**:
+For all `m₁, m₂, D : ℕ`, the join `shiodaJoinTuple α₁ α₂` of two valid Shioda Hodge
+characters unconditionally satisfies `IsShiodaHodgeGeneral (m₁ + m₂ + 1) D`! -/
 theorem shiodaHodge_join_preserves {m₁ m₂ D : ℕ}
     {α₁ : Fin (2 * m₁ + 2) → ℕ} {α₂ : Fin (2 * m₂ + 2) → ℕ}
     (h₁ : IsShiodaHodgeGeneral m₁ D α₁) (h₂ : IsShiodaHodgeGeneral m₂ D α₂) :
@@ -154,8 +154,9 @@ theorem shiodaHodge_join_preserves {m₁ m₂ D : ℕ}
     rw [h₁.2 t ht1 htD hcop, h₂.2 t ht1 htD hcop]
     ring
 
-/-- Karşıt çift `(a, D - a)` her `1 ≤ a ≤ D - 1` için 0-boyutlu `IsShiodaHodgeGeneral 0 D` verir;
-bunun bir Fermat yüzeyi (`m = 1`) Hodge karakteriyle join'i 4-katlı (`2 + 4`) Hodge sınıfıdır. -/
+/-- The opposite pair `(a, D - a)` yields a 0-dimensional `IsShiodaHodgeGeneral 0 D` for every
+`1 ≤ a ≤ D - 1`; its join with a Fermat surface (`m = 1`) Hodge character is a 4-fold
+(`2 + 4`) Hodge class. -/
 theorem shiodaHodge_oppositePair_zero {D a : ℕ} (ha1 : 1 ≤ a) (haD : a ≤ D - 1) :
     IsShiodaHodgeGeneral 0 D ![a, D - a] := by
   constructor
@@ -191,22 +192,22 @@ theorem shiodaHodge_oppositePair_zero {D a : ℕ} (ha1 : 1 ≤ a) (haD : a ≤ D
 
 end GeneralShiodaHodgeAndJoins
 
--- === BÖLÜM 2: Weil Jacobi Toplamı & Stickelberger p-Adik Newton Eğimi (§2.5) ===
+-- === SECTION 2: Weil Jacobi Sum & Stickelberger p-Adic Newton Slope (§2.5) ===
 
 section WeilJacobiStickelbergerSlopes
 
-/-- Weil Jacobi toplamı `J(t · α)`'nın Stickelberger `p`-adik ağırlığı:
+/-- Stickelberger `p`-adic weight of the Weil Jacobi sum `J(t · α)`:
 `w_D(t · α) := (∑_i (t * α i) % D) / D - 1`. -/
 def stickelbergerWeight (D n : ℕ) (α : Fin n → ℕ) (t : ℕ) : ℕ :=
   (∑ i : Fin n, (t * α i) % D) / D - 1
 
-/-- Frobenius alt-grubu `⟨p⟩` (`f` adım) üzerindeki toplam Stickelberger ağırlığı:
+/-- Total Stickelberger weight over the Frobenius subgroup `⟨p⟩` (`f` steps):
 `∑_{j=0}^{f-1} w_D(p^j · α)`. -/
 def stickelbergerOrbitSum (D n : ℕ) (α : Fin n → ℕ) (p f : ℕ) : ℕ :=
   ∑ j ∈ Finset.range f, stickelbergerWeight D n α (p ^ j)
 
-/-- **WEİL–STİCKELBERGER SABİT AĞIRLIK TEOREMİ (`shiodaHodge_stickelberger_weight_eq_mid`)**:
-Her `IsShiodaHodgeGeneral m D α` (`D ≥ 2`) ve `D` ile aralarında asal her `t` için
+/-- **WEIL–STICKELBERGER CONSTANT WEIGHT THEOREM (`shiodaHodge_stickelberger_weight_eq_mid`)**:
+For every `IsShiodaHodgeGeneral m D α` (`D ≥ 2`) and every `t` coprime to `D`,
 `stickelbergerWeight D (2m + 2) α t = m`! -/
 theorem shiodaHodge_stickelberger_weight_eq_mid {m D : ℕ} (hD : 2 ≤ D)
     {α : Fin (2 * m + 2) → ℕ} (hα : IsShiodaHodgeGeneral m D α)
@@ -216,14 +217,14 @@ theorem shiodaHodge_stickelberger_weight_eq_mid {m D : ℕ} (hD : 2 ≤ D)
   rw [shiodaHodgeGeneral_forall_coprime hD hα hcop, Nat.mul_div_cancel _ (by omega : 0 < D)]
   omega
 
-/-- **EVRENSEL FROBENİUS YÖRÜNGESİ NEWTON EĞİMİ TEOREMİ (§2.5)
+/-- **UNIVERSAL FROBENIUS ORBIT NEWTON SLOPE THEOREM (§2.5)
 (`shiodaHodge_stickelberger_orbit_slope_eq_mid`)**:
-Her `IsShiodaHodgeGeneral m D α` (`D ≥ 2`), `D` ile aralarında asal her asal `p` ve her
-Frobenius mertebesi `f ≥ 1` için:
+For every `IsShiodaHodgeGeneral m D α` (`D ≥ 2`), every prime `p` coprime to `D`, and every
+Frobenius order `f ≥ 1`:
 1. `stickelbergerOrbitSum D (2m + 2) α p f = f * m`,
-2. Ortalama `p`-adik Newton eğimi `(stickelbergerOrbitSum : ℚ) / f = m` (dolayısıyla her
-   `m ≥ 1` için Mazur–Ogus / Katz `N¹` koniveau-1 `p`-adik sınırı `≥ 1` tüm iyi asallarda
-   evrensel olarak sağlanır!). -/
+2. The average `p`-adic Newton slope `(stickelbergerOrbitSum : ℚ) / f = m` (hence for every
+   `m ≥ 1`, the Mazur–Ogus / Katz `N¹` coniveau-1 `p`-adic bound `≥ 1` is universally satisfied
+   at all good primes!). -/
 theorem shiodaHodge_stickelberger_orbit_slope_eq_mid {m D p f : ℕ} (hD : 2 ≤ D) (hf : 1 ≤ f)
     {α : Fin (2 * m + 2) → ℕ} (hα : IsShiodaHodgeGeneral m D α)
     (hp : Nat.Coprime p D) :
@@ -241,45 +242,45 @@ theorem shiodaHodge_stickelberger_orbit_slope_eq_mid {m D p f : ℕ} (hD : 2 ≤
 
 end WeilJacobiStickelbergerSlopes
 
--- === BÖLÜM 3: 4-Katlı Fermat İndüktif-Dışı Egzotik Tanıklar Hiyerarşisi (d = 12, 16, 24, 30) ===
+-- === SECTION 3: Hierarchy of Non-Inductive Exotic 4-Fold Fermat Witnesses (d = 12, 16, 24, 30) ===
 
 section ExoticFermatFourfoldHierarchy
 
-/-- `α : Fin 6 → ℕ` karakteri `mod D` bir karşıt çift içeriyor (`2 + 4` yüzey join'i). -/
+/-- The character `α : Fin 6 → ℕ` contains an opposite pair `mod D` (`2 + 4` surface join). -/
 def HasOppositePairMod (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   ∃ i j : Fin 6, i ≠ j ∧ (α i + α j) % D = 0
 
-/-- `α : Fin 6 → ℕ` karakteri `mod D` sıfır-toplamlı bir 3-lü altküme içerir (`3 + 3` join). -/
+/-- The character `α : Fin 6 → ℕ` contains a zero-sum 3-element subset `mod D` (`3 + 3` join). -/
 def HasThreePlusThreeJoinMod (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   ∃ i j k : Fin 6, i < j ∧ j < k ∧ (α i + α j + α k) % D = 0
 
-/-- `α : Fin 6 → ℕ` karakteri `X_D^4` üzerinde ilkeldir (`gcd(α₀,…,α₅, D) = 1`; öz-bölen
-`d' ∣ D` geri-çekmesi değildir!). -/
+/-- The character `α : Fin 6 → ℕ` is primitive on `X_D^4` (`gcd(α₀,…,α₅, D) = 1`; not a pullback
+from a proper divisor `d' ∣ D`!). -/
 def IsPrimitiveShiodaTuple (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   Nat.gcd (Nat.gcd (Nat.gcd (α 0) (α 1)) (Nat.gcd (α 2) (α 3)))
     (Nat.gcd (Nat.gcd (α 4) (α 5)) D) = 1
 
-/-- **GERÇEK İNDÜKTİF-DIŞI EGZOTİK 4-KATLI KARAKTERİ (`IsIndecomposableExoticFourfoldTuple`)**:
-1. Shioda Hodge karakteri (`IsShiodaHodgeTuple D α`),
-2. İlkel (`gcd = 1`, alt-derece geri-çekmesi değil),
-3. Karşıt çift yok (`2 + 4` yüzey join'i değil, özelde `¬ IsDecomposableShiodaTuple D α`),
-4. `3 + 3` eğri join parçalanması yok! -/
+/-- **GENUINE NON-INDUCTIVE EXOTIC 4-FOLD CHARACTER (`IsIndecomposableExoticFourfoldTuple`)**:
+1. Shioda Hodge character (`IsShiodaHodgeTuple D α`),
+2. Primitive (`gcd = 1`, not a lower-degree pullback),
+3. No opposite pair (not a `2 + 4` surface join, in particular `¬ IsDecomposableShiodaTuple D α`),
+4. No `3 + 3` curve join decomposition! -/
 def IsIndecomposableExoticFourfoldTuple (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   IsShiodaHodgeTuple D α ∧
   IsPrimitiveShiodaTuple D α ∧
   ¬ HasOppositePairMod D α ∧
   ¬ HasThreePlusThreeJoinMod D α
 
-/-- `α : Fin 6 → ℕ` bir ayrık kuadrik ilişkisi (`a_i + a_j ≡ a_k + a_l mod D`, yani
-`x_i x_j = x_k x_l` kuadrik hiperyüzey kesişimi) veya kuadrik koni ilişkisi
-(`2 a_i ≡ a_j + a_k mod D`, yani `x_i² = x_j x_k`) taşıyor. -/
+/-- `α : Fin 6 → ℕ` carries a disjoint quadric relation (`a_i + a_j ≡ a_k + a_l mod D`, i.e.,
+a quadric hypersurface intersection `x_i x_j = x_k x_l`) or a quadric cone relation
+(`2 a_i ≡ a_j + a_k mod D`, i.e., `x_i² = x_j x_k`). -/
 def HasQuadricOrConeRelationMod (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   (∃ i j k l : Fin 6, i ≠ j ∧ k ≠ l ∧ i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l ∧
     (α i + α j) % D = (α k + α l) % D) ∨
   (∃ i j k : Fin 6, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧
     (2 * α i) % D = (α j + α k) % D)
 
-/-- Karşıt çift yoksa `IsDecomposableShiodaTuple` de imkânsızdır. -/
+/-- Without an opposite pair, `IsDecomposableShiodaTuple` is also impossible. -/
 theorem not_decomposable_of_not_hasOppositePairMod {D : ℕ} {α : Fin 6 → ℕ}
     (hNoPair : ¬ HasOppositePairMod D α) : ¬ IsDecomposableShiodaTuple D α := by
   rintro ⟨σ, _, hne, hsum⟩
@@ -287,11 +288,11 @@ theorem not_decomposable_of_not_hasOppositePairMod {D : ℕ} {α : Fin 6 → ℕ
   refine ⟨0, σ 0, (hne 0).symm, ?_⟩
   rw [hsum 0, Nat.mod_self]
 
-/-- **D = 12 İLK GERÇEK İNDÜKTİF-DIŞI EGZOTİK 4-KATLI TANIĞI (`fermat_d12_first_exotic_witness`)**:
-`α = (1, 1, 8, 8, 9, 9)` üzerinde `X₁₂⁴ ⊂ ℙ⁵`:
-1. `IsIndecomposableExoticFourfoldTuple 12 α` (Shioda Hodge + `gcd = 1` + `2+4` yok + `3+3` yok),
+/-- **D = 12 FIRST GENUINE NON-INDUCTIVE EXOTIC 4-FOLD WITNESS (`fermat_d12_first_exotic_witness`)**:
+`X₁₂⁴ ⊂ ℙ⁵` at `α = (1, 1, 8, 8, 9, 9)`:
+1. `IsIndecomposableExoticFourfoldTuple 12 α` (Shioda Hodge + `gcd = 1` + no `2+4` + no `3+3`),
 2. `¬ IsDecomposableShiodaTuple 12 α`,
-3. Ayrık kuadrik ilişkisi `x₀ x₂ = x₁ x₃` (`1 + 8 ≡ 1 + 8 mod 12`) taşır! -/
+3. Carries the disjoint quadric relation `x₀ x₂ = x₁ x₃` (`1 + 8 ≡ 1 + 8 mod 12`)! -/
 def fermatD12ExoticTuple : Fin 6 → ℕ := ![1, 1, 8, 8, 9, 9]
 
 theorem fermat_d12_first_exotic_witness :
@@ -315,10 +316,11 @@ theorem fermat_d12_first_exotic_witness :
     Or.inl ⟨0, 2, 1, 3, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
   exact ⟨⟨hSh, hPrim, hNoPair, hNo33⟩, not_decomposable_of_not_hasOppositePairMod hNoPair, hQuad⟩
 
-/-- **D = 16 TÜM GİRDİLERİ FARKLI İLK İNDÜKTİF-DIŞI EGZOTİK TANIK
+/-- **D = 16 FIRST NON-INDUCTIVE EXOTIC WITNESS WITH ALL ENTRIES DISTINCT
 (`fermat_d16_first_allDistinct_exotic_witness`)**:
-`α = (1, 3, 9, 10, 11, 14)` üzerinde `X₁₆⁴ ⊂ ℙ⁵` hem `IsIndecomposableExoticFourfoldTuple 16 α`
-hem de `Function.Injective α` (tekrarsız 6 farklı ağırlık!) sağlar. -/
+`X₁₆⁴ ⊂ ℙ⁵` at `α = (1, 3, 9, 10, 11, 14)` satisfies both
+`IsIndecomposableExoticFourfoldTuple 16 α` and `Function.Injective α` (6 distinct weights
+with no repetitions!). -/
 def fermatD16ExoticTuple : Fin 6 → ℕ := ![1, 3, 9, 10, 11, 14]
 
 theorem fermat_d16_first_allDistinct_exotic_witness :
@@ -342,12 +344,12 @@ theorem fermat_d16_first_allDistinct_exotic_witness :
     fin_cases i <;> fin_cases j <;> simp_all [fermatD16ExoticTuple]
   exact ⟨⟨hSh, hPrim, hNoPair, hNo33⟩, hInj⟩
 
-/-- **D = 24 TEKRARSIZ & `d/2`-`d/3`-KÜMELENMESİZ İLK SERT EGZOTİK TANIK
+/-- **D = 24 FIRST HARD EXOTIC WITNESS WITH DISTINCT ENTRIES & NO `d/2`-`d/3`-CLUSTERING
 (`fermat_d24_first_noCoset_exotic_witness`)**:
-`α = (1, 2, 12, 18, 19, 20)` üzerinde `X₂₄⁴`:
-1. `IsIndecomposableExoticFourfoldTuple 24 α` ve `Function.Injective α`,
-2. Hiçbir `d/2 = 12` kaydırma çifti (`a_j = a_i + 12`) içermez,
-3. Hiçbir `d/3 = 8` aritmetik üçlüsü (`{x, x+8, x+16}`) içermez! -/
+`X₂₄⁴` at `α = (1, 2, 12, 18, 19, 20)`:
+1. `IsIndecomposableExoticFourfoldTuple 24 α` and `Function.Injective α`,
+2. Contains no `d/2 = 12` shift pair (`a_j = a_i + 12`),
+3. Contains no `d/3 = 8` arithmetic triple (`{x, x+8, x+16}`)! -/
 def fermatD24HardExoticTuple : Fin 6 → ℕ := ![1, 2, 12, 18, 19, 20]
 
 theorem fermat_d24_first_noCoset_exotic_witness :
@@ -382,13 +384,13 @@ theorem fermat_d24_first_noCoset_exotic_witness :
     intro i j k; fin_cases i <;> fin_cases j <;> fin_cases k <;> decide
   exact ⟨⟨hSh, hPrim, hNoPair, hNo33⟩, hInj, hNoHalf, hNoThird⟩
 
-/-- **D = 30 SIFIR-KUADRİK & SIFIR-KONİ SERT EGZOTİK TANIĞI
+/-- **D = 30 ZERO-QUADRIC & ZERO-CONE HARD EXOTIC WITNESS
 (`fermat_d30_first_zeroQuadric_exotic_witness`)**:
-`α = (1, 1, 12, 24, 25, 27)` üzerinde `X₃₀⁴ ⊂ ℙ⁵`:
-1. `IsIndecomposableExoticFourfoldTuple 30 α` (Shioda Hodge + `gcd = 1` + `2+4` yok + `3+3` yok),
-2. **HİÇBİR ayrık kuadrik ilişkisi (`a_i + a_j ≡ a_k + a_l mod 30`) VE HİÇBİR kuadrik koni
-   ilişkisi (`2 a_i ≡ a_j + a_k mod 30`) TAŞIMAZ (`¬ HasQuadricOrConeRelationMod 30 α`)!**
-3. Tüm iyi asallarda (`p ⊥ 30`) Stickelberger Newton eğimi tam olarak `2` (`≥ 1`) çıkar. -/
+`X₃₀⁴ ⊂ ℙ⁵` at `α = (1, 1, 12, 24, 25, 27)`:
+1. `IsIndecomposableExoticFourfoldTuple 30 α` (Shioda Hodge + `gcd = 1` + no `2+4` + no `3+3`),
+2. **CARRIES NO disjoint quadric relation (`a_i + a_j ≡ a_k + a_l mod 30`) AND NO quadric
+   cone relation (`2 a_i ≡ a_j + a_k mod 30`) (`¬ HasQuadricOrConeRelationMod 30 α`)!**
+3. At all good primes (`p ⊥ 30`), the Stickelberger Newton slope is exactly `2` (`≥ 1`). -/
 def fermatD30ZeroQuadricTuple : Fin 6 → ℕ := ![1, 1, 12, 24, 25, 27]
 
 theorem fermat_d30_first_zeroQuadric_exotic_witness :

@@ -28,7 +28,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture.Cycles HodgeConjecture.Sta
 
 universe u
 
--- === BÖLÜM 1: Sıfır-Serbest-Alanlı Lefschetz (1, 1) ve Boyut ≤ 3 Teoremleri ===
+-- === SECTION 1: Zero-Free-Field Lefschetz (1, 1) and Dimension ≤ 3 Theorems ===
 
 /-- Zero-free-field Lefschetz `(1, 1)` algebraic-classes equality from an exponential sequence
 package: `im(cl_1) = Hdg¹(X)`. -/

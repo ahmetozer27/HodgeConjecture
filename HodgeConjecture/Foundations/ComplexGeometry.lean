@@ -37,7 +37,7 @@ namespace HodgeConjecture.ComplexGeometry
 
 open scoped Manifold
 
--- === BÖLÜM 1: Kompakt Kompleks Manifoldlarda Holomorf Fonksiyonlar (H^{0,0}) ===
+-- === SECTION 1: Holomorphic Functions on Compact Complex Manifolds (H^{0,0}) ===
 
 /-- On a compact connected complex manifold, every global holomorphic function `M → ℂ` is constant.
 This is a direct specialization of Mathlib's `MDifferentiable.exists_eq_const_of_compactSpace`
@@ -52,7 +52,7 @@ theorem global_holomorphic_is_const
     ∃ c : ℂ, f = Function.const M c :=
   hf.exists_eq_const_of_compactSpace
 
--- === BÖLÜM 2: Hemen Hemen Kompleks Yapılar (J² = -id) ===
+-- === SECTION 2: Almost Complex Structures (J² = -id) ===
 
 /-- An almost complex structure on a real vector space `V` is an `ℝ`-linear endomorphism
 `J : V →ₗ[ℝ] V` satisfying `J ∘ J = -id`. -/

@@ -9,27 +9,27 @@ public import HodgeConjecture.Research.SurfaceProductTranscendentalClayHodge
 public import HodgeConjecture.Research.HigherDimHodgeTateAndNonUniruledProducts
 
 /-!
-# Faz 47D — Resmi `T(S)` Aşkın Basitliği, Farklı-Picard `K3 × K3` & `K3 × (E₁ × E₂)`
+# Phase 47D — Formal `T(S)` Transcendental Simplicity, Distinct-Picard `K3 × K3` & `K3 × (E₁ × E₂)`
 
-Bu modül, `0` yeni `structure` ile, resmi gömülmeden bağımsız aşkın altuzay
-`surfaceTranscendentalSubspace toSpecS` üzerinde şu temel sonuçları kanıtlar:
+With `0` new `structure` definitions, this module proves the following foundational results on the formal
+embedding-independent transcendental subspace `surfaceTranscendentalSubspace toSpecS`:
 
-1. **Bölüm 1 — Resmi Polarize Aşkın Altuzay `T(S)` Basitliği & Schur Kapatması**:
-   - `surface_transcendental_simple_of_h20_eq_one`: `dim_ℂ H^{2, 0}(S) = 1` sağlayan **HER**
-     pürüzsüz projektif yüzey `S²` (K3, Abelyen, Horikawa!) için resmi `T(S)` altuzayı
-     **basittir** (hiçbir öz sıfırsız `ℚ`-Hodge alt-yapısı yoktur!).
-   - `surface_prod_transcendentalHodge_eq_bot_of_simple_dim_lt`: `h^{2,0}(S₁) = 1` ve
-     `dim_ℚ T(S₂) < dim_ℚ T(S₁)` (keyfî `p_g(S₂)` ile!) `⇒ (T(S₁) ⊠ T(S₂)) ∩ Hdg² = ⊥`.
+1. **Section 1 — Formal Polarized Transcendental Subspace `T(S)` Simplicity & Schur Closure**:
+   - `surface_transcendental_simple_of_h20_eq_one`: For **EVERY** smooth projective surface `S²`
+     (K3, Abelian, Horikawa!) satisfying `dim_ℂ H^{2, 0}(S) = 1`, the formal subspace `T(S)` is
+     **simple** (it has no proper nonzero `ℚ`-Hodge substructure!).
+   - `surface_prod_transcendentalHodge_eq_bot_of_simple_dim_lt`: `h^{2,0}(S₁) = 1` and
+     `dim_ℚ T(S₂) < dim_ℚ T(S₁)` (with arbitrary `p_g(S₂)`!) `⇒ (T(S₁) ⊠ T(S₂)) ∩ Hdg² = ⊥`.
    - `surface_prod_transcendentalHodge_eq_bot_of_h20_one_diff_dim`: `h^{2,0}(S₁) = h^{2,0}(S₂) = 1`
-     ve `dim_ℚ T(S₁) ≠ dim_ℚ T(S₂)` `⇒ (T(S₁) ⊠ T(S₂)) ∩ Hdg² = ⊥`.
-2. **Bölüm 2 — Yeni Koşulsuz Tek-Yönlü-Olmayan 4-Katlı Aileleri (`h^{4,0} > 0`)**:
+     and `dim_ℚ T(S₁) ≠ dim_ℚ T(S₂)` `⇒ (T(S₁) ⊠ T(S₂)) ∩ Hdg² = ⊥`.
+2. **Section 2 — New Unconditional Non-One-Way 4-Fold Families (`h^{4,0} > 0`)**:
    - `surface_prod_clayHodge_of_simple_transcendental_dim_lt`
-   - `surface_prod_clayHodge_of_h20_one_diff_transcendental_dim` (farklı Picard sayılı tüm
-     `K3₁ × K3₂` çiftleri!)
-   - `k3_prod_ellipticSurface_clayHodge_of_transcendental_dim_ge_five` (`ρ(K3) ≤ 17` her K3 ×
-     her `E₁ × E₂`!)
+   - `surface_prod_clayHodge_of_h20_one_diff_transcendental_dim` (all pairs `K3₁ × K3₂` with
+     distinct Picard numbers!)
+   - `k3_prod_ellipticSurface_clayHodge_of_transcendental_dim_ge_five` (every K3 with `ρ(K3) ≤ 17` ×
+     every `E₁ × E₂`!)
    - `surface_prod_clayHodge_of_h20_one_morphism_and_dim_le_one`
-3. **Bölüm 3 — Yüksek Boyutlu Hodge–Tate Kaldırmaları & Somut Fermat Kuartik `X₄² × S`**:
+3. **Section 3 — Higher-Dimensional Hodge–Tate Lifts & Concrete Fermat Quartic `X₄² × S`**:
    - `hodgeTate_prod_diffPicard_k3Prod_clayHodge`
    - `fermatQuartic_prod_surface_clayHodge_of_h20_one_diff_dim`
    - `fermatQuartic_prod_surface_clayHodge_of_smaller_transcendental`
@@ -51,11 +51,11 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Resmi Aşkın Altuzay `T(S)` Basitliği & Schur Kapatması ===
+-- === SECTION 1: Formal Transcendental Subspace `T(S)` Simplicity & Schur Closure ===
 
 section SurfaceTranscendentalSimplicity
 
-/-- Yardımcı: Tümleyen iki altuzayın `projectionOnto` izdüşümlerinin toplamı özdeşliktir. -/
+/-- Helper: The sum of the `projectionOnto` projections onto two complementary subspaces is the identity. -/
 private lemma isCompl_projectionOnto_add {V : Type u} [AddCommGroup V] [Module ℚ V]
     {A B : Submodule ℚ V} (h : IsCompl A B) (x : V) :
     (Submodule.projectionOnto A B h x).val +
@@ -78,7 +78,7 @@ private lemma isCompl_projectionOnto_add {V : Type u} [AddCommGroup V] [Module �
     a + b
   rw [ha1, hb1, ha2, hb2, add_zero, zero_add]
 
-/-- Yardımcı: Yüzeyde (`d = 2`) rasyonel Poincaré çiftlemesinin simetrisi (`⟨u, v⟩ = ⟨v, u⟩`). -/
+/-- Helper: Symmetry of the rational Poincaré pairing on a surface (`d = 2`) (`⟨u, v⟩ = ⟨v, u⟩`). -/
 private lemma surface_rationalPoincarePairing_symm {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -101,7 +101,7 @@ private lemma surface_rationalPoincarePairing_symm {S : Scheme.{u}}
   rw [cohomCast_comp] at h1
   exact h1.symm
 
-/-- Yardımcı: Yüzeyde (`d = 2`) `H²(S, ℂ)` üzerindeki karmaşıklaştırılmış Poincaré çiftlemesi. -/
+/-- Helper: Complexified Poincaré pairing on `H²(S, ℂ)` for a surface (`d = 2`). -/
 private def surfaceComplexPoincarePairing {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS] :
     Complexification (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) →ₗ[ℂ]
@@ -125,7 +125,7 @@ private def surfaceComplexPoincarePairing {S : Scheme.{u}} (toSpecS : S ⟶ Spec
   (LinearMap.llcomp ℂ _ _ _ trC).comp
     (complexSingularCupProduct (TopCat.of (ComplexPoints toSpecS)) 2 2)
 
-/-- Yardımcı: Karmaşık Poincaré çiftlemesinin saf tensörler üzerindeki değeri. -/
+/-- Helper: Value of the complex Poincaré pairing on pure tensors. -/
 private lemma surfaceComplexPoincarePairing_tmul {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
     (c₁ c₂ : ℂ)
@@ -142,8 +142,8 @@ private lemma surfaceComplexPoincarePairing_tmul {S : Scheme.{u}} (toSpecS : S �
   rw [LinearMap.baseChange_tmul, TensorProduct.rid_tmul, Rat.smul_def, mul_comm]
   rfl
 
-/-- Yardımcı: Yüzeyde `H^{r₁, 2 - r₁}(S)` ile `H^{r₂, 2 - r₂}(S)` çiftlemesi `r₁ + r₂ ≠ 2`
-iken sıfırdır! -/
+/-- Helper: On a surface, the pairing between `H^{r₁, 2 - r₁}(S)` and `H^{r₂, 2 - r₂}(S)` is zero when
+`r₁ + r₂ ≠ 2`! -/
 private lemma surfaceComplexPoincarePairing_eq_zero_of_ne {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -205,7 +205,7 @@ private lemma surfaceComplexPoincarePairing_eq_zero_of_ne {S : Scheme.{u}}
   dsimp only [surfaceComplexPoincarePairing, LinearMap.comp_apply, LinearMap.llcomp_apply]
   rw [hcup0, map_zero]
 
-/-- Yardımcı: Karmaşıklaştırılmış Poincaré çiftlemesi `H²(S, ℂ)` üzerinde dejenere değildir. -/
+/-- Helper: The complexified Poincaré pairing is nondegenerate on `H²(S, ℂ)`. -/
 private lemma surfaceComplexPoincarePairing_nondegenerate {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -267,7 +267,7 @@ private lemma surfaceComplexPoincarePairing_nondegenerate {S : Scheme.{u}}
   simp only [Finset.mem_univ, ↓reduceIte] at h0
   rw [h0, TensorProduct.zero_tmul]
 
-/-- Yardımcı: Yüzeyde `H²(S, ℂ) = H^{2,0} ⊕ H^{1,1} ⊕ H^{0,2}` (üç parçaya ayrışım). -/
+/-- Helper: On a surface, `H²(S, ℂ) = H^{2,0} ⊕ H^{1,1} ⊕ H^{0,2}` (three-piece decomposition). -/
 private lemma surface_H2_decomp_three {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
     (z : Complexification (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2)) :
@@ -310,8 +310,8 @@ private lemma surface_H2_decomp_three {S : Scheme.{u}} (toSpecS : S ⟶ SpecComp
   refine ⟨z₂, z₁, z₀, hz₂, hz₁, hz₀, ?_⟩
   exact heq1.symm.trans (congrArg (· + z₀) heq2.symm)
 
-/-- Yardımcı: `W_ℂ := range (baseChange ℂ W.subtype)` altuzayı `complexificationConj` altında
-kapalıdır. -/
+/-- Helper: The subspace `W_ℂ := range (baseChange ℂ W.subtype)` is closed under
+`complexificationConj`. -/
 private lemma baseChange_range_conj_mem {V : Type u} [AddCommGroup V] [Module ℚ V]
     (W : Submodule ℚ V) {z : Complexification V}
     (hz : z ∈ LinearMap.range (LinearMap.baseChange ℂ W.subtype)) :
@@ -323,7 +323,7 @@ private lemma baseChange_range_conj_mem {V : Type u} [AddCommGroup V] [Module �
     rw [LinearMap.baseChange_tmul, complexificationConj_tmul]
     exact ⟨(starRingEnd ℂ c) ⊗ₜ[ℚ] w, by rw [LinearMap.baseChange_tmul]⟩
 
-/-- Yardımcı: `T(S)` üzerinde Poincaré çiftlemesi dejenere değildir ve her `W ≤ T(S)` için
+/-- Helper: The Poincaré pairing is nondegenerate on `T(S)`, and for every `W ≤ T(S)`,
 `W^⊥_T = ⊥ → W = T(S)`. -/
 private lemma surface_transcendental_orth_eq_bot_imp_eq {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
@@ -368,12 +368,13 @@ private lemma surface_transcendental_orth_eq_bot_imp_eq {S : Scheme.{u}}
     rwa [Subspace.dual_finrank_eq] at h1
   exact Submodule.eq_of_le_of_finrank_eq hWT (le_antisymm (Submodule.finrank_mono hWT) hle)
 
-/-- **RESMİ POLARİZE AŞKIN ALTUZAY `T(S)` BASİTLİĞİ TEOREMİ
+/-- **FORMAL POLARIZED TRANSCENDENTAL SUBSPACE `T(S)` SIMPLICITY THEOREM
 (`surface_transcendental_simple_of_h20_eq_one`)**:
-`dim_ℂ H^{2, 0}(S) = 1` sağlayan **HER** pürüzsüz projektif yüzey `S² / Spec ℂ` (K3, Abelyen,
-Horikawa!) için resmi gömülmeden bağımsız aşkın altuzay `T(S) := surfaceTranscendentalSubspace S`
-**basittir**: `W_ℂ := range (baseChange ℂ W.subtype)` altuzayı `H^{2,0} ⊕ H^{1,1} ⊕ H^{0,2}`
-parçalarına bölünen **HER** `ℚ`-altuzay `W ≤ T(S)` ya `⊥` ya da `T(S)`'nin tamamıdır! -/
+For **EVERY** smooth projective surface `S² / Spec ℂ` (K3, Abelian, Horikawa!) satisfying
+`dim_ℂ H^{2, 0}(S) = 1`, the formal embedding-independent transcendental subspace
+`T(S) := surfaceTranscendentalSubspace S` is **simple**: **EVERY** `ℚ`-subspace `W ≤ T(S)` whose
+complexification `W_ℂ := range (baseChange ℂ W.subtype)` splits into `H^{2,0} ⊕ H^{1,1} ⊕ H^{0,2}`
+pieces is either `⊥` or all of `T(S)`! -/
 theorem surface_transcendental_simple_of_h20_eq_one {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -492,7 +493,7 @@ theorem surface_transcendental_simple_of_h20_eq_one {S : Scheme.{u}}
     exact Submodule.disjoint_def.mp (surface_H2_isCompl_ns_transcendental toSpecS).disjoint
       x hx_NS hxT
 
-/-- Yardımcı: `H²(S₁) × H²(S₂) → (H²(S₁) →ₗ[ℚ] H²(S₂))` bilineer Poincaré çekirdeği. -/
+/-- Helper: Bilinear Poincaré kernel `H²(S₁) × H²(S₂) → (H²(S₁) →ₗ[ℚ] H²(S₂))`. -/
 private def surfaceProdKunnethBil {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -521,7 +522,7 @@ private def surfaceProdKunnethBil {S₁ S₂ : Scheme.{u}}
       change P1 (q • u) x • v = q • (P1 u x • v)
       rw [map_smul, LinearMap.smul_apply, smul_eq_mul, mul_smul] }
 
-/-- Yardımcı: `H²(S₁) ⊗ H²(S₂)` Künneth bileşeninden `H²(S₁) →ₗ[ℚ] H²(S₂)` Poincaré yazışması. -/
+/-- Helper: Poincaré correspondence `H²(S₁) →ₗ[ℚ] H²(S₂)` from the `H²(S₁) ⊗ H²(S₂)` Künneth component. -/
 private def surfaceProdKunnethToHom {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -535,7 +536,7 @@ private def surfaceProdKunnethToHom {S₁ S₂ : Scheme.{u}}
       (toSpecX := toSpecS₁) (toSpecY := toSpecS₂) 4).symm.toLinearMap
   (TensorProduct.lift (surfaceProdKunnethBil toSpecS₁ toSpecS₂)).comp proj2
 
-/-- Yardımcı: `surfaceProdKunnethToHom` bir dış çarpım `u ⊠ v` üzerinde `x ↦ ⟨u, x⟩ • v` verir. -/
+/-- Helper: On an external product `u ⊠ v`, `surfaceProdKunnethToHom` yields `x ↦ ⟨u, x⟩ • v`. -/
 private lemma surfaceProdKunnethToHom_externalProd {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -566,8 +567,8 @@ private lemma surfaceProdKunnethToHom_externalProd {S₁ S₂ : Scheme.{u}}
   rw [hK, Pi.single_eq_same, TensorProduct.lift.tmul]
   rfl
 
-/-- Yardımcı: `surfaceProdTranscendentalSubspace` üzerindeki `α` için `surfaceProdKunnethToHom α`
-yalnızca `α = 0` olduğunda `T(S₁)` üzerinde sıfırdır, ve görüntüsü `T(S₂)` içindedir! -/
+/-- Helper: For `α` in `surfaceProdTranscendentalSubspace`, `surfaceProdKunnethToHom α` vanishes on
+`T(S₁)` only when `α = 0`, and its image lies in `T(S₂)`! -/
 private lemma surfaceProdKunnethToHom_transcendental_props {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -695,8 +696,8 @@ private lemma surfaceProdKunnethToHom_transcendental_props {S₁ S₂ : Scheme.{
   change K (Pi.single (2 : Fin 5) t) = 0
   rw [ht0, Pi.single_zero, map_zero]
 
-/-- Yardımcı: `α ∈ surfaceProdTranscendentalHodge S₁ S₂` için `baseChange ℂ (kunnethToHom α)`
-her `r : ℤ` için `H^{r, 2 - r}(S₁)` parçasını `H^{r, 2 - r}(S₂)` içine gönderir! -/
+/-- Helper: For `α ∈ surfaceProdTranscendentalHodge S₁ S₂`, `baseChange ℂ (kunnethToHom α)` maps the
+piece `H^{r, 2 - r}(S₁)` into `H^{r, 2 - r}(S₂)` for every `r : ℤ`! -/
 private lemma surfaceProdKunnethToHom_preserves_hodgePiece {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -811,8 +812,8 @@ private lemma surfaceProdKunnethToHom_preserves_hodgePiece {S₁ S₂ : Scheme.{
       exact Submodule.zero_mem _
   exact hle hα.2
 
-/-- Yardımcı: Yüzeyde `T(S)_ℂ := range (baseChange ℂ T(S).subtype)` tam olarak `NS(S)`'ye
-karmaşık Poincaré-dik elemanlar kümesidir. -/
+/-- Helper: On a surface, `T(S)_ℂ := range (baseChange ℂ T(S).subtype)` is precisely the set of elements
+complex Poincaré-orthogonal to `NS(S)`. -/
 private lemma surface_transcendental_complex_iff_orth_NS {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -919,9 +920,8 @@ private lemma surface_transcendental_complex_iff_orth_NS {S : Scheme.{u}}
     rw [hp_eq, LinearMap.baseChange_comp]
     exact ⟨LinearMap.baseChange ℂ (Submodule.projectionOnto T NS hcompl.symm) z, rfl⟩
 
-/-- Yardımcı: `W_ℂ := range (baseChange ℂ W.subtype)` ile `H^{r, 2 - r}` çekirdek/görüntü
-uyumluluğu — `α ∈ surfaceProdTranscendentalHodge` için `ker(T_α)` ve `range(T_α)` birer Hodge
-alt-yapısıdır! -/
+/-- Helper: Kernel/image compatibility of `W_ℂ := range (baseChange ℂ W.subtype)` with `H^{r, 2 - r}` —
+for `α ∈ surfaceProdTranscendentalHodge`, `ker(T_α)` and `range(T_α)` are each Hodge substructures! -/
 private lemma surfaceProdTranscendentalHodge_ker_and_range_hodge {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -1136,9 +1136,9 @@ private lemma surfaceProdTranscendentalHodge_ker_and_range_hodge {S₁ S₂ : Sc
           surfaceProdKunnethToHom_preserves_hodgePiece toSpecS₁ toSpecS₂ hα 0 hx₀⟩
   exact ⟨inf_le_left, hRle, hKC_hodge, hRC_hodge⟩
 
-/-- **SCHUR KAPATMASI I (`surface_prod_transcendentalHodge_eq_bot_of_simple_dim_lt`)**:
-`dim_ℂ H^{2, 0}(S₁) = 1` (`T(S₁)` basit!) ve `dim_ℚ T(S₂) < dim_ℚ T(S₁)` sağlayan **HER**
-pürüzsüz projektif yüzey çifti `(S₁, S₂)` için (herhangi bir `p_g(S₂)` ile!):
+/-- **SCHUR CLOSURE I (`surface_prod_transcendentalHodge_eq_bot_of_simple_dim_lt`)**:
+For **EVERY** pair of smooth projective surfaces `(S₁, S₂)` satisfying `dim_ℂ H^{2, 0}(S₁) = 1`
+(`T(S₁)` simple!) and `dim_ℚ T(S₂) < dim_ℚ T(S₁)` (with arbitrary `p_g(S₂)`!):
 `(T(S₁) ⊠ T(S₂)) ∩ Hdg²(S₁ × S₂) = ⊥`! -/
 theorem surface_prod_transcendentalHodge_eq_bot_of_simple_dim_lt {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -1180,9 +1180,9 @@ theorem surface_prod_transcendentalHodge_eq_bot_of_simple_dim_lt {S₁ S₂ : Sc
     have hm : x ∈ T₁ ⊓ LinearMap.ker f := hKeq.symm ▸ hx
     exact LinearMap.mem_ker.mp hm.2
 
-/-- **SCHUR KAPATMASI II (`surface_prod_transcendentalHodge_eq_bot_of_h20_one_diff_dim`)**:
-`dim_ℂ H^{2, 0}(S₁) = dim_ℂ H^{2, 0}(S₂) = 1` ve `dim_ℚ T(S₁) ≠ dim_ℚ T(S₂)` sağlayan **HER**
-iki pürüzsüz projektif yüzey (`ρ(K3₁) ≠ ρ(K3₂)` olan herhangi iki K3 yüzeyi!) için:
+/-- **SCHUR CLOSURE II (`surface_prod_transcendentalHodge_eq_bot_of_h20_one_diff_dim`)**:
+For **ANY** two smooth projective surfaces satisfying `dim_ℂ H^{2, 0}(S₁) = dim_ℂ H^{2, 0}(S₂) = 1`
+and `dim_ℚ T(S₁) ≠ dim_ℚ T(S₂)` (any two K3 surfaces with `ρ(K3₁) ≠ ρ(K3₂)`!):
 `(T(S₁) ⊠ T(S₂)) ∩ Hdg²(S₁ × S₂) = ⊥`! -/
 theorem surface_prod_transcendentalHodge_eq_bot_of_h20_one_diff_dim {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -1243,12 +1243,12 @@ theorem surface_prod_transcendentalHodge_eq_bot_of_h20_one_diff_dim {S₁ S₂ :
 
 end SurfaceTranscendentalSimplicity
 
--- === BÖLÜM 2: Farklı-Picard `K3 × K3`, `K3 × (E₁ × E₂)` ve Yeni Tek-Yönlü-Olmayan 4-Katlılar ===
+-- === SECTION 2: Distinct-Picard `K3 × K3`, `K3 × (E₁ × E₂)` and New Non-One-Way 4-Folds ===
 
 section DiffPicardAndK3EllipticProducts
 
-/-- Yardımcı: İki yüzey `S₁, S₂` üzerinde `H^{2,0}(S₁) ≠ ⊥` ve `H^{2,0}(S₂) ≠ ⊥` ise
-`H^{4,0}(S₁ × S₂) ≠ ⊥` ve `¬ HasCohomologicalDiagonalDecomposition (d := 4) (S₁ × S₂)`! -/
+/-- Helper: On two surfaces `S₁, S₂`, if `H^{2,0}(S₁) ≠ ⊥` and `H^{2,0}(S₂) ≠ ⊥`, then
+`H^{4,0}(S₁ × S₂) ≠ ⊥` and `¬ HasCohomologicalDiagonalDecomposition (d := 4) (S₁ × S₂)`! -/
 private lemma surface_prod_hodgePiece_4_0_ne_bot_of_h20_ne_bot {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -1391,13 +1391,13 @@ private lemma surface_prod_hodgePiece_4_0_ne_bot_of_h20_ne_bot {S₁ S₂ : Sche
     (instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 2))
     (instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 2)) ⟨h40, hnd⟩
 
-/-- **BASİT `T(S₁)` VE `dim T(S₂) < dim T(S₁)` İÇİN 4-KATLI CLAY HODGE & `DefectAlgebra = 0`
+/-- **4-FOLD CLAY HODGE & `DefectAlgebra = 0` FOR SIMPLE `T(S₁)` AND `dim T(S₂) < dim T(S₁)`
 (`surface_prod_clayHodge_of_simple_transcendental_dim_lt`)**:
-`dim_ℂ H^{2, 0}(S₁) = 1` ve `dim_ℚ T(S₂) < dim_ℚ T(S₁)` sağlayan **HER** iki pürüzsüz projektif
-yüzey için (`S₂` keyfî `p_g(S₂)` ile!):
-1. Koşulsuz tam `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`,
-2. `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` altında her gömülme `e` için `DefectAlgebra(S₁ × S₂, e) = 0`,
-3. `H^{2, 0}(S₂) ≠ ⊥` ise `H^{4, 0}(S₁ × S₂) ≠ ⊥` ve köşegen ayrışımı yok! -/
+For **ANY** two smooth projective surfaces satisfying `dim_ℂ H^{2, 0}(S₁) = 1` and
+`dim_ℚ T(S₂) < dim_ℚ T(S₁)` (`S₂` with arbitrary `p_g(S₂)`!):
+1. Unconditional full `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`,
+2. Under `Hdg¹(S₁) ≤ N¹_sm H²(S₁)`, `DefectAlgebra(S₁ × S₂, e) = 0` for every embedding `e`,
+3. If `H^{2, 0}(S₂) ≠ ⊥`, then `H^{4, 0}(S₁ × S₂) ≠ ⊥` and no diagonal decomposition! -/
 theorem surface_prod_clayHodge_of_simple_transcendental_dim_lt {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -1435,15 +1435,15 @@ theorem surface_prod_clayHodge_of_simple_transcendental_dim_lt {S₁ S₂ : Sche
   exact ⟨hmain.1, hmain.2, fun h₂ ↦
     surface_prod_hodgePiece_4_0_ne_bot_of_h20_ne_bot toSpecS₁ toSpecS₂ h20_ne h₂⟩
 
-/-- **FARKLI PICARD SAYILI HERHANGİ İKİ `K3` (VE `h^{2,0} = 1`) YÜZEYİNİN ÇARPIMI İÇİN
-KOŞULSUZ TAM CLAY HODGE, `H^{4,0} ≠ ⊥` & `DefectAlgebra = 0`
+/-- **UNCONDITIONAL FULL CLAY HODGE, `H^{4,0} ≠ ⊥` & `DefectAlgebra = 0` FOR THE PRODUCT OF ANY TWO
+`K3` (AND `h^{2,0} = 1`) SURFACES WITH DISTINCT PICARD NUMBERS
 (`surface_prod_clayHodge_of_h20_one_diff_transcendental_dim`)**:
-`dim_ℂ H^{2, 0}(S₁) = dim_ℂ H^{2, 0}(S₂) = 1` ve `dim_ℚ T(S₁) ≠ dim_ℚ T(S₂)` (özelde farklı
-Picard sayılı herhangi iki K3 yüzeyi `ρ(S₁) ≠ ρ(S₂)`!) sağlayan **HER** iki yüzeyin çarpımı
-`S₁ × S₂`:
-1. Koşulsuz tam `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)` sağlar,
-2. `H^{4, 0}(S₁ × S₂) ≠ ⊥` ve `¬ HasCohomologicalDiagonalDecomposition` sağlar,
-3. `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` altında her gömülme `e` için `DefectAlgebra(S₁ × S₂, e) = 0`! -/
+The product `S₁ × S₂` of **ANY** two surfaces satisfying `dim_ℂ H^{2, 0}(S₁) = dim_ℂ H^{2, 0}(S₂) = 1`
+and `dim_ℚ T(S₁) ≠ dim_ℚ T(S₂)` (in particular, any two K3 surfaces with distinct Picard numbers
+`ρ(S₁) ≠ ρ(S₂)`!):
+1. Satisfies unconditional full `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`,
+2. Satisfies `H^{4, 0}(S₁ × S₂) ≠ ⊥` and `¬ HasCohomologicalDiagonalDecomposition`,
+3. Under `Hdg¹(S₁) ≤ N¹_sm H²(S₁)`, `DefectAlgebra(S₁ × S₂, e) = 0` for every embedding `e`! -/
 theorem surface_prod_clayHodge_of_h20_one_diff_transcendental_dim {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -1483,7 +1483,7 @@ theorem surface_prod_clayHodge_of_h20_one_diff_transcendental_dim {S₁ S₂ : S
   have h40 := surface_prod_hodgePiece_4_0_ne_bot_of_h20_ne_bot toSpecS₁ toSpecS₂ hne₁ hne₂
   exact ⟨hmain.1, h40.1, h40.2, hmain.2⟩
 
-/-- Yardımcı: İki Hodge sınıfının dış çarpımı bir Hodge sınıfıdır
+/-- Helper: The external product of two Hodge classes is a Hodge class
 (`Hdg^p(X) ⊠ Hdg^q(Y) ⊆ Hdg^{p+q}`). -/
 private lemma prod_externalProd_mem_hodgeClasses {X Y : Scheme.{u}} {d₁ d₂ p q : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -1559,7 +1559,7 @@ private lemma prod_externalProd_mem_hodgeClasses {X Y : Scheme.{u}} {d₁ d₂ p
     (toSpecX := toSpecX) (toSpecY := toSpecY) (2 * (p + q)) ((p + q : ℕ) : ℤ)]
   exact hmem_iSup
 
-/-- Yardımcı: Eğride (`d = 1`) çift dereceli kohomoloji (`q ≤ 1`) tamamen Hodge'dur. -/
+/-- Helper: On a curve (`d = 1`), even-degree cohomology (`q ≤ 1`) is purely Hodge. -/
 private lemma curve_evenCohom_hodgeClasses_eq_top {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -1602,7 +1602,7 @@ private lemma curve_evenCohom_hodgeClasses_eq_top {E : Scheme.{u}}
   rw [eq_top_iff]; intro v _; change complexificationMap V.carrier v ∈ V.hodgePiece (q : ℤ)
   rw [htop]; trivial
 
-/-- Yardımcı: Herhangi iki eliptik eğri `E₁, E₂` (`finrank H¹ = 2`) için `dim_ℚ T(E₁ × E₂) ≤ 4`. -/
+/-- Helper: For any two elliptic curves `E₁, E₂` (`finrank H¹ = 2`), `dim_ℚ T(E₁ × E₂) ≤ 4`. -/
 private lemma ellipticProdSurface_transcendental_finrank_le_four {E₁ E₂ : Scheme.{u}}
     (toSpecE₁ : E₁ ⟶ SpecComplex.{u}) (toSpecE₂ : E₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE₁] [SmoothOfRelativeDimension 1 toSpecE₂]
@@ -1697,7 +1697,7 @@ private lemma ellipticProdSurface_transcendental_finrank_le_four {E₁ E₂ : Sc
   rw [Module.finrank_tensorProduct, hdim₁, hdim₂] at hle
   exact hle
 
-/-- Yardımcı: Herhangi iki eliptik eğri `E₁, E₂` (`finrank H¹ = 2`) için `H^{2, 0}(E₁ × E₂) ≠ ⊥`. -/
+/-- Helper: For any two elliptic curves `E₁, E₂` (`finrank H¹ = 2`), `H^{2, 0}(E₁ × E₂) ≠ ⊥`. -/
 private lemma ellipticProdSurface_hodgePiece_2_0_ne_bot {E₁ E₂ : Scheme.{u}}
     (toSpecE₁ : E₁ ⟶ SpecComplex.{u}) (toSpecE₂ : E₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE₁] [SmoothOfRelativeDimension 1 toSpecE₂]
@@ -1874,14 +1874,15 @@ private lemma ellipticProdSurface_hodgePiece_2_0_ne_bot {E₁ E₂ : Scheme.{u}}
   exact hcast (a := 1 + 1) (b := 2) rfl
     (instSmoothOfRelativeDimension_fiberProd (d₁ := 1) (d₂ := 1)) hSm h20
 
-/-- **`ρ(K3) ≤ 17` (`dim_ℚ T(S) ≥ 5`) HER `K3` YÜZEYİ × HER `E₁ × E₂` İÇİN KOŞULSUZ TAM CLAY HODGE
-& `DefectAlgebra = 0` (`k3_prod_ellipticSurface_clayHodge_of_transcendental_dim_ge_five`)**:
-`dim_ℂ H^{2, 0}(S) = 1` ve `5 ≤ dim_ℚ T(S)` sağlayan **HER** yüzey `S²` (özelde Picard sayısı
-`ρ(S) ≤ 17` olan **HER** K3 yüzeyi!) ile **HERHANGİ İKİ eliptik eğrinin** çarpımı `E₁ × E₂`
-için 4-katlı `S × (E₁ × E₂)`:
-1. Koşulsuz tam `SatisfiesClayHodgeConjecture 4 (S × (E₁ × E₂))` sağlar,
-2. `H^{4, 0}(S × (E₁ × E₂)) ≠ ⊥` ve `¬ HasCohomologicalDiagonalDecomposition` sağlar,
-3. `Hdg¹(S) ≤ N¹_sm H²(S)` altında her gömülme `e` için `DefectAlgebra = 0`! -/
+/-- **UNCONDITIONAL FULL CLAY HODGE & `DefectAlgebra = 0` FOR EVERY `K3` SURFACE WITH `ρ(K3) ≤ 17`
+(`dim_ℚ T(S) ≥ 5`) × EVERY `E₁ × E₂`
+(`k3_prod_ellipticSurface_clayHodge_of_transcendental_dim_ge_five`)**:
+For **EVERY** surface `S²` satisfying `dim_ℂ H^{2, 0}(S) = 1` and `5 ≤ dim_ℚ T(S)` (in particular,
+**EVERY** K3 surface with Picard number `ρ(S) ≤ 17`!) and the product `E₁ × E₂` of **ANY TWO
+elliptic curves**, the 4-fold `S × (E₁ × E₂)`:
+1. Satisfies unconditional full `SatisfiesClayHodgeConjecture 4 (S × (E₁ × E₂))`,
+2. Satisfies `H^{4, 0}(S × (E₁ × E₂)) ≠ ⊥` and `¬ HasCohomologicalDiagonalDecomposition`,
+3. Under `Hdg¹(S) ≤ N¹_sm H²(S)`, `DefectAlgebra(S × (E₁ × E₂), e) = 0` for every embedding `e`! -/
 theorem k3_prod_ellipticSurface_clayHodge_of_transcendental_dim_ge_five {S E₁ E₂ : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     (toSpecE₁ : E₁ ⟶ SpecComplex.{u}) (toSpecE₂ : E₂ ⟶ SpecComplex.{u})
@@ -1937,11 +1938,11 @@ theorem k3_prod_ellipticSurface_clayHodge_of_transcendental_dim_ge_five {S E₁ 
   have h40 := hmain.2.2 hEE_ne
   exact ⟨hmain.1, h40.1, h40.2, hmain.2.1⟩
 
-/-- **FARKLI İKİ YÜZEYDE `dim ((T(S₁) ⊠ T(S₂)) ∩ Hdg²) ≤ 1` VE SIFIRSIZ TEK MORFİZMA → CLAY HODGE
-(`surface_prod_clayHodge_of_h20_one_morphism_and_dim_le_one`)**:
-Herhangi iki yüzey `S₁, S₂` için `dim_ℚ ((T(S₁) ⊠ T(S₂)) ∩ Hdg²) ≤ 1` ise ve `T`-bileşeni sıfır
-olmayan tek bir morfizma `f : S₁ ⟶ S₂` (veya `g : S₂ ⟶ S₁`) varsa, `S₁ × S₂` koşulsuz tam
-4-katlı Clay Hodge ve (`Hdg¹(S₁) ≤ N¹_sm` altında) `DefectAlgebra = 0` sağlar! -/
+/-- **`dim ((T(S₁) ⊠ T(S₂)) ∩ Hdg²) ≤ 1` ON TWO DISTINCT SURFACES AND A SINGLE NONZERO MORPHISM →
+CLAY HODGE (`surface_prod_clayHodge_of_h20_one_morphism_and_dim_le_one`)**:
+For any two surfaces `S₁, S₂`, if `dim_ℚ ((T(S₁) ⊠ T(S₂)) ∩ Hdg²) ≤ 1` and there is a single
+morphism `f : S₁ ⟶ S₂` (or `g : S₂ ⟶ S₁`) with nonzero `T`-component, then `S₁ × S₂` satisfies
+unconditional full 4-fold Clay Hodge and (under `Hdg¹(S₁) ≤ N¹_sm`) `DefectAlgebra = 0`! -/
 theorem surface_prod_clayHodge_of_h20_one_morphism_and_dim_le_one {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2011,18 +2012,18 @@ theorem surface_prod_clayHodge_of_h20_one_morphism_and_dim_le_one {S₁ S₂ : S
 
 end DiffPicardAndK3EllipticProducts
 
--- === BÖLÜM 3: Yüksek Boyutlu Hodge–Tate Kaldırmaları & Fermat Kuartik `X₄² × S` ===
+-- === SECTION 3: Higher-Dimensional Hodge–Tate Lifts & Fermat Quartic `X₄² × S` ===
 
 section HigherDimHodgeTateAndFermatQuarticProducts
 
-/-- **HODGE–TATE MONOİDİ × FARKLI-PICARD `K3₁ × K3₂` VE PATLATMA ZİNCİRİ
+/-- **HODGE–TATE MONOID × DISTINCT-PICARD `K3₁ × K3₂` AND BLOWUP CHAIN
 (`hodgeTate_prod_diffPicard_k3Prod_clayHodge`)**:
-`dim_ℂ H^{2, 0}(S₁) = dim_ℂ H^{2, 0}(S₂) = 1`, `dim_ℚ T(S₁) ≠ dim_ℚ T(S₂)` sağlayan her yüzey
-çifti `(S₁, S₂)` ve her `IsHodgeTateVariety T_HT^{d_T}` (`ℙ^r`, Enriques / Del Pezzo / Godeaux /
-rasyonel yüzeyler ve çarpımları!) için:
-1. `(S₁ × S₂) × T_HT` ve `T_HT × (S₁ × S₂)` tüm boyutlarda (`4 + d_T`) tam Clay Hodge sağlar,
-2. `S₁ × S₂`'ye sonlu `SmoothBlowupChainGeneral 4` ile bağlı her 4-katlı tam Clay Hodge sağlar,
-3. `S₁ × S₂` koşulsuz olarak `ClayHodgeCenter` üyesidir! -/
+For every pair of surfaces `(S₁, S₂)` satisfying `dim_ℂ H^{2, 0}(S₁) = dim_ℂ H^{2, 0}(S₂) = 1`,
+`dim_ℚ T(S₁) ≠ dim_ℚ T(S₂)` and every `IsHodgeTateVariety T_HT^{d_T}` (`ℙ^r`, Enriques / Del Pezzo /
+Godeaux / rational surfaces and their products!):
+1. `(S₁ × S₂) × T_HT` and `T_HT × (S₁ × S₂)` satisfy full Clay Hodge in all dimensions (`4 + d_T`),
+2. Every 4-fold connected to `S₁ × S₂` by a finite `SmoothBlowupChainGeneral 4` satisfies full Clay Hodge,
+3. `S₁ × S₂` is unconditionally a member of `ClayHodgeCenter`! -/
 theorem hodgeTate_prod_diffPicard_k3Prod_clayHodge {S₁ S₂ T : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2056,11 +2057,11 @@ theorem hodgeTate_prod_diffPicard_k3Prod_clayHodge {S₁ S₂ T : Scheme.{u}}
     fun _ _ _ _ hChain ↦ allDim_smoothBlowupChain_clayHodge hChain h4,
     h4⟩
 
-/-- **SOMUT FERMAT KUARTİK `X₄² × S` (FARKLI AŞKIN BOYUTLU `h^{2,0} = 1` YÜZEYLER)
+/-- **CONCRETE FERMAT QUARTIC `X₄² × S` (`h^{2,0} = 1` SURFACES OF DISTINCT TRANSCENDENTAL DIMENSION)
 (`fermatQuartic_prod_surface_clayHodge_of_h20_one_diff_dim`)**:
-Somut Fermat kuartik K3 yüzeyi `X₄²` ile farklı aşkın boyutlu herhangi bir `h^{2,0}(S) = 1`
-yüzeyinin çarpımı `X₄² × S` için tam Clay Hodge + `H^{4, 0} ≠ ⊥` + köşegen ayrışımı yok +
-`DefectAlgebra = 0`! -/
+For the concrete Fermat quartic K3 surface `X₄²` and any `h^{2,0}(S) = 1` surface of distinct
+transcendental dimension, the product `X₄² × S` satisfies full Clay Hodge + `H^{4, 0} ≠ ⊥` + no
+diagonal decomposition + `DefectAlgebra = 0`! -/
 theorem fermatQuartic_prod_surface_clayHodge_of_h20_one_diff_dim {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -2094,10 +2095,10 @@ theorem fermatQuartic_prod_surface_clayHodge_of_h20_one_diff_dim {S : Scheme.{u}
   surface_prod_clayHodge_of_h20_one_diff_transcendental_dim fermatQuarticToSpecC.{u} toSpecS
     h20_X4 h20_S hne
 
-/-- **SOMUT FERMAT KUARTİK `X₄² × S` (DAHA KÜÇÜK AŞKIN BOYUTLU HERHANGİ YÜZEY `S`)
+/-- **CONCRETE FERMAT QUARTIC `X₄² × S` (ANY SURFACE `S` OF SMALLER TRANSCENDENTAL DIMENSION)
 (`fermatQuartic_prod_surface_clayHodge_of_smaller_transcendental`)**:
-`dim_ℚ T(S) < dim_ℚ T(X₄²)` sağlayan herhangi bir pürüzsüz projektif yüzey `S` için
-`X₄² × S` tam Clay Hodge ve `DefectAlgebra = 0` sağlar! -/
+For any smooth projective surface `S` satisfying `dim_ℚ T(S) < dim_ℚ T(X₄²)`, `X₄² × S` satisfies
+full Clay Hodge and `DefectAlgebra = 0`! -/
 theorem fermatQuartic_prod_surface_clayHodge_of_smaller_transcendental {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -2126,13 +2127,13 @@ theorem fermatQuartic_prod_surface_clayHodge_of_smaller_transcendental {S : Sche
     h20_X4 hdim
   ⟨h.1, h.2.1⟩
 
-/-- **SIFIR `X₄²`-HİPOTEZLİ FERMAT KUARTİK `S × X₄²` TEOREMİ
+/-- **ZERO `X₄²`-HYPOTHESIS FERMAT QUARTIC `S × X₄²` THEOREM
 (`fermatQuartic_prod_surface_clayHodge_of_larger_simple_transcendental`)**:
-Somut Fermat kuartik K3 yüzeyi `X₄²` üzerinde **HİÇBİR ek varsayım olmaksızın**
-(`fermatQuartic_hodgePiece_2_0_ne_bot` zaten koşulsuz kanıtlıdır!), `h^{2, 0}(S) = 1` ve
-`dim_ℚ T(X₄²) < dim_ℚ T(S)` sağlayan **HER** yüzey `S` (ör. `ρ(S) ≤ 19` olan tüm K3 yüzeyleri!)
-için `S × X₄²` koşulsuz tam Clay Hodge + `H^{4, 0}(S × X₄²) ≠ ⊥` + köşegen ayrışımı yok +
-`DefectAlgebra = 0` sağlar! -/
+With **NO additional assumption** on the concrete Fermat quartic K3 surface `X₄²`
+(`fermatQuartic_hodgePiece_2_0_ne_bot` is already unconditionally proved!), for **EVERY** surface `S`
+satisfying `h^{2, 0}(S) = 1` and `dim_ℚ T(X₄²) < dim_ℚ T(S)` (e.g., all K3 surfaces with `ρ(S) ≤ 19`!),
+`S × X₄²` satisfies unconditional full Clay Hodge + `H^{4, 0}(S × X₄²) ≠ ⊥` + no diagonal
+decomposition + `DefectAlgebra = 0`! -/
 theorem fermatQuartic_prod_surface_clayHodge_of_larger_simple_transcendental {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]

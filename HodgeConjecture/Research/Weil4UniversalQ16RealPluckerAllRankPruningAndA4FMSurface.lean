@@ -9,65 +9,65 @@ public import HodgeConjecture.Research.MiracleA4QuarticZeroClosedCartesianDelta3
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!
-# Faz 135 (Rapor 45): Evrensel Tüm-`δ` `Q(V₁₆)` / `U = 112` Weil 4-Katlı Ailesi,
-# Reel-Simetrik Plücker Kimliği, Evrensel Tüm-Rank Satır-İzdüşüm Budama Teoremi,
-# `x_exact(μ)` 10-Bloklu Fourier–Mukai Yüzey Ayrışması ve Rank-2 Kenar–Eğri İkiliği
+# Phase 135 (Report 45): Universal All-`δ` `Q(V₁₆)` / `U = 112` Weil 4-Fold Family,
+# Real-Symmetric Plücker Identity, Universal All-Rank Row-Projection Pruning Theorem,
+# `x_exact(μ)` 10-Block Fourier–Mukai Surface Decomposition, and Rank-2 Edge–Curve Duality
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 135'te Duvar 1 (bölünmemiş `δ = 3` Weil 4-katlısı, `W_+ ≠ 0`) ve Duvar 2
-(`A₄` üzerinde `x_exact(μ)` geometrisi) üzerine kanıtlanan beş evrensel teoremi ve birleşik ana
-sentezi Lean 4'te biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in Lean 4 five universal theorems and a unified master synthesis
+proved in Phase 135 on Wall 1 (unsplit `δ = 3` Weil 4-fold, `W_+ ≠ 0`) and Wall 2
+(`x_exact(μ)` geometry on `A₄`):
 
-## Ana Teoremler
+## Main Theorems
 
 1. `phase135_real_symmetric_plucker_and_phi_conjugation_obstruction` (`135-THM-1`):
-   - **Reel-Simetrik Plücker Kimliği (`∀ CommRing R, ∀ M : Matrix (Fin 4) (Fin 4) R`):**
-     Simetrik her `4 × 4` matris `Mᵀ = M` için üç köşegen-dışı `2 × 2` minör
-     `c_{01,23}(M) - c_{02,13}(M) + c_{03,12}(M) = 0` özdeşliğini sağlar. Dolayısıyla saf reel
-     simetrik matrislerin hiçbir ağırlıklı toplamı, Weil-dışı `H^{1,3}` sızıntısı (`c_{02,13}`
-     veya `c_{03,12}`) sıfırken sıfırdan farklı Weil sınıfı `W_+ = c_{01,23}` üretemez.
-   - **`φ = i` Eşlenikleme İşaret-Çevirme Yasası (`D = diag(1, 1, i, -i)`):** `M' = D M D†`
-     dönüşümü `c_{01,23}(M') = +c_{01,23}(M)` korurken `c_{02,13}(M') = -c_{02,13}(M)` ve
-     `c_{03,12}(M') = -c_{03,12}(M)` çevirir; böylece `C₁ ⊔ C₂` ayrık doğrudan toplamında
-     `W_+(C₁) + W_+(C₂) ≠ 0` olması en az bir bileşende Weil-dışı engel zorlar.
+   - **Real-Symmetric Plücker Identity (`∀ CommRing R, ∀ M : Matrix (Fin 4) (Fin 4) R`):**
+     For every symmetric `4 × 4` matrix `Mᵀ = M`, the three off-diagonal `2 × 2` minors
+     satisfy `c_{01,23}(M) - c_{02,13}(M) + c_{03,12}(M) = 0`. Consequently, no weighted sum
+     of purely real symmetric matrices can produce a nonzero Weil class `W_+ = c_{01,23}` while
+     the non-Weil `H^{1,3}` leakage (`c_{02,13}` or `c_{03,12}`) vanishes.
+   - **`φ = i` Conjugation Sign-Flip Law (`D = diag(1, 1, i, -i)`):** The transformation `M' = D M D†`
+     preserves `c_{01,23}(M') = +c_{01,23}(M)` while flipping `c_{02,13}(M') = -c_{02,13}(M)` and
+     `c_{03,12}(M') = -c_{03,12}(M)`; thus, on a split direct sum `C₁ ⊔ C₂`,
+     `W_+(C₁) + W_+(C₂) ≠ 0` forces a non-Weil obstruction in at least one component.
 2. `phase135_universal_allrank_row_projection_pruning_theorem` (`135-THM-2`):
-   - **Evrensel Tüm-Rank Satır/Sütun-İzdüşüm Budama Teoremi (`∀ Field K, Module K V`):**
-     Hiçbir HYM, rank-1 yuva veya simetri varsayımı olmaksızın: `X_{a₀,b} ≠ 0` matrisinin her
-     `x ∈ Forb` için `X_{a₀,b} · X_{b,x} = 0` sağlaması ve köşegen Atiyah matris denklemi
-     `∑_{x ∈ S} (X_{b,x} X_{x,b})_{p,q} • ω_x = δ_{p,q} • At_b` birlikte
-     `At_b ∈ span_K (ω '' (S \ Forb))` zorunlu kılar (karşıt-tersi: `At_b ∉ span` ise her rank
-     `m_a, m_b ≥ 1` için `X_{a₀,b} = 0` zorunludur); simetrik sütun-izdüşüm sürümüyle birlikte.
+   - **Universal All-Rank Row/Column-Projection Pruning Theorem (`∀ Field K, Module K V`):**
+     Without any HYM, rank-1 slot, or symmetry assumption: a matrix `X_{a₀,b} ≠ 0` satisfying
+     `X_{a₀,b} · X_{b,x} = 0` for all `x ∈ Forb`, together with the diagonal Atiyah matrix equation
+     `∑_{x ∈ S} (X_{b,x} X_{x,b})_{p,q} • ω_x = δ_{p,q} • At_b`, forces
+     `At_b ∈ span_K (ω '' (S \ Forb))` (contrapositively: if `At_b ∉ span`, then `X_{a₀,b} = 0` is
+     forced for all ranks `m_a, m_b ≥ 1`); together with the symmetric column-projection version.
 3. `phase135_universal_delta_q16_and_u112_weil4_certificates` (`135-THM-3`):
-   - **Evrensel Tüm-`δ` `Q(V₁₆)` / Yarı-Ölçekli `U = 112` Weil 4-Katlı Ailesi (`∀ δ : ℚ`):**
-     (i) Birim modüllü `V₁₆` farkları `u u† - v v†` her `δ ≠ 0` metriğinde sıfır köşegen ve
-         sıfır eğime (`tr(H(δ)⁻¹ M) = 0`) sahiptir;
-     (ii) `6` yörüngeli yarı-ölçekli `U = 112` (`32, 16, 16, 16, 16, 16`) üzerinde kapalı-biçimli
-          `w(δ) = (2, 4, 2, 3, 2, 10δ - 8)` çoklukları **tüm `δ : ℚ`** için tam
-          `rk = 112 + 160δ`, `ch₂ = -160 Θ_H² + 32 Re(W_+)`, sıfır Weil-dışı sızıntı (`0, 0`),
-          ve tüm `6` temsilcide `det = 0` (`ch₃ = ch₄ = 0`) verir (`∀ δ ≥ 1`, `w_k(δ) ≥ 2`);
-     (iii) Evrensel üniter-köşegen `H₃₂ = T₁₆ × {±1}` Atiyah eşdeğişirlik yasası
+   - **Universal All-`δ` `Q(V₁₆)` / Half-Scaled `U = 112` Weil 4-Fold Family (`∀ δ : ℚ`):**
+     (i) Unit-modulus `V₁₆` differences `u u† - v v†` have zero diagonal and zero slope
+         (`tr(H(δ)⁻¹ M) = 0`) in every `δ ≠ 0` metric;
+     (ii) On the `6`-orbit half-scaled `U = 112` (`32, 16, 16, 16, 16, 16`), the closed-form
+          multiplicities `w(δ) = (2, 4, 2, 3, 2, 10δ - 8)` yield **for all `δ : ℚ`** exact
+          `rk = 112 + 160δ`, `ch₂ = -160 Θ_H² + 32 Re(W_+)`, zero non-Weil leakage (`0, 0`),
+          and `det = 0` (`ch₃ = ch₄ = 0`) on all `6` representatives (`∀ δ ≥ 1`, `w_k(δ) ≥ 2`);
+     (iii) Universal unitary-diagonal `H₃₂ = T₁₆ × {±1}` Atiyah equivariance law
            `At(μ_{p₀,q₀}, sgn · u M u†)_{ij} = (sgn · u_{p₀} u_{q₀}) ū_i ū_j At(μ_{p₀,q₀}, M)_{ij}`;
-     (iv) `U = 112` kenar ve ayrışma aritmetiği (`56+56=112`, `672+192=864`, `864+304+344=1512`,
+     (iv) `U = 112` edge and decomposition arithmetic (`56+56=112`, `672+192=864`, `864+304+344=1512`,
           `52 × 32 = 1664`).
 4. `phase135_a4_xexact_fourier_mukai_ten_block_surface_theorem` (`135-THM-4`):
-   - **`A₄` `x_exact(μ)` 10-Bloklu Fourier–Mukai Yüzey Teoremi (`∀ μ, c, ξ : ℂ`):**
-     (i) `ch(E₀) = 12 - 2Θ² + (1/2)Θ⁴`, bükümlü `ch(E₀ ⊗ O(Θ)) = 12 + 12Θ + 4Θ²` (`ch₃ = ch₄ = 0`)
-         ve FM ikili `ch(Φ(F₀)) = 4Θ² e^{-Θ/2} = 4Θ² - 2Θ³ + (1/2)Θ⁴`;
-     (ii) Tip-I `4 → 8 → 4` Koszul bloğu: tüm `ξ ∈ ℂ⁴` için `del₁ · del₀ = 0`, düz hiperbola
-          yüzeyi `{ξ₀ξ₃ = -2μ₀₃, ξ₁ξ₂ = -2μ₁₂}` üzerinde açık sıfırdan farklı çekirdek vektörü
-          `del₀ · v = 0`, ve orijin `ξ = 0`'da tam asikliklik (`del₀` birebir, `del₁` örten);
-     (iii) Tip-II `6 → 12 → 6` bloğunun `3 × 3` simetrik determinant kübik yüzey özdeşliği
-           (`ε = ±1` çarpımının `μ`'de rasyonelliği ve ısı-denklemi Jakobyen eşleşmesi);
-     (iv) 10-blok boyut ve çokluk korunumu (`6·4 + 4·6 = 48`, `6·8 + 4·12 = 96`, `4·1 + 2·2 = 8`).
+   - **`A₄` `x_exact(μ)` 10-Block Fourier–Mukai Surface Theorem (`∀ μ, c, ξ : ℂ`):**
+     (i) `ch(E₀) = 12 - 2Θ² + (1/2)Θ⁴`, twisted `ch(E₀ ⊗ O(Θ)) = 12 + 12Θ + 4Θ²` (`ch₃ = ch₄ = 0`),
+         and FM dual `ch(Φ(F₀)) = 4Θ² e^{-Θ/2} = 4Θ² - 2Θ³ + (1/2)Θ⁴`;
+     (ii) Type-I `4 → 8 → 4` Koszul block: `del₁ · del₀ = 0` for all `ξ ∈ ℂ⁴`, explicit nonzero
+          kernel vector `del₀ · v = 0` on the flat hyperbolic surface `{ξ₀ξ₃ = -2μ₀₃, ξ₁ξ₂ = -2μ₁₂}`,
+          and exact acyclicity at the origin `ξ = 0` (`del₀` injective, `del₁` surjective);
+     (iii) `3 × 3` symmetric determinant cubic surface identity of the Type-II `6 → 12 → 6` block
+           (rationality of the `ε = ±1` product in `μ` and heat-equation Jacobian matching);
+     (iv) 10-block dimension and multiplicity conservation (`6·4 + 4·6 = 48`, `6·8 + 4·12 = 96`, `4·1 + 2·2 = 8`).
 5. `phase135_rank2_edge_intersection_curve_duality_theorem` (`135-THM-5`):
-   - **Duvar 1 ↔ Duvar 2 Birleşik Rank-2 Kenar–Eğri İkiliği (`∀ Field K` & `EuclideanSpace ℂ`):**
-     `dim(range A ⊓ range B) = dim(ker A ⊓ ker B)` sağlayan (özellikle `ℂ⁴` üzerinde rank-2 her
-     iki öz-eşlenik/Hermit operatör `A, B` için!) herhangi `A, B` operatörleri `rank(A - B) < n`
-     sağlıyorsa `1 ≤ dim(ker A ⊓ ker B)` ve `1 ≤ dim(range A ⊓ range B)` zorunludur; dolayısıyla
-     `U = 112` ve `U = 225`'teki her rank-2 kenar `(a, b)`, ikil `Â₄` içinde en az bir eliptik
-     eğri boyunca kesişen iki Abelyen yüzeye (`dim(S_a ∩ S_b) ≥ 1`) karşılık gelir.
+   - **Wall 1 ↔ Wall 2 Unified Rank-2 Edge–Curve Duality (`∀ Field K` & `EuclideanSpace ℂ`):**
+     Any operators `A, B` satisfying `dim(range A ⊓ range B) = dim(ker A ⊓ ker B)` (in particular,
+     any two rank-2 self-adjoint/Hermitian operators `A, B` on `ℂ⁴`!) with `rank(A - B) < n`
+     necessarily satisfy `1 ≤ dim(ker A ⊓ ker B)` and `1 ≤ dim(range A ⊓ range B)`; hence
+     every rank-2 edge `(a, b)` in `U = 112` and `U = 225` corresponds to two Abelian surfaces
+     in the dual `Â₄` intersecting along at least an elliptic curve (`dim(S_a ∩ S_b) ≥ 1`).
 6. `phase135_weil4_universal_q16_real_plucker_allrank_pruning_and_a4_fm_surface_master`:
-   - Tüm beş evrensel Faz 135 teoreminin birleşik ana sentezi (`135-THM-6`).
+   - Unified master synthesis of all five universal Phase 135 theorems (`135-THM-6`).
 -/
 
 open scoped BigOperators
@@ -75,36 +75,36 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: REEL-SİMETRİK PLÜCKER KİMLİĞİ & `φ = i` EŞLENİKLEME ENGELİ ===
+-- === SECTION 1: REAL-SYMMETRIC PLÜCKER IDENTITY & `φ = i` CONJUGATION OBSTRUCTION ===
 
 /-- `4 × 4` matrisin `(0, 1; 2, 3)` Weil `W_+` `2 × 2` minörü: `M₀₂ M₁₃ - M₀₃ M₁₂`. -/
 public def p135C0123 {R : Type*} [CommRing R] (M : Matrix (Fin 4) (Fin 4) R) : R :=
   M 0 2 * M 1 3 - M 0 3 * M 1 2
 
-/-- `4 × 4` matrisin `(0, 2; 1, 3)` Weil-dışı köşegen-dışı minörü #1: `M₀₁ M₂₃ - M₀₃ M₂₁`. -/
+/-- Non-Weil off-diagonal `(0, 2; 1, 3)` minor #1 of a `4 × 4` matrix: `M₀₁ M₂₃ - M₀₃ M₂₁`. -/
 public def p135C0213 {R : Type*} [CommRing R] (M : Matrix (Fin 4) (Fin 4) R) : R :=
   M 0 1 * M 2 3 - M 0 3 * M 2 1
 
-/-- `4 × 4` matrisin `(0, 3; 1, 2)` Weil-dışı köşegen-dışı minörü #2: `M₀₁ M₃₂ - M₀₂ M₃₁`. -/
+/-- Non-Weil off-diagonal `(0, 3; 1, 2)` minor #2 of a `4 × 4` matrix: `M₀₁ M₃₂ - M₀₂ M₃₁`. -/
 public def p135C0312 {R : Type*} [CommRing R] (M : Matrix (Fin 4) (Fin 4) R) : R :=
   M 0 1 * M 3 2 - M 0 2 * M 3 1
 
-/-- `φ = i` köşegen eşlenikleme vektörü `D = (1, 1, i, -i)`. -/
+/-- `φ = i` diagonal conjugation vector `D = (1, 1, i, -i)`. -/
 public def p135PhiDiag : Fin 4 → ℂ := ![1, 1, Complex.I, -Complex.I]
 
-/-- `C₁ → C₂` eşlenikleme haritası: `M ↦ D M D†` (`D = diag(1, 1, i, -i)`). -/
+/-- `C₁ → C₂` conjugation map: `M ↦ D M D†` (`D = diag(1, 1, i, -i)`). -/
 public def p135PhiConj (M : Matrix (Fin 4) (Fin 4) ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   Matrix.of fun i j => p135PhiDiag i * M i j * star (p135PhiDiag j)
 
-/-- **135-THM-1 (Reel-Simetrik Plücker Kimliği & `φ = i` Ayrışma Engeli):**
-(i) Her `CommRing R` ve her simetrik `M : Matrix (Fin 4) (Fin 4) R` (`Mᵀ = M`) için
+/-- **135-THM-1 (Real-Symmetric Plücker Identity & `φ = i` Decomposition Obstruction):**
+(i) For every `CommRing R` and every symmetric `M : Matrix (Fin 4) (Fin 4) R` (`Mᵀ = M`),
 `c_{01,23}(M) - c_{02,13}(M) + c_{03,12}(M) = 0`;
-(ii) Simetrik matrislerin herhangi bir ağırlıklı toplamında her iki Weil-dışı minör toplamı
-sıfırsa Weil `W_+` toplamı da özdeş sıfırdır;
-(iii) `D = diag(1, 1, i, -i)` eşleniklemesi `c_{01,23}` korur, `c_{02,13}` ve `c_{03,12}`
-işaretini çevirir ve `M + M'` toplamında sıfır Weil-dışı sızıntı ile `2 W_+` üretir;
-(iv) Ayrık `C₁ ⊔ C₂` doğrudan toplamında `W_+(C₁) + W_+(C₂) ≠ 0` olması en az bir bileşende
-sıfırdan farklı Weil-dışı `H^{1,3}` engeli zorunlu kılar. -/
+(ii) In any weighted sum of symmetric matrices, if both non-Weil minor sums are
+zero, then the Weil `W_+` sum is identically zero;
+(iii) Conjugation by `D = diag(1, 1, i, -i)` preserves `c_{01,23}`, flips the signs of
+`c_{02,13}` and `c_{03,12}`, and produces `2 W_+` in `M + M'` with zero non-Weil leakage;
+(iv) Having `W_+(C₁) + W_+(C₂) ≠ 0` in a disjoint direct sum `C₁ ⊔ C₂` forces a nonzero
+non-Weil `H^{1,3}` obstruction in at least one component. -/
 public theorem phase135_real_symmetric_plucker_and_phi_conjugation_obstruction :
     (∀ {R : Type} [CommRing R] (M : Matrix (Fin 4) (Fin 4) R),
       Mᵀ = M → p135C0123 M - p135C0213 M + p135C0312 M = 0) ∧
@@ -221,18 +221,18 @@ public theorem phase135_real_symmetric_plucker_and_phi_conjugation_obstruction :
   rw [hW1, hW2, add_zero] at hWne
   exact hWne rfl
 
--- === BÖLÜM 2: EVRENSEL TÜM-RANK SATIR/SÜTUN-İZDÜŞÜM BUDAMA TEOREMİ ===
+-- === SECTION 2: UNIVERSAL ALL-RANK ROW/COLUMN-PROJECTION PRUNING THEOREM ===
 
-/-- **135-THM-2 (Evrensel Tüm-Rank Satır ve Sütun İzdüşüm Budama Teoremi):**
-Hiçbir HYM (anti-Hermit), rank-1 yuva veya grup eşdeğişirliği varsayımı olmaksızın, herhangi bir
-`Field K`, herhangi bir `K`-vektör uzayı `V`, herhangi bir sonlu komşuluk kümesi `S` ve **keyfi**
-matris rankları `m_a, m_b, m_x : ℕ` için:
-- **(Satır-İzdüşüm):** `X_{a₀,b} ≠ 0`, her `x ∈ Forb` için `X_{a₀,b} · X_{b,x} = 0`, ve köşegen
-  Atiyah matris denklemi `∑_{x ∈ S} (X_{b,x} X_{x,b})_{p,q} • ω_x = δ_{p,q} • At_b` sağlanıyorsa
-  `At_b ∈ Submodule.span K (ω '' ↑(S \ Forb))` zorunludur. (Karşıt-tersi: `At_b ∉ span` ise
-  `X_{a₀,b} = 0` tüm ranklar için zorunlu olarak sıfırlanır!)
-- **(Sütun-İzdüşüm):** Simetrik olarak `X_{b,c₀} ≠ 0` ve her `x ∈ Forb` için
-  `X_{x,b} · X_{b,c₀} = 0` ise yine `At_b ∈ Submodule.span K (ω '' ↑(S \ Forb))` zorunludur. -/
+/-- **135-THM-2 (Universal All-Rank Row and Column Projection Pruning Theorem):**
+Without any HYM (anti-Hermitian), rank-1 slot, or group equivariance assumptions, for any
+`Field K`, any `K`-vector space `V`, any finite neighborhood set `S`, and **arbitrary**
+matrix ranks `m_a, m_b, m_x : ℕ`:
+- **(Row-Projection):** If `X_{a₀,b} ≠ 0`, `X_{a₀,b} · X_{b,x} = 0` for all `x ∈ Forb`, and the diagonal
+  Atiyah matrix equation `∑_{x ∈ S} (X_{b,x} X_{x,b})_{p,q} • ω_x = δ_{p,q} • At_b` holds,
+  then `At_b ∈ Submodule.span K (ω '' ↑(S \ Forb))` is forced. (Contrapositive: if `At_b ∉ span`,
+  then `X_{a₀,b} = 0` is forced to vanish for all ranks!)
+- **(Column-Projection):** Symmetrically, if `X_{b,c₀} ≠ 0` and `X_{x,b} · X_{b,c₀} = 0` for all
+  `x ∈ Forb`, then `At_b ∈ Submodule.span K (ω '' ↑(S \ Forb))` is again forced. -/
 public theorem phase135_universal_allrank_row_projection_pruning_theorem :
     (∀ {K V ι : Type} [Field K] [AddCommGroup V] [Module K V] [DecidableEq ι]
       (S Forb : Finset ι) {ma mb : ℕ} {mx : ι → ℕ}
@@ -415,25 +415,25 @@ public theorem phase135_universal_allrank_row_projection_pruning_theorem :
     refine Submodule.sum_mem _ fun x hx => ?_
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, hx, rfl⟩)
 
--- === BÖLÜM 3: EVRENSEL TÜM-`δ` `Q(V₁₆)` / `U = 112` WEİL 4-KATLI AİLESİ & `H₃₂` YASASI ===
+-- === SECTION 3: UNIVERSAL ALL-`δ` `Q(V₁₆)` / `U = 112` WEIL 4-FOLD FAMILY & `H₃₂` LAW ===
 
-/-- Rank-1 Hermit dış çarpım matrisi `u u†` (`(u u†)_{ij} = u_i ū_j`). -/
+/-- Rank-1 Hermitian outer product matrix `u u†` (`(u u†)_{ij} = u_i ū_j`). -/
 public def p135Rank1Herm (u : Fin 4 → ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   Matrix.of fun i j => u i * star (u j)
 
-/-- Çarpık-simetrik Atiyah `(0, 2)`-formu `At(μT, M)_{ij} = (μT M)_{ij} - (μT M)_{ji}`. -/
+/-- Skew-symmetric Atiyah `(0, 2)`-form `At(μT, M)_{ij} = (μT M)_{ij} - (μT M)_{ji}`. -/
 public def p135AtiyahForm (μT M : Matrix (Fin 4) (Fin 4) ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   Matrix.of fun i j => (μT * M) i j - (μT * M) j i
 
-/-- Yarı-ölçekli `U = 112` altı `G₃₂ × {±1}` yörüngesinin boyutları: `(32, 16, 16, 16, 16, 16)`. -/
+/-- Sizes of the six `G₃₂ × {±1}` orbits in the half-scaled `U = 112` model: `(32, 16, 16, 16, 16, 16)`. -/
 public def p135U112Size : Fin 6 → ℚ
   | 0 => 32 | 1 => 16 | 2 => 16 | 3 => 16 | 4 => 16 | 5 => 16
 
-/-- Evrensel tüm-`δ` kapalı-biçimli çokluk vektörü `w(δ) = (2, 4, 2, 3, 2, 10δ - 8)`. -/
+/-- Universal all-`δ` closed-form multiplicity vector `w(δ) = (2, 4, 2, 3, 2, 10δ - 8)`. -/
 public def p135U112Mult (δ : ℚ) : Fin 6 → ℚ
   | 0 => 2 | 1 => 4 | 2 => 2 | 3 => 3 | 4 => 2 | 5 => 10 * δ - 8
 
-/-- `U = 112` yörünge `ch₂` köşegen minör toplamları ve Weil `W_+` toplamları. -/
+/-- `U = 112` orbit `ch₂` diagonal minor sums and Weil `W_+` sums. -/
 public def p135U112D01 : Fin 6 → ℚ | 0 => -32 | 1 => -16 | 2 => -16 | 3 => 0 | 4 => 0 | 5 => 0
 public def p135U112D02 : Fin 6 → ℚ | 0 => -16 | 1 => -8 | 2 => -8 | 3 => -16 | 4 => -16 | 5 => 0
 public def p135U112D12 : Fin 6 → ℚ | 0 => -16 | 1 => -8 | 2 => -8 | 3 => -16 | 4 => -16 | 5 => 0
@@ -442,7 +442,7 @@ public def p135U112D13 : Fin 6 → ℚ | 0 => -16 | 1 => -8 | 2 => -8 | 3 => -16
 public def p135U112D23 : Fin 6 → ℚ | 0 => 0 | 1 => -16 | 2 => -16 | 3 => 0 | 4 => -16 | 5 => -16
 public def p135U112WP : Fin 6 → ℚ | 0 => 0 | 1 => 16 | 2 => -16 | 3 => 0 | 4 => 0 | 5 => 0
 
-/-- `U = 112` altı yörüngesinin `{0, ±1}` girdili, sıfır köşegenli, rank-2 somut temsilcileri. -/
+/-- Concrete rank-2, zero-diagonal representatives with `{0, ±1}` entries for the six `U = 112` orbits. -/
 public def p135U112Rep : Fin 6 → Matrix (Fin 4) (Fin 4) ℤ
   | 0 => !![ 0, -1, -1, -1; -1,  0,  0,  0; -1,  0,  0,  0; -1,  0,  0,  0]
   | 1 => !![ 0, -1, -1,  0; -1,  0,  0, -1; -1,  0,  0, -1;  0, -1, -1,  0]
@@ -458,23 +458,23 @@ public def p135BasicMuT (hInv : Fin 4 → ℂ) (p₀ q₀ : Fin 4) : Matrix (Fin
     (if p = p₀ ∧ q = q₀ then hInv q₀ else 0) +
     (if p = q₀ ∧ q = p₀ then hInv p₀ else 0)
 
-/-- Köşegen üniter eşlenikleme ve işaret: `(sgn · u M u†)_{ij} = sgn · u_i · M_{ij} · ū_j`. -/
+/-- Diagonal unitary conjugation and sign: `(sgn · u M u†)_{ij} = sgn · u_i · M_{ij} · ū_j`. -/
 public def p135UnitConj (u : Fin 4 → ℂ) (sgn : ℂ) (M : Matrix (Fin 4) (Fin 4) ℂ) :
     Matrix (Fin 4) (Fin 4) ℂ :=
   Matrix.of fun i j => sgn * u i * M i j * star (u j)
 
-/-- **135-THM-3 (Evrensel Tüm-`δ` `Q(V₁₆)` / `U = 112` Sertifikaları & `H₃₂` Eşdeğişirlik Yasası):**
-(i) Birim modüllü her iki vektör `u, v : Fin 4 → ℂ` (`u_k ū_k = v_k v̄_k = 1`) için
-    `M = u u† - v v†` matrisinin tüm köşegen girdileri sıfırdır ve her köşegen metrik `hInv`
-    altında eğimi sıfırdır (`∑_k hInv_k M_{kk} = 0`);
-(ii) Yarı-ölçekli `U = 112` üzerinde `w(δ) = (2, 4, 2, 3, 2, 10δ - 8)` tüm `δ : ℚ` için
-     `U = 112`, `rk(δ) = 112 + 160δ`, `ch₂ = -160 Θ_H² + 32 Re(W_+)` (tüm altı köşegen minör
-     tam `-160` veya `-160δ`, `W_+ = +32`), her `δ ≥ 1` için `w_k(δ) ≥ 2`, ve tüm `6` temsilcide
-     sıfır köşegen + `det = 0` (`ch₃ = ch₄ = 0`) sağlar;
-(iii) Her birim-çember köşegen `u : Fin 4 → ℂ` (`∀ k, u_k ū_k = 1`), `sgn : ℂ`, `hInv`, `p₀, q₀`
-      ve her `M` için tam `H₃₂` Atiyah eşdeğişirlik yasası sağlanır:
+/-- **135-THM-3 (Universal All-`δ` `Q(V₁₆)` / `U = 112` Certificates & `H₃₂` Equivariance Law):**
+(i) For any two unit-modulus vectors `u, v : Fin 4 → ℂ` (`u_k ū_k = v_k v̄_k = 1`),
+    all diagonal entries of `M = u u† - v v†` are zero and its slope under every diagonal
+    metric `hInv` is zero (`∑_k hInv_k M_{kk} = 0`);
+(ii) On the half-scaled `U = 112`, `w(δ) = (2, 4, 2, 3, 2, 10δ - 8)` satisfies for all `δ : ℚ`:
+     `U = 112`, `rk(δ) = 112 + 160δ`, `ch₂ = -160 Θ_H² + 32 Re(W_+)` (all six diagonal minors
+     equal `-160` or `-160δ` exactly, `W_+ = +32`), `w_k(δ) ≥ 2` for every `δ ≥ 1`, and zero diagonal
+     + `det = 0` (`ch₃ = ch₄ = 0`) across all `6` representatives;
+(iii) For every unit-circle diagonal `u : Fin 4 → ℂ` (`∀ k, u_k ū_k = 1`), `sgn : ℂ`, `hInv`, `p₀, q₀`,
+      and every `M`, the exact `H₃₂` Atiyah equivariance law holds:
       `At(μ_{p₀,q₀}, sgn · u M u†)_{ij} = (sgn · u_{p₀} u_{q₀}) ū_i ū_j At(μ_{p₀,q₀}, M)_{ij}`;
-(iv) `U = 112` kenar ve `C₁ ⊔ C₂` ayrışma sayımları: `56+56=112`, `336+336=672`, `672+192=864`,
+(iv) `U = 112` edge and `C₁ ⊔ C₂` decomposition counts: `56+56=112`, `336+336=672`, `672+192=864`,
      `864+304+344=1512`, `52 × 32 = 1664`. -/
 public theorem phase135_universal_delta_q16_and_u112_weil4_certificates :
     (∀ (u v hInv : Fin 4 → ℂ),
@@ -565,10 +565,10 @@ public theorem phase135_universal_delta_q16_and_u112_weil4_certificates :
     rw [hmul i j, hmul j i]
     ring
 
--- === BÖLÜM 4: `A₄` `x_exact(μ)` 10-BLOKLU FOURIER–MUKAI YÜZEY TEOREMİ ===
+-- === SECTION 4: `A₄` `x_exact(μ)` 10-BLOCK FOURIER–MUKAI SURFACE THEOREM ===
 
-/-- Tip-I eşleşme bloğu (`4 → 8 → 4`) `del₀(ξ, c)` matrisi (`8 × 4`):
-`A(ξ₀, ξ₃) ⊗ I₂` ve `I₂ ⊗ B(ξ₁, ξ₂)` Koszul diferansiyeli. -/
+/-- Type-I matching block (`4 → 8 → 4`) `del₀(ξ, c)` matrix (`8 × 4`):
+Koszul differential of `A(ξ₀, ξ₃) ⊗ I₂` and `I₂ ⊗ B(ξ₁, ξ₂)`. -/
 public def p135FMDel0 (c03 c12 ξ0 ξ1 ξ2 ξ3 : ℂ) : Matrix (Fin 8) (Fin 4) ℂ :=
   !![ ξ0,  0,   c03, 0;
       ξ1,  c12, 0,   0;
@@ -579,28 +579,28 @@ public def p135FMDel0 (c03 c12 ξ0 ξ1 ξ2 ξ3 : ℂ) : Matrix (Fin 8) (Fin 4) �
       0,   0,   c12, ξ2;
       0,   c03, 0,   ξ3 ]
 
-/-- Tip-I eşleşme bloğu (`4 → 8 → 4`) `del₁(ξ, c)` matrisi (`4 × 8`). -/
+/-- Type-I matching block (`4 → 8 → 4`) `del₁(ξ, c)` matrix (`4 × 8`). -/
 public def p135FMDel1 (c03 c12 ξ0 ξ1 ξ2 ξ3 : ℂ) : Matrix (Fin 4) (Fin 8) ℂ :=
   !![ -ξ1,  ξ0,  -c12, 0,    c03, 0,   0,   0;
       -c12, 0,   -ξ2,  ξ0,   0,   0,   c03, 0;
       0,   -c03, 0,    0,   -ξ3,  ξ1,  0,   c12;
       0,    0,   0,   -c03,  0,   c12, -ξ3, ξ2 ]
 
-/-- Tip-II `3 × 3` simetrik determinant kübik yüzey matrisi (`ε ∈ {+1, -1}`). -/
+/-- Type-II `3 × 3` symmetric determinantal cubic surface matrix (`ε ∈ {+1, -1}`). -/
 public def p135FMCubicMat (c12 c13 c23 ξ1 ξ2 ξ3 ε : ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=
   !![ ξ1,      c12, ε * c13;
       c12,     ξ2,  c23;
       ε * c13, c23, ξ3 ]
 
-/-- **135-THM-4 (`A₄` `x_exact(μ)` 10-Bloklu Fourier–Mukai Yüzey Teoremi):**
-(i) Chern karakteri ve FM ikili `4Θ² e^{-Θ/2}` polinom özdeşlikleri (`ch₃(F₀) = ch₄(F₀) = 0`);
-(ii) Tip-I `4 → 8 → 4` Koszul bloğu: tüm `c, ξ ∈ ℂ` için `del₁ · del₀ = 0`, düz hiperbola
-     yüzeyi `{ξ₀ξ₃ = -2μ₀₃, ξ₁ξ₂ = -2μ₁₂}` üzerinde açık sıfırdan farklı çekirdek vektörü
-     `v = (c₀₃ c₁₂, -c₀₃ ξ₁, -ξ₀ c₁₂, ξ₀ ξ₁)` (`del₀ · v = 0`), ve orijin `ξ = 0`'da `c₀₃ ≠ 0`
-     için tam asikliklik (`del₀` birebir, `del₁` örten);
-(iii) Tip-II `3 × 3` simetrik determinant kübik yüzey özdeşliği (`ε = ±1`), iki dalın çarpımının
-      `μ`'de saf rasyonel polinom olması (`+ 32 μ₁₂ μ₁₃ μ₂₃`), ve ısı-denklemi Jakobyen eşleşmesi;
-(iv) 10-blok boyut ve koordinat-yüzeyi çokluk korunumu
+/-- **135-THM-4 (`A₄` `x_exact(μ)` 10-Block Fourier–Mukai Surface Theorem):**
+(i) Chern character and FM dual `4Θ² e^{-Θ/2}` polynomial identities (`ch₃(F₀) = ch₄(F₀) = 0`);
+(ii) Type-I `4 → 8 → 4` Koszul block: `del₁ · del₀ = 0` for all `c, ξ ∈ ℂ`, explicit nonzero
+     kernel vector `v = (c₀₃ c₁₂, -c₀₃ ξ₁, -ξ₀ c₁₂, ξ₀ ξ₁)` (`del₀ · v = 0`) on the smooth
+     hyperbolic surface `{ξ₀ξ₃ = -2μ₀₃, ξ₁ξ₂ = -2μ₁₂}`, and exact acyclicity at the origin
+     `ξ = 0` for `c₀₃ ≠ 0` (`del₀` injective, `del₁` surjective);
+(iii) Type-II `3 × 3` symmetric determinantal cubic surface identity (`ε = ±1`), product of the two
+      branches being a pure rational polynomial in `μ` (`+ 32 μ₁₂ μ₁₃ μ₂₃`), and heat-equation Jacobian matching;
+(iv) 10-block dimension and coordinate-surface multiplicity conservation
      (`6·4+4·6 = 48`, `6·8+4·12 = 96`, `4+4 = 8`). -/
 public theorem phase135_a4_xexact_fourier_mukai_ten_block_surface_theorem :
     ((12 : ℚ) * 1 = 12 ∧
@@ -693,19 +693,19 @@ public theorem phase135_a4_xexact_fourier_mukai_ten_block_surface_theorem :
     linear_combination (-4 * c13 ^ 2 * c23 ^ 2) * h12 +
       (8 * μ12 * c23 ^ 2) * h13 + (-16 * μ12 * μ13) * h23
 
--- === BÖLÜM 5: DUVAR 1 ↔ DUVAR 2 BİRLEŞİK RANK-2 KENAR–EĞRİ İKİLİĞİ ===
+-- === SECTION 5: WALL 1 ↔ WALL 2 UNIFIED RANK-2 EDGE–CURVE DUALITY ===
 
-/-- **135-THM-5 (Evrensel Rank-2 Hermit Kenar ⇒ Eliptik-Eğri Yüzey Kesişimi İkiliği):**
-(i) Herhangi bir `Field K` ve sonlu boyutlu `V` üzerinde,
-    `finrank (range A ⊓ range B) = finrank (ker A ⊓ ker B)` (iki öz-eşlenik operatör ikiliği)
-    sağlayan her `A, B : V →ₗ[K] V` çifti için `finrank (range (A - B)) < finrank V` olması
-    `1 ≤ finrank (ker A ⊓ ker B)` ve `1 ≤ finrank (range A ⊓ range B)` zorunlu kılar;
-(ii) Somut olarak `EuclideanSpace ℂ (Fin 4)` üzerinde `IsSymmetric` (Hermit) ve rank-2 olan
-     **her** iki operatör `A, B` için `finrank (range A ⊓ range B) = finrank (ker A ⊓ ker B)`
-     özdeşliği otomatik sağlanır ve `finrank (range (A - B)) < 4` (özellikle her rank-2 kenar
-     `rank(M_a - M_b) = 2`) `1 ≤ dim(ker A ⊓ ker B)` ve `1 ≤ dim(range A ⊓ range B)` zorlar —
-     yani `U = 112` ve `U = 225`'teki her kenar ikil `Â₄`'te eliptik eğri boyunca kesişen iki
-     Abelyen yüzeye karşılık gelir. -/
+/-- **135-THM-5 (Universal Rank-2 Hermitian Edge ⇒ Elliptic-Curve Surface Intersection Duality):**
+(i) Over any `Field K` and finite-dimensional `V`, for any pair `A, B : V →ₗ[K] V` satisfying
+    `finrank (range A ⊓ range B) = finrank (ker A ⊓ ker B)` (duality of two self-adjoint operators),
+    `finrank (range (A - B)) < finrank V` forces
+    `1 ≤ finrank (ker A ⊓ ker B)` and `1 ≤ finrank (range A ⊓ range B)`;
+(ii) Concretely on `EuclideanSpace ℂ (Fin 4)`, for **any** two `IsSymmetric` (Hermitian) rank-2
+     operators `A, B`, the identity `finrank (range A ⊓ range B) = finrank (ker A ⊓ ker B)` holds
+     automatically, and `finrank (range (A - B)) < 4` (in particular every rank-2 edge
+     `rank(M_a - M_b) = 2`) forces `1 ≤ dim(ker A ⊓ ker B)` and `1 ≤ dim(range A ⊓ range B)` —
+     that is, every edge in `U = 112` and `U = 225` corresponds to two abelian surfaces
+     intersecting along an elliptic curve in the dual `Â₄`. -/
 public theorem phase135_rank2_edge_intersection_curve_duality_theorem :
     (∀ {K V : Type} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
       (A B : V →ₗ[K] V),
@@ -803,14 +803,14 @@ public theorem phase135_rank2_edge_intersection_curve_duality_theorem :
     omega
   exact hAbs A B hEq (by omega)
 
--- === BÖLÜM 6: FAZ 135 BİRLEŞİK ANA SENTEZ TEOREMİ ===
+-- === SECTION 6: PHASE 135 UNIFIED MASTER SYNTHESIS THEOREM ===
 
-/-- **135-THM-6 (Faz 135 / Rapor 45 Birleşik Ana Sentez):**
-Reel-simetrik Plücker kimliği ve `C₁ ⊔ C₂` ayrışma engeli (`135-THM-1`), evrensel tüm-rank
-satır-izdüşüm budama teoremi (`135-THM-2`), evrensel tüm-`δ` `U = 112` Weil 4-katlı sertifikası
-& `H₃₂` eşdeğişirlik yasası (`135-THM-3`), `A₄` `x_exact(μ)` 10-bloklu Fourier–Mukai yüzey
-teoremi (`135-THM-4`), ve rank-2 Hermit kenar–eliptik eğri ikiliği (`135-THM-5`) tek bir
-sıfır-`sorry` ana teoremde birleşir. -/
+/-- **135-THM-6 (Phase 135 / Report 45 Unified Master Synthesis):**
+The real-symmetric Plücker identity and `C₁ ⊔ C₂` decomposition obstruction (`135-THM-1`), universal
+all-rank row-projection pruning theorem (`135-THM-2`), universal all-`δ` `U = 112` Weil 4-fold
+certificate & `H₃₂` equivariance law (`135-THM-3`), `A₄` `x_exact(μ)` 10-block Fourier–Mukai surface
+theorem (`135-THM-4`), and rank-2 Hermitian edge–elliptic curve duality (`135-THM-5`) are unified
+into a single zero-`sorry` master theorem. -/
 public theorem phase135_weil4_universal_q16_real_plucker_allrank_pruning_and_a4_fm_surface_master :
     (∀ {R : Type} [CommRing R] (M : Matrix (Fin 4) (Fin 4) R),
       Mᵀ = M → p135C0123 M - p135C0213 M + p135C0312 M = 0) ∧

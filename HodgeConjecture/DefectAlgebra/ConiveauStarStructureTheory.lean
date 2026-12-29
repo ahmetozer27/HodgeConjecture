@@ -10,42 +10,42 @@ public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.Algebra.Algebra.Subalgebra.Prod
 
 /-!
-# Faz 44D-1: `ConiveauStarAlgebra` Tam Yapı Teorisi (Rickart/Baer, Peirce 4-Blok, Künneth Tensör)
+# Phase 44D-1: Complete Structure Theory of `ConiveauStarAlgebra` (Rickart/Baer, Peirce 4-Block, Künneth Tensor)
 
-Bu modül, `HodgeConjecture/DefectAlgebra/ConiveauStarAlgebra.lean` içinde kurulan soyut
-`ConiveauStarAlgebra` teorisini **hiçbir yeni `structure` tanımlamadan** (`0 structure`,
-`0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`) tam bir yapı teorisine taşır:
+This module elevates the abstract `ConiveauStarAlgebra` theory built in
+`HodgeConjecture/DefectAlgebra/ConiveauStarAlgebra.lean` to a complete structure theory **without defining any new `structure`** (`0 structure`,
+`0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`):
 
-1. **Bölüm 1 — Rickart / Baer Asal Sağ-İdeal İzdüşüm Teoremi**:
-   - `rightIdeal_existsUnique_proj`: `A.hdgSub` içindeki **HER** sağ ideal `I` için
-     `I = e_I · Hdg` ve `I⊥ = (1 - e_I) · Hdg` sağlayan **tekil** öz-eşlenik idempotent `e_I`
-     vardır!
+1. **Section 1 — Rickart / Baer Principal Right-Ideal Projection Theorem**:
+   - `rightIdeal_existsUnique_proj`: For **EVERY** right ideal `I` in `A.hdgSub`, there exists
+     a **unique** self-adjoint idempotent `e_I` satisfying `I = e_I · Hdg` and
+     `I⊥ = (1 - e_I) · Hdg`!
    - `rightIdeal_proj_order_iff`: `I₁ ≤ I₂ ↔ e₁ * e₂ = e₁ ↔ e₂ * e₁ = e₁`,
-     `tr(e₁) ≤ tr(e₂)` ve kesin eşitsizlik `I₁ < I₂ → tr(e₁) < tr(e₂)`.
-2. **Bölüm 2 — Kesin 4-Bloklu Peirce Ayrışımı & İki-Yönlü İdeal Dikotomisi**:
+     `tr(e₁) ≤ tr(e₂)` and strict inequality `I₁ < I₂ → tr(e₁) < tr(e₂)`.
+2. **Section 2 — Exact 4-Block Peirce Decomposition & Two-Sided Ideal Dichotomy**:
    - `peirce11 = L ⊓ R`, `peirce12 = R ⊓ L⊥`, `peirce21 = L ⊓ R⊥`, `peirce22 = P`.
    - `peirce_fourBlock_characterization`: `B₁₁ = e_con Hdg e_con`, `B₁₂ = e_con Hdg e_Ph`,
      `B₂₁ = e_Ph Hdg e_con`, `B₂₂ = e_Ph Hdg e_Ph`.
-   - `peirce_fourBlock_pairwise_ortho_and_span` ve **`peirce_fourBlock_finrank_eq`**:
+   - `peirce_fourBlock_pairwise_ortho_and_span` and **`peirce_fourBlock_finrank_eq`**:
      `dim Hdg = dim(L ⊓ R) + 2 · dim(R ⊓ L⊥) + dim P`.
-   - **`rightIdeal_twoSided_iff_five_equiv`**: 5-yollu tam denklik:
-     `R iki-yönlü ↔ L = R ↔ R ⊓ L⊥ = ⊥ ↔ e_Ph ∈ Z(Hdg) ↔ e_con ∈ Z(Hdg)`!
-3. **Bölüm 3 — Merkezî (`z_Ph`) vs. Köprülenebilir (`e_br`) Hayalet, Simetri & Cauchy–Schwarz**:
+   - **`rightIdeal_twoSided_iff_five_equiv`**: 5-way full equivalence:
+     `R two-sided ↔ L = R ↔ R ⊓ L⊥ = ⊥ ↔ e_Ph ∈ Z(Hdg) ↔ e_con ∈ Z(Hdg)`!
+3. **Section 3 — Central (`z_Ph`) vs. Bridgeable (`e_br`) Phantom, Symmetry & Cauchy–Schwarz**:
    - `twoSidedConiveauIdeal` (`J := Hdg · R`), `centralConiveauIdempotent` (`z_con`),
      `centralPhantomIdempotent` (`z_Ph = 1 - z_con`), `bridgeablePhantomIdempotent`
      (`e_br = e_Ph - z_Ph`).
-   - **`central_and_bridgeable_phantom_decomp`**: `e_Ph = z_Ph + e_br` dik öz-eşlenik ayrışımı,
+   - **`central_and_bridgeable_phantom_decomp`**: orthogonal self-adjoint decomposition `e_Ph = z_Ph + e_br`,
      `z_Ph ∈ Z(Hdg)`, `tr(e_Ph) = tr(z_Ph) + tr(e_br)`, `e_br = 0 ↔ e_Ph ∈ Z(Hdg)`,
      `z_Ph = 0 ↔ 1 ∈ Hdg · R`.
-   - **`phantom_vanishes_of_leftInvariant_subalg_generates_unit`**: Simetri-güçlendirmeli çöküş!
-   - **`starInner_cauchy_schwarz`** ve **`phantomTrace_sq_le_trace_mul_norm`**.
-4. **Bölüm 4 — Kategorik & Künneth Cebirsel İşlemler (`prod`, `tensorProd`, `corner`, `Hom`)**:
+   - **`phantom_vanishes_of_leftInvariant_subalg_generates_unit`**: Symmetry-enhanced collapse!
+   - **`starInner_cauchy_schwarz`** and **`phantomTrace_sq_le_trace_mul_norm`**.
+4. **Section 4 — Categorical & Künneth Algebraic Operations (`prod`, `tensorProd`, `corner`, `Hom`)**:
    - `ConiveauStarAlgebra.prod A B` + `prod_phantom_iff` (`P(A×B) = ⊥ ↔ P(A) = ⊥ ∧ P(B) = ⊥`).
-   - `exists_starOrtho_basis` (sonlu boyutlu kesin ortogonal taban).
+   - `exists_starOrtho_basis` (finite-dimensional strictly orthogonal basis).
    - **`ConiveauStarAlgebra.tensorProd A B`** + **`tensorProd_phantomIdempotent_eq`**
      (`e_Ph(A ⊗ B) = e_Ph(A) ⊗ e_Ph(B)`, `tr(e_Ph(A ⊗ B)) = tr(e_Ph(A)) * tr(e_Ph(B))`) +
      **`tensorProd_phantom_iff`** (`P(A ⊗ B) = ⊥ ↔ P(A) = ⊥ ∨ P(B) = ⊥`)!
-   - `ConiveauStarAlgebra.corner A p` (`p A p` köşe sıkıştırması) + `corner_phantom_iff_of_central`.
+   - `ConiveauStarAlgebra.corner A p` (`p A p` corner compression) + `corner_phantom_iff_of_central`.
    - `IsConiveauStarHom` + `phantom_pushforward_of_coniveauStarHom` +
      `phantom_descent_of_reflecting_coniveauStarHom`.
 -/
@@ -64,12 +64,12 @@ namespace ConiveauStarAlgebra
 
 variable (A : ConiveauStarAlgebra.{u})
 
--- === BÖLÜM 1: Rickart / Baer Asal Sağ-İdeal İzdüşüm Teoremi ===
+-- === SECTION 1: Rickart / Baer Principal Right-Ideal Projection Theorem ===
 
 section RickartBaerRightIdeal
 
-/-- Aynı `(carrier, starOp, tr, hdgSub)` verisi üzerinde sağ ideali keyfi bir `I ≤ A.hdgSub`
-ile değiştiren yardımcı `ConiveauStarAlgebra` inşası. -/
+/-- Auxiliary `ConiveauStarAlgebra` construction replacing the right ideal on the same `(carrier, starOp, tr, hdgSub)` data
+with an arbitrary `I ≤ A.hdgSub`. -/
 def withRightIdeal (I : Submodule ℚ A.hdgSub)
     (hI : ∀ {r : A.hdgSub} (a : A.hdgSub), r ∈ I → r * a ∈ I) : ConiveauStarAlgebra.{u} where
   carrier := A.carrier
@@ -86,18 +86,18 @@ def withRightIdeal (I : Submodule ℚ A.hdgSub)
   rightIdeal := I
   rightIdeal_mul_right := hI
 
-/-- Her sağ ideal `I ≤ A.hdgSub` için kanonik öz-eşlenik izdüşüm idempotenti `e_I`. -/
+/-- Canonical self-adjoint projection idempotent `e_I` for every right ideal `I ≤ A.hdgSub`. -/
 def rightIdealProj (I : Submodule ℚ A.hdgSub)
     (hI : ∀ {r : A.hdgSub} (a : A.hdgSub), r ∈ I → r * a ∈ I) : A.hdgSub :=
   (A.withRightIdeal I hI).coniveauIdempotent
 
-/-- **RİCKART / BAER ASAL SAĞ-İDEAL İZDÜŞÜM TEOREMİ (`rightIdealProj_spec`)**:
-`A.hdgSub` içindeki her sağ ideal `I` için `e_I := A.rightIdealProj I hI`:
-1. `e_I⋆ = e_I` ve `e_I² = e_I` (öz-eşlenik idempotent),
-2. `e_I ∈ I` ve `∀ r ∈ I, e_I * r = r`,
+/-- **RICKART / BAER PRINCIPAL RIGHT-IDEAL PROJECTION THEOREM (`rightIdealProj_spec`)**:
+For every right ideal `I` in `A.hdgSub`, `e_I := A.rightIdealProj I hI`:
+1. `e_I⋆ = e_I` and `e_I² = e_I` (self-adjoint idempotent),
+2. `e_I ∈ I` and `∀ r ∈ I, e_I * r = r`,
 3. `I = e_I · Hdg` (`x ∈ I ↔ ∃ a, x = e_I * a`),
 4. `I⊥ = (1 - e_I) · Hdg` (`y ∈ I⊥ ↔ ∃ a, y = (1 - e_I) * a`),
-5. Bu özellikleri sağlayan **tekil** öz-eşlenik idempotenttir! -/
+5. It is the **unique** self-adjoint idempotent satisfying these properties! -/
 theorem rightIdealProj_spec (I : Submodule ℚ A.hdgSub)
     (hI : ∀ {r : A.hdgSub} (a : A.hdgSub), r ∈ I → r * a ∈ I) :
     let e := A.rightIdealProj I hI
@@ -160,8 +160,8 @@ theorem rightIdealProj_spec (I : Submodule ℚ A.hdgSub)
     exact hee'.symm.trans hst
   exact ⟨he_star', he_sq', he_I', he_mul, hI_char, hOrtho_char, huniq⟩
 
-/-- **RİCKART / BAER VARLIK-TEKLİK ÖZETİ (`rightIdeal_existsUnique_proj`)**:
-Her sağ ideal `I ≤ A.hdgSub`, tekil bir öz-eşlenik idempotent `e` tarafından üretilir. -/
+/-- **RICKART / BAER EXISTENCE-UNIQUENESS SUMMARY (`rightIdeal_existsUnique_proj`)**:
+Every right ideal `I ≤ A.hdgSub` is generated by a unique self-adjoint idempotent `e`. -/
 theorem rightIdeal_existsUnique_proj (I : Submodule ℚ A.hdgSub)
     (hI : ∀ {r : A.hdgSub} (a : A.hdgSub), r ∈ I → r * a ∈ I) :
     ∃! e : A.hdgSub, A.hdgStar e = e ∧ e * e = e ∧
@@ -171,11 +171,11 @@ theorem rightIdeal_existsUnique_proj (I : Submodule ℚ A.hdgSub)
   rintro e' ⟨h1, h2, h3⟩
   exact hs.2.2.2.2.2.2 e' h1 h2 h3
 
-/-- **SAĞ-İDEAL SIRALAMA VE KESİN İZ MONOTONLUĞU (`rightIdeal_proj_order_iff`)**:
-İki sağ ideal `I₁, I₂ ≤ A.hdgSub` ve izdüşümleri `e₁, e₂` için:
+/-- **RIGHT-IDEAL ORDERING AND STRICT TRACE MONOTONICITY (`rightIdeal_proj_order_iff`)**:
+For two right ideals `I₁, I₂ ≤ A.hdgSub` and their projections `e₁, e₂`:
 1. `I₁ ≤ I₂ ↔ e₁ * e₂ = e₁ ↔ e₂ * e₁ = e₁`;
 2. `I₁ ≤ I₂ → tr(e₁) ≤ tr(e₂)`;
-3. `I₁ < I₂ → tr(e₁) < tr(e₂)` (kesin iz ayrımı!). -/
+3. `I₁ < I₂ → tr(e₁) < tr(e₂)` (strict trace separation!). -/
 theorem rightIdeal_proj_order_iff
     (I₁ I₂ : Submodule ℚ A.hdgSub)
     (hI₁ : ∀ {r : A.hdgSub} (a : A.hdgSub), r ∈ I₁ → r * a ∈ I₁)
@@ -240,20 +240,20 @@ theorem rightIdeal_proj_order_iff
 
 end RickartBaerRightIdeal
 
--- === BÖLÜM 2: Kesin 4-Bloklu Peirce Ayrışımı ve İki-Yönlü İdeal Dikotomisi ===
+-- === SECTION 2: Exact 4-Block Peirce Decomposition and Two-Sided Ideal Dichotomy ===
 
 section PeirceFourBlock
 
-/-- Peirce `(1, 1)` bloğu: `B₁₁ = L ⊓ R = e_con · Hdg · e_con`. -/
+/-- Peirce `(1, 1)` block: `B₁₁ = L ⊓ R = e_con · Hdg · e_con`. -/
 def peirce11 : Submodule ℚ A.hdgSub := A.leftIdeal ⊓ A.rightIdeal
 
-/-- Peirce `(1, 2)` bloğu: `B₁₂ = R ⊓ L⊥ = e_con · Hdg · e_Ph`. -/
+/-- Peirce `(1, 2)` block: `B₁₂ = R ⊓ L⊥ = e_con · Hdg · e_Ph`. -/
 def peirce12 : Submodule ℚ A.hdgSub := A.rightIdeal ⊓ A.starOrtho A.leftIdeal
 
-/-- Peirce `(2, 1)` bloğu: `B₂₁ = L ⊓ R⊥ = e_Ph · Hdg · e_con`. -/
+/-- Peirce `(2, 1)` block: `B₂₁ = L ⊓ R⊥ = e_Ph · Hdg · e_con`. -/
 def peirce21 : Submodule ℚ A.hdgSub := A.leftIdeal ⊓ A.starOrtho A.rightIdeal
 
-/-- Peirce `(2, 2)` bloğu: `B₂₂ = P = e_Ph · Hdg · e_Ph`. -/
+/-- Peirce `(2, 2)` block: `B₂₂ = P = e_Ph · Hdg · e_Ph`. -/
 def peirce22 : Submodule ℚ A.hdgSub := A.phantomSector
 
 lemma mem_rightIdeal_iff_coniveauIdempotent_mul (x : A.hdgSub) :
@@ -311,7 +311,7 @@ lemma mem_starOrtho_leftIdeal_iff_mul_phantomIdempotent (x : A.hdgSub) :
     have hst := congrArg A.hdgStar h
     rwa [A.hdgStar_mul, hp_star] at hst
 
-/-- **KESİN 4-BLOKLU PEİRCE KARAKTERİZASYONU (`peirce_fourBlock_characterization`)**:
+/-- **EXACT 4-BLOCK PEIRCE CHARACTERIZATION (`peirce_fourBlock_characterization`)**:
 `B₁₁ = e_con · Hdg · e_con`, `B₁₂ = e_con · Hdg · e_Ph`, `B₂₁ = e_Ph · Hdg · e_con`,
 `B₂₂ = e_Ph · Hdg · e_Ph`. -/
 theorem peirce_fourBlock_characterization :
@@ -348,10 +348,10 @@ theorem peirce_fourBlock_characterization :
     · rintro ⟨a, rfl⟩
       exact ⟨by rw [mul_assoc, hc_sq], by rw [← mul_assoc, ← mul_assoc, hp_sq]⟩
 
-/-- **4-BLOKLU KARŞILIKLI DİKLİK VE TAM GERME TEOREMİ
+/-- **4-BLOCK PAIRWISE ORTHOGONALITY AND FULL SPANNING THEOREM
 (`peirce_fourBlock_pairwise_ortho_and_span`)**:
-`B₁₁, B₁₂, B₂₁, B₂₂` blokları karşılıklı `starInner`-diktir, `R = B₁₁ ⊔ B₁₂`,
-`R⊥ = B₂₁ ⊔ B₂₂`, `L = B₁₁ ⊔ B₂₁` ve `B₁₁ ⊔ B₁₂ ⊔ B₂₁ ⊔ B₂₂ = ⊤`! -/
+The blocks `B₁₁, B₁₂, B₂₁, B₂₂` are pairwise `starInner`-orthogonal, `R = B₁₁ ⊔ B₁₂`,
+`R⊥ = B₂₁ ⊔ B₂₂`, `L = B₁₁ ⊔ B₂₁`, and `B₁₁ ⊔ B₁₂ ⊔ B₂₁ ⊔ B₂₂ = ⊤`! -/
 theorem peirce_fourBlock_pairwise_ortho_and_span :
     (∀ x ∈ A.peirce11, ∀ y ∈ A.peirce12, A.starInner x y = 0) ∧
     (∀ x ∈ A.peirce11, ∀ y ∈ A.peirce21, A.starInner x y = 0) ∧
@@ -412,7 +412,7 @@ theorem peirce_fourBlock_pairwise_ortho_and_span :
     exact (A.isCompl_starOrtho A.rightIdeal).sup_eq_top
   exact ⟨ho11_12, ho11_21, ho11_22, ho12_21, ho12_22, ho21_22, hR_eq, hRo_eq, hL_eq, htop⟩
 
-/-- **KESİN 4-BLOK PEİRCE BOYUT KİMLİĞİ (`peirce_fourBlock_finrank_eq`)**:
+/-- **EXACT 4-BLOCK PEIRCE DIMENSION IDENTITY (`peirce_fourBlock_finrank_eq`)**:
 `dim_ℚ(Hdg) = dim_ℚ(L ⊓ R) + 2 · dim_ℚ(R ⊓ L⊥) + dim_ℚ(P)`! -/
 theorem peirce_fourBlock_finrank_eq :
     Module.finrank ℚ A.hdgSub =
@@ -466,13 +466,13 @@ theorem peirce_fourBlock_finrank_eq :
   change _ = _ + 2 * _ + Module.finrank ℚ A.peirce22
   omega
 
-/-- **İKİ-YÖNLÜ İDEAL 5-YOLLU TAM DENKLİĞİ (`rightIdeal_twoSided_iff_five_equiv`)**:
-Şu 5 koşul **BİREBİR DENKTİR**:
-1. `R` iki-yönlü idealdir (`∀ a r, r ∈ R → a * r ∈ R`),
+/-- **TWO-SIDED IDEAL 5-WAY FULL EQUIVALENCE (`rightIdeal_twoSided_iff_five_equiv`)**:
+The following 5 conditions are **MUTUALLY EQUIVALENT**:
+1. `R` is a two-sided ideal (`∀ a r, r ∈ R → a * r ∈ R`),
 2. `L = R`,
 3. `R ⊓ L⊥ = ⊥` (`peirce12 = ⊥`),
-4. `e_Ph` merkezîdir (`∀ x, x * e_Ph = e_Ph * x`),
-5. `e_con` merkezîdir (`∀ x, x * e_con = e_con * x`)! -/
+4. `e_Ph` is central (`∀ x, x * e_Ph = e_Ph * x`),
+5. `e_con` is central (`∀ x, x * e_con = e_con * x`)! -/
 theorem rightIdeal_twoSided_iff_five_equiv :
     (∀ (a : A.hdgSub) {r : A.hdgSub}, r ∈ A.rightIdeal → a * r ∈ A.rightIdeal) ↔
       A.leftIdeal = A.rightIdeal ∧
@@ -540,11 +540,11 @@ theorem rightIdeal_twoSided_iff_five_equiv :
 
 end PeirceFourBlock
 
--- === BÖLÜM 3: Merkezî vs. Köprülenebilir Hayalet, Simetri Çöküşü & Cauchy–Schwarz ===
+-- === SECTION 3: Central vs. Bridgeable Phantom, Symmetry Collapse & Cauchy–Schwarz ===
 
 section CentralVsBridgeablePhantom
 
-/-- `R`'nin ürettiği en küçük iki-yönlü ideal: `J := span_ℚ { a * r | a ∈ Hdg, r ∈ R }`. -/
+/-- Smallest two-sided ideal generated by `R`: `J := span_ℚ { a * r | a ∈ Hdg, r ∈ R }`. -/
 def twoSidedConiveauIdeal : Submodule ℚ A.hdgSub :=
   Submodule.span ℚ {x : A.hdgSub | ∃ (a r : A.hdgSub), r ∈ A.rightIdeal ∧ x = a * r}
 
@@ -574,27 +574,27 @@ lemma twoSidedConiveauIdeal_mul_left (b : A.hdgSub) {x : A.hdgSub}
   · intro u v _ _ hu hv; rw [mul_add]; exact Submodule.add_mem _ hu hv
   · intro q u _ hu; rw [mul_smul_comm]; exact Submodule.smul_mem _ q hu
 
-/-- `J = Hdg · R` iki-yönlü idealinin merkezî coniveau izdüşüm idempotenti `z_con`. -/
+/-- Central coniveau projection idempotent `z_con` of the two-sided ideal `J = Hdg · R`. -/
 def centralConiveauIdempotent : A.hdgSub :=
   A.rightIdealProj A.twoSidedConiveauIdeal A.twoSidedConiveauIdeal_mul_right
 
-/-- **MERKEZÎ HAYALET İDEMPOTENTİ (`z_Ph := 1 - z_con`)**:
-İki-yönlü coniveau idealinin (`Hdg · R`) tamamen göremediği salt-merkezî hayalet çekirdeği. -/
+/-- **CENTRAL PHANTOM IDEMPOTENT (`z_Ph := 1 - z_con`)**:
+The purely central phantom kernel completely invisible to the two-sided coniveau ideal (`Hdg · R`). -/
 def centralPhantomIdempotent : A.hdgSub :=
   1 - A.centralConiveauIdempotent
 
-/-- **KÖPRÜLENEBİLİR HAYALET İDEMPOTENTİ (`e_br := e_Ph - z_Ph`)**:
-`Hdg · R` iki-yönlü idealinin içinde kalıp yalnızca sol-sağ asimetrisinden kaynaklanan hayalet. -/
+/-- **BRIDGEABLE PHANTOM IDEMPOTENT (`e_br := e_Ph - z_Ph`)**:
+The phantom remaining inside the two-sided ideal `Hdg · R`, arising solely from left-right asymmetry. -/
 def bridgeablePhantomIdempotent : A.hdgSub :=
   A.phantomIdempotent - A.centralPhantomIdempotent
 
-/-- **MERKEZÎ vs. KÖPRÜLENEBİLİR HAYALET AYRİŞIM TEOREMİ
+/-- **CENTRAL vs. BRIDGEABLE PHANTOM DECOMPOSITION THEOREM
 (`central_and_bridgeable_phantom_decomp`)**:
-Her `ConiveauStarAlgebra` için `e_Ph = z_Ph + e_br`:
-1. `z_Ph` ve `e_br` karşılıklı dik öz-eşlenik idempotentlerdir (`z_Ph * e_br = e_br * z_Ph = 0`);
-2. `z_Ph` **merkezîdir** (`∀ x, x * z_Ph = z_Ph * x`);
-3. `e_Ph = z_Ph + e_br` ve `tr(e_Ph) = tr(z_Ph) + tr(e_br)` (`0 ≤ tr(z_Ph), 0 ≤ tr(e_br)`);
-4. `e_br = 0 ↔ ∀ x, x * e_Ph = e_Ph * x` (hayalet tamamen merkezîdir);
+For every `ConiveauStarAlgebra`, `e_Ph = z_Ph + e_br`:
+1. `z_Ph` and `e_br` are mutually orthogonal self-adjoint idempotents (`z_Ph * e_br = e_br * z_Ph = 0`);
+2. `z_Ph` is **central** (`∀ x, x * z_Ph = z_Ph * x`);
+3. `e_Ph = z_Ph + e_br` and `tr(e_Ph) = tr(z_Ph) + tr(e_br)` (`0 ≤ tr(z_Ph), 0 ≤ tr(e_br)`);
+4. `e_br = 0 ↔ ∀ x, x * e_Ph = e_Ph * x` (the phantom is purely central);
 5. `z_Ph = 0 ↔ 1 ∈ twoSidedConiveauIdeal`;
 6. `e_Ph = 0 ↔ z_Ph = 0 ∧ e_br = 0`! -/
 theorem central_and_bridgeable_phantom_decomp :
@@ -713,11 +713,11 @@ theorem central_and_bridgeable_phantom_decomp :
   exact ⟨⟨hzP_star', hzP_sq'⟩, ⟨heBr_star, heBr_sq⟩, ⟨hortho1, hortho2⟩, hzP_central,
     ⟨hadd, htr_add, hzP_nn, heBr_nn⟩, heBr_zero_iff, hzP_zero_iff, hboth⟩
 
-/-- **SİMETRİ-GÜÇLENDİRMELİ HAYALET ÇÖKÜŞ TEOREMİ
+/-- **SYMMETRY-ENHANCED PHANTOM COLLAPSE THEOREM
 (`phantom_vanishes_of_leftInvariant_subalg_generates_unit`)**:
-Bir alt-cebir `S ≤ A.hdgSub`, sağ ideali soldan koruyorsa (`∀ s ∈ S, ∀ r ∈ R, s * r ∈ R`) ve
-`span_ℚ { s * r | s ∈ S, r ∈ R }` içinde sağ-tersinir bir eleman (veya doğrudan `1`) varsa,
-**hayalet sektörü tamamen çöker**: `e_Ph = 0`, `P = ⊥`, `R = ⊤`! -/
+If a subalgebra `S ≤ A.hdgSub` preserves the right ideal from the left (`∀ s ∈ S, ∀ r ∈ R, s * r ∈ R`) and
+`span_ℚ { s * r | s ∈ S, r ∈ R }` contains a right-invertible element (or `1` directly),
+then **the phantom sector collapses completely**: `e_Ph = 0`, `P = ⊥`, `R = ⊤`! -/
 theorem phantom_vanishes_of_leftInvariant_subalg_generates_unit
     (S : Subalgebra ℚ A.hdgSub)
     (hInv : ∀ s ∈ S, ∀ r ∈ A.rightIdeal, s * r ∈ A.rightIdeal)
@@ -738,9 +738,9 @@ theorem phantom_vanishes_of_leftInvariant_subalg_generates_unit
   have he0 : A.phantomIdempotent = 0 := hbot.2.2.1.mpr h1R
   exact ⟨he0, hbot.1.mpr he0, hbot.2.2.2.1.mp h1R⟩
 
-/-- **BASİT CEBİR İKİ-YÖNLÜ İDEAL DİKOTOMİSİ (`phantom_eq_bot_of_simple_twoSided_ne_bot`)**:
-`A.hdgSub` basit cebir (yalnızca `⊥` ve `⊤` iki-yönlü ideallere sahip) ve `R ≠ ⊥` iki-yönlü ise
-`P = ⊥` ve `e_Ph = 0`! -/
+/-- **SIMPLE ALGEBRA TWO-SIDED IDEAL DICHOTOMY (`phantom_eq_bot_of_simple_twoSided_ne_bot`)**:
+If `A.hdgSub` is a simple algebra (having only `⊥` and `⊤` as two-sided ideals) and `R ≠ ⊥` is two-sided, then
+`P = ⊥` and `e_Ph = 0`! -/
 theorem phantom_eq_bot_of_simple_twoSided_ne_bot
     (hSimple : ∀ I : Submodule ℚ A.hdgSub,
       (∀ (a : A.hdgSub) {r : A.hdgSub}, r ∈ I → a * r ∈ I) →
@@ -755,8 +755,8 @@ theorem phantom_eq_bot_of_simple_twoSided_ne_bot
     have he0 := A.phantomSector_eq_bot_iff.2.2.1.mpr h1R
     exact ⟨he0, A.phantomSector_eq_bot_iff.1.mpr he0⟩
 
-/-- **CAUCHY–SCHWARZ EŞİTSİZLİĞİ (`starInner_cauchy_schwarz`)**:
-Her `x, y ∈ A.hdgSub` için `⟨x, y⟩² ≤ ⟨x, x⟩ · ⟨y, y⟩`. -/
+/-- **CAUCHY–SCHWARZ INEQUALITY (`starInner_cauchy_schwarz`)**:
+For every `x, y ∈ A.hdgSub`, `⟨x, y⟩² ≤ ⟨x, x⟩ · ⟨y, y⟩`. -/
 theorem starInner_cauchy_schwarz (x y : A.hdgSub) :
     (A.starInner x y) ^ 2 ≤ A.starInner x x * A.starInner y y := by
   by_cases hy : y = 0
@@ -782,8 +782,8 @@ theorem starInner_cauchy_schwarz (x y : A.hdgSub) :
     have hmul := mul_le_mul_of_nonneg_right (sub_nonneg.mp hnn) (le_of_lt hyy)
     rwa [div_mul_cancel₀ _ hyy.ne'] at hmul
 
-/-- **HAYALET İZ ÜST SINIRI (`phantomTrace_sq_le_trace_mul_norm`)**:
-Her `x ∈ A.hdgSub` için `tr(e_Ph · x)² ≤ tr(e_Ph) · tr(x⋆ · x)`. -/
+/-- **PHANTOM TRACE UPPER BOUND (`phantomTrace_sq_le_trace_mul_norm`)**:
+For every `x ∈ A.hdgSub`, `tr(e_Ph · x)² ≤ tr(e_Ph) · tr(x⋆ · x)`. -/
 theorem phantomTrace_sq_le_trace_mul_norm (x : A.hdgSub) :
     (A.hdgTr (A.phantomIdempotent * x)) ^ 2 ≤
       A.hdgTr A.phantomIdempotent * A.starInner x x := by
@@ -799,13 +799,13 @@ theorem phantomTrace_sq_le_trace_mul_norm (x : A.hdgSub) :
 
 end CentralVsBridgeablePhantom
 
--- === BÖLÜM 4: Kategorik & Künneth Cebirsel İşlemler (prod, tensorProd, corner, Hom) ===
+-- === SECTION 4: Categorical & Künneth Algebraic Operations (prod, tensorProd, corner, Hom) ===
 
 section CategoricalAndKunnethOps
 
-/-- **DİREKT ÇARPIM (`ConiveauStarAlgebra.prod`)**:
-`A × B` bileşen bazında involüsyon, toplam iz `tr(a, b) = tr_A(a) + tr_B(b)` ve sağ ideal
-`R_A × R_B` ile bir `ConiveauStarAlgebra` olur. -/
+/-- **DIRECT PRODUCT (`ConiveauStarAlgebra.prod`)**:
+`A × B` becomes a `ConiveauStarAlgebra` with componentwise involution, sum trace `tr(a, b) = tr_A(a) + tr_B(b)`, and right ideal
+`R_A × R_B`. -/
 def prod (A B : ConiveauStarAlgebra.{u}) : ConiveauStarAlgebra.{u} where
   carrier := A.carrier × B.carrier
   starOp :=
@@ -846,8 +846,8 @@ def prod (A B : ConiveauStarAlgebra.{u}) : ConiveauStarAlgebra.{u} where
     ⟨A.rightIdeal_mul_right ⟨a.val.1, a.prop.1⟩ hr.1,
      B.rightIdeal_mul_right ⟨a.val.2, a.prop.2⟩ hr.2⟩
 
-/-- **DİREKT ÇARPIM HAYALET TOPLAMSALLIĞI (`prod_phantom_iff`)**:
-`e_Ph(A × B) = (e_Ph(A), e_Ph(B))`, `tr(e_Ph(A × B)) = tr(e_Ph(A)) + tr(e_Ph(B))` ve
+/-- **DIRECT PRODUCT PHANTOM ADDITIVITY (`prod_phantom_iff`)**:
+`e_Ph(A × B) = (e_Ph(A), e_Ph(B))`, `tr(e_Ph(A × B)) = tr(e_Ph(A)) + tr(e_Ph(B))`, and
 `P(A × B) = ⊥ ↔ P(A) = ⊥ ∧ P(B) = ⊥`! -/
 theorem prod_phantom_iff (A B : ConiveauStarAlgebra.{u}) :
     let AB := ConiveauStarAlgebra.prod A B
@@ -921,9 +921,9 @@ theorem prod_phantom_iff (A B : ConiveauStarAlgebra.{u}) :
     · rintro ⟨hA0, hB0⟩; rw [hA0, hB0, add_zero]
   exact ⟨hval, htr, hiff⟩
 
-/-- **SONLU BOYUTLU `starInner`-ORTOGONAL TABAN VARLIĞI (`exists_starOrtho_basis`)**:
-Her `W : Submodule ℚ A.hdgSub` alt uzayı sonlu bir sıfırsız `starInner`-ortogonal tabana sahiptir
-ve her `w ∈ W` bu tabanda kesin dik izdüşüm toplamı olarak açılır. -/
+/-- **EXISTENCE OF FINITE-DIMENSIONAL `starInner`-ORTHOGONAL BASIS (`exists_starOrtho_basis`)**:
+Every subspace `W : Submodule ℚ A.hdgSub` has a finite nonzero `starInner`-orthogonal basis,
+and every `w ∈ W` expands in this basis as an exact orthogonal projection sum. -/
 theorem exists_starOrtho_basis (W : Submodule ℚ A.hdgSub) :
     ∃ (n : ℕ) (b : Fin n → A.hdgSub),
       (∀ i, b i ∈ W ∧ b i ≠ 0) ∧
@@ -1011,17 +1011,17 @@ theorem exists_starOrtho_basis (W : Submodule ℚ A.hdgSub) :
         _ = c • v + ∑ j : Fin k, (A.starInner w (b' j) / A.starInner (b' j) (b' j)) • b' j := by
           rw [hexp']
 
-/-- `A ⊗_ℚ B` üzerinde `hdgSub` çarpım gömmesi `A.hdgSub ⊗ B.hdgSub →ₐ[ℚ] A.carrier ⊗ B.carrier`. -/
+/-- Product embedding of `hdgSub` on `A ⊗_ℚ B`: `A.hdgSub ⊗ B.hdgSub →ₐ[ℚ] A.carrier ⊗ B.carrier`. -/
 def tensorProdHdgMap (A B : ConiveauStarAlgebra.{u}) :
     A.hdgSub ⊗[ℚ] B.hdgSub →ₐ[ℚ] A.carrier ⊗[ℚ] B.carrier :=
   Algebra.TensorProduct.map A.hdgSub.val B.hdgSub.val
 
-/-- `A ⊗_ℚ B` üzerinde yıldız involüsyonu `(a ⊗ b)⋆ = a⋆ ⊗ b⋆`. -/
+/-- Star involution `(a ⊗ b)⋆ = a⋆ ⊗ b⋆` on `A ⊗_ℚ B`. -/
 def tensorProdStarOp (A B : ConiveauStarAlgebra.{u}) :
     A.carrier ⊗[ℚ] B.carrier →ₗ[ℚ] A.carrier ⊗[ℚ] B.carrier :=
   TensorProduct.map A.starOp B.starOp
 
-/-- `A ⊗_ℚ B` üzerinde çarpımsal iz `tr(a ⊗ b) = tr_A(a) · tr_B(b)`. -/
+/-- Multiplicative trace `tr(a ⊗ b) = tr_A(a) · tr_B(b)` on `A ⊗_ℚ B`. -/
 def tensorProdTr (A B : ConiveauStarAlgebra.{u}) : A.carrier ⊗[ℚ] B.carrier →ₗ[ℚ] ℚ :=
   TensorProduct.lift
     (LinearMap.mk₂ ℚ (fun a b ↦ A.tr a * B.tr b)
@@ -1038,10 +1038,10 @@ lemma tensorProdTr_tmul (A B : ConiveauStarAlgebra.{u}) (a : A.carrier) (b : B.c
     tensorProdTr A B (a ⊗ₜ[ℚ] b) = A.tr a * B.tr b :=
   TensorProduct.lift.tmul a b
 
-/-- **KÜNNETH TENSÖR ÇARPIMI (`ConiveauStarAlgebra.tensorProd`)**:
-İki `ConiveauStarAlgebra`'nın tensör çarpımı `A ⊗_ℚ B`, çarpımsal iz `tr_A ⊗ tr_B` (ortogonal
-taban açılımıyla pozitif tanımlı!), `(a ⊗ b)⋆ = a⋆ ⊗ b⋆` ve sağ ideal
-`R_{A ⊗ B} = (R_A ⊗ Hdg_B) ⊔ (Hdg_A ⊗ R_B)` ile yine bir `ConiveauStarAlgebra` olur! -/
+/-- **KÜNNETH TENSOR PRODUCT (`ConiveauStarAlgebra.tensorProd`)**:
+The tensor product `A ⊗_ℚ B` of two `ConiveauStarAlgebra`s, equipped with the multiplicative trace `tr_A ⊗ tr_B` (positive
+definite via orthogonal basis expansion!), `(a ⊗ b)⋆ = a⋆ ⊗ b⋆`, and right ideal
+`R_{A ⊗ B} = (R_A ⊗ Hdg_B) ⊔ (Hdg_A ⊗ R_B)`, is again a `ConiveauStarAlgebra`! -/
 def tensorProd (A B : ConiveauStarAlgebra.{u}) : ConiveauStarAlgebra.{u} where
   carrier := A.carrier ⊗[ℚ] B.carrier
   starOp := tensorProdStarOp A B
@@ -1196,8 +1196,8 @@ def tensorProd (A B : ConiveauStarAlgebra.{u}) : ConiveauStarAlgebra.{u} where
     · intro u v _ _ hu hv; rw [add_mul]; exact Submodule.add_mem _ hu hv
     · intro q u _ hu; rw [smul_mul_assoc]; exact Submodule.smul_mem _ q hu
 
-/-- **KÜNNETH HAYALET İDEMPOTENT ÇARPIMSALLIĞI (`tensorProd_phantomIdempotent_eq`)**:
-Her iki `ConiveauStarAlgebra` `A, B` için:
+/-- **KÜNNETH PHANTOM IDEMPOTENT MULTIPLICATIVITY (`tensorProd_phantomIdempotent_eq`)**:
+For any two `ConiveauStarAlgebra`s `A, B`:
 1. `(A ⊗ B).phantomIdempotent = e_Ph(A) ⊗ e_Ph(B)`,
 2. `tr_{A ⊗ B}(e_Ph(A ⊗ B)) = tr_A(e_Ph(A)) · tr_B(e_Ph(B))`! -/
 theorem tensorProd_phantomIdempotent_eq (A B : ConiveauStarAlgebra.{u}) :
@@ -1295,9 +1295,9 @@ theorem tensorProd_phantomIdempotent_eq (A B : ConiveauStarAlgebra.{u}) :
   rw [hp_eq]
   exact tensorProdTr_tmul A B A.phantomIdempotent.val B.phantomIdempotent.val
 
-/-- **KÜNNETH HAYALET YOKOLUŞ YASASI (`tensorProd_phantom_iff`)**:
-`P(A ⊗ B) = ⊥ ↔ P(A) = ⊥ ∨ P(B) = ⊥` — iki çarpandan BİRİNDE hayalet yoksa çarpımda hayalet
-otomatik sıfırdır (geometrik `B × ℙ¹` olgusunun saf soyut cebir yasası!). -/
+/-- **KÜNNETH PHANTOM VANISHING LAW (`tensorProd_phantom_iff`)**:
+`P(A ⊗ B) = ⊥ ↔ P(A) = ⊥ ∨ P(B) = ⊥` — if ONE of the two factors has no phantom, the phantom in the product
+is automatically zero (the pure abstract-algebraic law behind the geometric `B × ℙ¹` phenomenon!). -/
 theorem tensorProd_phantom_iff (A B : ConiveauStarAlgebra.{u}) :
     (ConiveauStarAlgebra.tensorProd A B).phantomSector = ⊥ ↔
       A.phantomSector = ⊥ ∨ B.phantomSector = ⊥ := by
@@ -1307,7 +1307,7 @@ theorem tensorProd_phantom_iff (A B : ConiveauStarAlgebra.{u}) :
     B.phantomSector_eq_bot_iff.1, B.phantomSector_eq_bot_iff.2.1,
     (tensorProd_phantomIdempotent_eq A B).2, mul_eq_zero]
 
-/-- Köşe alt-cebiri `p A p` için `Ring` yapısı (`0` yeni `structure`). -/
+/-- `Ring` instance for the corner subalgebra `p A p` (`0` new `structure`s). -/
 @[instance_reducible]
 def cornerRing (A : ConiveauStarAlgebra.{u}) (p : A.hdgSub) (hp_sq : p * p = p) :
     Ring {x : A.carrier // p.val * x * p.val = x} where
@@ -1363,7 +1363,7 @@ def cornerRing (A : ConiveauStarAlgebra.{u}) (p : A.hdgSub) (hp_sq : p * p = p) 
   zero_mul _ := Subtype.ext (zero_mul _)
   mul_zero _ := Subtype.ext (mul_zero _)
 
-/-- Köşe alt-cebiri `p A p` için `Algebra ℚ` yapısı (`0` yeni `structure`). -/
+/-- `Algebra ℚ` instance for the corner subalgebra `p A p` (`0` new `structure`s). -/
 @[instance_reducible]
 def cornerAlgebra (A : ConiveauStarAlgebra.{u}) (p : A.hdgSub) (hp_sq : p * p = p) :
     @Algebra ℚ {x : A.carrier // p.val * x * p.val = x} _ (cornerRing A p hp_sq).toSemiring :=
@@ -1405,9 +1405,9 @@ def cornerAlgebra (A : ConiveauStarAlgebra.{u}) (p : A.hdgSub) (hp_sq : p * p = 
       change q • x.val = (q • p.val) * x.val
       rw [smul_mul_assoc, hpx]) }
 
-/-- **KÖŞE SIKIŞTIRMASI (`ConiveauStarAlgebra.corner`)**:
-Her öz-eşlenik idempotent `p ∈ A.hdgSub` (`p² = p`, `p⋆ = p`) için `p A p` köşe alt-cebiri
-`R_{pAp} = {x ∈ p·Hdg·p | x ∈ R_A}` sağ idealiyle yine bir `ConiveauStarAlgebra` olur! -/
+/-- **CORNER COMPRESSION (`ConiveauStarAlgebra.corner`)**:
+For every self-adjoint idempotent `p ∈ A.hdgSub` (`p² = p`, `p⋆ = p`), the corner subalgebra `p A p`
+with right ideal `R_{pAp} = {x ∈ p·Hdg·p | x ∈ R_A}` is again a `ConiveauStarAlgebra`! -/
 def corner (A : ConiveauStarAlgebra.{u}) (p : A.hdgSub)
     (hp_sq : p * p = p) (hp_star : A.hdgStar p = p) : ConiveauStarAlgebra.{u} :=
   letI : Ring {x : A.carrier // p.val * x * p.val = x} := cornerRing A p hp_sq
@@ -1452,8 +1452,8 @@ def corner (A : ConiveauStarAlgebra.{u}) (p : A.hdgSub)
     rightIdeal_mul_right := fun {r} a hr ↦
       A.rightIdeal_mul_right ⟨a.val.val, a.prop⟩ hr }
 
-/-- **MERKEZÎ KÖŞE SIKIŞTIRMASI HAYALET YASASI (`corner_phantom_iff_of_central`)**:
-`p ∈ Z(A.hdgSub)` merkezî öz-eşlenik idempotent ise:
+/-- **CENTRAL CORNER COMPRESSION PHANTOM LAW (`corner_phantom_iff_of_central`)**:
+If `p ∈ Z(A.hdgSub)` is a central self-adjoint idempotent:
 1. `(A.corner p).phantomIdempotent.val.val = (p * A.phantomIdempotent).val`,
 2. `tr(e_Ph(p A p)) = tr(p · e_Ph(A))`,
 3. `P(p A p) = ⊥ ↔ p ∈ A.rightIdeal`! -/
@@ -1542,17 +1542,17 @@ theorem corner_phantom_iff_of_central (A : ConiveauStarAlgebra.{u}) (p : A.hdgSu
     rfl
   exact ⟨hval, htr, hiff⟩
 
-/-- **CONIVEAU YILDIZ-CEBİR HOMOMORFİZMASI (`IsConiveauStarHom`)** (`Prop`, `0 structure`):
-Birimli bir `ℚ`-cebir morfizması `f : A.carrier →ₐ[ℚ] B.carrier` involüsyonla değişiyor,
-`hdgSub`'ı koruyor ve `R_A`'yı `R_B`'ye taşıyorsa coniveau yıldız-homomorfizmasıdır. -/
+/-- **CONIVEAU STAR-ALGEBRA HOMOMORPHISM (`IsConiveauStarHom`)** (`Prop`, `0 structure`):
+A unital `ℚ`-algebra morphism `f : A.carrier →ₐ[ℚ] B.carrier` is a coniveau star-homomorphism if it commutes with the involution,
+preserves `hdgSub`, and maps `R_A` into `R_B`. -/
 def IsConiveauStarHom (A B : ConiveauStarAlgebra.{u}) (f : A.carrier →ₐ[ℚ] B.carrier) : Prop :=
   (∀ x : A.carrier, f (A.starOp x) = B.starOp (f x)) ∧
   (∀ x : A.carrier, x ∈ A.hdgSub → f x ∈ B.hdgSub) ∧
   (∀ r : A.hdgSub, r ∈ A.rightIdeal →
     ∃ hrB : f r.val ∈ B.hdgSub, (⟨f r.val, hrB⟩ : B.hdgSub) ∈ B.rightIdeal)
 
-/-- **HOMOMORFİZMA ALTINDA HAYALET İTMESİ (`phantom_pushforward_of_coniveauStarHom`)**:
-Birimli herhangi bir `IsConiveauStarHom A B f` altında `P(A) = ⊥ → P(B) = ⊥` ve
+/-- **PHANTOM PUSHFORWARD UNDER HOMOMORPHISM (`phantom_pushforward_of_coniveauStarHom`)**:
+Under any unital `IsConiveauStarHom A B f`, `P(A) = ⊥ → P(B) = ⊥` and
 `e_Ph(B) = 0`! -/
 theorem phantom_pushforward_of_coniveauStarHom {A B : ConiveauStarAlgebra.{u}}
     (f : A.carrier →ₐ[ℚ] B.carrier) (hf : IsConiveauStarHom A B f)
@@ -1568,9 +1568,9 @@ theorem phantom_pushforward_of_coniveauStarHom {A B : ConiveauStarAlgebra.{u}}
   have he0 := B.phantomSector_eq_bot_iff.2.2.1.mpr h1B
   exact ⟨B.phantomSector_eq_bot_iff.1.mpr he0, he0⟩
 
-/-- **YANSITICI HOMOMORFİZMA ALTINDA HAYALET İNİŞİ
+/-- **PHANTOM DESCENT UNDER A REFLECTING HOMOMORPHISM
 (`phantom_descent_of_reflecting_coniveauStarHom`)**:
-`f` sağ ideali yansıtıyorsa (`f(x) ∈ R_B → x ∈ R_A`), o zaman `P(B) = ⊥ → P(A) = ⊥`! -/
+If `f` reflects the right ideal (`f(x) ∈ R_B → x ∈ R_A`), then `P(B) = ⊥ → P(A) = ⊥`! -/
 theorem phantom_descent_of_reflecting_coniveauStarHom {A B : ConiveauStarAlgebra.{u}}
     (f : A.carrier →ₐ[ℚ] B.carrier) (hf : IsConiveauStarHom A B f)
     (hRefl : ∀ x : A.hdgSub,

@@ -9,11 +9,11 @@ public import HodgeConjecture
 public import Tests.SolutionHarness
 
 /-!
-# Birim ve Tutarlılık Testleri (`Tests.SanityTests`)
+# Unit and Consistency Tests (`Tests.SanityTests`)
 
-Bu dosya, Faz 0 ve Faz 1 kapsamında kurduğumuz Hodge yapısı, polarizasyon/yarı-basitlik,
-lineer Kähler / `𝔰𝔩₂` ve Weil tipi Abelian fourfold tanımlarının somut örnekler üzerinde
-doğru çalıştığını makine-denetimli olarak test eder.
+This file provides machine-checked tests verifying that the definitions of Hodge structure,
+polarization/semi-simplicity, linear Kähler / `𝔰𝔩₂`, and Weil-type Abelian fourfolds
+constructed in Phase 0 and Phase 1 work correctly on concrete examples.
 -/
 
 @[expose] public section
@@ -25,32 +25,32 @@ namespace HodgeConjecture.Tests
 open HodgeConjecture HodgeConjecture.ComplexGeometry HodgeConjecture.Cohomology
 open HodgeConjecture.Cycles HodgeConjecture.Statement HodgeConjecture.Research
 
--- === TEST 1: Tate Hodge Yapısı ℚ(-p) ve Hodge Sınıfları ===
+-- === TEST 1: Tate Hodge Structure ℚ(-p) and Hodge Classes ===
 
-/-- `ℚ(-1)` Tate Hodge yapısında `1` elemanı gerçekten bir `(1, 1)` Hodge sınıfıdır. -/
+/-- In the `ℚ(-1)` Tate Hodge structure, the element `1` is indeed a `(1, 1)` Hodge class. -/
 example : tateUnit 1 ∈ (tateHodgeStructure 1).hodgeClasses :=
   tateUnit_mem_hodgeClasses 1
 
-/-- Her `v ∈ Hdg^p(V)` sınıfı için bir Tate morfizması `ℚ(-p) → V` vardır. -/
+/-- For every class `v ∈ Hdg^p(V)`, there exists a Tate morphism `ℚ(-p) → V`. -/
 example {p : ℤ} (V : PureHodgeStructure (2 * p)) (v : V.carrier) (hv : v ∈ V.hodgeClasses) :
     ∃ f : HodgeMorphism (tateHodgeStructure p) V, f.toLinearMap (tateUnit p) = v :=
   (mem_hodgeClasses_iff_exists_tateMorphism V v).mp hv
 
--- === TEST 2: Hodge Filtrasyonu Monotonluğu ve Kompleks Eşlenik ===
+-- === TEST 2: Monotonicity of the Hodge Filtration and Complex Conjugation ===
 
-/-- Hodge filtrasyonu azalandır: `p₁ ≤ p₂ → F^{p₂} ≤ F^{p₁}`. -/
+/-- The Hodge filtration is decreasing: `p₁ ≤ p₂ → F^{p₂} ≤ F^{p₁}`. -/
 example {k : ℤ} (V : PureHodgeStructure k) :
     V.hodgeFiltration 2 ≤ V.hodgeFiltration 1 :=
   V.hodgeFiltration_antitone (by decide : (1 : ℤ) ≤ 2)
 
-/-- Kompleksleştirme üzerindeki eşlenik iki kez uygulandığında kimliktir. -/
+/-- Conjugation on the complexification is the identity when applied twice. -/
 example (x : Complexification ℚ) :
     complexificationConj ℚ (complexificationConj ℚ x) = x :=
   complexificationConj_involutive x
 
--- === TEST 3: ℝ² Üzerinde J(x,y) = (-y,x) ve V_ℂ = V^{1,0} ⊕ V^{0,1} Ayrışması ===
+-- === TEST 3: J(x,y) = (-y,x) on ℝ² and the Decomposition V_ℂ = V^{1,0} ⊕ V^{0,1} ===
 
-/-- `ℝ × ℝ` üzerinde 90° döndürme `J(x, y) = (-y, x)` bir `AlmostComplexStructure` örneğidir. -/
+/-- The 90° rotation `J(x, y) = (-y, x)` on `ℝ × ℝ` is an instance of `AlmostComplexStructure`. -/
 def standardR2AlmostComplex : AlmostComplexStructure (ℝ × ℝ) where
   J :=
     { toFun := fun p ↦ (-p.2, p.1)
@@ -63,19 +63,19 @@ def standardR2AlmostComplex : AlmostComplexStructure (ℝ × ℝ) where
   J_sq := by
     ext <;> simp
 
-/-- `ℝ²` kompleksleştirmesi `V^{1,0} ⊕ V^{0,1}` olarak doğrudan toplama ayrılır. -/
+/-- The complexification of `ℝ²` decomposes as a direct sum `V^{1,0} ⊕ V^{0,1}`. -/
 example : IsCompl standardR2AlmostComplex.V10 standardR2AlmostComplex.V01 :=
   standardR2AlmostComplex.isCompl_V10_V01
 
--- === TEST 4: Boyut n = 1 Lefschetz 𝔰𝔩₂ Üçlüsü ve Hard Lefschetz Testi ===
+-- === TEST 4: Dimension n = 1 Lefschetz 𝔰𝔩₂ Triple and Hard Lefschetz Test ===
 
-/-- `stdDim1Lefschetz` somut örneği Mathlib'in `IsSl2Triple` yapısını sağlar. -/
+/-- The concrete instance `stdDim1Lefschetz` satisfies Mathlib's `IsSl2Triple` structure. -/
 example :
     @IsSl2Triple (Module.End ℂ Dim1Exterior) LieRing.ofAssociativeRing
       stdDim1Lefschetz.H stdDim1Lefschetz.Λ stdDim1Lefschetz.L :=
   stdDim1Lefschetz.isSl2Triple
 
-/-- Boyut `1`'de `x = (1, 0, 0) ∈ P^0` ilkel sınıfı için `L¹ x ≠ 0` ve `L² x = 0`. -/
+/-- In dimension `1`, for the primitive class `x = (1, 0, 0) ∈ P^0`, `L¹ x ≠ 0` and `L² x = 0`. -/
 example :
     (stdDim1Lefschetz.L ^ 1) ((1, (0, 0), 0) : Dim1Exterior) ≠ 0 := by
   refine stdDim1Lefschetz.hardLefschetz_primitive_ne_zero (k := 0) (by decide) ?_ ?_ (by decide)
@@ -93,29 +93,29 @@ example :
   change stdDim1Lefschetz.Λ (1, (0, 0), 0) = 0
   ext <;> simp [stdDim1Lefschetz]
 
--- === TEST 5: Polarize Hodge Yapılarında Yarı-Basitlik Testi ===
+-- === TEST 5: Semi-Simplicity Test for Polarized Hodge Structures ===
 
-/-- Her polarize Hodge yapısında her Hodge alt-yapısının Hodge-uyumlu tümleyeni vardır. -/
+/-- In every polarized Hodge structure, every Hodge substructure has a Hodge-compatible complement. -/
 example {k : ℤ} (V : PolarizedHodgeStructure k) (W : HodgeSubstructure V.toPureHodgeStructure) :
     ∃ W' : HodgeSubstructure V.toPureHodgeStructure, IsCompl W.toSubmodule W'.toSubmodule :=
   V.exists_hodge_complement W
 
--- === TEST 6: Weil Tipi Abelian Fourfold ve Weil Sınıfları Bidegree (2, 2) Testi ===
+-- === TEST 6: Weil-Type Abelian Fourfold and Bidegree (2, 2) Test for Weil Classes ===
 
-/-- İmza `(2, 2)` Weil tipi Abelian fourfold üzerinde tüm Weil sınıfları `H^{2,2}` içindedir. -/
+/-- On a signature `(2, 2)` Weil-type Abelian fourfold, all Weil classes lie in `H^{2,2}`. -/
 example (W : WeilTypeAbelianFourfold) :
     W.weilPlusSpace ⊔ W.weilMinusSpace ≤ W.exteriorH22 :=
   W.weilSpace_le_exteriorH22
 
--- === TEST 7: Eşboyut-1 Döngüler ve Sıfır Hodge Uzayı Testi ===
+-- === TEST 7: Codimension-1 Cycles and Zero Hodge Space Test ===
 
-/-- `p = 1` eşboyutlu döngü tanımı, Mathlib'in `IsWeilDivisor` tanımıyla birebir aynıdır. -/
+/-- The definition of a codimension `p = 1` cycle coincides identically with Mathlib's `IsWeilDivisor` definition. -/
 example {X : AlgebraicGeometry.Scheme} (c : AlgebraicGeometry.AlgebraicCycle X ℚ) :
     IsCodimCycle 1 c ↔ AlgebraicGeometry.AlgebraicCycle.IsWeilDivisor c :=
   isCodimCycle_one_iff_isWeilDivisor
 
-/-- Resmi sıfır-serbest-alanlı `ClayHodgeConjecture`: `Hdg^p(X) = ⊥` olduğunda o eşboyutta
-otomatik sağlanır. -/
+/-- Formal zero-free-space `ClayHodgeConjecture`: when `Hdg^p(X) = ⊥`, it holds automatically
+in that codimension. -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     (h : (smoothProjective_canonicalPureHodgeStructureEven (d := d)
@@ -123,60 +123,60 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d p : ℕ) (toSpecC : X ⟶ SpecComp
     SatisfiesClayHodgeConjectureAt d toSpecC p :=
   satisfiesClayHodgeConjectureAt_of_hodgeClasses_eq_bot d toSpecC p h
 
--- === TEST 8: Faz 2 — Kollár Tam Sayı vs Rasyonel ve Q⁸ Modeli ===
+-- === TEST 8: Phase 2 — Kollár Integral vs Rational and the Q⁸ Model ===
 
-/-- `m = 3` için tam sayı Hodge başarısız, rasyonel Hodge başarılıdır. -/
+/-- For `m = 3`, integral Hodge fails while rational Hodge succeeds. -/
 example : ¬ Function.Surjective (kollarDivisibilityWitness 3).clZ :=
   kollarDivisibility_fails_integral (by decide)
 
 example : Function.Surjective (kollarDivisibilityWitness 3).clQ :=
   kollarDivisibility_holds_rational (by decide)
 
-/-- Somut `Q8` modelinin boyutu 8, `J_K² = -1` ve Riemann formu dejenere değildir. -/
+/-- The concrete `Q8` model has dimension 8, `J_K² = -1`, and its Riemann form is non-degenerate. -/
 example : Module.finrank ℚ Q8 = 8 := finrank_Q8
 example : q8ImagQuadOp ^ 2 = -(1 : Module.End ℚ Q8) := q8ImagQuadOp_sq
 example : q8RiemannForm.Nondegenerate := q8RiemannForm_nondegenerate
 
--- === TEST 9: Faz 3 — K3 Basitlik, Keyfi Diskriminant Q¹² Sixfold ve Yarı-Düzenlilik ===
+-- === TEST 9: Phase 3 — K3 Simplicity, Arbitrary Discriminant Q¹² Sixfold, and Semi-Regularity ===
 
-/-- Keyfi diskriminant `d = 7` için 12-boyutlu `Q12` modeli `J_K² = -7 · id` sağlar. -/
+/-- For arbitrary discriminant `d = 7`, the 12-dimensional `Q12` model satisfies `J_K² = -7 · id`. -/
 example : Module.finrank ℚ Q12 = 12 := finrank_Q12
 example : (q12ImagQuadOp 7) ^ 2 = (-7 : ℚ) • (1 : Module.End ℚ Q12) := q12ImagQuadOp_sq 7
 example : q12RiemannForm.Nondegenerate := q12RiemannForm_nondegenerate
 
-/-- K3 aşkın kafesi `T(S)_ℚ` basittir: hiçbir öz sıfırdan farklı Hodge alt-yapısı yoktur. -/
+/-- The K3 transcendental lattice `T(S)_ℚ` is simple: it has no proper nonzero Hodge substructure. -/
 example (S : K3SurfaceHodgeData) (W : HodgeSubstructure S.H2.toPureHodgeStructure)
     (hWT : W.toSubmodule ≤ S.transcendental.toSubmodule) :
     W.toSubmodule = ⊥ ∨ W.toSubmodule = S.transcendental.toSubmodule :=
   S.transcendental_simple W hWT
 
-/-- Yarı-düzenlilik haritası birebir ise yatay deformasyon engeli sıfırdır. -/
+/-- If the semi-regularity map is injective, the horizontal deformation obstruction vanishes. -/
 example (S : SemiRegularityPackage) (hSR : Function.Injective S.semiRegularityMap)
     (obs : S.ObsSpace) (hH : S.semiRegularityMap obs = 0) : obs = 0 :=
   obstruction_vanishes_of_semiRegular S hSR hH
 
--- === TEST 10: Faz 4 — 3 Bağımsız Kol (Direkt Toplam, K3 Bölüm Cebiri, Kusur Modülü) ===
+-- === TEST 10: Phase 4 — 3 Independent Branches (Direct Sum, K3 Division Algebra, Defect Module) ===
 
-/-- Direkt toplam `ℚ(-1) ⊕ ℚ(-1)` üzerinde `(1, 1)` bir Hodge sınıfıdır. -/
+/-- On the direct sum `ℚ(-1) ⊕ ℚ(-1)`, `(1, 1)` is a Hodge class. -/
 example :
     ((tateUnit 1, tateUnit 1) : ((tateHodgeStructure 1).directSum (tateHodgeStructure 1)).carrier) ∈
       ((tateHodgeStructure 1).directSum (tateHodgeStructure 1)).hodgeClasses :=
   (mem_hodgeClasses_directSum_iff _ _ _ _).mpr
     ⟨tateUnit_mem_hodgeClasses 1, tateUnit_mem_hodgeClasses 1⟩
 
-/-- Basit Hodge yapısında her sıfırdan farklı Hodge endomorfizması tersinirdir. -/
+/-- In a simple Hodge structure, every nonzero Hodge endomorphism is invertible. -/
 example {k : ℤ} {V : PureHodgeStructure k} (hV : PureHodgeStructure.IsSimple V)
     (φ : HodgeEndSubalgebra V) (hφ : φ ≠ 0) :
     ∃ ψ : HodgeEndSubalgebra V, φ * ψ = 1 ∧ ψ * φ = 1 :=
   exists_hodgeEnd_inv_of_ne_zero hV φ hφ
 
--- === TEST 11: Faz 5 — Rosati/Cayley CM–RM & Dört-Kare Kaldırma ===
+-- === TEST 11: Phase 5 — Rosati/Cayley CM–RM & Four-Square Lifting ===
 
-/-- Pozitif rasyonel `7/3` dört rasyonel karenin toplamıdır (Lagrange). -/
+/-- The positive rational `7/3` is a sum of four rational squares (Lagrange). -/
 example : ∃ r₁ r₂ r₃ r₄ : ℚ, r₁ ^ 2 + r₂ ^ 2 + r₃ ^ 2 + r₄ ^ 2 = (7 : ℚ) / 3 :=
   rat_sum_four_squares (by norm_num)
 
-/-- Asal boyutlu basit Hodge yapısında 2-boyutlu alt-cebir tüm `End_HS(V)` cebirine çöker. -/
+/-- In a prime-dimensional simple Hodge structure, a 2-dimensional subalgebra collapses to the entire algebra `End_HS(V)`. -/
 example {k : ℤ} {V : PureHodgeStructure k} [Module.Finite ℚ V.carrier]
     (hV : PureHodgeStructure.IsSimple V)
     (hprime : Nat.Prime (Module.finrank ℚ (HodgeEndSubalgebra V)))
@@ -184,16 +184,16 @@ example {k : ℤ} {V : PureHodgeStructure k} [Module.Finite ℚ V.carrier]
     A = ⊤ :=
   endSubalgebra_eq_top_of_prime_dim hV hprime A hge2
 
--- === TEST 12: Faz 6 — Evrensel İkileme, Kuga–Satake Clifford & Voisin Köşegen Ayrışması ===
+-- === TEST 12: Phase 6 — Universal Doubling, Kuga–Satake Clifford & Voisin Diagonal Decomposition ===
 
-/-- Herhangi bir sonlu boyutlu polarize Hodge yapısında `1 + φ† * φ` tersinirdir. -/
+/-- In any finite-dimensional polarized Hodge structure, `1 + φ† * φ` is invertible. -/
 example {k : ℤ} (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHodgeStructure.carrier]
     (φ : HodgeEndSubalgebra V.toPureHodgeStructure) :
     ∃ ψ : HodgeEndSubalgebra V.toPureHodgeStructure,
       (1 + rosatiAdjoint V φ * φ) * ψ = 1 ∧ ψ * (1 + rosatiAdjoint V φ * φ) = 1 :=
   rosati_one_add_mul_self_exists_inv V φ
 
-/-- Herhangi bir Hodge endomorfizması `V ⊕ V` Clifford cebiri otomorfizmasına taşınır. -/
+/-- Any Hodge endomorphism lifts to an automorphism of the Clifford algebra of `V ⊕ V`. -/
 example {k : ℤ} (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHodgeStructure.carrier]
     (φ : HodgeEndSubalgebra V.toPureHodgeStructure) :
     ∃ (U : HodgeEndSubalgebra (polarizedDirectSum V V).toPureHodgeStructure)
@@ -208,21 +208,21 @@ example {k : ℤ} (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHod
           CliffordAlgebra.ι (polarizedQuadraticForm (polarizedDirectSum V V)) (U.val x) :=
   hodgeEnd_lifts_to_doubled_clifford_aut V φ
 
--- === TEST 13: Faz 7 — Kuga–Satake J_KS² = -1, Beşinci Derece IVHS & SO_HS det = 1 ===
+-- === TEST 13: Phase 7 — Kuga–Satake J_KS² = -1, Quintic IVHS & SO_HS det = 1 ===
 
-/-- Kuga–Satake 2-düzleminin `J_KS` bivektörü `J_KS² = -1` denklemini sağlar. -/
+/-- The bivector `J_KS` of the Kuga–Satake 2-plane satisfies the equation `J_KS² = -1`. -/
 example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
     kugaSatakeBivector P * kugaSatakeBivector P = -1 :=
   kugaSatakeBivector_sq P
 
-/-- Beşinci derece (`d = 5`) 4-katlı IVHS modelinde hiçbir sıfırdan farklı ilkel `(2,2)` sınıfı
-yatay değildir. -/
+/-- In the quintic (`d = 5`) 4-fold IVHS model, no nonzero primitive `(2,2)` class
+is horizontal. -/
 example :
     quinticIVHSTestbed.flatPrimitive = ⊥ ∧
       ∀ α : quinticIVHSTestbed.P22, α ≠ 0 → quinticIVHSTestbed.hodgeLocusTangent α < ⊤ :=
   quinticIVHSTestbed_rigid
 
-/-- Evrensel ikileme Cayley izometrisi `SO_HS(V ⊕ V)` içindedir (`det = 1`). -/
+/-- The universal doubling Cayley isometry lies in `SO_HS(V ⊕ V)` (`det = 1`). -/
 example {k : ℤ} (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHodgeStructure.carrier]
     (φ : HodgeEndSubalgebra V.toPureHodgeStructure) :
     ∃ U, IsHodgeIsometry (V := polarizedDirectSum V V) (W := polarizedDirectSum V V)
@@ -232,9 +232,9 @@ example {k : ℤ} (V : PolarizedHodgeStructure k) [Module.Finite ℚ V.toPureHod
         (2 : ℚ) • (1 : HodgeEndSubalgebra (polarizedDirectSum V V).toPureHodgeStructure) :=
   universal_doubling_special_orthogonal_lift V φ
 
--- === TEST 14: Faz 8 — Cartan–Dieudonné Spin, Hodge Loci Eşboyutu & İkilenmiş J_+ Teoremi ===
+-- === TEST 14: Phase 8 — Cartan–Dieudonné Spin, Hodge Loci Codimension & Doubled J_+ Theorem ===
 
-/-- Cartan–Dieudonné Clifford yansıması: `-ι(v) * ι(x) * (Q(v,v)⁻¹ • ι(v)) = ι(ρ_v(x))`. -/
+/-- Cartan–Dieudonné Clifford reflection: `-ι(v) * ι(x) * (Q(v,v)⁻¹ • ι(v)) = ι(ρ_v(x))`. -/
 example {m : ℤ} (V : PolarizedHodgeStructure (2 * m))
     {v : V.toPureHodgeStructure.carrier} (hv : V.polarization.form v v ≠ 0)
     (x : V.toPureHodgeStructure.carrier) :
@@ -244,24 +244,24 @@ example {m : ℤ} (V : PolarizedHodgeStructure (2 * m))
       CliffordAlgebra.ι (polarizedQuadraticForm V) (householderReflection V v x) :=
   clifford_twisted_conj_eq_reflection V hv x
 
-/-- Kübik 4-katlı Hassett bölen teoremi: `dim P^{1,3} = 1` ise her ilkel sınıf için
+/-- Cubic 4-fold Hassett divisor theorem: if `dim P^{1,3} = 1`, then for every primitive class,
 `codim T_α ≤ 1`. -/
 example (I : FourfoldIVHSPackage) [Module.Finite ℂ I.P13]
     (h13 : Module.finrank ℂ I.P13 = 1) (α : I.P22) :
     Module.finrank ℂ (I.TDef ⧸ I.hodgeLocusTangent α) ≤ 1 :=
   cubic_hodgeLocus_codim_le_one I h13 α
 
-/-- İkilenmiş Kuga–Satake idempotenti `P_+` ve karmaşık yapısı `J_+`:
-`P_+² = P_+` ve `J_+² = -P_+`. -/
+/-- Doubled Kuga–Satake idempotent `P_+` and complex structure `J_+`:
+`P_+² = P_+` and `J_+² = -P_+`. -/
 example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
     doubledIdempotent P * doubledIdempotent P = doubledIdempotent P ∧
       doubledJPlus P * doubledJPlus P = -(doubledIdempotent P) :=
   ⟨doubledIdempotent_sq P, doubledJPlus_sq P⟩
 
--- === TEST 15: Faz 9 — Cayley–Spin Emilimi, Gerçel RM Özdeğerleri & Kübik–Beşli Eşboyut Farkı ===
+-- === TEST 15: Phase 9 — Cayley–Spin Absorption, Real RM Eigenvalues & Cubic–Quintic Codimension Gap ===
 
-/-- Doğrusal çapraz-bivektör `K = q₂ B₁ + q₁ B₂`, `J_+` ve `P_+` elemanlarını iki taraftan
-yok eder. -/
+/-- The linear cross-bivector `K = q₂ B₁ + q₁ B₂` annihilates `J_+` and `P_+` from both
+sides. -/
 example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
     doubledK P * doubledJPlus P = 0 ∧
     doubledJPlus P * doubledK P = 0 ∧
@@ -269,13 +269,13 @@ example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
     doubledIdempotent P * doubledK P = 0 :=
   doubledK_annihilates_JPlus_and_idempotent P
 
-/-- İkilenmiş Kuga–Satake toplananı `ℝ ⊗ M_+`, `J_+` altında `V^{1,0} ⊕ V^{0,1}` olarak ayrışır. -/
+/-- The doubled Kuga–Satake summand `ℝ ⊗ M_+` decomposes as `V^{1,0} ⊕ V^{0,1}` under `J_+`. -/
 example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
     IsCompl (doubledSummandAlmostComplex P).V10 (doubledSummandAlmostComplex P).V01 :=
   doubledSummand_isCompl_V10_V01 P
 
-/-- Kübik 4-katlıda eşboyut `≤ 1` iken beşinci derece 4-katlıda eşboyut `= 2 > 1` olan sınıf
-vardır. -/
+/-- While in the cubic 4-fold the codimension is `≤ 1`, in the quintic 4-fold there exists a class
+with codimension `= 2 > 1`. -/
 example :
     Module.finrank ℂ
       (cubicIVHSTestbed.TDef ⧸ cubicIVHSTestbed.hodgeLocusTangent (1 : ℂ)) = 1 ∧
@@ -284,36 +284,36 @@ example :
         quinticIVHSTestbed.hodgeLocusTangent ((1 : ℂ), (1 : ℂ))) = 2 :=
   ⟨cubicIVHSTestbed_unit_codim_eq_one, quinticIVHSTestbed_diag_codim_eq_two⟩
 
--- === TEST 16: Faz 10 — Kiral Kuga–Satake İkiliği, Spin Çarpanları & Kübik–Beşli Yalıtım ===
+-- === TEST 16: Phase 10 — Chiral Kuga–Satake Duality, Spin Factors & Cubic–Quintic Isolation ===
 
-/-- `Cl⁺(V ⊕ V)` kiral toplananların direkt toplamıdır: `Cl⁺(V ⊕ V) = M_+ ⊕ M_-`. -/
+/-- `Cl⁺(V ⊕ V)` is the direct sum of chiral summands: `Cl⁺(V ⊕ V) = M_+ ⊕ M_-`. -/
 example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
     IsCompl (doubledKugaSatakeSummand P) (doubledMinusSummand P) :=
   isCompl_doubledChiralSummands P
 
-/-- Cayley–Spin rotoru `J_+` ile değişirken `J_-` üzerinde `Σ(μ)` ile `Σ̄(μ)`'yü
-eşlenik-örgüleyerek çevirir. -/
+/-- The Cayley–Spin rotor commutes with `J_+`, while on `J_-` it transforms `Σ(μ)` into `Σ̄(μ)`
+by conjugate-braiding. -/
 example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) (μ : ℚ) :
     cayleySpinRotor P μ * doubledJPlus P = doubledJPlus P * cayleySpinRotor P μ ∧
       cayleySpinRotor P μ * doubledJMinus P = doubledJMinus P * cayleySpinRotorConj P μ :=
   ⟨(cayleySpinRotor_chiral_dichotomy P μ).1, (cayleySpinRotor_chiral_dichotomy P μ).2.2.2.1⟩
 
-/-- Kübik 4-katlıda hiçbir ilkel sınıf yalıtılmış değildir (`T_α ≠ ⊥`); beşlide
-`T_{(1,1)} = ⊥` olur. -/
+/-- In the cubic 4-fold no primitive class is isolated (`T_α ≠ ⊥`); in the quintic,
+`T_{(1,1)} = ⊥`. -/
 example (α : cubicIVHSTestbed.P22) :
     cubicIVHSTestbed.hodgeLocusTangent α ≠ ⊥ ∧
       quinticIVHSTestbed.hodgeLocusTangent ((1 : ℂ), (1 : ℂ)) = ⊥ :=
   ⟨(cubicIVHSTestbed_tangent_ne_bot α).2, quinticIVHSTestbed_diag_tangent_eq_bot⟩
 
--- === TEST 17: Faz 11 — de Rham–Dolbeault–Kähler Δ_d = 2 Δ_{∂̄}, Chow–GAGA & ℍ_- Kuaterniyon ===
+-- === TEST 17: Phase 11 — de Rham–Dolbeault–Kähler Δ_d = 2 Δ_{∂̄}, Chow–GAGA & ℍ_- Quaternion ===
 
-/-- Kähler manifold paketinde de Rham harmonik formlar ile Dolbeault harmonik formlar çakışır:
+/-- In the Kähler manifold package, de Rham harmonic forms and Dolbeault harmonic forms coincide:
 `ker Δ_d = ker Δ_{∂̄}`. -/
 example (K : KahlerLaplacianPackage) :
     LinearMap.ker K.laplacianDeRham = LinearMap.ker K.laplacianDbar :=
   (kahler_harmonic_deRham_eq_dolbeault K).1
 
-/-- Eksi-kiral toplananda `(J_-, K_-, IJ_-)` üçlüsü Hamilton kuaterniyon ilişkilerini sağlar. -/
+/-- In the minus-chiral summand, the triple `(J_-, K_-, IJ_-)` satisfies the Hamilton quaternion relations. -/
 example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
     doubledJMinus P * doubledJMinus P = -(doubledMinusIdempotent P) ∧
     doubledKMinus P * doubledKMinus P = -(doubledMinusIdempotent P) ∧
@@ -321,24 +321,24 @@ example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) :
     doubledIJMinus P * doubledIJMinus P = -(doubledMinusIdempotent P) :=
   minusChirality_quaternion_relations P
 
-/-- 4-düzlem Cayley–Spin rotoru `Σ(μ)` tüm `Cl⁺(V ⊕ V)` üzerinde `Σ(μ)⁻¹` ile
-iki yönlü tersinirdir. -/
+/-- The 4-plane Cayley–Spin rotor `Σ(μ)` is two-sided invertible by `Σ(μ)⁻¹` on all of
+`Cl⁺(V ⊕ V)`. -/
 example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) (μ : ℚ) :
     cayleySpinRotor P μ * cayleySpinRotorInv P μ = 1 ∧
       cayleySpinRotorInv P μ * cayleySpinRotor P μ = 1 :=
   ⟨(cayleySpinRotor_mul_conj_and_inv P μ).2.2.1, (cayleySpinRotor_mul_conj_and_inv P μ).2.2.2⟩
 
--- === TEST 18: Faz 12 — Weil 6-Katlı Simplektik Cayley İzometrisi, Tek Tanık GAGA & Frölicher ===
+-- === TEST 18: Phase 12 — Weil 6-Fold Symplectic Cayley Isometry, Single Witness GAGA & Frölicher ===
 
-/-- Keyfi diskriminant `d = 7` için bile `U_K(7)` operatörü `Q12` üzerinde tam simplektik
-Riemann izometrisidir (`E(U_K(7) u, U_K(7) v) = E(u, v)`). -/
+/-- Even for arbitrary discriminant `d = 7`, the operator `U_K(7)` is a full symplectic
+Riemann isometry on `Q12` (`E(U_K(7) u, U_K(7) v) = E(u, v)`). -/
 example (u v : Q12) :
     q12RiemannForm (q12CayleySymplecticOp 7 u) (q12CayleySymplecticOp 7 v) =
       q12RiemannForm u v :=
   q12CayleySymplecticOp_preserves_riemannForm (by norm_num) u v
 
-/-- İki-dereceli Kähler harmonik paketinde her de Rham harmonik formun `(p, q)` bileşeni hem
-Dolbeault hem de Rham harmoniktir. -/
+/-- In the bigraded Kähler harmonic package, the `(p, q)` component of every de Rham harmonic form is both
+Dolbeault and de Rham harmonic. -/
 example (B : BigradedKahlerHarmonicPackage) (p q : ℕ) {ω : B.Forms}
     (hω : ω ∈ LinearMap.ker B.laplacianDeRham) :
     B.bidegreeProj p q ω ∈ LinearMap.ker B.laplacianDbar ∧
@@ -346,19 +346,18 @@ example (B : BigradedKahlerHarmonicPackage) (p q : ℕ) {ω : B.Forms}
   ⟨(frolicher_harmonic_bidegree_proj_mem B p q hω).1,
    (frolicher_harmonic_bidegree_proj_mem B p q hω).2.2⟩
 
-/-- Poincaré–Lelong akım paketinde kalibre edilmiş her `(p, p)`-akımının kohomoloji sınıfı
-Chow–GAGA üzerinden otomatik cebirseldir. -/
+/-- In the Poincaré–Lelong current package, the cohomology class of every calibrated `(p, p)`-current
+is automatically algebraic via Chow–GAGA. -/
 example {X : AlgebraicGeometry.Scheme.{0}} {d : ℕ} {toSpecC : X ⟶ SpecComplex.{0}}
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     {p : ℕ} (P : PoincareLelongPackage d toSpecC p) (T : P.Currents) :
     P.currentClass T ∈ canonicalAlgebraicClasses d toSpecC p :=
   algebraic_of_poincareLelong_current P T
 
--- === TEST 19: Faz 13 — 4-Düzlem Cayley–Spin Rotasyonu, Eşdeğerli 4-Katlı IVHS & 6-Katlı ===
+-- === TEST 19: Phase 13 — 4-Plane Cayley–Spin Rotation, Equivariant 4-Fold IVHS & 6-Fold ===
 
-/-- `Cl(V ⊕ V)` içinde 4-düzlem Cayley–Spin rotoru `Σ(μ)` ile iç konjugasyon `ι(e₁, 0)` taban
-vektörünü rasyonel Cayley rotasyonu `((1 - μ²)/(1 + μ²)) • ι(e₁, 0) + (2μ/(1 + μ²)) • ι(0, e₁)`
-görüntüsüne götürür. -/
+/-- In `Cl(V ⊕ V)`, inner conjugation by the 4-plane Cayley–Spin rotor `Σ(μ)` maps the basis
+vector `ι(e₁, 0)` to the rational Cayley rotation `((1 - μ²)/(1 + μ²)) • ι(e₁, 0) + (2μ/(1 + μ²)) • ι(0, e₁)`. -/
 example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) (μ : ℚ) :
     let W := polarizedDirectSum V V
     let a₁ := CliffordAlgebra.ι (polarizedQuadraticForm W)
@@ -369,36 +368,36 @@ example {k : ℤ} {V : PolarizedHodgeStructure k} (P : KugaSatakePlane V) (μ : 
       ((1 - μ ^ 2) / (1 + μ ^ 2)) • a₁ + ((2 * μ) / (1 + μ ^ 2)) • b₁ :=
   (cayleySpinRotor_fourPlane_vector_rotation P μ).1
 
-/-- Beşinci derece (`d = 5`) 4-katlı `quinticIVHSTestbed` içinde köşegen sınıf `(1, 1)` tamamen
-yalıtılmışken (`T_{(1,1)} = ⊥`), yansıma-değişmez sınıf `(1, 0)` simetri-korumalı pozitif boyutlu
-Hodge lokusuna sahiptir (`T_{(1,0)} ≠ ⊥`). -/
+/-- In the quintic (`d = 5`) 4-fold `quinticIVHSTestbed`, while the diagonal class `(1, 1)` is completely
+isolated (`T_{(1,1)} = ⊥`), the reflection-invariant class `(1, 0)` has a symmetry-protected
+positive-dimensional Hodge locus (`T_{(1,0)} ≠ ⊥`). -/
 example :
     quinticIVHSTestbed.hodgeLocusTangent ((1 : ℂ), (1 : ℂ)) = ⊥ ∧
       quinticIVHSTestbed.hodgeLocusTangent ((1 : ℂ), (0 : ℂ)) ≠ ⊥ :=
   ⟨quinticIVHSTestbed_reflection_dichotomy.1, quinticIVHSTestbed_reflection_dichotomy.2.2.2.2⟩
 
--- === TEST 20: Faz 14 — Adım 1 & Adım 2 Mimari Temizliği (singularHomologyFunctor & degree) ===
+-- === TEST 20: Phase 14 — Step 1 & Step 2 Architectural Cleanup (singularHomologyFunctor & degree) ===
 
-/-- Her pürüzsüz projektif `toSpecC : X ⟶ Spec ℂ` için kanonik saf `ℚ`-Hodge yapısının taşıyıcısı
-tanım gereği (`rfl`) Mathlib'in `singularHomologyFunctor` yapısından inşa edilen
-`RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * p)` uzayıdır. -/
+/-- For every smooth projective `toSpecC : X ⟶ Spec ℂ`, the carrier of the canonical pure `ℚ`-Hodge structure
+is by definition (`rfl`) the space `RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * p)`
+constructed from Mathlib's `singularHomologyFunctor`. -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC] :
     (smoothProjective_canonicalPureHodgeStructureEven (d := d) (toSpecC := toSpecC) p).carrier =
       RationalSingularCohomology (TopCat.of (ComplexPoints toSpecC)) (2 * p) :=
   rfl
 
-/-- Herhangi bir indirgenemez `p`-eşboyutlu nokta `η ∈ X` için kanonik döngü sınıfı dönüşümü
-`smoothProjective_canonicalCycleClassMap p ≠ 0` sağlanır. -/
+/-- For any irreducible `p`-codimensional point `η ∈ X`, the canonical cycle class map satisfies
+`smoothProjective_canonicalCycleClassMap p ≠ 0`. -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     (η : X) (hη : Order.coheight η = (p : ℕ∞)) :
     smoothProjective_canonicalCycleClassMap (d := d) (toSpecC := toSpecC) p ≠ 0 :=
   canonicalCycleClassMap_ne_zero_of_irreducible d toSpecC η hη
 
-/-- `Spec ℂ` üzerinde temel 0-döngü `1 · [pt]` Mathlib'in `AlgebraicCycle.degree (𝟙 SpecComplex)`
-dönüşümü altında `1` derecesine sahiptir ve sıfır-serbest-alanlı resmi Clay Hodge Varsayımı tüm
-eşboyutlarda koşulsuz sağlanır. -/
+/-- Over `Spec ℂ`, the fundamental 0-cycle `1 · [pt]` has degree `1` under Mathlib's
+`AlgebraicCycle.degree (𝟙 SpecComplex)` map, and the zero-free-field formal Clay Hodge Conjecture holds
+unconditionally in all codimensions. -/
 example :
     AlgebraicGeometry.AlgebraicCycle.degree
       (CategoryTheory.CategoryStruct.id SpecComplex.{0})
@@ -406,21 +405,21 @@ example :
     SatisfiesClayHodgeConjecture (d := 0) (CategoryTheory.CategoryStruct.id SpecComplex.{0}) :=
   ⟨specComplexUnitCycle_degree, satisfiesClayHodgeConjecture_specComplex.{0}⟩
 
--- === TEST 21: Faz 15 — ℂ-Noktalarından Türetilmiş analyticSpace & Derece Kalibrasyonu ===
+-- === TEST 21: Phase 15 — analyticSpace Derived from ℂ-Points & Degree Calibration ===
 
-/-- Her `toSpecC : X ⟶ Spec ℂ` ve her `x : ComplexPoints toSpecC` için kalıntı alanı derecesi
-`1`'dir ve `q · [x.toSchemePoint]` döngüsünün `AlgebraicCycle.degree` değeri `q`'dur. -/
+/-- For every `toSpecC : X ⟶ Spec ℂ` and every `x : ComplexPoints toSpecC`, the residue field degree
+is `1`, and the `AlgebraicCycle.degree` value of the cycle `q · [x.toSchemePoint]` is `q`. -/
 example {X : AlgebraicGeometry.Scheme.{0}} {toSpecC : X ⟶ SpecComplex.{0}} [CompactSpace X]
     (x : ComplexPoints toSpecC) (q : ℚ) :
     toSpecC.residueDegree x.toSchemePoint = 1 ∧
       AlgebraicGeometry.AlgebraicCycle.degree toSpecC (x.pointCycle q) = q :=
   ⟨x.residueDegree_toSchemePoint, x.degree_pointCycle q⟩
 
--- === TEST 22: Madde 1 & Madde 2 — Gerçek Projektiflik (Proj) & Kanonik Analitik Topoloji ===
+-- === TEST 22: Item 1 & Item 2 — Genuine Projectivity (Proj) & Canonical Analytic Topology ===
 
-/-- Her pürüzsüz projektif `toSpecC : X ⟶ Spec ℂ` için gerçek projektiflik
-(`IsProjectiveOverSpecC`), tamlık (`IsProper`), analitik kompaktlık & Hausdorffluk ve Zariski
-sürekliliği sıfır serbest alanla otomatik türetilir. -/
+/-- For every smooth projective `toSpecC : X ⟶ Spec ℂ`, genuine projectivity
+(`IsProjectiveOverSpecC`), properness (`IsProper`), analytic compactness & Hausdorffness, and Zariski
+continuity are automatically derived with zero free fields. -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC] :
     IsProjectiveOverSpecC toSpecC ∧
@@ -431,9 +430,9 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d : ℕ) (toSpecC : X ⟶ SpecComple
   ⟨inferInstance, inferInstance, inferInstance, inferInstance,
     continuous_toSchemePoint_of_isProjective toSpecC⟩
 
-/-- Kanonik analitik topoloji gömülme seçiminden tamamen bağımsızdır ve her projektif kapalı
-gömülme `e : X ↪ ℙ^N_ℂ` karmaşık analitik uzayda kapalı topolojik gömülme (`IsClosedEmbedding`)
-verir; ayrıca her `Spec ℂ`-morfizması otomatik analitik süreklidir. -/
+/-- The canonical analytic topology is completely independent of the choice of embedding, and every projective closed
+embedding `e : X ↪ ℙ^N_ℂ` yields a closed topological embedding (`IsClosedEmbedding`) in the complex analytic
+space; moreover, every `Spec ℂ`-morphism is automatically analytically continuous. -/
 example {X Y : AlgebraicGeometry.Scheme.{0}}
     {toSpecX : X ⟶ SpecComplex.{0}} {toSpecY : Y ⟶ SpecComplex.{0}}
     [IsProjectiveOverSpecC toSpecX] [IsProjectiveOverSpecC toSpecY]
@@ -445,9 +444,9 @@ example {X Y : AlgebraicGeometry.Scheme.{0}}
   ⟨canonicalAnalyticTopology_eq e, e.isClosedEmbedding_analyticEmbedding,
     continuous_map_of_isProjective f hf⟩
 
-/-- Ayrık topoloji (`⊥`) tuzağının kapatılması: `ℙ¹_ℂ` ve `ℙ²_ℂ` üzerinde kanonik analitik topoloji
-kompakt, Hausdorff, bağlantılı, `ℂℙ^N` ile homeomorfik ve kanıtlı olarak **ayrık değildir**
-(`¬ DiscreteTopology`); sınır durumu `N = 0` için ise `ℙ⁰_ℂ ≅ Spec ℂ` izomorfizması geçerlidir. -/
+/-- Closing the discrete topology (`⊥`) trap: on `ℙ¹_ℂ` and `ℙ²_ℂ`, the canonical analytic topology
+is compact, Hausdorff, connected, homeomorphic to `ℂℙ^N`, and provably **not discrete**
+(`¬ DiscreteTopology`); in the boundary case `N = 0`, the isomorphism `ℙ⁰_ℂ ≅ Spec ℂ` holds. -/
 example :
     CategoryTheory.IsIso (projSpaceToSpecC.{0} 0) ∧
       IsProjectiveOverSpecC (CategoryTheory.CategoryStruct.id SpecComplex.{0}) ∧
@@ -463,7 +462,7 @@ example :
     not_discreteTopology_projSpaceComplex (N := 2) (by decide),
     ⟨projSpaceCanonicalHomeomorph.{0} 1⟩⟩
 
-/-- Kimlik morfizması tekil kohomoloji geri-çekimini kimlik olarak indükler. -/
+/-- The identity morphism induces the identity on singular cohomology pullback. -/
 example {X : AlgebraicGeometry.Scheme.{0}} (toSpecC : X ⟶ SpecComplex.{0})
     [IsProjectiveOverSpecC toSpecC] (p : ℕ) :
     singularCohomologyPullback
@@ -471,13 +470,12 @@ example {X : AlgebraicGeometry.Scheme.{0}} (toSpecC : X ⟶ SpecComplex.{0})
       LinearMap.id :=
   singularCohomologyPullback_id _ (2 * p)
 
-/-- **Evrensel Ayrık-Olmama, `ℙ^N_ℂ` Pürüzsüzlüğü ve Afin Öklid `ℂ^N` Haritaları**:
-(1) `1 ≤ d` olan boştan farklı her pürüzsüz projektif `toSpecC : X ⟶ Spec ℂ` için
-`ComplexPoints toSpecC` boştan farklı, sonsuz ve asla ayrık değildir (`¬ DiscreteTopology`).
-(2) Her `N` için `ℙ^N_ℂ` pürüzsüz (`SmoothOfRelativeDimension N`) olup her standart afin açık
-`D₊(X_i)(ℂ)` kanonik analitik topolojide Öklid `Fin N → ℂ` uzayıyla homeomorfiktir.
-(3) Kapalı alt-şemalar projektifliği korur ve kapalı analitik gömülme (`IsClosedEmbedding`)
-verir. -/
+/-- **Universal Non-Discreteness, Smoothness of `ℙ^N_ℂ`, and Affine Euclidean `ℂ^N` Charts**:
+(1) For every nonempty smooth projective `toSpecC : X ⟶ Spec ℂ` with `1 ≤ d`,
+`ComplexPoints toSpecC` is nonempty, infinite, and never discrete (`¬ DiscreteTopology`).
+(2) For every `N`, `ℙ^N_ℂ` is smooth (`SmoothOfRelativeDimension N`), and every standard affine open
+`D₊(X_i)(ℂ)` is homeomorphic in the canonical analytic topology to the Euclidean space `Fin N → ℂ`.
+(3) Closed subschemes preserve projectivity and yield a closed analytic embedding (`IsClosedEmbedding`). -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     [Nonempty X] (hdim : 1 ≤ d)
@@ -498,8 +496,8 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d : ℕ) (toSpecC : X ⟶ SpecComple
    ⟨projChartHomeomorph.{0} 2 (0 : Fin 3)⟩,
    isProjectiveOverSpecC_of_isClosedImmersion i rfl⟩
 
-/-- Kapalı alt-şema gömülmesi analitik kapalı gömülme (`IsClosedEmbedding`), `Spec ℂ`-izomorfizması
-ise analitik homeomorfizma (`≃ₜ`) indükler. -/
+/-- A closed subscheme embedding induces a closed analytic embedding (`IsClosedEmbedding`), while a `Spec ℂ`-isomorphism
+induces an analytic homeomorphism (`≃ₜ`). -/
 example {Z X : AlgebraicGeometry.Scheme.{0}}
     {toSpecZ : Z ⟶ SpecComplex.{0}} {toSpecX : X ⟶ SpecComplex.{0}}
     [IsProjectiveOverSpecC toSpecZ] [IsProjectiveOverSpecC toSpecX]
@@ -511,11 +509,11 @@ example {Z X : AlgebraicGeometry.Scheme.{0}}
   ⟨isClosedEmbedding_map_of_isClosedImmersion i hi,
    ⟨homeomorph_of_iso_of_isProjective e he⟩⟩
 
--- === TEST 23: Faz 16 — Alt-Faz 3A (ℙ^N_ℂ Kompleks Manifold & Fubini–Study) & Alt-Faz 4B-1 ===
+-- === TEST 23: Phase 16 — Sub-Phase 3A (ℙ^N_ℂ Complex Manifold & Fubini–Study) & Sub-Phase 4B-1 ===
 
 open scoped Manifold ContDiff in
-/-- Alt-Faz 3A: `ℙ^N_ℂ(ℂ)` ve `ℂℙ^N` üzerinde gerçek Mathlib `ChartedSpace (Fin N → ℂ)` ve
-holomorfik `IsManifold 𝓘(ℂ, Fin N → ℂ) ω` örnekleri ile global holomorfik rijitlik (Liouville). -/
+/-- Sub-Phase 3A: Genuine Mathlib `ChartedSpace (Fin N → ℂ)` and holomorphic
+`IsManifold 𝓘(ℂ, Fin N → ℂ) ω` instances on `ℙ^N_ℂ(ℂ)` and `ℂℙ^N`, together with global holomorphic rigidity (Liouville). -/
 example (N : ℕ) (f : ComplexPoints (projSpaceToSpecC.{0} N) → ℂ)
     (hf : MDifferentiable (𝓘(ℂ, Fin N → ℂ)) (𝓘(ℂ, ℂ)) f) :
     IsManifold (𝓘(ℂ, Fin N → ℂ)) ω (ComplexPoints (projSpaceToSpecC.{0} N)) ∧
@@ -524,8 +522,8 @@ example (N : ℕ) (f : ComplexPoints (projSpaceToSpecC.{0} N) → ℂ)
       ∃ c : ℂ, ∀ x, f x = c :=
   ⟨inferInstance, inferInstance, inferInstance, holomorphic_on_projSpace_is_const hf⟩
 
-/-- Alt-Faz 3A: Fubini–Study Hermit metriğinin ölçek/radyal değişmezliği, Hermit simetrisi,
-kesin pozitif-tanımlılığı ve Kähler `(1, 1)`-formu özellikleri. -/
+/-- Sub-Phase 3A: Scale/radial invariance, Hermitian symmetry, strict positive-definiteness,
+and Kähler `(1, 1)`-form properties of the Fubini–Study Hermitian metric. -/
 example (N : ℕ) (c a b : ℂ) (hc : c ≠ 0) (Z U V : Fin (N + 1) → ℂ)
     (z u v : Fin N → ℂ) (hu : u ≠ 0) :
     fubiniStudyHomogForm (c • Z) (c • U) (c • V) = fubiniStudyHomogForm Z U V ∧
@@ -541,10 +539,10 @@ example (N : ℕ) (c a b : ℂ) (hc : c ≠ 0) (Z U V : Fin (N + 1) → ℂ)
    (fubiniStudyKahlerForm_properties z u v).2.1,
    (fubiniStudyKahlerForm_properties z u v).2.2 hu⟩
 
-/-- Alt-Faz 4B-1: Alexander–Whitney tekil cup product, `d² = 0`, dereceli Leibniz kuralı,
-`ℚ` üzerinde Evrensel Katsayı İzomorfizması (`singularCohomologyEquivRational`), sürekli
-haritalarda cup-product funktoriyelliği (`rationalSingularCupProduct_pullback`) ve doğrudan
-`ComplexPoints` üzerinde kanonik Lefschetz operatörü (`canonicalLefschetzOp`). -/
+/-- Sub-Phase 4B-1: Alexander–Whitney singular cup product, `d² = 0`, graded Leibniz rule,
+Universal Coefficient Isomorphism over `ℚ` (`singularCohomologyEquivRational`), cup-product
+functoriality under continuous maps (`rationalSingularCupProduct_pullback`), and canonical
+Lefschetz operator directly on `ComplexPoints` (`canonicalLefschetzOp`). -/
 example {X Y : AlgebraicGeometry.Scheme.{0}}
     {toSpecX : X ⟶ SpecComplex.{0}} {toSpecY : Y ⟶ SpecComplex.{0}}
     [IsProjectiveOverSpecC toSpecX] [IsProjectiveOverSpecC toSpecY]
@@ -572,13 +570,13 @@ example {X Y : AlgebraicGeometry.Scheme.{0}}
    rationalSingularCupProduct_one_right (TopCat.of (ComplexPoints toSpecY)) (2 * p) x,
    canonicalLefschetzOp_pullback fAn h p x⟩
 
--- === TEST 24: Faz 17 — Alt-Faz 3B (Global Formlar & ω_FS) & Alt-Faz 3A-2/4B-2 (c₁(𝒪(1))) ===
+-- === TEST 24: Phase 17 — Sub-Phase 3B (Global Forms & ω_FS) & Sub-Phase 3A-2/4B-2 (c₁(𝒪(1))) ===
 
 open scoped Manifold ContDiff in
-/-- Alt-Faz 3B: Kompleks manifoldlar üzerinde global dış türev (`d² = 0`),
-`Ω¹(M) = Ω^{1,0}(M) ⊕ Ω^{0,1}(M)` bidegree ayrışımı (`d = ∂ + ∂̄`), Cauchy–Riemann sıfırlanması
-(`∂̄ f = 0`) ve `ℙ^N_ℂ(ℂ)` üzerinde **global kapalı pozitif `(1, 1)` Fubini–Study Kähler formu**
-`fubiniStudyGlobalForm N`. -/
+/-- Sub-Phase 3B: Global exterior derivative on complex manifolds (`d² = 0`),
+`Ω¹(M) = Ω^{1,0}(M) ⊕ Ω^{0,1}(M)` bidegree decomposition (`d = ∂ + ∂̄`), Cauchy–Riemann vanishing
+(`∂̄ f = 0`), and the **global closed positive `(1, 1)` Fubini–Study Kähler form**
+`fubiniStudyGlobalForm N` on `ℙ^N_ℂ(ℂ)`. -/
 example (N : ℕ) (k : ℕ)
     (α : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) k)
     (f : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) 0)
@@ -607,10 +605,10 @@ example (N : ℕ) (k : ℕ)
    fubiniStudyGlobalForm_mem_oneOneForms N,
    fubiniStudyGlobalForm_kahlerPos N (projSpaceOpenChart.{0} N i) ⟨i, rfl⟩ w hu⟩
 
-/-- Alt-Faz 3A-2 & 4B-2: `ℙ^N_ℂ(ℂ)` üzerinde Hopf–Chern hiperdüzlem ko-döngüsü (`d c₁ = 0`),
-`N ≥ 1` için sıfırdan farklı rasyonel tekil kohomoloji sınıfı `projHyperplaneClass N ≠ 0`,
-`Nontrivial (H²_sing(ℙ^N_ℂ(ℂ), ℚ))` ve herhangi bir `ProjectiveEmbedding` için kanonik
-`lefschetzToTopCanonical` adım tutarlılığı. -/
+/-- Sub-Phase 3A-2 & 4B-2: Hopf–Chern hyperplane cocycle on `ℙ^N_ℂ(ℂ)` (`d c₁ = 0`),
+nonvanishing rational singular cohomology class `projHyperplaneClass N ≠ 0` for `N ≥ 1`,
+`Nontrivial (H²_sing(ℙ^N_ℂ(ℂ), ℚ))`, and canonical `lefschetzToTopCanonical` step consistency
+for any `ProjectiveEmbedding`. -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [IsProjectiveOverSpecC toSpecC] (e : ProjectiveEmbedding toSpecC)
     (p : ℕ) (hp : p + 1 ≤ d) :
@@ -628,12 +626,12 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d : ℕ) (toSpecC : X ⟶ SpecComple
    e.lefschetzToTopCanonical_dim d,
    e.lefschetzToTopCanonical_step d p hp⟩
 
--- === TEST 25: Faz 18 — Alt-Faz 3C (Wedge, Ω^{p,q}, ⋆, L², d*, Δ_d) & Alt-Faz 4A (Stokes, ∫_M) ===
+-- === TEST 25: Phase 18 — Sub-Phase 3C (Wedge, Ω^{p,q}, ⋆, L², d*, Δ_d) & Sub-Phase 4A (Stokes, ∫_M) ===
 
 open scoped Manifold ContDiff in
-/-- Alt-Faz 3C-1: Global dış çarpım (`globalWedge`), dereceli Leibniz kuralı
-(`globalExtDeriv_wedge`), keyfi `(p, q)` bidegree doğrudan toplamı (`isInternal_bidegreeForms`),
-global Dolbeault özdeşlikleri (`d = ∂ + ∂̄`, `∂² = 0`, `∂̄² = 0`, `∂∂̄ + ∂̄∂ = 0`) ve
+/-- Sub-Phase 3C-1: Global wedge product (`globalWedge`), graded Leibniz rule
+(`globalExtDeriv_wedge`), arbitrary `(p, q)` bidegree direct sum (`isInternal_bidegreeForms`),
+global Dolbeault identities (`d = ∂ + ∂̄`, `∂² = 0`, `∂̄² = 0`, `∂∂̄ + ∂̄∂ = 0`), and
 `complexManifoldDolbeaultPackage`. -/
 example (N k p q : ℕ)
     (α : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) p)
@@ -666,10 +664,10 @@ example (N k p q : ℕ)
    rfl⟩
 
 open scoped Manifold ContDiff in
-/-- Alt-Faz 4A: Kompleks yönelim determinantı (`det_restrictScalars_complex`),
-global manifold Stokes teoremi (`smoothManifoldIntegral_extDeriv_eq_zero`),
-`ℙ^N_ℂ(ℂ)` Fubini–Study hacim pozitifliği (`fubiniStudyVolumeForm_integral_pos`),
-kanonik `deRhamTraceTop` sıfırsızlığı ve üst derece de Rham kohomolojisi sıfırsızlığı. -/
+/-- Sub-Phase 4A: Complex orientation determinant (`det_restrictScalars_complex`),
+global manifold Stokes' theorem (`smoothManifoldIntegral_extDeriv_eq_zero`),
+`ℙ^N_ℂ(ℂ)` Fubini–Study volume positivity (`fubiniStudyVolumeForm_integral_pos`),
+nonvanishing of the canonical `deRhamTraceTop`, and nonvanishing of top-degree de Rham cohomology. -/
 example (N : ℕ) (hN : 1 ≤ N)
     (A : (Fin N → ℂ) →ₗ[ℂ] (Fin N → ℂ))
     (η : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) (2 * N - 1)) :
@@ -688,11 +686,11 @@ example (N : ℕ) (hN : 1 ≤ N)
    nontrivial_deRhamCohomology_top_projSpace.{0} N⟩
 
 open scoped Manifold ContDiff in
-/-- Alt-Faz 3C-2: Mathlib `exteriorPower.hodgeStar` ile birebir özdeş noktasal/global Hodge yıldızı
-(`altHodgeStar_eq_mathlib_exteriorPower_hodgeStar`, `⋆² = (-1)^k`), kesin pozitif-tanımlı Hermit
-`L²` iç çarpımı, Stokes'tan türetilen global eşlenik teoremleri (`d*`, `∂*`, `∂̄*`), harmonik
-temsilcilerin tekliği (`harmonicToDeRham_injective`) ve `ℙ^N_ℂ(ℂ)` üzerinde tüm çift derecelerde
-harmonik Fubini–Study sınıfları (`H^{2m}_{dR}(ℙ^N_ℂ(ℂ), ℂ)` nontrivial). -/
+/-- Sub-Phase 3C-2: Pointwise/global Hodge star identical to Mathlib `exteriorPower.hodgeStar`
+(`altHodgeStar_eq_mathlib_exteriorPower_hodgeStar`, `⋆² = (-1)^k`), strictly positive-definite
+Hermitian `L²` inner product, global adjoint theorems derived from Stokes (`d*`, `∂*`, `∂̄*`),
+uniqueness of harmonic representatives (`harmonicToDeRham_injective`), and harmonic Fubini–Study
+classes in all even degrees on `ℙ^N_ℂ(ℂ)` (`H^{2m}_{dR}(ℙ^N_ℂ(ℂ), ℂ)` nontrivial). -/
 example (N k m : ℕ) (hk : k ≤ 2 * N) (hm : m ≤ N) (hN : 1 ≤ N)
     (α : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) k)
     (β : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) (k + 1)) :
@@ -721,14 +719,14 @@ example (N k m : ℕ) (hk : k ≤ 2 * N) (hm : m ≤ N) (hN : 1 ≤ N)
    fubiniStudyVolumeForm_harmonic.{0} N,
    nontrivial_deRhamCohomology_even_projSpace.{0} hm⟩
 
--- === TEST 26: Faz 19 (Alt-Faz 3D-1 Kähler Özdeşlikleri & Alt-Faz 3D-2 de Rham–Tekil Köprüsü) ===
+-- === TEST 26: Phase 19 (Sub-Phase 3D-1 Kähler Identities & Sub-Phase 3D-2 de Rham–Singular Bridge) ===
 
 open scoped Manifold ContDiff in
-/-- Alt-Faz 3D-1: Kähler özdeşlikleri (`[Λ, ∂̄] = -i ∂*`, `[Λ, ∂] = i ∂̄*`), Temel Kähler Laplasyen
-Teoremi (`Δ_d = 2 Δ_{∂̄} = 2 Δ_∂`), `L`/`Λ` komütasyonu, harmonik bidegree ayrışımı
-(`ℋ^k = ⨁ ℋ^{p,q}`), Hodge eşlenik simetrisi, somut `KahlerLaplacianPackage` /
-`BigradedKahlerHarmonicPackage` (`ℙ^N` + `HolomorphicImmersion`) ve tüm `m ≤ N` için
-`ω_FS^m ∈ ℋ^{m,m}`. -/
+/-- Sub-Phase 3D-1: Kähler identities (`[Λ, ∂̄] = -i ∂*`, `[Λ, ∂] = i ∂̄*`), Fundamental Kähler Laplacian
+Theorem (`Δ_d = 2 Δ_{∂̄} = 2 Δ_∂`), `L`/`Λ` commutation, harmonic bidegree decomposition
+(`ℋ^k = ⨁ ℋ^{p,q}`), Hodge conjugation symmetry, concrete `KahlerLaplacianPackage` /
+`BigradedKahlerHarmonicPackage` (`ℙ^N` + `HolomorphicImmersion`), and `ω_FS^m ∈ ℋ^{m,m}`
+for all `m ≤ N`. -/
 example (N k m : ℕ) (hm : m ≤ N)
     (α : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) k)
     (γ₁ : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) 1)
@@ -781,11 +779,11 @@ example (N k m : ℕ) (hm : m ≤ N)
    harmonicBidegree_fubiniStudyPower.{0} hm⟩
 
 open scoped Manifold ContDiff Simplicial in
-/-- Alt-Faz 3D-2: Global manifold simpleks Stokes teoremi (`∫_σ dα = ∫_{∂σ} α`), holomorf geri
-çekim doğallığı, `Spec ℂ ≅ ℙ⁰_ℂ` üzerinde kanonik `HarmonicSingularComparisonIso`,
+/-- Sub-Phase 3D-2: Global manifold simplex Stokes' theorem (`∫_σ dα = ∫_{∂σ} α`), naturality of
+holomorphic pullback, canonical `HarmonicSingularComparisonIso` on `Spec ℂ ≅ ℙ⁰_ℂ`,
 `canonicalPureHodgeStructureOfHarmonics`, `specComplex_canonicalHodgePiece_eq_pointHodgePiece`,
-ve her `N ≥ 1` için `ℙ^N_ℂ(ℂ)` üzerinde kesin dönem oranı
-`∫_{σ_CP1} ω_FS = π · ⟨c₁(𝒪(1)), σ_CP1 - τ_∞⟩` (`[ω_FS] ≠ 0`, `1 ⊗ c₁(𝒪(1)) ≠ 0`)! -/
+and the exact period ratio `∫_{σ_CP1} ω_FS = π · ⟨c₁(𝒪(1)), σ_CP1 - τ_∞⟩` on `ℙ^N_ℂ(ℂ)`
+for every `N ≥ 1` (`[ω_FS] ≠ 0`, `1 ⊗ c₁(𝒪(1)) ≠ 0`)! -/
 example (N k p : ℕ) (r : ℤ) (hN : 1 ≤ N)
     (σ : (SmoothSingularSet N (ComplexPoints (projSpaceToSpecC.{0} N))) _⦋k + 1⦌)
     (α : SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{0} N)) k)
@@ -841,12 +839,12 @@ example (N k p : ℕ) (r : ℤ) (hN : 1 ≤ N)
    singularToSmoothSingular_hyperplaneClass_ne_zero.{0} hN,
    nontrivial_smoothSingularCohomology_two_projSpace.{0} hN⟩
 
--- === TEST 27: Faz 20 — Kanonik Kompleks Manifold Atlası, Poincaré/MV & Koşulsuz ℙ^N_ℂ ===
+-- === TEST 27: Phase 20 — Canonical Complex Manifold Atlas, Poincaré/MV & Unconditional ℙ^N_ℂ ===
 
-/-- Faz 20 (Alt-faz 3E-1): Her boştan farklı pürüzsüz projektif `toSpecC : X ⟶ Spec ℂ` üzerinde
-sıfır serbest alanla kanonik kompleks manifold yapısı, holomorf projektif gömülme, Kähler metriği,
-`BigradedKahlerHarmonicPackage`, pozitif Kähler hacim integrali, sıfır olmayan `deRhamTraceTop`,
-çift dereceli de Rham kohomoloji sıfırsızlığı ve harmonik Hodge ayrışması çalışır. -/
+/-- Phase 20 (Sub-phase 3E-1): On every nonempty smooth projective `toSpecC : X ⟶ Spec ℂ`, the
+canonical complex manifold structure with zero free fields, holomorphic projective embedding,
+Kähler metric, `BigradedKahlerHarmonicPackage`, positive Kähler volume integral, nonvanishing
+`deRhamTraceTop`, even-degree de Rham cohomology nonvanishing, and harmonic Hodge decomposition hold. -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d m k : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     [Nonempty X] (e : ProjectiveEmbedding toSpecC) (hm : m ≤ d) :
@@ -876,11 +874,11 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d m k : ℕ) (toSpecC : X ⟶ SpecCo
   rw [deRhamTraceTop_deRhamClass] at hzero
   simp [hzero] at hpos
 
-/-- Faz 20 (Alt-faz 3E-2): Yıldız-biçimli Poincaré Lemması, Mayer–Vietoris Beş Lemması, sonlu iyi
-örtü de Rham izomorfizması, delikli `ℝ^{N+1} \ {0}` ve **TÜM `N, k : ℕ`** için koşulsuz
-`ℙ^N_ℂ(ℂ)` `C^∞` de Rham–singüler karşılaştırması, tam Betti sayıları,
-`projSpace_harmonicSingularComparisonIso`, `projSpace_canonicalPureHodgeStructure` ve
-`projSpace_canonicalTraceTopC ≠ 0` sıfır `sorry` ile makine-denetimli çalışır! -/
+/-- Phase 20 (Sub-phase 3E-2): Star-shaped Poincaré Lemma, Mayer–Vietoris Five Lemma, finite good-cover
+de Rham isomorphism, punctured `ℝ^{N+1} \ {0}`, and unconditional `ℙ^N_ℂ(ℂ)` `C^∞` de Rham–singular
+comparison for **ALL `N, k : ℕ`**, exact Betti numbers, `projSpace_harmonicSingularComparisonIso`,
+`projSpace_canonicalPureHodgeStructure`, and `projSpace_canonicalTraceTopC ≠ 0` are machine-checked
+with zero `sorry`! -/
 example (N k r : ℕ)
     (U : TopologicalSpace.Opens (Fin 2 → ℝ)) (x₀ : Fin 2 → ℝ) (hstar : IsStarShaped U x₀)
     (V : Fin r → TopologicalSpace.Opens (ComplexPoints (projSpaceToSpecC.{0} N)))
@@ -920,12 +918,12 @@ example (N k r : ℕ)
    ⟨projSpace_canonicalPureHodgeStructure.{0} N k⟩,
    projSpace_canonicalTraceTopC_ne_zero.{0} N⟩
 
--- === TEST 28: Faz 21 — Her Pürüzsüz Projektif X İçin İyi Örtü, Tam de Rham, Sonlu-Boyut & PD ===
+-- === TEST 28: Phase 21 — Good Cover, Full de Rham, Finite-Dimensionality & PD for Every Smooth Projective X ===
 
-/-- Faz 21 (Bileşen 1 & 2): Keyfi bir boştan farklı pürüzsüz projektif `toSpecC : X ⟶ Spec ℂ` için
-sonlu dışbükey-top iyi örtüsü, tam `C^∞` de Rham izomorfizması, evrensel sonlu-boyutluluk, sıfır
-olmayan kanonik yönlü iz ve tüm çift derecelerde (`m ≤ d`) rasyonel tekil kohomoloji sıfırsızlığı
-çalışır! -/
+/-- Phase 21 (Components 1 & 2): For an arbitrary nonempty smooth projective `toSpecC : X ⟶ Spec ℂ`,
+the finite convex-ball good cover, full `C^∞` de Rham isomorphism, universal finite-dimensionality,
+nonvanishing canonical oriented trace, and nonvanishing of rational singular cohomology in all
+even degrees (`m ≤ d`) hold! -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d m k : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     [Nonempty X] (e : ProjectiveEmbedding toSpecC) (hm : m ≤ d) :
@@ -953,9 +951,9 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d m k : ℕ) (toSpecC : X ⟶ SpecCo
    smoothProjective_canonicalTraceTopC_ne_zero (d := d) (toSpecC := toSpecC),
    smoothProjective_nontrivial_rationalSingularCohomology_even (d := d) (toSpecC := toSpecC) hm⟩
 
-/-- Faz 21 (Poincaré İntegrasyon Çiftlenmesi): Her pürüzsüz projektif `toSpecC : X ⟶ Spec ℂ` ve
-`k ≤ 2 * d` için `deRhamPoincarePairing` sıfır olmayan harmonik formlarda kesin pozitif ve
-dejenere-olmazdır, ayrıca `p + r ≠ d` çift-derece seçim kuralını sağlar! -/
+/-- Phase 21 (Poincaré Integration Pairing): For every smooth projective `toSpecC : X ⟶ Spec ℂ` and
+`k ≤ 2 * d`, `deRhamPoincarePairing` is strictly positive on nonzero harmonic forms and
+nondegenerate, and satisfies the bidegree selection rule `p + r ≠ d`! -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d k p r : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     (hk : k ≤ 2 * d) (hpr : p + r ≠ d) :
@@ -985,13 +983,13 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d k p r : ℕ) (toSpecC : X ⟶ Spec
       harmonic_poincarePairing_nondegenerate hk g hα⟩,
    fun {_} hα hαp {_} hβ hβr ↦ deRhamPoincarePairing_bidegree_eq_zero hk hpr hα hαp hβ hβr⟩
 
--- === TEST 29: Faz 22 — C^∞ Kähler, Sobolev/Eliptik Düzenlilik & ∀ X Kanonik Saf ℚ-Hodge ===
+-- === TEST 29: Phase 22 — C^∞ Kähler, Sobolev/Elliptic Regularity & Canonical Pure ℚ-Hodge for ∀ X ===
 
-/-- Faz 22 (Modül 22A & 22C): Keyfi pürüzsüz projektif `toSpecC : X ⟶ Spec ℂ` için `C^∞` Kähler
-özdeşliği (`Δ_d = 2 Δ_{∂̄}`), harmonik çift-derece ayrışımı (`ℋ^k_{C^∞} = ⨁ ℋ^{p,q}_{C^∞}`),
-üçlü `L²`-dik Hodge ayrışımı (`α = h + d β + d* γ`), tam harmonik–de Rham eşyapısı, ve **HER**
-pürüzsüz projektif `X` ile **HER** derece `k : ℕ` için koşulsuz kanonik saf `ℚ`-Hodge yapısı
-(`smoothProjective_canonicalPureHodgeStructure k`, taşıyıcısı `H^k_{sing}(X(ℂ), ℚ)`) çalışır! -/
+/-- Phase 22 (Modules 22A & 22C): For an arbitrary smooth projective `toSpecC : X ⟶ Spec ℂ`, the `C^∞`
+Kähler identity (`Δ_d = 2 Δ_{∂̄}`), harmonic bidegree decomposition (`ℋ^k_{C^∞} = ⨁ ℋ^{p,q}_{C^∞}`),
+three-fold `L²`-orthogonal Hodge decomposition (`α = h + d β + d* γ`), full harmonic–de Rham
+isomorphism, and unconditional canonical pure `ℚ`-Hodge structure (`smoothProjective_canonicalPureHodgeStructure k`,
+with carrier `H^k_{sing}(X(ℂ), ℚ)`) for **EVERY** smooth projective `X` and **EVERY** degree `k : ℕ` hold! -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d k : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC] :
     letI := smoothProjectiveChartedSpace d toSpecC
@@ -1018,9 +1016,9 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d k : ℕ) (toSpecC : X ⟶ SpecComp
 
 open MeasureTheory in
 open scoped MeasureTheory ContDiff in
-/-- Faz 22 (Modül 22B): Öklid Sobolev gömülmesi (`sobolev_embedding_contDiff`), Rellich–Kondrachov
-kompaktlığı (`rellich_kondrachov_compact`), Gårding eşitsizliği (`local_garding_inequality`) ve
-iç `C^∞` eliptik düzenlilik (`interior_elliptic_regularity_infty`) çalışır! -/
+/-- Phase 22 (Module 22B): Euclidean Sobolev embedding (`sobolev_embedding_contDiff`), Rellich–Kondrachov
+compactness (`rellich_kondrachov_compact`), Gårding's inequality (`local_garding_inequality`), and
+interior `C^∞` elliptic regularity (`interior_elliptic_regularity_infty`) hold! -/
 example {m : ℕ} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [FiniteDimensional ℂ V] {U : Set (EucSpace m)} (hU : IsOpen U)
     (L : ScalarEllipticData m V U) {u : SobolevH m V 1 1} {f : EucSpace m → V}
@@ -1030,13 +1028,13 @@ example {m : ℕ} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
         sobolevToL2 m V 1 (sobolevEmbed 1 0 (by omega) (lam := 1) u) x = g x :=
   interior_elliptic_regularity_infty hU L hf hsol
 
--- === TEST 30: Faz 23 — Eksizyon, Kompakt Destek, Kama=Kupa, Temel Sınıf & ℚ-Poincaré ===
+-- === TEST 30: Phase 23 — Excision, Compact Support, Wedge=Cup, Fundamental Class & ℚ-Poincaré ===
 
-/-- Faz 23 (Modül 23A & 23B): Evrensel tekil eksizyon (`SimplexFamily.excision_bijective`),
-`C^∞` de Rham–tekil halka eşyapısı (`smoothProjective_deRhamIso_wedge_eq_cup`), küresel
-Fubini–Study/Chern orantısı (`projSpace_deRham_fubiniStudy_eq_pi_mul_chern`), Kähler metrik
-bağımsızlığı (`canonicalHodgePieceOfCInfHarmonics_eq_of_metrics`) ve koşulsuz kanonik Lefschetz
-Hodge-sınıfı koruması (`smoothProjective_canonicalLefschetzStep_mem_hodgeClasses`) çalışır! -/
+/-- Phase 23 (Modules 23A & 23B): Universal singular excision (`SimplexFamily.excision_bijective`),
+`C^∞` de Rham–singular ring isomorphism (`smoothProjective_deRhamIso_wedge_eq_cup`), global
+Fubini–Study/Chern proportionality (`projSpace_deRham_fubiniStudy_eq_pi_mul_chern`), Kähler metric
+independence (`canonicalHodgePieceOfCInfHarmonics_eq_of_metrics`), and unconditional canonical Lefschetz
+preservation of Hodge classes (`smoothProjective_canonicalLefschetzStep_mem_hodgeClasses`) hold! -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d p q : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     (e : ProjectiveEmbedding toSpecC) :
@@ -1065,11 +1063,11 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d p q : ℕ) (toSpecC : X ⟶ SpecCo
    fun hα ↦ smoothProjective_canonicalLefschetzStep_mem_hodgeClasses (d := d)
      (toSpecC := toSpecC) e p hα⟩
 
-/-- Faz 23 (Modül 23C): Her boştan farklı pürüzsüz projektif `toSpecC : X ⟶ Spec ℂ` için kanonik
-rasyonel yönelim izi, sıfır-olmayan temel sınıf (`[X(ℂ)] ∈ H_{2d}(X, ℚ)`), üst derece yok oluşu
-(`H^k(X, ℚ) = 0`, `k > 2d`), tam rasyonel Poincaré dualitesi (`H^k(X, ℚ) ≃ₗ[ℚ] H_{2d - k}(X, ℚ)`),
-evrensel Betti simetrisi (`b_k(X) = b_{2d - k}(X)`), ve somut `Spec ℂ`, `ℙ¹_ℂ`, `ℙ^N_ℂ`
-kalibrasyonları! -/
+/-- Phase 23 (Module 23C): For every nonempty smooth projective `toSpecC : X ⟶ Spec ℂ`, the canonical
+rational orientation trace, nonzero fundamental class (`[X(ℂ)] ∈ H_{2d}(X, ℚ)`), top-degree vanishing
+(`H^k(X, ℚ) = 0`, `k > 2d`), full rational Poincaré duality (`H^k(X, ℚ) ≃ₗ[ℚ] H_{2d - k}(X, ℚ)`),
+universal Betti symmetry (`b_k(X) = b_{2d - k}(X)`), and concrete `Spec ℂ`, `ℙ¹_ℂ`, `ℙ^N_ℂ`
+calibrations! -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d k : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     [Nonempty X] (hk : k ≤ 2 * d) (N : ℕ) :
@@ -1110,14 +1108,14 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d k : ℕ) (toSpecC : X ⟶ SpecComp
    projSpaceOne_canonicalTraceTop_hyperplaneClass.{0},
    projSpace_canonicalTraceTop_hyperplaneClass_pow_pos.{0} N⟩
 
--- === TEST 31: Faz 24 — Kanonik Döngü Sınıfı Haritası, Resmi Clay İfadesi, ℙ¹/ℙ² & Fermat K3 ===
+-- === TEST 31: Phase 24 — Canonical Cycle Class Map, Official Clay Statement, ℙ¹/ℙ² & Fermat K3 ===
 
-/-- Faz 24 (Modül 24A–24C + Resmi İfade + Somut Örnekler + Kırmızı Takım):
-Her pürüzsüz projektif `toSpecC : X ⟶ Spec ℂ` için kanonik döngü sınıfı haritası, Hodge sınıfı
-üyeliği, üst derece iz kalibrasyonu, tüm `ℙ^N_ℂ` için sıfır-serbest-alanlı Clay Hodge Varsayımı,
-somut `ℙ¹_ℂ`/`ℙ²_ℂ` örnekleri (`dim_ℚ H²(ℂℙ¹, ℚ) = 1`, `cl₁([pt]) ≠ 0`), ve Fermat kuartik K3
-yüzeyi üzerinde kanonik `hodgePiece` çökmeme teoremi (`H^{2,0}, H^{1,1}, H^{0,2} ≠ ⊥`) birlikte
-doğrulanır! -/
+/-- Phase 24 (Modules 24A–24C + Official Statement + Concrete Examples + Red Team):
+For every smooth projective `toSpecC : X ⟶ Spec ℂ`, the canonical cycle class map, Hodge class
+membership, top-degree trace calibration, zero-free-field Clay Hodge Conjecture for all `ℙ^N_ℂ`,
+concrete `ℙ¹_ℂ`/`ℙ²_ℂ` examples (`dim_ℚ H²(ℂℙ¹, ℚ) = 1`, `cl₁([pt]) ≠ 0`), and the canonical
+`hodgePiece` non-collapse theorem on the Fermat quartic K3 surface (`H^{2,0}, H^{1,1}, H^{0,2} ≠ ⊥`)
+are verified together! -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     [CompactSpace X] (N : ℕ) :
@@ -1162,10 +1160,10 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d p : ℕ) (toSpecC : X ⟶ SpecComp
    fermatQuartic_hodgePiece_0_2_ne_bot.{0},
    canonicalHodgePieceEven_not_collapsed_to_diagonal.{0}⟩
 
--- === TEST 32: Sıfır-Serbest-Alanlı Resmi Clay İfadesine Taşınan Temel Teoremler ===
+-- === TEST 32: Fundamental Theorems Transported to the Zero-Free-Field Official Clay Statement ===
 
-/-- Resmi sıfır-serbest-alanlı `Statement/ClayHodgeConjecture.lean` üzerine taşınan `Spec ℂ`,
-engel ikiliği ve Clay Hodge kusur modülü karakterizasyonu doğrulanır. -/
+/-- Verifies `Spec ℂ`, obstruction duality, and the Clay Hodge defect module characterization
+transported onto the official zero-free-field `Statement/ClayHodgeConjecture.lean`. -/
 example (X : AlgebraicGeometry.Scheme.{0}) (d p : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC] :
     SatisfiesClayHodgeConjecture (d := 0) (CategoryTheory.CategoryStruct.id SpecComplex.{0}) ∧
@@ -1181,15 +1179,15 @@ example (X : AlgebraicGeometry.Scheme.{0}) (d p : ℕ) (toSpecC : X ⟶ SpecComp
    satisfiesClayHodgeConjectureAt_iff_clayHodgeDefect_subsingleton d toSpecC p,
    satisfiesClayHodgeConjectureAt_iff_all_obstructions_vanish d toSpecC p⟩
 
--- === TEST 33: Faz 25 — Kanonik Hard Lefschetz, Polarizasyon, Konivo & Hayalet-Sınıf İkiliği ===
+-- === TEST 33: Phase 25 — Canonical Hard Lefschetz, Polarization, Coniveau & Phantom-Class Duality ===
 
-/-- Faz 25A, 25B & 25C:
-(1) Her pürüzsüz projektif `toSpecC : X ⟶ Spec ℂ` için koşulsuz Hard Lefschetz eşyapısı,
-    Hodge–Riemann polarize Hodge yapısı ve yarı-basitlik
-    (`smoothProjective_hodgeStructure_semisimple`),
-(2) `p = d` ve bağlantılı `p = 0` sınır eşboyutlarında koşulsuz resmi Clay Hodge Varsayımı,
-(3) Resmi Clay Hodge Varsayımı için `ZariskiConiveauOne` zorunluluğu ve
-    `SmoothGysinConiveauOne ↔ NoClosedImmersionPhantomHodgeClasses` tam ikilik denkliği! -/
+/-- Phase 25A, 25B & 25C:
+(1) Unconditional Hard Lefschetz isomorphism, Hodge–Riemann polarized Hodge structure, and
+    semisimplicity (`smoothProjective_hodgeStructure_semisimple`) for every smooth projective
+    `toSpecC : X ⟶ Spec ℂ`,
+(2) Unconditional official Clay Hodge Conjecture in boundary codimensions `p = d` and connected `p = 0`,
+(3) Necessity of `ZariskiConiveauOne` for the official Clay Hodge Conjecture and the exact
+    duality equivalence `SmoothGysinConiveauOne ↔ NoClosedImmersionPhantomHodgeClasses`! -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d k : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
     (e : ProjectiveEmbedding toSpecC) (hk : k ≤ d)
@@ -1208,16 +1206,17 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d k : ℕ) (toSpecC : X ⟶ SpecComp
    clayMillennium_implies_zariskiConiveauOne.{0},
    smoothGysinConiveauOne_iff_no_phantom_hodgeClasses.{0}⟩
 
--- === TEST 34: Faz 26A & 26B — Koşulsuz p=0, Uygun İtme, Lefschetz (1,1), Bertini & d≤3 ===
+-- === TEST 34: Phase 26A & 26B — Unconditional p=0, Proper Pushforward, Lefschetz (1,1), Bertini & d≤3 ===
 
 open CategoryTheory in
-/-- Faz 26A & 26B:
-(1) Tüm `X` için koşulsuz `p = 0` (`satisfiesClayHodgeConjectureAt_zero_unconditional`),
-(2) Keyfi uygun `Spec ℂ`-morfizması `f : Y ⟶ X` için Gysin itmesinin cebirsel sınıfları koruması
+/-- Phase 26A & 26B:
+(1) Unconditional `p = 0` for all `X` (`satisfiesClayHodgeConjectureAt_zero_unconditional`),
+(2) Preservation of algebraic classes under Gysin pushforward for an arbitrary proper
+    `Spec ℂ`-morphism `f : Y ⟶ X`
     (`smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses_of_morphism`),
-(3) Sıfır serbest alanlı koşulsuz Lefschetz `(1, 1)` (`clay_lefschetz_one_one_unconditional`),
-(4) Koşulsuz `p = d - 1` (`1 ≤ d`), tüm `d ≤ 3` boyutları için tam resmi Clay Hodge Varsayımı,
-    karşıt örnek alt sınırı `d ≥ 4 ∧ 2 ≤ p ≤ d - 2` ve koşulsuz hayalet-sınıf indirgemesi! -/
+(3) Zero-free-field unconditional Lefschetz `(1, 1)` (`clay_lefschetz_one_one_unconditional`),
+(4) Unconditional `p = d - 1` (`1 ≤ d`), full official Clay Hodge Conjecture for all dimensions
+    `d ≤ 3`, counterexample lower bound `d ≥ 4 ∧ 2 ≤ p ≤ d - 2`, and unconditional phantom-class reduction! -/
 example {Y X : AlgebraicGeometry.Scheme.{0}} (d d_Y q p_X : ℕ)
     (toSpecC : X ⟶ SpecComplex.{0}) (toSpecY : Y ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d toSpecC] [IsProjectiveOverSpecC toSpecC]
@@ -1249,10 +1248,10 @@ example {Y X : AlgebraicGeometry.Scheme.{0}} (d d_Y q p_X : ℕ)
    clayMillennium_of_no_smoothMorphism_phantom_unconditional.{0}⟩
 
 open CategoryTheory in
-/-- Faz 26A & 26B (İndirgenemez Varyetelerde Analitik Bağlantılılık ve Bertini Kesiti):
-Her indirgenemez pürüzsüz projektif `X / Spec ℂ` analitik olarak bağlantılıdır ve `d = d' + 1`
-boyutunda her projektif gömülme için `i_*(1_Y) = e.hyperplaneClass` sağlayan düzgün projektif
-hiperdüzlem kesiti `i : Y ↪ X` vardır. -/
+/-- Phase 26A & 26B (Analytic Connectedness and Bertini Section on Irreducible Varieties):
+Every irreducible smooth projective `X / Spec ℂ` is analytically connected, and for every
+projective embedding in dimension `d = d' + 1` there exists a smooth projective hyperplane
+section `i : Y ↪ X` satisfying `i_*(1_Y) = e.hyperplaneClass`. -/
 example {X : AlgebraicGeometry.Scheme.{0}} (d' : ℕ) (toSpecC : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension (d' + 1) toSpecC]
     [IsProjectiveOverSpecC toSpecC] [IrreducibleSpace X] (e : ProjectiveEmbedding toSpecC) :
@@ -1268,18 +1267,18 @@ example {X : AlgebraicGeometry.Scheme.{0}} (d' : ℕ) (toSpecC : X ⟶ SpecCompl
   ⟨irreducible_smoothProjective_connectedSpace (d' + 1) toSpecC,
    exists_smooth_hyperplane_section_bertini (d' := d') e⟩
 
--- === TEST 35: Faz 26C — K-Teorisi, ℚ-Faktöriyellik Kusuru, Bertini İlkellik & Calabi–Yau D=6 ===
+-- === TEST 35: Phase 26C — K-Theory, ℚ-Factoriality Defect, Bertini Primitivity & Calabi–Yau D=6 ===
 
 open CategoryTheory in
-/-- Faz 26C (Cebirsel Chern Karakteri, Global `ℚ`-Faktöriyellik Kusuru ve Normal Fonksiyon Köprüsü):
-(1) `d ≤ 3` boyutunda koşulsuz topolojik→cebirsel `K₀` kaldırması ve 4-katlılarda ilkel
-    Bogomolov diskriminantı yok oluşu,
-(2) Evrensel ölçekli-bol hiperyüzey körlüğü ve önemsiz `GlobalQFactorialDefect` körlüğü,
-(3) Düğümlü yüzey teğet-koni engelinin (`∇ g(0) = 0`) `IsClosedImmersion` ile `SmoothMorphism`
-    ayrımını doğrulaması,
-(4) 4-katlılarda Bertini ilkel-hayalet ve yüzey-dikliği denkliği, açık Milenyum sınırında
-    `NormalFunctionSingularityDetection → ClayMillenniumHodgeConjecture`, Calabi–Yau `D = 6`
-    katılık eşiği (`h^{3,1}(X_6) = dim ℳ_6 = 426`) ve Fermat `X_6` sporadik Shioda tanığı! -/
+/-- Phase 26C (Algebraic Chern Character, Global `ℚ`-Factoriality Defect, and Normal Function Bridge):
+(1) Unconditional topological→algebraic `K₀` lifting in dimension `d ≤ 3` and vanishing of the
+    primitive Bogomolov discriminant on 4-folds,
+(2) Blindness of universal scaled-ample hypersurfaces and trivial `GlobalQFactorialDefect` blindness,
+(3) Verification that the nodal surface tangent-cone obstruction (`∇ g(0) = 0`) distinguishes
+    `IsClosedImmersion` from `SmoothMorphism`,
+(4) Bertini primitive-phantom and surface-orthogonality equivalence on 4-folds,
+    `NormalFunctionSingularityDetection → ClayMillenniumHodgeConjecture` on the open Millennium frontier,
+    Calabi–Yau `D = 6` rigidity threshold (`h^{3,1}(X_6) = dim ℳ_6 = 426`), and Fermat `X_6` sporadic Shioda witness! -/
 example {Y X : AlgebraicGeometry.Scheme.{0}} (d : ℕ)
     (toSpecX : X ⟶ SpecComplex.{0}) (toSpecY : Y ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -1335,20 +1334,20 @@ example {Y X : AlgebraicGeometry.Scheme.{0}} (d : ℕ)
    calabiYau_sextic_isolation_threshold.2.2.2,
    fermatSextic_sporadic_shioda_witness⟩
 
--- === TEST 36A: Faz 27A & 27B — İlkel İndeks, Segre, Fubini İzi & Çift Boyutlu Ana Denklik ===
+-- === TEST 36A: Phase 27A & 27B — Primitive Index, Segre, Fubini Trace & Even-Dimensional Main Equivalence ===
 
 open CategoryTheory in
-/-- Faz 27A & 27B (Kilometre Taşı 3A — Genel Çözüm Otoyolu Altyapısı):
-(1) `2m`-katlılarda ilkel orta Hodge sınıflarında pozitif kesin kendi-kesişimi
-    (`0 < (-1)^m ⟨γ, γ⟩_X`) ve 4-katlılarda kesin pozitiflik (`0 < ⟨γ, γ⟩_X`),
-(2) 4-katlı Hodge → tüm `d ≥ 4` boyutlarında cebirsel yüzey sınıfları (`p = d - 2`),
-(3) Otomatik projektif çarpım (`IsProjectiveOverSpecC` via şema-kuramsal Segre gömülmesi) ve
-    evrensel Fubini çarpım izi (`Tr_{X × Y}(π₁^* α ⌣ π₂^* β) = Tr_X(α) * Tr_Y(β)`),
-(4) **TAM GENEL CLAY MİLENYUM DENKLİĞİ**:
-    `ClayMillenniumHodgeConjecture ↔ EvenDimMiddleHodgeConjecture` (tüm boyutlar ve tüm
-    eşboyutlar ↔ yalnızca `2m ≥ 4` çift boyutlu orta eşboyut `p = m`),
-(5) Kanonik köşegen yazışma özdeşliği (`[Δ_X]_* = id`) ve Künneth-bağımsız 1-ranklı dış çarpım
-    eylemi (`(u ⊠ v)_*(α) = ⟨α, u⟩_X • v`)! -/
+/-- Phase 27A & 27B (Milestone 3A — General Solution Highway Infrastructure):
+(1) Positive definite self-intersection on primitive middle Hodge classes on `2m`-folds
+    (`0 < (-1)^m ⟨γ, γ⟩_X`) and strict positivity on 4-folds (`0 < ⟨γ, γ⟩_X`),
+(2) 4-fold Hodge → algebraic surface classes in all dimensions `d ≥ 4` (`p = d - 2`),
+(3) Automatic projective product (`IsProjectiveOverSpecC` via scheme-theoretic Segre embedding) and
+    universal Fubini product trace (`Tr_{X × Y}(π₁^* α ⌣ π₂^* β) = Tr_X(α) * Tr_Y(β)`),
+(4) **FULL GENERAL CLAY MILLENNIUM EQUIVALENCE**:
+    `ClayMillenniumHodgeConjecture ↔ EvenDimMiddleHodgeConjecture` (all dimensions and all
+    codimensions ↔ only even-dimensional middle codimension `p = m` with `2m ≥ 4`),
+(5) Canonical diagonal correspondence identity (`[Δ_X]_* = id`) and Künneth-independent rank-1
+    exterior product action (`(u ⊠ v)_*(α) = ⟨α, u⟩_X • v`)! -/
 example {X Y : AlgebraicGeometry.Scheme.{0}} {d₁ d₂ m : ℕ}
     (toSpecX : X ⟶ SpecComplex.{0}) (toSpecY : Y ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension d₁ toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -1388,20 +1387,20 @@ example {X Y : AlgebraicGeometry.Scheme.{0}} {d₁ d₂ m : ℕ}
    diagonalClass_correspondenceAction_eq_id (d := 2 * m) (by omega) u,
    externalProdClass_correspondenceAction u v w⟩
 
--- === TEST 36B: Faz 27C & 27D — Köşegen/İzdüşüm Teoremi, H^{d,0} Duvarı & 6-Katlı Eşik ===
+-- === TEST 36B: Phase 27C & 27D — Diagonal/Projector Theorem, H^{d,0} Wall & 6-Fold Threshold ===
 
 open CategoryTheory in
-/-- Faz 27C & 27D (Kilometre Taşı 3B — Genel Çözüm Otoyolu Araştırma Teoremleri):
-(1) Kohomolojik köşegen ayrışımına sahip her indirgenemez 4-katlıda koşulsuz tam Clay Hodge
-    Varsayımı (`satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposition`),
-(2) Kanonik ilkel Hodge izdüşümcüsü `Π_{Hdg^2_prim}(e)` için Künneth-bağımsız tam 4-katlı
-    denkliği (`HasRightConiveauOneHodgeProjector ↔ NoFourfoldPrimitivePhantomHodgeClasses`) ve
-    koşulsuz tam Clay Hodge çıkarımı,
-(3) Koşulsuz `H^{d,0} ≠ ⊥` engeli + Fermat kuartik K3 tanığı ve `Π_{Hdg^m_prim}`'in `H^{2m,0}`
-    duvarını özdeş olarak sıfırlayarak aşması,
-(4) Tüm çift boyutlarda (`m ≥ 2`) koşulsuz `GlobalQFactorialDefectAt m` körlüğü,
-(5) Calabi–Yau 6-katlı `D = 8` katılık eşiği (`h^{6,0} = 1, h^{5,1} = dim ℳ_8 = 6371,
-    h^{3,3}_prim = 398567`) ve Fermat `X_6` sporadik 3+3 Shioda–Aoki ayrışımı! -/
+/-- Phase 27C & 27D (Milestone 3B — General Solution Highway Research Theorems):
+(1) Unconditional full Clay Hodge Conjecture on every irreducible 4-fold admitting a cohomological
+    diagonal decomposition (`satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposition`),
+(2) Künneth-independent full 4-fold equivalence for the canonical primitive Hodge projector
+    `Π_{Hdg^2_prim}(e)` (`HasRightConiveauOneHodgeProjector ↔ NoFourfoldPrimitivePhantomHodgeClasses`)
+    and unconditional full Clay Hodge implication,
+(3) Unconditional `H^{d,0} ≠ ⊥` obstruction + Fermat quartic K3 witness, and overcoming of the
+    `H^{2m,0}` wall by `Π_{Hdg^m_prim}` through identical vanishing,
+(4) Unconditional `GlobalQFactorialDefectAt m` blindness in all even dimensions (`m ≥ 2`),
+(5) Calabi–Yau 6-fold `D = 8` rigidity threshold (`h^{6,0} = 1, h^{5,1} = dim ℳ_8 = 6371,
+    h^{3,3}_prim = 398567`) and Fermat `X_6` sporadic 3+3 Shioda–Aoki decomposition! -/
 example {X : AlgebraicGeometry.Scheme.{0}} (toSpecX : X ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX]
     [IrreducibleSpace X] (eX : ProjectiveEmbedding toSpecX)
@@ -1456,9 +1455,9 @@ example {X : AlgebraicGeometry.Scheme.{0}} (toSpecX : X ⟶ SpecComplex.{0})
    calabiYau_sixfold_octic_isolation_threshold.2.2.2.2.2,
    fermatSextic_shiodaAoki_threePlusThree_splitting⟩
 
--- === TEST 37A: Faz 55A — Weil 6-Katlı 16./17. NO-GO, Eğri ker([Δ,-]) & Mukai WIT-3 ===
+-- === TEST 37A: Phase 55A — Weil 6-Fold 16th/17th NO-GO, Curve ker([Δ,-]) & Mukai WIT-3 ===
 
-/-- Faz 55A Weil 6-katlı ana sentezinin temel çekirdek/boyut/SU(2,2) sonuçları. -/
+/-- Core kernel/dimension/SU(2,2) results of the Phase 55A Weil 6-fold main synthesis. -/
 example :
     (LinearMap.ker (adj02Map4 weilSixfold_m54a_int_matrix) = ⊥ ∧
      LinearMap.ker r6DirectSumKer16SigmaMap = ⊥) ∧
@@ -1469,9 +1468,9 @@ example :
   have h := weilSixfold_phase55_curved_ext2_paradigm_master_synthesis
   exact ⟨h.2.2.2.1, h.2.2.2.2.1, ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2⟩⟩
 
--- === TEST 37B: Faz 55B — Bükümlü Ext²₀ Enjektifliği & 3-Katlı × Eğri Coniveau-1 Köprüsü ===
+-- === TEST 37B: Phase 55B — Twisted Ext²₀ Injectivity & 3-Fold × Curve Coniveau-1 Bridge ===
 
-/-- Faz 55B bükümlü `Ext²₀` yarı-düzenlilik enjektifliği + `Y³ × C` coniveau-1 Gysin sentezi. -/
+/-- Phase 55B twisted `Ext²₀` semiregularity injectivity + `Y³ × C` coniveau-1 Gysin synthesis. -/
 example (D_def : HodgeConjecture.DefectAlgebra.DeformationDefectAlgebra.{0})
     (h0 : D_def.base.phantomIdempotent = 0)
     (E_tw : Submodule ℚ D_def.obsSpace)
@@ -1490,9 +1489,9 @@ example (D_def : HodgeConjecture.DefectAlgebra.DeformationDefectAlgebra.{0})
       D_def h0 E_tw hObsIn toSpecS toSpecY toSpecC
   exact ⟨h.1, h.2.1⟩
 
--- === TEST 37C: Faz 55C — K3 Van Geemen KS İnişi & dim_E T = 4 Yarı-Spin 3+1 Daralması ===
+-- === TEST 37C: Phase 55C — K3 Van Geemen KS Descent & dim_E T = 4 Half-Spin 3+1 Contraction ===
 
-/-- Faz 55C K3 bileşik-RM `3 + 1` daralması (`ρ ∈ {4, 6, 10}` vs `ρ = 2`) ve KS inişi. -/
+/-- Phase 55C K3 composite-RM `3 + 1` contraction (`ρ ∈ {4, 6, 10}` vs `ρ = 2`) and KS descent. -/
 example {S : AlgebraicGeometry.Scheme.{0}} (toSpecS : S ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
     (hb2 : Module.finrank ℚ
@@ -1517,10 +1516,10 @@ example {S : AlgebraicGeometry.Scheme.{0}} (toSpecS : S ⟶ SpecComplex.{0})
   (k3_phase55_quaternionic_and_halfSpin_master_synthesis toSpecS hb2 h20 hRhoRange
     hRM hGe2 hNotPrime).2
 
--- === TEST 37D: Faz 55D — Fermat d=70 #3* 3-Katlı Kaçış & 6 Yeni m>100 Evrensel ∀α Kapanış ===
+-- === TEST 37D: Phase 55D — Fermat d=70 #3* 3-Fold Escape & 6 New m>100 Universal ∀α Closures ===
 
-/-- Faz 55D `d = 70 #3*` tüm-`k` imkânsızlığı, `X_{210}⁴ → X_{70}³ × C_{210}` kaçışı ve
-6 yeni (`X₁₀₆⁴, X₁₁₆⁴, X₁₁₈⁴, X₁₂₂⁴, X₁₂₄⁴, X₁₂₈⁴`) evrensel `∀ α` kapanış sentezi. -/
+/-- Phase 55D `d = 70 #3*` all-`k` impossibility, `X_{210}⁴ → X_{70}³ × C_{210}` escape, and
+6 new (`X₁₀₆⁴, X₁₁₆⁴, X₁₁₈⁴, X₁₂₂⁴, X₁₂₄⁴, X₁₂₈⁴`) universal `∀ α` closure synthesis. -/
 example :
     (∀ k : ℕ, ¬ ClosesToPure33ByTwoPairSteps k 70 ![1, 20, 24, 42, 61, 62]) ∧
     HasShioda53ThreefoldCurveJoin 210 ![3, 60, 94, 126, 164, 183] ∧
@@ -1530,10 +1529,10 @@ example :
   have h := fermat_phase55_d70_threefold_and_six_highDegree_master_synthesis
   exact ⟨h.1, h.2.1.2.1, h.2.1.2.2, h.2.2.2.2.2.2.2⟩
 
--- === TEST 38A: Faz 56A — Weil 6-Katlı 18. Evrensel NO-GO & Spin(2,4) ≅ SU(2,2) Köprüsü ===
+-- === TEST 38A: Phase 56A — Weil 6-Fold 18th Universal NO-GO & Spin(2,4) ≅ SU(2,2) Bridge ===
 
-/-- Faz 56A: `36D → 5D` Weil KS çekirdeği, 18. NO-GO (`¬ Injective rot18DiagSemiregMap`),
-değişmeli-olmayan `M_54A_int` ve `Cl⁺_ℝ(2,4) ≃ₐ M₄(ℂ)` (`dim_ℝ = 32`) sentezi. -/
+/-- Phase 56A: `36D → 5D` Weil KS kernel, 18th NO-GO (`¬ Injective rot18DiagSemiregMap`),
+non-commutative `M_54A_int`, and `Cl⁺_ℝ(2,4) ≃ₐ M₄(ℂ)` (`dim_ℝ = 32`) synthesis. -/
 example :
     (Module.finrank ℚ realH11SubspaceB = 36 ∧ Module.finrank ℚ (su22HorH11Subspace 1) = 5) ∧
     (¬ Function.Injective rot18DiagSemiregMap) ∧
@@ -1542,10 +1541,10 @@ example :
   have h := weilSixfold_phase56_eighteenth_nogo_and_spin24_master_synthesis
   refine ⟨h.1, h.2.1, (h.2.2.2 1 1 (-1) (-1) (-1) (-1) ?_ ?_ ?_ ?_ ?_ ?_).2⟩ <;> norm_num
 
--- === TEST 38B: Faz 56B — Ayrık-Toplam 18. NO-GO & Shioda Koni-Birleşimi Defekt ===
+-- === TEST 38B: Phase 56B — Direct-Sum 18th NO-GO & Shioda Cone-Join Defect ===
 
-/-- Faz 56B: bağımsız ayrık-toplam yarı-düzenlilik enjektiflik duvarı ve şema-düzeyi Shioda
-koni-birleşimi resmi Clay Hodge aktarımı sentezi. -/
+/-- Phase 56B: independent direct-sum semiregularity injectivity wall and scheme-level Shioda
+cone-join official Clay Hodge transfer synthesis. -/
 example (D_def : HodgeConjecture.DefectAlgebra.DeformationDefectAlgebra.{0}) {k : ℕ}
     (obBlock : Fin k → D_def.horSub →ₗ[ℚ] D_def.obsSpace)
     (hSplit : ∀ r : D_def.horSub, D_def.ob r = ∑ i : Fin k, obBlock i r)
@@ -1565,10 +1564,10 @@ example (D_def : HodgeConjecture.DefectAlgebra.DeformationDefectAlgebra.{0}) {k 
   (HodgeConjecture.DefectAlgebra.phase56B_split_obstruction_and_shioda_defect_master_synthesis
     D_def obBlock hSplit hIndep toSpecY toSpecZ toSpecXt toSpecX).1
 
--- === TEST 38C: Faz 56C — K3 dim_E T = 5 Bikuaterniyon & Tüm 20/20 K3 Picard Rankı ===
+-- === TEST 38C: Phase 56C — K3 dim_E T = 5 Biquaternion & All 20/20 K3 Picard Ranks ===
 
-/-- Faz 56C: `dim_E T = 5` bikuaterniyon `finrank = 16` ve tüm `4/4` bileşik-RM K3 rankının
-(`ρ ∈ {10, 4, 6, 2}`) resmi Clay Kuga–Satake inişi sentezi. -/
+/-- Phase 56C: `dim_E T = 5` biquaternion `finrank = 16` and official Clay Kuga–Satake descent
+synthesis for all `4/4` composite-RM K3 ranks (`ρ ∈ {10, 4, 6, 2}`). -/
 example {S : AlgebraicGeometry.Scheme.{0}} (toSpecS : S ⟶ SpecComplex.{0})
     [AlgebraicGeometry.SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
     (hb2 : Module.finrank ℚ
@@ -1596,10 +1595,10 @@ example {S : AlgebraicGeometry.Scheme.{0}} (toSpecS : S ⟶ SpecComplex.{0})
    (k3_all_twenty_picard_ranks_complete_clifford_master_synthesis toSpecS hb2 h20 hRhoRange
       hRM hGe2 hNotPrime).2⟩
 
--- === TEST 38D: Faz 56D — Genel Fermat Şeması, d=70 m=1..6, d=33→X₁₃₂ & 8 Yeni m>100 ∀α ===
+-- === TEST 38D: Phase 56D — General Fermat Scheme, d=70 m=1..6, d=33→X₁₃₂ & 8 New m>100 ∀α ===
 
-/-- Faz 56D: her `n ≤ 3, d ≥ 1` Fermat şemasında koşulsuz Clay Hodge, `d = 70 #3*` `m = 1..6`
-duvarı, `d = 33 → X₁₃₂⁴` 1-adımlı kurtarım ve `X₁₃₂⁴, X₁₃₆⁴` evrensel `∀ α` kapanışları. -/
+/-- Phase 56D: unconditional Clay Hodge on every `n ≤ 3, d ≥ 1` Fermat scheme, `d = 70 #3*` `m = 1..6`
+wall, `d = 33 → X₁₃₂⁴` 1-step rescue, and `X₁₃₂⁴, X₁₃₆⁴` universal `∀ α` closures. -/
 example :
     (∀ (n d : ℕ), n ≤ 3 → ∀ (hd : 1 ≤ d),
       letI : AlgebraicGeometry.SmoothOfRelativeDimension n (fermatHypersurfaceToSpecC.{0} n d) :=
@@ -1613,10 +1612,10 @@ example :
   have h := fermat_phase56_general_scheme_d70_wall_and_eight_highDegree_master_synthesis
   exact ⟨h.1, h.2.1, h.2.2.1.2, h.2.2.2.2.2.2.2.2.2.2⟩
 
--- === TEST 39: Faz 58 — Evrensel (n+1)-Homojen BDPP: X₇₀⁴, Aoki ξ₃₅, X₄₄⁶ & Sınır Duvarı ===
+-- === TEST 39: Phase 58 — Universal (n+1)-Homogeneous BDPP: X₇₀⁴, Aoki ξ₃₅, X₄₄⁶ & Boundary Wall ===
 
-/-- Faz 58: `X₇₀⁴` (`W̃₇₀` `D₀ = 40` + doğrudan `5+3` `Ỹ₃₅³`), Aoki `ξ₃₅` (`X₃₅⁶`), özgün
-`X₄₄⁶` (`ξ₄₄`), bonus `d = 42 #1*` ve dürüst `m ∈ {110, 114, 168}` `h^{4,0} ≥ 1` sentezi. -/
+/-- Phase 58: `X₇₀⁴` (`W̃₇₀` `D₀ = 40` + direct `5+3` `Ỹ₃₅³`), Aoki `ξ₃₅` (`X₃₅⁶`), novel
+`X₄₄⁶` (`ξ₄₄`), bonus `d = 42 #1*`, and honest `m ∈ {110, 114, 168}` `h^{4,0} ≥ 1` synthesis. -/
 example :
     cyclicCoverBaseDegree (n := 4) 70 ![1, 20, 24, 42, 61, 62] = 40 ∧
     HasShioda53ThreefoldCurveJoin 70 ![1, 20, 24, 42, 61, 62] ∧
@@ -1629,8 +1628,8 @@ example :
   have h := fermat_phase58_homogeneous_bdpp_master_synthesis
   exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2⟩
 
-/-- Faz 58: `S₃₅` eliptik yüzey Weierstrass–Kodaira `22 m + 10 m < 33 m` özdeşliği ve
-resmi sıfır-serbest-alanlı Clay 6-katlı `T⁴ ⟶ Z⁶ ⟶ X⁶` cebirsellik köprüsü testi. -/
+/-- Phase 58: `S₃₅` elliptic surface Weierstrass–Kodaira `22 m + 10 m < 33 m` identity and
+formal zero-free-field Clay 6-fold `T⁴ ⟶ Z⁶ ⟶ X⁶` algebraicity bridge test. -/
 example {T Z X : AlgebraicGeometry.Scheme.{0}}
     (toSpecT : T ⟶ SpecComplex.{0}) (toSpecZ : Z ⟶ SpecComplex.{0})
     (toSpecX : X ⟶ SpecComplex.{0})
@@ -1658,11 +1657,11 @@ example {T Z X : AlgebraicGeometry.Scheme.{0}}
     sixfold_clay_algebraicity_of_fourfold_lefschetz_gysin toSpecT toSpecZ toSpecX
       f hf π hπ hc hβAlg hη hDecomp hPush⟩
 
--- === TEST 40: Faz 63 — K = ℚ(i) TÜM Diskriminantlı Weil 6-Katlıları (W(E₈)·μ₄ & Clay) ===
+-- === TEST 40: Phase 63 — K = ℚ(i) ALL-Discriminant Weil 6-Folds (W(E₈)·μ₄ & Clay) ===
 
-/-- Faz 63: `W(E₈) · μ₄` (`N = 18`) 7-adımlı Hurwitz üretimi, `det(H_par) = 1`, `M_sum > 0`,
-Fay Jacobian kesin `ℚ(i)`-rank `15/15`, 44-terimli `m = 1` Brauer sertifikası (`45/45` sınıf) ve
-Landherr `(-d)(-1/d) = 1` iptali ana sentezi. -/
+/-- Phase 63: `W(E₈) · μ₄` (`N = 18`) 7-step Hurwitz generation, `det(H_par) = 1`, `M_sum > 0`,
+Fay Jacobian exact `ℚ(i)`-rank `15/15`, 44-term `m = 1` Brauer certificate (`45/45` classes), and
+Landherr `(-d)(-1/d) = 1` cancellation main synthesis. -/
 example :
     w0Mat * w0Mat = -(1 : Matrix (Fin 8) (Fin 8) ℤ) ∧
     parabolicHC.det = 1 ∧
@@ -1676,8 +1675,8 @@ example :
   exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1,
     h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2⟩
 
-/-- Faz 63: resmi sıfır-serbest-alanlı Clay `A₈ ⟶ A₆ × A₂ ⟶ A₆` 8-katlı telafi köprüsü ve
-`U(V, H)` Cayley rasyonel biyeksiyon testi. -/
+/-- Phase 63: formal zero-free-field Clay `A₈ ⟶ A₆ × A₂ ⟶ A₆` 8-fold compensation bridge and
+`U(V, H)` Cayley rational bijection test. -/
 example {A₆ A₂ A₈ : AlgebraicGeometry.Scheme.{0}}
     (toSpecA₆ : A₆ ⟶ SpecComplex.{0}) (toSpecA₂ : A₂ ⟶ SpecComplex.{0})
     (toSpecA₈ : A₈ ⟶ SpecComplex.{0})
@@ -1708,11 +1707,11 @@ example {A₆ A₂ A₈ : AlgebraicGeometry.Scheme.{0}}
   (weilSixfold_clay_algebraicity_of_eightfold_compensation toSpecA₆ toSpecA₂ toSpecA₈
     f hf hw₈ hη hzAlg hzEq htr).2.2.2
 
--- === TEST 41: Faz 64 — Dört Evrensel Cisim (ℚ(√(-3)), ℚ(√(-2)), ℚ(√(-7))) & Clay 4-Katlı ===
+-- === TEST 41: Phase 64 — Four Universal Fields (ℚ(√(-3)), ℚ(√(-2)), ℚ(√(-7))) & Clay 4-Fold ===
 
-/-- Faz 64: `G₃₄` açık `16/16` + `det = 1` + Brauer-25, `⟨W(F₄), iτ⟩` açık `9/9` + `det = -8/3`
-+ %100 dallı `ℤ[ζ₂₄]`, `G₂₄` açık `9/9` + `det = -343/4` + étale `C₁₄` `ℤ[ζ₁₄]` ve étale `s = 0`
-çevrim-çarpım lemması ana sentezi. -/
+/-- Phase 64: `G₃₄` explicit `16/16` + `det = 1` + Brauer-25, `⟨W(F₄), iτ⟩` explicit `9/9` + `det = -8/3`
++ 100% ramified `ℤ[ζ₂₄]`, `G₂₄` explicit `9/9` + `det = -343/4` + étale `C₁₄` `ℤ[ζ₁₄]`, and étale `s = 0`
+cycle-product lemma main synthesis. -/
 example :
     g34ParabolicHC.det = 1 ∧
     Module.finrank ℂ (LinearMap.range g34J16RawC.mulVecLin) = 16 ∧
@@ -1726,8 +1725,8 @@ example :
   exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1,
     h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1⟩
 
-/-- Faz 64: resmi sıfır-serbest-alanlı Clay `A₆ ⟶ A₄ × A₂ ⟶ A₄` 4-katlı telafi köprüsü
-(`K = ℚ(√(-2)), ℚ(√(-7))` üzerindeki TÜM diskriminantlı Weil 4-katlıları!). -/
+/-- Phase 64: formal zero-free-field Clay `A₆ ⟶ A₄ × A₂ ⟶ A₄` 4-fold compensation bridge
+(Weil 4-folds of ALL discriminants over `K = ℚ(√(-2)), ℚ(√(-7))`!). -/
 example {A₄ A₂ A₆ : AlgebraicGeometry.Scheme.{0}}
     (toSpecA₄ : A₄ ⟶ SpecComplex.{0}) (toSpecA₂ : A₂ ⟶ SpecComplex.{0})
     (toSpecA₆ : A₆ ⟶ SpecComplex.{0})
@@ -1758,10 +1757,10 @@ example {A₄ A₂ A₆ : AlgebraicGeometry.Scheme.{0}}
   (weilFourfold_clay_algebraicity_of_sixfold_compensation toSpecA₄ toSpecA₂ toSpecA₆
     f hf hw₆ hη hzAlg hzEq htr).2.2.2
 
--- === TEST 42: Faz 65–66 — ℚ(√(-11)) PSL₂(11) Açık 4/4 & ℚ(√(-6)) Saf ℙ²→A₄ ===
+-- === TEST 42: Phase 65–66 — ℚ(√(-11)) PSL₂(11) Explicit 4/4 & ℚ(√(-6)) Pure ℙ²→A₄ ===
 
-/-- Faz 65–66 pozitif kapanışlar: `PSL₂(11)` (`D = 11`) açık `4/4` + bölünmüş `det = 5314683/25`
-+ `ℤ[ζ₁₁]` Gauss ve `C₂₄ ⋊ C₂²` (`D = 6`) kodim-1 `3/3` + `det = 6` + sıfır-yardımcılı `ℤ[ζ₂₄]`. -/
+/-- Phase 65–66 positive closures: `PSL₂(11)` (`D = 11`) explicit `4/4` + split `det = 5314683/25`
++ `ℤ[ζ₁₁]` Gauss and `C₂₄ ⋊ C₂²` (`D = 6`) codim-1 `3/3` + `det = 6` + zero-auxiliary `ℤ[ζ₂₄]`. -/
 example :
     pslParabolicHC.det = (5314683 / 25 : ℂ) ∧
     Module.finrank ℂ (LinearMap.range pslJ4RawC.mulVecLin) = 4 ∧
@@ -1772,11 +1771,11 @@ example :
   have h := weilFourfold_phase65_d11_and_d6_positive_master_synthesis
   exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
 
--- === TEST 43: Faz 67-A — K = ℚ(√(-5)) Bükümlü Skaler Kısıtlama (G_{H₄} Açık 4/4 & G₄₈₀) ===
+-- === TEST 43: Phase 67-A — K = ℚ(√(-5)) Twisted Scalar Restriction (G_{H₄} Explicit 4/4 & G₄₈₀) ===
 
-/-- Faz 67-A: `K = ℚ(√(-5))` (`D = 5`, `m = 2`) Bükümlü Skaler Kısıtlama çift pozitif kapanışı:
-`G_{H₄}` açık `4/4` + bölünmüş `det = 75/32` + 2-terimli `±1` `ℤ[ζ₂₀]` Brauer sertifikası ve
-`G₄₈₀` kodim-1 `3/4` + bölünmüş `det = 75/2` + 1-terimli %100-étale `C₂₀`! -/
+/-- Phase 67-A: `K = ℚ(√(-5))` (`D = 5`, `m = 2`) Twisted Scalar Restriction dual positive closure:
+`G_{H₄}` explicit `4/4` + split `det = 75/32` + 2-term `±1` `ℤ[ζ₂₀]` Brauer certificate and
+`G₄₈₀` codim-1 `3/4` + split `det = 75/2` + 1-term 100%-étale `C₂₀`! -/
 example :
     wh4ParabolicHC.det = (75 / 32 : ℂ) ∧
     Module.finrank ℂ (LinearMap.range wh4J4RawC.mulVecLin) = 4 ∧
@@ -1790,11 +1789,11 @@ example :
     (1 + sqNegC 5) ^ 4 = -4 - 16 * sqNegC 5 :=
   weilFourfold_phase67_d5_twisted_scalar_restriction_master_synthesis
 
--- === TEST 44: Faz 69-A — ℚ(√(-15)) Açık 4/4 (G_{27}^+) & Bölünmemiş Yüzeyler (G_{720}, G_{96}) ===
+-- === TEST 44: Phase 69-A — ℚ(√(-15)) Explicit 4/4 (G_{27}^+) & Non-Split Surfaces (G_{720}, G_{96}) ===
 
-/-- Faz 69-A: `K = ℚ(√(-15))` `G_{27}^+` açık `4/4` + 1-terimli %100-étale `C₃₀`,
-`G_{720}` bölünmüş `3/4` + Hodge-genel bölünmemiş `RAM = [3, 5]` (`rank = 2/2`, `su(2, 2)` `15/15`),
-ve `K = ℚ(√(-6))` `G_{96}` Hodge-genel bölünmemiş `RAM = [2, 3]` saf `ℙ² → A₄` (`15/15`)! -/
+/-- Phase 69-A: `K = ℚ(√(-15))` `G_{27}^+` explicit `4/4` + 1-term 100%-étale `C₃₀`,
+`G_{720}` split `3/4` + Hodge-generic non-split `RAM = [3, 5]` (`rank = 2/2`, `su(2, 2)` `15/15`),
+and `K = ℚ(√(-6))` `G_{96}` Hodge-generic non-split `RAM = [2, 3]` pure `ℙ² → A₄` (`15/15`)! -/
 example :
     g27ParabolicHC.det = (900000 : ℂ) ∧
     Module.finrank ℂ (LinearMap.range g27J4RawC.mulVecLin) = 4 ∧
@@ -1810,11 +1809,11 @@ example :
     Module.finrank ℝ (Submodule.span ℝ (Set.range g96Lie15C)) = 15 :=
   weilFourfold_phase69_d15_open_and_nonsplit_d15_d6_master_synthesis
 
--- === TEST 45: Faz 70-A — Tüm 7/7 Düzgün CICY4 Tipleri (F¹-Doygunluk, 16 K3, Fuchs O(7)) ===
+-- === TEST 45: Phase 70-A — All 7/7 Smooth CICY4 Types (F¹-Saturation, 16 K3s, Fuchs O(7)) ===
 
-/-- Faz 70-A: Tüm `7/7` düzgün CICY4 tipi pozitif kapanışı — 16 Fermat K3 yüzeyi (`Z_alt² = +768`,
-`finrank ℚ = 6`), 1B `X_{(3,4)}^{S₈}` derece-7 Fuchs toplamı `462` + `Nat.Prime 7` ve tüm `7/7`
-tipin kesin Cayley–Koszul Fano-kalıntı Hodge vektörleri! -/
+/-- Phase 70-A: Positive closure of all `7/7` smooth CICY4 types — 16 Fermat K3 surfaces (`Z_alt² = +768`,
+`finrank ℚ = 6`), 1D `X_{(3,4)}^{S₈}` degree-7 Fuchs sum `462` + `Nat.Prime 7`, and exact
+Cayley–Koszul Fano-residue Hodge vectors for all `7/7` types! -/
 example :
     (∑ i : Fin 16, ∑ j : Fin 16, x224WH16 i 15 * x224K3Inter i j * x224WH16 j 15) = 768 ∧
     Module.finrank ℚ (LinearMap.range x224K3InterQ.mulVecLin) = 6 ∧
@@ -1830,11 +1829,11 @@ example :
       [1, 16, 36, 16, 1] :=
   cicy4_phase70_all_seven_types_positive_master_synthesis
 
--- === TEST 46: Faz 69-B — Shimada (2004) Ötesi (n = 21, 22) Tüm 9/9 Yeni GHC Kapanışı ===
+-- === TEST 46: Phase 69-B — Beyond Shimada (2004) (n = 21, 22) All 9/9 New GHC Closure ===
 
-/-- Faz 69-B: Shimada (2004) ötesi `9/9` yeni yüksek-konivolu Fano tam kesişimleri (`n = 21, 22`,
-non-ELV, sıfır noktalı `k`-düzlem, kritik Koszul `expdim = 0`) — 54-terimli evrensel `112 × 112`
-polinom-çarpım çekirdeği (`det ≠ 0`, `finrank ℚ = 112`) ve tüm kule üyelerinde kesin `codim_ℚ = 8`
+/-- Phase 69-B: `9/9` new high-coniveau Fano complete intersections beyond Shimada (2004) (`n = 21, 22`,
+non-ELV, zero-point `k`-plane, critical Koszul `expdim = 0`) — 54-term universal `112 × 112`
+polynomial-product kernel (`det ≠ 0`, `finrank ℚ = 112`) and exact `codim_ℚ = 8` across all tower members
 (`148/156`, `184/192`, ..., `628/636`)! -/
 example :
     beyondShimadaNineSpecs.length = 9 ∧
@@ -1849,12 +1848,12 @@ example :
       Module.finrank ℚ (LinearMap.range (shimadaTowerSyzygyMapQ 1 5 (by decide))) = 628) :=
   beyondShimada_phase69B_master_synthesis
 
--- === TEST 47: Faz 71-A & 71-C — 4 Bölünmemiş Weil 6-Katlısı & Siklotomik Galois CY4 ===
+-- === TEST 47: Phase 71-A & 71-C — 4 Non-Split Weil 6-Folds & Cyclotomic Galois CY4 ===
 
-/-- Faz 71-A & 71-C: Dört bölünmemiş Weil 6-katlısı (`C₂₀ ⋊ C₄`, `2.S₅⁻`, `G₉₆`, `G₇₂₀`)
-norm-dışılığı + `su(3,3)_NS` `35/35`, evrensel siklotomik Galois sıfırlanma, `X_{(3,4)}^{S₈}`
-tekil polarizasyon `Q` (`det = 7142567040000000`, imza `(5, 2)`) ve 3 yeni pozitif-kareli yüzey
-kafesi (`+256`, `+912`, `+864`)! -/
+/-- Phase 71-A & 71-C: Non-normness of four non-split Weil 6-folds (`C₂₀ ⋊ C₄`, `2.S₅⁻`, `G₉₆`, `G₇₂₀`)
++ `su(3,3)_NS` `35/35`, universal cyclotomic Galois vanishing, `X_{(3,4)}^{S₈}`
+singular polarization `Q` (`det = 7142567040000000`, signature `(5, 2)`), and 3 new positive-square surface
+lattices (`+256`, `+912`, `+864`)! -/
 example :
     (∀ a b : ℚ, a ^ 2 + 5 * b ^ 2 ≠ (2 ^ 39 * 5 ^ 11 : ℚ)) ∧
     (∀ a b : ℚ, a ^ 2 + 2 * b ^ 2 ≠ (520083158203125 / 16384 : ℚ)) ∧
@@ -1880,12 +1879,12 @@ example :
     (∑ i : Fin 16, ∑ j : Fin 16, x224WH16 i 15 * x2223CubicsInter i j * x224WH16 j 15) = 864 :=
   phase71_nonsplit_weil_sixfolds_and_cyclotomic_cy4_master_synthesis
 
--- === TEST 48: Faz 73-C (Rapor 14) — Bükümlü 5+5 BDPP, ∀ d ≤ 64 Tüm Boyutlar & X₇₀^{2p} ===
+-- === TEST 48: Phase 73-C (Report 14) — Twisted 5+5 BDPP, ∀ d ≤ 64 All Dimensions & X₇₀^{2p} ===
 
-/-- Faz 73-C: Bükümlü `5 + 5` çift-tek-kurallı 3-katlı BDPP (`d = 52`, `D = 102`),
-`d ∈ {44, 51, 52, 70, 102}` (artı 11 bileşik derece `66..100`) kesin burulmasız `ℤ` Aoki
-doğrudan-toplanan kapanışları (`∀ d ≤ 64, ∀ 2p ≥ 2` `%100` kapalı!) ve `X₇₇⁶` ilk açık
-6-katlı sınır tanığı! -/
+/-- Phase 73-C: Twisted `5 + 5` even-odd-rule 3-fold BDPP (`d = 52`, `D = 102`),
+`d ∈ {44, 51, 52, 70, 102}` (plus 11 composite degrees `66..100`) exact torsion-free `ℤ` Aoki
+direct-summand closures (`∀ d ≤ 64, ∀ 2p ≥ 2` `100%` closed!) and `X₇₇⁶` first explicit
+6-fold boundary witness! -/
 example :
     HasTwisted55ThreefoldJoinSixfold 52 ![1, 4, 17, 21, 29, 41, 45, 50] 13
       ![1, 21, 39, 45, 50] ![4, 13, 17, 29, 41] ∧
@@ -1909,12 +1908,12 @@ example :
     IsShiodaHodgeSixfold 77 ![1, 12, 23, 34, 45, 56, 67, 70] :=
   fermat_phase73C_twisted55_allDims_master_synthesis
 
--- === TEST 49: Faz 73-B (Rapor 15) — 11-Cisim Sıfır-Demet Weil 6-Katlısı & e = 4 TSR ===
+-- === TEST 49: Phase 73-B (Report 15) — 11-Field Zero-Sheaf Weil 6-Folds & e = 4 TSR ===
 
-/-- Faz 73-B: 11 farklı sanal karesel cisim (`D ∈ {1,2,3,5,6,7,10,11,14,15,21}`),
-evrensel `e = 4` TSR 5-involüsyon boyut yasası (`m = d₀`), dört yeni 6/6 Weil 6-katlısı
+/-- Phase 73-B: 11 distinct imaginary quadratic fields (`D ∈ {1,2,3,5,6,7,10,11,14,15,21}`),
+universal `e = 4` TSR 5-involution dimension law (`m = d₀`), four new 6/6 Weil 6-folds
 (`D = 11` `PSL₂(11)`, `D = 10` `G_{D10,8}`, `D = 14` `G_{D14,12}`, `D = 21` `G_{D21,12}`)
-kesin `H_par.det` + `su(3,3) = 35/35` karakteristik-0 kapanışları! -/
+exact `H_par.det` + `su(3,3) = 35/35` characteristic-0 closures! -/
 example :
     (weilElevenFieldsList.Nodup ∧ weilElevenFieldsList.length = 11) ∧
     (∀ d₀ m : ℕ, 5 * (2 * d₀) = 2 * (4 * d₀) + 2 * m ↔ m = d₀) ∧
@@ -1940,13 +1939,13 @@ example :
           (Int.castRingHom ℚ)).mulVecLin) = 35 :=
   weil_sixfold_eleven_fields_phase73B_master_synthesis
 
--- === TEST 50: Faz 73-A (Rapor 16) — Çarpım CY4 Galois-F¹-Doygunluk & X₆ Aut≤270 ===
+-- === TEST 50: Phase 73-A (Report 16) — Product CY4 Galois-F¹-Saturation & X₆ Aut≤270 ===
 
-/-- Faz 73-A: `6/6` çarpım CY4 hiperyüzeyi + `2` kodim-2 CICY4 sıfır-BDPP kapanışı
-(`X_(3,4)` MDS `det = 5184`, `ℙ¹×ℙ⁵[(1,3),(1,3)]` bileşke düzgünlüğü, `X_(2,2,2,2,2)` `66/66`,
-`ℙ³×ℙ³[(2,2),(2,2)]` `54/54`), tüm asallar `ℓ` için koşulsuz `Aut(X₆)` sınırı `≤ 270`,
-keskin BKU eşiği (`≥ 427 > 426`), `1 ≤ k ≤ 125` çarpık düzlem pozitif-tanımlılığı ve
-Horrocks–Mumford monadı `q ∘ p = 0` (`ℤ`)! -/
+/-- Phase 73-A: `6/6` product CY4 hypersurface + `2` codim-2 CICY4 zero-BDPP closures
+(`X_(3,4)` MDS `det = 5184`, `ℙ¹×ℙ⁵[(1,3),(1,3)]` resultant smoothness, `X_(2,2,2,2,2)` `66/66`,
+`ℙ³×ℙ³[(2,2),(2,2)]` `54/54`), unconditional `Aut(X₆)` bound `≤ 270` for all primes `ℓ`,
+sharp BKU threshold (`≥ 427 > 426`), `1 ≤ k ≤ 125` skew-plane positive-definiteness, and
+Horrocks–Mumford monad `q ∘ p = 0` (`ℤ`)! -/
 example :
     ((Matrix.of fun i j : Fin 3 ↦ (x34DualL.getD (x34Shifts i j).val 0 : ℚ)).det = 5184) ∧
     (∀ i j k : Fin 6, i < j → j < k → quadResultant (p1p5Quad i j) (p1p5Quad i k) ≠ 0) ∧
@@ -1968,14 +1967,14 @@ example :
     (∀ i j k : Fin 5, hmMonCompositionCoeff i j k = 0) :=
   product_cy4_f1_saturation_and_sextic_nl_phase73A_master_synthesis
 
--- === TEST 51: Faz 78-W (Rapor 17) — 15-Cisim Sıfır-Demet Weil 6-Katlısı (D∈{19,13,39,35}) ===
+-- === TEST 51: Phase 78-W (Report 17) — 15-Field Zero-Sheaf Weil 6-Folds (D∈{19,13,39,35}) ===
 
 open scoped Matrix in
-/-- Faz 78-W: 11-cisim duvarını kırarak **15 farklı sanal karesel cisme** (`h_K ∈ {1, 2, 4}`)
-çıkan 4 yeni 6/6 doğrulanmış Weil 6-katlısı ailesi (`D = 19` `PSL₂(19)` 3B üçlü rank-`(3,3,3)`
-Schmid konisi, `D = 13` ve `D = 39` `h_K = 4` `PSL₂(13)` çift-Weil `e = 2` TSR, `D = 35`
-`(PSL₂(7) × A₅) ⋊ C₂` çift-yansıma tensör TSR): tamamı Hermityen `(3,3)`, değişmeli Schmid,
-%100-étale Schoen ve karakteristik-0 `35 / 35` `su(3,3)`! -/
+/-- Phase 78-W: 4 new 6/6 verified Weil 6-fold families breaking the 11-field wall to reach **15 distinct imaginary quadratic fields** (`h_K ∈ {1, 2, 4}`)
+(`D = 19` `PSL₂(19)` 3D triple rank-`(3,3,3)`
+Schmid cone, `D = 13` and `D = 39` `h_K = 4` `PSL₂(13)` double-Weil `e = 2` TSR, `D = 35`
+`(PSL₂(7) × A₅) ⋊ C₂` double-reflection tensor TSR): all Hermitian `(3,3)`, commuting Schmid,
+100%-étale Schoen, and characteristic-0 `35 / 35` `su(3,3)`! -/
 example :
     (({1, 2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 19, 21, 35, 39} : Finset ℕ).card = 15) ∧
     (∀ k m : ℕ, 1 ≤ k → (6 * (2 * k) = 2 * (4 * k + 1) + 2 * m ↔ m + 1 = 2 * k)) ∧
@@ -2003,14 +2002,14 @@ example :
     (weilElevenFieldsList.Nodup ∧ weilElevenFieldsList.length = 11) :=
   weil_sixfold_fifteen_fields_phase78W_master_synthesis
 
--- === TEST 52: Faz 79-C / 80 (Rapor 18) — Non-CM CY4 X_{3,4}(-16, 3) (D=3) Açık 2-Döngü ===
+-- === TEST 52: Phase 79-C / 80 (Report 18) — Non-CM CY4 X_{3,4}(-16, 3) (D=3) Explicit 2-Cycle ===
 
-/-- Faz 79-C / 80: Non-Abelyen, non-CM, `h^{4,0} = 1` Calabi–Yau 4-katlısı
-`X_{3,4}(-16, 3) ⊂ ℙ⁶` (`D = 3`, pürüzsüz çözünümü `\widetilde{X}_{3,4}(-16, 3)`) üzerinde
-ilk açık `ℚ`-rasyonel cebirsel 2-döngü `\widetilde{S}_+ - σ_x(\widetilde{S}_+)`:
-`F₃ = F₄ = L = 0`, 4-izogeni `f_β^*(ω_E) = -4 Y₁Y₂Y₃ ω_{C₀}`, 14-terimli `S₄`-eşdeğişken
-`K₄(β)` Griffiths–Dwork özdeşliği, `x = 1` çevresinde 3-mertebeli kesin `ℚ`-Taylor `L_{K3}(ψ₁)`,
-6. mertebe tensör PF `L_ten = L_E ⊗ L_{K3}` (`R_W(2) ≠ 0, Q₁₄(1) = 0`) ve Deligne–Zucker
+/-- Phase 79-C / 80: First explicit `ℚ`-rational algebraic 2-cycle `\widetilde{S}_+ - σ_x(\widetilde{S}_+)` on the
+non-Abelian, non-CM, `h^{4,0} = 1` Calabi–Yau 4-fold `X_{3,4}(-16, 3) ⊂ ℙ⁶`
+(`D = 3`, smooth resolution `\widetilde{X}_{3,4}(-16, 3)`):
+`F₃ = F₄ = L = 0`, 4-isogeny `f_β^*(ω_E) = -4 Y₁Y₂Y₃ ω_{C₀}`, 14-term `S₄`-equivariant
+`K₄(β)` Griffiths–Dwork identity, order-3 exact `ℚ`-Taylor `L_{K3}(ψ₁)` around `x = 1`,
+6th-order tensor PF `L_ten = L_E ⊗ L_{K3}` (`R_W(2) ≠ 0, Q₁₄(1) = 0`), and Deligne–Zucker
 `dim IH¹(ℙ¹, 𝕍) = 12 - 7 = 5` (`W₄ H¹ = IH¹`)! -/
 example :
     (∀ y₁ y₂ y₃ : ℚ,
@@ -2033,15 +2032,15 @@ example :
     (12 - (0 + 0 + 4 + 3) = 5) :=
   x34_d3_noncm_cy4_explicit_two_cycle_phase80_master_synthesis
 
--- === TEST 53: Faz 80-R / 81 (Rapor 19) — Non-CM CY4 X_{3,4}(-16, 1) (D=43) Kübik e₃=0 2-Döngü ===
+-- === TEST 53: Phase 80-R / 81 (Report 19) — Non-CM CY4 X_{3,4}(-16, 1) (D=43) Cubic e₃=0 2-Cycle ===
 
-/-- Faz 80-R / 81: Non-Abelyen, non-CM, `h^{4,0} = 1` Calabi–Yau 4-katlısı
-`X_{3,4}(-16, 1) ⊂ ℙ⁶` (`D = 43`, pürüzsüz çözünümü `\widetilde{X}_{3,4}(-16, 1)`) üzerinde
-simetrik kübik kesit `e₃(u) = 0` aracılığıyla ikinci açık `ℚ`-rasyonel cebirsel 2-döngü:
-sıfır-büküm izomorfizması `u = (16β)²`, 1854 Cayley syzygy + sabit çekirdekli `X_v = -1` dual
-3-izogeni (`A' = 81 A_b, B' = 729 B_b`), 5-katlı kutup sadeleşmesi (`[ε⁰] = -402179/382205952 ≠ 0`),
-6. mertebe `L_ten^(43)` (`R_{W,43}(2) ≠ 0`) ve hem `D = 43` hem `D = 3` için `ZMod 1000003` dual
-Fredholm sertifikasıyla kesin sıfır-rasyonel-coboundary (`[R_W · W] ≠ 0 ∈ H¹_dR(U, 𝕍)`)! -/
+/-- Phase 80-R / 81: Second explicit `ℚ`-rational algebraic 2-cycle via symmetric cubic section `e₃(u) = 0`
+on the non-Abelian, non-CM, `h^{4,0} = 1` Calabi–Yau 4-fold `X_{3,4}(-16, 1) ⊂ ℙ⁶`
+(`D = 43`, smooth resolution `\widetilde{X}_{3,4}(-16, 1)`):
+zero-twist isomorphism `u = (16β)²`, 1854 Cayley syzygy + constant-kernel `X_v = -1` dual
+3-isogeny (`A' = 81 A_b, B' = 729 B_b`), 5-fold pole cancellation (`[ε⁰] = -402179/382205952 ≠ 0`),
+6th-order `L_ten^(43)` (`R_{W,43}(2) ≠ 0`), and exact zero-rational-coboundary (`[R_W · W] ≠ 0 ∈ H¹_dR(U, 𝕍)`)
+via `ZMod 1000003` dual Fredholm certificate for both `D = 43` and `D = 3`! -/
 example :
     (∀ B : ℚ,
       let Icl := 128 * B ^ 3 * (512 * B - 27)
@@ -2066,13 +2065,13 @@ example :
       (-48 : ZMod 1000003) 5 8 7 5 d3CobPts d3CobDual = true) :=
   x34_d43_noncm_cy4_cubic_two_cycle_phase81_master_synthesis
 
--- === TEST 54: Faz 88–93 (Rapor 20) — Evrensel Bölüm-2 de Rham Φ₁ & Kalıntı-Transfer ===
+-- === TEST 54: Phase 88–93 (Report 20) — Universal Section-2 de Rham Φ₁ & Residue-Transfer ===
 
-/-- Faz 88–93 (Rapor 20): Evrensel Bölüm-2 cebirsel de Rham kuadratik engeli `Φ₁`, Koszul
-değişmezliği ve Adım-3 özdeş sadeleşmesi, kanonik `F²`-ayar kaydırma yasası, `S`-bilineerlik
-ve kübik homojenlik, simetrik kalıntı-transfer özdeşliği, determinantal `K3 × K3` insidans
-içermesi ve dört `%100` simetrisiz 4-katlı/K3 çekirdek sertifikası (`X₄'`, beşlik `X₅'`,
-non-CI Veronese `V₄ ⊂ X₄'`, K3 `S₄'` mod `125`, saf `decide +kernel`)! -/
+/-- Phase 88–93 (Report 20): Universal Section-2 algebraic de Rham quadratic obstruction `Φ₁`, Koszul
+invariance and Step-3 identical cancellation, canonical `F²`-gauge shift law, `S`-bilinearity
+and cubic homogeneity, symmetric residue-transfer identity, determinantal `K3 × K3` incidence
+inclusion, and four `100%` symmetry-free 4-fold/K3 kernel certificates (`X₄'`, quintic `X₅'`,
+non-CI Veronese `V₄ ⊂ X₄'`, K3 `S₄'` mod `125`, pure `decide +kernel`)! -/
 example :
     (∀ (k : ℕ) (F G b : MvPolynomial (Fin 6) ℚ) (i j : Fin 6),
       polyDot (koszulPair F i j b) (polyGrad F) = 0 ∧
@@ -2099,13 +2098,13 @@ example :
      checkK3DeRhamLiftCert 125 certK3F certK3G1 certK3ARaw certK3P1_1 49 = true) :=
   universal_derham_quadratic_transfer_phase93_master_synthesis
 
--- === TEST 55: Faz 94 (Rapor 21) — Non-CM CY4 X_{2,2,2,3}(-1/64) (D=7) 3. Açık 2-Döngü ===
+-- === TEST 55: Phase 94 (Report 21) — Non-CM CY4 X_{2,2,2,3}(-1/64) (D=7) 3rd Explicit 2-Cycle ===
 
-/-- Faz 94 (Rapor 21): Non-CM reel-karesel `h^{4,0} = 1` Calabi–Yau 4-katlısı
-`X_{2,2,2,3}(-1/64) ⊂ ℙ⁸` (`D = 7`) üzerinde `Y_{D7}` 2-döngüsü, sabit çekirdekli `X = -9` dual
-3-izogeni torus köprüsü `E_Hesse(a) → E_tor(a)`, 6. mertebe tensör PF `L_ten^(7)` (`R_{W,7}(2) ≠ 0`)
-ve hem kompakt (`9/9`) hem geniş (`26/26`) `ZMod 1000003` dual Fredholm sertifikasıyla kesin
-sıfır-rasyonel-coboundary (`[R_{W,7} · W] ≠ 0 ∈ H¹_dR(U, 𝕍^(7))`)! -/
+/-- Phase 94 (Report 21): `Y_{D7}` 2-cycle on the non-CM real-quadratic `h^{4,0} = 1` Calabi–Yau 4-fold
+`X_{2,2,2,3}(-1/64) ⊂ ℙ⁸` (`D = 7`), constant-kernel `X = -9` dual
+3-isogeny torus bridge `E_Hesse(a) → E_tor(a)`, 6th-order tensor PF `L_ten^(7)` (`R_{W,7}(2) ≠ 0`),
+and exact zero-rational-coboundary (`[R_{W,7} · W] ≠ 0 ∈ H¹_dR(U, 𝕍^(7))`) via both compact
+(`9/9`) and extended (`26/26`) `ZMod 1000003` dual Fredholm certificates! -/
 example :
     (∀ t : ℚ,
       let u := t ^ 2 + 3
@@ -2129,13 +2128,13 @@ example :
       d7CobPtsWide d7CobDualWide = true) :=
   x2223_d7_noncm_cy4_explicit_two_cycle_phase94_master_synthesis
 
--- === TEST 56: Faz 94 (Rapor 22) — İlk h_K = 3 Weil 4/6-Katlıları & D = 2 3. Bölünmemiş 4D ===
+-- === TEST 56: Phase 94 (Report 22) — First h_K = 3 Weil 4/6-Folds & D = 2 3rd Non-Split 4D ===
 
-/-- Faz 94 (Rapor 22): Tarihteki ilk tek sınıf sayısı `h_K = 3` sıfır-demet Weil 4- ve 6-katlıları
-(`D = 23, 31`), `D = 2` (`2.S₅⁻`, `RAM = [2, 5]`) 3. bölünmemiş Weil 4-katlı yüzeyi (koşulsuz
-`mod 5` Fermat inişiyle norm-dışı kanıtı + hiperbolik `tr = -4`), `D = 19` 9. 4D cismi, `D = 17`
-(`h_K = 4`) ve `D = 43` (Rapor 19 CY4 cismi) — 9/9 ailede kesin karakteristik-0 `15/15` ve `35/35`
-Lie cebiri rankı! -/
+/-- Phase 94 (Report 22): History's first odd class number `h_K = 3` zero-sheaf Weil 4- and 6-folds
+(`D = 23, 31`), `D = 2` (`2.S₅⁻`, `RAM = [2, 5]`) 3rd non-split Weil 4-fold surface (unconditional
+`mod 5` Fermat descent non-norm proof + hyperbolic `tr = -4`), `D = 19` 9th 4D field, `D = 17`
+(`h_K = 4`), and `D = 43` (Report 19 CY4 field) — exact characteristic-0 `15/15` and `35/35`
+Lie algebra rank across 9/9 families! -/
 example :
     (∀ a b : ℚ, a ^ 2 + 2 * b ^ 2 ≠ (14623383552 / 71375 : ℚ)) ∧
     Module.finrank ℚ
@@ -2167,13 +2166,13 @@ example :
         (Int.castRingHom ℚ)).mulVecLin) = 35 :=
   weil_h3_and_nonsplit_d2_phase94_master_synthesis
 
--- === TEST 57: Faz 95–98 (Rapor 23) — Piola, Λ³+pgl_n, Yayılım, Parite & Eulerian ===
+-- === TEST 57: Phase 95–98 (Report 23) — Piola, Λ³+pgl_n, Propagation, Parity & Eulerian ===
 
-/-- Faz 95–98 (Rapor 23): Evrensel Bölüm-2 pozitif yapısal teoremler (`0 structure`, `0 sorry`,
-`0 native_decide`): kapalı-form Piola kanonik ayarı (4-katlı & K3), `Λ³` 3-tensör & Euler–`pgl_n`
-küresel ayar syzygyleri, yüksek-kutup `G^r` indirgemesi & ODP-dışı `(1, 2)` çarpımsal/çift-kutuplu
-ideal yayılımı, çift-boyutlu hiperyüzey ilkel Betti parite yasası (`∀ m, d ≥ 1`) ve evrensel
-`(2p)!/2` Eulerian kritiklik yasası (`∀ p ≥ 1`, benzersiz `p = 1` kritikliği)! -/
+/-- Phase 95–98 (Report 23): Universal Section-2 positive structural theorems (`0 structure`, `0 sorry`,
+`0 native_decide`): closed-form Piola canonical gauge (4-fold & K3), `Λ³` 3-tensor & Euler–`pgl_n`
+global gauge syzygies, high-pole `G^r` reduction & non-ODP `(1, 2)` multiplicative/double-pole
+ideal propagation, even-dimensional hypersurface primitive Betti parity law (`∀ m, d ≥ 1`), and universal
+`(2p)!/2` Eulerian criticality law (`∀ p ≥ 1`, unique `p = 1` criticality)! -/
 example :
     (∀ (Q₀ Q₁ Q₂ : MvPolynomial (Fin 6) ℚ),
       let F := MvPolynomial.X 0 * Q₀ + MvPolynomial.X 1 * Q₁ + MvPolynomial.X 2 * Q₂
@@ -2195,12 +2194,12 @@ example :
       ((∑ k ∈ Finset.range p, eulerian (2 * p) k) = 1 ↔ p = 1)) :=
   universal_piola_gauge_ideal_propagation_parity_eulerian_phase98_master_synthesis
 
--- === TEST 58: Faz 98–99 (Rapor 24) — Cramer, CI Liaison, K3 2·m_RR & K3×K3 12B+9 ===
+-- === TEST 58: Phase 98–99 (Report 24) — Cramer, CI Liaison, K3 2·m_RR & K3×K3 12B+9 ===
 
-/-- Faz 98–99 (Rapor 24): Evrensel türevlenmiş Cramer teoremi, kübik 4-katlı coniveau-1,
-`CI(a,b,c) ⊂ X_d` liaison özdeşliği, keskin 2-çarpanlı K3 sınırı `2 * k3MinRR N`,
-Macaulay–Gorenstein yarı-sokel sıkıştırması ve tüm polarize `K3 × K3` çiftleri için
-`dim J²(D) = 12 dim B + 9` özdeşliği! -/
+/-- Phase 98–99 (Report 24): Universal derived Cramer theorem, cubic 4-fold coniveau-1,
+`CI(a,b,c) ⊂ X_d` liaison identity, sharp factor-2 K3 bound `2 * k3MinRR N`,
+Macaulay–Gorenstein half-socle compression, and `dim J²(D) = 12 dim B + 9` identity for all
+polarized `K3 × K3` pairs! -/
 example :
     (∀ {n : ℕ} (F G A D c : MvPolynomial (Fin n) ℚ)
         (P₀ Q : Fin n → MvPolynomial (Fin n) ℚ),
@@ -2232,10 +2231,10 @@ example :
       2 * (12 * dimB + 9) = 90 - chiTop) :=
   universal_cramer_cubic_liaison_k3_phase99_master_synthesis
 
--- === TEST 59: Faz 99-CoreB (Rapor 25) — Kuadrik GIT, Plücker & X₆^Fer ===
+-- === TEST 59: Phase 99-CoreB (Report 25) — Quadric GIT, Plücker & X₆^Fer ===
 
-/-- Faz 99-CoreB (Rapor 25): Kuadrik-çarpım GIT spektrum simetrisi, Plücker + AM-GM `SP^{2,2}`
-keskinliği, `K3 × K3` `det = -336` & `M_eff = 25/56` ve `X₆^Fer` `S₂₇` kübik `Φ₁` özdeşliği! -/
+/-- Phase 99-CoreB (Report 25): Quadric-product GIT spectrum symmetry, Plücker + AM-GM `SP^{2,2}`
+sharpness, `K3 × K3` `det = -336` & `M_eff = 25/56`, and `X₆^Fer` `S₂₇` cubic `Φ₁` identity! -/
 example :
     (∀ (r : ℕ) (a : Fin (2 * r) → ℤ),
       (∑ i : Fin (2 * r), a i) = 0 →
@@ -2256,11 +2255,11 @@ example :
       phiOp 1 G P = -3 * MvPolynomial.C (∑ k : Fin 6, c k ^ 2) * A) :=
   quadric_git_plucker_cone_fermat_sextic_phase99_master_synthesis
 
--- === TEST 60: Faz 100 (Rapor 26) — Galois-Norm, CY4 Şişirme, Yüzey Ağı & MUM ===
+-- === TEST 60: Phase 100 (Report 26) — Galois-Norm, CY4 Blowup, Surface Net & MUM ===
 
-/-- Faz 100 (Rapor 26): `Q₄` her asalda Hasse tanığı, `Bl_Δ(K3×K3)` kapalı-form `J² - 12B > 0`,
-`X₆` yüzey ağı `p_g > dim Gr(3, H⁰)`, `(4+r)`-katlı yayılım `≥ 10×` Eulerian büyümesi ve
-Tip-IV MUM Steenbrink Jordan toplamları! -/
+/-- Phase 100 (Report 26): `Q₄` Hasse witness at every prime, `Bl_Δ(K3×K3)` closed-form `J² - 12B > 0`,
+`X₆` surface net `p_g > dim Gr(3, H⁰)`, `(4+r)`-fold propagation `≥ 10×` Eulerian growth, and
+Type-IV MUM Steenbrink Jordan sums! -/
 example :
     (∀ p : ℕ, Nat.Prime p →
       ∃ c : Fin 6 → ZMod p, c ≠ 0 ∧ (∑ k : Fin 6, c k ^ 2) = 0) ∧
@@ -2274,11 +2273,11 @@ example :
       1 * 5 + 39 * 3 + 364 * 1 = 486) :=
   phase100_universal_galois_blowup_net_mum_master_synthesis
 
--- === TEST 61: Faz 101 (Rapor 27) — 4×4 MF, RM K3×K3 SL₂, Dwork O(G,ℤ) & O(2k+1) ===
+-- === TEST 61: Phase 101 (Report 27) — 4×4 MF, RM K3×K3 SL₂, Dwork O(G,ℤ) & O(2k+1) ===
 
-/-- Faz 101 (Rapor 27): `4×4` kübik matris çarpanlara ayırma (`M₊ M₋ = F I₄`), unimodular eliptik
-RM `K3 × K3` sonsuz `SL₂` açık penceresi (`χ = 24`), Dwork `X₆(ψ)` `5×5` tamsayı `O(G, ℤ)`
-monodromisi (`det = 6`, `J₅`, `M_con² = 1`, `(M_con M₀)⁶ = 1`) ve evrensel `O(2k+1)` özdeğer! -/
+/-- Phase 101 (Report 27): `4×4` cubic matrix factorization (`M₊ M₋ = F I₄`), unimodular elliptic
+RM `K3 × K3` infinite `SL₂` explicit window (`χ = 24`), Dwork `X₆(ψ)` `5×5` integral `O(G, ℤ)`
+monodromy (`det = 6`, `J₅`, `M_con² = 1`, `(M_con M₀)⁶ = 1`), and universal `O(2k+1)` eigenvalue! -/
 example :
     (∀ f₁ f₂ f₃ q₁ q₂ q₃ : ℚ,
       let F := q₁ * f₁ + q₂ * f₂ + q₃ * f₃
@@ -2294,11 +2293,11 @@ example :
       g.transpose * g = 1 → (g - g.det • 1).det = 0) :=
   phase101_dt4_rm_k3_and_dwork_mirror_master_synthesis
 
--- === TEST 62: Faz 102 (Rapor 28) — Ana Yarı-Düzenlilik, Onarılmış RM K3×K3 & X₆ Rank-4 ===
+-- === TEST 62: Phase 102 (Report 28) — Main Semiregularity, Repaired RM K3×K3 & X₆ Rank-4 ===
 
-/-- Faz 102 (Rapor 28): Onarılmış RM `K3 × K3` `c₁ = H₁ + H₂` (`χ = 26`, `Ext²₀ = 22 == c_NL`),
-Durum B tek paritesi, `X₆` genel-rank `mod 2r` yasası, Abelyen Serre `r ≥ 3` `μ`-kararsızlığı
-ve Verbitsky–Fujiki `K3^{[2]}` çift-nokta negatifliği! -/
+/-- Phase 102 (Report 28): Repaired RM `K3 × K3` `c₁ = H₁ + H₂` (`χ = 26`, `Ext²₀ = 22 == c_NL`),
+Case B odd parity, `X₆` generic-rank `mod 2r` law, Abelian Serre `r ≥ 3` `μ`-instability,
+and Verbitsky–Fujiki `K3^{[2]}` double-point negativity! -/
 example :
     (∀ D k₂ p₁ p₂ : ℤ,
       (4 * p₁ - 7) * (4 * p₂ - 7) = 49 + 8 * k₂ ^ 2 - 40 * D →
@@ -2319,12 +2318,12 @@ example :
     (∀ D : ℤ, 1 ≤ D → D ≤ 19 → 3 * (11 * D ^ 2 - 220 * D + 200) < 0) :=
   phase102_semiregularity_rm_k3_repaired_and_x6_rank4_master_synthesis
 
--- === TEST 63: Faz 104–105 (Rapor 29) — 5B ℚ(√2) RM K3, 4B Kübik K3 & İlk Düzgün CY4 RM ===
+-- === TEST 63: Phase 104–105 (Report 29) — 5D ℚ(√2) RM K3, 4D Cubic K3 & First Smooth CY4 RM ===
 
-/-- Faz 104–105 (Rapor 29): 5B `ρ = 6` `ℚ(√2)` RM K3 (`rk IVHS = 5/6`, simetrik tam-rank `II`),
-maksimal 4B kübik `ℚ(cos 2π/7)` RM K3 (`rk IVHS = 4/4`), ilk %100 düzgün altılık `X₆ ⊂ ℙ⁵`
-(`204B / 426`, `ℚ(√5)` RM), maksimal `200B / 356` düzgün `X_{2,5} ⊂ ℙ⁶`, düzgün `X₁₀` (`283B`)
-ve krepant `X₉~` (`241B`)! -/
+/-- Phase 104–105 (Report 29): 5D `ρ = 6` `ℚ(√2)` RM K3 (`rk IVHS = 5/6`, symmetric full-rank `II`),
+maximal 4D cubic `ℚ(cos 2π/7)` RM K3 (`rk IVHS = 4/4`), first 100% smooth sextic `X₆ ⊂ ℙ⁵`
+(`204D / 426`, `ℚ(√5)` RM), maximal `200D / 356` smooth `X_{2,5} ⊂ ℙ⁶`, smooth `X₁₀` (`283D`),
+and crepant `X₉~` (`241D`)! -/
 example :
     (k3Sqrt2IVHS * k3Sqrt2IVHSInv = 1 ∧
       k3Sqrt2II.transpose = k3Sqrt2II ∧
@@ -2336,12 +2335,12 @@ example :
     (73 + 4 * 1458 = 5905 ∧ 72 + 3 * 1280 + 640 = 4552) :=
   phase104_105_dihedral_nondivisible_rm_k3_and_smooth_cy4_master_synthesis
 
--- === TEST 64: Faz 108–109 (Rapor 30) — Maksimal 8B (ρ=2) ℚ(√5) RM K3 & 5B Düzgün Kuartik ===
+-- === TEST 64: Phase 108–109 (Report 30) — Maximal 8D (ρ=2) ℚ(√5) RM K3 & 5D Smooth Quartic ===
 
-/-- Faz 108–109 (Rapor 30): Evrensel Picard–Shimura sandviçi, `NS(S) = [[2,1],[1,-2]]` (`det = -5`,
-öz-çift üst-kafes yok!), 8B maksimal `ℚ(√5)` RM K3 `8 × 8` KS tersi (van Geemen–Schütt 2025
-açık probleminin çözümü!), 5B %100 düzgün kuartik `X₄ ⊂ ℙ³` (`ℚ(√2)`, `0` patlatma) `5 × 5` KS +
-Sylvester tersi ve 6B `ρ = 6` `ℚ(√5)` RM K3 `6 × 6` IVHS tersi! -/
+/-- Phase 108–109 (Report 30): Universal Picard–Shimura sandwich, `NS(S) = [[2,1],[1,-2]]` (`det = -5`,
+no self-dual overlattice!), 8D maximal `ℚ(√5)` RM K3 `8 × 8` KS inverse (solution to van Geemen–Schütt 2025
+open problem!), 5D 100% smooth quartic `X₄ ⊂ ℙ³` (`ℚ(√2)`, `0` blowups) `5 × 5` KS +
+Sylvester inverse, and 6D `ρ = 6` `ℚ(√5)` RM K3 `6 × 6` IVHS inverse! -/
 example :
     (∀ dF k ρ₀ ρ m : ℕ, 0 < dF →
       ρ + dF * m = 22 → ρ₀ ≤ ρ → k + 2 ≤ m → dF * (k + 2) + ρ₀ = 22 →
@@ -2355,12 +2354,12 @@ example :
     (k3Max6DIVHS * k3Max6DIVHSInv = 1) :=
   phase108_109_maximal_8D_rm_k3_and_smooth_quartic_master_synthesis
 
--- === TEST 65: Faz 114 (Rapor 31) — İlk Bölünmemiş Weil 8-Katlıları & 4 Düzgün X₅/X₆/X₇ RM ===
+-- === TEST 65: Phase 114 (Report 31) — First Unsplit Weil 8-Folds & 4 Smooth X₅/X₆/X₇ RM ===
 
-/-- Faz 114 (Rapor 31): Anizotrop tıkız Shimura eğrisi teoremi, beş sanal karesel cisim
-(`D ∈ {6, 5, 2, 15, 3}`) üzerinde tarihteki ilk Hodge-genel bölünmemiş Weil 8-katlıları
-(`63/63` `su(4, 4)_NS`, koşulsuz `det ∉ Nm(K×)`) ve 4 yeni %100 düzgün `X₅, X₆, X₇ ⊂ ℙ⁵`
-RM hiperyüzey ailesi (maksimal `96B == h^{3,1}` `X₆` char-5 Frobenius düzgünlüğü dahil)! -/
+/-- Phase 114 (Report 31): Anisotropic compact Shimura curve theorem, the first Hodge-general unsplit Weil 8-folds
+in history over five imaginary quadratic fields (`D ∈ {6, 5, 2, 15, 3}`)
+(`63/63` `su(4, 4)_NS`, unconditional `det ∉ Nm(K×)`), and 4 new 100% smooth `X₅, X₆, X₇ ⊂ ℙ⁵`
+RM hypersurface families (including maximal `96B == h^{3,1}` `X₆` char-5 Frobenius smoothness)! -/
 example :
     (∀ (D δ : ℚ), 0 < D → (∀ a b : ℚ, a ^ 2 + D * b ^ 2 ≠ δ) →
       ∀ a₁ b₁ a₂ b₂ : ℚ,
@@ -2394,12 +2393,12 @@ example :
       s = 0 ∧ z₀ = 0 ∧ z₁ = 0 ∧ z₂ = 0 ∧ z₃ = 0 ∧ z₄ = 0)) :=
   phase114_first_nonsplit_weil_eightfolds_and_smooth_Xd_rm_master_synthesis
 
--- === TEST 66: Faz 121 (Rapor 32) — Markman n = 4 Secant/HYM/Bridgeland & Bölünmeyen Brauer ===
+-- === TEST 66: Phase 121 (Report 32) — Markman n = 4 Secant/HYM/Bridgeland & Unsplit Brauer ===
 
-/-- Faz 121 (Rapor 32): Markman `n = 4` Serre-ikiliği çöküşü + Clifford `12/16` dikotomisi,
-evrensel `4 × 4` Bando–Siu/HYM `(3, 1)` no-go, global Bridgeland faz-parite duvarı,
-bölünmeyen `n = 3` Weil Hasse–Witt kuaterniyon Brauer anizotropisi (`(3, -1)_ℚ`, `(2, -3)_ℚ`)
-ve açık `n = 5` kapısı Hankel kriteri! -/
+/-- Phase 121 (Report 32): Markman `n = 4` Serre-duality collapse + Clifford `12/16` dichotomy,
+universal `4 × 4` Bando–Siu/HYM `(3, 1)` no-go, global Bridgeland phase-parity wall,
+unsplit `n = 3` Weil Hasse–Witt quaternion Brauer anisotropy (`(3, -1)_ℚ`, `(2, -3)_ℚ`),
+and open `n = 5` gate Hankel criterion! -/
 example :
     (∀ e₀ e₁ e₂ χ : ℤ,
       χ = 2 * e₀ - 2 * e₁ + e₂ → e₀ = 1 → 8 ≤ e₁ → e₂ = 12 →
@@ -2422,11 +2421,11 @@ example :
     (Matrix.det (!![(1 : ℤ), 0, -64; 0, -64, 32; -64, 32, -12]) = 261888) :=
   phase121_markman_secant_eightfold_and_nonsplit_brauer_master_synthesis
 
--- === TEST 67: Faz 122–123 (Rapor 33) — Cartan Reel-Rank, Q-Spinör, n = 5 & Deligne CY4 ===
+-- === TEST 67: Phase 122–123 (Report 33) — Cartan Real-Rank, Q-Spinor, n = 5 & Deligne CY4 ===
 
-/-- Faz 122–123 (Rapor 33): Evrensel Cartan reel-rank `su(n,n) ⊄ so(2,m)` (`n ≥ 3`),
-`Q`-spinör `rk = 12, ker = 16` çöküşü, `n = 5` Peskine–Szpiro çifte-bağlantı involüsyonu,
-`Q5-A` gizli konik demet özdeşliği ve `X₆` `(1,1,4,4,4,4)` `S₀ S₄ = 3 S₁ S₃` kesin kapaması! -/
+/-- Phase 122–123 (Report 33): Universal Cartan real-rank `su(n,n) ⊄ so(2,m)` (`n ≥ 3`),
+`Q`-spinor `rk = 12, ker = 16` collapse, `n = 5` Peskine–Szpiro double-linkage involution,
+`Q5-A` hidden conic bundle identity, and `X₆` `(1,1,4,4,4,4)` `S₀ S₄ = 3 S₁ S₃` exact closure! -/
 example :
     (∀ (n m : ℕ) (W : Submodule ℝ (Fin (m + 2) → ℝ)),
       3 ≤ n → (∀ x ∈ W, quadFormTwoM m x = 0) →
@@ -2442,12 +2441,12 @@ example :
     (∀ n : Fin 8, x6Sec4BilinearDefect n.val = 0) :=
   phase122_123_positive_and_negative_core_master_synthesis
 
--- === TEST 68: Faz 124 (Rapor 34) — su(2) Duvarı (n ≥ 5), Kanonik D < 0 Sec₂ & K_{2,2,2} ===
+-- === TEST 68: Phase 124 (Report 34) — su(2) Wall (n ≥ 5), Canonical D < 0 Sec₂ & K_{2,2,2} ===
 
-/-- Faz 124 (Rapor 34): Evrensel `su(2)` pozitif-eğrilik boyut duvarı (`∀ n ≥ 5, dim ker ≥ n - 4`),
-evrensel `n = 5` Mukai eşleşmesi sıfırlanması, `J(C₅)` kanonik `D < 0` `Sec₂(𝕊₅⁺)` FM-dual
-kırılması, genel `A₅` Prym `V²` Fulton–Pragacz + kodim-3 dışlaması, Clausen kuadratik özdeşliği ve
-`THIN-1` (`D = 42, χ₇`) + `X_{4,6}` (`D = 123, χ₃`) diskriminant kimlikleri! -/
+/-- Phase 124 (Report 34): Universal `su(2)` positive-curvature dimension wall (`∀ n ≥ 5, dim ker ≥ n - 4`),
+universal `n = 5` Mukai pairing vanishing, `J(C₅)` canonical `D < 0` `Sec₂(𝕊₅⁺)` FM-dual
+breaking, general `A₅` Prym `V²` Fulton–Pragacz + codim-3 exclusion, Clausen quadratic identity, and
+`THIN-1` (`D = 42, χ₇`) + `X_{4,6}` (`D = 123, χ₃`) discriminant identities! -/
 example :
     (∀ (n : ℕ), 5 ≤ n → ∀ (A : Fin 3 → Matrix (Fin n) (Fin n) ℂ) (u : Fin n → ℂ),
       u ≠ 0 → (∀ a : Fin 3, star u ⬝ᵥ Matrix.mulVec (A a) u = 0) →
@@ -2463,11 +2462,11 @@ example :
      (28311552 : ℚ) / 25 = 3 * (3072 / 5) ^ 2) :=
   phase124_su2_curvature_wall_canonical_n5_secant_and_unified_cy4_master_synthesis
 
--- === TEST 69: Faz 125 (Rapor 35) — n = 5 Torelli Koni Engeli & HPD K_{2,2,2} / THIN-1 ===
+-- === TEST 69: Phase 125 (Report 35) — n = 5 Torelli Cone Obstruction & HPD K_{2,2,2} / THIN-1 ===
 
-/-- Faz 125 (Rapor 35): Evrensel `12B → 15B` Torelli eş-çekirdeği (`dim ≥ 3`), `W₃(C₅)`
-`super-Λ³` & insidans özdeşliği, `X_{2,2,2,2,2}` `10 × 10` HPD `Matrix.det` çarpanlaşması,
-`M_tw(x)` evrensel `ℚ(√(1-x))` 2-izojeni kare özdeşliği ve `THIN-1 = CY3_oct * (1-x/t)^{-1/2}`! -/
+/-- Phase 125 (Report 35): Universal `12B → 15B` Torelli cokernel (`dim ≥ 3`), `W₃(C₅)`
+`super-Λ³` & incidence identity, `X_{2,2,2,2,2}` `10 × 10` HPD `Matrix.det` factorization,
+`M_tw(x)` universal `ℚ(√(1-x))` 2-isogeny square identity, and `THIN-1 = CY3_oct * (1-x/t)^{-1/2}`! -/
 example :
     (∀ {K : Type*} [Field K] (dτ : (Fin 12 → K) →ₗ[K] (Fin 15 → K)),
       3 ≤ Module.finrank K ((Fin 15 → K) ⧸ LinearMap.range dτ)) ∧
@@ -2497,13 +2496,13 @@ example :
           ((Nat.factorial (4 * k) : ℚ) * (Nat.factorial k : ℚ) ^ 6 * (262144 : ℚ) ^ k)) :=
   phase125_torelli_cone_obstruction_hpd_k222_and_octic_thin1_master_synthesis
 
--- === TEST 70: Faz 126 (Rapor 36) — X_{2,2,2,2,2}(-1/4) (D = 5) Açık 2-Döngü & THIN-1 Dektik ===
+-- === TEST 70: Phase 126 (Report 36) — X_{2,2,2,2,2}(-1/4) (D = 5) Explicit 2-Cycle & THIN-1 Dectic ===
 
-/-- Faz 126 (Rapor 36): Açık non-CM gerçel-kuadratik `X_{2,2,2,2,2}(-1/4)` (`D = 5`, `ℚ(√5)`)
-üzerinde dördüncü açık `ℚ`-rasyonel cebirsel 2-döngü `S_+ - S_-` (10-hiperdüzlem `Y_chain(-1/4)`
-regle kare özdeşliği, 4-terimli `K_{2,2,2}` Griffiths–Dwork, iki-dal kapalı-form Griffiths–Walcher,
-`ZMod 1000003` kompakt `18/18` & geniş `26/26` dual Fredholm sıfır-coboundary + küresel Fuchs) ve
-`THIN-1(+1/2401)` (`D = 42, χ₇`) dektik `ℙ⁴` / `X_{2,4}` Hadamard özdeşliği! -/
+/-- Phase 126 (Report 36): Fourth explicit `ℚ`-rational algebraic 2-cycle `S_+ - S_-` on explicit
+non-CM real-quadratic `X_{2,2,2,2,2}(-1/4)` (`D = 5`, `ℚ(√5)`) (10-hyperplane `Y_chain(-1/4)`
+ruled square identity, 4-term `K_{2,2,2}` Griffiths–Dwork, two-branch closed-form Griffiths–Walcher,
+`ZMod 1000003` compact `18/18` & extended `26/26` dual Fredholm zero-coboundary + global Fuchs), and
+`THIN-1(+1/2401)` (`D = 42, χ₇`) dectic `ℙ⁴` / `X_{2,4}` Hadamard identity! -/
 example :
     (∀ {R : Type*} [CommRing R] (s x : R),
       let b0 := 2 * (s - 1) * (s ^ 2 - 1)
@@ -2537,13 +2536,13 @@ example :
     (∀ k : ℕ, coeffK4 k * coeffSqrtHalf k = coeffCY324 k) :=
   phase126_x22222_d5_explicit_two_cycle_and_thin1_dectic_master_synthesis
 
--- === TEST 71: Faz 127 (Rapor 37) — THIN-1 Richelot İzojenisi, Shioda–Inose & Schubert Engeli ===
+-- === TEST 71: Phase 127 (Report 37) — THIN-1 Richelot Isogeny, Shioda–Inose & Schubert Obstruction ===
 
-/-- Faz 127 (Rapor 37): `THIN-1(+1/2401)` rasyonel Richelot `(2,2)`-izojenisi & `7`-çarpanı iptali
-(`p = 11, 13, 17, 19` tam lif + `p = 11, 13, 17` 4-katlı `K₄ × C₂` iz eşleşmesi), `K_{2,2,2}` &
-`K₄` köksüz rasyonel Shioda–Inose `E₈ ⊕ E₈` liflemeleri, `Y_chain(x)` `M₀` genel-`x₀` Schubert
-tekilliği (`1 + 4 x₀ = 0 ⇔ D = 5`), `W_{THIN-1}` Tip I sıfır-bitanjant-doğru engeli ve
-`X_{2,2,4}(x)` `F11` `Φ₂` Dal `A3` evrensel Vieta büküm-iptali bir arada çalışır! -/
+/-- Phase 127 (Report 37): `THIN-1(+1/2401)` rational Richelot `(2,2)`-isogeny & `7`-factor cancellation
+(`p = 11, 13, 17, 19` full fiber + `p = 11, 13, 17` 4-fold `K₄ × C₂` trace matching), `K_{2,2,2}` &
+`K₄` rootless rational Shioda–Inose `E₈ ⊕ E₈` fibrations, `Y_chain(x)` `M₀` general-`x₀` Schubert
+singularity (`1 + 4 x₀ = 0 ⇔ D = 5`), `W_{THIN-1}` Type I zero-bitangent-line obstruction, and
+`X_{2,2,4}(x)` `F11` `Φ₂` Branch `A3` universal Vieta twist-cancellation work together! -/
 example :
     (∀ {R : Type*} [CommRing R] (s x : R),
       256 * (7 * (-2 * s)) * (4 * s * (56 * x)) *
@@ -2598,14 +2597,14 @@ example :
    phase127_thin1_richelot_inose_k3_and_schubert_wall_master_synthesis.{_, 0}.2.2.2.2.1,
    phase127_thin1_richelot_inose_k3_and_schubert_wall_master_synthesis.{0, 0}.2.2.2.2.2⟩
 
--- === TEST 72: Faz 128 (Rapor 38) — Çekirdek Saldırı 1–3: Bochner, Kalibre T⁴ & CY4 (3, 2) ===
+-- === TEST 72: Phase 128 (Report 38) — Core Attack 1–3: Bochner, Calibrated T⁴ & CY4 (3, 2) ===
 
-/-- Faz 128 (Rapor 38): Çekirdek Saldırı 1 (`m ≤ 4` Vandermonde çöküşü, `M = 5` Lagrange monad
-imkânsızlığı, 10B non-`Θ` B-alanı, evrensel Clifford dış-kare komütatör sınırı & `n ≥ 4`
-Bochner–Weitzenböck kübik iz çöküşü), Çekirdek Saldırı 2 (`T⁴ = (V_+ ⊕ V_-) / 𝒪_{ℚ(√2)}⁴`
-kalibre 4-form, yaprak-kilitleme, `√2` tıkızsızlık & HYM çapraz-eğrilik çöküşü) ve
-Çekirdek Saldırı 3 (`7/7` hipergeometrik CY4 Euler `(3, 2)` imzası & Deligne–Voisin rasyonel
-aşkınlık/Galois engeli kriteri) sıfır `sorry` ile bir arada çalışır! -/
+/-- Phase 128 (Report 38): Core Attack 1 (`m ≤ 4` Vandermonde collapse, `M = 5` Lagrange monad
+impossibility, 10B non-`Θ` B-field, universal Clifford exterior-square commutator bound & `n ≥ 4`
+Bochner–Weitzenböck cubic trace collapse), Core Attack 2 (`T⁴ = (V_+ ⊕ V_-) / 𝒪_{ℚ(√2)}⁴`
+calibrated 4-form, leaf-locking, `√2` non-compactness & HYM cross-curvature collapse), and
+Core Attack 3 (`7/7` hypergeometric CY4 Euler `(3, 2)` signature & Deligne–Voisin rational
+transcendence/Galois obstruction criterion) work together with zero `sorry`! -/
 example :
     (∀ (a1 a2 a3 a4 c1 c2 c3 c4 u v : ℝ),
       a1 ≠ a2 → a1 ≠ a3 → a1 ≠ a4 → a2 ≠ a3 → a2 ≠ a4 → a3 ≠ a4 →
@@ -2640,15 +2639,15 @@ example :
      p128ToeplitzMinors5 2 6 19 44 86 = (2, -32, 510, 257, 2 ^ 5)) :=
   phase128_core_attacks_bochner_clifford_and_calibration_master_synthesis
 
--- === TEST 73: Faz 129 (Rapor 39) — Kalan 2 Çekirdek Çatlağı: Tüm-M, Rank-3 & Non-Shimura X₅ ===
+-- === TEST 73: Phase 129 (Report 39) — Remaining 2 Core Cracks: All-M, Rank-3 & Non-Shimura X₅ ===
 
-/-- Faz 129 (Rapor 39): Tüm-`M` `≤ 3` işaret-değişimi kompleks engeli (`129-THM-1`), `ℙ⁵`
-düzgün rank-12 demet `Ext²` patlaması + `M = 5` basit monad yarı-düzenlilik engeli + `s = 0`
-rank eşitsizliği (`129-THM-2`), rank-2/3/4 Chern sınıflandırması & 1-satırlık rank-3 topolojik
-No-Go (`24 e₄ = (s²+1)(s²+9) ≥ 9 > 0`, `129-THM-3`), kesin `ℂ²` BPST Bochner–Weitzenböck
-`T₁ - T₂ = +48 > 0` işaret kalibrasyonu (`129-THM-4`) ve minimal non-Shimura `(0, 2, 4, 2, 0)`
-beşlik 4-katlısı `X₅(t₁, t₂)/G_M` (`det Q_ℤ = 625`, imza `(4, 4)`, `M_conj² = I₈`,
-`M_conj Q_ℤ M_conjᵀ = Q_ℤ`, `129-THM-5`) sıfır `sorry` ile bir arada çalışır! -/
+/-- Phase 129 (Report 39): All-`M` `≤ 3` sign-change complex obstruction (`129-THM-1`), `ℙ⁵`
+smooth rank-12 sheaf `Ext²` blow-up + `M = 5` simple monad semiregularity obstruction + `s = 0`
+rank inequality (`129-THM-2`), rank-2/3/4 Chern classification & 1-line rank-3 topological
+No-Go (`24 e₄ = (s²+1)(s²+9) ≥ 9 > 0`, `129-THM-3`), exact `ℂ²` BPST Bochner–Weitzenböck
+`T₁ - T₂ = +48 > 0` sign calibration (`129-THM-4`), and minimal non-Shimura `(0, 2, 4, 2, 0)`
+quintic 4-fold `X₅(t₁, t₂)/G_M` (`det Q_ℤ = 625`, signature `(4, 4)`, `M_conj² = I₈`,
+`M_conj Q_ℤ M_conjᵀ = Q_ℤ`, `129-THM-5`) work together with zero `sorry`! -/
 example :
     (∀ (M : ℕ) (a c : Fin M → ℝ) (u v : ℝ),
       u ^ 2 - 4 * v < 0 →
@@ -2684,14 +2683,14 @@ example :
      (Finset.univ.filter (fun i : Fin 8 => p129X5Diag i < 0)).card = 4) :=
   phase129_core_cracks_rank3_chern_sign_change_and_nonshimura_x5_master_synthesis
 
--- === TEST 74: Faz 130 (Rapor 40) — Clifford-Dışı Bochner, BPST Kaçışı & Non-Shimura ===
+-- === TEST 74: Phase 130 (Report 40) — Non-Clifford Bochner, BPST Escape & Non-Shimura ===
 
-/-- Faz 130 (Rapor 40): Clifford-dışı evrensel Bochner `T₁ + T₂ = 0` yasası (`130-THM-1`),
-`n = 5` tam-sayısal 5-Chern BPST-çarpım kaçışı (`R = 324`, `T₁ - T₂ = +112320 > 0`,
-`130-THM-2`), tüm-`M` yarı-homojen monad projektif engeli & BF çekirdeği (`5 ≤ M`,
-`1 ≤ finrank(ker Φ)`, `130-THM-3`), `X₅/G_M` `p ≢ 1 (mod 5)` Frobenius karakter-permütasyonu
-(`130-THM-4`) ve 3-parametreli kuartik `X4_3pA` (`[32,3,7,3]`) / `X4_3pE` (`[16,3,10,3]`)
-dikotomisi (`130-THM-5`) sıfır `sorry` ile bir arada çalışır! -/
+/-- Phase 130 (Report 40): Non-Clifford universal Bochner `T₁ + T₂ = 0` law (`130-THM-1`),
+`n = 5` exact-integer 5-Chern BPST-product escape (`R = 324`, `T₁ - T₂ = +112320 > 0`,
+`130-THM-2`), all-`M` semi-homogeneous monad projective obstruction & BF kernel (`5 ≤ M`,
+`1 ≤ finrank(ker Φ)`, `130-THM-3`), `X₅/G_M` `p ≢ 1 (mod 5)` Frobenius character-permutation
+(`130-THM-4`), and 3-parameter quartic `X4_3pA` (`[32,3,7,3]`) / `X4_3pE` (`[16,3,10,3]`)
+dichotomy (`130-THM-5`) work together with zero `sorry`! -/
 example :
     (∀ (n r : ℕ) (M : Fin n → Fin n → Matrix (Fin r) (Fin r) ℂ),
       ∑ k : Fin n, M k k = 0 →
@@ -2724,15 +2723,15 @@ example :
      p130X4HodgeCounts (1, 1, 1, 1, 0, 0) (0, 0, 0, 1, 2, 1) (1, 0, 0, 0, 1, 2) = [16, 3, 10, 3]) :=
   phase130_nonclifford_bochner_projective_monad_and_nonshimura_master_synthesis
 
--- === TEST 75: FAZ 131 (RAPOR 41) — 1. KAPI FM 6|r_F, KÜBİK WEITZENBÖCK, SİMPLEKS KATILIĞI & ℙ⁵ ===
+-- === TEST 75: PHASE 131 (REPORT 41) — GATE 1 FM 6|r_F, CUBIC WEITZENBÖCK, SIMPLEX RIGIDITY & ℙ⁵ ===
 
-/-- TEST 75 (Faz 131 / Rapor 41): 1. Kapı (Pozitif Çekirdek `n = 5` `𝒜₅`) üçlü saldırısının beş
-evrensel teoremi — FM boyut düşüşü `r_F = 2, 3` No-Go & nükleer `6 ∣ r_F` (`131-THM-1`),
-palindromik `r_F = 6` `Θ`-demeti `Ω²_Θ` `-60` nokta farkı & `19/2 ∉ ℤ` (`131-THM-2`), kübik
+/-- TEST 75 (Phase 131 / Report 41): Five universal theorems of the Gate 1 (Positive Kernel `n = 5` `𝒜₅`)
+triple attack — FM rank drop `r_F = 2, 3` No-Go & nuclear `6 ∣ r_F` (`131-THM-1`),
+palindromic `r_F = 6` `Θ`-sheaf `Ω²_Θ` `-60` point difference & `19/2 ∉ ℤ` (`131-THM-2`), cubic
 Weitzenböck `W > 0` (BPST `+48`, `SO(3)×SU(2)` `+24`, `R = 324` `+60,480`, `131-THM-3`),
-tetrahedron `W = 0` + `su(4)` 5-Dirac evrensel `W ≡ 0` (`131-THM-4`), ve 25B Markman
-sabitleyicisi + `ℙ⁵` rank-6 Beilinson `Hom` aşırı-belirliliği (`105 < 280`, `131-THM-5`) —
-sıfır `sorry` ile bir arada çalışır! -/
+tetrahedron `W = 0` + `su(4)` 5-Dirac universal `W ≡ 0` (`131-THM-4`), and 25B Markman
+stabilizer + `ℙ⁵` rank-6 Beilinson `Hom` over-determination (`105 < 280`, `131-THM-5`) —
+work together with zero `sorry`! -/
 example :
     ((∀ (rF k b : ℤ), ¬ (2 : ℤ) ∣ k → ¬ (3 : ℤ) ∣ k →
         (6 : ℤ) ∣ rF ^ 2 * (k * (32 * b ^ 4 - 20 * k ^ 2 * b ^ 2 - k ^ 4)) → (6 : ℤ) ∣ rF) ∧
@@ -2754,16 +2753,16 @@ example :
     (15 + 10 = (25 : ℕ) ∧ 7 * Nat.choose 6 2 = 105 ∧ 14 * Nat.choose 6 3 = 280) :=
   phase131_markman_hkr_cubic_weitzenbock_theta_divisor_and_simplex_rigidity_master
 
--- === TEST 76: FAZ 132 (RAPOR 42) — STOKES–HKR `∀ r`, `A₅` DAG, `Sym³`, WEİL 4 & RANK-7 `X₄/G` ===
+-- === TEST 76: PHASE 132 (REPORT 42) — STOKES–HKR `∀ r`, `A₅` DAG, `Sym³`, WEIL 4 & RANK-7 `X₄/G` ===
 
-/-- TEST 76 (Faz 132 / Rapor 42): Küresel Stokes–HKR `s = 0` çöküşü (`∀ r > 0`, `132-THM-1`),
-`A₅` tek-yönlü genişleme katılığı & Prym `V²` Pell `(7, 19), (229, 721)` (`132-THM-2`),
-`Sym³(C̃₆)` Macdonald GRR & `D ∈ |2b Θ|` kesin `c₄(F₀) = 0 ↔ k = 2b`, `χ(End₀) = -800 b⁵`
-(`132-THM-3`), `E³` BMS sınırı `5832 = 5832` & `E⁴/E⁵` polistabil kosinüsler (`132-THM-4`),
-bölünmemiş Weil 4-katlısı `δ = 3 ∉ Nm(ℚ(i)×)` (`132-THM-5`), ve rank-5 Griffiths imkansızlığı +
-minimal rank-7 `(0, 2, 3, 2, 0)` non-Shimura kuartik `X₄(V₁, V₂)/G` (`[16,0,2,3,2,0]`, `Q_ℤ`,
-`M_conj`, konifold parabolü & `ℙ² ⊂ X₄` atipik eğrisi `V₁ + V₂ = 0`, `132-THM-6`) sıfır `sorry`
-ile bir arada çalışır! -/
+/-- TEST 76 (Phase 132 / Report 42): Global Stokes–HKR `s = 0` collapse (`∀ r > 0`, `132-THM-1`),
+`A₅` unidirectional expansion rigidity & Prym `V²` Pell `(7, 19), (229, 721)` (`132-THM-2`),
+`Sym³(C̃₆)` Macdonald GRR & `D ∈ |2b Θ|` exact `c₄(F₀) = 0 ↔ k = 2b`, `χ(End₀) = -800 b⁵`
+(`132-THM-3`), `E³` BMS bound `5832 = 5832` & `E⁴/E⁵` polystable cosines (`132-THM-4`),
+unsplit Weil 4-fold `δ = 3 ∉ Nm(ℚ(i)×)` (`132-THM-5`), and rank-5 Griffiths impossibility +
+minimal rank-7 `(0, 2, 3, 2, 0)` non-Shimura quartic `X₄(V₁, V₂)/G` (`[16,0,2,3,2,0]`, `Q_ℤ`,
+`M_conj`, conifold parabola & `ℙ² ⊂ X₄` atypical curve `V₁ + V₂ = 0`, `132-THM-6`) work together
+with zero `sorry`! -/
 example :
     (∀ (r u0 v0 w0 w1 w2 w3 w4 w5 : ℝ),
       0 < r → u0 ^ 2 - 4 * v0 < 0 → w0 = r → w1 = 0 →
@@ -2786,15 +2785,15 @@ example :
        p132X4Rank7PlaneVec i * p132X4Rank7QZ i j * p132X4Rank7PlaneVec j) = 24) :=
   phase132_global_stokes_hkr_a5_dag_rigidity_prym_sym3_nonsplit_weil4_and_rank7_master
 
--- === TEST 77: FAZ 133 (RAPOR 43) — `Ext¹`, KÄHLER–BIANCHI, `B₁(n)`, `δ=3` WEİL & `X_{3,3}` ===
+-- === TEST 77: PHASE 133 (REPORT 43) — `Ext¹`, KÄHLER–BIANCHI, `B₁(n)`, `δ=3` WEIL & `X_{3,3}` ===
 
-/-- TEST 77 (Faz 133 / Rapor 43): `A₅` çift-yönlü `Ext¹` `d₁, d₂ ≥ 4` eşboyut teoremi
-(`133-THM-1`), `n = 4` (`0`) vs `n = 5` (`+1/20`) Lefschetz–HR geçiş özdeşliği (`133-THM-2`),
-tüm `n, r` için düz-torus Kähler–Bianchi `End₀` özdeşliği (`133-THM-3`), kapalı kutu `B₁(4)`/`B₁(5)`
-kosinüsleri & evrensel tüm-çokluk `Case C2` tersinirlik engeli (`133-THM-4`), bölünmemiş `δ = 3, 2`
-norm engelleri & `3K = 7` Weil küresi `ch₂ = 16 Θ_H² + 16 Re(W_+)` (`133-THM-5`), ve `X_{2,2,2}`
-Lefschetz `15 + 28 = 43` + `X_{3,3}` evrensel `(ℤ/3)⁷` sıfır-`(0,2,k<6,2,0)` teoremi (`133-THM-6`)
-sıfır `sorry` ile bir arada çalışır! -/
+/-- TEST 77 (Phase 133 / Report 43): `A₅` bidirectional `Ext¹` `d₁, d₂ ≥ 4` equidimension theorem
+(`133-THM-1`), `n = 4` (`0`) vs `n = 5` (`+1/20`) Lefschetz–HR transition identity (`133-THM-2`),
+flat-torus Kähler–Bianchi `End₀` identity for all `n, r` (`133-THM-3`), closed box `B₁(4)`/`B₁(5)`
+cosines & universal all-multiplicity `Case C2` invertibility obstruction (`133-THM-4`), unsplit `δ = 3, 2`
+norm obstructions & `3K = 7` Weil sphere `ch₂ = 16 Θ_H² + 16 Re(W_+)` (`133-THM-5`), and `X_{2,2,2}`
+Lefschetz `15 + 28 = 43` + `X_{3,3}` universal `(ℤ/3)⁷` zero-`(0,2,k<6,2,0)` theorem (`133-THM-6`)
+work together with zero `sorry`! -/
 example :
     (∀ (d1 d2 : ℕ), d1 ≤ 5 → d2 ≤ 5 → 5 - d1 ≤ 1 → 5 - d2 ≤ 1 → 4 ≤ d1 ∧ 4 ≤ d2) ∧
     ((1 / 4 : ℝ) - 1 / (4 : ℝ) = 0 ∧ (1 / 4 : ℝ) - 1 / (5 : ℝ) = 1 / 20) ∧
@@ -2821,14 +2820,14 @@ example :
          (p133X33Hodge w1).2.1 + (p133X33Hodge w2).2.1 = 6)) :=
   phase133_bidirectional_ext1_kahler_bianchi_hr_closedbox_delta3_weil_and_cicy4_master
 
--- === TEST 78: FAZ 134 (RAPOR 44) — `A₄` 3-EŞLEŞMELİ `J₂` KUARTİK-SIFIR, `Q(V)` & WEİL-6 ===
+-- === TEST 78: PHASE 134 (REPORT 44) — `A₄` 3-MATCHING `J₂` QUARTIC-ZERO, `Q(V)` & WEIL-6 ===
 
-/-- TEST 78 (Faz 134 / Rapor 44): Genel 10B `A₄` kapalı-biçimli `3`-eşleşmeli `J₂`-kovaryant
-çözüm + otomatik HYM + kuartik renormalizasyon (`134-THM-1`), kompleks-eşlenik `(0, 2)`-düzlem &
-Kartezyen lif-toplamı korunum yasası (`134-THM-2`), evrensel sıfır-`Case C2` kapalı Kartezyen
-`Q(V)` teoremi (`134-THM-3`), bölünmemiş `δ = 2` (`det = +4`, `U = 72`) Weil 4-katlı sertifikası
-(`134-THM-4`), ve açık 2026 bölünmemiş Weil 6-katlı (`δ = 2, 3`) ilkellik `Θ_H ∧ W_+ = 0` +
-kesin `ch₁ = 0, ch₂..ch₆` sertifikaları (`134-THM-5`) sıfır `sorry` ile bir arada çalışır! -/
+/-- TEST 78 (Phase 134 / Report 44): General 10B `A₄` closed-form `3`-matching `J₂`-covariant
+solution + automatic HYM + quartic renormalization (`134-THM-1`), complex-conjugate `(0, 2)`-plane &
+Cartesian fiber-sum conservation law (`134-THM-2`), universal zero-`Case C2` closed Cartesian
+`Q(V)` theorem (`134-THM-3`), unsplit `δ = 2` (`det = +4`, `U = 72`) Weil 4-fold certificate
+(`134-THM-4`), and explicit 2026 unsplit Weil 6-fold (`δ = 2, 3`) primitivity `Θ_H ∧ W_+ = 0` +
+exact `ch₁ = 0, ch₂..ch₆` certificates (`134-THM-5`) work together with zero `sorry`! -/
 example :
     ((∀ (μ c : Fin 4 → Fin 4 → ℂ),
         (∀ i j, c i j = c j i) →
@@ -2868,13 +2867,13 @@ example :
      p134CheckW6Cert 3 7 54765485905 p134W6CertDelta3 = true) :=
   phase134_miracle_a4_quartic_zero_closed_cartesian_delta3_and_nonsplit_weil6_master
 
--- === TEST 79: FAZ 135 (RAPOR 45) — `Q(V₁₆)`/`U=112`, PLÜCKER, TÜM-RANK BUDAMA & `A₄` FM ===
+-- === TEST 79: PHASE 135 (REPORT 45) — `Q(V₁₆)`/`U=112`, PLÜCKER, ALL-RANK PRUNING & `A₄` FM ===
 
-/-- TEST 79 (Faz 135 / Rapor 45): Reel-simetrik Plücker kimliği & `C₁ ⊔ C₂` ayrışma engeli
-(`135-THM-1`), evrensel tüm-rank satır-izdüşüm budama teoremi (`135-THM-2`), evrensel tüm-`δ`
-`U = 112` Weil 4-katlı sertifikası & `H₃₂` eşdeğişirlik yasası (`135-THM-3`), `A₄` `x_exact(μ)`
-10-bloklu Fourier–Mukai yüzey teoremi (`135-THM-4`), ve rank-2 Hermit kenar–eliptik eğri ikiliği
-(`135-THM-5`) sıfır `sorry` ile bir arada çalışır! -/
+/-- TEST 79 (Phase 135 / Report 45): Real-symmetric Plücker identity & `C₁ ⊔ C₂` splitting obstruction
+(`135-THM-1`), universal all-rank row-projection pruning theorem (`135-THM-2`), universal all-`δ`
+`U = 112` Weil 4-fold certificate & `H₃₂` equivariance law (`135-THM-3`), `A₄` `x_exact(μ)`
+10-block Fourier–Mukai surface theorem (`135-THM-4`), and rank-2 Hermitian edge–elliptic curve duality
+(`135-THM-5`) work together with zero `sorry`! -/
 example :
     (∀ {R : Type} [CommRing R] (M : Matrix (Fin 4) (Fin 4) R),
       Matrix.transpose M = M → p135C0123 M - p135C0213 M + p135C0312 M = 0) ∧
@@ -2918,14 +2917,14 @@ example :
       1 ≤ Module.finrank ℂ ↥(LinearMap.range A ⊓ LinearMap.range B)) :=
   phase135_weil4_universal_q16_real_plucker_allrank_pruning_and_a4_fm_surface_master
 
--- === TEST 80: FAZ 137–140 (RAPOR 46) — `139-THM-QS`, `so(6)`, UENO, `Sec₄` WANG, OT & CY4 ===
+-- === TEST 80: PHASE 137–140 (REPORT 46) — `139-THM-QS`, `so(6)`, UENO, `Sec₄` WANG, OT & CY4 ===
 
-/-- TEST 80 (Faz 137–140 / Rapor 46): Bölünmemiş Weil 6-katlı kuadratik-bölünme indirgemesi
-(`139-THM-QS`), tek-boyutlu benzerlik + `so(n)` dikliği (`138-THM-1/Q4`), Ueno–Hartshorne–Serre +
-Shephard–Todd sınırı (`139-W2/W3`), tüm-rank RM `Sec₄` Wang Yang–Mills katılığı + `Gr(2,5)`
-Schubert yasağı (`140-THM-RM-SEC4`), Oh–Thomas `K3 × K3` radikali + K3-kategori `vdim_red < 0`
-(`140-THM-OT-K3xK3`, `140-THM-K3CAT-OT`), ve 5 hipergeometrik-olmayan Grassmannian CY4 kesin
-sertifikaları (`140-W4`) sıfır `sorry` ile bir arada çalışır! -/
+/-- TEST 80 (Phase 137–140 / Report 46): Unsplit Weil 6-fold quadratic-splitting reduction
+(`139-THM-QS`), one-dimensional similarity + `so(n)` orthogonality (`138-THM-1/Q4`), Ueno–Hartshorne–Serre +
+Shephard–Todd bound (`139-W2/W3`), all-rank RM `Sec₄` Wang Yang–Mills rigidity + `Gr(2,5)`
+Schubert ban (`140-THM-RM-SEC4`), Oh–Thomas `K3 × K3` radical + K3-category `vdim_red < 0`
+(`140-THM-OT-K3xK3`, `140-THM-K3CAT-OT`), and 5 non-hypergeometric Grassmannian CY4 exact
+certificates (`140-W4`) work together with zero `sorry`! -/
 example :
     (∀ d δ : ℚ, 0 < d → 0 < δ →
       let k : ℚ := d / δ + 1
@@ -2963,14 +2962,14 @@ example :
      (∀ q : ℚ, q ^ 2 ≠ 8192000)) :=
   phase137_to_140_universal_core_reductions_and_obstructions_master
 
--- === TEST 81: FAZ 141 (RAPOR 47) — `141-THM-K3P-SIM`, MUKAİ, RANK-6 KS, `SO(3,4)` & `CY5` ===
+-- === TEST 81: PHASE 141 (REPORT 47) — `141-THM-K3P-SIM`, MUKAI, RANK-6 KS, `SO(3,4)` & `CY5` ===
 
-/-- TEST 81 (Faz 141 / Rapor 47): Evrensel `K3^{[p]}` sabit-yeri norm-`p` Hodge benzerliği
-sıçrama teoremi (`141-THM-K3P-SIM`: McKay Cartan-tersi diskriminant yasası, Nikulin norm-`p`
-eşitliği, 11 Mukai grubu kimliği, 4 asalda Varesco tavanını kıran `+1` rank sıçraması &
-norm-dışı izometrisizlik), rank-6 Kuga–Satake bölünmemiş Weil-4 imkânsızlığı + `SO(3,4)`
-hiperkähler metriği (`141-W2`), `CY5` Leray–Atiyah (`141-W1`) + ayna Lawlor / `τ` engeli
-(`141-W3`), ve RM `A₆` dengesiz `Sec₄` iz-sıfır özdeşliği (`Yol 3`) sıfır `sorry` ile çalışır! -/
+/-- TEST 81 (Phase 141 / Report 47): Universal `K3^{[p]}` fixed-locus norm-`p` Hodge similarity
+jump theorem (`141-THM-K3P-SIM`: McKay Cartan-inverse discriminant law, Nikulin norm-`p`
+equality, 11 Mukai group identities, `+1` rank jump breaking Varesco ceiling at 4 primes &
+non-norm non-isometry), rank-6 Kuga–Satake unsplit Weil-4 impossibility + `SO(3,4)`
+hyperkähler metric (`141-W2`), `CY5` Leray–Atiyah (`141-W1`) + mirror Lawlor / `τ` obstruction
+(`141-W3`), and RM `A₆` unbalanced `Sec₄` trace-zero identity (`Path 3`) work with zero `sorry`! -/
 example :
     (∀ (p k : ℕ) (qS b : ℚ), k * (p + 1) = 24 →
       -(k : ℚ) * p141CartanAInvSum p = (p : ℚ) * (-2 * ((p : ℚ) - 1)) ∧
@@ -2994,14 +2993,14 @@ example :
       6 * R - (4 / R) * (R ^ 2 / 2 + d ^ 2) = 16 * α * β / (α + β)) :=
   phase141_k3p_fixed_locus_norm_p_similarity_and_ks_dichotomy_master
 
--- === TEST 82: FAZ 142 (RAPOR 48) — BKR MUKAİ, ZİNCİRLEME, `OG6` `8+8` & `E₆` NOKTASAL ===
+-- === TEST 82: PHASE 142 (REPORT 48) — BKR MUKAI, CHAINING, `OG6` `8+8` & `E₆` POINTWISE ===
 
-/-- TEST 82 (Faz 142 / Rapor 48): 4-satırlık BKR + HRR evrensel Mukai norm-`m` yasası & yüksek
-boyutlu `Y^{[k]} ⊂ S₀^{[km]}` (`142-THM-BKR-MUKAI`), `rk T = 10` norm-6 `+3` sıçraması & 4 yeni
-5-bölünen `ρ = 16` izometrisizliği (`142-THM-CHAIN` I), Hasse–Minkowski eşboyut `≥ 3` & Durum-II
-`rk T = 6` ikilemi (`142-THM-CHAIN` II), düzgün `OG6` `8 + 8` norm-2 benzerliği & `Kum_{km-1}`
-ölçeklemesi (`142-THM-OG6-K3`), ve RM `A₆` `E₆` (`R = 6, α = 5, β = 1`) noktasal abelyen `su(6)`
-gerçekleşebilirliği (`142-W1`) sıfır `sorry` ile bir arada çalışır! -/
+/-- TEST 82 (Phase 142 / Report 48): 4-line BKR + HRR universal Mukai norm-`m` law & higher-dimensional
+`Y^{[k]} ⊂ S₀^{[km]}` (`142-THM-BKR-MUKAI`), `rk T = 10` norm-6 `+3` jump & 4 new
+5-dividing `ρ = 16` non-isometries (`142-THM-CHAIN` I), Hasse–Minkowski codimension `≥ 3` & Case-II
+`rk T = 6` dichotomy (`142-THM-CHAIN` II), smooth `OG6` `8 + 8` norm-2 similarity & `Kum_{km-1}`
+scaling (`142-THM-OG6-K3`), and RM `A₆` `E₆` (`R = 6, α = 5, β = 1`) pointwise abelian `su(6)`
+realizability (`142-W1`) work together with zero `sorry`! -/
 example :
     (∀ {K : Type} [CommRing K] (m k : K),
       (-2 * m * (m - 1)) + m ^ 2 * (-2 * (k - 1)) = m * (-2 * (k * m - 1))) ∧
@@ -3029,17 +3028,17 @@ example :
       -(1 / 6 : ℝ) * e₃ ^ 2 = -(1 / 9 : ℝ)) :=
   phase142_bkr_mukai_chaining_og6_and_rm_a6_pointwise_master
 
--- === TEST 83: FAZ 143 (RAPOR 49) — RM `A₆` KÜRESEL `143-W1..W4` (`E₆` & `A₃ × A₃'`) ===
+-- === TEST 83: PHASE 143 (REPORT 49) — RM `A₆` GLOBAL `143-W1..W4` (`E₆` & `A₃ × A₃'`) ===
 
 open scoped TensorProduct in
-/-- TEST 83 (Faz 143 / Rapor 49): Son canlı `139-THM-QS` yuvası (`RM A₆`, `E₆: α = 5, β = 1`)
-üzerindeki küresel duvarlar — (1a) 1B biçimsel-seri 4-terimli No-Go (`32 < 48 < 96`, `5 ≤ M`,
-`143-W1a`), (1b) gerçek RM `A₆` kohomoloji halkası `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)` içinde **keskin
-`8 ≤ M`** ve 16 `Sec₄` denkleminden doğrudan koşulsuz 6B toplam BF çekirdeği (`143-W1b/W2`),
-(2) Mukai indeks-mod-3 + derece-2 BF çekirdeği (`≥ 81` at `M ≥ 8`, `143-W2`), (3) küresel
-`∇F = 0` yasağı (`143-W3`), ve (4) `A₃ × A₃'` evrensel `χ(E, E)`, `h¹(End₀(W₂)(h₂)) ≥ 21`,
-benzersiz tek kaydırma `k = -1` & 9 köşegen-dışı RM yönünde tensör sıfır-olmama (`143-W4`)
-sıfır `sorry` ile bir arada çalışır! -/
+/-- TEST 83 (Phase 143 / Report 49): Global walls on the last live `139-THM-QS` slot (`RM A₆`, `E₆: α = 5, β = 1`)
+— (1a) 1D formal-series 4-term No-Go (`32 < 48 < 96`, `5 ≤ M`,
+`143-W1a`), (1b) **sharp
+`8 ≤ M`** in the true RM `A₆` cohomology ring `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)` and unconditional 6D total BF kernel directly from 16 `Sec₄` equations (`143-W1b/W2`),
+(2) Mukai index-mod-3 + degree-2 BF kernel (`≥ 81` at `M ≥ 8`, `143-W2`), (3) global
+`∇F = 0` ban (`143-W3`), and (4) `A₃ × A₃'` universal `χ(E, E)`, `h¹(End₀(W₂)(h₂)) ≥ 21`,
+unique single shift `k = -1` & tensor non-vanishing in 9 off-diagonal RM directions (`143-W4`)
+work together with zero `sorry`! -/
 example :
     (∀ (M : ℕ) (x c : Fin M → ℝ) (α β s : ℝ),
       0 < β → β ≤ α → 0 < s →
@@ -3079,9 +3078,9 @@ example :
         x ≠ 0 → y ≠ 0 → (x ⊗ₜ[K] y : U ⊗[K] V) ≠ 0)) :=
   phase143_rm_a6_global_complexes_mukai_index_and_a3xa3_master
 
-/-- TEST 83b (Faz 143 / Rapor 49): Gerçek RM `A₆` kohomoloji halkası `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)`
-üzerinde 16-terimli `- + -` karşıt örneği (`a₁ + a₂` boyunca `m₄ = -515/3 ≠ 80`), bileşen-bazlı
-3/4-terimli No-Go ve keskin `8 ≤ M` teoreminin doğrudan doğrulaması. -/
+/-- TEST 83b (Phase 143 / Report 49): 16-term `- + -` counterexample on the true RM `A₆` cohomology ring
+`ℝ[h₁, h₂]/(h₁⁴, h₂⁴)` (`m₄ = -515/3 ≠ 80` along `a₁ + a₂`), direct verification of the component-wise
+3/4-term No-Go and sharp `8 ≤ M` theorem. -/
 example :
     (∃ (a₁ a₂ c : Fin 16 → ℚ),
       (∀ k₁ k₂ : Fin 4,
@@ -3093,10 +3092,10 @@ example :
       (∑ j : Fin 16, c j * (a₁ j + a₂ j) ^ 6 = -(22765 / 12 : ℚ))) :=
   phase143_rm_a6_bivariate_cohomology_ring_monad_nogo_and_sharp_m8_theorem.1
 
-/-- TEST 84 (Faz 144 / Rapor 50): Evrensel ADE McKay kaydırma + tüm-`W_aff` yansıma tümevarımı
-(`144-THM-ADE-SHIFT` + `144-THM-K3-ALL-N`), 19B `K3 ↪ K3^{[2]}` tam engeli (`144-THM-K3-IN-K32`),
-20B `K3^{[2]} ↪ K3^{[3]}` sıfır-rasyonel-`D` engeli (`144-THM-K32-IN-K33`), düzgün `OG6` evrensel
-`p ≡ 1 (mod 4)` Brauer engeli + bölünmüş Weil-8 (`det = 96`) + Leech–Hermite tavanı
+/-- TEST 84 (Phase 144 / Report 50): Universal ADE McKay shift + all-`W_aff` reflection induction
+(`144-THM-ADE-SHIFT` + `144-THM-K3-ALL-N`), 19D `K3 ↪ K3^{[2]}` full obstruction (`144-THM-K3-IN-K32`),
+20D `K3^{[2]} ↪ K3^{[3]}` zero-rational-`D` obstruction (`144-THM-K32-IN-K33`), smooth `OG6` universal
+`p ≡ 1 (mod 4)` Brauer obstruction + split Weil-8 (`det = 96`) + Leech–Hermite ceiling
 (`144-THM-OG6-CASE2` + `144-THM-LEECH-CEILING`) & `THIN-1(+1/2401)` `M₂` Van Luijk
 (`144-THM-THIN1-M2`). -/
 example :
@@ -3151,12 +3150,12 @@ example :
      (∀ q : ℚ, q ^ 2 ≠ (93 : ℚ) / 29)) :=
   phase144_all_waff_ade_shift_k3_in_k3n_og6_case2_and_thin1_m2_master
 
-/-- TEST 85 (Faz 145 / Rapor 51): Hiperyüzeyler sentezi — tüm-derece `d ≥ 4` `(2, 2)` & `(3, 1)`
-şişirme aileleri + global maksimum `151D` `X₆⁴/ℤ₃` (`145-THM-ALL-DEG-BLOWUP`), ilk açık Fano
-6-katlı `X₄⁶` `167D/110D/83D` coniveau-`≥ 2` + `ℂ`-düzgünlük (`145-THM-X4-SIXFOLD-CONIVEAU2`),
-`S₃₀` `4 × 4` Koszul MF + `3 + 3` süper-iz yokoluşu (`145-THM-X6-S30-AND-ALLRANK-WOBS`),
-`Ku(X₄⁶)` `A₃` / mod-2 / `N₂ = 3,297,280` (`145-THM-KU-X4-6FOLD-A3-BALL-AND-V5`) & %100
-BDPP-bağışık `κ = 0` `S6-PureCY` / `S6-Enr` (`145-THM-S6-PURECY-BDPP-IMMUNE-MT`). -/
+/-- TEST 85 (Phase 145 / Report 51): Hypersurfaces synthesis — all-degree `d ≥ 4` `(2, 2)` & `(3, 1)`
+blow-up families + global maximum `151D` `X₆⁴/ℤ₃` (`145-THM-ALL-DEG-BLOWUP`), first explicit Fano
+6-fold `X₄⁶` `167D/110D/83D` coniveau-`≥ 2` + `ℂ`-smoothness (`145-THM-X4-SIXFOLD-CONIVEAU2`),
+`S₃₀` `4 × 4` Koszul MF + `3 + 3` supertrace vanishing (`145-THM-X6-S30-AND-ALLRANK-WOBS`),
+`Ku(X₄⁶)` `A₃` / mod-2 / `N₂ = 3,297,280` (`145-THM-KU-X4-6FOLD-A3-BALL-AND-V5`) & 100%
+BDPP-immune `κ = 0` `S6-PureCY` / `S6-Enr` (`145-THM-S6-PURECY-BDPP-IMMUNE-MT`). -/
 example :
     ((∀ d : ℤ,
         (d - 2) * p145B2S22 d = p145B4PrimPoly d + (d - 3) ∧
@@ -3200,11 +3199,11 @@ example :
       (4280848 : ℤ) ^ 2 - 4 * 1 * (-180224) = 33 * 745200 ^ 2)) :=
   phase145_hypersurface_all_degree_blowup_x4_sixfold_s30_and_purecy_master
 
-/-- TEST 86 (Faz 146 / Rapor 52): İlk 3B Hodge-jenerik Durum-II kuaterniyonik `Q_K`-abelyen
-8-katlı `A₈` (`G₁₃₈₂₄ = Dic₁₂ ∘ ⟨W(F₄), iτ⟩`, tüm dereceler `p = 1..4`: `E^{2,2}` + `W_K^{4,±}`),
-`(2, 2)` `H_par` (`det = +2`), `10 × 10` `Q_K^×`-yörünge, char-0 `3/3` KS periyot rankı, `87/87`
-`m = 1` `ℤ[ζ₂₄]` Brauer-5 + `5/5` eşli-karşıt-üs Schoen + `9/9` dış-cebir daraltma, Markman RM
-`A₄` Higgs-bölünme engeli ve açık Fano `X₄⁶` `A₃^*/A₃` koset-taban / `K3^{[3]}` HRR. -/
+/-- TEST 86 (Phase 146 / Report 52): First 3D Hodge-generic Case-II quaternionic `Q_K`-abelian
+8-fold `A₈` (`G₁₃₈₂₄ = Dic₁₂ ∘ ⟨W(F₄), iτ⟩`, all degrees `p = 1..4`: `E^{2,2}` + `W_K^{4,±}`),
+`(2, 2)` `H_par` (`det = +2`), `10 × 10` `Q_K^×`-orbit, char-0 `3/3` KS period rank, `87/87`
+`m = 1` `ℤ[ζ₂₄]` Brauer-5 + `5/5` paired-opposite-exponent Schoen + `9/9` exterior-algebra contraction, Markman RM
+`A₄` Higgs-splitting obstruction, and explicit Fano `X₄⁶` `A₃^*/A₃` coset-basis / `K3^{[3]}` HRR. -/
 example :
     (p146LMatMul (p146LMatMul p146T1P276 p146T1HPar6) (p146LHerm p146T1P276) = p146T1Diag ∧
      p146LDet4 p146T1HPar6 = (2 * 6 ^ 4, 0, 0, 0) ∧
@@ -3234,14 +3233,14 @@ example :
      ¬ ∃ m : ℤ, m ^ 2 = 3) :=
   phase146_case2_qk_a8_g13824_master_synthesis
 
-/-- TEST 87 (Faz 147 / Rapor 53): Simetrisiz `d ≥ 6` hiperyüzey Milenyum çekirdeği kapanışı —
-evrensel tüm-karakteristik `n × n` Jacobian ek-matris Piola diverjansı (`= 0`), log-siziji
-sıfır-`P₁` 3-adımlı kaldırma + afin aile, tüm tam-kesişim `5 × 5` Piola kaldırması (doğrudan +
-liaison), evrensel `Field K` CY4 yarı-düzenlilik `Ob₂ = 0 ↔ W ⊓ W⊥ = ⊥` & Horrocks–Mumford `A₁₀`
-(`148 → 147 → 146` / Rapor 16 `275 → 278` düzeltmesi), doğrudan `p147Fzero` `ℂ`-düzgünlüğü +
-`6 × 6` liaison + saf `ℚ` (`0 decide`, `0 mod-p`) `d ≥ 6` indirgenmemiş `Ob₂ ≠ 0` + keskin `d = 5`
-eşiği, tüm-derece tek-yüzey/sonlu-top/CI/bölünmüş-çarpım/kanonik duvar + tüm-`d ≥ 4` Steenbrink
-Pascal özdeşliği (`codim = 121` @ `d = 6`) + soyut Chow–Griffiths kilidi. -/
+/-- TEST 87 (Phase 147 / Report 53): Symmetry-free `d ≥ 6` hypersurface Millennium core closure —
+universal all-characteristic `n × n` Jacobian adjugate Piola divergence (`= 0`), log-syzygy
+zero-`P₁` 3-step lifting + affine family, all complete-intersection `5 × 5` Piola lifting (direct +
+liaison), universal `Field K` CY4 semiregularity `Ob₂ = 0 ↔ W ⊓ W⊥ = ⊥` & Horrocks–Mumford `A₁₀`
+(`148 → 147 → 146` / Report 16 `275 → 278` correction), direct `p147Fzero` `ℂ`-smoothness +
+`6 × 6` liaison + pure `ℚ` (`0 decide`, `0 mod-p`) `d ≥ 6` unreduced `Ob₂ ≠ 0` + sharp `d = 5`
+threshold, all-degree single-surface/finite-ball/CI/split-product/canonical wall + all-`d ≥ 4` Steenbrink
+Pascal identity (`codim = 121` @ `d = 6`) + abstract Chow–Griffiths lock. -/
 example :
     (∀ {R : Type} [CommRing R] {n : ℕ} (L : Fin n → MvPolynomial (Fin n) R) (r : Fin n),
       let J : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) R) :=
@@ -3339,12 +3338,12 @@ section SolutionHarnessPhase147Tests
 
 open CategoryTheory AlgebraicGeometry
 
-/-- TEST 88 (Faz 147 / Rapor 53 — `Tests.SolutionHarness` Bölüm 4 & 5 Canlı Milenyum Kapıları):
-Resmi sıfır-serbest-alanlı `Tests/SolutionHarness.lean` Bölüm 4 (4-katlı/5-katlı/tüm-boyut
-codim-2, Lefschetz-`B`'siz küresel Milenyum, Hironaka `↔`, canlı koşulsuz 4-katlı
-`(X_4^2 × ℙ¹) × ℙ¹`) ve Bölüm 5 (karşıt-örnek denklikleri, `ClayAlgebraicObstructionInvariant`
-tetikleyicisi, `unpolarizedPhantomSubspace ≠ ⊥` ve tüm yüzeylere dik primitif Hodge sınıfı
-denkliği) kapılarının doğrudan çalıştığını doğrular. -/
+/-- TEST 88 (Phase 147 / Report 53 — `Tests.SolutionHarness` Section 4 & 5 Live Millennium Gates):
+Verifies that the official zero-free-field `Tests/SolutionHarness.lean` Section 4 (4-fold/5-fold/all-dimension
+codim-2, Lefschetz-`B`-free global Millennium, Hironaka `↔`, live unconditional 4-fold
+`(X_4^2 × ℙ¹) × ℙ¹`) and Section 5 (counterexample equivalences, `ClayAlgebraicObstructionInvariant`
+trigger, `unpolarizedPhantomSubspace ≠ ⊥`, and primitive Hodge class orthogonal to all surfaces
+equivalence) gates execute directly. -/
 example :
     (∀ (X : AlgebraicGeometry.Scheme.{0}) (toSpecX : X ⟶ SpecComplex.{0})
       [SmoothOfRelativeDimension 4 toSpecX] [IsProjectiveOverSpecC toSpecX],
@@ -3435,12 +3434,12 @@ section Phase148AndHarnessMonodromyTests
 
 open CategoryTheory AlgebraicGeometry
 
-/-- TEST 89 (Faz 148 / Rapor 54 — Simetrisiz Altılık Sıfır-EGH 2./3. Boşluk, Teğet Sahte-Düzlem
-Saf-`ℚ` `Ob₂ ≠ 0`, Çift-Düzlem Sahte-Kuadrik & `8 × 8` Sylvester Bileşkesi, ACM Hilbert–Burch,
-`c = 36` Blok A/B/C & Bölünme, Reye `Y₂`, Bağımsız `egh_openai_2026` Lemma 7.4 ve
-`Tests.SolutionHarness` Monodromi-İndirgenemez Engel No-Go Kapısı):
-`phase148_symmetry_free_core_master_synthesis` ana sentezini ve yeni `Tests.SolutionHarness`
-monodromi engel no-go kapısını canlı doğrular. -/
+/-- TEST 89 (Phase 148 / Report 54 — Symmetry-Free Sextic Zero-EGH 2nd/3rd Gap, Tangent Fake-Plane
+Pure-`ℚ` `Ob₂ ≠ 0`, Double-Plane Fake-Quadric & `8 × 8` Sylvester Resultant, ACM Hilbert–Burch,
+`c = 36` Block A/B/C & Splitting, Reye `Y₂`, Independent `egh_openai_2026` Lemma 7.4, and
+`Tests.SolutionHarness` Monodromy-Irreducible Obstruction No-Go Gate):
+Live-verifies the `phase148_symmetry_free_core_master_synthesis` master synthesis and the new `Tests.SolutionHarness`
+monodromy obstruction no-go gate.-/
 example :
     (((∀ p d : ℕ, 2 ≤ d →
         let s := (p + 1) * (d - 2)
@@ -3537,12 +3536,12 @@ example :
      SolutionHarness.monodromy_invariant_clayObstruction_vanishes_on_irreducible_primitive
        d p toSpecC 𝒪 W hdim ρ hirr hinv⟩
 
-/-- TEST 89b (Somut Boş-Olmayan Tanıklar — `ℚ²` İndirgenemez 90°-Döndürme & `Polynomial ℤ`
-`egh_openai_2026` Lemma 7.4 `p = 3, ν = 2, v = 2` Keskin Sınır Durumu):
-Soyut monodromi-indirgenemez no-go teoremini `ℚ²` üzerindeki somut 90°-döndürme
-`R(x, y) = (-y, x)` (`t² + 1` rasyonel köksüz ⇒ indirgenemez) ve `egh_openai_2026` Lemma 7.4'ü
-somut kesilme sınırı `h = v * ν = 4` (`A = 3 + 3X + X²`, `Q = 9 + 3X + 3X² + 2X³ + X⁵`, burada
-`3 ∤ Q₃` ve `9 ∤ Q₁, Q₂` olmasına karşın `9 ∣ Q₀`) üzerinde doğrudan koşturur. -/
+/-- TEST 89b (Concrete Non-Vacuity Witnesses — `ℚ²` Irreducible 90°-Rotation & `Polynomial ℤ`
+`egh_openai_2026` Lemma 7.4 `p = 3, ν = 2, v = 2` Sharp Boundary Case):
+Directly exercises the abstract monodromy-irreducible no-go theorem on the concrete 90°-rotation
+`R(x, y) = (-y, x)` over `ℚ²` (`t² + 1` has no rational roots ⇒ irreducible) and `egh_openai_2026` Lemma 7.4
+on the concrete truncation bound `h = v * ν = 4` (`A = 3 + 3X + X²`, `Q = 9 + 3X + 3X² + 2X³ + X⁵`, where
+`3 ∤ Q₃` and `9 ∤ Q₁, Q₂` while `9 ∣ Q₀`). -/
 example :
     (∀ Λ : (Fin 2 → ℚ) →ₗ[ℚ] ℚ,
       (∀ v : Fin 2 → ℚ, Λ (![-v 1, v 0]) = Λ v) → Λ = 0) ∧
@@ -3628,20 +3627,20 @@ example :
 
 end Phase148AndHarnessMonodromyTests
 
--- === TEST 90: Faz 149 (Rapor 55) — Pfaffian/Ulrich, Porteous, Ort. Frobenius & Harness ===
+-- === TEST 90: Phase 149 (Report 55) — Pfaffian/Ulrich, Porteous, Orth. Frobenius & Harness ===
 
 section Phase149AndHarnessB1B3Tests
 
 open AlgebraicGeometry HodgeConjecture.Research HodgeConjecture.Statement HodgeConjecture.Cycles
   HodgeConjecture.Cohomology
 
-/-- TEST 90 (Faz 149 Ana Sentez + `Tests/SolutionHarness.lean` Bölüm 5 B-3, B-1 & B-1B Kapıları):
-Evrensel Pfaffian/Ulrich tavanı & `1 < d` eşitlik-ancak-ve-ancak (C1-A), `12` maksimal düzgün
-`X₆⁴` Pfaffian & Porteous (C1-B), tüm-derece Ulrich HRR / parite / CY4 çöküşü (C1-C), sıfır-EGH
-`c = 37` & kesin Gotzmann (C2-A), `76D` `Y_{Enr,2⁵}` & `40D` Enriques `#11` pozitif kapanışları
-(A-1/A-2), evrensel ortogonal/simplektik Frobenius paritesi, `CY4_{648}` `ℚ`-indirgenemezliği
-& ölçekli birim-kök yokluğu, `D₅` `252/252` düzgünlük (B-0/B-2) ve `SolutionHarness` B-3 / B-1 /
-B-1B kapılarının tamamını birlikte doğrular. -/
+/-- TEST 90 (Phase 149 Main Synthesis + `Tests/SolutionHarness.lean` Section 5 B-3, B-1 & B-1B Gates):
+Jointly verifies the universal Pfaffian/Ulrich ceiling & `1 < d` equality-if-and-only-if (C1-A), `12` maximal smooth
+`X₆⁴` Pfaffians & Porteous (C1-B), all-degree Ulrich HRR / parity / CY4 collapse (C1-C), zero-EGH
+`c = 37` & sharp Gotzmann (C2-A), `76D` `Y_{Enr,2⁵}` & `40D` Enriques `#11` positive closures
+(A-1/A-2), universal orthogonal/symplectic Frobenius parity, `CY4_{648}` `ℚ`-irreducibility
+& absence of scaled roots of unity, `D₅` `252/252` smoothness (B-0/B-2), and all `SolutionHarness` B-3 / B-1 /
+B-1B gates together. -/
 example :
     (((∀ {ι : Type} (s : Finset ι) (_ : s.Nonempty) (a : ι → ℚ) (d : ℚ),
         (∀ i ∈ s, (1 / 2 : ℚ) ≤ a i) → ∑ i ∈ s, a i = d → 1 ≤ d →
@@ -3734,13 +3733,13 @@ example :
      SolutionHarness.flat_family_algebraic_specialization_clayObstruction_vanishes
        X d p toSpecC b_ref 𝒪 α φ hflat hspec⟩
 
-/-- TEST 90b (Somut Boş-Olmayan Tanıklar — `3 × 3` Tek-Rank `det = -1` Ortogonal Matris Üç-Kök
-Boşluğu & Somut `6 × 6` Pfaffian `[1/2, 1/2, 1/2, 1/2, 3/2, 5/2]` Evrensel Ulrich Tavanı):
-1. `A = !![-1, 0, 0; 0, 3/5, -4/5; 0, 4/5, 3/5]` (`Q = 1`, `n = 3`, `A.det = -1`) üzerinde
-   `orthogonal_oddRank_detNegOne_threeRoot_loophole` doğrudan çalıştırılır (`mPos = 0, mNeg = 1`,
+/-- TEST 90b (Concrete Non-Vacuity Witnesses — `3 × 3` Odd-Rank `det = -1` Orthogonal Matrix Three-Root
+Loophole & Concrete `6 × 6` Pfaffian `[1/2, 1/2, 1/2, 1/2, 3/2, 5/2]` Universal Ulrich Ceiling):
+1. Directly runs `orthogonal_oddRank_detNegOne_threeRoot_loophole` on
+   `A = !![-1, 0, 0; 0, 3/5, -4/5; 0, 4/5, 3/5]` (`Q = 1`, `n = 3`, `A.det = -1`) (`mPos = 0, mNeg = 1`,
    `A.charpoly.eval 1 ≠ 0`).
-2. `a = ![1/2, 1/2, 1/2, 1/2, 3/2, 5/2] : Fin 6 → ℚ` üzerinde
-   `pfaffian_c2_prim_sq_le_ulrich_ceiling` doğrudan çalıştırılır (`653/6 ≤ 1001/6 < 687/2`). -/
+2. Directly runs `pfaffian_c2_prim_sq_le_ulrich_ceiling` on
+   `a = ![1/2, 1/2, 1/2, 1/2, 3/2, 5/2] : Fin 6 → ℚ` (`653/6 ≤ 1001/6 < 687/2`). -/
 example :
     let A : Matrix (Fin 3) (Fin 3) ℚ := !![-1, 0, 0; 0, 3 / 5, -4 / 5; 0, 4 / 5, 3 / 5]
     let a : Fin 6 → ℚ := ![1 / 2, 1 / 2, 1 / 2, 1 / 2, 3 / 2, 5 / 2]
@@ -3794,14 +3793,14 @@ example :
     norm_num [a, p149PfaffianC2PrimSq]
   exact ⟨hB2.2.2.2 rfl, hval, hU, by norm_num⟩
 
-/-- TEST 90c (Faz 149 Genişletilmiş Sınır-Durum Tanıkları — Belirsiz `Q ≠ 1`, Çift/Tek-Rank
-`det = ±1`, Sonlu Cisim `ZMod 7`, Vandermonde `5 × 10` & Kuadratik Karakter):
-1. Çift-rank `n = 2`, belirsiz hiperbolik `Q = !![0, 1; 1, 0] ≠ 1`, `A = !![0, 1; 1, 0]`
-   (`det = -1`) üzerinde `orthogonal_charpoly_reverse_and_exact_parity`: `mPos = 1, mNeg = 1`.
-2. Tek-rank `n = 3`, `det = +1`, `A₊ = !![1, 0, 0; 0, 3/5, -4/5; 0, 4/5, 3/5]` üzerinde
-   `orthogonal_charpoly_reverse_and_exact_parity`: `mPos = 1` tek, `mNeg = 0` çift.
-3. Pozitif karakteristikli `ZMod 7` (`char ≠ 2`) üzerinde `Q₇ = !![1, 0; 0, 2]`,
-   `A₇ = !![1, 0; 0, -1]`: ters polinom ve kesin parite.
+/-- TEST 90c (Phase 149 Extended Boundary-Case Witnesses — Indefinite `Q ≠ 1`, Even/Odd-Rank
+`det = ±1`, Finite Field `ZMod 7`, Vandermonde `5 × 10` & Quadratic Character):
+1. Even-rank `n = 2`, indefinite hyperbolic `Q = !![0, 1; 1, 0] ≠ 1`, `A = !![0, 1; 1, 0]`
+   (`det = -1`) under `orthogonal_charpoly_reverse_and_exact_parity`: `mPos = 1, mNeg = 1`.
+2. Odd-rank `n = 3`, `det = +1`, `A₊ = !![1, 0, 0; 0, 3/5, -4/5; 0, 4/5, 3/5]` under
+   `orthogonal_charpoly_reverse_and_exact_parity`: `mPos = 1` odd, `mNeg = 0` even.
+3. Positive-characteristic `ZMod 7` (`char ≠ 2`) with `Q₇ = !![1, 0; 0, 2]`,
+   `A₇ = !![1, 0; 0, -1]`: reverse polynomial and exact parity.
 4. `vandermonde_five_of_ten_det_ne_zero` (`![0, 2, 4, 7, 9]` over `ℚ`) &
    `quadraticChar_unit_pair_sum_eq_zero` (`p = 7, v = 3`). -/
 example :
@@ -3903,21 +3902,21 @@ example :
     vandermonde_five_of_ten_det_ne_zero cols hcols_inj,
     quadraticChar_unit_pair_sum_eq_zero 7 (by decide) 3⟩
 
-/-- TEST 90d (Faz 149 Derin Sınır-Durum Tanıkları — Cisim-Olmayan `CommRing ℤ`, Simetrik-Olmayan
-Simplektik `Q ≠ Qᵀ`, `n = 0` Sınırı, Koşulsuz `±1`-Çarpanlaştırma Varlığı, Tek-Referanslı İnj.
-Düz-Kesit, `CY4_{648}` `Q₈` `ℂ`-Birim-Kök Yokluğu & `(1,1)` Düzgünlüğü, Ulrich Eşitlik-Iff & `d=1`
-Keskinlik Sınırı):
-1. `orthogonal_det_sq_and_eigenvalue` cisim-olmayan `CommRing ℤ` üzerinde (`Q = A = !![0,1;1,0]`).
-2. Simetrik-olmayan **simplektik** `Q_sp = !![0,1;-1,0]` (`Q_spᵀ ≠ Q_sp`) ve `A_sp = !![2,1;1,1]`
-   üzerinde `orthogonal_charpoly_reverse_and_exact_parity` (`mPos = 0, mNeg = 0`).
-3. `n = 0` (`Fin 0`) sınırı üzerinde `orthogonal_charpoly_reverse_and_exact_parity`.
-4. `orthogonal_exists_pm_one_factorization_and_parity` (`A = !![1,0,0;0,1,0;0,0,-1]` üzerinde
-   koşulsuz çarpanlaştırma ve `A.charpoly.eval (-1) = 0`) + üç-kök dalı.
-5. Tek-referanslı (`b_ref = true`, `b₀ = false`) injektif `flat_section_obstruction_vanishes`.
-6. `cy4_648_Q8_no_scaled_integral_root` üzerinde tüm `ℂ` birim kökleri (`ζ^k = 1 ⇒ Q₈(49ζ) ≠ 0`),
-   artı `CY4_{648}` `(1, 1)` lifinin hem `ℚ` hem `ZMod 7` üzerinde düzgünlüğü.
-7. `pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff`: `d = 2` eşitlik (`![1/2,1/2,1/2,1/2]`), `d = 2`
-   kesin eşitsizlik (`![1/2, 3/2]`) ve `d = 1` keskinlik tanığı (`![1]`, `0 = 0`, `1 ≠ 1/2`). -/
+/-- TEST 90d (Phase 149 Deep Boundary-Case Witnesses — Non-Field `CommRing ℤ`, Non-Symmetric
+Symplectic `Q ≠ Qᵀ`, `n = 0` Boundary, Unconditional `±1`-Factorization Existence, Single-Reference Inj.
+Flat-Section, `CY4_{648}` `Q₈` Absence of `ℂ`-Roots of Unity & `(1,1)` Smoothness, Ulrich Equality-Iff & `d=1`
+Sharpness Boundary):
+1. `orthogonal_det_sq_and_eigenvalue` over the non-field `CommRing ℤ` (`Q = A = !![0,1;1,0]`).
+2. `orthogonal_charpoly_reverse_and_exact_parity` (`mPos = 0, mNeg = 0`) on the non-symmetric
+   **symplectic** `Q_sp = !![0,1;-1,0]` (`Q_spᵀ ≠ Q_sp`) and `A_sp = !![2,1;1,1]`.
+3. `orthogonal_charpoly_reverse_and_exact_parity` on the `n = 0` (`Fin 0`) boundary.
+4. `orthogonal_exists_pm_one_factorization_and_parity` (unconditional factorization on
+   `A = !![1,0,0;0,1,0;0,0,-1]` and `A.charpoly.eval (-1) = 0`) + three-root branch.
+5. Single-reference (`b_ref = true`, `b₀ = false`) injective `flat_section_obstruction_vanishes`.
+6. All `ℂ` roots of unity on `cy4_648_Q8_no_scaled_integral_root` (`ζ^k = 1 ⇒ Q₈(49ζ) ≠ 0`),
+   plus smoothness of the `CY4_{648}` `(1, 1)` fiber over both `ℚ` and `ZMod 7`.
+7. `pfaffian_c2_prim_sq_eq_ulrich_ceiling_iff`: `d = 2` equality (`![1/2,1/2,1/2,1/2]`), `d = 2`
+   strict inequality (`![1/2, 3/2]`), and `d = 1` sharpness witness (`![1]`, `0 = 0`, `1 ≠ 1/2`). -/
 example :
     let AZ : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, 0]
     let Qsp : Matrix (Fin 2) (Fin 2) ℚ := !![0, 1; -1, 0]

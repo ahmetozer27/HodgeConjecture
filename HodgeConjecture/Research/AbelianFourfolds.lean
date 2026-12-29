@@ -46,7 +46,7 @@ open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Statement
 
 universe u
 
--- === BÖLÜM 1: Hodge Endomorfizma Cebiri End_HS(V) ===
+-- === SECTION 1: Hodge Endomorphism Algebra End_HS(V) ===
 
 /-- The `ℚ`-subalgebra `End_HS(V) ≤ End_ℚ(V)` of rational endomorphisms of a pure Hodge structure
 `V` that preserve every Hodge component `H^{p, k - p}` after complexification. -/
@@ -130,7 +130,7 @@ lemma complexifyEndQ_eq_map {V : Type*} [AddCommGroup V] [Module ℚ V]
   | tmul z v => simp
   | add a b ha hb => rw [map_add, map_add, ha, hb]
 
--- === BÖLÜM 2: Mumford–Tate / Hodge Sınıfı Sabitleyici Grubu ===
+-- === SECTION 2: Mumford–Tate / Hodge Class Stabilizer Group ===
 
 /-- The subgroup of `GL(V_ℚ)` fixing every rational Hodge class in `Hdg^p(V)` pointwise.
 The Mumford–Tate group `MT(V)` (and the Hodge group `Hg(V)`) acts inside this stabilizer on
@@ -166,7 +166,7 @@ theorem le_hodgeClassStabilizer_iff {p : ℤ} (V : PureHodgeStructure (2 * p))
   · intro hV g hg v hv
     exact hV hv g hg
 
--- === BÖLÜM 3: Polarize Abelian Çeşit Ağırlık-1 Hodge Verisi ===
+-- === SECTION 3: Polarized Abelian Variety Weight-1 Hodge Datum ===
 
 /-- Rational weight-1 Hodge data of a `g`-dimensional polarized complex abelian variety `A`:
 a polarized weight-1 pure `ℚ`-Hodge structure `H¹(A, ℚ)` of `ℚ`-dimension `2g` whose
@@ -221,7 +221,7 @@ theorem conj_mem_H01_iff {g : ℕ} (A : AbelianVarietyHodgeData g)
 
 end AbelianVarietyHodgeData
 
--- === BÖLÜM 4: Weil Tipi Abelian Fourfold (g = 4, İmza (2, 2)) ve Weil Sınıfları ===
+-- === SECTION 4: Weil-Type Abelian Fourfold (g = 4, Signature (2, 2)) and Weil Classes ===
 
 /-- The imaginary quadratic scalar `δ = i * √d ∈ ℂ` for a positive rational `d > 0`,
 satisfying `δ² = -d` and `δ̄ = -δ`. -/
@@ -385,7 +385,7 @@ theorem H10_eq_sup_plus_minus (W : WeilTypeAbelianFourfold) :
     exact Submodule.add_mem_sup hxPlus hxMinus
   · exact sup_le inf_le_left inf_le_left
 
--- === BÖLÜM 5: Weil (1977) Bidegree Teoremi — Weil Sınıfları H^{2,2}(A) İçindedir ===
+-- === SECTION 5: Weil (1977) Bidegree Theorem — Weil Classes Lie in H^{2,2}(A) ===
 
 /-- The `(2, 2)` Hodge subspace inside `H⁴(A, ℂ) = ⋀⁴_ℂ H¹(A, ℂ)`, spanned by wedge products
 `a₁ ∧ a₂ ∧ b₁ ∧ b₂` with two `(1, 0)`-forms and two `(0, 1)`-forms. -/
@@ -430,7 +430,7 @@ theorem weilSpace_le_exteriorH22 (W : WeilTypeAbelianFourfold) :
     rintro α ⟨u₁, u₂, v₁, v₂, hu₁, hu₂, hv₁, hv₂, rfl⟩
     exact Submodule.subset_span ⟨u₁, u₂, v₁, v₂, hu₁.1, hu₂.1, hv₁.1, hv₂.1, rfl⟩
 
--- === BÖLÜM 6: En Küçük Açık Vaka Hedefi — Weil Sınıflarının Cebirselliği ===
+-- === SECTION 6: Smallest Open Case Target — Algebraicity of Weil Classes ===
 
 /-- Open frontier target (**Smallest Open Case of the Hodge Conjecture**):
 Given a smooth projective fourfold `X` over `ℂ` whose canonical `H⁴(X, ℚ)` contains a 2-dimensional

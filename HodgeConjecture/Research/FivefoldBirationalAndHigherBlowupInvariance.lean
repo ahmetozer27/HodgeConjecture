@@ -10,38 +10,37 @@ public import HodgeConjecture.Research.BirationalAndBlowupConiveau
 public import HodgeConjecture.DefectAlgebra.WedderburnAndFiltrationTower
 
 /-!
-# Faz 45C-2: Tüm Boyutlu Eşboyut-2 & Koşulsuz 5-Katlı Birasyonel Patlatma Değişmezliği ve
-# 6-Katlı Merkez-Patlatma / `DefectAlgebra` Köprüsü
+# Phase 45C-2: All-Dimensional Codimension-2 & Unconditional 5-Fold Birational Blowup Invariance and
+# 6-Fold Center-Blowup / `DefectAlgebra` Bridge
 
-Bu modül Faz 44B-2'deki 4-katlı Manin patlatma değişmezliğini (`BirationalAndBlowupConiveau.lean`)
-tüm boyutlara, koşulsuz 5-katlılara ve merkez-koşullu 6-katlılara genelleştirir:
+This module generalizes the 4-fold Manin blowup invariance from Phase 44B-2 (`BirationalAndBlowupConiveau.lean`)
+to all dimensions, unconditional 5-folds, and center-conditional 6-folds:
 
-1. **BÖLÜM 1 — Tüm Boyutlarda Eşboyut-2 (`p = 2`) Manin Patlatma Değişmezliği**:
+1. **SECTION 1 — Codimension-2 (`p = 2`) Manin Blowup Invariance in All Dimensions**:
    - `codimTwo_clayHodge_blowup_forward`, `codimTwo_clayHodge_blowup_backward`,
-     `codimTwo_clayHodge_blowup_iff`: Her `d ≥ 4` ve her Manin patlatması `π : X̃^d ⟶ X^d` için
+     `codimTwo_clayHodge_blowup_iff`: For every `d ≥ 4` and every Manin blowup `π : X̃^d ⟶ X^d`,
      `SatisfiesClayHodgeConjectureAt d X̃ 2 ↔ SatisfiesClayHodgeConjectureAt d X 2`!
-2. **BÖLÜM 2 — Polarize Merkez-Hodge Patlatma Motoru, Genel `d`-Boyutlu ve Koşulsuz 5-Katlı
-   Patlatma Değişmezliği**:
-   - `centerBlowupExceptionalSpan` ve `HasManinCenterBlowupCohomology` (`Prop`, `0` yeni
-     `structure`): Manin (1968) / Voisin I Teorem 7.31 istisnai merkez ayrışımı.
-   - `general_clayHodge_blowup_iff_of_center_clayHodge`: Her boyut `d`'de patlatma merkezi `Z`
-     Clay Hodge sağlıyorsa `HC(X̃^d) ↔ HC(X^d)`.
-   - `fivefold_clayHodge_blowup_backward` & `fivefold_clayHodge_blowup_iff`: 5-katlılarda her
-     pürüzsüz merkez `d_Z + 2 ≤ 5 ⇒ d_Z ≤ 3` olduğundan ve `dim ≤ 3` Clay Hodge koşulsuz
-     olduğundan **ek merkez varsayımı olmadan** `HC(X̃⁵) ↔ HC(X⁵)`!
+2. **SECTION 2 — Polarized Center-Hodge Blowup Engine, General `d`-Dimensional and Unconditional 5-Fold
+   Blowup Invariance**:
+   - `centerBlowupExceptionalSpan` and `HasManinCenterBlowupCohomology` (`Prop`, `0` new
+     `structure`s): Manin (1968) / Voisin I Theorem 7.31 exceptional center decomposition.
+   - `general_clayHodge_blowup_iff_of_center_clayHodge`: In any dimension `d`, if the blowup center `Z`
+     satisfies Clay Hodge, then `HC(X̃^d) ↔ HC(X^d)`.
+   - `fivefold_clayHodge_blowup_backward` & `fivefold_clayHodge_blowup_iff`: In 5-folds, since every
+     smooth center satisfies `d_Z + 2 ≤ 5 ⇒ d_Z ≤ 3` and `dim ≤ 3` Clay Hodge is unconditional,
+     `HC(X̃⁵) ↔ HC(X⁵)` **with no extra center hypothesis**!
    - `SmoothBlowupChain5`, `fivefold_clayHodge_of_smoothBlowupChain5`,
      `fivefold_clayHodge_of_birational_chain_to_projProduct`,
      `fivefold_clayHodge_of_birational_chain_to_uniruled_prod_projLine`.
-3. **BÖLÜM 3 — 6-Katlı Merkez-Patlatma Değişmezliği & 2-Katmanlı `DefectAlgebra` Köprüsü**:
-   - `sixfold_clayHodge_blowup_along_dimLeThree_or_clayFourfold_iff`: 6-katlılarda `dim ≤ 3`
-     merkezleri veya Clay Hodge sağlayan 4-katlılar (tek-yönlü 4-katlılar ve Faz 45C-1'deki
-     tek-yönlü-olmayan `S₁ × S₂` çarpımları dahil!) boyunca patlatmalar tam 6-katlı Clay Hodge'u
-     korur.
-   - `sixfold_prod_projLine_twoLayer_defect_zero_of_birational_fivefold`: `SmoothBlowupChain5`
-     üzerinden 6-katlı `B⁵ × ℙ¹` üzerinde `e_Ph = 0`, `e_ind = 0`, `e_alg = 1` tam iki-katmanlı
-     `DefectAlgebra` çöküşü!
+3. **SECTION 3 — 6-Fold Center-Blowup Invariance & 2-Layer `DefectAlgebra` Bridge**:
+   - `sixfold_clayHodge_blowup_along_dimLeThree_or_clayFourfold_iff`: In 6-folds, blowups along `dim ≤ 3`
+     centers or 4-folds satisfying Clay Hodge (including uniruled 4-folds and the non-uniruled
+     `S₁ × S₂` products from Phase 45C-1!) preserve full 6-fold Clay Hodge.
+   - `sixfold_prod_projLine_twoLayer_defect_zero_of_birational_fivefold`: Over `SmoothBlowupChain5`,
+     full two-layer `DefectAlgebra` collapse (`e_Ph = 0`, `e_ind = 0`, `e_alg = 1`) on the
+     6-fold `B⁵ × ℙ¹`!
 
-Sıfır yeni `structure`, sıfır özel `axiom`, sıfır `sorry`.
+Zero new `structure`s, zero custom `axiom`s, zero `sorry`s.
 -/
 
 @[expose] public section
@@ -58,11 +57,11 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Tüm Boyutlarda Eşboyut-2 (`p = 2`) Patlatma Değişmezliği ===
+-- === SECTION 1: Codimension-2 (`p = 2`) Blowup Invariance in All Dimensions ===
 
 section AllDimCodimTwoBlowup
 
-/-- Yardımcı: Her boyut `d ≥ 2` için `Hdg²(X^d) ∩ N¹_sm H⁴(X^d) ⊆ Alg²(X^d)` koşulsuzdur. -/
+/-- Helper: For every dimension `d ≥ 2`, `Hdg²(X^d) ∩ N¹_sm H⁴(X^d) ⊆ Alg²(X^d)` is unconditional. -/
 private lemma codimTwo_hodge_mem_algebraic_of_coniveauOne {X : Scheme.{u}} {d : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -79,8 +78,8 @@ private lemma codimTwo_hodge_mem_algebraic_of_coniveauOne {X : Scheme.{u}} {d : 
       · rw [h1]; exact clay_lefschetz_one_one_unconditional d_Y toSpecY)
     hγ_hdg hγ_con
 
-/-- **TÜM BOYUTLARDA EŞBOYUT-2 PATLATMA İLERİ AKTARIMI (`codimTwo_clayHodge_blowup_forward`)**:
-Her `d : ℕ` için `π : X̃^d ⟶ X^d` Manin patlatma koşulunu sağlıyorsa
+/-- **ALL-DIMENSIONAL CODIMENSION-2 BLOWUP FORWARD TRANSFER (`codimTwo_clayHodge_blowup_forward`)**:
+For every `d : ℕ`, if `π : X̃^d ⟶ X^d` satisfies the Manin blowup condition, then
 `SatisfiesClayHodgeConjectureAt d toSpecXt 2 → SatisfiesClayHodgeConjectureAt d toSpecX 2`! -/
 theorem codimTwo_clayHodge_blowup_forward {Xt X : Scheme.{u}} {d : ℕ}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -92,9 +91,9 @@ theorem codimTwo_clayHodge_blowup_forward {Xt X : Scheme.{u}} {d : ℕ}
     SatisfiesClayHodgeConjectureAt d toSpecX 2 :=
   satisfiesClayHodgeConjectureAt_of_dominated π hπ 1 one_ne_zero (by simpa using hManin.1) hXt
 
-/-- **TÜM BOYUTLARDA EŞBOYUT-2 PATLATMA GERİ AKTARIMI (`codimTwo_clayHodge_blowup_backward`)**:
-Her boyut `d ≥ 4` için `π : X̃^d ⟶ X^d` Manin patlatması altında `π^*(Alg²(X)) ≤ Alg²(X̃) ⊔
-N¹_sm H⁴(X̃)` sağlanıyorsa:
+/-- **ALL-DIMENSIONAL CODIMENSION-2 BLOWUP BACKWARD TRANSFER (`codimTwo_clayHodge_blowup_backward`)**:
+For every dimension `d ≥ 4`, if under the Manin blowup `π : X̃^d ⟶ X^d` we have `π^*(Alg²(X)) ≤ Alg²(X̃) ⊔
+N¹_sm H⁴(X̃)`, then:
 `SatisfiesClayHodgeConjectureAt d toSpecX 2 → SatisfiesClayHodgeConjectureAt d toSpecXt 2`! -/
 theorem codimTwo_clayHodge_blowup_backward {Xt X : Scheme.{u}} {d : ℕ} (hd : 4 ≤ d)
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -143,8 +142,8 @@ theorem codimTwo_clayHodge_blowup_backward {Xt X : Scheme.{u}} {d : ℕ} (hd : 4
   rw [hα_eq]
   exact Submodule.add_mem _ hexc_alg hpbβ_alg
 
-/-- **TÜM BOYUTLARDA EŞBOYUT-2 ÇİFT-YÖNLÜ PATLATMA DENKLİĞİ (`codimTwo_clayHodge_blowup_iff`)**:
-Her `d ≥ 4` için `SatisfiesClayHodgeConjectureAt d X̃ 2 ↔ SatisfiesClayHodgeConjectureAt d X 2`! -/
+/-- **ALL-DIMENSIONAL CODIMENSION-2 TWO-WAY BLOWUP EQUIVALENCE (`codimTwo_clayHodge_blowup_iff`)**:
+For every `d ≥ 4`, `SatisfiesClayHodgeConjectureAt d X̃ 2 ↔ SatisfiesClayHodgeConjectureAt d X 2`! -/
 theorem codimTwo_clayHodge_blowup_iff {Xt X : Scheme.{u}} {d : ℕ} (hd : 4 ≤ d)
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecXt] [IsProjectiveOverSpecC toSpecXt]
@@ -160,11 +159,11 @@ theorem codimTwo_clayHodge_blowup_iff {Xt X : Scheme.{u}} {d : ℕ} (hd : 4 ≤ 
 
 end AllDimCodimTwoBlowup
 
--- === BÖLÜM 2: Merkez-Koşullu Genel Patlatma Motoru & Koşulsuz 5-Katlı Değişmezliği ===
+-- === SECTION 2: Center-Conditional General Blowup Engine & Unconditional 5-Fold Invariance ===
 
 section CenterBlowupAndFivefoldInvariance
 
-/-- Yardımcı: `smoothProjective_canonicalPureHodgeStructureEven` polarizasyonu. -/
+/-- Helper: Polarization of `smoothProjective_canonicalPureHodgeStructureEven`. -/
 private lemma blowup_exists_polarization_even {X : Scheme.{u}} {d p : ℕ}
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
     [hproj : IsProjectiveOverSpecC toSpecC] :
@@ -202,7 +201,7 @@ private lemma blowup_exists_polarization_even {X : Scheme.{u}} {d p : ℕ}
       rw [hweil]
       exact P_raw.hodgeRiemann_pos u hu }⟩
 
-/-- Yardımcı: İki `HodgeSubstructure` toplamı bir `HodgeSubstructure`dır. -/
+/-- Helper: The sum of two `HodgeSubstructure`s is a `HodgeSubstructure`. -/
 private def blowupHodgeSubstructureSup {k : ℤ} {V : PureHodgeStructure.{u} k}
     (W₁ W₂ : HodgeSubstructure V) : HodgeSubstructure V :=
   let i₁ : W₁.toPureHodgeStructure.carrier →ₗ[ℚ] V.carrier := W₁.toSubmodule.subtype
@@ -220,14 +219,14 @@ private def blowupHodgeSubstructureSup {k : ℤ} {V : PureHodgeStructure.{u} k}
       rw [h1, h2, add_zero]
       exact Submodule.add_mem _ hu hv)
 
-/-- Yardımcı: `⊥` bir `HodgeSubstructure`dır. -/
+/-- Helper: `⊥` is a `HodgeSubstructure`. -/
 private def blowupHodgeSubstructureBot {k : ℤ} (V : PureHodgeStructure.{u} k) :
     HodgeSubstructure V :=
   hodgeSubstructure_range_of_shift (k₁ := k) (k₂ := k) (V₁ := V) (V₂ := V) 0 0 (fun r _ _ ↦ by
     rw [LinearMap.baseChange_zero, LinearMap.zero_apply]
     exact Submodule.zero_mem _)
 
-/-- Yardımcı: Sonlu sayıda `HodgeSubstructure`ın toplamı bir `HodgeSubstructure`dır. -/
+/-- Helper: The sum of finitely many `HodgeSubstructure`s is a `HodgeSubstructure`. -/
 private lemma blowup_exists_hodgeSubstructure_finset_sum {k : ℤ} {V : PureHodgeStructure.{u} k}
     (s : Finset (HodgeSubstructure V)) :
     ∃ U : HodgeSubstructure V, U.toSubmodule = ∑ W ∈ s, W.toSubmodule := by
@@ -247,8 +246,8 @@ private lemma blowup_exists_hodgeSubstructure_finset_sum {k : ℤ} {V : PureHodg
     rw [LinearMap.range_coprod, Submodule.range_subtype, Submodule.range_subtype,
       Submodule.add_eq_sup]
 
-/-- Yardımcı: Polarize saf Hodge yapısında sonlu sayıda Hodge alt-yapısının toplamındaki her Hodge
-sınıfı, her alt-yapıdaki Hodge sınıflarının toplamı olarak ayrışır. -/
+/-- Helper: In a polarized pure Hodge structure, every Hodge class in a finite sum of Hodge
+substructures decomposes as a sum of Hodge classes in each substructure. -/
 private lemma blowup_hodgeClass_mem_sum_hodgeSubstructures {p : ℤ}
     {V : PureHodgeStructure.{u} (2 * p)} [Module.Finite ℚ V.carrier] (P_V : Polarization V)
     (s : Finset (HodgeSubstructure V)) (x : V.carrier) (hx_hdg : x ∈ V.hodgeClasses)
@@ -352,11 +351,11 @@ private lemma blowup_hodgeClass_mem_sum_hodgeSubstructures {p : ℤ}
         simp [hne]
       rw [hsum_t, hg_t_sum]; exact hab_eq
 
-/-- **MANİN MERKEZ-PATLATMA İSTİSNAİ ALTUZAYI (`centerBlowupExceptionalSpan`)**:
-`d`-boyutlu bir pürüzsüz projektif `X̃^d` üzerinde, `P` koşulunu sağlayan pürüzsüz projektif
-patlatma merkezlerinden (`d_Z + 2 ≤ d`) gelen Hodge bidegree-kaydırmalı (`+(p - q, p - q)`) ve
-cebirsel sınıfları koruyan Manin yazışma (`T : H^{2q}(Z) → H^{2p}(X̃)`) görüntülerinin gerdiği
-`ℚ`-altuzayı. -/
+/-- **MANIN CENTER-BLOWUP EXCEPTIONAL SUBSPACE (`centerBlowupExceptionalSpan`)**:
+On a `d`-dimensional smooth projective `X̃^d`, the `ℚ`-subspace spanned by the images of Hodge
+bidegree-shifted (`+(p - q, p - q)`) and algebraic-class-preserving Manin correspondences
+(`T : H^{2q}(Z) → H^{2p}(X̃)`) coming from smooth projective blowup centers (`d_Z + 2 ≤ d`) satisfying
+condition `P`. -/
 def centerBlowupExceptionalSpan {Xt : Scheme.{u}} (d p : ℕ)
     (toSpecXt : Xt ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecXt]
     [IsProjectiveOverSpecC toSpecXt]
@@ -380,11 +379,10 @@ def centerBlowupExceptionalSpan {Xt : Scheme.{u}} (d p : ℕ)
           T γ ∈ canonicalAlgebraicClasses d toSpecXt p) ∧
         β ∈ LinearMap.range T)
 
-/-- **MANİN MERKEZ-PATLATMA KOHOMOLOJİ KOŞULU (`HasManinCenterBlowupCohomology`)**:
-Pürüzsüz projektif `d`-katlılar arasındaki bir `π : X̃^d ⟶ X^d` patlatması için (`0` yeni
-`structure`):
-1. Derece-1 birasyonellik: `π_*(1_X̃) = 1_X`,
-2. Manin merkez ayrışımı: Her `p ≤ d` ve her `α ∈ H^{2p}(X̃, ℚ)` için
+/-- **MANIN CENTER-BLOWUP COHOMOLOGY CONDITION (`HasManinCenterBlowupCohomology`)**:
+For a blowup `π : X̃^d ⟶ X^d` between smooth projective `d`-folds (`0` new `structure`s):
+1. Degree-1 birationality: `π_*(1_X̃) = 1_X`,
+2. Manin center decomposition: For every `p ≤ d` and every `α ∈ H^{2p}(X̃, ℚ)`,
    `α - π^*(π_* α) ∈ centerBlowupExceptionalSpan d p toSpecXt P`. -/
 def HasManinCenterBlowupCohomology {Xt X : Scheme.{u}} {d : ℕ}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -404,9 +402,9 @@ def HasManinCenterBlowupCohomology {Xt X : Scheme.{u}} {d : ℕ}
           (by omega : 2 * p ≤ 2 * d) (by omega : 2 * p ≤ 2 * d) rfl α) ∈
       centerBlowupExceptionalSpan d p toSpecXt P
 
-/-- **POLARİZE MERKEZ CEBİRSELLİK MOTORU
+/-- **POLARIZED CENTER ALGEBRAICITY ENGINE
 (`hodgeClass_mem_algebraic_of_mem_centerBlowupExceptionalSpan`)**:
-`P` koşulunu sağlayan her merkez `Z^{d_Z}` (`d_Z + 2 ≤ d`) Clay Hodge sağlıyorsa,
+If every center `Z^{d_Z}` (`d_Z + 2 ≤ d`) satisfying condition `P` satisfies Clay Hodge, then
 `Hdg^p(X̃^d) ∩ centerBlowupExceptionalSpan d p toSpecXt P ⊆ Alg^p(X̃^d)`! -/
 theorem hodgeClass_mem_algebraic_of_mem_centerBlowupExceptionalSpan {Xt : Scheme.{u}} {d p : ℕ}
     (toSpecXt : Xt ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecXt]
@@ -477,9 +475,9 @@ theorem hodgeClass_mem_algebraic_of_mem_centerBlowupExceptionalSpan {Xt : Scheme
   obtain ⟨b, _, rfl⟩ := Finset.mem_image.mp hW
   exact hW_alg b (g (W_of b)) (hg_mem (W_of b) hW).1 (hg_mem (W_of b) hW).2
 
-/-- **GENEL `d`-BOYUTLU MERKEZ-KOŞULLU PATLATMA İLERİ AKTARIMI
+/-- **GENERAL `d`-DIMENSIONAL CENTER-CONDITIONAL BLOWUP FORWARD TRANSFER
 (`general_clayHodge_blowup_forward_of_center`)**:
-Her `d : ℕ` için `HasManinCenterBlowupCohomology π hπ P` → `HC(X̃^d) → HC(X^d)`. -/
+For every `d : ℕ`, `HasManinCenterBlowupCohomology π hπ P` → `HC(X̃^d) → HC(X^d)`. -/
 theorem general_clayHodge_blowup_forward_of_center {Xt X : Scheme.{u}} {d : ℕ}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecXt] [IsProjectiveOverSpecC toSpecXt]
@@ -492,10 +490,10 @@ theorem general_clayHodge_blowup_forward_of_center {Xt X : Scheme.{u}} {d : ℕ}
     SatisfiesClayHodgeConjecture d toSpecX :=
   satisfiesClayHodgeConjecture_of_dominated π hπ 1 one_ne_zero (by simpa using hManin.1) hXt
 
-/-- **GENEL `d`-BOYUTLU MERKEZ-KOŞULLU PATLATMA GERİ AKTARIMI
+/-- **GENERAL `d`-DIMENSIONAL CENTER-CONDITIONAL BLOWUP BACKWARD TRANSFER
 (`general_clayHodge_blowup_backward_of_center_clayHodge`)**:
-Her boyut `d`'de patlatma merkezi `Z` (`P`) Clay Hodge sağlıyorsa ve `π^*(Alg^p(X)) ≤ Alg^p(X̃) ⊔
-centerBlowupExceptionalSpan d p toSpecXt P` sağlanıyorsa:
+In any dimension `d`, if the blowup center `Z` (`P`) satisfies Clay Hodge and `π^*(Alg^p(X)) ≤ Alg^p(X̃) ⊔
+centerBlowupExceptionalSpan d p toSpecXt P` holds, then:
 `SatisfiesClayHodgeConjecture d toSpecX → SatisfiesClayHodgeConjecture d toSpecXt`! -/
 theorem general_clayHodge_blowup_backward_of_center_clayHodge {Xt X : Scheme.{u}} {d : ℕ}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -553,7 +551,7 @@ theorem general_clayHodge_blowup_backward_of_center_clayHodge {Xt X : Scheme.{u}
     exact Submodule.add_mem _ hexc_alg hpbβ_alg
   · exact satisfiesClayHodgeConjectureAt_of_gt_dim d toSpecXt (by omega) α hα
 
-/-- **GENEL `d`-BOYUTLU MERKEZ-KOŞULLU PATLATMA DENKLİĞİ
+/-- **GENERAL `d`-DIMENSIONAL CENTER-CONDITIONAL BLOWUP EQUIVALENCE
 (`general_clayHodge_blowup_iff_of_center_clayHodge`)**:
 `SatisfiesClayHodgeConjecture d toSpecXt ↔ SatisfiesClayHodgeConjecture d toSpecX`! -/
 theorem general_clayHodge_blowup_iff_of_center_clayHodge {Xt X : Scheme.{u}} {d : ℕ}
@@ -574,14 +572,14 @@ theorem general_clayHodge_blowup_iff_of_center_clayHodge {Xt X : Scheme.{u}} {d 
   ⟨general_clayHodge_blowup_forward_of_center π hπ P hManin,
    general_clayHodge_blowup_backward_of_center_clayHodge π hπ P hManin hPull hCenters⟩
 
-/-- Herhangi bir pürüzsüz patlatma merkezi için sınırsız yüklem (`AnySmoothCenter`). -/
+/-- Unrestricted predicate for any smooth blowup center (`AnySmoothCenter`). -/
 def AnySmoothCenter : ∀ (Z : Scheme.{u}) (d_Z : ℕ) (toSpecZ : Z ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d_Z toSpecZ] [IsProjectiveOverSpecC toSpecZ], Prop :=
   fun _ _ _ _ _ ↦ True
 
-/-- **KOŞULSUZ 5-KATLI GERİ PATLATMA DEĞİŞMEZLİĞİ (`fivefold_clayHodge_blowup_backward`)**:
-5-katlılarda her pürüzsüz merkez `Z` otomatik `d_Z + 2 ≤ 5 ⇒ d_Z ≤ 3` sağladığından ve
-`dim ≤ 3` Clay Hodge koşulsuz olduğundan, **merkez üzerinde SIFIR ek varsayım ile**:
+/-- **UNCONDITIONAL 5-FOLD BACKWARD BLOWUP INVARIANCE (`fivefold_clayHodge_blowup_backward`)**:
+In 5-folds, since every smooth center `Z` automatically satisfies `d_Z + 2 ≤ 5 ⇒ d_Z ≤ 3` and
+`dim ≤ 3` Clay Hodge is unconditional, **with ZERO extra assumptions on the center**:
 `SatisfiesClayHodgeConjecture 5 toSpecX → SatisfiesClayHodgeConjecture 5 toSpecXt`! -/
 theorem fivefold_clayHodge_blowup_backward {Xt X : Scheme.{u}}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -600,8 +598,8 @@ theorem fivefold_clayHodge_blowup_backward {Xt X : Scheme.{u}}
       clayHodgeConjecture_of_dim_le_three_unconditional d_Z toSpecZ (by omega))
     hX
 
-/-- **KOŞULSUZ 5-KATLI ÇİFT-YÖNLÜ PATLATMA DENKLİĞİ (`fivefold_clayHodge_blowup_iff`)**:
-Her 5-katlı Manin merkez patlatması `π : X̃⁵ ⟶ X⁵` için **ek merkez varsayımı olmadan**:
+/-- **UNCONDITIONAL 5-FOLD TWO-WAY BLOWUP EQUIVALENCE (`fivefold_clayHodge_blowup_iff`)**:
+For every 5-fold Manin center blowup `π : X̃⁵ ⟶ X⁵` **with no extra center hypothesis**:
 `SatisfiesClayHodgeConjecture 5 toSpecXt ↔ SatisfiesClayHodgeConjecture 5 toSpecX`! -/
 theorem fivefold_clayHodge_blowup_iff {Xt X : Scheme.{u}}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -617,9 +615,9 @@ theorem fivefold_clayHodge_blowup_iff {Xt X : Scheme.{u}}
   ⟨general_clayHodge_blowup_forward_of_center π hπ AnySmoothCenter hManin,
    fivefold_clayHodge_blowup_backward π hπ hManin hPull⟩
 
-/-- **SONLU PÜRÜZSÜZ 5-KATLI PATLATMA/İNDİRME ZİNCİRİ (`SmoothBlowupChain5`)**:
-İki pürüzsüz projektif 5-katlıyı sonlu sayıda Manin merkez patlatması (`blowup`) ve daraltması
-(`blowdown`) ile bağlayan tümevarımlı birasyonel zikzak bağıntısı (`Prop`). -/
+/-- **FINITE SMOOTH 5-FOLD BLOWUP/BLOWDOWN CHAIN (`SmoothBlowupChain5`)**:
+An inductive birational zigzag relation (`Prop`) connecting two smooth projective 5-folds via
+finitely many Manin center blowups (`blowup`) and contractions (`blowdown`). -/
 inductive SmoothBlowupChain5 :
     ∀ (X : Scheme.{u}) (toSpecX : X ⟶ SpecComplex.{u})
       [SmoothOfRelativeDimension 5 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -653,9 +651,9 @@ inductive SmoothBlowupChain5 :
       SmoothBlowupChain5 Xt toSpecXt Y toSpecY →
       SmoothBlowupChain5 X toSpecX Y toSpecY
 
-/-- **SONLU ZİNCİRDE 5-KATLI CLAY HODGE AKTARIMI (`fivefold_clayHodge_of_smoothBlowupChain5`)**:
-`SmoothBlowupChain5 X Y` varsa ve hedef `Y⁵` tam Clay Hodge sağlıyorsa `X⁵` de tam
-`SatisfiesClayHodgeConjecture 5 toSpecX` sağlar! -/
+/-- **5-FOLD CLAY HODGE TRANSFER ALONG A FINITE CHAIN (`fivefold_clayHodge_of_smoothBlowupChain5`)**:
+If `SmoothBlowupChain5 X Y` holds and the target `Y⁵` satisfies full Clay Hodge, then `X⁵` also
+satisfies full `SatisfiesClayHodgeConjecture 5 toSpecX`! -/
 theorem fivefold_clayHodge_of_smoothBlowupChain5 {X Y : Scheme.{u}}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 5 toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -670,10 +668,10 @@ theorem fivefold_clayHodge_of_smoothBlowupChain5 {X Y : Scheme.{u}}
   | blowup π hπ hManin _ ih =>
     exact general_clayHodge_blowup_forward_of_center π hπ AnySmoothCenter hManin (ih hY)
 
-/-- **BİRASYONEL PROJEKTİF-ÇARPIM 5-KATLI KAPATMASI
+/-- **BIRATIONAL PROJECTIVE-PRODUCT 5-FOLD CLOSURE
 (`fivefold_clayHodge_of_birational_chain_to_projProduct`)**:
-`B^{d_B} × ℙ^r` (`d_B ≤ 3`, `d_B + r = 5`) tarafından baskınlanan bir 5-katlıya sonlu pürüzsüz
-patlatma/indirme zinciriyle bağlı **HER** 5-katlı tam `SatisfiesClayHodgeConjecture 5` sağlar! -/
+**EVERY** 5-fold connected by a finite smooth blowup/blowdown chain to a 5-fold dominated by
+`B^{d_B} × ℙ^r` (`d_B ≤ 3`, `d_B + r = 5`) satisfies full `SatisfiesClayHodgeConjecture 5`! -/
 theorem fivefold_clayHodge_of_birational_chain_to_projProduct
     {X Y B : Scheme.{u}} {d_B r : ℕ} (hd : d_B ≤ 3) (hdim : d_B + r = 5)
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -703,10 +701,10 @@ theorem fivefold_clayHodge_of_birational_chain_to_projProduct
     exact hcast hdim hY'
   exact fivefold_clayHodge_of_smoothBlowupChain5 hChain hY
 
-/-- **BİRASYONEL `(X⁴_uniruled × ℙ¹)` 5-KATLI KAPATMASI
+/-- **BIRATIONAL `(X⁴_uniruled × ℙ¹)` 5-FOLD CLOSURE
 (`fivefold_clayHodge_of_birational_chain_to_uniruled_prod_projLine`)**:
-Herhangi bir tek-yönlü 4-katlı `W⁴` için `W⁴ × ℙ¹`'e sonlu pürüzsüz patlatma/indirme zinciriyle
-birasyonel bağlı **HER** 5-katlı `X⁵`, koşulsuz tam `SatisfiesClayHodgeConjecture 5` sağlar! -/
+For any uniruled 4-fold `W⁴`, **EVERY** 5-fold `X⁵` birationally connected to `W⁴ × ℙ¹` via a
+finite smooth blowup/blowdown chain unconditionally satisfies full `SatisfiesClayHodgeConjecture 5`! -/
 theorem fivefold_clayHodge_of_birational_chain_to_uniruled_prod_projLine
     {X W B : Scheme.{u}} {d_B r₀ : ℕ} (hd : d_B ≤ 3) (hdim : d_B + r₀ = 4)
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecW : W ⟶ SpecComplex.{u}}
@@ -740,23 +738,23 @@ theorem fivefold_clayHodge_of_birational_chain_to_uniruled_prod_projLine
 
 end CenterBlowupAndFivefoldInvariance
 
--- === BÖLÜM 3: 6-Katlı Merkez-Patlatma Değişmezliği & 2-Katmanlı `DefectAlgebra` Köprüsü ===
+-- === SECTION 3: 6-Fold Center-Blowup Invariance & 2-Layer `DefectAlgebra` Bridge ===
 
 section SixfoldBlowupAndTwoLayerDefectBridge
 
-/-- 6-katlılar için izinli merkez koşulu (`DimLeThreeOrClayFourfoldCenter`):
-Merkez `Z` ya `d_Z ≤ 3` (nokta, eğri, yüzey, 3-katlı — koşulsuz Clay Hodge!) ya da
-`SatisfiesClayHodgeConjecture d_Z` sağlayan bir 4-katlı (tek-yönlü 4-katlılar, birasyonel
-tek-yönlü 4-katlılar ve Faz 45C-1 tek-yönlü-olmayan `S₁ × S₂` / `C_g × Y³` çarpımları!). -/
+/-- Admissible center condition for 6-folds (`DimLeThreeOrClayFourfoldCenter`):
+Center `Z` is either `d_Z ≤ 3` (point, curve, surface, 3-fold — unconditional Clay Hodge!) or
+a 4-fold satisfying `SatisfiesClayHodgeConjecture d_Z` (uniruled 4-folds, birationally uniruled
+4-folds, and Phase 45C-1 non-uniruled `S₁ × S₂` / `C_g × Y³` products!). -/
 def DimLeThreeOrClayFourfoldCenter :
     ∀ (Z : Scheme.{u}) (d_Z : ℕ) (toSpecZ : Z ⟶ SpecComplex.{u})
       [SmoothOfRelativeDimension d_Z toSpecZ] [IsProjectiveOverSpecC toSpecZ], Prop :=
   fun _ d_Z toSpecZ _ _ ↦ d_Z ≤ 3 ∨ (d_Z = 4 ∧ SatisfiesClayHodgeConjecture d_Z toSpecZ)
 
-/-- **6-KATLI MERKEZ-PATLATMA DEĞİŞMEZLİĞİ
+/-- **6-FOLD CENTER-BLOWUP INVARIANCE
 (`sixfold_clayHodge_blowup_along_dimLeThree_or_clayFourfold_iff`)**:
-6-katlılar arasında `dim ≤ 3` merkezleri veya Clay Hodge sağlayan 4-katlılar (tek-yönlü 4-katlılar
-ve `S₁ × S₂` yüzey çarpımları dahil!) boyunca Manin merkez patlatması `π : X̃⁶ ⟶ X⁶` altında:
+Under a Manin center blowup `π : X̃⁶ ⟶ X⁶` between 6-folds along `dim ≤ 3` centers or 4-folds
+satisfying Clay Hodge (including uniruled 4-folds and `S₁ × S₂` surface products!):
 `SatisfiesClayHodgeConjecture 6 toSpecXt ↔ SatisfiesClayHodgeConjecture 6 toSpecX`! -/
 theorem sixfold_clayHodge_blowup_along_dimLeThree_or_clayFourfold_iff {Xt X : Scheme.{u}}
     {toSpecXt : Xt ⟶ SpecComplex.{u}} {toSpecX : X ⟶ SpecComplex.{u}}
@@ -775,12 +773,12 @@ theorem sixfold_clayHodge_blowup_along_dimLeThree_or_clayFourfold_iff {Xt X : Sc
       · exact clayHodgeConjecture_of_dim_le_three_unconditional d_Z toSpecZ hd3
       · exact h4)
 
-/-- **BİRASYONEL 5-KATLI × `ℙ¹` ÜZERİNDE TAM 2-KATMANLI `DefectAlgebra` ÇÖKÜŞÜ
+/-- **FULL 2-LAYER `DefectAlgebra` COLLAPSE ON BIRATIONAL 5-FOLD × `ℙ¹`
 (`sixfold_prod_projLine_twoLayer_defect_zero_of_birational_fivefold`)**:
-Tam Clay Hodge sağlayan bir 5-katlıya `SmoothBlowupChain5` ile birasyonel bağlı **HER** 5-katlı
-`B⁵` için, 6-katlı `W⁶ := B⁵ × ℙ¹` hem tam `SatisfiesClayHodgeConjecture 6` sağlar hem de **HER**
-gömülme `e` üzerinde 2-katmanlı `DefectAlgebra` tümüyle çöker (`e_Ph = 0`, `e_ind = 0`,
-`e_alg = 1`)! -/
+For **EVERY** 5-fold `B⁵` birationally connected via `SmoothBlowupChain5` to a 5-fold satisfying
+full Clay Hodge, the 6-fold `W⁶ := B⁵ × ℙ¹` both satisfies full `SatisfiesClayHodgeConjecture 6`
+and has its 2-layer `DefectAlgebra` completely collapse over **EVERY** embedding `e` (`e_Ph = 0`,
+`e_ind = 0`, `e_alg = 1`)! -/
 theorem sixfold_prod_projLine_twoLayer_defect_zero_of_birational_fivefold
     {B Y : Scheme.{u}}
     {toSpecB : B ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}

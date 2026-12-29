@@ -9,14 +9,14 @@ public import HodgeConjecture.Research.UniversalDeRhamQuadraticObstructionAndRes
 public import Mathlib.NumberTheory.SumFourSquares
 
 /-!
-# Faz 100 (Rapor 26): Galois-Norm & Bükümlü `R`-de Rham İnişi, `Q₄` Hasse Tanığı,
-# CY4 Şişirme Kapalı-Form `J² - 12B` Fazlaları, Evrensel 4-Katlı Yüzey Ağı Porteous–Plücker,
-# Tropikal Duvar-Döngü Kübik Yasası & `(4+r)`-Katlı Yayılım Eulerian Çarpanı
+# Phase 100 (Report 26): Galois-Norm & Twisted `R`-de Rham Descent, `Q₄` Hasse Witness,
+# CY4 Blowup Closed-Form `J² - 12B` Excesses, Universal 4-Fold Surface Net Porteous–Plücker,
+# Tropical Wall-Cycle Cubic Law & `(4+r)`-Fold Spreading-Out Eulerian Factor
 
-Bu bağımsız modül (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 100-CoreA (Kapı 28A, `parked_discoveries.md` §18) ve Faz 100-CoreB
-(Kapı 28B, `parked_discoveries.md` §17) yalnızca **pozitif evrensel Bölüm-2 yapısal
-teoremlerini** Lean 4 çekirdeğinde koşulsuz biçimselleştirir (sıfır iskele, sıfır No-Go/duvar).
+This standalone module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) unconditionally formalizes in the Lean 4 kernel only the **positive universal Section-2
+structural theorems** of Phase 100-CoreA (Gate 28A, `parked_discoveries.md` §18) and Phase 100-CoreB
+(Gate 28B, `parked_discoveries.md` §17) (zero scaffolding, zero No-Go/walls).
 -/
 
 @[expose] public section
@@ -26,11 +26,11 @@ open MvPolynomial
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Galois-Norm Böleni & Bükümlü `R`-de Rham 3-Adımlı İniş Teoremi ===
+-- === SECTION 1: Galois-Norm Divisor & Twisted `R`-de Rham 3-Step Descent Theorem ===
 
 section GaloisTwistedDescent
 
-/-- Karesel genişleme `R[ω]/(ω² - D)` çarpımı (yeni `structure` olmadan). -/
+/-- Multiplication in the quadratic extension `R[ω]/(ω² - D)` (without a new `structure`). -/
 def quadExtMul {α : Type*} [CommRing α] (d : α) (a b : α × α) : α × α :=
   (a.1 * b.1 + d * a.2 * b.2, a.1 * b.2 + a.2 * b.1)
 
@@ -72,14 +72,14 @@ private lemma phiOp_quadExt_right_scale {R : Type*} [CommRing R] {n : ℕ}
       ← Finset.sum_sub_distrib] <;>
     refine Finset.sum_congr rfl fun i _ ↦ ?_ <;> ring
 
-/-- **TEOREM 1 (`galois_twisted_deRham_coniveau_descent_over_ring`)**:
-Herhangi bir `CommRing R` ve `n : ℕ` üzerinde, karesel genişleme `R[ω]/(ω² - D)`'de
-`σ`-değişmez `F` ve `G_± = G₀ ± ω G₁` için `(P₂₀, P₂₁), (P₁₀, P₁₁), (H₀, H₁)` üçlüsü
-`A_+ = A₀ + ω A₁`'nin paydasız 3-adımlı `(I')–(III')` tanığıysa, **Galois-norm böleni**
-`G_norm := G₀² - C D * G₁² ∈ R[x]` üzerinde:
-1. İz sınıfı `A₀` (`2 A₀ = A_+ + A_-`) `%100` `R`-rasyonel 3-adımlı tanık kabul eder,
-2. Galois-bükümlü `R`-rasyonel sınıf `A_twist := C (2 * D) * A₁` (`= ω(A_+ - A_-)`) dahi
-   **`%100` taban-halkası `R`-rasyonel** 3-adımlı `(I')–(III')` tanığı kabul eder! -/
+/-- **THEOREM 1 (`galois_twisted_deRham_coniveau_descent_over_ring`)**:
+Over any `CommRing R` and `n : ℕ`, in the quadratic extension `R[ω]/(ω² - D)`, if for
+`σ`-invariant `F` and `G_± = G₀ ± ω G₁`, the triple `(P₂₀, P₂₁), (P₁₀, P₁₁), (H₀, H₁)`
+is a denominator-free 3-step `(I')–(III')` witness of `A_+ = A₀ + ω A₁`, then over the **Galois-norm divisor**
+`G_norm := G₀² - C D * G₁² ∈ R[x]`:
+1. The trace class `A₀` (`2 A₀ = A_+ + A_-`) admits a `100%` `R`-rational 3-step witness,
+2. Even the Galois-twisted `R`-rational class `A_twist := C (2 * D) * A₁` (`= ω(A_+ - A_-)`) admits
+   a **`100%` base-ring `R`-rational** 3-step `(I')–(III')` witness! -/
 theorem galois_twisted_deRham_coniveau_descent_over_ring
     {R : Type*} [CommRing R] {n : ℕ} (D : R)
     (F G₀ G₁ A₀ A₁ H₀ H₁ : MvPolynomial (Fin n) R)
@@ -191,18 +191,18 @@ theorem galois_twisted_deRham_coniveau_descent_over_ring
 
 end GaloisTwistedDescent
 
--- === BÖLÜM 2: CY4 Şişirme Kapalı-Form `J² - 12B` Fazla Teoremleri ===
+-- === SECTION 2: CY4 Blowup Closed-Form `J² - 12B` Excess Theorems ===
 
 section CY4BlowupExcess
 
-/-- `Bl_Δ(K3 × K3)` (polarizasyon `H_i² = 2 d`) için `dim J²(Ỹ_{a,b,k}) - 12 dim B^HRR`. -/
+/-- `dim J²(Ỹ_{a,b,k}) - 12 dim B^HRR` for `Bl_Δ(K3 × K3)` (polarization `H_i² = 2 d`). -/
 def k3xK3DiagBlowupExcess (d a b k : ℤ) : ℤ :=
   d * (9 * k + 1) * (a + b) ^ 2 - 36 * k ^ 3 - 12 * k ^ 2 + 48 * k + 10
 
-/-- **TEOREM 2 (`bl_pt_sextic_blowup_j2_excess_exact`)**:
-Nokta şişirmesi `Bl_pt(X₆)` üzerinde her `m, k ≥ 1` için kesin bölünebilirlik ve
-kapalı-form `dim J²(Ỹ_{m,k}) - 12 dim B_{m,k} = (210 m - 10) + (9 k³ + 9 k² + 4 k + 2) / 2 > 0`
-(hem `m` hem `k`'da kesin artan!). -/
+/-- **THEOREM 2 (`bl_pt_sextic_blowup_j2_excess_exact`)**:
+On the point blowup `Bl_pt(X₆)`, exact divisibility for all `m, k ≥ 1` and
+closed-form `dim J²(Ỹ_{m,k}) - 12 dim B_{m,k} = (210 m - 10) + (9 k³ + 9 k² + 4 k + 2) / 2 > 0`
+(strictly increasing in both `m` and `k`!). -/
 theorem bl_pt_sextic_blowup_j2_excess_exact :
     (∀ m : ℤ, (4 : ℤ) ∣ m ^ 4 + 15 * m ^ 2) ∧
     (∀ k : ℤ, (2 : ℤ) ∣ k ^ 4 - 3 * k ^ 3 + 2 * k ^ 2 + 2 * k - 2) ∧
@@ -238,10 +238,10 @@ theorem bl_pt_sextic_blowup_j2_excess_exact :
       nlinarith [sq_nonneg (k + 1)]
     linarith
 
-/-- **TEOREM 3 (`k3xk3_diag_blowup_excess_strict_pos`)**:
-Köşegen şişirmesi `Bl_Δ(K3 × K3)` üzerinde her `d ≥ 2` ve `1 ≤ k ≤ min a b` için
-`k3xK3DiagBlowupExcess d a b k > 0`, ayrıca `d = 2` örnek değerleri (`90, 190, 330, 378, 720,
-1138`) kesin sağlanır. -/
+/-- **THEOREM 3 (`k3xk3_diag_blowup_excess_strict_pos`)**:
+On the diagonal blowup `Bl_Δ(K3 × K3)`, for every `d ≥ 2` and `1 ≤ k ≤ min a b`,
+`k3xK3DiagBlowupExcess d a b k > 0`, and furthermore the `d = 2` sample values (`90, 190, 330, 378, 720,
+1138`) hold exactly. -/
 theorem k3xk3_diag_blowup_excess_strict_pos :
     (∀ d a b k : ℤ, 2 ≤ d → 1 ≤ k → k ≤ a → k ≤ b →
       36 * k ^ 3 - 4 * k ^ 2 + 48 * k + 10 ≤ k3xK3DiagBlowupExcess d a b k ∧
@@ -265,17 +265,17 @@ theorem k3xk3_diag_blowup_excess_strict_pos :
 
 end CY4BlowupExcess
 
--- === BÖLÜM 3: Evrensel 4-Katlı Yüzey Ağı Porteous–Plücker & `p_g > dim Gr(3, H⁰)` ===
+-- === SECTION 3: Universal 4-Fold Surface Net Porteous–Plücker & `p_g > dim Gr(3, H⁰)` ===
 
 section SurfaceNetPorteousPlucker
 
-/-- **TEOREM 4 (`surface_net_porteous_plucker_and_pg_exceeds_gr3`)**:
-1. Her düzgün 4-katlı ağı `π : Bl_C(X) → ℙ²` için Porteous diskriminant derecesi
-   `D_deg = 10 L⁴ - 6 c₁ L³ + 3 c₂ L² - c₃ L` topolojik `2 χ(S) - χ(Y) - χ(C)`'ye eşittir ve
-   Plücker Euler katmanlaşma özdeşliği `3 χ(S) + D² - 3 D - 2 ν - 3 κ = c₄ + 2 χ(C)` özdeş
-   sağlanır (CY4'te `κ_{A₂} = 75 L⁴ + 24 c₂ L² - 9 c₃ L + c₄`).
-2. `X₆ ⊂ ℙ⁵` için `∀ m ≥ 1`, `4 * (p_g(S_m) - dim Gr(3, H⁰)) = 11 m⁴ - 15 m² + 8 ≥ 4`.
-3. `K3 × K3` için `∀ d₁, d₂, a, b ≥ 1`, `p_g(S_{a,b}) - dim Gr(3, H⁰) ≥ 3`. -/
+/-- **THEOREM 4 (`surface_net_porteous_plucker_and_pg_exceeds_gr3`)**:
+1. For every smooth 4-fold net `π : Bl_C(X) → ℙ²`, the Porteous discriminant degree
+   `D_deg = 10 L⁴ - 6 c₁ L³ + 3 c₂ L² - c₃ L` equals topological `2 χ(S) - χ(Y) - χ(C)` and
+   the Plücker Euler stratification identity `3 χ(S) + D² - 3 D - 2 ν - 3 κ = c₄ + 2 χ(C)` holds
+   identically (for CY4, `κ_{A₂} = 75 L⁴ + 24 c₂ L² - 9 c₃ L + c₄`).
+2. For `X₆ ⊂ ℙ⁵`, `∀ m ≥ 1`, `4 * (p_g(S_m) - dim Gr(3, H⁰)) = 11 m⁴ - 15 m² + 8 ≥ 4`.
+3. For `K3 × K3`, `∀ d₁, d₂, a, b ≥ 1`, `p_g(S_{a,b}) - dim Gr(3, H⁰) ≥ 3`. -/
 theorem surface_net_porteous_plucker_and_pg_exceeds_gr3 :
     (∀ L4 c1L3 c2L2 c3L c1sqL2 c1c2L c1c3 c4 : ℤ,
       let chiC := c1L3 - 3 * L4
@@ -317,16 +317,16 @@ theorem surface_net_porteous_plucker_and_pg_exceeds_gr3 :
 
 end SurfaceNetPorteousPlucker
 
--- === BÖLÜM 4: `Q₄` Hasse Tanığı & Tropikal Duvar-Döngü Kübik Yasası ===
+-- === SECTION 4: `Q₄` Hasse Witness & Tropical Wall-Cycle Cubic Law ===
 
 section HasseAndTropical
 
-/-- **TEOREM 5 (`fermat_q4_hasse_witness_and_tropical_wall_cycle`)**:
-1. Pozitif-tanımlı kuadrik `Q₄ : ∑_{k : Fin 6} c_k² = 0` `ℝ` üzerinde yalnızca `c = 0`
-   çözümüne sahiptir; buna karşın **HER asal `p` için** (`Nat.sum_four_squares`)
-   `ZMod p` üzerinde sıfır-olmayan bir `c ≠ 0` çözümü vardır!
-2. Derece-`d` tropikal yüzey 1-iskelet birinci Betti sayısı
-   `d³ - 2 d² + 1 = (d - 1) (d² - d - 1)` (`d = 1..6` için `0, 1, 10, 33, 76, 145`). -/
+/-- **THEOREM 5 (`fermat_q4_hasse_witness_and_tropical_wall_cycle`)**:
+1. The positive-definite quadric `Q₄ : ∑_{k : Fin 6} c_k² = 0` has only the solution `c = 0`
+   over `ℝ`; by contrast, **for EVERY prime `p`** (`Nat.sum_four_squares`),
+   it has a nonzero solution `c ≠ 0` over `ZMod p`!
+2. First Betti number of the 1-skeleton of a degree-`d` tropical surface:
+   `d³ - 2 d² + 1 = (d - 1) (d² - d - 1)` (`0, 1, 10, 33, 76, 145` for `d = 1..6`). -/
 theorem fermat_q4_hasse_witness_and_tropical_wall_cycle :
     (∀ c : Fin 6 → ℝ, (∑ k : Fin 6, c k ^ 2) = 0 → c = 0) ∧
     (∀ p : ℕ, Nat.Prime p →
@@ -365,21 +365,21 @@ theorem fermat_q4_hasse_witness_and_tropical_wall_cycle :
 
 end HasseAndTropical
 
--- === BÖLÜM 5: Evrensel `(4 + r)`-Katlı Yayılım Eulerian Çarpan Yasası ===
+-- === SECTION 5: Universal `(4 + r)`-Fold Spreading-Out Eulerian Factor Law ===
 
 section SpreadingOutEulerian
 
-/-- `(4 + r)`-katlı yayılımda `J²(Y_{m,...,m}) / dim Gr(r + 1, H⁰(mL))` asimptotik oranı. -/
+/-- Asymptotic ratio `J²(Y_{m,...,m}) / dim Gr(r + 1, H⁰(mL))` in `(4 + r)`-fold spreading-out. -/
 def spreadJ2Ratio (r : ℕ) : ℕ :=
   (r + 2) * (r + 3) * Nat.factorial (r + 4) / 12
 
-/-- **TEOREM 6 (`universal_spreading_out_eulerian_amplification`)**:
-Her `r : ℕ` için:
+/-- **THEOREM 6 (`universal_spreading_out_eulerian_amplification`)**:
+For every `r : ℕ`:
 1. `12 ∣ (r + 2) (r + 3) (r + 4)!`,
 2. `(r + 2) * spreadJ2Ratio (r + 1) = (r + 4) (r + 5) * spreadJ2Ratio r`,
-3. **Her adımda en az `10×` büyüme:** `10 * spreadJ2Ratio r ≤ spreadJ2Ratio (r + 1)`
-   (`r = 0..5` için `12, 120, 1200, 12600, 141120, 1693440`),
-4. Tek bölen NL oranı `2^(4 + r) - (4 + r)` (`12, 27, 58, 121, 248, 503`) kesin artandır. -/
+3. **At least `10×` growth at every step:** `10 * spreadJ2Ratio r ≤ spreadJ2Ratio (r + 1)`
+   (`12, 120, 1200, 12600, 141120, 1693440` for `r = 0..5`),
+4. The single-divisor NL ratio `2^(4 + r) - (4 + r)` (`12, 27, 58, 121, 248, 503`) is strictly increasing. -/
 theorem universal_spreading_out_eulerian_amplification :
     (∀ r : ℕ, 12 ∣ (r + 2) * (r + 3) * Nat.factorial (r + 4)) ∧
     (∀ r : ℕ, (r + 2) * spreadJ2Ratio (r + 1) = (r + 4) * (r + 5) * spreadJ2Ratio r) ∧
@@ -432,17 +432,17 @@ theorem universal_spreading_out_eulerian_amplification :
 
 end SpreadingOutEulerian
 
--- === BÖLÜM 6: Tip-IV MUM Steenbrink Jordan & Hiperyüzey Chern–`L₂` Toplamları ===
+-- === SECTION 6: Type-IV MUM Steenbrink Jordan & Hypersurface Chern–`L₂` Totals ===
 
 section MumAndChernTotals
 
-/-- **TEOREM 7 (`mum_steenbrink_jordan_and_hypersurface_chern_totals`)**:
-1. `X_d ⊂ ℙ⁵` için kesin Chern polinomu `(1 + d t) (1 + c₁ t + c₂ t² + c₃ t³ + c₄ t⁴) ≡
-   (1 + t)⁶ (mod t⁵)` (`∀ d : ℤ`), `X₆` (`c₁..c₄ = (0, 15, -70, 435)`, `χ = 2610`, `σ = 902`)
-   ve `K3 × K3` (`χ = 576`, `σ = 256`) Hirzebruch `L₂` imza doğrulamaları.
-2. `X₆` naif Tip-IV MUM (`1 J₅ + 75 J₃ + 400 J₂ + 1576 J₁`), Batyrev `6Δ⁵` MUM
-   (`1 J₅ + 425 J₃ + 1326 J₁`) ve `K3 × K3` `III × III` (`1 J₅ + 39 J₃ + 364 J₁`, ilkel `441`)
-   ağırlık/Jordan toplamları ve monodromi `rk(N^k)` dizileri (`[propext]`-only). -/
+/-- **THEOREM 7 (`mum_steenbrink_jordan_and_hypersurface_chern_totals`)**:
+1. Exact Chern polynomial for `X_d ⊂ ℙ⁵`: `(1 + d t) (1 + c₁ t + c₂ t² + c₃ t³ + c₄ t⁴) ≡
+   (1 + t)⁶ (mod t⁵)` (`∀ d : ℤ`), with Hirzebruch `L₂` signature verifications for `X₆`
+   (`c₁..c₄ = (0, 15, -70, 435)`, `χ = 2610`, `σ = 902`) and `K3 × K3` (`χ = 576`, `σ = 256`).
+2. Weight/Jordan totals and monodromy `rk(N^k)` sequences (`[propext]`-only) for `X₆` naive Type-IV MUM
+   (`1 J₅ + 75 J₃ + 400 J₂ + 1576 J₁`), Batyrev `6Δ⁵` MUM (`1 J₅ + 425 J₃ + 1326 J₁`),
+   and `K3 × K3` `III × III` (`1 J₅ + 39 J₃ + 364 J₁`, primitive `441`). -/
 theorem mum_steenbrink_jordan_and_hypersurface_chern_totals :
     (∀ d : ℤ,
       let c1 := 6 - d
@@ -463,8 +463,8 @@ theorem mum_steenbrink_jordan_and_hypersurface_chern_totals :
       1 * 5 + 37 * 3 + 325 * 1 = 441) := by
   exact ⟨fun d ↦ ⟨by ring, by ring, by ring, by ring⟩, by norm_num, by decide⟩
 
-/-- **TEOREM 8 (`phase100_universal_galois_blowup_net_mum_master_synthesis`)**:
-Faz 100 (Rapor 26) ana sentez teoremi. -/
+/-- **THEOREM 8 (`phase100_universal_galois_blowup_net_mum_master_synthesis`)**:
+Phase 100 (Report 26) master synthesis theorem. -/
 theorem phase100_universal_galois_blowup_net_mum_master_synthesis :
     (∀ p : ℕ, Nat.Prime p →
       ∃ c : Fin 6 → ZMod p, c ≠ 0 ∧ (∑ k : Fin 6, c k ^ 2) = 0) ∧

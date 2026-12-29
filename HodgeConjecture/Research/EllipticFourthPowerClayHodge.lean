@@ -12,38 +12,35 @@ public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.RingTheory.Polynomial.Basic
 
 /-!
-# Faz 46C: Abelyen 4-Katlı `E⁴ = (E × E) × (E × E)` İçin Koşulsuz Tate / Clay Hodge Teoremi
+# Phase 46C: Unconditional Tate / Clay Hodge Theorem for the Abelian 4-Fold `E⁴ = (E × E) × (E × E)`
 
-Bu modül, herhangi bir karmaşık eliptik eğri `E / Spec ℂ` (`SmoothOfRelativeDimension 1 toSpecE`,
-`finrank ℚ H¹(E, ℚ) = 2` — **CM veya CM-olmayan, ek hiçbir varsayım olmadan!**) için Abelyen
-4-katlı `E⁴ := (E × E) × (E × E)` üzerinde resmi sıfır-serbest-alanlı
-`SatisfiesClayHodgeConjecture 4` teoremini üç bölümde koşulsuz olarak kanıtlar
-(`0` yeni `structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`):
+This module unconditionally proves the formal zero-free-field `SatisfiesClayHodgeConjecture 4`
+theorem on the Abelian 4-fold `E⁴ := (E × E) × (E × E)` for any complex elliptic curve `E / Spec ℂ`
+(`SmoothOfRelativeDimension 1 toSpecE`, `finrank ℚ H¹(E, ℚ) = 2` — **CM or non-CM, with no extra
+assumptions!**) in three sections (`0` new `structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`):
 
-1. **BÖLÜM 1 — Saf Cebir (`weightOne_dimTwo_tensorFour_hodge_eq_pairings`)**:
-   - Ağırlık-1, `dim_ℚ V = 2` olan her etkili saf `ℚ`-Hodge yapısı `V` için (CM veya CM-olmayan):
+1. **SECTION 1 — Pure Algebra (`weightOne_dimTwo_tensorFour_hodge_eq_pairings`)**:
+   - For every effective pure `ℚ`-Hodge structure `V` of weight 1 and `dim_ℚ V = 2` (CM or non-CM):
      `tensorFourHodgeClasses V = tensorFourPairing1234 V ⊔ tensorFourPairing1324 V`!
-   - CM durumunda (`a² + u a + v = 0`): `ω` ve `η` üzerinden `w₁ ⊗ w₀` ve `w₀ ⊗ w₁` açıkça
-     `(Hdg¹(V ⊗ V))_ℂ` içine düşer ve 6 `(2,2)` taban elemanının tamamını örter.
-   - CM-olmayan durumda: çok-doğrusal polinom `F_c`, `P(T) = F_c(T,T,T,T)` ve
-     `Q = gcd(P, P') ∈ ℚ[T]` üzerinden `P = 0`, `G_m = 0` ve 16 katsayının tamamının
-     `ℚ · (η₁₂ ⊗ η₃₄) ⊕ ℚ · (η₁₃ ⊗ η₂₄)` içine düştüğü sıfır-boşlukla kanıtlanır.
-2. **BÖLÜM 2 — `(E × E) × (E × E)` Üzerinde `swap23` Koordinat Takası**:
+   - In the CM case (`a² + u a + v = 0`): via `ω` and `η`, `w₁ ⊗ w₀` and `w₀ ⊗ w₁` explicitly
+     fall into `(Hdg¹(V ⊗ V))_ℂ` and span all 6 `(2,2)` basis elements.
+   - In the non-CM case: via the multilinear polynomial `F_c`, `P(T) = F_c(T,T,T,T)`, and
+     `Q = gcd(P, P') ∈ ℚ[T]`, it is proved with zero gaps that `P = 0`, `G_m = 0`, and all 16
+     coefficients fall into `ℚ · (η₁₂ ⊗ η₃₄) ⊕ ℚ · (η₁₃ ⊗ η₂₄)`.
+2. **SECTION 2 — Coordinate Swap `swap23` on `(E × E) × (E × E)`**:
    - `ellipticFourfoldSwap23`: `swap23 ≫ swap23 = 𝟙`, `(swap23)_*(1) = 1`, `swap23^* = swap23_*`.
-   - `swap23^*` hem `Alg²(E⁴)` hem `N¹_sm H⁴(E⁴)` altuzaylarını korur ve `(x₀ ⊠ x₁) ⊠ (x₂ ⊠ x₃)`
-     üzerinde `-((x₀ ⊠ x₂) ⊠ (x₁ ⊠ x₃))` olarak etki eder.
-3. **BÖLÜM 3 — Koşulsuz Abelyen 4-Katlı `E⁴` Clay Hodge, `DefectAlgebra = 0`, `E⁴ × ℙ^r` ve
-   Birasyonel Patlatma Kapatmaları**:
-   - `ellipticCurve_fourthPower_clayHodge_unconditional`: **HER** eliptik eğri `E` (CM veya
-     CM-olmayan!) için koşulsuz tam `SatisfiesClayHodgeConjecture 4 (E⁴)`!
+   - `swap23^*` preserves both `Alg²(E⁴)` and `N¹_sm H⁴(E⁴)` subspaces and acts on `(x₀ ⊠ x₁) ⊠ (x₂ ⊠ x₃)`
+     as `-((x₀ ⊠ x₂) ⊠ (x₁ ⊠ x₃))`.
+3. **SECTION 3 — Unconditional Abelian 4-Fold `E⁴` Clay Hodge, `DefectAlgebra = 0`, `E⁴ × ℙ^r`, and
+   Birational Blowup Closures**:
+   - `ellipticCurve_fourthPower_clayHodge_unconditional`: unconditional full `SatisfiesClayHodgeConjecture 4 (E⁴)`
+     for **EVERY** elliptic curve `E` (CM or non-CM!)!
    - `ellipticCurve_selfProd_hodgeOne_le_coniveauOne_of_nonCM_or_end` &
-     `ellipticCurve_fourthPower_geometric_defectAlgebra_zero`: Tüm CM-olmayan ve skaler-olmayan
-     endomorfizmalı CM eliptik eğriler için `DefectAlgebra(E⁴, e) = 0` (`e_Ph = z_Ph = e_br =
-     e_ind = 0, e_alg = 1`)!
-   - `ellipticCurve_fourthPower_prod_projSpace_clayHodge`: Tüm `r : ℕ` için `E⁴ × ℙ^r` tam Clay
-     Hodge!
+     `ellipticCurve_fourthPower_geometric_defectAlgebra_zero`: `DefectAlgebra(E⁴, e) = 0` (`e_Ph = z_Ph = e_br =
+     e_ind = 0, e_alg = 1`) for all non-CM elliptic curves and CM elliptic curves with non-scalar endomorphisms!
+   - `ellipticCurve_fourthPower_prod_projSpace_clayHodge`: full Clay Hodge for `E⁴ × ℙ^r` for all `r : ℕ`!
    - `ellipticCurve_fourthPower_birational_and_sixfold_blowup`: `SmoothBlowupChain4` (`E⁴`),
-     `SmoothBlowupChain5` (`E⁴ × ℙ¹`) ve 6-katlı `DimLeThreeOrClayFourfoldCenter` patlatmaları!
+     `SmoothBlowupChain5` (`E⁴ × ℙ¹`), and 6-fold `DimLeThreeOrClayFourfoldCenter` blowups!
 -/
 
 @[expose] public section
@@ -61,11 +58,11 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Saf Cebir — Ağırlık-1 `dim_ℚ V = 2` Yapılarında `(V^{⊗ 4}) ∩ Hdg²` Teoremi ===
+-- === SECTION 1: Pure Algebra — `(V^{⊗ 4}) ∩ Hdg²` Theorem on Weight-1 `dim_ℚ V = 2` Structures ===
 
 section PureAlgebraWeightOneDimTwo
 
-/-- Yardımcı: `1 ⊗ v ∈ complexifySubmodule W` ise `v ∈ W`. -/
+/-- Helper: If `1 ⊗ v ∈ complexifySubmodule W`, then `v ∈ W`. -/
 private lemma mem_of_complexificationMap_mem_complexifySubmodule {V : Type*}
     [AddCommGroup V] [Module ℚ V] {W : Submodule ℚ V} {v : V}
     (hv : complexificationMap V v ∈ complexifySubmodule W) : v ∈ W := by
@@ -82,8 +79,8 @@ private lemma mem_of_complexificationMap_mem_complexifySubmodule {V : Type*}
     rw [hπ1, one_smul]
   rwa [hval] at hret
 
-/-- `Complexification V₁ →ₗ[ℂ] Complexification V₂ →ₗ[ℂ] Complexification (V₁ ⊗ V₂)`
-kanonik `ℂ`-çift-doğrusal çarpımı (`(c₁ ⊗ v₁, c₂ ⊗ v₂) ↦ (c₁ c₂) ⊗ (v₁ ⊗ v₂)`). -/
+/-- Canonical `ℂ`-bilinear product `Complexification V₁ →ₗ[ℂ] Complexification V₂ →ₗ[ℂ] Complexification (V₁ ⊗ V₂)`
+(`(c₁ ⊗ v₁, c₂ ⊗ v₂) ↦ (c₁ c₂) ⊗ (v₁ ⊗ v₂)`). -/
 def e4ExtTensor {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℚ V₁]
     [AddCommGroup V₂] [Module ℚ V₂] :
     Complexification V₁ →ₗ[ℂ] Complexification V₂ →ₗ[ℂ] Complexification (V₁ ⊗[ℚ] V₂) :=
@@ -220,21 +217,21 @@ private lemma e4ExtTensor_mem_complexifySubmodule {V₁ V₂ : Type*} [AddCommGr
   rw [e4ExtTensor_complexificationMap]
   exact complexificationMap_mem_complexifySubmodule (Submodule.subset_span ⟨u, hu, v, hv, rfl⟩)
 
-/-- **2-KATLI TENSÖR `(1, 1)`-HODGE PARÇASI (`tensorTwoHodgePiece11`)**:
-Ağırlık-1 `V` için `(V ⊗ V)^{1, 1} = (V^{1,0} ⊗ V^{0,1}) + (V^{0,1} ⊗ V^{1,0})`. -/
+/-- **2-FOLD TENSOR `(1, 1)`-HODGE PIECE (`tensorTwoHodgePiece11`)**:
+For weight-1 `V`, `(V ⊗ V)^{1, 1} = (V^{1,0} ⊗ V^{0,1}) + (V^{0,1} ⊗ V^{1,0})`. -/
 def tensorTwoHodgePiece11 (V : PureHodgeStructure.{u} 1) :
     Submodule ℂ (Complexification (V.carrier ⊗[ℚ] V.carrier)) :=
   Submodule.span ℂ
     {z | (∃ x ∈ V.hodgePiece 1, ∃ y ∈ V.hodgePiece 0, z = e4ExtTensor x y) ∨
          (∃ x ∈ V.hodgePiece 0, ∃ y ∈ V.hodgePiece 1, z = e4ExtTensor x y)}
 
-/-- **2-KATLI TENSÖR RASYONEL HODGE SINIFLARI (`tensorTwoHodgeClasses`)**:
+/-- **2-FOLD TENSOR RATIONAL HODGE CLASSES (`tensorTwoHodgeClasses`)**:
 `(V ⊗ V) ∩ (V ⊗ V)^{1, 1}`. -/
 def tensorTwoHodgeClasses (V : PureHodgeStructure.{u} 1) :
     Submodule ℚ (V.carrier ⊗[ℚ] V.carrier) :=
   ((tensorTwoHodgePiece11 V).restrictScalars ℚ).comap (complexificationMap _)
 
-/-- **4-KATLI TENSÖR `(2, 2)`-HODGE PARÇASI (`tensorFourHodgePiece22`)**:
+/-- **4-FOLD TENSOR `(2, 2)`-HODGE PIECE (`tensorFourHodgePiece22`)**:
 `((V ⊗ V) ⊗ (V ⊗ V))^{2, 2}`. -/
 def tensorFourHodgePiece22 (V : PureHodgeStructure.{u} 1) :
     Submodule ℂ (Complexification ((V.carrier ⊗[ℚ] V.carrier) ⊗[ℚ] (V.carrier ⊗[ℚ] V.carrier))) :=
@@ -244,13 +241,13 @@ def tensorFourHodgePiece22 (V : PureHodgeStructure.{u} 1) :
       ∃ x₂ ∈ V.hodgePiece (r 2), ∃ x₃ ∈ V.hodgePiece (r 3),
         z = e4ExtTensor (e4ExtTensor x₀ x₁) (e4ExtTensor x₂ x₃)}
 
-/-- **4-KATLI TENSÖR RASYONEL HODGE SINIFLARI (`tensorFourHodgeClasses`)**:
+/-- **4-FOLD TENSOR RATIONAL HODGE CLASSES (`tensorFourHodgeClasses`)**:
 `((V ⊗ V) ⊗ (V ⊗ V)) ∩ H^{2, 2}`. -/
 def tensorFourHodgeClasses (V : PureHodgeStructure.{u} 1) :
     Submodule ℚ ((V.carrier ⊗[ℚ] V.carrier) ⊗[ℚ] (V.carrier ⊗[ℚ] V.carrier)) :=
   ((tensorFourHodgePiece22 V).restrictScalars ℚ).comap (complexificationMap _)
 
-/-- **2. VE 3. ÇARPAN KOORDİNAT TAKASI (`tensorFourSwap23`)**:
+/-- **2ND AND 3RD FACTOR COORDINATE SWAP (`tensorFourSwap23`)**:
 `((a ⊗ b) ⊗ (c ⊗ d)) ↦ ((a ⊗ c) ⊗ (b ⊗ d))`. -/
 def tensorFourSwap23 (V : Type*) [AddCommGroup V] [Module ℚ V] :
     ((V ⊗[ℚ] V) ⊗[ℚ] (V ⊗[ℚ] V)) →ₗ[ℚ] ((V ⊗[ℚ] V) ⊗[ℚ] (V ⊗[ℚ] V)) :=
@@ -282,21 +279,21 @@ private lemma baseChange_tensorFourSwap23_e4ExtTensor {V : Type*} [AddCommGroup 
           simp only [e4ExtTensor_tmul, LinearMap.baseChange_tmul, tensorFourSwap23_tmul]
           congr 1; ring
 
-/-- **EŞLEME ALTUZAYI `P_{12, 34}` (`tensorFourPairing1234`)**:
+/-- **PAIRING SUBSPACE `P_{12, 34}` (`tensorFourPairing1234`)**:
 `Hdg¹(V ⊗ V) ⊗ Hdg¹(V ⊗ V) ≤ (V ⊗ V) ⊗ (V ⊗ V)`. -/
 def tensorFourPairing1234 (V : PureHodgeStructure.{u} 1) :
     Submodule ℚ ((V.carrier ⊗[ℚ] V.carrier) ⊗[ℚ] (V.carrier ⊗[ℚ] V.carrier)) :=
   Submodule.span ℚ {z | ∃ u ∈ tensorTwoHodgeClasses V, ∃ v ∈ tensorTwoHodgeClasses V,
     z = u ⊗ₜ[ℚ] v}
 
-/-- **EŞLEME ALTUZAYI `P_{13, 24}` (`tensorFourPairing1324`)**:
+/-- **PAIRING SUBSPACE `P_{13, 24}` (`tensorFourPairing1324`)**:
 `tensorFourSwap23 (P_{12, 34})`. -/
 def tensorFourPairing1324 (V : PureHodgeStructure.{u} 1) :
     Submodule ℚ ((V.carrier ⊗[ℚ] V.carrier) ⊗[ℚ] (V.carrier ⊗[ℚ] V.carrier)) :=
   (tensorFourPairing1234 V).map (tensorFourSwap23 V.carrier)
 
-/-- Yardımcı: Ağırlık-1, `dim_ℚ V = 2` etkili saf Hodge yapısında her `ℚ`-tabanı `B` için
-`V^{1,0} = ℂ · (B 0 + τ B 1)` ve `V^{0,1} = ℂ · (B 0 + τ̄ B 1)` sağlayan `τ ∈ ℂ \ ℝ` vardır. -/
+/-- Helper: In an effective pure Hodge structure of weight 1 and `dim_ℚ V = 2`, for every `ℚ`-basis `B`
+there exists `τ ∈ ℂ \ ℝ` such that `V^{1,0} = ℂ · (B 0 + τ B 1)` and `V^{0,1} = ℂ · (B 0 + τ̄ B 1)`. -/
 private lemma weightOne_dimTwo_exists_tau (V : PureHodgeStructure.{u} 1)
     (heff : ∀ r : ℤ, r < 0 ∨ 1 < r → V.hodgePiece r = ⊥)
     (B : Module.Basis (Fin 2) ℚ V.carrier) :
@@ -457,13 +454,13 @@ private lemma weightOne_dimTwo_exists_tau (V : PureHodgeStructure.{u} 1)
       rwa [hconj_w] at h
   exact ⟨τ, hτ_ne, hspan1, hspan0⟩
 
-/-- Yardımcı: 4-katlı tensör katsayıları `c : (Fin 4 → Fin 2) → ℚ` için çok-doğrusal polinom
+/-- Helper: Multilinear polynomial for 4-fold tensor coefficients `c : (Fin 4 → Fin 2) → ℚ`:
 `F_c(X₀, X₁, X₂, X₃) = ∑_i c(i) ∏_k (if i k = 0 then X k else 1)`. -/
 private def evalPoly4 (c : (Fin 4 → Fin 2) → ℚ) (X : Fin 4 → ℂ) : ℂ :=
   ∑ i : Fin 4 → Fin 2, (c i : ℂ) * ∏ k : Fin 4, if i k = 0 then X k else 1
 
-/-- Yardımcı: `B` tabanı üzerinde `x ∈ tensorFourHodgeClasses V` sınıfının katsayıları `c` için
-`F_c(-τ, -τ, -τ, -τ) = 0` ve her `m : Fin 4` için `F_c(update (-τ) m (-τ̄)) = 0` sağlanır. -/
+/-- Helper: For the coefficients `c` of a class `x ∈ tensorFourHodgeClasses V` in the basis `B`,
+`F_c(-τ, -τ, -τ, -τ) = 0` and for every `m : Fin 4`, `F_c(update (-τ) m (-τ̄)) = 0`. -/
 private lemma tensorFourHodge_evalPoly4_eq_zero (V : PureHodgeStructure.{u} 1)
     (B : Module.Basis (Fin 2) ℚ V.carrier) (τ : ℂ)
     (h1 : V.hodgePiece 1 = Submodule.span ℂ
@@ -692,7 +689,7 @@ private lemma tensorFourHodge_evalPoly4_eq_zero (V : PureHodgeStructure.{u} 1)
     | 3, hne, hm1 =>
       rw [hne 0 (by decide), hne 1 (by decide), hne 2 (by decide)] at hrsum; omega
 
-/-- Yardımcı: `e4ExtTensor (e0 + z₁ • e1) (e0 + z₂ • e1)` açılımı. -/
+/-- Helper: Expansion of `e4ExtTensor (e0 + z₁ • e1) (e0 + z₂ • e1)`. -/
 private lemma e4ExtTensor_lin_expand {V : Type*} [AddCommGroup V] [Module ℚ V]
     (e0 e1 : Complexification V) (z₁ z₂ : ℂ) :
     e4ExtTensor (e0 + z₁ • e1) (e0 + z₂ • e1) =
@@ -702,7 +699,7 @@ private lemma e4ExtTensor_lin_expand {V : Type*} [AddCommGroup V] [Module ℚ V]
     mul_comm z₂ z₁]
   abel
 
-/-- Yardımcı: `η := B 0 ⊗ B 1 - B 1 ⊗ B 0` her zaman `tensorTwoHodgeClasses V` içindedir. -/
+/-- Helper: `η := B 0 ⊗ B 1 - B 1 ⊗ B 0` always lies in `tensorTwoHodgeClasses V`. -/
 private lemma weightOne_dimTwo_eta_mem_tensorTwoHodge (V : PureHodgeStructure.{u} 1)
     (B : Module.Basis (Fin 2) ℚ V.carrier) (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ)
     (h1 : V.hodgePiece 1 = Submodule.span ℂ
@@ -733,7 +730,7 @@ private lemma weightOne_dimTwo_eta_mem_tensorTwoHodge (V : PureHodgeStructure.{u
   rw [hdiff, smul_smul, inv_mul_cancel₀ hne, one_smul] at hmem
   exact hmem
 
-/-- Yardımcı: CM durumunda (`p a² + q a + r = 0`, `a = -τ`)
+/-- Helper: In the CM case (`p a² + q a + r = 0`, `a = -τ`),
 `tensorFourHodgeClasses V ≤ tensorFourPairing1234 V ⊔ tensorFourPairing1324 V`. -/
 private lemma weightOne_dimTwo_tensorFour_hodge_CM (V : PureHodgeStructure.{u} 1)
     (B : Module.Basis (Fin 2) ℚ V.carrier) (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ)
@@ -917,8 +914,8 @@ private lemma weightOne_dimTwo_tensorFour_hodge_CM (V : PureHodgeStructure.{u} 1
   intro x hx
   exact mem_of_complexificationMap_mem_complexifySubmodule (hpiece_le hx)
 
-/-- Yardımcı: Karakteristik 0'da `P ∈ ℚ[X]`, `P.natDegree = n ≥ 1` için türev derecesi `n - 1`
-ve baş katsayısı `n * P.leadingCoeff`tir. -/
+/-- Helper: In characteristic 0, for `P ∈ ℚ[X]` with `P.natDegree = n ≥ 1`, the derivative has degree `n - 1`
+and leading coefficient `n * P.leadingCoeff`. -/
 private lemma ratPoly_deriv_natDegree_and_leadingCoeff (P : ℚ[X]) (hpos : 0 < P.natDegree) :
     (Polynomial.derivative P).natDegree = P.natDegree - 1 ∧
     (Polynomial.derivative P).leadingCoeff = (P.natDegree : ℚ) * P.leadingCoeff ∧
@@ -944,8 +941,8 @@ private lemma ratPoly_deriv_natDegree_and_leadingCoeff (P : ℚ[X]) (hpos : 0 < 
   refine ⟨hdeg, ?_, hP'0⟩
   rw [Polynomial.leadingCoeff, hdeg, hcoeff_top]
 
-/-- Yardımcı: Karakteristik 0'da `deg P = 4` iken `P' ∣ P` ise `P'(a) = 0` sağlayan
-irrasyonel `a ∈ ℂ \ ℚ` olamaz. -/
+/-- Helper: In characteristic 0, when `deg P = 4` and `P' ∣ P`, there cannot exist an irrational
+`a ∈ ℂ \ ℚ` satisfying `P'(a) = 0`. -/
 private lemma poly_degFour_deriv_dvd_no_irrational_root (P : ℚ[X]) (hdeg : P.natDegree = 4)
     (hdvd : Polynomial.derivative P ∣ P) (a : ℂ) (ha_irr : ∀ r : ℚ, a ≠ (r : ℂ))
     (hPa' : Polynomial.aeval a (Polynomial.derivative P) = 0) : False := by
@@ -1045,7 +1042,7 @@ private lemma poly_degFour_deriv_dvd_no_irrational_root (P : ℚ[X]) (hdeg : P.n
     exact (mul_eq_zero.mp hev.symm).resolve_left hne_ar
   exact hP4_a hP4_a0
 
-/-- Yardımcı: CM-olmayan durumda (`∀ p q r : ℚ, p a² + q a + r = 0 → p = q = r = 0`, `a = -τ`)
+/-- Helper: In the non-CM case (`∀ p q r : ℚ, p a² + q a + r = 0 → p = q = r = 0`, `a = -τ`),
 `tensorFourHodgeClasses V ≤ tensorFourPairing1234 V ⊔ tensorFourPairing1324 V`. -/
 private lemma weightOne_dimTwo_tensorFour_hodge_nonCM (V : PureHodgeStructure.{u} 1)
     (B : Module.Basis (Fin 2) ℚ V.carrier) (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ)
@@ -1376,9 +1373,9 @@ private lemma weightOne_dimTwo_tensorFour_hodge_nonCM (V : PureHodgeStructure.{u
     (Submodule.mem_sup_left (Submodule.smul_mem _ α hηη))
     (Submodule.mem_sup_right (Submodule.smul_mem _ β (Submodule.mem_map_of_mem hηη)))
 
-/-- **AĞIRLIK-1 `dim_ℚ V = 2` SAF HODGE YAPILARINDA 4-KATLI HODGE SINIFI TEOREMİ
+/-- **4-FOLD HODGE CLASS THEOREM ON WEIGHT-1 `dim_ℚ V = 2` PURE HODGE STRUCTURES
 (`weightOne_dimTwo_tensorFour_hodge_eq_pairings`)**:
-**CM VEYA CM-OLMAYAN** her etkili ağırlık-1, 2-boyutlu saf `ℚ`-Hodge yapısı `V` için:
+For every effective weight-1, 2-dimensional pure `ℚ`-Hodge structure `V` (**CM OR NON-CM**):
 $$\mathrm{Hdg}^2\bigl((V \otimes V) \otimes (V \otimes V)\bigr)
   = P_{12, 34}(V) \sqcup P_{13, 24}(V)!!$$ -/
 theorem weightOne_dimTwo_tensorFour_hodge_eq_pairings (V : PureHodgeStructure.{u} 1)
@@ -1447,11 +1444,11 @@ theorem weightOne_dimTwo_tensorFour_hodge_eq_pairings (V : PureHodgeStructure.{u
 
 end PureAlgebraWeightOneDimTwo
 
--- === BÖLÜM 2: `(E × E) × (E × E)` Üzerinde `swap23` Koordinat Takası ===
+-- === SECTION 2: Coordinate Swap `swap23` on `(E × E) × (E × E)` ===
 
 section EllipticFourfoldSwap
 
-/-- Yardımcı: Kanonik saf Hodge yapısında `r < 0` veya `k < r` için `hodgePiece r = ⊥`. -/
+/-- Helper: In the canonical pure Hodge structure, `hodgePiece r = ⊥` for `r < 0` or `k < r`. -/
 private lemma e4_hodgePiece_eq_bot_of_out {X : Scheme.{u}} {d k : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecX]
     [IsProjectiveOverSpecC toSpecX] {r : ℤ} (hr : r < 0 ∨ (k : ℤ) < r) :
@@ -1473,7 +1470,7 @@ private lemma e4_hodgePiece_eq_bot_of_out {X : Scheme.{u}} {d k : ℕ}
     have h1 := congrArg (complexificationConj V.carrier) hzc
     rwa [complexificationConj_involutive, map_zero] at h1
 
-/-- Yardımcı: Dış çarpımların kupa çarpımı
+/-- Helper: Cup product of exterior products
 `(u₁ ⊠ v₁) ⌣ (u₂ ⊠ v₂) = (-1)^{b₁ a₂} (u₁ ⌣ u₂) ⊠ (v₁ ⌣ v₂)`. -/
 private lemma e4_externalProd_cup_externalProd {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -1561,8 +1558,8 @@ private lemma e4_externalProd_cup_externalProd {X Y : Scheme.{u}} {d₁ d₂ : �
   rw [cohomCast_comp] at h4
   exact h4
 
-/-- **4-KATLI EĞRİ ÇARPIMINDA 2.–3. KOORDİNAT TAKASI (`ellipticFourfoldSwap23`)**:
-`((x₁, x₂), (x₃, x₄)) ↦ ((x₁, x₃), (x₂, x₄))` üzerinde `Spec ℂ`-involüsyonu. -/
+/-- **2ND–3RD COORDINATE SWAP IN THE 4-FOLD CURVE PRODUCT (`ellipticFourfoldSwap23`)**:
+`Spec ℂ`-involution on `((x₁, x₂), (x₃, x₄)) ↦ ((x₁, x₃), (x₂, x₄))`. -/
 def ellipticFourfoldSwap23 {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u}) :
     fiberProdSpecComplex (fiberProdToSpecC toSpecE toSpecE) (fiberProdToSpecC toSpecE toSpecE) ⟶
     fiberProdSpecComplex (fiberProdToSpecC toSpecE toSpecE) (fiberProdToSpecC toSpecE toSpecE) :=
@@ -1605,7 +1602,7 @@ lemma ellipticFourfoldSwap23_comp_self {E : Scheme.{u}} (toSpecE : E ⟶ SpecCom
       simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd,
         pullback.lift_fst_assoc, pullback.lift_snd_assoc, Category.id_comp]
 
-/-- Yardımcı: `ellipticFourfoldSwap23` altında 4-lü dış çarpımın geri çekilmesi:
+/-- Helper: Pullback of the 4-fold exterior product under `ellipticFourfoldSwap23`:
 `swap23^*((x₀ ⊠ x₁) ⊠ (x₂ ⊠ x₃)) = (-1)^{k₁ k₂} ((x₀ ⊠ x₂) ⊠ (x₁ ⊠ x₃))`. -/
 private lemma ellipticFourfoldSwap23_pullback_quadExt {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
@@ -1771,7 +1768,7 @@ private lemma ellipticFourfoldSwap23_pullback_quadExt {E : Scheme.{u}}
   rw [cohomCast_comp] at h4
   exact h4
 
-/-- Yardımcı: `ellipticFourfoldSwap23` altında üst derece iz korunur
+/-- Helper: The top-degree trace is preserved under `ellipticFourfoldSwap23`
 (`traceTop (sw^* β) = traceTop β`). -/
 private lemma ellipticFourfoldSwap23_traceTop_pullback {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
@@ -1948,7 +1945,7 @@ private lemma ellipticFourfoldSwap23_traceTop_pullback {E : Scheme.{u}}
           (toSpecC := toSpecEE) (m := a.val) (by omega)
         rw [hsub.elim u 0, TensorProduct.zero_tmul, map_zero, map_zero, map_zero]
 
-/-- **KOORDİNAT TAKASININ DERECE-1 ÖZELLİĞİ (`ellipticFourfoldSwap23_gysinPushforward_unit`)**:
+/-- **DEGREE-1 PROPERTY OF THE COORDINATE SWAP (`ellipticFourfoldSwap23_gysinPushforward_unit`)**:
 `(ellipticFourfoldSwap23 toSpecE)_*(1) = 1`! -/
 theorem ellipticFourfoldSwap23_gysinPushforward_unit {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
@@ -1981,10 +1978,10 @@ theorem ellipticFourfoldSwap23_gysinPushforward_unit {E : Scheme.{u}}
   rw [rationalSingularCupProduct_one_left, rationalSingularCupProduct_one_left]
   exact ellipticFourfoldSwap23_traceTop_pullback toSpecE β
 
-/-- **KOORDİNAT TAKASI GERİ-ÇEKME = GYSİN İTMESİ**
+/-- **COORDINATE SWAP PULLBACK = GYSIN PUSHFORWARD**
 (`ellipticFourfoldSwap23_pullback_preserves_alg_and_coniveau`):
-`swap23^* α = swap23_* α`, dolayısıyla `swap23^*` hem `Alg²(E⁴)` hem `N¹_sm H⁴(E⁴)` altuzaylarını
-korur! -/
+`swap23^* α = swap23_* α`, hence `swap23^*` preserves both `Alg²(E⁴)` and `N¹_sm H⁴(E⁴)`
+subspaces! -/
 theorem ellipticFourfoldSwap23_pullback_preserves_alg_and_coniveau {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -2057,12 +2054,12 @@ theorem ellipticFourfoldSwap23_pullback_preserves_alg_and_coniveau {E : Scheme.{
 
 end EllipticFourfoldSwap
 
--- === BÖLÜM 3: Koşulsuz Abelyen 4-Katlı `E⁴` Clay Hodge, `DefectAlgebra = 0` & Patlatmalar ===
+-- === SECTION 3: Unconditional Abelian 4-Fold `E⁴` Clay Hodge, `DefectAlgebra = 0` & Blowups ===
 
 section EllipticFourthPowerClayHodge
 
-/-- Yardımcı: Eşit boyutlar, eşboyutlar ve `SmoothOfRelativeDimension` örnekleri arasında
-`hodgeClasses`, `canonicalAlgebraicClasses` ve `smoothConiveauSubspace` aktarımı. -/
+/-- Helper: Transport of `hodgeClasses`, `canonicalAlgebraicClasses`, and `smoothConiveauSubspace`
+across equal dimensions, codimensions, and `SmoothOfRelativeDimension` instances. -/
 private lemma e4_cast_hdg_con_eq {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{u})
     [IsProjectiveOverSpecC toSpecX] {d₁ d₂ p₁ p₂ : ℕ} (hd : d₁ = d₂) (hp : p₁ = p₂)
     (h1 : SmoothOfRelativeDimension d₁ toSpecX)
@@ -2082,7 +2079,7 @@ private lemma e4_cast_hdg_con_eq {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{
   subst heq
   exact ⟨Iff.rfl, Iff.rfl, Iff.rfl⟩
 
-/-- Yardımcı: Eşit boyutlar arasında `hodgePiece` aktarımı (`d₁ = d₂`). -/
+/-- Helper: Transport of `hodgePiece` across equal dimensions (`d₁ = d₂`). -/
 private lemma e4_cast_hodgePiece {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{u})
     [IsProjectiveOverSpecC toSpecX] {d₁ d₂ : ℕ} (hd : d₁ = d₂)
     (h1 : SmoothOfRelativeDimension d₁ toSpecX)
@@ -2095,7 +2092,7 @@ private lemma e4_cast_hodgePiece {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{
   subst heq
   exact Iff.rfl
 
-/-- Yardımcı: Eşit boyutlar arasında `SatisfiesClayHodgeConjecture` aktarımı (`d₁ = d₂`). -/
+/-- Helper: Transport of `SatisfiesClayHodgeConjecture` across equal dimensions (`d₁ = d₂`). -/
 private lemma e4_cast_clayHodge {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{u})
     [IsProjectiveOverSpecC toSpecX] {d₁ d₂ : ℕ} (hd : d₁ = d₂)
     (h1 : SmoothOfRelativeDimension d₁ toSpecX)
@@ -2107,8 +2104,8 @@ private lemma e4_cast_clayHodge {X : Scheme.{u}} (toSpecX : X ⟶ SpecComplex.{u
   subst heq
   exact Iff.rfl
 
-/-- Yardımcı: Herhangi bir pürüzsüz projektif eğri `E` için `H⁰(E) ⊠ H²(E)` ve `H²(E) ⊠ H⁰(E)`
-hem `Hdg¹(E × E)` hem de `N¹_sm H²(E × E)` içindedir. -/
+/-- Helper: For any smooth projective curve `E`, `H⁰(E) ⊠ H²(E)` and `H²(E) ⊠ H⁰(E)`
+lie in both `Hdg¹(E × E)` and `N¹_sm H²(E × E)`. -/
 private lemma curve_selfProd_H0_H2_and_H2_H0_mem {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -2241,7 +2238,7 @@ private lemma curve_selfProd_H0_H2_and_H2_H0_mem {E : Scheme.{u}}
         rfl rfl (by omega) (by omega) (by omega) x y]
       exact ⟨hcast10.1.mp hhdg, hcast10.2.2.mp hcon⟩
 
-/-- Yardımcı: Poincaré eşleşmesinin dereceli simetrisi (`⟨x, y⟩ = (-1)^{k(2d-k)} ⟨y, x⟩`). -/
+/-- Helper: Graded symmetry of the Poincaré pairing (`⟨x, y⟩ = (-1)^{k(2d-k)} ⟨y, x⟩`). -/
 private lemma e4_poincarePairing_symm {X : Scheme.{u}} {d k : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecX]
     [IsProjectiveOverSpecC toSpecX] (hk : k ≤ 2 * d)
@@ -2267,7 +2264,7 @@ private lemma e4_poincarePairing_symm {X : Scheme.{u}} {d k : ℕ}
     rintro _ rfl _ _ z; rfl
   exact haux (by omega) _ _ x
 
-/-- Yardımcı: Eğri kohomolojisinde Poincaré eşleşmesi tensör çarpımı üzerinde dejenere değildir. -/
+/-- Helper: On curve cohomology, the Poincaré pairing is non-degenerate on the tensor product. -/
 private lemma e4_curve_poincare_kill_tensor {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -2414,8 +2411,8 @@ private lemma e4_curve_poincare_kill_tensor {E : Scheme.{u}}
     · intro h; exact (h (Finset.mem_univ _)).elim
   rw [hcoeff, zero_smul]
 
-/-- Yardımcı: Eğri çarpımı `E × E` üzerinde dış çarpımların Poincaré eşleşmesi (ortogonallik
-ve köşegen çarpanlama). -/
+/-- Helper: Poincaré pairing of exterior products on the curve product `E × E` (orthogonality
+and diagonal factorization). -/
 private lemma e4_curve_selfProd_externalProd_pairing {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -2550,7 +2547,7 @@ private lemma e4_curve_selfProd_externalProd_pairing {E : Scheme.{u}}
       hcast_cup (by omega : b₁ = 2 - a₁) y₁ a₁ v h1 (by omega)]
     rfl
 
-/-- Yardımcı: `T(E × E)` aşkın altuzayı tamamen `H¹(E) ⊠ H¹(E)` Künneth toplananının içindedir! -/
+/-- Helper: The transcendental subspace `T(E × E)` lies completely inside the `H¹(E) ⊠ H¹(E)` Künneth summand! -/
 private lemma curve_selfProd_transcendental_le_kunneth1 {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -2640,8 +2637,8 @@ private lemma curve_selfProd_transcendental_le_kunneth1 {E : Scheme.{u}}
   refine ⟨e2.symm x 1, ?_⟩
   conv_rhs => rw [hsum, hu0, hu2, map_zero, map_zero, zero_add, add_zero]
 
-/-- Yardımcı: `κ1 : H¹(E) ⊗ H¹(E) ⟶ H²(E × E)` Künneth gömülmesi ve karmaşıklaştırması
-birebirdir ve Hodge parçalarını toplamsal olarak taşır. -/
+/-- Helper: The Künneth embedding `κ1 : H¹(E) ⊗ H¹(E) ⟶ H²(E × E)` and its complexification
+are injective and transport Hodge pieces additively. -/
 private lemma e4_kunneth1_inj_and_hodgePiece {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE] :
@@ -2738,8 +2735,8 @@ private lemma e4_kunneth1_inj_and_hodgePiece {E : Scheme.{u}}
     exact hmem_span_ij (k₁ := (1 : Fin 3).val) (k₂ := 2 - (1 : Fin 3).val)
       rfl rfl (by omega) (by omega)
 
-/-- Yardımcı: `H¹(E) ⊗ H¹(E) ⟶ H²(E × E)` Künneth gömülmesi `tensorTwoHodgeClasses (H¹(E))`
-sınıflarını `Hdg¹(E × E)` içine taşır. -/
+/-- Helper: The Künneth embedding `H¹(E) ⊗ H¹(E) ⟶ H²(E × E)` carries classes in
+`tensorTwoHodgeClasses (H¹(E))` into `Hdg¹(E × E)`. -/
 private lemma curve_selfProd_kunneth1_mem_hodgeClasses {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -2775,7 +2772,7 @@ private lemma curve_selfProd_kunneth1_mem_hodgeClasses {E : Scheme.{u}}
   · exact (e4_kunneth1_inj_and_hodgePiece toSpecE).2 1 0 x y hx hy
   · exact (e4_kunneth1_inj_and_hodgePiece toSpecE).2 0 1 x y hx hy
 
-/-- Yardımcı: `H¹(E)⊗⁴ ⟶ H⁴(E⁴)` Künneth bileşke gömülmesi (`κ₂ ∘ (κ₁ ⊗ κ₁)`). -/
+/-- Helper: Composite Künneth embedding `H¹(E)⊗⁴ ⟶ H⁴(E⁴)` (`κ₂ ∘ (κ₁ ⊗ κ₁)`). -/
 private def e4KunnethPhi {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
     [SmoothOfRelativeDimension 2 (fiberProdToSpecC toSpecE toSpecE)] :
@@ -2792,7 +2789,7 @@ private def e4KunnethPhi {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
       (kunnethSummandMap (d₁ := 1) (d₂ := 1) toSpecE toSpecE 2 (1 : Fin 3))
       (kunnethSummandMap (d₁ := 1) (d₂ := 1) toSpecE toSpecE 2 (1 : Fin 3)))
 
-/-- Yardımcı: `e4KunnethPhi` saf tensör üzerinde dış çarpıma indirgenir. -/
+/-- Helper: `e4KunnethPhi` reduces to the exterior product on pure tensors. -/
 private lemma e4_phi_tmul {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
     [SmoothOfRelativeDimension 2 (fiberProdToSpecC toSpecE toSpecE)]
@@ -2809,7 +2806,7 @@ private lemma e4_phi_tmul {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
   rw [TensorProduct.map_tmul, TensorProduct.lift.tmul, cohomCastEquiv_apply]
   rfl
 
-/-- Yardımcı: `e4KunnethPhi` ve karmaşıklaştırması `baseChange ℂ e4KunnethPhi` birebirdir. -/
+/-- Helper: `e4KunnethPhi` and its complexification `baseChange ℂ e4KunnethPhi` are injective. -/
 private lemma e4_phi_injective {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
     [SmoothOfRelativeDimension 2 (fiberProdToSpecC toSpecE toSpecE)] :
@@ -2876,7 +2873,7 @@ private lemma e4_phi_injective {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u}
     LinearMap.baseChange_id, LinearMap.id_apply] at h1
   exact h1
 
-/-- Yardımcı: `e4KunnethPhi`'nin karmaşık dış çarpım üzerinde açık formülü. -/
+/-- Helper: Explicit formula for `e4KunnethPhi` on complex exterior products. -/
 private lemma e4_phi_baseChange_ext {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
     [SmoothOfRelativeDimension 2 (fiberProdToSpecC toSpecE toSpecE)]
@@ -2942,8 +2939,7 @@ private lemma e4_phi_baseChange_ext {E : Scheme.{u}} (toSpecE : E ⟶ SpecComple
             cohomCastEquiv_apply]
           rfl
 
-/-- Yardımcı: `e4KunnethPhi`, dört `H¹(E)` Hodge parçasının dış çarpımını toplam Hodge parçasına
-gönderir. -/
+/-- Helper: `e4KunnethPhi` sends the exterior product of four `H¹(E)` Hodge pieces into the total Hodge piece. -/
 private lemma e4_phi_hodgePiece {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
     [hsmEE : SmoothOfRelativeDimension 2 (fiberProdToSpecC toSpecE toSpecE)]
@@ -3057,8 +3053,8 @@ private lemma e4_phi_hodgePiece {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u
     rfl rfl (by omega) (by omega) (r 0 + r 1) ((r 0 + r 1 + r 2 + r 3) - (r 0 + r 1))
     _ _ h01 h23
 
-/-- Yardımcı: `surfaceProdTranscendentalHodge (E × E) (E × E)` içindeki her sınıf,
-`tensorFourHodgeClasses (H¹(E))` içinde bir öngörüntüye sahiptir. -/
+/-- Helper: Every class in `surfaceProdTranscendentalHodge (E × E) (E × E)` has a preimage in
+`tensorFourHodgeClasses (H¹(E))`. -/
 private lemma e4_transcendentalHodge_preimage {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -3273,9 +3269,8 @@ private lemma e4_transcendentalHodge_preimage {E : Scheme.{u}}
     w (s 3), hw_mem (s 3), rfl⟩
   dsimp only; have hlt := (s k).isLt; omega
 
-/-- Yardımcı: Eliptik 4-katlı `E⁴` üzerinde `surfaceProdTranscendentalHodge (E × E) (E × E)`
-içindeki her aşkın Hodge sınıfı `Alg²(E⁴)` içindedir (ve `Hdg¹(E × E) ≤ N¹_sm H²(E × E)`
-altında `N¹_sm H⁴(E⁴)` içindedir)! -/
+/-- Helper: On the elliptic 4-fold `E⁴`, every transcendental Hodge class in `surfaceProdTranscendentalHodge (E × E) (E × E)`
+lies in `Alg²(E⁴)` (and under `Hdg¹(E × E) ≤ N¹_sm H²(E × E)`, lies in `N¹_sm H⁴(E⁴)`)! -/
 private lemma ellipticCurve_fourthPower_transcendentalHodge_mem {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -3436,13 +3431,13 @@ private lemma ellipticCurve_fourthPower_transcendentalHodge_mem {E : Scheme.{u}}
         ((ellipticFourfoldSwap23_pullback_preserves_alg_and_coniveau toSpecE).2
           (h1234_con hCon1 t₂ ht₂)))
 
-/-- **ABELYEN 4-KATLI `E⁴` İÇİN KOŞULSUZ TAM CLAY HODGE TEOREMİ
+/-- **UNCONDITIONAL FULL CLAY HODGE THEOREM FOR THE ABELIAN 4-FOLD `E⁴`
 (`ellipticCurve_fourthPower_clayHodge_unconditional`)**:
-**CM VEYA CM-OLMAYAN**, `finrank ℚ H¹(E, ℚ) = 2` sağlayan **HER** pürüzsüz projektif karmaşık
-eliptik eğri `E / Spec ℂ` için (SIFIR ek varsayım, `h^{4,0}(E⁴) = 1`, `b₁(E⁴) = 8`, tek-yönlü
-olmayan, sıfır-olmayan aşkın Hodge sınıflı!):
-`E⁴ := (E × E) × (E × E)` resmi sıfır-serbest-alanlı
-**`SatisfiesClayHodgeConjecture 4`** varsayımını koşulsuz olarak sağlar!! -/
+For **EVERY** smooth projective complex elliptic curve `E / Spec ℂ` satisfying `finrank ℚ H¹(E, ℚ) = 2`,
+**CM OR NON-CM** (ZERO extra assumptions, `h^{4,0}(E⁴) = 1`, `b₁(E⁴) = 8`, non-uniruled,
+with non-zero transcendental Hodge classes!):
+`E⁴ := (E × E) × (E × E)` unconditionally satisfies the formal zero-free-field
+**`SatisfiesClayHodgeConjecture 4`** conjecture!! -/
 theorem ellipticCurve_fourthPower_clayHodge_unconditional {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -3466,8 +3461,8 @@ theorem ellipticCurve_fourthPower_clayHodge_unconditional {E : Scheme.{u}}
     (fiberProdToSpecC (fiberProdToSpecC toSpecE toSpecE) (fiberProdToSpecC toSpecE toSpecE))
     (by omega : 2 + 2 = 4) _ _).mp h4
 
-/-- Yardımcı: `Hdg¹(E × E)` içindeki her sınıfın `H¹(E) ⊗ H¹(E)` Künneth bileşeni
-`tensorTwoHodgeClasses (H¹(E))` içine düşer. -/
+/-- Helper: The `H¹(E) ⊗ H¹(E)` Künneth component of every class in `Hdg¹(E × E)`
+falls into `tensorTwoHodgeClasses (H¹(E))`. -/
 private lemma e4_selfProd_hodgeOne_kunneth1_mem {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -3616,9 +3611,9 @@ private lemma e4_selfProd_hodgeOne_kunneth1_mem {E : Scheme.{u}}
     (Submodule.smul_mem _ _ (Submodule.subset_span (Or.inr ⟨w 0, hw_mem 0, w 1, hw_mem 1, rfl⟩)))
     (Submodule.smul_mem _ _ (Submodule.subset_span (Or.inl ⟨w 1, hw_mem 1, w 0, hw_mem 0, rfl⟩)))
 
-/-- Yardımcı: `H⁰(E) ⊠ H²(E)` ve `H²(E) ⊠ H⁰(E)` Künneth parçalarının `H¹(E)` üzerindeki
-yazışma etkisi sıfırdır; dolayısıyla bir yazışma sınıfının `H¹(E)` üzerindeki etkisi yalnızca
-`H¹(E) ⊠ H¹(E)` bileşenine bağlıdır. -/
+/-- Helper: The correspondence action of the `H⁰(E) ⊠ H²(E)` and `H²(E) ⊠ H⁰(E)` Künneth pieces on `H¹(E)`
+is zero; hence the action of a correspondence class on `H¹(E)` depends only on
+its `H¹(E) ⊠ H¹(E)` component. -/
 private lemma e4_selfProd_correspondence_proj1_act {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -3766,12 +3761,12 @@ private lemma e4_selfProd_correspondence_proj1_act {E : Scheme.{u}}
   rw [correspondenceAction_add, correspondenceAction_add, LinearMap.add_apply,
     LinearMap.add_apply, hne1_act 0 (by decide), hne1_act 2 (by decide), zero_add, add_zero]
 
-/-- **ELİPTİK YÜZEY `E × E` KONİVEAU-1 KAPATMASI
+/-- **ELLIPTIC SURFACE `E × E` CONIVEAU-1 CLOSURE
 (`ellipticCurve_selfProd_hodgeOne_le_coniveauOne_of_nonCM_or_end`)**:
-Her eliptik eğri `E` için:
-- `E` CM-olmayan (`finrank ℚ (tensorTwoHodgeClasses H¹(E)) ≤ 1`) İSE, VEYA
-- `H¹(E)` üzerinde skaler-olmayan bir `φ : E ⟶ E` endomorfizması varsa (CM endomorfizması!):
-`Hdg¹(E × E) ≤ smoothConiveauSubspace 1 2 1 (E × E)` **KOŞULSUZ** sağlanır! -/
+For every elliptic curve `E`:
+- IF `E` is non-CM (`finrank ℚ (tensorTwoHodgeClasses H¹(E)) ≤ 1`), OR
+- there exists a non-scalar endomorphism `φ : E ⟶ E` on `H¹(E)` (a CM endomorphism!):
+`Hdg¹(E × E) ≤ smoothConiveauSubspace 1 2 1 (E × E)` holds **UNCONDITIONALLY**! -/
 theorem ellipticCurve_selfProd_hodgeOne_le_coniveauOne_of_nonCM_or_end {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -4020,7 +4015,7 @@ theorem ellipticCurve_selfProd_hodgeOne_le_coniveauOne_of_nonCM_or_end {E : Sche
   rw [hsum]
   exact Submodule.add_mem _ (Submodule.add_mem _ h02.1.2 (hW1_le (hcomp1_mem α hα))) h02.2.2
 
-/-- Yardımcı: `a = b` boyut eşitliği boyunca `Hdg^p ≤ N^c_sm` taşımak. -/
+/-- Helper: Transporting `Hdg^p ≤ N^c_sm` along a dimension equality `a = b`. -/
 private lemma e4_hodge_le_coniveau_cast_dim {X : Scheme.{u}} {a b c p : ℕ} (hab : a = b)
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension a toSpecX] [SmoothOfRelativeDimension b toSpecX]
@@ -4031,11 +4026,11 @@ private lemma e4_hodge_le_coniveau_cast_dim {X : Scheme.{u}} {a b c p : ℕ} (ha
       (toSpecC := toSpecX) p).hodgeClasses ≤ smoothConiveauSubspace c b p toSpecX := by
   subst hab; exact h
 
-/-- **ABELYEN 4-KATLI `E⁴` ÜZERİNDE `DefectAlgebra(E⁴, e) = 0` ÇÖKÜŞÜ
+/-- **COLLAPSE `DefectAlgebra(E⁴, e) = 0` ON THE ABELIAN 4-FOLD `E⁴`
 (`ellipticCurve_fourthPower_geometric_defectAlgebra_zero`)**:
-CM-olmayan her eliptik eğri `E` ve skaler-olmayan endomorfizmalı her CM eliptik eğri `E` (genel
-olarak `Hdg¹(E × E) ≤ N¹_sm H²(E × E)` sağlayan her `E`) için **HER** gömülme `e` üzerinde
-2-katmanlı `DefectAlgebra(E⁴, e)` tümüyle çöker:
+For every non-CM elliptic curve `E` and every CM elliptic curve `E` with a non-scalar endomorphism (in
+general, every `E` satisfying `Hdg¹(E × E) ≤ N¹_sm H²(E × E)`), on **EVERY** embedding `e`
+the 2-layer `DefectAlgebra(E⁴, e)` collapses completely:
 `e_Ph = 0`, `z_Ph = 0`, `e_br = 0`, `P = ⊥`, `tr(e_Ph) = 0`, `R = ⊤`, `e_ind = 0`, `e_alg = 1`! -/
 theorem ellipticCurve_fourthPower_geometric_defectAlgebra_zero {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
@@ -4096,10 +4091,10 @@ theorem ellipticCurve_fourthPower_geometric_defectAlgebra_zero {E : Scheme.{u}}
     rwa [h0.1, add_zero] at hsum
   exact ⟨h0.1, h0.2.1, h0.2.2.1, h0.2.2.2.1, h0.2.2.2.2.1, h0.2.2.2.2.2, h2.2.1, heAlg1⟩
 
-/-- **TÜM BOYUTLARDA `E⁴ × ℙ^r` KOŞULSUZ TAM CLAY HODGE
+/-- **UNCONDITIONAL FULL CLAY HODGE FOR `E⁴ × ℙ^r` IN ALL DIMENSIONS
 (`ellipticCurve_fourthPower_prod_projSpace_clayHodge`)**:
-Her eliptik eğri `E` (CM veya CM-olmayan!) ve her `r : ℕ` için `(4 + r)`-boyutlu `E⁴ × ℙ^r`
-(`d = 4, 5, 6, 7, ...`) koşulsuz tam `SatisfiesClayHodgeConjecture (4 + r)` sağlar! -/
+For every elliptic curve `E` (CM or non-CM!) and every `r : ℕ`, the `(4 + r)`-dimensional `E⁴ × ℙ^r`
+(`d = 4, 5, 6, 7, ...`) unconditionally satisfies full `SatisfiesClayHodgeConjecture (4 + r)`! -/
 theorem ellipticCurve_fourthPower_prod_projSpace_clayHodge {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -4122,13 +4117,13 @@ theorem ellipticCurve_fourthPower_prod_projSpace_clayHodge {E : Scheme.{u}}
   exact prod_projSpace_clayHodge_of_base (d_B := 4) toSpecE4 r
     (ellipticCurve_fourthPower_clayHodge_unconditional toSpecE hdim)
 
-/-- **BİRASYONEL `E⁴` / `E⁴ × ℙ¹` PATLATMA ZİNCİRLERİ VE 6-KATLI `E⁴`-MERKEZ PATLATMASI
+/-- **BIRATIONAL `E⁴` / `E⁴ × ℙ¹` BLOWUP CHAINS AND 6-FOLD `E⁴`-CENTER BLOWUP
 (`ellipticCurve_fourthPower_birational_and_sixfold_blowup`)**:
-Her eliptik eğri `E` (CM veya CM-olmayan!) için:
-1. `E⁴`'e sonlu `SmoothBlowupChain4` ile birasyonel bağlı **HER** 4-katlı tam Clay Hodge sağlar,
-2. `E⁴ × ℙ¹`'e sonlu `SmoothBlowupChain5` ile birasyonel bağlı **HER** 5-katlı tam Clay Hodge
-   sağlar,
-3. `E⁴` koşulsuz olarak 6-katlı `DimLeThreeOrClayFourfoldCenter` patlatma merkezidir! -/
+For every elliptic curve `E` (CM or non-CM!):
+1. **EVERY** 4-fold birationally connected to `E⁴` via a finite `SmoothBlowupChain4` satisfies full Clay Hodge,
+2. **EVERY** 5-fold birationally connected to `E⁴ × ℙ¹` via a finite `SmoothBlowupChain5` satisfies
+   full Clay Hodge,
+3. `E⁴` is unconditionally a 6-fold `DimLeThreeOrClayFourfoldCenter` blowup center! -/
 theorem ellipticCurve_fourthPower_birational_and_sixfold_blowup {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]

@@ -8,41 +8,40 @@ module
 public import HodgeConjecture.Research.CompleteK3PicardClassificationAndCMCayleyClayHodge
 
 /-!
-# Faz 53C: İzomorfik-Olmayan Eşit-Picard `S₁ × S₂`, Kesin `CM ↔ span(O_HS) = ⊤` Ayrımı
-# & Kalan 4 Bileşik-RM K3 Picard Rankının (`ρ ∈ {2, 4, 6, 10}`) Derece `{4, 6}` Kapanışı
+# Phase 53C: Non-Isomorphic Equal-Picard `S₁ × S₂`, Exact `CM ↔ span(O_HS) = ⊤` Dichotomy
+# & Degree `{4, 6}` Closure of the Remaining 4 Composite-RM K3 Picard Ranks (`ρ ∈ {2, 4, 6, 10}`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`), resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture`
-hedefi üzerinde Faz 47D–52C yüzey çarpımı ve K3 Picard sınıflandırmasını üç kesin teoremle
-tamamlar:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`),
+this self-contained research module completes the Phase 47D–52C surface-product and K3 Picard
+classification over the official zero-free-field `ClayMillenniumHodgeConjecture` target with three
+exact theorems:
 
-1. **Bölüm 1 — İzomorfik-Olmayan Eşit-Picard `S₁ × S₂` Koşulsuz Resmi Clay Hodge Teoremi**:
-   - `IsSurfaceTranscendentalHodgeHom` & `IsSurfaceTranscendentalHodgeIso`: Aşkın kafesler
-     `T(S₁) → T(S₂)` arasında tüm `H^{r, 2-r}` parçalarını koruyan rasyonel Hodge morfizması ve
-     izomorfizması.
-   - `surface_transcendental_hodgeHom_bijective_of_nonzero`: `h^{2,0}(S₁) = h^{2,0}(S₂) = 1`
-     iken her sıfırsız Hodge morfizması `T(S₁) → T(S₂)` bijektiftir (`T(S₁) ≃ T(S₂)`).
-   - `surface_prod_clayHodge_of_nonisomorphic_transcendental`: `h^{2,0}(S₁) = h^{2,0}(S₂) = 1`,
-     `T(S₁) ≇_{HS} T(S₂)` (`ρ₁ = ρ₂` dahil!) iken `TrH(S₁ × S₂) = ⊥` ve koşulsuz tam
-     `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)` + `S₁ × S₂ × T_HT` kuleleri!
-2. **Bölüm 2 — Kesin Buskin–Cayley CM vs. RM İzometri-Germe İkiliği (`CM ↔ span(O_HS) = ⊤`)**:
-   - `surface_rm_isometries_eq_pm_one`: RM yüzeyinde (`∀ f, ros f = f`) her Hodge izometrisi
-     `u ∈ O_HS(T(S))` kesin olarak `u = 1 ∨ u = -1` sağlar!
-   - `surface_rm_isometries_span_finrank_eq_one`: RM yüzeyinde `dim_ℚ(span_ℚ O_HS) = 1`,
-     dolayısıyla `2 ≤ dim_ℚ E(S)` iken tek-yüzey izometrileri `E(S)`'yi asla geremez!
-   - `surface_cm_iff_isometries_span_endT`: `h^{2,0}(S) = 1` ve `2 ≤ dim_ℚ E(S)` olan her
-     yüzeyde **`S CM'dir ↔ Submodule.span ℚ (O_HS(T(S))) = ⊤`** kesin denkliği!
-3. **Bölüm 3 — Kalan 4 Bileşik-RM K3 Rankının (`ρ ∈ {2, 4, 6, 10}`) Kesin Derece `{4, 6}`
-   Sınıflandırması & 2-Adımlı Kule Kapanışı**:
-   - `k3_four_composite_rm_ranks_exact_degree_four_or_six`: Tüm 20 cebirsel K3 Picard rankında
-     bileşik RM (`¬ Prime (dim E)`, `2 ≤ dim E`) yalnızca 4 kesin profilde var olabilir:
+1. **Section 1 — Unconditional Official Clay Hodge Theorem for Non-Isomorphic Equal-Picard `S₁ × S₂`**:
+   - `IsSurfaceTranscendentalHodgeHom` & `IsSurfaceTranscendentalHodgeIso`: Rational Hodge morphism
+     and isomorphism between transcendental lattices `T(S₁) → T(S₂)` preserving all `H^{r, 2-r}` components.
+   - `surface_transcendental_hodgeHom_bijective_of_nonzero`: When `h^{2,0}(S₁) = h^{2,0}(S₂) = 1`,
+     every nonzero Hodge morphism `T(S₁) → T(S₂)` is bijective (`T(S₁) ≃ T(S₂)`).
+   - `surface_prod_clayHodge_of_nonisomorphic_transcendental`: When `h^{2,0}(S₁) = h^{2,0}(S₂) = 1`
+     and `T(S₁) ≇_{HS} T(S₂)` (including `ρ₁ = ρ₂`!), `TrH(S₁ × S₂) = ⊥` and unconditional full
+     `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)` + `S₁ × S₂ × T_HT` towers hold!
+2. **Section 2 — Exact Buskin–Cayley CM vs. RM Isometry-Span Duality (`CM ↔ span(O_HS) = ⊤`)**:
+   - `surface_rm_isometries_eq_pm_one`: On an RM surface (`∀ f, ros f = f`), every Hodge isometry
+     `u ∈ O_HS(T(S))` strictly satisfies `u = 1 ∨ u = -1`!
+   - `surface_rm_isometries_span_finrank_eq_one`: On an RM surface, `dim_ℚ(span_ℚ O_HS) = 1`,
+     hence when `2 ≤ dim_ℚ E(S)`, single-surface isometries can never span `E(S)`!
+   - `surface_cm_iff_isometries_span_endT`: On every surface with `h^{2,0}(S) = 1` and
+     `2 ≤ dim_ℚ E(S)`, the exact equivalence **`S is CM ↔ Submodule.span ℚ (O_HS(T(S))) = ⊤`** holds!
+3. **Section 3 — Exact Degree `{4, 6}` Classification of the Remaining 4 Composite-RM K3 Ranks
+   (`ρ ∈ {2, 4, 6, 10}`) & 2-Step Tower Closure**:
+   - `k3_four_composite_rm_ranks_exact_degree_four_or_six`: Across all 20 algebraic K3 Picard ranks,
+     composite RM (`¬ Prime (dim E)`, `2 ≤ dim E`) can only exist in 4 exact profiles:
      `(ρ = 10, dim E = 4, dim_E T = 3)`, `(ρ = 6, dim E = 4, dim_E T = 4)`,
-     `(ρ = 4, dim E = 6, dim_E T = 3)`, `(ρ = 2, dim E = 4, dim_E T = 5)` — her bileşik RM K3
-     kesin olarak **`dim_ℚ E(S) ∈ {4, 6}`** derecelidir!
-   - `surface_composite_rm_clayHodge_of_two_step_tower`: `dim_ℚ E(S) ∈ {4, 6}` iken cebirsel
-     altcebir `A ≤ E(S)` içinde öz ara altcebir `ℚ ⊊ K ⊊ A` bulunması (`2` üreteç kulesi!)
-     **`A = E(S)`** ve **tam resmi `SatisfiesClayHodgeConjecture 4 (S × S)`** verir!
-   - `k3_all_twenty_ranks_unified_closure_synthesis`: Faz 53C ana sentezi.
+     `(ρ = 4, dim E = 6, dim_E T = 3)`, `(ρ = 2, dim E = 4, dim_E T = 5)` — every composite RM K3
+     strictly has degree **`dim_ℚ E(S) ∈ {4, 6}`**!
+   - `surface_composite_rm_clayHodge_of_two_step_tower`: When `dim_ℚ E(S) ∈ {4, 6}`, the existence
+     of a proper intermediate subalgebra `ℚ ⊊ K ⊊ A` inside an algebraic subalgebra `A ≤ E(S)`
+     (`2`-generator tower!) yields **`A = E(S)`** and the **full official `SatisfiesClayHodgeConjecture 4 (S × S)`**!
+   - `k3_all_twenty_ranks_unified_closure_synthesis`: Phase 53C main synthesis.
 -/
 
 @[expose] public section
@@ -57,12 +56,12 @@ open scoped BigOperators TensorProduct DirectSum
 
 universe u
 
--- === BÖLÜM 1: İzomorfik-Olmayan Eşit-Picard S₁ × S₂ Koşulsuz Clay Hodge ===
+-- === SECTION 1: Unconditional Clay Hodge for Non-Isomorphic Equal-Picard S₁ × S₂ ===
 
 section NonIsomorphicEqualPicardSurfaceProducts
 
-/-- İki pürüzsüz projektif yüzeyin aşkın altuzayları `T(S₁) →ₗ[ℚ] T(S₂)` arasındaki doğrusal
-haritanın `H²(S₁) → H²(S₂)` uzantısı (`NS(S₁)` üzerinde `0`, `T(S₁)` üzerinde `f`). -/
+/-- Extension to `H²(S₁) → H²(S₂)` of a linear map between transcendental subspaces
+`T(S₁) →ₗ[ℚ] T(S₂)` of two smooth projective surfaces (`0` on `NS(S₁)`, `f` on `T(S₁)`). -/
 def surfaceTranscendentalHomExt {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -76,7 +75,7 @@ def surfaceTranscendentalHomExt {S₁ S₂ : Scheme.{u}}
         (toSpecC := toSpecS₁) 1).hodgeClasses
       (surface_H2_isCompl_ns_transcendental toSpecS₁).symm))
 
-/-- Aşkın altuzaylar arasında `ℚ`-Hodge morfizması koşulu (`H^{r, 2-r}` koruması). -/
+/-- Condition for a `ℚ`-Hodge morphism between transcendental subspaces (`H^{r, 2-r}` preservation). -/
 def IsSurfaceTranscendentalHodgeHom {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -91,7 +90,7 @@ def IsSurfaceTranscendentalHodgeHom {S₁ S₂ : Scheme.{u}}
       (smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS₂)
         2).hodgePiece r
 
-/-- Aşkın altuzaylar arasında `ℚ`-Hodge izomorfizması koşulu (`Function.Bijective` + Hodge). -/
+/-- Condition for a `ℚ`-Hodge isomorphism between transcendental subspaces (`Function.Bijective` + Hodge). -/
 def IsSurfaceTranscendentalHodgeIso {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -100,7 +99,7 @@ def IsSurfaceTranscendentalHodgeIso {S₁ S₂ : Scheme.{u}}
     Prop :=
   IsSurfaceTranscendentalHodgeHom toSpecS₁ toSpecS₂ f ∧ Function.Bijective f
 
-/-- Yardımcı: `H²(S, ℂ) = H^{2,0} ⊕ H^{1,1} ⊕ H^{0,2}` üçlü ayrışımı. -/
+/-- Helper: Threefold decomposition `H²(S, ℂ) = H^{2,0} ⊕ H^{1,1} ⊕ H^{0,2}`. -/
 private lemma surface_H2_three_piece_decomp {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
     (z : Complexification (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2)) :
@@ -142,7 +141,7 @@ private lemma surface_H2_three_piece_decomp {S : Scheme.{u}} (toSpecS : S ⟶ Sp
   rcases Submodule.mem_sup.mp hz₂₁ with ⟨z₂, hz₂, z₁, hz₁, heq2⟩
   exact ⟨z₂, z₁, z₀, hz₂, hz₁, hz₀, heq1.symm.trans (congrArg (· + z₀) heq2.symm)⟩
 
-/-- Yardımcı: `baseChange ℂ (g₁ ∘ g₂) = baseChange ℂ g₁ ∘ baseChange ℂ g₂`. -/
+/-- Helper: `baseChange ℂ (g₁ ∘ g₂) = baseChange ℂ g₁ ∘ baseChange ℂ g₂`. -/
 private lemma baseChange_comp_apply {A B C : Type u} [AddCommGroup A] [Module ℚ A]
     [AddCommGroup B] [Module ℚ B] [AddCommGroup C] [Module ℚ C]
     (g₁ : B →ₗ[ℚ] C) (g₂ : A →ₗ[ℚ] B) (w : Complexification A) :
@@ -152,7 +151,7 @@ private lemma baseChange_comp_apply {A B C : Type u} [AddCommGroup A] [Module �
   | add a b ha hb => rw [map_add, map_add, map_add, ha, hb]
   | tmul c x => simp [LinearMap.baseChange_tmul]
 
-/-- Yardımcı: `surfaceTranscendentalHomExt f` üzerinde `T₁` ve `NS₁` değerleri. -/
+/-- Helper: Values of `surfaceTranscendentalHomExt f` on `T₁` and `NS₁`. -/
 private lemma surfaceTranscendentalHomExt_apply_T {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -176,8 +175,8 @@ private lemma surfaceTranscendentalHomExt_apply_NS {S₁ S₂ : Scheme.{u}}
   rw [Submodule.projectionOnto_apply_right (surface_H2_isCompl_ns_transcendental toSpecS₁).symm
     ⟨x, hx⟩, map_zero, Submodule.coe_zero]
 
-/-- Yardımcı: `H²(S)`'deki `T(S)` karmaşıklaşması `H^{2,0} ⊕ (T_ℂ ∩ H^{1,1}) ⊕ H^{0,2}` içine
-ayrışır (`surfaceTranscendentalProj` `H^{r, 2-r}`'yi korur). -/
+/-- Helper: Complexification of `T(S)` in `H²(S)` decomposes into `H^{2,0} ⊕ (T_ℂ ∩ H^{1,1}) ⊕ H^{0,2}`
+(`surfaceTranscendentalProj` preserves `H^{r, 2-r}`). -/
 private lemma surface_transcendental_baseChange_mem_pieces {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -228,11 +227,11 @@ private lemma surface_transcendental_baseChange_mem_pieces {S : Scheme.{u}}
   · rw [hcomp, ← baseChange_comp_apply]; exact ⟨_, rfl⟩
   · rw [← map_add, ← map_add, ← hweq, hfix]
 
-/-- **BASİTLİK SONUCU: SIFIRSIZ AŞKIN HODGE MORFİZMASI BİYEKTİFTİR
+/-- **SIMPLICITY COROLLARY: ANY NONZERO TRANSCENDENTAL HODGE MORPHISM IS BIJECTIVE
 (`surface_transcendental_hodgeHom_bijective_of_nonzero`)**:
-`h^{2,0}(S₁) = h^{2,0}(S₂) = 1` olan her iki pürüzsüz projektif yüzeyde, `T(S₁) → T(S₂)`
-arasındaki her sıfırsız `ℚ`-Hodge morfizması `f ≠ 0` zorunlu olarak **bijektif** bir Hodge
-izomorfizmasıdır (`IsSurfaceTranscendentalHodgeIso toSpecS₁ toSpecS₂ f`)! -/
+For any two smooth projective surfaces with `h^{2,0}(S₁) = h^{2,0}(S₂) = 1`, every nonzero `ℚ`-Hodge
+morphism `f ≠ 0` between `T(S₁) → T(S₂)` is necessarily a **bijective** Hodge
+isomorphism (`IsSurfaceTranscendentalHodgeIso toSpecS₁ toSpecS₂ f`)! -/
 theorem surface_transcendental_hodgeHom_bijective_of_nonzero {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -251,7 +250,7 @@ theorem surface_transcendental_hodgeHom_bijective_of_nonzero {S₁ S₂ : Scheme
   let H₂ := smoothProjective_canonicalPureHodgeStructure (d := 2) (toSpecC := toSpecS₂) 2
   have : Module.Finite ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS₁)) 2) :=
     smoothProjective_rationalSingularCohomology_finite (d := 2) (toSpecC := toSpecS₁) 2
-  -- 1. Enjektiflik: `K := T₁ ⊓ ker fExt` bir Hodge alt-yapısıdır ⇒ basitlikten `K = ⊥`!
+  -- 1. Injectivity: `K := T₁ ⊓ ker fExt` is a Hodge substructure ⇒ by simplicity `K = ⊥`!
   let K : Submodule ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS₁)) 2) :=
     T₁ ⊓ LinearMap.ker fExt
   have hKC_iff : ∀ z,
@@ -399,7 +398,7 @@ theorem surface_transcendental_hodgeHom_bijective_of_nonzero {S₁ S₂ : Scheme
       rw [surfaceTranscendentalHomExt_apply_T, hv]; rfl⟩
     rw [hK_bot, Submodule.mem_bot] at hvK
     exact Subtype.ext hvK
-  -- 2. Örtenlik: `R := range fExt ≤ T₂` bir Hodge alt-yapısıdır ⇒ basitlikten `R = T₂`!
+  -- 2. Surjectivity: `R := range fExt ≤ T₂` is a Hodge substructure ⇒ by simplicity `R = T₂`!
   let R : Submodule ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS₂)) 2) :=
     LinearMap.range fExt
   have hR_le : R ≤ T₂ := by
@@ -460,7 +459,7 @@ theorem surface_transcendental_hodgeHom_bijective_of_nonzero {S₁ S₂ : Scheme
     exact hx
   exact ⟨hHom, hinj, hsurj⟩
 
-/-- `S₁ × S₂` için `H²(S₁) × H²(S₂) → (H²(S₁) →ₗ[ℚ] H²(S₂))` bilineer Poincaré çekirdeği. -/
+/-- Bilinear Poincaré kernel `H²(S₁) × H²(S₂) → (H²(S₁) →ₗ[ℚ] H²(S₂))` for `S₁ × S₂`. -/
 def s53KunnethBil {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -489,7 +488,7 @@ def s53KunnethBil {S₁ S₂ : Scheme.{u}}
       change P1 (q • u) x • v = q • (P1 u x • v)
       rw [map_smul, LinearMap.smul_apply, smul_eq_mul, mul_smul] }
 
-/-- `H⁴(S₁ × S₂, ℚ) → (H²(S₁, ℚ) →ₗ[ℚ] H²(S₂, ℚ))` Künneth–Poincaré yazışma haritası. -/
+/-- Künneth–Poincaré correspondence map `H⁴(S₁ × S₂, ℚ) → (H²(S₁, ℚ) →ₗ[ℚ] H²(S₂, ℚ))`. -/
 def surfaceProdKunnethCorrHom {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -532,7 +531,7 @@ private lemma surfaceProdKunnethCorrHom_externalProd {S₁ S₂ : Scheme.{u}}
       (toSpecX := toSpecS₁) (toSpecY := toSpecS₂) 2 2 u v) (2 : Fin 5))) x = _
   rw [hK, Pi.single_eq_same, TensorProduct.lift.tmul]; rfl
 
-/-- Yardımcı: `S₁` karmaşık Poincaré çiftlemesi. -/
+/-- Helper: Complex Poincaré pairing on `S₁`. -/
 private def s53ComplexPoincare {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS] :
     Complexification (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) →ₗ[ℂ]
@@ -616,11 +615,11 @@ private lemma s53ComplexPoincare_eq_zero_of_ne {S : Scheme.{u}} (toSpecS : S ⟶
   dsimp only [s53ComplexPoincare, LinearMap.comp_apply, LinearMap.llcomp_apply]
   rw [hcup0, map_zero]
 
-/-- **SIFIRSIZ `TrH(S₁ × S₂)` ELEMANI AŞKIN HODGE İZOMORFİZMASI ÜRETİR
+/-- **A NONZERO `TrH(S₁ × S₂)` ELEMENT INDUCES A TRANSCENDENTAL HODGE ISOMORPHISM
 (`surface_prod_transcendentalHodge_nonzero_gives_iso`)**:
-`h^{2,0}(S₁) = h^{2,0}(S₂) = 1` olan her iki yüzeyde herhangi bir sıfırsız
-`α ∈ surfaceProdTranscendentalHodge toSpecS₁ toSpecS₂` (`α ≠ 0`) sınıfı,
-`T(S₁) ≃ T(S₂)` arasında açık bir `ℚ`-Hodge izomorfizması indirger! -/
+For any two surfaces with `h^{2,0}(S₁) = h^{2,0}(S₂) = 1`, any nonzero class
+`α ∈ surfaceProdTranscendentalHodge toSpecS₁ toSpecS₂` (`α ≠ 0`) induces an explicit
+`ℚ`-Hodge isomorphism between `T(S₁) ≃ T(S₂)`! -/
 theorem surface_prod_transcendentalHodge_nonzero_gives_iso {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -873,15 +872,15 @@ theorem surface_prod_transcendentalHodge_nonzero_gives_iso {S₁ S₂ : Scheme.{
   exact ⟨f, surface_transcendental_hodgeHom_bijective_of_nonzero toSpecS₁ toSpecS₂ h20₁ h20₂
     f hHom hfne⟩
 
-/-- **İZOMORFİK-OLMAYAN EŞİT-PİCARD `S₁ × S₂` KOŞULSUZ RESMİ CLAY HODGE TEOREMİ
+/-- **UNCONDITIONAL OFFICIAL CLAY HODGE THEOREM FOR NON-ISOMORPHIC EQUAL-PICARD `S₁ × S₂`
 (`surface_prod_clayHodge_of_nonisomorphic_transcendental`)**:
-`h^{2,0}(S₁) = h^{2,0}(S₂) = 1` olan her iki pürüzsüz projektif yüzey `S₁, S₂` için
-(**`ρ(S₁) = ρ(S₂)` olsa dahi!**): eğer `T(S₁)` ve `T(S₂)` arasında hiçbir `ℚ`-Hodge izomorfizması
-yoksa:
+For any two smooth projective surfaces `S₁, S₂` with `h^{2,0}(S₁) = h^{2,0}(S₂) = 1`
+(**even when `ρ(S₁) = ρ(S₂)`!**): if there is no `ℚ`-Hodge isomorphism between
+`T(S₁)` and `T(S₂)`:
 1. `surfaceProdTranscendentalHodge toSpecS₁ toSpecS₂ = ⊥`,
-2. **Koşulsuz tam `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`** sağlanır!
-3. Keyfî `d_T`-boyutlu Hodge–Tate çarpanı `T_HT` ile `S₁ × S₂ × T_HT` yüksek boyutlu çarpımında da
-   koşulsuz tam `SatisfiesClayHodgeConjecture (4 + d_T)` sağlanır! -/
+2. **Unconditional full `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`** holds!
+3. With an arbitrary `d_T`-dimensional Hodge–Tate factor `T_HT`, unconditional full
+   `SatisfiesClayHodgeConjecture (4 + d_T)` also holds on the higher-dimensional product `S₁ × S₂ × T_HT`! -/
 theorem surface_prod_clayHodge_of_nonisomorphic_transcendental {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -918,16 +917,16 @@ theorem surface_prod_clayHodge_of_nonisomorphic_transcendental {S₁ S₂ : Sche
 
 end NonIsomorphicEqualPicardSurfaceProducts
 
--- === BÖLÜM 2: Kesin Buskin–Cayley CM vs. RM İzometri-Germe İkiliği ===
+-- === SECTION 2: Exact Buskin–Cayley CM vs. RM Isometry-Span Duality ===
 
 section BuskinCayleyCMvsRMDichotomy
 
 variable {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
   [SmoothOfRelativeDimension 2 toSpecS] [hprojS : IsProjectiveOverSpecC toSpecS]
 
-/-- **RM YÜZEYİNDE HODGE İZOMETRİLERİ `{±1}`'E ÇÖKER (`surface_rm_isometries_eq_pm_one`)**:
-`h^{2,0}(S) = 1` olan bir RM yüzeyinde (`∀ f : E(S), ros f = f`), her Hodge izometrisi
-`u ∈ O_HS(T(S))` kesin olarak **`u = 1 ∨ u = -1`** sağlar! -/
+/-- **HODGE ISOMETRIES ON AN RM SURFACE COLLAPSE TO `{±1}` (`surface_rm_isometries_eq_pm_one`)**:
+On an RM surface (`∀ f : E(S), ros f = f`) with `h^{2,0}(S) = 1`, every Hodge isometry
+`u ∈ O_HS(T(S))` strictly satisfies **`u = 1 ∨ u = -1`**! -/
 theorem surface_rm_isometries_eq_pm_one
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -946,10 +945,10 @@ theorem surface_rm_isometries_eq_pm_one
   · left; exact hinj (by rw [map_one]; exact sub_eq_zero.mp h1)
   · right; exact hinj (by rw [map_neg, map_one]; exact eq_neg_of_add_eq_zero_left h2)
 
-/-- **RM İZOMETRİ GERMESİ `1`-BOYUTLUDUR (`surface_rm_isometries_span_finrank_eq_one`)**:
-RM yüzeyinde `span_ℚ(O_HS(T(S))) = span_ℚ {1}` ve `dim_ℚ(span_ℚ O_HS) = 1`!
-Dolayısıyla `2 ≤ dim_ℚ E(S)` olan hiçbir gerçek RM yüzeyinde tek-yüzey Hodge izometrileri
-`E(S)`'yi geremez (`span_ℚ O_HS ≠ ⊤`)! -/
+/-- **THE RM ISOMETRY SPAN IS `1`-DIMENSIONAL (`surface_rm_isometries_span_finrank_eq_one`)**:
+On an RM surface, `span_ℚ(O_HS(T(S))) = span_ℚ {1}` and `dim_ℚ(span_ℚ O_HS) = 1`!
+Hence on no genuine RM surface with `2 ≤ dim_ℚ E(S)` can single-surface Hodge isometries
+span `E(S)` (`span_ℚ O_HS ≠ ⊤`)! -/
 theorem surface_rm_isometries_span_finrank_eq_one
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -982,11 +981,11 @@ theorem surface_rm_isometries_span_finrank_eq_one
   rw [htop, finrank_top] at hdim1
   omega
 
-/-- **KESİN BUSKİN–CAYLEY CM ↔ `O_HS` GERME İKİLİĞİ (`surface_cm_iff_isometries_span_endT`)**:
-`h^{2,0}(S) = 1` ve `2 ≤ dim_ℚ E(S)` sağlayan **HER** pürüzsüz projektif yüzeyde:
-**`S` CM'dir (`∃ f, f* ≠ f`) `↔` Hodge izometrileri `O_HS(T(S))` tüm `E(S)`'yi gerer!**
-Bu teorem tek-yüzey Buskin–Cayley mekanizmasının (CM) tam etki alanını ikili Kuga–Satake
-gerektiren RM bölgesinden keskin olarak ayırır. -/
+/-- **EXACT BUSKIN–CAYLEY CM ↔ `O_HS` SPAN DUALITY (`surface_cm_iff_isometries_span_endT`)**:
+On **EVERY** smooth projective surface satisfying `h^{2,0}(S) = 1` and `2 ≤ dim_ℚ E(S)`:
+**`S` is CM (`∃ f, f* ≠ f`) `↔` the Hodge isometries `O_HS(T(S))` span all of `E(S)`!**
+This theorem sharply separates the exact domain of applicability of the single-surface Buskin–Cayley
+mechanism (CM) from the RM regime requiring binary Kuga–Satake. -/
 theorem surface_cm_iff_isometries_span_endT
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -1002,24 +1001,24 @@ theorem surface_cm_iff_isometries_span_endT
 
 end BuskinCayleyCMvsRMDichotomy
 
--- === BÖLÜM 3: 4 Bileşik-RM K3 Rankının Kesin Derece {4, 6} Sınıflandırması & Kule Kapanışı ===
+-- === SECTION 3: Exact Degree {4, 6} Classification of the 4 Composite-RM K3 Ranks & Tower Closure ===
 
 section FourCompositeRMK3Ranks
 
 variable {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
   [SmoothOfRelativeDimension 2 toSpecS] [hprojS : IsProjectiveOverSpecC toSpecS]
 
-/-- **4 BİLEŞİK-RM K3 PİCARD RANKININ KESİN DERECE `{4, 6}` SINIFLANDIRMASI
+/-- **EXACT DEGREE `{4, 6}` CLASSIFICATION OF THE 4 COMPOSITE-RM K3 PICARD RANKS
 (`k3_four_composite_rm_ranks_exact_degree_four_or_six`)**:
-`b₂(S) = 22`, `h^{2,0}(S) = 1`, `1 ≤ ρ(S) ≤ 20` olan bir K3 yüzeyinde bileşik gerçek çarpım
-(`∀ f, ros f = f`, `2 ≤ dim_ℚ E(S)` ve `¬ Nat.Prime (dim_ℚ E(S))`) varsa, `(ρ, dim T, dim E)`
-kesin olarak şu 4 profilden biridir:
+If a K3 surface with `b₂(S) = 22`, `h^{2,0}(S) = 1`, `1 ≤ ρ(S) ≤ 20` has composite real
+multiplication (`∀ f, ros f = f`, `2 ≤ dim_ℚ E(S)` and `¬ Nat.Prime (dim_ℚ E(S))`), then `(ρ, dim T, dim E)`
+is strictly one of the following 4 profiles:
 - `(ρ = 10, dim T = 12, dim E = 4)` (`dim_E T = 3`),
 - `(ρ = 6,  dim T = 16, dim E = 4)` (`dim_E T = 4`),
 - `(ρ = 4,  dim T = 18, dim E = 6)` (`dim_E T = 3`),
 - `(ρ = 2,  dim T = 20, dim E = 4)` (`dim_E T = 5`).
-Özelde, tüm 20 cebirsel K3 Picard rankında **her bileşik RM K3 kesin olarak `dim_ℚ E(S) ∈ {4, 6}`**
-derecelidir (hiçbir `dim E ≥ 8` bileşik RM K3 yüzeyi var olamaz)! -/
+In particular, across all 20 algebraic K3 Picard ranks, **every composite RM K3 strictly has degree `dim_ℚ E(S) ∈ {4, 6}`**
+(no composite RM K3 surface with `dim E ≥ 8` can exist)! -/
 theorem k3_four_composite_rm_ranks_exact_degree_four_or_six
     (hb2 : Module.finrank ℚ
       (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) = 22)
@@ -1106,8 +1105,8 @@ theorem k3_four_composite_rm_ranks_exact_degree_four_or_six
   refine ⟨hprof, ?_⟩
   rcases hprof with ⟨_, _, h⟩ | ⟨_, _, h⟩ | ⟨_, _, h⟩ | ⟨_, _, h⟩ <;> simp [h]
 
-/-- Yardımcı: Bölme halkası özelliğine sahip `ℚ`-cebiri `K`, sonlu boyutlu `V` üzerine
-birim koruyarak etkiyorsa `dim_ℚ K ∣ dim_ℚ V` (`Field` elması olmadan!). -/
+/-- Helper: If a `ℚ`-algebra `K` with the division-ring property acts unitally on a finite-dimensional `V`,
+then `dim_ℚ K ∣ dim_ℚ V` (without a `Field` diamond!). -/
 private lemma s53_finrank_dvd_of_field_action {K V : Type u}
     [Ring K] [Algebra ℚ K] [Module.Finite ℚ K]
     [AddCommGroup V] [Module ℚ V] [Module.Finite ℚ V]
@@ -1176,7 +1175,7 @@ private lemma s53_finrank_dvd_of_field_action {K V : Type u}
       exact ih (Module.finrank ℚ V - Module.finrank ℚ W') (by omega) W' hW'_inv rfl
         (hfin_W' ▸ dvd_add hdvdW dvd_rfl)
 
-/-- Yardımcı: `E(S)` içindeki bir `ℚ`-altcebiri zinciri `K ≤ A ≤ E(S)` için `dim_ℚ K ∣ dim_ℚ A`. -/
+/-- Helper: `dim_ℚ K ∣ dim_ℚ A` for a chain of `ℚ`-subalgebras `K ≤ A ≤ E(S)` inside `E(S)`. -/
 private lemma surface_endT_subalgebra_tower_finrank_dvd
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -1207,13 +1206,13 @@ private lemma surface_endT_subalgebra_tower_finrank_dvd
     (fun a ↦ Subtype.ext (one_mul a.val))
     (fun k₁ k₂ a ↦ Subtype.ext (mul_assoc k₁.val k₂.val a.val))
 
-/-- **2-ADIMLI KULEYLE DERECE `{4, 6}` BİLEŞİK-RM KAPANIŞI
+/-- **DEGREE `{4, 6}` COMPOSITE-RM CLOSURE VIA 2-STEP TOWER
 (`surface_composite_rm_clayHodge_of_two_step_tower`)**:
-`h^{2,0}(S) = 1` ve `dim_ℚ E(S) = 4 ∨ dim_ℚ E(S) = 6` (tüm 4 bileşik-RM K3 Picard rankı
-`ρ ∈ {2, 4, 6, 10}`!) sağlayan bir yüzeyde, tüm elemanları cebirsel yazışmalardan gelen bir
-altcebir `A ≤ E(S)` içinde öz ara altcebir `ℚ ⊊ K ⊊ A` (`1 < dim_ℚ K < dim_ℚ A`) varsa:
+On a surface satisfying `h^{2,0}(S) = 1` and `dim_ℚ E(S) = 4 ∨ dim_ℚ E(S) = 6` (all 4 composite-RM K3 Picard ranks
+`ρ ∈ {2, 4, 6, 10}`!), if a subalgebra `A ≤ E(S)` whose elements all arise from algebraic correspondences
+contains a proper intermediate subalgebra `ℚ ⊊ K ⊊ A` (`1 < dim_ℚ K < dim_ℚ A`), then:
 1. **`A = E(S)`** (`dim_ℚ A = dim_ℚ E(S)`),
-2. **Koşulsuz tam `SatisfiesClayHodgeConjecture 4 (S × S)`** sağlanır! -/
+2. **Unconditional full `SatisfiesClayHodgeConjecture 4 (S × S)`** holds! -/
 theorem surface_composite_rm_clayHodge_of_two_step_tower
     (h20 : Module.finrank ℂ ((smoothProjective_canonicalPureHodgeStructure (d := 2)
       (toSpecC := toSpecS) 2).hodgePiece 2) = 1)
@@ -1276,14 +1275,14 @@ theorem surface_composite_rm_clayHodge_of_two_step_tower
     rwa [← hval]
   exact ⟨hA_eq, (surface_prod_clayHodge_iff_transcendental_algebraic toSpecS toSpecS).mpr hAll⟩
 
-/-- **FAZ 53C ANA SENTEZİ: TÜM 20 K3 PİCARD RANKI, İZOMORFİK-OLMAYAN `S₁ × S₂` & CM/RM İKİLİĞİ
+/-- **PHASE 53C MAIN SYNTHESIS: ALL 20 K3 PICARD RANKS, NON-ISOMORPHIC `S₁ × S₂` & CM/RM DUALITY
 (`k3_all_twenty_ranks_unified_closure_synthesis`)**:
-Resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture` hedefi üzerinde:
-1. İzomorfik-olmayan her `h^{2,0} = 1` yüzey çifti (`ρ(S₁) = ρ(S₂)` dahil!) için koşulsuz
-   `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`,
-2. `2 ≤ dim_ℚ E(S₁)` iken kesin `CM ↔ span_ℚ(O_HS(T(S₁))) = ⊤` ayrımı,
-3. K3 (`b₂ = 22`, `1 ≤ ρ ≤ 20`) yüzeyinde tüm 4 bileşik-RM rankının kesin `dim_ℚ E ∈ {4, 6}`
-   derece sınıflandırması ve 2-adımlı kule kapanışı! -/
+Over the official zero-free-field `ClayMillenniumHodgeConjecture` target:
+1. Unconditional `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)` for every non-isomorphic `h^{2,0} = 1` surface pair
+   (including `ρ(S₁) = ρ(S₂)`!),
+2. Exact `CM ↔ span_ℚ(O_HS(T(S₁))) = ⊤` dichotomy when `2 ≤ dim_ℚ E(S₁)`,
+3. Exact degree `dim_ℚ E ∈ {4, 6}` classification and 2-step tower closure of all 4 composite-RM ranks
+   on a K3 (`b₂ = 22`, `1 ≤ ρ ≤ 20`) surface! -/
 theorem k3_all_twenty_ranks_unified_closure_synthesis {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -1294,7 +1293,7 @@ theorem k3_all_twenty_ranks_unified_closure_synthesis {S₁ S₂ : Scheme.{u}}
       (toSpecC := toSpecS₂) 2).hodgePiece 2) = 1) :
     letI : SmoothOfRelativeDimension 4 (fiberProdToSpecC toSpecS₁ toSpecS₂) :=
       instSmoothOfRelativeDimension_fiberProd (d₁ := 2) (d₂ := 2)
-    -- 1. İzomorfik-olmayan `T(S₁) ≇ T(S₂)` ⇒ koşulsuz `S₁ × S₂` Clay Hodge:
+    -- 1. Non-isomorphic `T(S₁) ≇ T(S₂)` ⇒ unconditional `S₁ × S₂` Clay Hodge:
     ((¬ ∃ f : surfaceTranscendentalSubspace toSpecS₁ →ₗ[ℚ]
         surfaceTranscendentalSubspace toSpecS₂,
         IsSurfaceTranscendentalHodgeIso toSpecS₁ toSpecS₂ f) →
@@ -1303,7 +1302,7 @@ theorem k3_all_twenty_ranks_unified_closure_synthesis {S₁ S₂ : Scheme.{u}}
     (2 ≤ Module.finrank ℚ (surfaceTranscendentalHodgeEndAlg toSpecS₁) →
       ((∃ f : surfaceTranscendentalHodgeEndAlg toSpecS₁, surfaceEndTRosati toSpecS₁ f ≠ f) ↔
         Submodule.span ℚ (surfaceTranscendentalHodgeIsometrySet toSpecS₁) = ⊤)) ∧
-    -- 3. K3 `b₂ = 22` + bileşik RM ⇒ kesin `dim E(S₁) ∈ {4, 6}`:
+    -- 3. K3 `b₂ = 22` + composite RM ⇒ exact `dim E(S₁) ∈ {4, 6}`:
     (Module.finrank ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS₁)) 2) = 22 →
       (let ρ := Module.finrank ℚ ((smoothProjective_canonicalPureHodgeStructureEven (d := 2)
           (toSpecC := toSpecS₁) 1).hodgeClasses :

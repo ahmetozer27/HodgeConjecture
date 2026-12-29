@@ -9,32 +9,33 @@ public import HodgeConjecture.DefectAlgebra.KuznetsovK3AbsorptionAndTwistInvaria
 public import HodgeConjecture.Research.CompleteK3PicardClassificationAndCMCayleyClayHodge
 
 /-!
-# Faz 54B: Mukai–HRR Parite & Çarpımsal İkilik, Rasyonel `B`-Alanı Grup Eylemi `exp(B₁ + B₂)`
-# & Nicel Çoklu-K3 SOD Bileşen Alt Sınırı (`k ≥ ⌈dim W / 20⌉`)
+# Phase 54B: Mukai–HRR Parity & Multiplicative Duality, Rational `B`-Field Group Action `exp(B₁ + B₂)`
+# & Quantitative Multi-K3 SOD Component Lower Bound (`k ≥ ⌈dim W / 20⌉`)
 
-Bu bağımsız modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`,
-`0` özel `axiom`, `0 opaque`), Faz 53B'nin Kuznetsov–K3 ve doğru-demeti bükümü çerçevesini
-Mukai–HRR ikiliği, bükümlü/gerby türetilmiş denklik aktarımı, tam `B`-alanı üstel grup yasası
-ve çoklu-K3 bileşen sayısı alt sınırına yükseltir:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`,
+`0 opaque`), this standalone module elevates the Kuznetsov–K3 and line-bundle twist framework of
+Phase 53B to Mukai–HRR duality, twisted/gerby derived equivalence transfer, the full `B`-field
+exponential group law, and the multi-K3 component-count lower bound:
 
-1. **Bölüm 1 — Mukai İnvolüsyonu, Çarpımsal İkilik & HRR Parite Yasası**:
-   - `mukaiDual_involutive_and_cup_hom`: `M.mukaiDual` involütiftir (`(v^∨)^∨ = v`), cup çarpımını
-     korur (`(a ⌣ b)^∨ = a^∨ ⌣ b^∨`), `hdgSub` ve `algChernSub` altuzaylarını korur.
-   - `mukaiPairing_symm_parity`: Her boyutta `⟨w, v⟩_Mukai = (-1)^d ⟨v, w⟩_Mukai`; dolayısıyla
-     **çift boyutta (`2 ∣ d`) simetrik**, **tek boyutta (`2 ∤ d`) çarpık-simetrik** olup her
-     tek boyutlu çokkatlıda öz-Euler karakteristiği özdeş sıfırdır (`⟨v, v⟩_Mukai = 0`)!
-2. **Bölüm 2 — Rasyonel `B`-Alanı Üstel Grup Yasası (`exp(B₁) ⌣ exp(B₂) = exp(B₁ + B₂)`),
-   Gerby Türetilmiş Denklik & Çoklu-K3 SOD Bileşen Alt Sınırı**:
-   - `mukaiChernExp_add` & `mukai_bfield_twist_group_action`: Derece-1 `B₁, B₂` için
-     `exp(B₁ + B₂) = exp(B₁) ⌣ exp(B₂)`, yani `T_{B₁} ∘ T_{B₂} = T_{B₁ + B₂}` bir toplamsal
-     Mukai-izometri grup eylemidir (`χ_M(T_B v, T_B w) = χ_M(v, w)`).
-   - `mukai_twisted_derived_equiv_iff_zero_defect`: `hdgSub` ve `algChernSub`'ı koruyan her
-     türetilmiş/gerby eşyapı `Φ : M₁ ≃ₗ[ℚ] M₂` sıfır kusuru ve kusur boyutunu birebir aktarır.
-   - `multi_k3_sod_minimal_component_count`: `20 * k < dim_ℚ W` iken `≤ k` adet K3 bileşenli
-     **hiçbir** yarı-dik ayrışım (SOD) kesin-pozitif `W`'yi ememez!
-3. **Bölüm 3 — Resmi Clay Sentezi (`geometricMukai_bfield_twist_and_multiK3_master_synthesis`)**:
-   - Resmi `geometricMukaiChernDefectAlgebra` üzerinde `SatisfiesClayHodgeConjecture` aktarımı,
-     tek-boyut `χ(v, v) = 0`, `B`-alanı grup eylemi ve çoklu-K3 alt sınırını birleştirir.
+1. **Section 1 — Mukai Involution, Multiplicative Duality & HRR Parity Law**:
+   - `mukaiDual_involutive_and_cup_hom`: `M.mukaiDual` is involutive (`(v^∨)^∨ = v`), preserves the
+     cup product (`(a ⌣ b)^∨ = a^∨ ⌣ b^∨`), and preserves the subspaces `hdgSub` and `algChernSub`.
+   - `mukaiPairing_symm_parity`: In every dimension, `⟨w, v⟩_Mukai = (-1)^d ⟨v, w⟩_Mukai`; thus it is
+     **symmetric in even dimension (`2 ∣ d`)** and **skew-symmetric in odd dimension (`2 ∤ d`)**, and
+     on every odd-dimensional variety the self-Euler characteristic vanishes identically
+     (`⟨v, v⟩_Mukai = 0`)!
+2. **Section 2 — Rational `B`-Field Exponential Group Law (`exp(B₁) ⌣ exp(B₂) = exp(B₁ + B₂)`),
+   Gerby Derived Equivalence & Multi-K3 SOD Component Lower Bound**:
+   - `mukaiChernExp_add` & `mukai_bfield_twist_group_action`: For degree-1 classes `B₁, B₂`,
+     `exp(B₁ + B₂) = exp(B₁) ⌣ exp(B₂)`, i.e., `T_{B₁} ∘ T_{B₂} = T_{B₁ + B₂}` is an additive
+     Mukai-isometry group action (`χ_M(T_B v, T_B w) = χ_M(v, w)`).
+   - `mukai_twisted_derived_equiv_iff_zero_defect`: Any derived/gerby isomorphism `Φ : M₁ ≃ₗ[ℚ] M₂`
+     preserving `hdgSub` and `algChernSub` transfers defect-zero and the defect dimension identically.
+   - `multi_k3_sod_minimal_component_count`: When `20 * k < dim_ℚ W`, **no** semiorthogonal
+     decomposition (SOD) with `≤ k` K3 components can absorb a strictly positive subspace `W`!
+3. **Section 3 — Formal Clay Synthesis (`geometricMukai_bfield_twist_and_multiK3_master_synthesis`)**:
+   - Unifies `SatisfiesClayHodgeConjecture` transfer, odd-dimensional `χ(v, v) = 0`, the `B`-field
+     group action, and the multi-K3 lower bound on the formal `geometricMukaiChernDefectAlgebra`.
 -/
 
 @[expose] public section
@@ -49,11 +50,11 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Mukai İnvolüsyonu, Çarpımsal İkilik & HRR Parite Yasası ===
+-- === SECTION 1: Mukai Involution, Multiplicative Duality & HRR Parity Law ===
 
 section MukaiDualAndHRRParity
 
-/-- Yardımcı: `M.gradeProj r (M.mukaiDual x) = (-1)^r • M.gradeProj r x`. -/
+/-- Helper: `M.gradeProj r (M.mukaiDual x) = (-1)^r • M.gradeProj r x`. -/
 lemma mukaiDual_gradeProj (M : MukaiChernDefectAlgebra.{u}) (r : Fin (M.dim + 1)) (x : M.carrier) :
     M.gradeProj r (M.mukaiDual x) = ((-1 : ℚ) ^ r.val) • M.gradeProj r x := by
   dsimp only [MukaiChernDefectAlgebra.mukaiDual, LinearMap.coe_mk, AddHom.coe_mk]
@@ -64,12 +65,12 @@ lemma mukaiDual_gradeProj (M : MukaiChernDefectAlgebra.{u}) (r : Fin (M.dim + 1)
     rw [map_smul, M.gradeProj_ortho (Ne.symm hpr), smul_zero]
   · intro hr; exact absurd (Finset.mem_univ r) hr
 
-/-- **MUKAİ İNVOLÜSYONU ÇARPIMSAL İKİLİK & `hdg / alg` KORUMA TEOREMİ
+/-- **MUKAI INVOLUTION MULTIPLICATIVE DUALITY & `hdg / alg` PRESERVATION THEOREM
 (`mukaiDual_involutive_and_cup_hom`)**:
-Her `M : MukaiChernDefectAlgebra` için `M.mukaiDual`:
-1. İnvolütiftir (`M.mukaiDual (M.mukaiDual x) = x`),
-2. Cup çarpımı üzerinde halka otomorfizmasıdır (`(a ⌣ b)^∨ = a^∨ ⌣ b^∨`),
-3. `M.hdgSub` ve `M.algChernSub` altuzaylarını korur! -/
+For every `M : MukaiChernDefectAlgebra`, `M.mukaiDual`:
+1. Is involutive (`M.mukaiDual (M.mukaiDual x) = x`),
+2. Is a ring automorphism with respect to the cup product (`(a ⌣ b)^∨ = a^∨ ⌣ b^∨`),
+3. Preserves the subspaces `M.hdgSub` and `M.algChernSub`! -/
 theorem mukaiDual_involutive_and_cup_hom (M : MukaiChernDefectAlgebra.{u}) :
     (∀ x : M.carrier, M.mukaiDual (M.mukaiDual x) = x) ∧
     (∀ a b : M.carrier, M.mukaiDual (M.cup a b) = M.cup (M.mukaiDual a) (M.mukaiDual b)) ∧
@@ -142,13 +143,13 @@ theorem mukaiDual_involutive_and_cup_hom (M : MukaiChernDefectAlgebra.{u}) :
   · intro x; exact ⟨hhdg_fw x, fun h ↦ hinv x ▸ hhdg_fw _ h⟩
   · intro x; exact ⟨halg_fw x, fun h ↦ hinv x ▸ halg_fw _ h⟩
 
-/-- **MUKAİ–HRR EŞLEŞMESİ PARİTE & TEK-BOYUT SIFIRLANMA YASASI
+/-- **MUKAI–HRR PAIRING PARITY & ODD-DIMENSIONAL SELF-VANISHING LAW
 (`mukaiPairing_full_parity_and_odd_self_vanishing`)**:
-Her `M : MukaiChernDefectAlgebra` ve her `v, w : M.carrier` için:
+For every `M : MukaiChernDefectAlgebra` and all `v, w : M.carrier`:
 1. **`M.mukaiPairing w v = ((-1 : ℚ) ^ M.dim) * M.mukaiPairing v w`**,
-2. Çift boyutta (`Even M.dim`): **simetrik** (`M.mukaiPairing w v = M.mukaiPairing v w`),
-3. Tek boyutta (`Odd M.dim`): **çarpık-simetrik** (`M.mukaiPairing w v = - M.mukaiPairing v w`)
-   ve her `v` için öz-Euler karakteristiği özdeş sıfırdır (**`M.mukaiPairing v v = 0`**)! -/
+2. In even dimension (`Even M.dim`): **symmetric** (`M.mukaiPairing w v = M.mukaiPairing v w`),
+3. In odd dimension (`Odd M.dim`): **skew-symmetric** (`M.mukaiPairing w v = - M.mukaiPairing v w`)
+   and the self-Euler characteristic vanishes identically for every `v` (**`M.mukaiPairing v v = 0`**)! -/
 theorem mukaiPairing_full_parity_and_odd_self_vanishing (M : MukaiChernDefectAlgebra.{u}) :
     (∀ v w : M.carrier, M.mukaiPairing w v = ((-1 : ℚ) ^ M.dim) * M.mukaiPairing v w) ∧
     (Even M.dim → ∀ v w : M.carrier, M.mukaiPairing w v = M.mukaiPairing v w) ∧
@@ -177,11 +178,11 @@ theorem mukaiPairing_full_parity_and_odd_self_vanishing (M : MukaiChernDefectAlg
 
 end MukaiDualAndHRRParity
 
--- === BÖLÜM 2: B-Alanı Üstel Grup Eylemi exp(B₁ + B₂), Gerby Denklik & Çoklu-K3 Alt Sınırı ===
+-- === SECTION 2: B-Field Exponential Group Action exp(B₁ + B₂), Gerby Equivalence & Multi-K3 Lower Bound ===
 
 section BFieldGroupLawAndMultiK3LowerBound
 
-/-- Yardımcı: Değişmeli cup çarpımı için binom açılımı `(B₁ + B₂)^n = ∑ C(n, j) B₁^j ⌣ B₂^{n-j}`. -/
+/-- Helper: Binomial expansion for the commutative cup product `(B₁ + B₂)^n = ∑ C(n, j) B₁^j ⌣ B₂^{n-j}`. -/
 private lemma mukaiCupPow_add_base (M : MukaiChernDefectAlgebra.{u}) (B₁ B₂ : M.carrier) :
     ∀ n : ℕ, mukaiCupPow M (B₁ + B₂) n =
       ∑ j ∈ Finset.range (n + 1),
@@ -208,7 +209,7 @@ private lemma mukaiCupPow_add_base (M : MukaiChernDefectAlgebra.{u}) (B₁ B₂ 
       refine Finset.sum_congr rfl fun j _ ↦ ?_
       rw [map_smul, ← M.cup_assoc, M.cup_comm B₂ (mukaiCupPow M B₁ j), M.cup_assoc]; rfl
     rw [hL, hR]
-    -- Standart Pascal kaydırması:
+    -- Standard Pascal shift:
     have hL_shift : (∑ j ∈ Finset.range (k + 1),
         ((Nat.choose k j : ℚ)) •
           M.cup (mukaiCupPow M B₁ (j + 1)) (mukaiCupPow M B₂ (k - j))) =
@@ -251,8 +252,8 @@ private lemma mukaiCupPow_add_base (M : MukaiChernDefectAlgebra.{u}) (B₁ B₂ 
           Nat.choose_succ_succ k j
         exact_mod_cast hch.symm
 
-/-- **RASYONEL `B`-ALANI ÜSTEL GRUP YASASI (`mukaiChernExp_add`)**:
-`1 ≤ M.dim` iken derece-1 `B₁, B₂` sınıfları (`gradeProj 1 B_i = B_i`) için:
+/-- **RATIONAL `B`-FIELD EXPONENTIAL GROUP LAW (`mukaiChernExp_add`)**:
+When `1 ≤ M.dim`, for degree-1 classes `B₁, B₂` (`gradeProj 1 B_i = B_i`):
 **`mukaiChernExp M (B₁ + B₂) = M.cup (mukaiChernExp M B₁) (mukaiChernExp M B₂)`**! -/
 theorem mukaiChernExp_add (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 ≤ M.dim)
     {B₁ B₂ : M.carrier}
@@ -279,7 +280,7 @@ theorem mukaiChernExp_add (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 ≤ M.dim)
         rw [hrew, M.gradeProj_cup ⟨a, halt⟩ ⟨b, hblt⟩ r]
         have hrne : a + b ≠ r.val := by have := r.isLt; omega
         simp [hrne]
-  -- Sağ tarafı ikili toplamda genişletelim:
+  -- Expand the right-hand side as a double sum:
   have hrhs : M.cup (mukaiChernExp M B₁) (mukaiChernExp M B₂) =
       ∑ a ∈ Finset.range (M.dim + 1), ∑ b ∈ Finset.range (M.dim + 1),
         (((a.factorial : ℚ) * (b.factorial : ℚ))⁻¹) •
@@ -290,7 +291,7 @@ theorem mukaiChernExp_add (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 ≤ M.dim)
     rw [map_smul, LinearMap.smul_apply, map_sum, Finset.smul_sum]
     refine Finset.sum_congr rfl fun b _ ↦ ?_
     rw [map_smul, smul_smul, mul_inv_rev, mul_comm]
-  -- Sol tarafı `n = a + b ≤ M.dim` üzerinden açalım:
+  -- Expand the left-hand side over `n = a + b ≤ M.dim`:
   have hlhs : mukaiChernExp M (B₁ + B₂) =
       ∑ n ∈ Finset.range (M.dim + 1), ∑ j ∈ Finset.range (n + 1),
         (((j.factorial : ℚ) * ((n - j).factorial : ℚ))⁻¹) •
@@ -311,7 +312,7 @@ theorem mukaiChernExp_add (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 ≤ M.dim)
     field_simp [hnf, hjf, hnjf]
     linarith
   rw [hlhs, hrhs]
-  -- İki tarafı da `(Finset.range (M.dim + 1) ×ˢ Finset.range (M.dim + 1)).filter (a + b ≤ M.dim)`'e
+  -- Rewrite both sides over `(Finset.range (M.dim + 1) ×ˢ Finset.range (M.dim + 1)).filter (a + b ≤ M.dim)`
   -- indirgeyelim:
   let f : ℕ × ℕ → M.carrier := fun p ↦
     (((p.1.factorial : ℚ) * (p.2.factorial : ℚ))⁻¹) •
@@ -349,9 +350,9 @@ theorem mukaiChernExp_add (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 ≤ M.dim)
     · intro ⟨n, j⟩ _; rfl
   exact hl_eq.trans hr_eq.symm
 
-/-- **RASYONEL `B`-ALANI GRUP EYLEMİ & HRR DEĞİŞMEZLİĞİ (`mukai_bfield_twist_group_action`)**:
-Derece-1 `B₁, B₂` sınıfları için `T_{B₁} ∘ T_{B₂} = T_{B₁ + B₂}`, `T_0 = id`, `T_B` bir Mukai–HRR
-izometrisidir ve her ilkel sınıfı (`B ⌣ x = 0`) sabit bırakır! -/
+/-- **RATIONAL `B`-FIELD GROUP ACTION & HRR INVARIANCE (`mukai_bfield_twist_group_action`)**:
+For degree-1 classes `B₁, B₂`, `T_{B₁} ∘ T_{B₂} = T_{B₁ + B₂}`, `T_0 = id`, `T_B` is a Mukai–HRR
+isometry, and it fixes every primitive class (`B ⌣ x = 0`)! -/
 theorem mukai_bfield_twist_group_action (M : MukaiChernDefectAlgebra.{u}) (h1 : 1 ≤ M.dim)
     {B₁ B₂ : M.carrier}
     (hB₁ : M.gradeProj ⟨1, Nat.lt_succ_of_le h1⟩ B₁ = B₁)
@@ -367,13 +368,13 @@ theorem mukai_bfield_twist_group_action (M : MukaiChernDefectAlgebra.{u}) (h1 : 
   dsimp only [mukaiLineBundleTwist]
   rw [← M.cup_assoc, ← mukaiChernExp_add M h1 hB₁ hB₂]
 
-/-- **BÜKÜMLÜ / GERBY TÜRETİLMİŞ DENKLİK SIFIR-KUSUR AKTARIMI
+/-- **TWISTED / GERBY DERIVED EQUIVALENCE ZERO-DEFECT TRANSFER
 (`mukai_twisted_derived_equiv_iff_zero_defect`)**:
-`M₁.hdgSub` ve `M₁.algChernSub` altuzaylarını `M₂.hdgSub` ve `M₂.algChernSub` üzerine taşıyan her
-doğrusal eşyapı `Φ : M₁ ≃ₗ[ℚ] M₂` (`D^b(X, α) ≃ D^b(Y, β)` modeli!):
+Any linear isomorphism `Φ : M₁ ≃ₗ[ℚ] M₂` mapping `M₁.hdgSub` and `M₁.algChernSub` onto
+`M₂.hdgSub` and `M₂.algChernSub` (modeling `D^b(X, α) ≃ D^b(Y, β)`!):
 1. **`M₁.algChernSub = M₁.hdgSub ↔ M₂.algChernSub = M₂.hdgSub`**,
-2. Kusur boyutu `dim_ℚ(hdg) - dim_ℚ(alg)` iki tarafta birebir eşittir,
-3. Hayalet sınıflar (`hdg \ alg`) bijektif olarak eşlenir! -/
+2. The defect dimension `dim_ℚ(hdg) - dim_ℚ(alg)` is strictly equal on both sides,
+3. Phantom classes (`hdg \ alg`) are matched bijectively! -/
 theorem mukai_twisted_derived_equiv_iff_zero_defect
     (M₁ M₂ : MukaiChernDefectAlgebra.{u})
     (Φ : M₁.carrier ≃ₗ[ℚ] M₂.carrier)
@@ -404,10 +405,10 @@ theorem mukai_twisted_derived_equiv_iff_zero_defect
   ext x
   rw [h2 x, h1 x, h]
 
-/-- **NİCEL ÇOKLU-K3 SOD BİLEŞEN ALT SINIRI (`multi_k3_sod_minimal_component_count`)**:
-Kesin-pozitif bir `W ≤ M₁.carrier` hayalet altuzayı `20 * k < dim_ℚ W` sağlıyorsa, `s.card ≤ k`
-adet K3 bileşeninden (`ρ(S_i) ≤ 20`) oluşan **HİÇBİR** yarı-dik ayrışım (SOD) ailesi `W`'yi
-Mukai-izometrik olarak ememez (`k < (dim_ℚ W + 19) / 20` alt sınırı)! -/
+/-- **QUANTITATIVE MULTI-K3 SOD COMPONENT LOWER BOUND (`multi_k3_sod_minimal_component_count`)**:
+If a strictly positive phantom subspace `W ≤ M₁.carrier` satisfies `20 * k < dim_ℚ W`, then **NO**
+semiorthogonal decomposition (SOD) family consisting of `s.card ≤ k` K3 components (`ρ(S_i) ≤ 20`)
+can Mukai-isometrically absorb `W` (lower bound `k < (dim_ℚ W + 19) / 20`)! -/
 theorem multi_k3_sod_minimal_component_count {ι : Type*}
     (s : Finset ι) (k : ℕ) (hk : s.card ≤ k)
     (M₁ : MukaiChernDefectAlgebra.{u})
@@ -439,19 +440,19 @@ theorem multi_k3_sod_minimal_component_count {ι : Type*}
 
 end BFieldGroupLawAndMultiK3LowerBound
 
--- === BÖLÜM 3: Resmi Clay Sentezi (HRR Parite, B-Alanı Grup Eylemi & Gerby Aktarım) ===
+-- === SECTION 3: Formal Clay Synthesis (HRR Parity, B-Field Group Action & Gerby Transfer) ===
 
 section OfficialClayBFieldAndDerivedSynthesis
 
-/-- **FAZ 54B ANA SENTEZİ: RESMİ CLAY ÜZERİNDE MUKAİ–HRR PARİTESİ, `B`-ALANI GRUP EYLEMİ &
-TÜRETİLMİŞ DENKLİK AKTARIMI (`geometricMukai_bfield_twist_and_multiK3_master_synthesis`)**:
-Her iki düzgün kompleks projektif çokkatlı `X₁^{d₁}`, `X₂^{d₂}` üzerinde:
-1. `X₁` üzerinde `d₁` tek ise her `v` için HRR öz-Euler karakteristiği `⟨v, v⟩_Mukai = 0`,
-   `d₁` çift ise Mukai eşleşmesi simetriktir,
-2. `1 ≤ d₁` iken hiperdüzlem `B`-alanı bükümü `c ↦ T_{c · ampleL}` tam bir toplamsal
-   Mukai-izometri grup eylemidir (`T_{c₁ L} ∘ T_{c₂ L} = T_{(c₁ + c₂) L}`),
-3. `TotalHodgeClasses` ve `TotalAlgebraicClasses`'ı koruyan her rasyonel eşyapı
-   `Φ : TotalEven(X₁) ≃ₗ[ℚ] TotalEven(X₂)` altında
+/-- **PHASE 54B MASTER SYNTHESIS: MUKAI–HRR PARITY, `B`-FIELD GROUP ACTION &
+DERIVED EQUIVALENCE TRANSFER ON FORMAL CLAY (`geometricMukai_bfield_twist_and_multiK3_master_synthesis`)**:
+On any two smooth complex projective varieties `X₁^{d₁}`, `X₂^{d₂}`:
+1. On `X₁`, if `d₁` is odd then the HRR self-Euler characteristic satisfies `⟨v, v⟩_Mukai = 0`
+   for every `v`, while if `d₁` is even the Mukai pairing is symmetric,
+2. When `1 ≤ d₁`, the hyperplane `B`-field twist `c ↦ T_{c · ampleL}` is a full additive
+   Mukai-isometry group action (`T_{c₁ L} ∘ T_{c₂ L} = T_{(c₁ + c₂) L}`),
+3. Under any rational isomorphism `Φ : TotalEven(X₁) ≃ₗ[ℚ] TotalEven(X₂)` preserving
+   `TotalHodgeClasses` and `TotalAlgebraicClasses`,
    **`SatisfiesClayHodgeConjecture d₁ toSpecX₁ ↔ SatisfiesClayHodgeConjecture d₂ toSpecX₂`**! -/
 theorem geometricMukai_bfield_twist_and_multiK3_master_synthesis
     {X₁ X₂ : Scheme.{u}} {d₁ d₂ : ℕ} (hd₁ : 1 ≤ d₁)
@@ -461,14 +462,14 @@ theorem geometricMukai_bfield_twist_and_multiK3_master_synthesis
     (eX₁ : ProjectiveEmbedding toSpecX₁) (eX₂ : ProjectiveEmbedding toSpecX₂) :
     let M₁ := geometricMukaiChernDefectAlgebra (d := d₁) toSpecX₁ eX₁
     let M₂ := geometricMukaiChernDefectAlgebra (d := d₂) toSpecX₂ eX₂
-    -- 1. HRR parite yasası (`Odd d₁ ⇒ ⟨v, v⟩ = 0`, `Even d₁ ⇒ simetrik`):
+    -- 1. HRR parity law (`Odd d₁ ⇒ ⟨v, v⟩ = 0`, `Even d₁ ⇒ symmetric`):
     ((Even d₁ → ∀ v w : M₁.carrier, M₁.mukaiPairing w v = M₁.mukaiPairing v w) ∧
      (Odd d₁ → ∀ v : M₁.carrier, M₁.mukaiPairing v v = 0)) ∧
-    -- 2. Hiperdüzlem `B`-alanı toplamsal Mukai-izometri grup eylemi:
+    -- 2. Hyperplane `B`-field additive Mukai-isometry group action:
     (∀ c₁ c₂ : ℚ, ∀ x : M₁.carrier,
       mukaiLineBundleTwist M₁ (c₁ • M₁.ampleL) (mukaiLineBundleTwist M₁ (c₂ • M₁.ampleL) x) =
         mukaiLineBundleTwist M₁ ((c₁ + c₂) • M₁.ampleL) x) ∧
-    -- 3. Bükümlü / gerby türetilmiş denklik resmi Clay Hodge aktarımı:
+    -- 3. Twisted / gerby derived equivalence formal Clay Hodge transfer:
     (∀ Φ : M₁.carrier ≃ₗ[ℚ] M₂.carrier,
       Submodule.map Φ.toLinearMap (TotalHodgeClasses d₁ toSpecX₁) =
         TotalHodgeClasses d₂ toSpecX₂ →

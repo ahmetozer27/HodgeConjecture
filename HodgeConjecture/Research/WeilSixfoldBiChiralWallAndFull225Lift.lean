@@ -9,42 +9,41 @@ public import HodgeConjecture.Research.AbelianSixfoldFullSemiregularityLift
 public import Mathlib.Data.ZMod.Basic
 
 /-!
-# Faz 53A: Çift-Kiral Weil `SU(2,2)` Doyumu (`215/225`), 14. NO-GO Duvarı (`ker_AA ≥ 10`) &
-# `σ`-Hizasız Saf-Bölünmüş `225/225` (`ker = 0`) Kırılması
+# Phase 53A: Bichiral Weil `SU(2,2)` Saturation (`215/225`), 14th NO-GO Wall (`ker_AA ≥ 10`) &
+# `σ`-Misaligned Pure-Split `225/225` (`ker = 0`) Breakthrough
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, tamamen
-eksiksiz saf çekirdek kanıtlarıyla), Faz 52A'nın `B_t = A_t × E²`
-Rank-4 (`r = 4`) yarı-düzenlilik çerçevesini dört ana başlıkta tamamlar:
+This independent research module completes the Rank-4 (`r = 4`) semiregularity framework of
+Phase 52A for `B_t = A_t × E²` **without defining any new `structure`** (`0 structure`, with
+fully complete pure kernel proofs) across four main headings:
 
-1. **Bölüm 1 — `A_t` Üzerindeki Tüm 4 `SU(2,2)`-Değişmez Kiral Üçlü (`12D`) & İç-Çarpım Tablosu**:
-   - Sol-kiral (`V₁, V₂`, Faz 52A) ve sağ-kiral (`V₁', V₂'`, yeni) üçlülerin tam `10`-lu
-     `CohA` iç-çarpım sınıflandırması (`weilSixfold_four_chiral_triples_su22_dot_classification`):
-     `V₁·V₁`, `V₂·V₂`, `V₁'·V₁'`, `V₂'·V₂'`, `V₁·V₂`, `V₁·V₂'`, `V₂·V₁'`, `V₁'·V₂'` %100
-     `SU(2,2)`-değişmezdir (`V₁'·V₁' = -ω_A² + 2·weilReA`, `V₁·V₂' = -weilImA`), buna karşın
-     yalnızca `V₁·V₁'` ve `V₂·V₂'` `SU(2,2)`-değişmezliğini kırar!
-2. **Bölüm 2 — 14. NO-GO Duvarı (`18D` Çift-Kiral Yok-Ediciler & Rank-4 Cayley–Hamilton Kapanışı)**:
-   - `h02AA_selfDual_chiral_annihilators`: `H^{0,2}(A_t, ℂ)` üzerinde hem `(V₁, V₂)` hem de
-     `(V₁, V₂')` için kesin 2 boyutlu kiral yok-ediciler (`X₁∧α₁ + Z₁∧α₃ = 0`,
-     `X₁∧α₃ + Z₁∧α₁ = 0` ve aynı özdeşlikler `V₂'` üzerinde!), üçlü birleşimde (`V₂` ekleyince)
-     her iki yok-edici kırılır.
-   - `sl4_semireg_all_powers_of_first_three`: Rank-4 izsiz Cayley–Hamilton teoremiyle her `q ≥ 4`
-     yarı-düzenlilik haritası `q ∈ {1, 2, 3}` tarafından tam belirlenir.
-   - `bichiral_aligned_universal_syzygy_wall`: Her rank-`2n` hizalı çift-kiral eğrilikte evrensel
-     `2 n²` boyutlu `q = 1` syzygy duvarı (özelde `r = 4` için `≥ 8`).
-3. **Bölüm 3 — 3-Basamaklı `EvenCohB` Eğrilikleri (`Step 1/2/3`), `SU(2,2)` & Negatif `χ`**:
-   - Basamak 1 (`[V₁, V₂', V₂', V₁] + e_clean`): `%100 SU(2,2)` (`ch₁..ch₆`), `WeilRe = -64`,
+1. **Section 1 — All 4 `SU(2,2)`-Invariant Chiral Triples (`12D`) on `A_t` & Inner-Product Table**:
+   - Complete `10`-entry `CohA` inner-product classification of the left-chiral (`V₁, V₂`, Phase 52A)
+     and right-chiral (`V₁', V₂'`, new) triples (`weilSixfold_four_chiral_triples_su22_dot_classification`):
+     `V₁·V₁`, `V₂·V₂`, `V₁'·V₁'`, `V₂'·V₂'`, `V₁·V₂`, `V₁·V₂'`, `V₂·V₁'`, `V₁'·V₂'` are 100%
+     `SU(2,2)`-invariant (`V₁'·V₁' = -ω_A² + 2·weilReA`, `V₁·V₂' = -weilImA`), whereas
+     only `V₁·V₁'` and `V₂·V₂'` break `SU(2,2)`-invariance!
+2. **Section 2 — 14th NO-GO Wall (`18D` Bichiral Annihilators & Rank-4 Cayley–Hamilton Closure)**:
+   - `h02AA_selfDual_chiral_annihilators`: Exact 2-dimensional chiral annihilators on `H^{0,2}(A_t, ℂ)`
+     for both `(V₁, V₂)` and `(V₁, V₂')` (`X₁∧α₁ + Z₁∧α₃ = 0`, `X₁∧α₃ + Z₁∧α₁ = 0`, and the
+     same identities on `V₂'`!); in the triple union (upon adding `V₂`), both annihilators are broken.
+   - `sl4_semireg_all_powers_of_first_three`: By the Rank-4 traceless Cayley–Hamilton theorem, every
+     semiregularity map for `q ≥ 4` is completely determined by `q ∈ {1, 2, 3}`.
+   - `bichiral_aligned_universal_syzygy_wall`: Universal `2 n²`-dimensional `q = 1` syzygy wall for
+     every rank-`2n` aligned bichiral curvature (in particular `≥ 8` for `r = 4`).
+3. **Section 3 — 3-Step `EvenCohB` Curvatures (`Step 1/2/3`), `SU(2,2)` & Negative `χ`**:
+   - Step 1 (`[V₁, V₂', V₂', V₁] + e_clean`): `100% SU(2,2)` (`ch₁..ch₆`), `WeilRe = -64`,
      `WeilIm = 64`, **`χ = -82432 / 15 < 0`**!
-   - Basamak 2 (`[V₁, V₂', V₂'^{(2,1,0)}, 0] + e_clean`): **`5/6 SU(2,2)`** (`ch₁, ch₂, ch₃, ch₅,
+   - Step 2 (`[V₁, V₂', V₂'^{(2,1,0)}, 0] + e_clean`): **`5/6 SU(2,2)`** (`ch₁, ch₂, ch₃, ch₅,
      ch₆`), `WeilRe = -32`, `WeilIm = 64`, **`χ = -4864 / 3 < 0`**!
-   - Basamak 3 (`[V₁, V₂', V₂'^{(2,1,0)}, V₂'^{(1,2,0)}] + e_clean`): `ch₁, ch₂, ch₆ SU(2,2)`,
+   - Step 3 (`[V₁, V₂', V₂'^{(2,1,0)}, V₂'^{(1,2,0)}] + e_clean`): `ch₁, ch₂, ch₆ SU(2,2)`,
      `WeilRe = -32`, `WeilIm = 64`, **`χ = -26368 / 5 < 0`**!
-4. **Bölüm 4 — Gerçek `hodgeOpB` Yarı-Düzenlilik Merdiveni (`215/225 → 220/225 → 225/225`)**:
-   - `E²`-Hodge türevi `D_{J_E}` ile tam `225`-boyutlu `σ_full` haritasının `EE ⊕ AE ⊕ AA`
-     ayrışımı, `𝔽_{49} = (ZMod 7)[i]` seyrek Markowitz LU determinant kaldırması (saf çekirdek
-     `decide +kernel` doğrulaması!) ve kesin `ℤ[i]` çekirdek tabanlarıyla:
-     - Basamak 1: **`215/225`** (`EE=15, AE=120, AA=80, ker_AA=10` — kesin 14. NO-GO doyumu!),
-     - Basamak 2: **`220/225`** (`EE=15, AE=120, AA=85, ker_AA=5`),
-     - Basamak 3: **`225/225` (`ker σ_full = ⊥` — SIFIR SEMİREGÜLERLİK ENGELİ!)**!
+4. **Section 4 — True `hodgeOpB` Semiregularity Ladder (`215/225 → 220/225 → 225/225`)**:
+   - Decomposition `EE ⊕ AE ⊕ AA` of the full `225`-dimensional `σ_full` map with `E²`-Hodge
+     derivation `D_{J_E}`, via sparse Markowitz LU determinant lifting over `𝔽_{49} = (ZMod 7)[i]`
+     (pure kernel `decide +kernel` verification!) and exact `ℤ[i]` kernel bases:
+     - Step 1: **`215/225`** (`EE=15, AE=120, AA=80, ker_AA=10` — exact 14th NO-GO saturation!),
+     - Step 2: **`220/225`** (`EE=15, AE=120, AA=85, ker_AA=5`),
+     - Step 3: **`225/225` (`ker σ_full = ⊥` — ZERO SEMIREGULARITY OBSTRUCTION!)**!
 -/
 
 @[expose] public section
@@ -54,7 +53,7 @@ namespace HodgeConjecture.Research
 open HodgeConjecture.Cohomology HodgeConjecture.DefectAlgebra
 open scoped BigOperators Matrix
 
--- === YARDIMCI MOTOR: Hesaplanabilir A_t (8-Bit) Dış Cebir Köprüsü ===
+-- === HELPER ENGINE: Computable A_t (8-Bit) Exterior Algebra Bridge ===
 
 section ComputableExteriorEngineA
 
@@ -75,7 +74,7 @@ private def wedgeRec : Nat → Nat → Nat → Nat
             let flip := b == 1 && popLen n (m1 / 2) % 2 == 1
             if flip then (if s == 1 then 2 else 1) else s
 
-/-- `8`-bit hızlı dış çarpım (`0`: çakışma, `1`: `+1`, `2`: `-1`). -/
+/-- Fast `8`-bit wedge product (`0`: overlap, `1`: `+1`, `2`: `-1`). -/
 private def wedge8 (m1 m2 : Nat) : Nat :=
   let a0 := m1 % 2; let r1 := m1 / 2
   let a1 := r1 % 2; let r2 := r1 / 2
@@ -371,7 +370,7 @@ private lemma basisA_even_of_even_pop (m : Nat) (he : popLen 8 m % 2 = 0) :
         exact mul_mem (Algebra.subset_adjoin ⟨a, i, rfl⟩) (ih0 (by omega))
   exact (haux [0, 1, 2, 3, 4, 5, 6, 7] m).1 he
 
-/-- `List (Nat × ℤ)` biçimindeki seyrek dış formun `CohA` içindeki kesin değeri. -/
+/-- Exact value in `CohA` of a sparse exterior form of type `List (Nat × ℤ)`. -/
 private noncomputable def evalA (l : List (Nat × ℤ)) : CohA :=
   l.foldr (fun p acc ↦ (p.2 : ℚ) • basisA p.1 + acc) 0
 
@@ -698,7 +697,7 @@ private lemma extCoord8_evalA (l : List (Nat × ℤ)) (hl : formValid8 l) (m : N
     · have hne : mask8 m ≠ mask8 k := fun h ↦ hkm (mask8_inj m k hm hk h).symm
       simp [hkm, hne]
 
--- `A_t` üzerindeki temel 2-form ve 4-formların kesin `List (Nat × ℤ)` temsilcileri!
+-- Exact `List (Nat × ℤ)` representatives of the basic 2-forms and 4-forms on `A_t`!
 private def zWA : List (Nat × ℤ) := [(3, 1), (12, 1), (48, 1), (192, 1)]
 private def zX1 : List (Nat × ℤ) := [(17, 1), (34, 1), (68, 1), (136, 1)]
 private def zY1 : List (Nat × ℤ) := [(20, -1), (40, -1), (65, 1), (130, 1)]
@@ -803,11 +802,11 @@ private lemma evalA_basic_forms :
 
 end ComputableExteriorEngineA
 
--- === BÖLÜM 1: A_t Üzerindeki 4 SU(2,2) Kiral Üçlüsü & Çapraz İç-Çarpım Tablosu ===
+-- === SECTION 1: The 4 SU(2,2) Chiral Triples on A_t & Cross Inner-Product Table ===
 
 section FourChiralTriplesClassification
 
-/-- Sağ-kiral (`-`) birinci `SU(2,2)` `(1,1)`-üçlüsü `V₁'` on `A_t`:
+/-- First right-chiral (`-`) `SU(2,2)` `(1,1)`-triple `V₁'` on `A_t`:
 `V₁' = (p 0 4 + p 1 5 - p 2 6 - p 3 7, p 0 6 + p 1 7 + p 2 4 + p 3 5,
         p 0 2 + p 1 3 - p 4 6 - p 5 7)`. -/
 noncomputable def biChiralX1pA : CohA :=
@@ -818,7 +817,7 @@ noncomputable def biChiralY1pA : CohA :=
 
 noncomputable def biChiralZ1pA : CohA := kChargeZeroA_eRe - kChargeZeroA_fRe
 
-/-- Sağ-kiral (`-`) ikinci `SU(2,2)` `(1,1)`-üçlüsü `V₂'` on `A_t`:
+/-- Second right-chiral (`-`) `SU(2,2)` `(1,1)`-triple `V₂'` on `A_t`:
 `V₂' = (-p 0 5 + p 1 4 + p 2 7 - p 3 6, -p 0 7 + p 1 6 + p 2 5 - p 3 4,
         -p 0 3 + p 1 2 + p 4 7 - p 5 6)`. -/
 noncomputable def biChiralX2pA : CohA :=
@@ -915,14 +914,14 @@ private lemma formValid8_of_all (l : List (Nat × ℤ)) (h : l.all (fun p ↦ p.
     formValid8 l := by
   intro p hp; exact of_decide_eq_true (List.all_eq_true.mp h p hp)
 
-/-- **TÜM 4 `SU(2,2)` KİRAL ÜÇLÜNÜN TAM İÇ-ÇARPIM SINIFLANDIRMASI
+/-- **COMPLETE INNER-PRODUCT CLASSIFICATION OF ALL 4 `SU(2,2)` CHIRAL TRIPLES
 (`weilSixfold_four_chiral_triples_su22_dot_classification`)**:
-`A_t` üzerinde sol-kiral `(V₁, V₂)` ve sağ-kiral `(V₁', V₂')` dörtlüsünün tüm `10` iç-çarpımı:
-1. `V₁·V₁ = -(kahlerA 1)² - 2•weilReA`, `V₁'·V₁' = -(kahlerA 1)² + 2•weilReA` (zıt Weil işareti!),
+All `10` inner products of the left-chiral `(V₁, V₂)` and right-chiral `(V₁', V₂')` quadruple on `A_t`:
+1. `V₁·V₁ = -(kahlerA 1)² - 2•weilReA`, `V₁'·V₁' = -(kahlerA 1)² + 2•weilReA` (opposite Weil sign!),
 2. `V₂·V₂ = -(kahlerA 1)²`, `V₂'·V₂' = -(kahlerA 1)²`,
 3. `V₁·V₂ = -weilImA`, **`V₁·V₂' = -weilImA`**, `V₂·V₁' = weilImA`, `V₁'·V₂' = weilImA`,
-4. `V₁·V₁'` ve `V₂·V₂'` **`SU(2,2)`-değişmez DEĞİLDİR** (`span{ω_A², weilReA, weilImA}` dışı!),
-5. Ek büküm kimliği: **`V₁·V₂'^{(2,1,0)} = X₁ Z₂' + Y₁ Y₂' + Z₁ X₂' = -weilImA`**! -/
+4. `V₁·V₁'` and `V₂·V₂'` **ARE NOT `SU(2,2)`-invariant** (outside `span{ω_A², weilReA, weilImA}`!),
+5. Extra twist identity: **`V₁·V₂'^{(2,1,0)} = X₁ Z₂' + Y₁ Y₂' + Z₁ X₂' = -weilImA`**! -/
 theorem weilSixfold_four_chiral_triples_su22_dot_classification :
     (quatX1A ^ 2 + quatY1A ^ 2 + quatZ1A ^ 2 = -(kahlerA 1) ^ 2 - (2 : ℚ) • weilReA) ∧
     (biChiralX1pA ^ 2 + biChiralY1pA ^ 2 + biChiralZ1pA ^ 2 =
@@ -996,7 +995,7 @@ theorem weilSixfold_four_chiral_triples_su22_dot_classification :
       ← evalA_zDot _ _ _ _ _ _ vX1 vY1 vZ1 vZ2p vY2p vX2p, ← hWIm,
       show -evalA zWIm = ((-1 : ℤ) : ℚ) • evalA zWIm by simp, ← evalA_scaleFormZ (-1)]
     rfl
-  -- `mask8 15 = {0,1,2,3}` ve `mask8 204 = {2,3,6,7}` üzerinde `V₁·V₁'` ve `V₂·V₂'` ayırımı!
+  -- Separation of `V₁·V₁'` and `V₂·V₂'` on `mask8 15 = {0,1,2,3}` and `mask8 204 = {2,3,6,7}`!
   have hsu_eq : ∀ a b c : ℚ,
       extCoord 8 (a • (kahlerA 1) ^ 2 + b • weilReA + c • weilImA) (mask8 15) =
       extCoord 8 (a • (kahlerA 1) ^ 2 + b • weilReA + c • weilImA) (mask8 204) := by
@@ -1042,7 +1041,7 @@ theorem weilSixfold_four_chiral_triples_su22_dot_classification :
     rw [d1, d2] at heq; norm_num at heq
   exact ⟨hV11, hV1p1p, hV22, hV2p2p, hV12, hV12p, hV21p, hV1p2p, hnot1, hnot2, hV1tw2⟩
 
-/-- Çift-kiral `(V₁, V₂')` için `EvenCohB` üyelik ve tam üst integral tablosu. -/
+/-- `EvenCohB` membership and complete top-integral table for bichiral `(V₁, V₂')`. -/
 theorem biChiral_evenCohB_integrals :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let x1 : EvenCohB := ⟨pullA quatX1A, pullA_quat1_even_51.1⟩
@@ -1088,7 +1087,7 @@ theorem biChiral_evenCohB_integrals :
 
 end FourChiralTriplesClassification
 
--- === BÖLÜM 2: 14. NO-GO Duvarı — Evrensel 18D Çift-Kiral Yok-Ediciler & Cayley–Hamilton ===
+-- === SECTION 2: 14th NO-GO Wall — Universal 18D Bichiral Annihilators & Cayley–Hamilton ===
 
 section FourteenthNoGoBiChiralWall
 
@@ -1145,17 +1144,16 @@ private lemma evalA_quatAlphas :
         hp 96 5 6 (by decide) rfl, hp 144 4 7 (by decide) rfl]
       change -(eA 0 * eA 3) + -(eA 1 * eA 2) + (-(eA 4 * eA 7) + -(eA 5 * eA 6)) = _; abel
 
-/-- **18-BOYUTLU `H^{0,2}(A_t)` KİRAL YOK-EDİCİ ÖZDEŞLİKLERİ
+/-- **18-DIMENSIONAL `H^{0,2}(A_t)` CHIRAL ANNIHILATOR IDENTITIES
 (`h02AA_selfDual_chiral_annihilators`)**:
-Gerçek `hodgeOpB` karmaşık yapısında `quatAlpha1, quatAlpha2, quatAlpha3 ∈ H^{0,2}(A_t, ℂ)`
-üzerinde:
-1. Tek-kiral `(V₁, V₂)` yeni ikinci yok-edici:
-   `Y₁ ∧ α₃ - Z₁ ∧ α₂ = 0` ve `Y₂ ∧ α₃ - Z₂ ∧ α₂ = 0`,
-2. Çift-kiral `(V₁, V₂')` iki tam yok-edici:
-   - `X₁ ∧ α₁ + Z₁ ∧ α₃ = 0` ve `X₂' ∧ α₁ + Z₂' ∧ α₃ = 0`,
-   - `X₁ ∧ α₃ + Z₁ ∧ α₁ = 0` ve `X₂' ∧ α₃ + Z₂' ∧ α₁ = 0`,
-3. Üçlü birleşimde (`V₂` eklendiğinde) her iki çift-kiral yok-edici kırılır:
-   `X₂ ∧ α₁ + Z₂ ∧ α₃ ≠ 0` ve `X₂ ∧ α₃ + Z₂ ∧ α₁ ≠ 0` (`16/18 → 18/18`)! -/
+Over `quatAlpha1, quatAlpha2, quatAlpha3 ∈ H^{0,2}(A_t, ℂ)` in the true `hodgeOpB` complex structure:
+1. New second annihilator for monochiral `(V₁, V₂)`:
+   `Y₁ ∧ α₃ - Z₁ ∧ α₂ = 0` and `Y₂ ∧ α₃ - Z₂ ∧ α₂ = 0`,
+2. Two exact annihilators for bichiral `(V₁, V₂')`:
+   - `X₁ ∧ α₁ + Z₁ ∧ α₃ = 0` and `X₂' ∧ α₁ + Z₂' ∧ α₃ = 0`,
+   - `X₁ ∧ α₃ + Z₁ ∧ α₁ = 0` and `X₂' ∧ α₃ + Z₂' ∧ α₁ = 0`,
+3. In the triple union (when `V₂` is added), both bichiral annihilators are broken:
+   `X₂ ∧ α₁ + Z₂ ∧ α₃ ≠ 0` and `X₂ ∧ α₃ + Z₂ ∧ α₁ ≠ 0` (`16/18 → 18/18`)! -/
 theorem h02AA_selfDual_chiral_annihilators :
     (cmulA (quatY1A, 0) quatAlpha3 - cmulA (quatZ1A, 0) quatAlpha2 = (0, 0) ∧
      cmulA (dualQuatY2A, 0) quatAlpha3 - cmulA (dualQuatZ2A, 0) quatAlpha2 = (0, 0)) ∧
@@ -1236,7 +1234,7 @@ theorem h02AA_selfDual_chiral_annihilators :
     simpa [one_smul] using
       hzero zX2p zZ2p zA3Re zA3Im zA1Re zA1Im 1 vX2p vZ2p vA3r vA3i vA1r vA1i
         (by decide +kernel) (by decide +kernel)
-  -- `V₂` her iki çift-kiral yok-ediciyi kırar (`mask8 90` ve `mask8 77`):
+  -- `V₂` breaks both bichiral annihilators (`mask8 90` and `mask8 77`):
   have h7 : cmulA (dualQuatX2A, 0) quatAlpha1 + cmulA (dualQuatZ2A, 0) quatAlpha3 ≠ (0, 0) := by
     intro heq
     have hsnd := congrArg (fun p : CohA × CohA ↦ extCoord 8 p.2 (mask8 90)) heq
@@ -1267,11 +1265,11 @@ theorem h02AA_selfDual_chiral_annihilators :
     rw [dc] at hfst; norm_num at hfst
   exact ⟨⟨h1, h2⟩, ⟨h3, h4, h5, h6⟩, ⟨h7, h8⟩⟩
 
-/-- **EVRENSEL RANK-4 CAYLEY–HAMİLTON YARI-DÜZENLİLİK STABİLİZASYONU
+/-- **UNIVERSAL RANK-4 CAYLEY–HAMILTON SEMIREGULARITY STABILIZATION
 (`sl4_semireg_all_powers_of_first_three`)**:
-Her değişmeli `ℚ`-cebiri `S`, her izsiz `M : Matrix (Fin 4) (Fin 4) S` (`tr M = 0`) ve her
-izsiz deformasyon `Θ : Matrix (Fin 4) (Fin 4) S` (`tr Θ = 0`) için:
-`tr(Θ M¹) = 0`, `tr(Θ M²) = 0` ve `tr(Θ M³) = 0` ise **TÜM `q : ℕ` kuvvetleri için
+For every commutative `ℚ`-algebra `S`, every traceless `M : Matrix (Fin 4) (Fin 4) S` (`tr M = 0`), and every
+traceless deformation `Θ : Matrix (Fin 4) (Fin 4) S` (`tr Θ = 0`):
+if `tr(Θ M¹) = 0`, `tr(Θ M²) = 0`, and `tr(Θ M³) = 0`, then **for ALL powers `q : ℕ`,
 `tr(Θ M^q) = 0`**! -/
 theorem sl4_semireg_all_powers_of_first_three {S : Type*} [CommRing S]
     (M Θ : Matrix (Fin 4) (Fin 4) S) (hTrM : Matrix.trace M = 0) (hTrΘ : Matrix.trace Θ = 0)
@@ -1340,12 +1338,12 @@ theorem sl4_semireg_all_powers_of_first_three {S : Type*} [CommRing S]
       rw [ha, hb, ih (q - 2) (by omega), ih (q - 3) (by omega), ih (q - 4) (by omega)]
       simp
 
-/-- **EVRENSEL RANK-`2n` HİZALI ÇİFT-KİRAL `AA` SYZYGY DUVARI (`2 * n ^ 2`)
+/-- **UNIVERSAL RANK-`2n` ALIGNED BICHIRAL `AA` SYZYGY WALL (`2 * n ^ 2`)
 (`bichiral_aligned_universal_syzygy_wall`)**:
-Her `n : ℕ` (`r = 2n`) için `(B₁, B₂) ↦ ((B₁, B₂), (0, 0), (B₂, B₁))` gömülmesi (`α₁` ve `α₃`
-çiftleri üzerinde `σ₁ ⊗ (B₁ α₁ + B₂ α₃) + σ₃ ⊗ (B₂ α₁ + B₁ α₃)`) enjektiftir, tam `2 * n ^ 2`
-boyutludur (`n = 2`, `r = 4` için `8`!), ve **HER `C₁, C₂ : Matrix (Fin n) (Fin n) ℂ`** için
-tüm `C₁ ⊗ (V₁·σ) + C₂ ⊗ (V₂'·σ)` hizalı çift-kiral eğriliklerini özdeş olarak sıfırlar! -/
+For every `n : ℕ` (`r = 2n`), the embedding `(B₁, B₂) ↦ ((B₁, B₂), (0, 0), (B₂, B₁))` (`σ₁ ⊗ (B₁ α₁ + B₂ α₃) + σ₃ ⊗ (B₂ α₁ + B₁ α₃)`
+on the pairs `α₁` and `α₃`) is injective, has exact dimension `2 * n ^ 2`
+(`8` for `n = 2`, `r = 4`!), and for **EVERY `C₁, C₂ : Matrix (Fin n) (Fin n) ℂ`**
+identically annihilates all aligned bichiral curvatures `C₁ ⊗ (V₁·σ) + C₂ ⊗ (V₂'·σ)`! -/
 theorem bichiral_aligned_universal_syzygy_wall (n : ℕ) :
     let embed : (Matrix (Fin n) (Fin n) ℂ × Matrix (Fin n) (Fin n) ℂ) →ₗ[ℂ]
         (Fin 3 → Matrix (Fin n) (Fin n) ℂ × Matrix (Fin n) (Fin n) ℂ) :=
@@ -1407,11 +1405,11 @@ theorem bichiral_aligned_universal_syzygy_wall (n : ℕ) :
 
 end FourteenthNoGoBiChiralWall
 
--- === BÖLÜM 3: 3-Basamaklı EvenCohB Eğrilikleri (Step 1/2/3), SU(2,2) & Negatif χ ===
+-- === SECTION 3: 3-Step EvenCohB Curvatures (Step 1/2/3), SU(2,2) & Negative χ ===
 
 section ThreeStepEvenCohBCurvatures
 
-/-- `E²` üzerindeki 4 temel `H^{1,1}` elemanı (`EvenCohB` içinde). -/
+/-- The 4 basic `H^{1,1}` elements on `E²` (in `EvenCohB`). -/
 noncomputable def eW4B : EvenCohB := ⟨pullE (eE 0 * eE 1), pullE_eE_mul_mem_even 0 1⟩
 noncomputable def eW5B : EvenCohB := ⟨pullE (eE 2 * eE 3), pullE_eE_mul_mem_even 2 3⟩
 noncomputable def eReB : EvenCohB := ⟨pullE reG25E, pullE_reG25E_mem_even⟩
@@ -1511,7 +1509,7 @@ lemma eClean_evenCohB_helpers :
   exact ⟨hmem, ⟨hw42, hw52, hw45, hw4R, hw4I, hw5R, hw5I, hR2, hI2, hRI, hw4v, hw5v, hRv, hIv,
     hv2⟩⟩
 
-/-- Soyut `R` üzerinde genel 4-yuvalı Pauli-tensör Rank-4 Hermitian matrisi:
+/-- General 4-slot Pauli-tensor Rank-4 Hermitian matrix over abstract `R`:
 `M = ∑_{μ=0}^3 τ_μ ⊗ (v_μ · σ) + a₁(σ₁⊗I₂) + a₂(σ₂⊗I₂) + a₃(σ₃⊗I₂)`. -/
 def pauliRank4Matrix {R : Type*} [CommRing R]
     (x0 y0 z0 x1 y1 z1 x2 y2 z2 x3 y3 z3 a1 a2 a3 : R) :
@@ -1525,15 +1523,15 @@ def pauliRank4Matrix {R : Type*} [CommRing R]
      (x1 - y2, y1 + x2),         (a1 - z1, a2 - z2),
      (x0 - x3, y0 - y3),         (-a3 - z0 + z3, 0)]
 
-/-- **BASAMAK 1 (`[V₁, V₂', V₂', V₁] + e_clean`) POLİMORFİK 6 KUVVETLİ TAM İZ FORMÜLÜ
+/-- **STEP 1 (`[V₁, V₂', V₂', V₁] + e_clean`) POLYMORPHIC 6-POWER EXACT TRACE FORMULA
 (`biChiralStep1Matrix_exact_six_traces`)**:
-Her değişmeli `ℚ`-cebiri `R` üzerinde `M = pauliRank4Matrix x1 y1 z1 x2 y2 z2 x2 y2 z2 x1 y1 z1
-a1 a2 a3` için `s11 = x1²+y1²+z1²`, `s22 = x2²+y2²+z2²`, `s12 = x1*x2+y1*y2+z1*z2` olmak üzere:
+Over every commutative `ℚ`-algebra `R`, for `M = pauliRank4Matrix x1 y1 z1 x2 y2 z2 x2 y2 z2 x1 y1 z1
+a1 a2 a3` with `s11 = x1²+y1²+z1²`, `s22 = x2²+y2²+z2²`, `s12 = x1*x2+y1*y2+z1*z2`:
 1. `tr(M¹) = (0, 0)`,
 2. `tr(M²) = (4*(a1² + a2² + a3² + 2*s11 + 2*s22), 0)`,
 3. `tr(M³) = (24*(s12*(a1 + a2) + s11*a3), 0)`,
-4. `tr(M⁴)` tam kapalı `(s11, s22, s12, a1, a2, a3)` polinomudur,
-5. `tr(M⁵) = ((5/6)•(t2*t3), 0)` ve `tr(M⁶) = ((3/4)•(t2*t4) + (1/3)•t3² - (1/8)•t2³, 0)`! -/
+4. `tr(M⁴)` is a completely closed polynomial in `(s11, s22, s12, a1, a2, a3)`,
+5. `tr(M⁵) = ((5/6)•(t2*t3), 0)` and `tr(M⁶) = ((3/4)•(t2*t4) + (1/3)•t3² - (1/8)•t2³, 0)`! -/
 theorem biChiralStep1Matrix_exact_six_traces {R : Type*} [CommRing R] [Algebra ℚ R]
     (x1 y1 z1 x2 y2 z2 a1 a2 a3 : R) :
     let M := pauliRank4Matrix x1 y1 z1 x2 y2 z2 x2 y2 z2 x1 y1 z1 a1 a2 a3
@@ -1601,7 +1599,7 @@ theorem biChiralStep1Matrix_exact_six_traces {R : Type*} [CommRing R] [Algebra �
   set e10 := M2 1 0; set e11 := M2 1 1; set e12 := M2 1 2; set e13 := M2 1 3
   set e20 := M2 2 0; set e21 := M2 2 1; set e22 := M2 2 2; set e23 := M2 2 3
   set e30 := M2 3 0; set e31 := M2 3 1; set e32 := M2 3 2; set e33 := M2 3 3
-  -- `M` alt-sağ 2×2 bloğu tamamen skaler `-a3 I₂` olduğundan `M²` girdileri olağanüstü sadedir!
+  -- Since the bottom-right 2×2 block of `M` is purely scalar `-a3 I₂`, the entries of `M²` are remarkably simple!
   have he00 : e00 = (A2 + 4 * s11 + 2 * s22 + 4 * a3 * z1 + 2 * (a1 + a2) * z2, 0) := by
     ext <;> simp [e00, M2, cMat4Mul, M, pauliRank4Matrix, A2, s11, s22, Fin.sum_univ_four] <;> ring
   have he11 : e11 = (A2 + 4 * s11 + 2 * s22 - 4 * a3 * z1 - 2 * (a1 + a2) * z2, 0) := by
@@ -1693,7 +1691,7 @@ theorem biChiralStep1Matrix_exact_six_traces {R : Type*} [CommRing R] [Algebra �
         show M2 3 0 = e30 from rfl, show M2 3 1 = e31 from rfl, show M2 3 2 = e32 from rfl,
         show M2 3 3 = e33 from rfl, he00, he01, he02, he03, he10, he11, he12, he13, he20, he21,
         he22, he23, he30, he31, he32, he33]; ring
-  -- `tr(M⁵)` ve `tr(M⁶)` doğrudan `sl4_traceless_cayley_hamilton_traces` ile!
+  -- `tr(M⁵)` and `tr(M⁶)` directly via `sl4_traceless_cayley_hamilton_traces`!
   let _ : Algebra ℚ (CPair R) :=
     { algebraMap :=
         { toFun := fun q ↦ mkCPair (algebraMap ℚ R q, 0)
@@ -1749,7 +1747,7 @@ theorem biChiralStep1Matrix_exact_six_traces {R : Type*} [CommRing R] [Algebra �
     exact Prod.ext (congrArg (fun p : CPair R ↦ p.val.1) h) (congrArg (fun p : CPair R ↦ p.val.2) h)
   exact ⟨h1, h2, h3, h4, h5, h6⟩
 
-/-- Basamak 1 (`[V₁, V₂', V₂', V₁] + e_clean`) `EvenCohB` eğrilik matrisi (`215/225`). -/
+/-- Step 1 (`[V₁, V₂', V₂', V₁] + e_clean`) `EvenCohB` curvature matrix (`215/225`). -/
 noncomputable def biChiralStep1Matrix : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB) :=
   let : CommRing EvenCohB := evenSubalgebraCommRing 12
   let x1 : EvenCohB := ⟨pullA quatX1A, pullA_quat1_even_51.1⟩
@@ -1762,7 +1760,7 @@ noncomputable def biChiralStep1Matrix : Matrix (Fin 4) (Fin 4) (EvenCohB × Even
   pauliRank4Matrix x1 y1 z1 x2p y2p z2p x2p y2p z2p x1 y1 z1
     (eW4B + eReB + wA) (eW5B + eImB) (eW4B - eW5B)
 
-/-- Basamak 2 (`[V₁, V₂', V₂'^{(2,1,0)}, 0] + e_clean`) `EvenCohB` eğrilik matrisi (`220/225`). -/
+/-- Step 2 (`[V₁, V₂', V₂'^{(2,1,0)}, 0] + e_clean`) `EvenCohB` curvature matrix (`220/225`). -/
 noncomputable def biChiralStep2Matrix : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB) :=
   let : CommRing EvenCohB := evenSubalgebraCommRing 12
   let x1 : EvenCohB := ⟨pullA quatX1A, pullA_quat1_even_51.1⟩
@@ -1775,8 +1773,8 @@ noncomputable def biChiralStep2Matrix : Matrix (Fin 4) (Fin 4) (EvenCohB × Even
   pauliRank4Matrix x1 y1 z1 x2p y2p z2p z2p y2p x2p 0 0 0
     (eW4B + eReB + wA) (eW5B + eImB) (eW4B - eW5B)
 
-/-- Basamak 3 (`[V₁, V₂', V₂'^{(2,1,0)}, V₂'^{(1,2,0)}] + e_clean`) `EvenCohB` eğrilik matrisi
-(`225/225`, sıfır yarı-düzenlilik çekirdeği!). -/
+/-- Step 3 (`[V₁, V₂', V₂'^{(2,1,0)}, V₂'^{(1,2,0)}] + e_clean`) `EvenCohB` curvature matrix
+(`225/225`, zero semiregularity kernel!). -/
 noncomputable def biChiralStep3Matrix : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB) :=
   let : CommRing EvenCohB := evenSubalgebraCommRing 12
   let x1 : EvenCohB := ⟨pullA quatX1A, pullA_quat1_even_51.1⟩
@@ -2034,7 +2032,7 @@ private lemma extCoord12_pullE (b : CohE) (S : Finset (Fin 12)) :
               have := congrArg Fin.val h; dsimp [Fin.castAdd, Fin.natAdd] at this; omega
             simp only [hAer, ite_false, mul_zero]
           · rfl
-      -- Her `x : CohE` için `x * y`'yi soldan `ExteriorAlgebra.induction` ile indüktif açalım!
+      -- For every `x : CohE`, expand `x * y` inductively from the left via `ExteriorAlgebra.induction`!
       refine ExteriorAlgebra.induction (C := fun x ↦ ∀ S : Finset (Fin 12),
           extCoord 12 (pullE (x * y)) S =
             if projA12 S = ∅ then extCoord 4 (x * y) (projE12 S) else 0)
@@ -2060,10 +2058,10 @@ private lemma extCoord12_pullE (b : CohE) (S : Finset (Fin 12)) :
             rw [smul_mul_assoc, map_smul, Pi.smul_apply, smul_eq_mul]
         · exact Finset.sum_const_zero
       · intro a₁ a₂ h₁ h₂ T
-        -- `a₁ * (a₂ * y)` için `h₂` zaten tüm `T`'lerde geçerli!
-        -- `h₁` tüm `y`'ler yerine sabit `y` için verildi; bunu genel `∀ z` ile saralım!
+        -- For `a₁ * (a₂ * y)`, `h₂` already holds for all `T`!
+        -- `h₁` was given for a fixed `y` rather than all `y`; wrap it with a universal `∀ z`!
         exact by
-          -- Tekrar iç içe indüksiyon yerine `extCoord12_pullE_mul_left` ile kapatalım:
+          -- Instead of nested induction again, close via `extCoord12_pullE_mul_left`:
           clear h₁ h₂
           have hrec : ∀ a : CohE, ∀ z : CohE,
               (∀ U, extCoord 12 (pullE z) U =
@@ -2116,8 +2114,8 @@ private lemma extCoord12_pullE (b : CohE) (S : Finset (Fin 12)) :
       split_ifs <;> ring
   exact hgen b S
 
-/-- **`B_t = A_t × E²` TAM ÇARPIM KOORDİNAT TEOREMİ (`extCoord12_pullA_mul_pullE`)**:
-Her `a : CohA`, her `b : CohE` ve her `S : Finset (Fin 12)` için işaret ters çevirmeksizin:
+/-- **`B_t = A_t × E²` FULL PRODUCT COORDINATE THEOREM (`extCoord12_pullA_mul_pullE`)**:
+For every `a : CohA`, every `b : CohE`, and every `S : Finset (Fin 12)`, without sign reversal:
 `extCoord 12 (pullA a * pullE b) S = extCoord 8 a (projA12 S) * extCoord 4 b (projE12 S)`! -/
 private lemma extCoord12_pullA_mul_pullE (a : CohA) (b : CohE) (S : Finset (Fin 12)) :
     extCoord 12 (pullA a * pullE b) S = extCoord 8 a (projA12 S) * extCoord 4 b (projE12 S) := by
@@ -2258,12 +2256,12 @@ private lemma extCoord4_eBasis_top :
     rw [h1, hc0, hc1, hc2, hc3, he4]
     norm_num
 
-/-- **BASAMAK 1 `%100 SU(2,2)`, WEIL ≠ 0 VE `χ = -82432 / 15 < 0`
+/-- **STEP 1 `100% SU(2,2)`, WEIL ≠ 0 AND `χ = -82432 / 15 < 0`
 (`biChiralStep1_su22_weil_and_neg_euler`)**:
-`biChiralStep1Matrix` için:
-1. `ch₁ = 0` ve `ch₂..ch₆ ∈ su22FullHorizontalAlgebra 1` (tüm 6/6 derecede `%100 SU(2,2)`!),
-2. `intB (ch₂ * weilReA * volE) = -64 ≠ 0` ve `intB (ch₃ * weilImA * reG25E) = 64 ≠ 0`,
-3. HRR öz-Euler karakteristiği **`χ = -82432 / 15 < 0`**! -/
+For `biChiralStep1Matrix`:
+1. `ch₁ = 0` and `ch₂..ch₆ ∈ su22FullHorizontalAlgebra 1` (`100% SU(2,2)` in all 6/6 degrees!),
+2. `intB (ch₂ * weilReA * volE) = -64 ≠ 0` and `intB (ch₃ * weilImA * reG25E) = 64 ≠ 0`,
+3. HRR self-Euler characteristic **`χ = -82432 / 15 < 0`**! -/
 theorem biChiralStep1_su22_weil_and_neg_euler :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := biChiralStep1Matrix
@@ -2316,7 +2314,7 @@ theorem biChiralStep1_su22_weil_and_neg_euler :
   have ht6p := congrArg Prod.fst ht6
   dsimp only at ht2p ht3p ht4p ht5p ht6p
   have hM_def : M = pauliRank4Matrix x1 y1 z1 x2p y2p z2p x2p y2p z2p x1 y1 z1 a1 a2 a3 := rfl
-  -- 1. `%100 SU(2,2)` (6/6 derece!):
+  -- 1. `100% SU(2,2)` (6/6 degrees!):
   have hsu22 : ch2 ∈ su22FullHorizontalAlgebra 1 ∧ ch3 ∈ su22FullHorizontalAlgebra 1 ∧
       ch4 ∈ su22FullHorizontalAlgebra 1 ∧ ch5 ∈ su22FullHorizontalAlgebra 1 ∧
       ch6 ∈ su22FullHorizontalAlgebra 1 := by
@@ -2353,7 +2351,7 @@ theorem biChiralStep1_su22_weil_and_neg_euler :
         (Subalgebra.smul_mem _ (pow_mem h2m 3) _)
     exact ⟨Subalgebra.smul_mem _ h2m _, Subalgebra.smul_mem _ h3m _, Subalgebra.smul_mem _ h4m _,
       Subalgebra.smul_mem _ h5m _, Subalgebra.smul_mem _ h6m _⟩
-  -- 2. `a₁, a₂, a₃` karesel ilişkileri ve `s11, s22p, s12p` sadeleşmeleri:
+  -- 2. Quadratic relations for `a₁, a₂, a₃` and simplifications of `s11, s22p, s12p`:
   have hs12_wA : s12p * wA = 0 := by
     dsimp only [s12p, wA]; rw [hs12p, ← hs12_orig]; exact hs12_wA_orig
   have hs11_s12 : s11 * s12p = 0 := by
@@ -2372,7 +2370,7 @@ theorem biChiralStep1_su22_weil_and_neg_euler :
     dsimp only [a1, a2]; linear_combination hw45 + hw4I + hw5R + hRI
   have h12_sum : s12p * (a1 + a2) = s12p * (eW4B + eW5B + eReB + eImB) := by
     dsimp only [a1, a2]; linear_combination hs12_wA
-  -- Sade `t2, t3, t4` ifadeleri (yalnızca `s11, wA, s12p` ve `E²` tabanı cinsinden!):
+  -- Simplified `t2, t3, t4` expressions (solely in terms of `s11, wA, s12p` and the `E²` basis!):
   have ht2_eq : (cMat4Trace (cMat4Pow M 2)).1 =
       8 * s11 - 4 * wA ^ 2 + 8 * wA * (eW4B + eReB) - 24 * vE := by
     rw [hM_def, ht2p, hA2_eq]
@@ -2383,7 +2381,7 @@ theorem biChiralStep1_su22_weil_and_neg_euler :
     rw [hM_def, ht3p]
     change 24 * (s12p * (a1 + a2) + s11 * a3) = _
     rw [h12_sum]; dsimp only [a3]; ring
-  -- 3. Weil eşleşmeleri:
+  -- 3. Weil pairings:
   have hch2_wRe : intB (ch2.val * (pullA weilReA * pullE volE)) = -64 := by
     dsimp only [ch2]; rw [ht2_eq]
     have hv0 : ∀ e : EvenCohB, e * vE = 0 →
@@ -2439,7 +2437,7 @@ theorem biChiralStep1_su22_weil_and_neg_euler :
       rw [Algebra.smul_def, map_neg, map_ofNat, mul_assoc, mul_assoc, hcomm2]
     rw [hstep, map_smul, map_smul, hs12_wIm, smul_eq_mul, smul_eq_mul]; norm_num
   -- 4. Kesin HRR `χ = -82432 / 15 < 0`!
-  -- `ht4_simp`, `t2*t4`, `t3^2`, `t2^3` üst integrallerini `vE` katsayısıyla hesaplayalım:
+  -- Compute the top integrals of `ht4_simp`, `t2*t4`, `t3^2`, `t2^3` with the `vE` coefficient:
   have ht4_eq : (cMat4Trace (cMat4Pow M 4)).1 =
       32 * s11 ^ 2 - 32 * s11 * wA ^ 2 - 12 * wA ^ 4 +
       (64 * s11 * wA - 48 * wA ^ 3) * (eW4B + eReB) - 32 * wA ^ 3 * (eW5B + eImB) -
@@ -2462,7 +2460,7 @@ theorem biChiralStep1_su22_weil_and_neg_euler :
       linear_combination 4 * wA ^ 2 * h_e4R_sq - 24 * wA * (hw4v + hRv) + 36 * hv2
     rw [hA2_sq]
     linear_combination 32 * h_s12_e3
-  -- Şimdi 3 üst integrali hesaplayalım: `int(t3^2)`, `int(t2*t4)`, `int(t2^3)`!
+  -- Now compute the 3 top integrals: `int(t3^2)`, `int(t2*t4)`, `int(t2^3)`!
   have hint_t3_sq : intB ((cMat4Trace (cMat4Pow M 3)).1 ^ 2).val = -73728 := by
     rw [ht3_eq]
     have heA : (eW4B + eW5B + eReB + eImB) ^ 2 = -2 * vE := by
@@ -2554,7 +2552,7 @@ theorem biChiralStep1_su22_weil_and_neg_euler :
     dsimp only [χ]; rw [hch6, hch24, hch33]; norm_num
   exact ⟨ht1, hsu22, hch2_wRe, hch3_wIm, hchi, by rw [hchi]; norm_num⟩
 
--- === `EvenCohB` 6-Bileşenli Hesaplanabilir `ℤ`-Cebir Motoru (Basamak 2 & 3 İzleri!) ===
+-- === `EvenCohB` 6-Component Computable `ℤ`-Algebra Engine (Step 2 & 3 Traces!) ===
 
 private abbrev FrmZ := List (Nat × ℤ)
 private abbrev B6Z := FrmZ × FrmZ × FrmZ × FrmZ × FrmZ × FrmZ
@@ -3318,12 +3316,12 @@ private def step3AuditCheck : Bool :=
 
 private lemma step3AuditCheck_true : step3AuditCheck = true := by decide +kernel
 
-/-- **BASAMAK 2 `5/6 SU(2,2)` (`ch₁, ch₂, ch₃, ch₅, ch₆`), WEIL ≠ 0 VE `χ = -4864 / 3 < 0`
+/-- **STEP 2 `5/6 SU(2,2)` (`ch₁, ch₂, ch₃, ch₅, ch₆`), WEIL ≠ 0 AND `χ = -4864 / 3 < 0`
 (`biChiralStep2_su22_fiveOfSix_and_neg_euler`)**:
-Tek-yuvalı permütasyon bükümlü `biChiralStep2Matrix = [V₁, V₂', V₂'^{(2,1,0)}, 0] + e_clean` için:
-1. `ch₁ = 0` ve `ch₂, ch₃, ch₅, ch₆ ∈ su22FullHorizontalAlgebra 1` (**`5/6` derecede `SU(2,2)`**!),
-2. `intB (ch₂ * weilReA * volE) = -32 ≠ 0` ve `intB (ch₃ * weilImA * reG25E) = 64 ≠ 0`,
-3. HRR öz-Euler karakteristiği **`χ = -4864 / 3 < 0`**! -/
+For the single-slot permutation-twisted `biChiralStep2Matrix = [V₁, V₂', V₂'^{(2,1,0)}, 0] + e_clean`:
+1. `ch₁ = 0` and `ch₂, ch₃, ch₅, ch₆ ∈ su22FullHorizontalAlgebra 1` (**`SU(2,2)` in `5/6` degrees**!),
+2. `intB (ch₂ * weilReA * volE) = -32 ≠ 0` and `intB (ch₃ * weilImA * reG25E) = 64 ≠ 0`,
+3. HRR self-Euler characteristic **`χ = -4864 / 3 < 0`**! -/
 theorem biChiralStep2_su22_fiveOfSix_and_neg_euler :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := biChiralStep2Matrix
@@ -3560,12 +3558,12 @@ theorem biChiralStep2_su22_fiveOfSix_and_neg_euler :
     dsimp only [χ]; rw [hc6, hc24, hc33]; norm_num
   exact ⟨htr1, ⟨hch2m, hch3m, hch5m, hch6m⟩, hch2_wRe, hch3_wIm, hchi, by rw [hchi]; norm_num⟩
 
-/-- **BASAMAK 3 `ch₁, ch₂, ch₆ SU(2,2)`, WEIL ≠ 0 VE `χ = -26368 / 5 < 0`
+/-- **STEP 3 `ch₁, ch₂, ch₆ SU(2,2)`, WEIL ≠ 0 AND `χ = -26368 / 5 < 0`
 (`biChiralStep3_su22_weil_and_neg_euler`)**:
-İki-yuvalı bükümlü `biChiralStep3Matrix = [V₁, V₂', V₂'^{(2,1,0)}, V₂'^{(1,2,0)}] + e_clean` için:
-1. `ch₁ = 0` ve `ch₂, ch₆ ∈ su22FullHorizontalAlgebra 1`,
-2. `intB (ch₂ * weilReA * volE) = -32 ≠ 0` ve `intB (ch₃ * weilImA * reG25E) = 64 ≠ 0`,
-3. HRR öz-Euler karakteristiği **`χ = -26368 / 5 < 0`**! -/
+For the two-slot twisted `biChiralStep3Matrix = [V₁, V₂', V₂'^{(2,1,0)}, V₂'^{(1,2,0)}] + e_clean`:
+1. `ch₁ = 0` and `ch₂, ch₆ ∈ su22FullHorizontalAlgebra 1`,
+2. `intB (ch₂ * weilReA * volE) = -32 ≠ 0` and `intB (ch₃ * weilImA * reG25E) = 64 ≠ 0`,
+3. HRR self-Euler characteristic **`χ = -26368 / 5 < 0`**! -/
 theorem biChiralStep3_su22_weil_and_neg_euler :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := biChiralStep3Matrix
@@ -3783,35 +3781,35 @@ theorem biChiralStep3_su22_weil_and_neg_euler :
 end ThreeStepEvenCohBCurvatures
 
 
--- === BÖLÜM 4: Gerçek hodgeOpB Yarı-Düzenlilik Merdiveni (215 -> 220 -> 225, ker = 0) ===
+-- === SECTION 4: Real hodgeOpB Semiregularity Ladder (215 -> 220 -> 225, ker = 0) ===
 
 section TrueHodgeOpBSemiregularityStaircase
 
--- === 4A: Gerçek hodgeOpB (0,2)-Formları, Sektör Haritaları & Cayley–Hamilton Kapanışı ===
+-- === 4A: Real hodgeOpB (0,2)-Forms, Sector Maps & Cayley–Hamilton Closure ===
 
-/-- Gerçek `hodgeOpB` `(0,1)`-formları on `B_t = A_t × E²`:
+/-- Real `hodgeOpB` `(0,1)`-forms on `B_t = A_t × E²`:
 `dzbarB k = eB (2k) - i · eB (2k+1)`. -/
 noncomputable def dzbarB (k : Fin 6) : CohB × CohB :=
   (eB ⟨2 * k.val, by omega⟩, -eB ⟨2 * k.val + 1, by omega⟩)
 
-/-- `H^{0,2}(B_t, ℂ)` temel `(0,2)`-form çifti `dzbarB i ∧ dzbarB j`. -/
+/-- Basic `(0,2)`-form pair `dzbarB i ∧ dzbarB j` in `H^{0,2}(B_t, ℂ)`. -/
 noncomputable def dzbarPairB (i j : Fin 6) : CohB × CohB :=
   cmulB (dzbarB i) (dzbarB j)
 
-/-- `EE`-sektörü `(0,2)`-tabanı (`1` form: `d\bar{z}_4 ∧ d\bar{z}_5`). -/
+/-- `EE`-sector `(0,2)`-basis (`1` form: `d\bar{z}_4 ∧ d\bar{z}_5`). -/
 noncomputable def eePairB : Fin 1 → CohB × CohB := ![dzbarPairB 4 5]
 
-/-- `AA`-sektörü `(0,2)`-tabanı (`6` form: `d\bar{z}_a ∧ d\bar{z}_b`, `0 ≤ a < b < 4`). -/
+/-- `AA`-sector `(0,2)`-basis (`6` forms: `d\bar{z}_a ∧ d\bar{z}_b`, `0 ≤ a < b < 4`). -/
 noncomputable def aaPairB : Fin 6 → CohB × CohB :=
   ![dzbarPairB 0 1, dzbarPairB 0 2, dzbarPairB 0 3,
     dzbarPairB 1 2, dzbarPairB 1 3, dzbarPairB 2 3]
 
-/-- `AE`-sektörü `(0,2)`-tabanı (`8` form: `d\bar{z}_a ∧ d\bar{z}_{4+e}`). -/
+/-- `AE`-sector `(0,2)`-basis (`8` forms: `d\bar{z}_a ∧ d\bar{z}_{4+e}`). -/
 noncomputable def aePairB : Fin 8 → CohB × CohB :=
   ![dzbarPairB 0 4, dzbarPairB 0 5, dzbarPairB 1 4, dzbarPairB 1 5,
     dzbarPairB 2 4, dzbarPairB 2 5, dzbarPairB 3 4, dzbarPairB 3 5]
 
-/-- Tam `15`-boyutlu `H^{0,2}(B_t, ℂ)` tabanı (`EE ⊕ AA ⊕ AE`). -/
+/-- Full `15`-dimensional `H^{0,2}(B_t, ℂ)` basis (`EE ⊕ AA ⊕ AE`). -/
 noncomputable def allH02PairB : Fin 15 → CohB × CohB :=
   ![dzbarPairB 4 5,
     dzbarPairB 0 1, dzbarPairB 0 2, dzbarPairB 0 3,
@@ -3819,19 +3817,19 @@ noncomputable def allH02PairB : Fin 15 → CohB × CohB :=
     dzbarPairB 0 4, dzbarPairB 0 5, dzbarPairB 1 4, dzbarPairB 1 5,
     dzbarPairB 2 4, dzbarPairB 2 5, dzbarPairB 3 4, dzbarPairB 3 5]
 
-/-- `sl₄(ℂ)` için `15` izsiz tensör Pauli matrisi (`σ_μ ⊗ σ_ν`, `(μ, ν) ≠ (0, 0)`). -/
+/-- The `15` traceless tensor Pauli matrices for `sl₄(ℂ)` (`σ_μ ⊗ σ_ν`, `(μ, ν) ≠ (0, 0)`). -/
 noncomputable def pauli15C (p : Fin 15) : Matrix (Fin 4) (Fin 4) ℂ :=
   pauli4C ⟨(p.val + 1) / 4, by omega⟩ ⟨(p.val + 1) % 4, by omega⟩
 
-/-- `CohB × CohB` karmaşık formunun `S : Finset (Fin 12)` koordinatı (`ℂ` içinde). -/
+/-- The `S : Finset (Fin 12)` coordinate (in `ℂ`) of a complex form in `CohB × CohB`. -/
 noncomputable def extCoordC12 (x : CohB × CohB) (S : Finset (Fin 12)) : ℂ :=
   (extCoord 12 x.1 S : ℂ) + Complex.I * (extCoord 12 x.2 S : ℂ)
 
-/-- `CohE × CohE` karmaşık formunun `S : Finset (Fin 4)` koordinatı (`ℂ` içinde). -/
+/-- The `S : Finset (Fin 4)` coordinate (in `ℂ`) of a complex form in `CohE × CohE`. -/
 noncomputable def extCoordC4 (x : CohE × CohE) (S : Finset (Fin 4)) : ℂ :=
   (extCoord 4 x.1 S : ℂ) + Complex.I * (extCoord 4 x.2 S : ℂ)
 
-/-- Tek `q : ℕ` kuvvetinde `σ_q : H^{0,2}_sec ⊗ sl₄(ℂ) → H^*(B_t, ℂ)` yarı-düzenlilik haritası. -/
+/-- Semiregularity map `σ_q : H^{0,2}_sec ⊗ sl₄(ℂ) → H^*(B_t, ℂ)` at a single power `q : ℕ`. -/
 noncomputable def semiregSectorAtPow {k : ℕ} (forms : Fin k → CohB × CohB)
     (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB)) (q : ℕ) :
     (Fin k × Fin 15 → ℂ) →ₗ[ℂ] (Finset (Fin 12) → ℂ) where
@@ -3847,7 +3845,7 @@ noncomputable def semiregSectorAtPow {k : ℕ} (forms : Fin k → CohB × CohB)
     ext S
     simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum, mul_assoc]
 
-/-- Birleştirilmiş `q ∈ {1, 2, 3}` sektör yarı-düzenlilik haritası (`Fin k × Fin 15 → ℂ`). -/
+/-- Combined `q ∈ {1, 2, 3}` sector semiregularity map (`Fin k × Fin 15 → ℂ`). -/
 noncomputable def semiregSectorMap {k : ℕ} (forms : Fin k → CohB × CohB)
     (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB)) :
     (Fin k × Fin 15 → ℂ) →ₗ[ℂ] (Fin 3 × Finset (Fin 12) → ℂ) where
@@ -3855,7 +3853,7 @@ noncomputable def semiregSectorMap {k : ℕ} (forms : Fin k → CohB × CohB)
   map_add' u v := by ext ⟨q, S⟩; simp only [Pi.add_apply, map_add]
   map_smul' c v := by ext ⟨q, S⟩; simp only [Pi.smul_apply, map_smul, RingHom.id_apply]
 
-/-- Tam `225`-boyutlu `H^{0,2}(B_t, ℂ) ⊗ sl₄(ℂ)` gerçek `hodgeOpB` yarı-düzenlilik haritası. -/
+/-- Full `225`-dimensional `H^{0,2}(B_t, ℂ) ⊗ sl₄(ℂ)` real `hodgeOpB` semiregularity map. -/
 noncomputable def semiregFullMap (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB)) :
     (Fin 15 × Fin 15 → ℂ) →ₗ[ℂ] (Fin 3 × Finset (Fin 12) → ℂ) :=
   semiregSectorMap allH02PairB M
@@ -4135,7 +4133,7 @@ private lemma semiregSectorAtPow_all_q {k : ℕ} (forms : Fin k → CohB × CohB
       rw [ha, hb, ih (q - 2) (by omega), ih (q - 3) (by omega), ih (q - 4) (by omega)]
       simp
 
--- === 4B: CPair (ZMod 7) LU Determinant Kaldırması & Seyrek Sertifika Doğruluğu ===
+-- === 4B: CPair (ZMod 7) LU Determinant Lifting & Sparse Certificate Correctness ===
 
 private lemma cPair_zero_val {R : Type*} [CommRing R] : (0 : CPair R).val = (0, 0) := rfl
 private lemma cPair_zero_fst {R : Type*} [CommRing R] : ((0 : CPair R).val).1 = 0 := rfl
@@ -4766,7 +4764,7 @@ private def checkStepFn (tab : Nat → Nat → Nat → List Nat) (sec r k : Nat)
   rows.all (· < 12288) && cols.all (· < k * 15) &&
   checkLUShape r 0 L U && checkRowsFn tab sec cols U rows L
 
--- === 4C: E² (Fin 4) Tabanı, ePairs4 Doğruluğu & 3-Sektörlü E²-Hodge Ayrışımı ===
+-- === 4C: E² (Fin 4) Basis, ePairs4 Correctness & 3-Sector E²-Hodge Decomposition ===
 
 private noncomputable def prodBits4 : List (Fin 4) → Nat → CohE
   | [], _ => 1
@@ -5239,7 +5237,7 @@ private lemma ePairs4_sum_sound (_k : Fin 4) (_mE : Fin 16) (f : Fin 6 → CPair
       rw [natToF49_f49Add hce (ePairs4_lookup_lt t.val rest fun x hx ↦ (hrest x hx).2), add_mul]
     · simp only [hst, beq_iff_eq, ite_false, zero_mul, zero_add]
 
--- E²-Hodge türevi operatörü ve 3 sektörlü özdeğer ayrışımı
+-- E²-Hodge derivation operator and 3-sector eigenvalue decomposition
 private noncomputable def e2DerivCoord :
     (Fin 3 × Finset (Fin 12) → ℂ) →ₗ[ℂ] (Fin 3 × Finset (Fin 12) → ℂ) where
   toFun f := fun ⟨q, S⟩ ↦
@@ -5453,7 +5451,7 @@ private lemma three_sector_decoupling_finrank
     rw [Module.finrank_prod, Module.finrank_prod]; omega
   exact ⟨hker, by omega, hker_dim⟩
 
--- === 4D: Birleşik FrmCZ / MatCZ Motoru, B6-Kuvvet Açılımı & Çekirdek Bağımsızlığı ===
+-- === 4D: Unified FrmCZ / MatCZ Engine, B6-Power Expansion & Kernel Independence ===
 
 private abbrev RowCZ := FrmCZ × FrmCZ × FrmCZ × FrmCZ
 private abbrev MatCZ := RowCZ × RowCZ × RowCZ × RowCZ
@@ -5694,7 +5692,7 @@ private lemma matEqCZ_eq {A B : MatCZ} (h : matEqCZ A B = true) : A = B := by
     ⟨⟨⟨r20,r21⟩,r22⟩,r23⟩⟩,⟨⟨⟨r30,r31⟩,r32⟩,r33⟩⟩
   subst r00 r01 r02 r03 r10 r11 r12 r13 r20 r21 r22 r23 r30 r31 r32 r33; rfl
 
--- `evalCZ` ve temel doğruluk lemmaları
+-- `evalCZ` and basic correctness lemmas
 private def formValidCZ (f : FrmCZ) : Prop := ∀ x ∈ f, x.1 < 256
 private def formEvenCZ (f : FrmCZ) : Prop := ∀ x ∈ f, x.1 < 256 ∧ popLen 8 x.1 % 2 = 0
 
@@ -6109,7 +6107,7 @@ private lemma sumPreA_sound (dzZ : FrmCZ) (f : FrmCZ) (mA : Nat) :
           natToF49_f49Mul (zToF49_lt r1 i1) hc_lt, natToF49_zToF49, hcoeff, ih, map_neg, map_mul]
     · rw [sumPreA_cons_gt hle]; simp only [hle, ite_false, map_zero, zero_add]; exact ih
 
--- === 4E: Polimorfik Bölünmüş Eğrilik M^1, M^2, M^3 & MatCZ İz Köprüsü ===
+-- === 4E: Polymorphic Split Curvature M^1, M^2, M^3 & MatCZ Trace Bridge ===
 
 private def mkMat4R {R : Type*} [CommRing R] (K : Matrix (Fin 4) (Fin 4) (ℤ × ℤ)) :
     Matrix (Fin 4) (Fin 4) (CPair R) :=
@@ -6281,7 +6279,7 @@ private lemma splitMat_pow_1_2_3 {R : Type*} [CommRing R]
     abel
   exact ⟨hM2, hM3⟩
 
--- MatCZ indeksleme & `EvenCohB` bağlantısı
+-- MatCZ indexing & `EvenCohB` connection
 private def rowCZGet (r : RowCZ) : Fin 4 → FrmCZ
   | 0 => r.1 | 1 => r.2.1 | 2 => r.2.2.1 | 3 => r.2.2.2
 private def matCZGet (A : MatCZ) : Fin 4 → Fin 4 → FrmCZ
@@ -6552,7 +6550,7 @@ private lemma pauli15C_eq_p15Z (p : Fin 15) (i j : Fin 4) :
   congr 1
   exact cPair_ext (by fin_cases i <;> fin_cases j <;> rfl) (by fin_cases i <;> fin_cases j <;> rfl)
 
--- `trP15CZ` ve `trP15ConstZ` doğruluk köprüleri (tam `ℂ`-koordinatlı Pauli izi!)
+-- `trP15CZ` and `trP15ConstZ` correctness bridges (full `ℂ`-coordinate Pauli trace!)
 private lemma trP15CZ_matches (p : Fin 15) (A : MatCZ) (hA : matEvenCZ A)
     (dzA : CohA × CohA) (S : Finset (Fin 8)) :
     (∑ i : Fin 4, ∑ j : Fin 4, pauli15C p i j *
@@ -6667,7 +6665,7 @@ private lemma vecCons_mk_zero {α : Type} {n : ℕ} (a : α) (u : Fin n → α) 
 private lemma vecCons_mk_succ {α : Type} {n k : ℕ} (a : α) (u : Fin n → α) (h : k + 1 < n + 1) :
     Matrix.vecCons a u ⟨k + 1, h⟩ = u ⟨k, Nat.lt_of_succ_lt_succ h⟩ := rfl
 
--- `mkMatCZ` polimorfik eşleme teoremi (Step 1, Step 2, Step 3'ü tek seferde bağlar!)
+-- `mkMatCZ` polymorphic matching theorem (connects Step 1, Step 2, Step 3 all at once!)
 private lemma toCPairMat_pauliRank4_eq_split
     (x0 y0 z0 x1 y1 z1 x2 y2 z2 x3 y3 z3 : List (Nat × ℤ))
     (hx0 : evalA x0 ∈ evenSubalgebra 8) (hy0 : evalA y0 ∈ evenSubalgebra 8)
@@ -6734,7 +6732,7 @@ private lemma toCPairMat_pauliRank4_eq_split
         mul_one, mul_zero, add_zero, zero_add, sub_zero, neg_zero]
   all_goals abel
 
--- Sektör formlarının `pullA * pullE` ayrışımı!
+-- `pullA * pullE` decomposition of sector forms!
 private lemma pullA_mul_pullE_cmulB (a1 a2 : CohA) (b1 b2 : CohE)
     (ha1 : a1 ∈ evenSubalgebra 8) (ha2 : a2 ∈ evenSubalgebra 8)
     (c1 c2 : CohA) (d1 d2 : CohE) :
@@ -6767,7 +6765,7 @@ private lemma extCoordC12_tensor (a : CohA × CohA) (b : CohE × CohE) (S : Fins
     Rat.cast_sub, Rat.cast_add, Rat.cast_mul]
   ring_nf; simp only [Complex.I_sq]; ring
 
--- `dzbarPairB` lerinin `pullA * pullE` ve `dzAAZ / dzAEZ / (1,0)` eşlemeleri
+-- `pullA * pullE` and `dzAAZ / dzAEZ / (1,0)` matchings of `dzbarPairB`
 private lemma dzbarA_evalCZ_eq (a : Fin 4) :
     evalCZ (dzAEZ a.val) = dzbarA a := by
   have h0 : basisA 1 = eA 0 := by simp [basisA, prodBitsA]
@@ -6860,7 +6858,7 @@ private lemma sector_forms_tensor :
         hdzA0, hdzA1, hdzA2, hdzA3, hdzE0, hdzE1]
       ext <;> simp [cmulB, dzEOfKind]
 
--- Ana B6 değerlendirme formülü: her `M = MA + E_mat` için `semiregSectorMap` = `tabZ` açılımı!
+-- Main B6 evaluation formula: `semiregSectorMap` = `tabZ` expansion for every `M = MA + E_mat`!
 private lemma semiregSectorMap_eq_trTabZ
     (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB))
     (MA MA2 MA3 cv3 mk1 mk2 mk3 mk4 : MatCZ)
@@ -6943,7 +6941,7 @@ private lemma semiregSectorMap_eq_trTabZ
     rw [sq]; exact evalMatEvenB_mul MA MA MA2 hMA hMA hMA2 hsq
   have hMA_cb : evalMatEvenB MA hMA ^ 3 = evalMatEvenB MA3 hMA3 := by
     rw [pow_succ, hMA_sq]; exact evalMatEvenB_mul MA2 MA MA3 hMA2 hMA hMA3 hcb
-  -- `formEvenCZ` koruması: `scaleCZ`, `mergeAddCZ`, `lmKCZ`, `rmKCZ`, `matAddCZ`, `matScaleCZ`
+  -- `formEvenCZ` preservation: `scaleCZ`, `mergeAddCZ`, `lmKCZ`, `rmKCZ`, `matAddCZ`, `matScaleCZ`
   have hfe_scale : ∀ cr ci f, formEvenCZ f → formEvenCZ (scaleCZ cr ci f) := by
     intro cr ci f hf; induction f with
     | nil => intro x hx; simp [scaleCZ] at hx
@@ -7006,7 +7004,7 @@ private lemma semiregSectorMap_eq_trTabZ
       exact hfe_merge _ _ (hfe_merge _ _ (hfe_scale _ _ _ (hA i 0)) (hfe_scale _ _ _ (hA i 1)))
         (hfe_merge _ _ (hfe_scale _ _ _ (hA i 2)) (hfe_scale _ _ _ (hA i 3)))
   rcases matCGet_K_eq with ⟨hK1, hK2, hK3, hK4⟩
-  -- Herhangi bir B6 ayrışımı terimi için koordinat değerlendirme yardımcısı
+  -- Coordinate evaluation helper for any B6 decomposition term
   have heval_B6_term : ∀ (fA : CohA × CohA) (kE : Fin 4) (t : Fin 6)
       (A : MatCZ) (hA : matEvenCZ A) (p : Fin 15) (S : Finset (Fin 12)),
       (∑ i : Fin 4, ∑ j : Fin 4, pauli15C p i j *
@@ -7331,7 +7329,7 @@ private lemma semiregSectorMap_eq_trTabZ
     rw [beq_iff_eq.mp (hps ht20 p), beq_iff_eq.mp (hps ht21 p), beq_iff_eq.mp (hps ht22 p),
       beq_iff_eq.mp (hps ht23 p), beq_iff_eq.mp (hps ht24 p), beq_iff_eq.mp (hps ht25 p)]
 
--- Genel `checkStepFn` doğruluk teoremi: `checkStepFn = true → r ≤ finrank (range σ_sec)`!
+-- General `checkStepFn` correctness theorem: `checkStepFn = true → r ≤ finrank (range σ_sec)`!
 private lemma semiregSector_finrank_ge_of_checkStepFn
     (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB))
     (tabZ : Nat → Nat → Nat → FrmCZ) (tab7 : Nat → Nat → Nat → List Nat)
@@ -7530,7 +7528,7 @@ private lemma semiregSector_finrank_ge_of_checkStepFn
       evalRowP (computeARowFn tab7 sec (rows.get ⟨i.val, by omega⟩) cols) j.val
     dsimp only [computeARowFn]
     rw [hevA]
-    -- `cPairZToF49 (A_Z i j) = natToF49 (entryTab ...)` eşleşmesi
+    -- `cPairZToF49 (A_Z i j) = natToF49 (entryTab ...)` matching
     dsimp only [A_Z, Matrix.of_apply, entryTab]
     rw [map_sum]
     have hdzA_eq := hdzA7 (colA j)
@@ -7619,7 +7617,7 @@ private lemma semiregSector_finrank_ge_of_checkStepFn
     dsimp only [U_mat, Matrix.of_apply]
     simpa only [zero_add] using (hLUprop i.val (by omega)).2.2.2
 
--- Tam 3-sektörlü `E²`-Hodge ayrışımı teoremi (her `M = MA + E_mat` için!)
+-- Full 3-sector `E²`-Hodge decomposition theorem (for every `M = MA + E_mat`!)
 private lemma semiregFullMap_sector_decoupling_of_tab
     (M : Matrix (Fin 4) (Fin 4) (EvenCohB × EvenCohB))
     (tabZ : Nat → Nat → Nat → FrmCZ)
@@ -7789,7 +7787,7 @@ private lemma semiregFullMap_sector_decoupling_of_tab
     exact eK.finrank_eq
   rw [hrg_eq, hker_eq]; exact ⟨hrg, hkr⟩
 
--- Kesin `ℤ[i]` AA-çekirdek vektörü doğruluğu ve köşegen doğrusal bağımsızlık!
+-- Exact `ℤ[i]` AA-kernel vector correctness and diagonal linear independence!
 private noncomputable def kerVecToC (vec : List (Nat × ℤ × ℤ)) : Fin 6 × Fin 15 → ℂ := fun ⟨a, p⟩ ↦
   vec.foldr (fun x acc ↦
     if x.1 = a.val * 15 + p.val then cPairZToC (mkCPair (x.2.1, x.2.2)) + acc else acc) 0
@@ -13149,7 +13147,7 @@ private def lu_s3_ae_U : List (List Nat) := [
   [5860]
 ]
 
--- === 4F: Çekirdek Doğrulamaları (decide +kernel) & 3-Basamaklı Kesin Rank/Çekirdek Teoremleri ===
+-- === 4F: Kernel Verifications (decide +kernel) & 3-Step Exact Rank/Kernel Theorems ===
 
 private lemma hmk_s1 :
     matEqCZ (mkMatCZ zX1 zY1 zZ1 zX2p zY2p zZ2p zX2p zY2p zZ2p zX1 zY1 zZ1) mCZ_s1_lit = true :=
@@ -13280,7 +13278,7 @@ private lemma hlu_s3_ae :
     checkStepFn trTab_s3 2 120 8 lu_s3_ae.1 lu_s3_ae.2.1 lu_s3_ae.2.2.1 lu_s3_ae.2.2.2 = true :=
   by decide +kernel
 
--- Ortak yardımcı: her basamakta `tab_ev`, `EE/AA/AE` açılımları ve alt sınırları üretir!
+-- Common helper: produces `tab_ev`, `EE/AA/AE` expansions, and lower bounds at each step!
 private lemma tabEven_of_chk (tabZ : Nat → Nat → Nat → FrmCZ)
     (h : [0, 1, 2].all (fun q0 => [0, 1, 2, 3, 4, 5].all (fun t => (List.range 15).all (fun p =>
       (tabZ q0 t p).all (fun x => x.1 < 256 && popLen 8 x.1 % 2 == 0)))) = true) :
@@ -13579,17 +13577,17 @@ private lemma biChiralStep3_semireg_exact :
     Submodule.finrank_eq_zero.mp hker0
   exact ⟨hEE, hEEk, hAE, hAEk, hAA_eq, hAA_ker, by omega, hkerBot⟩
 
--- === BÖLÜM 5: 14. NO-GO Duvarı, 3-Basamaklı Semiregülerlik Merdiveni & Faz 53A Ana Sentezi ===
+-- === SECTION 5: 14th NO-GO Wall, 3-Step Semiregularity Ladder & Phase 53A Master Synthesis ===
 
-/-- **14. NO-GO DUVARI — HİZALI ÇİFT-KİRAL EĞRİLİKLERDE `ker_AA ≥ 8` (EVRENSEL) VE `ker_AA = 10`
+/-- **14TH NO-GO WALL — `ker_AA ≥ 8` (UNIVERSAL) AND `ker_AA = 10` IN ALIGNED BI-CHIRAL CURVATURES
 (`weilSixfold_fourteenth_nogo_aligned_bichiral_ker_ge_eight_and_ten`)**:
-1. `H^{0,2}(A_t, ℂ)` üzerinde hem `(V₁, V₂)` hem de `(V₁, V₂')` için kesin 2 boyutlu kiral
-   yok-ediciler vardır (`V₂` üçüncü üçlü olarak eklenince kırılırlar).
-2. Her rank-`2n` hizalı çift-kiral eğrilikte evrensel `2 n²` boyutlu `q = 1` syzygy duvarı
-   (`n = 2`, `r = 4` için `≥ 8`!) oluşur.
-3. Jenerik `%100 SU(2,2)`-değişmez çift-kiral Basamak 1 tanığı `biChiralStep1Matrix` üzerinde
-   gerçek `hodgeOpB` yarı-düzenlilik haritasının `AA` rankı tam `80/90` ve çekirdeği tam
-   **`10`** boyutludur (`q` tüm doğal sayılarda Cayley–Hamilton ile stabilize olur)! -/
+1. On `H^{0,2}(A_t, ℂ)`, there are exact 2-dimensional chiral annihilators for both `(V₁, V₂)` and `(V₁, V₂')`
+   (they break when `V₂` is added as a third triple).
+2. In every rank-`2n` aligned bi-chiral curvature, a universal `2 n²`-dimensional `q = 1` syzygy wall
+   (`≥ 8` for `n = 2`, `r = 4`!) arises.
+3. On the generic `%100 SU(2,2)`-invariant bi-chiral Step 1 witness `biChiralStep1Matrix`,
+   the `AA` rank of the genuine `hodgeOpB` semiregularity map is exact `80/90` and its kernel is exact
+   **`10`**-dimensional (`q` stabilizes across all natural numbers by Cayley–Hamilton)! -/
 theorem weilSixfold_fourteenth_nogo_aligned_bichiral_ker_ge_eight_and_ten :
     (cmulA (quatX1A, 0) quatAlpha1 + cmulA (quatZ1A, 0) quatAlpha3 = (0, 0) ∧
      cmulA (quatX1A, 0) quatAlpha3 + cmulA (quatZ1A, 0) quatAlpha1 = (0, 0) ∧
@@ -13614,13 +13612,13 @@ theorem weilSixfold_fourteenth_nogo_aligned_bichiral_ker_ge_eight_and_ten :
   · intro v hv q
     exact semiregSectorAtPow_all_q aaPairB biChiralStep1Matrix hTr1 v hv q
 
-/-- **BASAMAK 1: `%100 SU(2,2)` ÇİFT-KİRAL `215/225` DOYUMU & NEGATİF EULER TANIĞI
+/-- **STEP 1: `%100 SU(2,2)` BI-CHIRAL `215/225` SATURATION & NEGATIVE EULER WITNESS
 (`weilSixfold_bichiral_su22_215_negative_euler_witness`)**:
-`biChiralStep1Matrix` üzerinde:
-1. Tüm `6/6` derecede (`ch₁..ch₆`) `%100 SU(2,2)`-değişmez,
-2. Hem `weilReA` (`-64 ≠ 0`) hem `weilImA` (`64 ≠ 0`) aktif, **`χ = -82432 / 15 < 0`**,
-3. Gerçek `hodgeOpB` altında **`EE = 15/15`, `AE = 120/120`, `AA = 80/90` → `TOTAL = 215/225`**
-   (`ker = 10`, tüm `q : ℕ` kuvvetlerinde stabilize)! -/
+On `biChiralStep1Matrix`:
+1. `%100 SU(2,2)`-invariant in all `6/6` degrees (`ch₁..ch₆`),
+2. Both `weilReA` (`-64 ≠ 0`) and `weilImA` (`64 ≠ 0`) active, **`χ = -82432 / 15 < 0`**,
+3. Under the genuine `hodgeOpB`: **`EE = 15/15`, `AE = 120/120`, `AA = 80/90` → `TOTAL = 215/225`**
+   (`ker = 10`, stabilizing across all powers `q : ℕ`)! -/
 theorem weilSixfold_bichiral_su22_215_negative_euler_witness :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := biChiralStep1Matrix
@@ -13649,13 +13647,13 @@ theorem weilSixfold_bichiral_su22_215_negative_euler_witness :
   exact ⟨h1, hsu, hwR, hwI, hchi, hneg, hEE, hAE, hAA, htot, htotK,
     fun v hv q ↦ semiregSectorAtPow_all_q allH02PairB biChiralStep1Matrix h1 v hv q⟩
 
-/-- **BASAMAK 2: TEK-YUVA BÜKÜMLÜ `5/6 SU(2,2)` & `220/225` TANIĞI
+/-- **STEP 2: ONE-SLOT TWISTED `5/6 SU(2,2)` & `220/225` WITNESS
 (`weilSixfold_oneSlotTwist_su22_fiveOfSix_220_witness`)**:
-`biChiralStep2Matrix` üzerinde:
-1. `5/6` derecede (`ch₁, ch₂, ch₃, ch₅, ch₆`) `SU(2,2)`-değişmez,
-2. Hem `weilReA` (`-32 ≠ 0`) hem `weilImA` (`64 ≠ 0`) aktif, **`χ = -4864 / 3 < 0`**,
-3. Gerçek `hodgeOpB` altında **`EE = 15/15`, `AE = 120/120`, `AA = 85/90` → `TOTAL = 220/225`**
-   (`ker = 5`, tüm `q : ℕ` kuvvetlerinde stabilize)! -/
+On `biChiralStep2Matrix`:
+1. `SU(2,2)`-invariant in `5/6` degrees (`ch₁, ch₂, ch₃, ch₅, ch₆`),
+2. Both `weilReA` (`-32 ≠ 0`) and `weilImA` (`64 ≠ 0`) active, **`χ = -4864 / 3 < 0`**,
+3. Under the genuine `hodgeOpB`: **`EE = 15/15`, `AE = 120/120`, `AA = 85/90` → `TOTAL = 220/225`**
+   (`ker = 5`, stabilizing across all powers `q : ℕ`)! -/
 theorem weilSixfold_oneSlotTwist_su22_fiveOfSix_220_witness :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := biChiralStep2Matrix
@@ -13683,14 +13681,14 @@ theorem weilSixfold_oneSlotTwist_su22_fiveOfSix_220_witness :
   exact ⟨h1, hsu, hwR, hwI, hchi, hneg, hEE, hAE, hAA, htot, htotK,
     fun v hv q ↦ semiregSectorAtPow_all_q allH02PairB biChiralStep2Matrix h1 v hv q⟩
 
-/-- **BASAMAK 3: `σ`-HİZASIZ SAF-BÖLÜNMÜŞ TAM `225/225` (`ker = ⊥`) KIRILMASI
+/-- **STEP 3: `σ`-NON-ALIGNED PURE-SPLIT FULL `225/225` (`ker = ⊥`) BREAKTHROUGH
 (`weilSixfold_nonAligned_split_full_225_kerZero_breakthrough`)**:
-`biChiralStep3Matrix` (sıfır `mixed_AE` formu, saf bölünmüş `span(V₁, V₂') + ω_A + E²`!) üzerinde:
+On `biChiralStep3Matrix` (zero `mixed_AE` form, pure split `span(V₁, V₂') + ω_A + E²`!):
 1. `ch₁ = 0`, `ch₂, ch₆ ∈ su22FullHorizontalAlgebra 1`,
-2. Hem `weilReA` (`-32 ≠ 0`) hem `weilImA` (`64 ≠ 0`) aktif, **`χ = -26368 / 5 < 0`**,
-3. Gerçek `hodgeOpB` altında **`EE = 15/15`, `AE = 120/120`, `AA = 90/90` → `TOTAL = 225/225`**,
+2. Both `weilReA` (`-32 ≠ 0`) and `weilImA` (`64 ≠ 0`) active, **`χ = -26368 / 5 < 0`**,
+3. Under the genuine `hodgeOpB`: **`EE = 15/15`, `AE = 120/120`, `AA = 90/90` → `TOTAL = 225/225`**,
 4. **`LinearMap.ker (semiregFullMap biChiralStep3Matrix) = ⊥`** (`Function.Injective` —
-   **SIFIR YARI-DÜZENLİLİK ENGELİ!**)! -/
+   **ZERO SEMIREGULARITY OBSTRUCTION!**)! -/
 theorem weilSixfold_nonAligned_split_full_225_kerZero_breakthrough :
     let : CommRing EvenCohB := evenSubalgebraCommRing 12
     let M := biChiralStep3Matrix
@@ -13715,15 +13713,15 @@ theorem weilSixfold_nonAligned_split_full_225_kerZero_breakthrough :
   exact ⟨h1, hsu, hwR, hwI, hchi, hneg, hEE, hAE, hAA, htot, hbot,
     LinearMap.ker_eq_bot.mp hbot⟩
 
-/-- **FAZ 53A ANA SENTEZİ: 4 KİRAL ÜÇLÜ, 14. NO-GO DUVARI & `215 → 220 → 225` (`ker = ⊥`) MERDİVENİ
+/-- **PHASE 53A MASTER SYNTHESIS: 4 CHIRAL TRIPLES, 14TH NO-GO WALL & `215 → 220 → 225` (`ker = ⊥`) LADDER
 (`weilSixfold_phase53_bichiral_and_225_master_synthesis`)**:
-`B_t = A_t × E²` üzerinde Faz 53A'nın tüm dört ana bulgusunu tek teoremde birleştirir:
-1. 4 kiral `SU(2,2)` üçlüsünün (`V₁, V₂, V₁', V₂'`) tam iç-çarpım sınıflandırması,
-2. Hizalı çift-kiral eğriliklerde 14. NO-GO duvarı (`ker_AA ≥ 8` evrensel, Basamak 1'de tam `10`),
-3. `%100 SU(2,2)`-değişmez Basamak 1 (`215/225`, `χ = -82432/15 < 0`) ve `5/6 SU(2,2)` Basamak 2
+Unifies all four main findings of Phase 53A on `B_t = A_t × E²` into a single theorem:
+1. Complete inner-product classification of the 4 chiral `SU(2,2)` triples (`V₁, V₂, V₁', V₂'`),
+2. 14th NO-GO wall on aligned bi-chiral curvatures (`ker_AA ≥ 8` universal, exact `10` at Step 1),
+3. `%100 SU(2,2)`-invariant Step 1 (`215/225`, `χ = -82432/15 < 0`) and `5/6 SU(2,2)` Step 2
    (`220/225`, `χ = -4864/3 < 0`),
-4. `σ`-hizasız saf-bölünmüş Basamak 3 tam **`225/225` (`ker = ⊥`, `χ = -26368/5 < 0`)**
-   kırılması! -/
+4. `σ`-non-aligned pure-split Step 3 full **`225/225` (`ker = ⊥`, `χ = -26368/5 < 0`)**
+   breakthrough! -/
 theorem weilSixfold_phase53_bichiral_and_225_master_synthesis :
     (biChiralX1pA ^ 2 + biChiralY1pA ^ 2 + biChiralZ1pA ^ 2 =
       -(kahlerA 1) ^ 2 + (2 : ℚ) • weilReA ∧

@@ -1,0 +1,9 @@
+HodgeConjecture — A Machine-Checked Lean 4 Formalization of the Clay Millennium Hodge Conjecture
+Copyright 2026 Ahmet Özer
+
+This product includes original formalization, mathematical proofs, verification suites,
+and technical reports developed by Ahmet Özer (ORCID: https://orcid.org/0009-0000-0059-8071,
+https://github.com/ahmetozer27/HodgeConjecture),
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Built atop unmodified upstream Lean 4 and Mathlib4 (Apache-2.0, Lean FRO / mathlib4 contributors).

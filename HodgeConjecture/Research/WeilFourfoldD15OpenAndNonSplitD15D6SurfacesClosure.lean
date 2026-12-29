@@ -8,51 +8,52 @@ module
 public import HodgeConjecture.Research.WeilFourfoldD5TwistedScalarRestrictionClosure
 
 /-!
-# Faz 69-A: `K = ℚ(√(-15))` Açık `4/4` Bölünmüş Kapanış (`G_{27}^+`),
-# İki Hodge-Genel BÖLÜNMEMİŞ Weil 4-Katlı Yüzeyi (`D = 15` `G_{720}` & `D = 6` `G_{96}`,
-# `rank = 2/2`, `su(2, 2)_NS` `15/15`) ve Dengeli-Çift Çift-Üs Schoen Teoremi
+# Phase 69-A: `K = ℚ(√(-15))` Open `4/4` Split Closure (`G_{27}^+`),
+# Two Hodge-Generic NON-SPLIT Weil 4-Fold Surfaces (`D = 15` `G_{720}` & `D = 6` `G_{96}`,
+# `rank = 2/2`, `su(2, 2)_NS` `15/15`) and Balanced-Pair Even-Exponent Schoen Theorem
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, sıfır koherent demet / `Ext²₀` /
-`ch₂(E)` / Milne / Markman!), Faz 69-A'nın dört pozitif çekirdek kapanışını biçimselleştirir:
+This standalone research module formalizes the four positive core closures of Phase 69-A
+**without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, zero coherent sheaves / `Ext²₀` /
+`ch₂(E)` / Milne / Markman!):
 
-1. **Bölüm 0 — Evrensel `mod 3` Norm-Dışı İniş, Dengeli-Çift Çift-Üs Schoen & `ℤ[ζ₃₀]`**:
-   - `not_isQuadNorm_of_mod3`: `3 ∤ D'` ve `n ≡ 2 (mod 3)` ise `∀ a b : ℚ, a² + 3 D' b² ≠ n`.
-     Doğrudan `40500 ∉ Nm(ℚ(√(-15))×)` ve `1152 ∉ Nm(ℚ(√(-6))×)` (bölünmemişlik kanıtı!).
-   - `balanced_pair_even_exponent_schoen_arithmetic`: Her `m ≥ 2`, `1 ≤ u < m`, `k ≥ 2` için
-     `(m - 1 + u)/m = 1`, `(m - 1 - u)/m = 0` ve `((2 : ℕ) : ZMod (2 * k)) ≠ 0`.
-   - `linearIndependent_real_qMatToC_of_right_inv`: `15×15` tamsayı sağ-ters üzerinden doğrudan
-     `Matrix (Fin 4) (Fin 4) ℂ` üzerinde **`LinearIndependent ℝ`** ve **`finrank ℝ = 15`**!
+1. **Section 0 — Universal `mod 3` Non-Norm Descent, Balanced-Pair Even-Exponent Schoen & `ℤ[ζ₃₀]`**:
+   - `not_isQuadNorm_of_mod3`: If `3 ∤ D'` and `n ≡ 2 (mod 3)`, then `∀ a b : ℚ, a² + 3 D' b² ≠ n`.
+     Immediately gives `40500 ∉ Nm(ℚ(√(-15))×)` and `1152 ∉ Nm(ℚ(√(-6))×)` (proof of non-splitting!).
+   - `balanced_pair_even_exponent_schoen_arithmetic`: For every `m ≥ 2`, `1 ≤ u < m`, `k ≥ 2`,
+     `(m - 1 + u)/m = 1`, `(m - 1 - u)/m = 0`, and `((2 : ℕ) : ZMod (2 * k)) ≠ 0`.
+   - `linearIndependent_real_qMatToC_of_right_inv`: Directly via a `15×15` integer right-inverse,
+     **`LinearIndependent ℝ`** and **`finrank ℝ = 15`** over `Matrix (Fin 4) (Fin 4) ℂ`!
 
-2. **Bölüm 1 — `K = ℚ(√(-15))` TÜM Bölünmüş Weil 4-Katlıları (`G_{27}^+`, Açık `4/4`)**:
-   - `g27_generators_unitary_posDef_and_split_parabolicH`: Pozitif tanımlı `H_{V₆}`, tüm üreteçler
-     üniter, `h₃₀¹⁵ = -I`, `h₃₀³⁰ = I`, `(2, 2)` imzalı `H_par` ve
-     **`det(H_par) = 900000 = Nm(750 + 150 √(-15))`** (%100 bölünmüş!).
-   - `g27_fayMsum_posDef_and_open_rank_four`: `M_sum = diag(1, 2) > 0` ve `4×4` Fay Jacobian'ı
-     **`finrank ℂ = 4 / 4`** (**AÇIK BASKINLIK**!).
-   - `g27_etale_c30_faithful_fs_and_z30_identity`: `ℤ[ζ₃₀]` içinde `s₁₅² = -15`, `5×5` sadık
-     karakter dikliği, `FS = (0, 0, +1, +1, +1)`, 1-terimli %100-étale `C₃₀` özdeşliği (`22/22`
-     sınıf) ve `(1 + √(-15))⁴ = 136 - 56 √(-15)`.
+2. **Section 1 — ALL Split Weil 4-Folds over `K = ℚ(√(-15))` (`G_{27}^+`, Open `4/4`)**:
+   - `g27_generators_unitary_posDef_and_split_parabolicH`: Positive-definite `H_{V₆}`, all generators
+     unitary, `h₃₀¹⁵ = -I`, `h₃₀³⁰ = I`, signature-`(2, 2)` `H_par`, and
+     **`det(H_par) = 900000 = Nm(750 + 150 √(-15))`** (100% split!).
+   - `g27_fayMsum_posDef_and_open_rank_four`: `M_sum = diag(1, 2) > 0` and the `4×4` Fay Jacobian has
+     **`finrank ℂ = 4 / 4`** (**OPEN DOMINANCE**!).
+   - `g27_etale_c30_faithful_fs_and_z30_identity`: `s₁₅² = -15` in `ℤ[ζ₃₀]`, `5×5` faithful
+     character orthogonality, `FS = (0, 0, +1, +1, +1)`, 1-term 100%-étale `C₃₀` identity (`22/22`
+     classes), and `(1 + √(-15))⁴ = 136 - 56 √(-15)`.
 
-3. **Bölüm 2 — `K = ℚ(√(-15))` `G_{720}`: Bölünmüş Kodim-1 `3/4` + Hodge-Genel BÖLÜNMEMİŞ
-   `RAM = [3, 5]` Yüzeyi (`rank = 2/2`, `su(2, 2)_NS` `15/15`)**:
-   - `g720_split_codim1_and_nonsplit_parabolicH`: Pozitif tanımlı `H_{V₄}`, bölünmüş
-     `det = 2025/16` + `M_sum > 0` + `finrank ℂ = 3 / 3`; bölünmemiş `det = 40500 = 5 · 90²`
-     ve **`∀ a b : ℚ, a² + 15 b² ≠ 40500`**!
-   - `g720_nonsplit_hyperbolic_rank2_and_su22_lie15`: Sınır böleni `D₁₂` üzerinde hiperbolik
-     `B_D` (`tr = 4, det = 1, 16 > 4 ⇒ rank = 2/2`), `6` monodromi ünipotent transveksiyonu `A₀..A₅`
-     + `9` Lie parantezi ile tam **`15 / 15`** `su(2, 2)_NS` Lie cebiri (`finrank ℝ = 15`)!
-   - `g720_faithful_c30_fs_and_balanced_ramification`: `4×4` sadık diklik, `FS = (0, 0, +1, +1)`,
-     1-terimli `C₃₀` özdeşliği (`21/21` sınıf), dengeli `{6, 12, 18, 24}` dallanması.
+3. **Section 2 — `K = ℚ(√(-15))` `G_{720}`: Split Codim-1 `3/4` + Hodge-Generic NON-SPLIT
+   `RAM = [3, 5]` Surface (`rank = 2/2`, `su(2, 2)_NS` `15/15`)**:
+   - `g720_split_codim1_and_nonsplit_parabolicH`: Positive-definite `H_{V₄}`, split
+     `det = 2025/16` + `M_sum > 0` + `finrank ℂ = 3 / 3`; non-split `det = 40500 = 5 · 90²`
+     and **`∀ a b : ℚ, a² + 15 b² ≠ 40500`**!
+   - `g720_nonsplit_hyperbolic_rank2_and_su22_lie15`: Hyperbolic `B_D` on the boundary divisor `D₁₂`
+     (`tr = 4, det = 1, 16 > 4 ⇒ rank = 2/2`), `6` monodromy unipotent transvections `A₀..A₅`
+     + `9` Lie brackets giving the full **`15 / 15`** `su(2, 2)_NS` Lie algebra (`finrank ℝ = 15`)!
+   - `g720_faithful_c30_fs_and_balanced_ramification`: `4×4` faithful orthogonality, `FS = (0, 0, +1, +1)`,
+     1-term `C₃₀` identity (`21/21` classes), balanced `{6, 12, 18, 24}` ramification.
 
-4. **Bölüm 3 — `K = ℚ(√(-6))` `G_{96} = C₂₄ ⋊ C₂²`: Hodge-Genel BÖLÜNMEMİŞ `RAM = [2, 3]`
-   Yüzeyi (`rank = 2/2`, `su(2, 2)_NS` `15/15`, Saf `ℙ² → A₄`!)**:
-   - `g96_nonsplit_parabolicH_hyperbolic_and_su22_lie15`: Bölünmemiş `det = 1152 = 2 · 24²`
-     ve **`∀ a b : ℚ, a² + 6 b² ≠ 1152`**, sınır böleni `D₁₂` üzerinde hiperbolik `B_D`
-     (`tr = 5, det = 1, 25 > 4 ⇒ rank = 2/2`), `8` monodromi ünipotent transveksiyonu `A₀..A₇`
-     + `7` Lie parantezi ile tam **`15 / 15`** `su(2, 2)_NS` Lie cebiri (`finrank ℝ = 15`) ve
-     sıfır-yardımcılı dengeli `{8, 16}` saf `ℙ² → A₄` köprüsü!
-   - `weilFourfold_phase69_d15_open_and_nonsplit_d15_d6_master_synthesis`: Faz 69-A ana sentezi.
+4. **Section 3 — `K = ℚ(√(-6))` `G_{96} = C₂₄ ⋊ C₂²`: Hodge-Generic NON-SPLIT `RAM = [2, 3]`
+   Surface (`rank = 2/2`, `su(2, 2)_NS` `15/15`, Pure `ℙ² → A₄`!)**:
+   - `g96_nonsplit_parabolicH_hyperbolic_and_su22_lie15`: Non-split `det = 1152 = 2 · 24²`
+     and **`∀ a b : ℚ, a² + 6 b² ≠ 1152`**, hyperbolic `B_D` on the boundary divisor `D₁₂`
+     (`tr = 5, det = 1, 25 > 4 ⇒ rank = 2/2`), `8` monodromy unipotent transvections `A₀..A₇`
+     + `7` Lie brackets giving the full **`15 / 15`** `su(2, 2)_NS` Lie algebra (`finrank ℝ = 15`), and
+     helper-free balanced `{8, 16}` pure `ℙ² → A₄` bridge!
+   - `weilFourfold_phase69_d15_open_and_nonsplit_d15_d6_master_synthesis`: Phase 69-A master synthesis.
 -/
 
 @[expose] public section
@@ -62,28 +63,28 @@ open HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 0: Evrensel `mod 3` Norm-Dışı İniş, Dengeli Schoen, `ℝ`-Rank & `ℤ[ζ₃₀]` ===
+-- === SECTION 0: Universal `mod 3` Non-Norm Descent, Balanced Schoen, `ℝ`-Rank & `ℤ[ζ₃₀]` ===
 
 section Phase69NonSplitAndZ30Helpers
 
 lemma qToC_sub (D : ℕ) (x y : ℤ × ℤ) : qToC D (qSub x y) = qToC D x - qToC D y := by
   simp only [qToC, qSub, Int.cast_sub]; ring
 
-/-- `ℤ[√(-D)]` üzerinde matris toplama. -/
+/-- Matrix addition over `ℤ[√(-D)]`. -/
 def qMatAdd {m n : ℕ} (A B : Matrix (Fin m) (Fin n) (ℤ × ℤ)) :
     Matrix (Fin m) (Fin n) (ℤ × ℤ) :=
   Matrix.of fun i j ↦ qAdd (A i j) (B i j)
 
-/-- `ℤ[√(-D)]` üzerinde matris çıkarma. -/
+/-- Matrix subtraction over `ℤ[√(-D)]`. -/
 def qMatSub {m n : ℕ} (A B : Matrix (Fin m) (Fin n) (ℤ × ℤ)) :
     Matrix (Fin m) (Fin n) (ℤ × ℤ) :=
   Matrix.of fun i j ↦ qSub (A i j) (B i j)
 
-/-- `ℤ[√(-D)]` üzerinde sıfır matrisi. -/
+/-- Zero matrix over `ℤ[√(-D)]`. -/
 def qMatZero (m n : ℕ) : Matrix (Fin m) (Fin n) (ℤ × ℤ) :=
   Matrix.of fun _ _ ↦ (0, 0)
 
-/-- `ℤ[√(-D)]` üzerinde matris komütatörü `[A, B] = A B - B A`. -/
+/-- Matrix commutator `[A, B] = A B - B A` over `ℤ[√(-D)]`. -/
 def qMatComm (D : ℕ) {n : ℕ} (A B : Matrix (Fin n) (Fin n) (ℤ × ℤ)) :
     Matrix (Fin n) (Fin n) (ℤ × ℤ) :=
   qMatSub (qMatMul D A B) (qMatMul D B A)
@@ -104,9 +105,9 @@ lemma qMatToC_comm (D : ℕ) {n : ℕ} (A B : Matrix (Fin n) (Fin n) (ℤ × ℤ
     qMatToC D (qMatComm D A B) = qMatToC D A * qMatToC D B - qMatToC D B * qMatToC D A := by
   simp only [qMatComm, qMatToC_sub, qMatToC_mul]
 
-/-- **TEOREM 0A (`not_isQuadNorm_of_mod3`)**:
-`D' % 3 ≠ 0` ve `n % 3 = 2` olan her tamsayı çifti için `n`, `ℚ(√(-3 D'))` cisminin normu
-değildir (`∀ a b : ℚ, a² + 3 D' b² ≠ n`). `mod 3` Fermat inişi ile koşulsuz kanıt. -/
+/-- **THEOREM 0A (`not_isQuadNorm_of_mod3`)**:
+For any pair of integers with `D' % 3 ≠ 0` and `n % 3 = 2`, `n` is not a norm of the field
+`ℚ(√(-3 D'))` (`∀ a b : ℚ, a² + 3 D' b² ≠ n`). Unconditional proof by `mod 3` Fermat descent. -/
 theorem not_isQuadNorm_of_mod3 (D' n : ℤ) (hD' : D' % 3 ≠ 0) (hn : n % 3 = 2) :
     ∀ a b : ℚ, a ^ 2 + (3 * D' : ℚ) * b ^ 2 ≠ (n : ℚ) := by
   have hint : ∀ k : ℕ, ∀ x y z : ℤ, z.natAbs = k → z ≠ 0 →
@@ -175,23 +176,23 @@ theorem not_isQuadNorm_of_mod3 (D' n : ℤ) (hD' : D' % 3 ≠ 0) (hn : n % 3 = 2
   have hzeq : x ^ 2 + 3 * D' * y ^ 2 = n * d ^ 2 := by exact_mod_cast hq
   exact hint d.natAbs x y d rfl (ne_of_gt hd_pos) hzeq
 
-/-- `40500 = 5 · 90² ∉ Nm(ℚ(√(-15))×)` (`G_{720}` bölünmemişlik sertifikası). -/
+/-- `40500 = 5 · 90² ∉ Nm(ℚ(√(-15))×)` (`G_{720}` non-splitting certificate). -/
 theorem not_isQuadNorm_d15_40500 : ∀ a b : ℚ, a ^ 2 + 15 * b ^ 2 ≠ 40500 := by
   intro a b h
   apply not_isQuadNorm_of_mod3 5 5 (by decide) (by decide) (a / 90) (b / 90)
   linear_combination h / 8100
 
-/-- `1152 = 2 · 24² ∉ Nm(ℚ(√(-6))×)` (`G_{96}` bölünmemişlik sertifikası). -/
+/-- `1152 = 2 · 24² ∉ Nm(ℚ(√(-6))×)` (`G_{96}` non-splitting certificate). -/
 theorem not_isQuadNorm_d6_1152 : ∀ a b : ℚ, a ^ 2 + 6 * b ^ 2 ≠ 1152 := by
   intro a b h
   apply not_isQuadNorm_of_mod3 2 2 (by decide) (by decide) (a / 24) (b / 24)
   linear_combination h / 576
 
-/-- **TEOREM 0B (`balanced_pair_even_exponent_schoen_arithmetic`)**:
-Genelleştirilmiş Dengeli-Çift Çift-Üs Schoen Sıfırdan-Farklılık Aritmetiği:
-her `m ≥ 2`, `1 ≤ u < m` ve her çift üs `2k` (`k ≥ 2`) için dengeli eşlenik dallanma çifti
-`{u, m - u}` kesin olarak `⌊(m - 1 + u)/m⌋ = 1`, `⌊(m - 1 - u)/m⌋ = 0` (sınır bölen mertebeleri
-`= 0`) ve `((2 : ℕ) : ZMod (2 * k)) ≠ 0` (`ζ_{2k}² ≠ 1`) koşullarını sağlar. -/
+/-- **THEOREM 0B (`balanced_pair_even_exponent_schoen_arithmetic`)**:
+Generalized Balanced-Pair Even-Exponent Schoen Non-Vanishing Arithmetic:
+for every `m ≥ 2`, `1 ≤ u < m`, and every even exponent `2k` (`k ≥ 2`), the balanced conjugate ramification pair
+`{u, m - u}` strictly satisfies `⌊(m - 1 + u)/m⌋ = 1`, `⌊(m - 1 - u)/m⌋ = 0` (boundary divisor multiplicities
+`= 0`), and `((2 : ℕ) : ZMod (2 * k)) ≠ 0` (`ζ_{2k}² ≠ 1`). -/
 theorem balanced_pair_even_exponent_schoen_arithmetic (m u k : ℕ)
     (hm : 2 ≤ m) (hu1 : 1 ≤ u) (hu2 : u < m) (hk : 2 ≤ k) :
     (m - 1 + u) / m = 1 ∧
@@ -216,7 +217,7 @@ theorem balanced_pair_even_exponent_schoen_arithmetic (m u k : ℕ)
     omega
   exact ⟨h1, h2, by omega, h3, h4, h5⟩
 
-/-- `4×4` `ℤ[√(-D)]` matrisini `Fin 32 → ℤ` (ilk 16 reel, son 16 sanal) vektörüne açma. -/
+/-- Unfolding a `4×4` `ℤ[√(-D)]` matrix into a `Fin 32 → ℤ` vector (first 16 real, last 16 imaginary). -/
 def qMatToR32 (M : Matrix (Fin 4) (Fin 4) (ℤ × ℤ)) (idx : Fin 32) : ℤ :=
   if h : idx.val < 16 then
     (M ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩).1
@@ -230,12 +231,12 @@ lemma qToC_im (D : ℕ) (x : ℤ × ℤ) :
     (qToC D x).im = (x.2 : ℝ) * Real.sqrt (D : ℝ) := by
   simp [qToC, sqNegC]
 
-/-- **Evrensel `ℝ`-Lineer Bağımsızlık & Lie Cebiri Boyut Lemması
+/-- **Universal `ℝ`-Linear Independence & Lie Algebra Dimension Lemma
 (`linearIndependent_real_qMatToC_of_right_inv`)**:
-`n` adet `4×4` `ℤ[√(-D)]` (`D > 0`) matrisinin `Fin 32` reel/sanal koordinatlarından seçilen
-`n` sütunluk alt-matrisi bir tamsayı sağ-tersi `R` ile `M * R = sc • I_n` (`sc ≠ 0`) sağlıyorsa,
-`qMatToC D (L k)` matrisleri `Matrix (Fin 4) (Fin 4) ℂ` içinde **`ℝ` üzerinde kesin lineer
-bağımsızdır** ve gerdiği reel alt-uzayın boyutu **`finrank ℝ = n`** olur! -/
+If an `n`-column submatrix selected from the `Fin 32` real/imaginary coordinates of `n` matrices of size `4×4` over `ℤ[√(-D)]` (`D > 0`)
+satisfies `M * R = sc • I_n` (`sc ≠ 0`) with an integer right-inverse `R`,
+then the matrices `qMatToC D (L k)` are **strictly linearly independent over `ℝ`** in `Matrix (Fin 4) (Fin 4) ℂ`
+and the real subspace they span has dimension **`finrank ℝ = n`**! -/
 lemma linearIndependent_real_qMatToC_of_right_inv {D : ℕ} (hD : 0 < D) {n : ℕ}
     (L : Fin n → Matrix (Fin 4) (Fin 4) (ℤ × ℤ))
     (cols : Fin n → Fin 32)
@@ -304,13 +305,13 @@ lemma linearIndependent_real_qMatToC_of_right_inv {D : ℕ} (hD : 0 < D) {n : �
     rw [finrank_span_eq_card hli, Fintype.card_fin]
   exact ⟨hli, hrank⟩
 
-/-- `ℤ[ζ₃₀]` (`Φ₃₀(x) = x⁸ + x⁷ - x⁵ - x⁴ - x³ + x + 1`) birim elemanı `1`. -/
+/-- Unit element `1` in `ℤ[ζ₃₀]` (`Φ₃₀(x) = x⁸ + x⁷ - x⁵ - x⁴ - x³ + x + 1`). -/
 def z30One : Fin 8 → ℤ := ![1, 0, 0, 0, 0, 0, 0, 0]
 
 /-- `ℤ[ζ₃₀]` üreteci `ζ₃₀`. -/
 def z30Gen : Fin 8 → ℤ := ![0, 1, 0, 0, 0, 0, 0, 0]
 
-/-- `ℤ[ζ₃₀]` (`Φ₃₀(x) = x⁸ + x⁷ - x⁵ - x⁴ - x³ + x + 1`, `ζ₃₀¹⁵ = -1`) kesin çarpımı. -/
+/-- Exact multiplication in `ℤ[ζ₃₀]` (`Φ₃₀(x) = x⁸ + x⁷ - x⁵ - x⁴ - x³ + x + 1`, `ζ₃₀¹⁵ = -1`). -/
 def z30Mul (u v : Fin 8 → ℤ) : Fin 8 → ℤ := fun k ↦
   let r0 := u 0 * v 0
   let r1 := u 0 * v 1 + u 1 * v 0
@@ -338,12 +339,12 @@ def z30Mul (u v : Fin 8 → ℤ) : Fin 8 → ℤ := fun k ↦
   | 6 => r6 + r9 + r11 + r14
   | 7 => r7 - r8 + r9 + r12 - r13 + r14
 
-/-- `ℤ[ζ₃₀]` içinde `ζ₃₀^k` kuvveti. -/
+/-- Power `ζ₃₀^k` in `ℤ[ζ₃₀]`. -/
 def z30Pow : ℕ → (Fin 8 → ℤ)
   | 0 => z30One
   | k + 1 => z30Mul (z30Pow k) z30Gen
 
-/-- `ζ₃₀^r` (`r : Fin 15`) için `O(1)` kesin tablo. -/
+/-- `O(1)` exact lookup table for `ζ₃₀^r` (`r : Fin 15`). -/
 def z30Pow15 : Fin 15 → Fin 8 → ℤ
   | 0 => ![1, 0, 0, 0, 0, 0, 0, 0]
   | 1 => ![0, 1, 0, 0, 0, 0, 0, 0]
@@ -361,7 +362,7 @@ def z30Pow15 : Fin 15 → Fin 8 → ℤ
   | 13 => ![-1, -1, 0, 0, 1, 1, 0, -1]
   | _ => ![1, 0, -1, -1, -1, 0, 1, 1]
 
-/-- `ζ₃₀^k` (`k : Fin 30`) için `O(1)` kesin tablo (`ζ₃₀¹⁵ = -1`). -/
+/-- `O(1)` exact lookup table for `ζ₃₀^k` (`k : Fin 30`, `ζ₃₀¹⁵ = -1`). -/
 def z30PowTable (k : Fin 30) : Fin 8 → ℤ :=
   let sgn : ℤ := if k.val < 15 then 1 else -1
   fun i ↦ sgn * z30Pow15 ⟨k.val % 15, by omega⟩ i
@@ -377,25 +378,25 @@ lemma z30Pow_eq_table (k : Fin 30) : z30Pow k.val = z30PowTable k := by
     rw [ih (by omega)]
     exact hnext ⟨n, by omega⟩
 
-/-- `ℤ[ζ₃₀]` içinde `√(-15) = (ζ₃₀¹⁰ - ζ₃₀²⁰)(ζ₃₀⁶ + ζ₃₀²⁴ - ζ₃₀¹² - ζ₃₀¹⁸)` (`s₁₅² = -15`). -/
+/-- `√(-15) = (ζ₃₀¹⁰ - ζ₃₀²⁰)(ζ₃₀⁶ + ζ₃₀²⁴ - ζ₃₀¹² - ζ₃₀¹⁸)` (`s₁₅² = -15`) in `ℤ[ζ₃₀]`. -/
 def z30SqrtM15 : Fin 8 → ℤ := ![-3, -4, 2, 2, 4, 2, 0, -2]
 
-/-- `ℤ[√(-15)] → ℤ[ζ₃₀]` kanonik halka gömülmesi `(a, b) ↦ a · 1 + b · √(-15)`. -/
+/-- Canonical ring embedding `ℤ[√(-15)] → ℤ[ζ₃₀]`, `(a, b) ↦ a · 1 + b · √(-15)`. -/
 def q15ToZ30 (x : ℤ × ℤ) : Fin 8 → ℤ :=
   fun i ↦ x.1 * z30One i + x.2 * z30SqrtM15 i
 
-/-- `ℤ[√(-15)]` içinde Hermit iç-çarpım bileşeni `x · conj(y)`. -/
+/-- Hermitian inner-product component `x · conj(y)` in `ℤ[√(-15)]`. -/
 def q15Inner (x y : ℤ × ℤ) : ℤ × ℤ :=
   (x.1 * y.1 + 15 * x.2 * y.2, x.2 * y.1 - x.1 * y.2)
 
 end Phase69NonSplitAndZ30Helpers
 
--- === BÖLÜM 1: `K = ℚ(√(-15))` — `G_{27}^+` (`d = 6`, AÇIK `4/4` & 1-Terimli Étale `C₃₀`) ===
+-- === SECTION 1: `K = ℚ(√(-15))` — `G_{27}^+` (`d = 6`, OPEN `4/4` & 1-Term Étale `C₃₀`) ===
 
 section G27D15OpenClosure
 
 
-/-- `4 · H_{V₆}` (`G_{27}^+` pozitif tanımlı Hermit formu). -/
+/-- `4 · H_{V₆}` (positive-definite Hermitian form for `G_{27}^+`). -/
 def g27HV6Int : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) := !![
   (8, 0), (-4, 0), (-4, 0), (0, 0), (0, 0), (0, 0);
   (-4, 0), (8, 0), (1, 1), (0, 0), (0, 0), (-5, -1);
@@ -404,7 +405,7 @@ def g27HV6Int : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (-5, -1), (-20, 0), (40, 0), (5, 5);
   (0, 0), (-5, 1), (0, 0), (-20, 0), (5, -5), (40, 0)]
 
-/-- `90 · U_{H₆}` (`H_{V₆}` Cholesky üst-üçgensel çarpanı). -/
+/-- `90 · U_{H₆}` (Cholesky upper-triangular factor of `H_{V₆}`). -/
 def g27HV6UInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) := !![
   (90, 0), (-45, 0), (-45, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (90, 0), (-15, 15), (0, 0), (0, 0), (-75, -15);
@@ -413,7 +414,7 @@ def g27HV6UInt : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (0, 0), (0, 0), (90, 0), (10, 20);
   (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (90, 0)]
 
-/-- `S₀ = r_c` (`G_{27}^+` yansıması, payda `1`). -/
+/-- `S₀ = r_c` (`G_{27}^+` reflection, denominator `1`). -/
 def g27S0Int : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) := !![
   (-1, 0), (1, 0), (1, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (1, 0), (0, 0), (0, 0), (0, 0), (0, 0);
@@ -422,7 +423,7 @@ def g27S0Int : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (0, 0), (0, 0), (1, 0), (0, 0);
   (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (1, 0)]
 
-/-- `20 · S₁ = 20 · r_a` (`G_{27}^+` yansıması). -/
+/-- `20 · S₁ = 20 · r_a` (`G_{27}^+` reflection). -/
 def g27S1Int : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) := !![
   (20, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0);
   (20, 0), (-20, 0), (-5, -5), (0, 0), (0, 0), (25, 5);
@@ -431,7 +432,7 @@ def g27S1Int : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (5, 1), (20, 0), (-20, 0), (-5, -5);
   (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (20, 0)]
 
-/-- `20 · S₂` (`G_{27}^+` yansıması). -/
+/-- `20 · S₂` (`G_{27}^+` reflection). -/
 def g27S2Int : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) := !![
   (20, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (20, 0), (0, 0), (0, 0), (0, 0), (0, 0);
@@ -494,59 +495,59 @@ def g27H30P5Int : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) := !![
   (0, 0), (0, -1), (0, 0), (0, 0), (5, 0), (0, 0);
   (0, 0), (0, 0), (0, -1), (0, 0), (0, 0), (5, 0)]
 
-/-- `4 · H_par` (`G_{27}^+` 7-dallı parabolik Hermit formu, `(2, 2)`). -/
+/-- `4 · H_par` (`G_{27}^+` 7-branch parabolic Hermitian form, `(2, 2)`). -/
 def g27HparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (60, 0), (0, -80);
   (0, 0), (0, 0), (30, 10), (0, 0);
   (60, 0), (30, -10), (30, 0), (-75, -15);
   (0, 80), (0, 0), (-75, 15), (0, 0)]
 
-/-- `2400 · P_par` (`G_{27}^+` köşegenleştirme geçiş matrisi). -/
+/-- `2400 · P_par` (`G_{27}^+` diagonalizing transition matrix). -/
 def g27PparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (0, 0), (0, 0), (2400, 0), (0, 0);
   (0, 0), (2400, 0), (-2400, -800), (0, 0);
   (2400, 0), (-361800, 600), (0, 0), (0, -48000);
   (0, -4), (15, -597), (0, 0), (1200, 0)]
 
-/-- `600 · L_par` (`G_{27}^+` `PLU` alt-üçgensel çarpanı). -/
+/-- `600 · L_par` (`G_{27}^+` `PLU` lower-triangular factor). -/
 def g27LparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (600, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (600, 0), (0, 0), (0, 0);
   (0, 0), (0, 0), (600, 0), (0, 0);
   (0, -1), (0, -300), (1500, -300), (600, 0)]
 
-/-- `12 · U_par` (`G_{27}^+` `PLU` üst-üçgensel çarpanı). -/
+/-- `12 · U_par` (`G_{27}^+` `PLU` upper-triangular factor). -/
 def g27UparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (12, 0), (-1809, 3), (0, 0), (0, -240);
   (0, 0), (12, 0), (-12, -4), (0, 0);
   (0, 0), (0, 0), (12, 0), (0, 0);
   (0, 0), (0, 0), (0, 0), (12, 0)]
 
-/-- `M_sum = diag(1, 2)` (`G_{27}^+` 2-düğümlü Fay toplamı). -/
+/-- `M_sum = diag(1, 2)` (`G_{27}^+` 2-nodal Fay sum). -/
 def g27MsumInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (1, 0), (0, 0);
   (0, 0), (2, 0)]
 
-/-- `U_Msum = I₂` (`G_{27}^+` `M_sum` Cholesky çarpanı). -/
+/-- `U_Msum = I₂` (`G_{27}^+` Cholesky factor of `M_sum`). -/
 def g27MsumUInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (1, 0), (0, 0);
   (0, 0), (1, 0)]
 
-/-- Sütun-ölçekli `4×4` Fay Jacobian matrisi `J₄` (`G_{27}^+`). -/
+/-- Column-scaled `4×4` Fay Jacobian matrix `J₄` (`G_{27}^+`). -/
 def g27J4RawInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (2, 0), (0, 0), (826, 0), (0, 0);
   (0, 0), (0, 0), (768, -96), (-186, 18);
   (0, 0), (0, 0), (768, 96), (-186, -18);
   (1, 0), (3, 0), (-1007, 0), (555, 0)]
 
-/-- `g27J4RawInt` için tam sağ-ters (`prod = 60480 · I₄`). -/
+/-- Exact right-inverse for `g27J4RawInt` (`prod = 60480 · I₄`). -/
 def g27J4InvInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (30240, 0), (55755, -38409), (55755, 38409), (0, 0);
   (-10080, 0), (69300, -27020), (69300, 27020), (20160, 0);
   (0, 0), (-135, 93), (-135, -93), (0, 0);
   (0, 0), (-720, 384), (-720, -384), (0, 0)]
 
-/-- `ℂ` üzerinde normalize `G_{27}^+` üreteçleri, Hermit formlar ve `J₄`. -/
+/-- Normalized `G_{27}^+` generators, Hermitian forms, and `J₄` over `ℂ`. -/
 noncomputable def g27HV6C : Matrix (Fin 6) (Fin 6) ℂ := (4 : ℂ)⁻¹ • qMatToC 15 g27HV6Int
 noncomputable def g27S0C : Matrix (Fin 6) (Fin 6) ℂ := qMatToC 15 g27S0Int
 noncomputable def g27S1C : Matrix (Fin 6) (Fin 6) ℂ := (20 : ℂ)⁻¹ • qMatToC 15 g27S1Int
@@ -560,14 +561,14 @@ noncomputable def g27MsumC : Matrix (Fin 2) (Fin 2) ℂ := qMatToC 15 g27MsumInt
 noncomputable def g27J4RawC : Matrix (Fin 4) (Fin 4) ℂ := qMatToC 15 g27J4RawInt
 noncomputable def g27J4InvC : Matrix (Fin 4) (Fin 4) ℂ := qMatToC 15 g27J4InvInt
 
-/-- **TEOREM 1A (`g27_generators_unitary_posDef_and_split_parabolicH`)**:
-`K = ℚ(√(-15))` üzerinde `G_{27}^+` (`|G| = 4320`, `d = 6`) için:
-1. `H_{V₆}` kesin pozitif tanımlıdır (`hermitian_posDef_of_ldlt`),
-2. Tüm `7` matris `H_{V₆}` altında kesin üniterdir (`Mᴴ H_{V₆} M = H_{V₆}`),
-3. Yansıma/bağıntılar: `S₀² = S₁² = S₂² = τ₆² = r_b² = t₂² = I`, `S₁ S₂ S₁ = r_b`,
+/-- **THEOREM 1A (`g27_generators_unitary_posDef_and_split_parabolicH`)**:
+For `G_{27}^+` (`|G| = 4320`, `d = 6`) over `K = ℚ(√(-15))`:
+1. `H_{V₆}` is strictly positive-definite (`hermitian_posDef_of_ldlt`),
+2. All `7` matrices are strictly unitary under `H_{V₆}` (`Mᴴ H_{V₆} M = H_{V₆}`),
+3. Reflections/relations: `S₀² = S₁² = S₂² = τ₆² = r_b² = t₂² = I`, `S₁ S₂ S₁ = r_b`,
    `S₀ τ₆ = t₂`, `S₀ τ₆ t₂ = I`, `S₀ S₁ S₂ = h₃₀`, `h₃₀¹⁵ = -I`, `h₃₀³⁰ = I`,
-4. İzler: `tr(S₀) = tr(S₁) = tr(r_b) = 2`, `tr(τ₆) = tr(t₂) = 0`,
-5. `(2, 2)` imzalı `H_par` için **`det(H_par) = 900000 = Nm(750 + 150 √(-15))`** (%100 bölünmüş). -/
+4. Traces: `tr(S₀) = tr(S₁) = tr(r_b) = 2`, `tr(τ₆) = tr(t₂) = 0`,
+5. For signature-`(2, 2)` `H_par`, **`det(H_par) = 900000 = Nm(750 + 150 √(-15))`** (100% split). -/
 theorem g27_generators_unitary_posDef_and_split_parabolicH :
     (∀ v : Fin 6 → ℂ, v ≠ 0 → 0 < (star v ⬝ᵥ g27HV6C *ᵥ v).re) ∧
     (g27S0Cᴴ * g27HV6C * g27S0C = g27HV6C ∧
@@ -786,10 +787,10 @@ theorem g27_generators_unitary_posDef_and_split_parabolicH :
       hRbDefC, hT2DefC, hV4RelC, hH30DefC, hP15C, hP30C⟩,
     ⟨hTrS0, hTrS1, hTrRb, hTrT6, hTrT2⟩, hDetPar, hSplit⟩
 
-/-- **TEOREM 1B (`g27_fayMsum_posDef_and_open_rank_four`)**:
-`G_{27}^+` 2-düğümlü Fay dejenerasyonunda `M_sum = diag(1, 2)` kesin pozitif tanımlıdır,
-`2 · M_sum = col₀(J₄) + col₁(J₄)` bağını sağlar ve `4×4` Fay Jacobian'ı
-**`Module.finrank ℂ (LinearMap.range g27J4RawC.mulVecLin) = 4`** (**AÇIK `4/4`**)! -/
+/-- **THEOREM 1B (`g27_fayMsum_posDef_and_open_rank_four`)**:
+In the `G_{27}^+` 2-nodal Fay degeneration, `M_sum = diag(1, 2)` is strictly positive-definite,
+satisfies the relation `2 · M_sum = col₀(J₄) + col₁(J₄)`, and the `4×4` Fay Jacobian satisfies
+**`Module.finrank ℂ (LinearMap.range g27J4RawC.mulVecLin) = 4`** (**OPEN `4/4`**)! -/
 theorem g27_fayMsum_posDef_and_open_rank_four :
     (∀ i j : Fin 2, qScale 2 (g27MsumInt i j) =
       qAdd (g27J4RawInt ⟨2 * i.val + j.val, by omega⟩ 0)
@@ -827,22 +828,22 @@ theorem g27_fayMsum_posDef_and_open_rank_four :
     (60480 : ℂ) (by norm_num) hJ4C
   exact ⟨hLink, hMpos, hJ4C, hRank.1, hRank.2⟩
 
-/-- `G_{27}^+` `22` iç-sınıf büyüklükleri (`∑ = 2160`). -/
+/-- `G_{27}^+` `22` inner-class sizes (`∑ = 2160`). -/
 def g27Sizes : Fin 22 → ℤ :=
   ![1, 45, 120, 120, 144, 144, 144, 90, 180, 144, 144,
     144, 45, 180, 120, 120, 90, 90, 90, 2, 2, 1]
 
-/-- `G_{27}^+` tam kare sayımları (dış kareler dahil, `∑ = 4320`). -/
+/-- `G_{27}^+` full square counts (including outer squares, `∑ = 4320`). -/
 def g27SqCnt : Fin 22 → ℤ :=
   ![272, 0, 960, 960, 288, 0, 0, 0, 0, 288, 288,
     0, 720, 0, 0, 0, 360, 0, 0, 0, 184, 0]
 
-/-- `C₃₀ = ⟨h₃₀⟩ ⊂ G_{27}^+` elemanlarının iç-sınıf indeksleri (`1` ile ayrık!). -/
+/-- Inner-class indices of elements of `C₃₀ = ⟨h₃₀⟩ ⊂ G_{27}^+` (disjoint from `1`!). -/
 def g27C30Class : Fin 30 → Fin 22 :=
   ![0, 5, 9, 11, 9, 19, 4, 6, 9, 11, 20, 6, 4, 6, 10,
     21, 9, 5, 4, 5, 20, 11, 10, 5, 4, 19, 10, 11, 10, 6]
 
-/-- `G_{27}^+` `2×` ölçekli `5` sadık indirgenemez karakter (`V₆, V̄₆, U₁₂, U₁₈, U₃₀`). -/
+/-- `2×`-scaled `5` faithful irreducible characters of `G_{27}^+` (`V₆, V̄₆, U₁₂, U₁₈, U₃₀`). -/
 def g27FaithChar : Fin 5 → Fin 22 → ℤ × ℤ
   | 0 => ![(12, 0), (4, 0), (0, 0), (0, 0), (2, 0), (1, -1), (1, 1), (4, 0),
            (2, 0), (-1, 1), (-1, -1), (-2, 0), (-4, 0), (-2, 0), (0, 0), (0, 0),
@@ -860,13 +861,13 @@ def g27FaithChar : Fin 5 → Fin 22 → ℤ × ℤ
            (-2, 0), (0, 0), (0, 0), (0, 0), (-4, 0), (2, 0), (0, 0), (0, 0),
            (2, 0), (-2, 0), (4, 0), (30, 0), (-30, 0), (-60, 0)]
 
-/-- **TEOREM 1C (`g27_etale_c30_faithful_fs_and_z30_identity`)**:
-`G_{27}^+` için 1-terimli %100-étale `C₃₀` Schoen sertifikası:
-1. `ℤ[ζ₃₀]` içinde `z30SqrtM15² = -15`,
-2. `∑ |C_k| = 2160` ve `∑ sqCnt = 4320`, `5×5` sadık karakter dikliği (`17280 = 4 · 4320`),
-3. Sadık Frobenius–Schur göstergeleri **`FS = (0, 0, +1, +1, +1)`** (`U₁₂, U₁₈, U₃₀` gerçek!),
-4. Tüm `22/22` sınıfta 1-terimli `ℤ[ζ₃₀]` özdeşliği `Ind_{C₃₀}(ψ₁) = V₆ ⊕ U₁₂ ⊕ 2 U₁₈ ⊕ 3 U₃₀`,
-5. Tüm `k ∈ Fin 30` için `g27C30Class k ≠ 1` (%100 étale!), `2 ≢ 0 (mod 30)` ve
+/-- **THEOREM 1C (`g27_etale_c30_faithful_fs_and_z30_identity`)**:
+1-term 100%-étale `C₃₀` Schoen certificate for `G_{27}^+`:
+1. `z30SqrtM15² = -15` in `ℤ[ζ₃₀]`,
+2. `∑ |C_k| = 2160` and `∑ sqCnt = 4320`, `5×5` faithful character orthogonality (`17280 = 4 · 4320`),
+3. Faithful Frobenius–Schur indicators **`FS = (0, 0, +1, +1, +1)`** (`U₁₂, U₁₈, U₃₀` are real!),
+4. 1-term `ℤ[ζ₃₀]` identity across all `22/22` classes: `Ind_{C₃₀}(ψ₁) = V₆ ⊕ U₁₂ ⊕ 2 U₁₈ ⊕ 3 U₃₀`,
+5. For all `k ∈ Fin 30`, `g27C30Class k ≠ 1` (100% étale!), `2 ≢ 0 (mod 30)`, and
    `(1 + √(-15))⁴ = 136 - 56 √(-15) ∉ ℚ`! -/
 theorem g27_etale_c30_faithful_fs_and_z30_identity :
     z30Mul z30SqrtM15 z30SqrtM15 = ![-15, 0, 0, 0, 0, 0, 0, 0] ∧
@@ -917,59 +918,59 @@ theorem g27_etale_c30_faithful_fs_and_z30_identity :
 
 end G27D15OpenClosure
 
--- === BÖLÜM 2: `K = ℚ(√(-15))` — `G_{720}` (Bölünmüş `3/4` & BÖLÜNMEMİŞ `2/2`, `su(2,2)`) ===
+-- === SECTION 2: `K = ℚ(√(-15))` — `G_{720}` (Split `3/4` & NON-SPLIT `2/2`, `su(2,2)`) ===
 
 section G720D15SplitAndNonSplitClosure
 
 
-/-- `2 · H_{V₄}` (`G_{720}` pozitif tanımlı Hermit formu). -/
+/-- `2 · H_{V₄}` (`G_{720}` positive-definite Hermitian form). -/
 def g720HV4Int : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (3, 0), (0, 0), (0, 0), (0, -1);
   (0, 0), (3, 0), (0, 1), (0, 0);
   (0, 0), (0, -1), (15, 0), (0, 0);
   (0, 1), (0, 0), (0, 0), (15, 0)]
 
-/-- `3 · U_{H₄}` (`H_{V₄}` Cholesky üst-üçgensel çarpanı). -/
+/-- `3 · U_{H₄}` (Cholesky upper-triangular factor of `H_{V₄}`). -/
 def g720HV4UInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (3, 0), (0, 0), (0, 0), (0, -1);
   (0, 0), (3, 0), (0, 1), (0, 0);
   (0, 0), (0, 0), (3, 0), (0, 0);
   (0, 0), (0, 0), (0, 0), (3, 0)]
 
-/-- `4 · H_par` bölünmüş (`G_{720}`, `det = 2025/16`). -/
+/-- `4 · H_par` split (`G_{720}`, `det = 2025/16`). -/
 def g720SpHparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (-15, 0), (15, -6), (15, -6), (0, 9);
   (15, 6), (-45, 0), (-30, -3), (45, -6);
   (15, 6), (-30, 3), (-15, 0), (15, -6);
   (0, -9), (45, 6), (15, 6), (-45, 0)]
 
-/-- `20 · P_par` bölünmüş (`G_{720}`). -/
+/-- `20 · P_par` split (`G_{720}`). -/
 def g720SpPparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (20, 0), (0, 0), (0, 0), (0, 0);
   (20, 8), (20, 0), (0, 0), (0, 0);
   (10, -30), (-70, -10), (20, 0), (0, 0);
   (-5, 3), (20, 4), (5, 1), (20, 0)]
 
-/-- `20 · L_par` bölünmüş (`G_{720}`). -/
+/-- `20 · L_par` split (`G_{720}`). -/
 def g720SpLparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (20, 0), (0, 0), (0, 0), (0, 0);
   (20, 8), (20, 0), (0, 0), (0, 0);
   (10, -30), (-70, -10), (20, 0), (0, 0);
   (-5, 3), (20, 4), (5, 1), (20, 0)]
 
-/-- `U_par = I₄` bölünmüş (`G_{720}`). -/
+/-- `U_par = I₄` split (`G_{720}`). -/
 def g720SpUparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (1, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (1, 0), (0, 0), (0, 0);
   (0, 0), (0, 0), (1, 0), (0, 0);
   (0, 0), (0, 0), (0, 0), (1, 0)]
 
-/-- `4 · M_sum` bölünmüş (`G_{720}`). -/
+/-- `4 · M_sum` split (`G_{720}`). -/
 def g720SpMsumInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (30, 0), (-9, 7);
   (-9, -7), (48, 0)]
 
-/-- `30 · U_Msum` bölünmüş (`G_{720}`). -/
+/-- `30 · U_Msum` split (`G_{720}`). -/
 def g720SpMsumUInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (30, 0), (-9, 7);
   (0, 0), (30, 0)]
@@ -987,35 +988,35 @@ def g720J3LInvInt : Matrix (Fin 3) (Fin 4) (ℤ × ℤ) := !![
   (-6, 2), (-6, 2), (0, 0), (8, 0);
   (3, 3), (-9, 3), (0, 0), (4, 0)]
 
-/-- `4 · H_par` BÖLÜNMEMİŞ (`G_{720}`, `det = 40500 = 5 · 90²`). -/
+/-- `4 · H_par` NON-SPLIT (`G_{720}`, `det = 40500 = 5 · 90²`). -/
 def g720NSHparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (-24, 0), (0, 0), (3, -9), (60, 0);
   (0, 0), (120, 0), (-75, 9), (-120, -60);
   (3, 9), (-75, -9), (6, 0), (15, 9);
   (60, 0), (-120, 60), (15, -9), (120, 0)]
 
-/-- `20 · P_par` BÖLÜNMEMİŞ (`G_{720}`). -/
+/-- `20 · P_par` NON-SPLIT (`G_{720}`). -/
 def g720NSPparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (20, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (20, 0), (0, 0), (0, 0);
   (50, 0), (20, -10), (0, 0), (20, 0);
   (5, 5), (6, 0), (20, 0), (1, -1)]
 
-/-- `20 · L_par` BÖLÜNMEMİŞ (`G_{720}`). -/
+/-- `20 · L_par` NON-SPLIT (`G_{720}`). -/
 def g720NSLparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (20, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (20, 0), (0, 0), (0, 0);
   (5, 5), (6, 0), (20, 0), (0, 0);
   (50, 0), (20, -10), (0, 0), (20, 0)]
 
-/-- `20 · U_par` BÖLÜNMEMİŞ (`G_{720}`). -/
+/-- `20 · U_par` NON-SPLIT (`G_{720}`). -/
 def g720NSUparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (20, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (20, 0), (0, 0), (0, 0);
   (0, 0), (0, 0), (20, 0), (1, -1);
   (0, 0), (0, 0), (0, 0), (20, 0)]
 
-/-- `H_{D₁₂}` sınır böleni Hermit formu (`G_{720}`). -/
+/-- `H_{D₁₂}` boundary divisor Hermitian form (`G_{720}`). -/
 def g720D12HInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (-3, 0), (15, 0);
   (15, 0), (-15, 0)]
@@ -1029,7 +1030,7 @@ def g720D12HypInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
 def g720Lie15Cols : Fin 15 → Fin 32 :=
   ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16]
 
-/-- `G_{720}` `15×15` tamsayı sağ-tersi (`prod = 1092960000 · I₁₅`). -/
+/-- `G_{720}` `15×15` integer right-inverse (`prod = 1092960000 · I₁₅`). -/
 def g720Lie15InvInt : Matrix (Fin 15) (Fin 15) ℤ := !![
   309053340, -42824070, -361630035, -96011505, 160806960, 17398440, -309803850, -106967475,
     -48744495, 96337755, -30622005, -629379675, -325049760, -12278520, 318051900;
@@ -1141,14 +1142,14 @@ def g720Lie15Mat : Fin 15 → Matrix (Fin 4) (Fin 4) (ℤ × ℤ)
     (150, 2), (70, 50), (-110, 10), (-20, -60);
     (8, 12), (-60, 8), (-25, -9), (80, -8)]
 
-/-- `G_{720}` `6` monodromi ünipotent transveksiyonunun ölçekleri. -/
+/-- Scales of the `6` monodromy unipotent transvections of `G_{720}`. -/
 def g720SeedScales : Fin 6 → ℤ := ![5, 10, 20, 20, 20, 40]
 
 /-- `G_{720}` `6` monodromi ünipotent transveksiyonu `A_k = sc_k · I₄ + X_k`. -/
 def g720SeedAInt (k : Fin 6) : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   qMatAdd (g720Lie15Mat ⟨k.val, by omega⟩) (qMatScale (g720SeedScales k) (qMatOne 4))
 
-/-- `ℂ` üzerinde normalize `G_{720}` Hermit formları, Fay Jacobian'ı ve `su(2, 2)_NS` matrisleri. -/
+/-- Normalized `G_{720}` Hermitian forms, Fay Jacobian, and `su(2, 2)_NS` matrices over `ℂ`. -/
 noncomputable def g720HV4C : Matrix (Fin 4) (Fin 4) ℂ := (2 : ℂ)⁻¹ • qMatToC 15 g720HV4Int
 noncomputable def g720SpParabolicHC : Matrix (Fin 4) (Fin 4) ℂ :=
   (4 : ℂ)⁻¹ • qMatToC 15 g720SpHparInt
@@ -1164,13 +1165,13 @@ noncomputable def g720Lie15C (k : Fin 15) : Matrix (Fin 4) (Fin 4) ℂ :=
 noncomputable def g720SeedAC (k : Fin 6) : Matrix (Fin 4) (Fin 4) ℂ :=
   ((g720SeedScales k : ℤ) : ℂ)⁻¹ • qMatToC 15 (g720SeedAInt k)
 
-/-- **TEOREM 2A (`g720_split_codim1_and_nonsplit_parabolicH`)**:
-`K = ℚ(√(-15))` üzerinde `G_{720}` (`d = 4`) için:
-1. `H_{V₄}` kesin pozitif tanımlıdır,
-2. Bölünmüş 6-dallı ailede **`det(H_par^sp) = 2025/16 = (45/4)²`**, `M_sum > 0` ve
-   **`Module.finrank ℂ (LinearMap.range g720J3RawC.mulVecLin) = 3`** (kodim-1 `3/4`!),
-3. Bölünmemiş 5-dallı ailede **`det(H_par^NS) = 40500`** ve
-   **`∀ a b : ℚ, a² + 15 b² ≠ 40500`** (kesin `RAM = [3, 5]` bölünmemiş diskriminant!). -/
+/-- **THEOREM 2A (`g720_split_codim1_and_nonsplit_parabolicH`)**:
+For `G_{720}` (`d = 4`) over `K = ℚ(√(-15))`:
+1. `H_{V₄}` is strictly positive definite,
+2. In the split 6-branch family, **`det(H_par^sp) = 2025/16 = (45/4)²`**, `M_sum > 0`, and
+   **`Module.finrank ℂ (LinearMap.range g720J3RawC.mulVecLin) = 3`** (codim-1 `3/4`!),
+3. In the non-split 5-branch family, **`det(H_par^NS) = 40500`** and
+   **`∀ a b : ℚ, a² + 15 b² ≠ 40500`** (exact `RAM = [3, 5]` non-split discriminant!). -/
 theorem g720_split_codim1_and_nonsplit_parabolicH :
     (∀ v : Fin 4 → ℂ, v ≠ 0 → 0 < (star v ⬝ᵥ g720HV4C *ᵥ v).re) ∧
     g720SpParabolicHC.det = (2025 / 16 : ℂ) ∧
@@ -1285,17 +1286,17 @@ theorem g720_split_codim1_and_nonsplit_parabolicH :
   exact ⟨hHVpos, hDetSp, by norm_num, hLink, hMpos, hL3C, hRank.1, hRank.2,
     hDetNS, not_isQuadNorm_d15_40500⟩
 
-/-- **TEOREM 2B (`g720_nonsplit_hyperbolic_rank2_and_su22_lie15`)**:
-`G_{720}` bölünmemiş `RAM = [3, 5]` Weil 4-katlı yüzeyinde tam dönem-rankı `2/2` ve
-Zariski-yoğun `SU(2, 2)_NS` (`15/15`) sertifikası:
-1. Sınır böleni `D₁₂` üzerinde `B_D` kesin üniter, `tr(B_D) = 4`, `det(B_D) = 1` (`4² > 4`
-   hiperbolik `⇒` dönem haritası rank `= 2 / 2`!),
-2. Tüm `6` monodromi ünipotent transveksiyonu `A₀..A₅` kesin `H_NS`-üniterdir, `(A_k - I)² = 0`
-   sağlar ve `A_k - I = sc_k⁻¹ • X_k`,
-3. `9` açık Lie parantezi (`[1,0], [2,0], [2,1], [3,0], [3,1], [3,2], [4,0], [4,1], [4,2]`)
-   `X₆..X₁₄` elemanlarını üretir; tüm `15/15` matris `su(2, 2)_NS` içindedir (`Xᴴ H + H X = 0`,
+/-- **THEOREM 2B (`g720_nonsplit_hyperbolic_rank2_and_su22_lie15`)**:
+Full period-rank `2/2` and Zariski-dense `SU(2, 2)_NS` (`15/15`) certificate on the `G_{720}`
+non-split `RAM = [3, 5]` Weil 4-fold:
+1. On the boundary divisor `D₁₂`, `B_D` is strictly unitary, `tr(B_D) = 4`, `det(B_D) = 1` (`4² > 4`
+   hyperbolic `⇒` period map rank `= 2 / 2`!),
+2. All `6` monodromy unipotent transvections `A₀..A₅` are strictly `H_NS`-unitary, satisfy
+   `(A_k - I)² = 0`, and `A_k - I = sc_k⁻¹ • X_k`,
+3. `9` explicit Lie brackets (`[1,0], [2,0], [2,1], [3,0], [3,1], [3,2], [4,0], [4,1], [4,2]`)
+   generate the elements `X₆..X₁₄`; all `15/15` matrices lie in `su(2, 2)_NS` (`Xᴴ H + H X = 0`,
    `tr = 0`),
-4. **`LinearIndependent ℝ g720Lie15C`** ve **`finrank ℝ (span ℝ (range g720Lie15C)) = 15`**! -/
+4. **`LinearIndependent ℝ g720Lie15C`** and **`finrank ℝ (span ℝ (range g720Lie15C)) = 15`**! -/
 theorem g720_nonsplit_hyperbolic_rank2_and_su22_lie15 :
     (g720D12HypCᴴ * g720D12HC * g720D12HypC = g720D12HC ∧
       Matrix.trace g720D12HypC = 4 ∧ g720D12HypC.det = 1) ∧
@@ -1425,22 +1426,22 @@ theorem g720_nonsplit_hyperbolic_rank2_and_su22_lie15 :
     g720Lie15Mat g720Lie15Cols g720Lie15InvInt 1092960000 (by decide) hRinv
   exact ⟨⟨hD12uC, hD12Tr, hD12Det⟩, hSeeds, hComms, hSu, hLie.1, hLie.2⟩
 
-/-- `G_{720}` `21` eşlenik sınıf büyüklükleri (`∑ = 720`). -/
+/-- Conjugacy class sizes of the `21` classes of `G_{720}` (`∑ = 720`). -/
 def g720Sizes : Fin 21 → ℤ :=
   ![1, 20, 24, 24, 30, 20, 1, 2, 40, 24, 24,
     24, 60, 24, 40, 2, 60, 90, 60, 90, 60]
 
-/-- `G_{720}` kare alma sınıf haritası (`g ↦ g²`). -/
+/-- Squaring class map of `G_{720}` (`g ↦ g²`). -/
 def g720SqClass : Fin 21 → Fin 21 :=
   ![0, 1, 3, 3, 6, 1, 0, 7, 8, 10, 10,
     11, 15, 11, 8, 7, 0, 4, 1, 4, 1]
 
-/-- `C₃₀ ⊂ G_{720}` elemanlarının eşlenik sınıf indeksleri. -/
+/-- Conjugacy class indices of the elements of `C₃₀ ⊂ G_{720}`. -/
 def g720C30Class : Fin 30 → Fin 21 :=
   ![0, 13, 11, 2, 11, 15, 3, 9, 11, 2, 7, 9, 3, 9, 10,
     6, 11, 13, 3, 13, 7, 2, 10, 13, 3, 15, 10, 2, 10, 9]
 
-/-- `G_{720}` `2×` ölçekli `4` sadık indirgenemez karakter (`V₄, V̄₄, U₈, U₁₂`). -/
+/-- `2×`-scaled `4` faithful irreducible characters of `G_{720}` (`V₄, V̄₄, U₈, U₁₂`). -/
 def g720FaithChar2x : Fin 4 → Fin 21 → ℤ × ℤ
   | 0 => ![(8, 0), (-4, 0), (2, 0), (-2, 0), (0, 0), (4, 0), (-8, 0), (-4, 0),
            (2, 0), (-1, 1), (1, -1), (1, 1), (0, 0), (-1, -1), (-2, 0), (4, 0),
@@ -1455,14 +1456,14 @@ def g720FaithChar2x : Fin 4 → Fin 21 → ℤ × ℤ
            (0, 0), (2, 0), (-2, 0), (-2, 0), (0, 0), (2, 0), (0, 0), (12, 0),
            (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
 
-/-- **TEOREM 2C (`g720_faithful_c30_fs_and_balanced_ramification`)**:
-`G_{720}` için 1-terimli `C₃₀` Schoen sertifikası (hem bölünmüş %100-étale hem bölünmemiş
-dengeli `{6, 12, 18, 24}` dallanması):
-1. `∑ |C_k| = 720`, `4×4` sadık karakter dikliği (`2880 = 4 · 720`),
-2. Sadık Frobenius–Schur göstergeleri **`FS = (0, 0, +1, +1)`** (`U₈, U₁₂` kesin gerçek!),
-3. Tüm `21/21` sınıfta 1-terimli `ℤ[ζ₃₀]` özdeşliği `Ind_{C₃₀}(ψ₁) = V₄ ⊕ U₈ ⊕ U₁₂`,
-4. Involüsyon (`16`) ve mertebe-3 (`8`) sınıflarında %100 étale (`≠ 16 ∧ ≠ 8`),
-   mertebe-5 `g₅` sınıfında (`3`) tam dengeli eşlenik çiftler **`{6, 12, 18, 24}`**! -/
+/-- **THEOREM 2C (`g720_faithful_c30_fs_and_balanced_ramification`)**:
+1-term `C₃₀` Schoen certificate for `G_{720}` (both split 100%-étale and non-split
+balanced `{6, 12, 18, 24}` ramification):
+1. `∑ |C_k| = 720`, `4×4` faithful character orthogonality (`2880 = 4 · 720`),
+2. Faithful Frobenius–Schur indicators **`FS = (0, 0, +1, +1)`** (`U₈, U₁₂` strictly real!),
+3. 1-term `ℤ[ζ₃₀]` identity `Ind_{C₃₀}(ψ₁) = V₄ ⊕ U₈ ⊕ U₁₂` across all `21/21` classes,
+4. 100% étale on the involution (`16`) and order-3 (`8`) classes (`≠ 16 ∧ ≠ 8`),
+   exact balanced conjugate pairs **`{6, 12, 18, 24}`** on the order-5 `g₅` class (`3`)! -/
 theorem g720_faithful_c30_fs_and_balanced_ramification :
     (∑ k : Fin 21, g720Sizes k) = 720 ∧
     (∀ i j : Fin 4,
@@ -1504,40 +1505,40 @@ theorem g720_faithful_c30_fs_and_balanced_ramification :
 
 end G720D15SplitAndNonSplitClosure
 
--- === BÖLÜM 3: `K = ℚ(√(-6))` — `G_{96}` (BÖLÜNMEMİŞ `RAM=[2,3]`, `su(2,2)`, Saf `ℙ²→A₄`) ===
+-- === SECTION 3: `K = ℚ(√(-6))` — `G_{96}` (NON-SPLIT `RAM=[2,3]`, `su(2,2)`, Pure `ℙ²→A₄`) ===
 
 section G96D6NonSplitPureP2Closure
 
 
-/-- `H_par` BÖLÜNMEMİŞ (`G_{96}`, `det = 1152 = 2 · 24²`). -/
+/-- `H_par` NON-SPLIT (`G_{96}`, `det = 1152 = 2 · 24²`). -/
 def g96NSHparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (4, 0), (0, 0), (4, 0), (-4, 0);
   (0, 0), (-12, 0), (0, 0), (0, 2);
   (4, 0), (0, 0), (16, 0), (-4, 4);
   (-4, 0), (0, -2), (-4, -4), (8, 0)]
 
-/-- `6 · P_par` BÖLÜNMEMİŞ (`G_{96}`). -/
+/-- `6 · P_par` NON-SPLIT (`G_{96}`). -/
 def g96NSPparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (6, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (6, 0), (0, 0), (0, 0);
   (-6, 0), (0, 0), (6, 0), (0, 0);
   (6, -2), (0, -1), (0, 2), (6, 0)]
 
-/-- `6 · L_par` BÖLÜNMEMİŞ (`G_{96}`). -/
+/-- `6 · L_par` NON-SPLIT (`G_{96}`). -/
 def g96NSLparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (6, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (6, 0), (0, 0), (0, 0);
   (-6, 0), (0, 0), (6, 0), (0, 0);
   (6, -2), (0, -1), (0, 2), (6, 0)]
 
-/-- `U_par = I₄` BÖLÜNMEMİŞ (`G_{96}`). -/
+/-- `U_par = I₄` NON-SPLIT (`G_{96}`). -/
 def g96NSUparInt : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) := !![
   (1, 0), (0, 0), (0, 0), (0, 0);
   (0, 0), (1, 0), (0, 0), (0, 0);
   (0, 0), (0, 0), (1, 0), (0, 0);
   (0, 0), (0, 0), (0, 0), (1, 0)]
 
-/-- `H_{D₁₂}` sınır böleni Hermit formu (`G_{96}`). -/
+/-- `H_{D₁₂}` boundary divisor Hermitian form (`G_{96}`). -/
 def g96D12HInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
   (16, 0), (0, 4);
   (0, -4), (4, 0)]
@@ -1551,7 +1552,7 @@ def g96D12HypInt : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := !![
 def g96Lie15Cols : Fin 15 → Fin 32 :=
   ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 16, 17, 18]
 
-/-- `G_{96}` `15×15` tamsayı sağ-tersi (`prod = 1296 · I₁₅`). -/
+/-- `G_{96}` `15×15` integer right-inverse (`prod = 1296 · I₁₅`). -/
 def g96Lie15InvInt : Matrix (Fin 15) (Fin 15) ℤ := !![
   3906, 696, 8424, 0, 864, -648, -204, -432, -504, -1800, 540, 504, -144, -252, 0;
   1836, 264, 5400, 144, 648, -648, -60, -216, -72, -1296, 252, 360, -72, -72, -432;
@@ -1648,14 +1649,14 @@ def g96Lie15Mat : Fin 15 → Matrix (Fin 4) (Fin 4) (ℤ × ℤ)
     (0, -2), (6, 0), (0, -2), (0, 1);
     (6, 0), (0, 3), (6, 0), (-3, 0)]
 
-/-- `G_{96}` `8` monodromi ünipotent transveksiyonunun ölçekleri. -/
+/-- Scales of the `8` monodromy unipotent transvections of `G_{96}`. -/
 def g96SeedScales : Fin 8 → ℤ := ![6, 3, 1, 3, 6, 1, 6, 6]
 
 /-- `G_{96}` `8` monodromi ünipotent transveksiyonu `A_k = sc_k · I₄ + X_k`. -/
 def g96SeedAInt (k : Fin 8) : Matrix (Fin 4) (Fin 4) (ℤ × ℤ) :=
   qMatAdd (g96Lie15Mat ⟨k.val, by omega⟩) (qMatScale (g96SeedScales k) (qMatOne 4))
 
-/-- `ℂ` üzerinde normalize `G_{96}` bölünmemiş Hermit formu, `D₁₂` döngüsü ve `su(2, 2)_NS`. -/
+/-- Normalized `G_{96}` non-split Hermitian form, `D₁₂` loop, and `su(2, 2)_NS` over `ℂ`. -/
 noncomputable def g96NSParabolicHC : Matrix (Fin 4) (Fin 4) ℂ := qMatToC 6 g96NSHparInt
 noncomputable def g96D12HC : Matrix (Fin 2) (Fin 2) ℂ := qMatToC 6 g96D12HInt
 noncomputable def g96D12HypC : Matrix (Fin 2) (Fin 2) ℂ := (4 : ℂ)⁻¹ • qMatToC 6 g96D12HypInt
@@ -1663,19 +1664,19 @@ noncomputable def g96Lie15C (k : Fin 15) : Matrix (Fin 4) (Fin 4) ℂ := qMatToC
 noncomputable def g96SeedAC (k : Fin 8) : Matrix (Fin 4) (Fin 4) ℂ :=
   ((g96SeedScales k : ℤ) : ℂ)⁻¹ • qMatToC 6 (g96SeedAInt k)
 
-/-- **TEOREM 3A (`g96_nonsplit_parabolicH_hyperbolic_and_su22_lie15`)**:
-`K = ℚ(√(-6))` üzerinde `G_{96} = C₂₄ ⋊ C₂²` Hodge-genel BÖLÜNMEMİŞ `RAM = [2, 3]`
-Weil 4-katlı yüzeyi (sıfır-yardımcılı saf `ℙ² → A₄`!) için eksiksiz çekirdek kanıtı:
-1. `(2, 2)` imzalı `H_par^NS` için **`det(H_par^NS) = 1152 = 2 · 24²`** ve
-   **`∀ a b : ℚ, a² + 6 b² ≠ 1152`** (kesin `RAM = [2, 3]` bölünmemiş diskriminant!),
-2. Sınır böleni `D₁₂` üzerinde `B_D` kesin üniter, `tr(B_D) = 5`, `det(B_D) = 1` (`5² > 4`
-   hiperbolik `⇒` dönem haritası rank `= 2 / 2`!),
-3. Tüm `8` monodromi ünipotent transveksiyonu `A₀..A₇` kesin `H_NS`-üniterdir ve `(A_k - I)² = 0`,
-4. `7` açık Lie parantezi (`[3,0], [4,0], [4,1], [4,2], [4,3], [5,0], [5,2]`) `X₈..X₁₄`
-   elemanlarını üretir; tüm `15/15` matris `su(2, 2)_NS` içindedir (`Xᴴ H + H X = 0`, `tr = 0`),
-5. **`LinearIndependent ℝ g96Lie15C`** ve **`finrank ℝ (span ℝ (range g96Lie15C)) = 15`**!
-6. Dengeli `C₂₄` mertebe-3 çifti `{8, 16}` (`8 + 16 = 24`) ve sıfır-yardımcılı
-   `d6_etale_c24_zero_auxiliary_z24_exact_identity` köprüsüyle saf `ℙ² → A₄`! -/
+/-- **THEOREM 3A (`g96_nonsplit_parabolicH_hyperbolic_and_su22_lie15`)**:
+Complete kernel proof for the `G_{96} = C₂₄ ⋊ C₂²` Hodge-generic NON-SPLIT `RAM = [2, 3]`
+Weil 4-fold over `K = ℚ(√(-6))` (zero-auxiliary pure `ℙ² → A₄`!):
+1. For `H_par^NS` of signature `(2, 2)`, **`det(H_par^NS) = 1152 = 2 · 24²`** and
+   **`∀ a b : ℚ, a² + 6 b² ≠ 1152`** (exact `RAM = [2, 3]` non-split discriminant!),
+2. On the boundary divisor `D₁₂`, `B_D` is strictly unitary, `tr(B_D) = 5`, `det(B_D) = 1` (`5² > 4`
+   hyperbolic `⇒` period map rank `= 2 / 2`!),
+3. All `8` monodromy unipotent transvections `A₀..A₇` are strictly `H_NS`-unitary and `(A_k - I)² = 0`,
+4. `7` explicit Lie brackets (`[3,0], [4,0], [4,1], [4,2], [4,3], [5,0], [5,2]`) generate the elements
+   `X₈..X₁₄`; all `15/15` matrices lie in `su(2, 2)_NS` (`Xᴴ H + H X = 0`, `tr = 0`),
+5. **`LinearIndependent ℝ g96Lie15C`** and **`finrank ℝ (span ℝ (range g96Lie15C)) = 15`**!
+6. Pure `ℙ² → A₄` via the balanced `C₂₄` order-3 pair `{8, 16}` (`8 + 16 = 24`) and the zero-auxiliary
+   `d6_etale_c24_zero_auxiliary_z24_exact_identity` bridge! -/
 theorem g96_nonsplit_parabolicH_hyperbolic_and_su22_lie15 :
     g96NSParabolicHC.det = (1152 : ℂ) ∧
     (∀ a b : ℚ, a ^ 2 + 6 * b ^ 2 ≠ 1152) ∧
@@ -1828,12 +1829,12 @@ theorem g96_nonsplit_parabolicH_hyperbolic_and_su22_lie15 :
   exact ⟨hDetNS, not_isQuadNorm_d6_1152, ⟨hD12uC, hD12Tr, hD12Det⟩, hSeeds, hComms, hSu,
     hLie.1, hLie.2, ⟨hBal.1, hBal.2.1, hBal.2.2.2.2.2⟩⟩
 
-/-- **FAZ 69-A POZİTİF ANA SENTEZ TEOREMİ**
+/-- **PHASE 69-A POSITIVE MASTER SYNTHESIS THEOREM**
 (`weilFourfold_phase69_d15_open_and_nonsplit_d15_d6_master_synthesis`):
-`K = ℚ(√(-15))` açık `4/4` bölünmüş kapanışı (`G_{27}^+`), `K = ℚ(√(-15))` bölünmüş `3/4`
-+ Hodge-genel bölünmemiş `RAM = [3, 5]` yüzeyi (`G_{720}`, `rank = 2/2`, `su(2, 2)` `15/15`)
-ve `K = ℚ(√(-6))` Hodge-genel bölünmemiş `RAM = [2, 3]` saf `ℙ² → A₄` yüzeyini (`G_{96}`,
-`rank = 2/2`, `su(2, 2)` `15/15`) tek çatıda birleştirir. -/
+Unifies under a single roof the `K = ℚ(√(-15))` open `4/4` split closure (`G_{27}^+`), the
+`K = ℚ(√(-15))` split `3/4` + Hodge-generic non-split `RAM = [3, 5]` Weil 4-fold (`G_{720}`,
+`rank = 2/2`, `su(2, 2)` `15/15`), and the `K = ℚ(√(-6))` Hodge-generic non-split `RAM = [2, 3]`
+pure `ℙ² → A₄` Weil 4-fold (`G_{96}`, `rank = 2/2`, `su(2, 2)` `15/15`). -/
 theorem weilFourfold_phase69_d15_open_and_nonsplit_d15_d6_master_synthesis :
     g27ParabolicHC.det = (900000 : ℂ) ∧
     Module.finrank ℂ (LinearMap.range g27J4RawC.mulVecLin) = 4 ∧

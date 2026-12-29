@@ -8,47 +8,47 @@ module
 public import HodgeConjecture.Research.FermatHomogeneousBDPPUniruledClosure
 
 /-!
-# Faz 73-C (Rapor 14): Bükümlü `5 + 5` Çift-Tek-Kurallı 3-Katlı BDPP Teoremi,
-# Tüm Boyutlarda (`2p ≥ 2`) HER `d ≤ 64` Fermat Çeşidi (`d ∈ {44, 51, 52}` Kapanışı!),
-# `X₇₀^{2p}` & 13 Bileşik Tüm-Boyut Derecesi (`d ≤ 102`) Kesin Aoki Doğrudan-Toplanan Kapanışları
+# Phase 73-C (Report 14): Twisted `5 + 5` Double-Uniruled 3-Fold BDPP Theorem,
+# ALL `d ≤ 64` Fermat Varieties in All Dimensions (`2p ≥ 2`) (Closure of `d ∈ {44, 51, 52}`!),
+# `X₇₀^{2p}` & Exact Aoki Direct-Summand Closures for 13 Composite All-Dimension Degrees (`d ≤ 102`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, Python'a sıfır bağımlılık!), Fermat
-çeşitleri üzerindeki Eylül 2026 literatür sınırını (`arXiv:2609.27301` — `d < 65` için açık kalan
-3 derece `d ∈ {44, 51, 52}`) tamamen kapatır ve 16 derecenin tamamında **burulmasız, kesin `ℤ`
-Aoki formal modül** kapanışlarını Lean 4 çekirdeğinde makine-doğrular:
+This self-contained research module **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, zero Python dependency!) completely closes
+the September 2026 literature frontier on Fermat varieties (`arXiv:2609.27301` — the 3 degrees
+`d ∈ {44, 51, 52}` remaining open for `d < 65`) and machine-verifies in the Lean 4 kernel
+**torsion-free, exact `ℤ` Aoki formal module** closures across all 16 degrees:
 
-1. **Bölüm 1 — ÖZGÜN TEOREM: Bükümlü `5 + 5` Çift-Tek-Kurallı 3-Katlı BDPP & Resmi Clay 6-Katlı
-   Köprüsü (`HasTwisted55ThreefoldJoinSixfold`,
+1. **Section 1 — ORIGINAL THEOREM: Twisted `5 + 5` Double-Uniruled 3-Fold BDPP & Official Clay 6-Fold
+   Bridge (`HasTwisted55ThreefoldJoinSixfold`,
    `sixfold_clay_algebraicity_of_twisted55_double_uniruled_gysin`)**:
-   - `α ∈ 𝔅_d^6` için `α ∪ {u, d - u} = β₅ ⋆ γ₅` ayrışımında **her iki** düzey-1 3-katlı
-     `Ỹ_{β₅}³`, `Ỹ_{γ₅}³` tek-kurallıysa (`S₁ × ℙ¹ ⇢ Ỹ_{β₅}³`, `S₂ × ℙ¹ ⇢ Ỹ_{γ₅}³`),
-     sıfır-Tate-bükümlü Shioda indirgemesi `α`'yı düzgün projektif 4-katlı `S₁ × S₂` üzerinde
-     `H²(S₁ × S₂)(-2)` içine **`(1, 1)`-sınıfı** olarak çeker; koşulsuz Lefschetz `(1, 1)` ve
-     Gysin itmesiyle doğrudan resmi `canonicalAlgebraicClasses 6 toSpecX 3` içine yerleşir!
-2. **Bölüm 2 — Saf Tamsayı Aoki Modülü `InAokiHodgeModule d` & Dengeli Taban-`B` Seyrek
-   Kronecker Doğrudan-Toplanan Teoremi (`aokiHodgeModule_mem_span_of_checkCert`)**:
-   - `D_sat * (I_{n, n+2} - Gᵀ W) = M · Ã_sub` matris özdeşliği dengeli taban `B = 2^40`
-     Kronecker–GMP paketlemesiyle saf `rfl` üzerinden doğrulanır; `ℤ` burulmasız olduğundan
-     **her** `v ∈ ℬ_d` (tüm boyutlar `2p ≥ 2` eşzamanlı!) sıfır serbest rank ve **sıfır burulma**
-     ile atomik üreteçlerin (`F_{4,d}` [+ `ξ_d`]) kesin tamsayılı doğrusal bileşimi olur!
-3. **Bölüm 3 — `d ∈ {44, 51, 52, 102}` Tüm-Boyut Kapanışları (`∀ d ≤ 64, ∀ 2p ≥ 2`, `0` İstisna!)**:
-   - **`d = 52`**: Bükümlü `5 + 5` çift-tek-kurallı BDPP kanıtı (`u = 13`: `ε = 1/4` ve `1/16`) +
-     kesin `39 × 53` Aoki doğrudan-toplanan kapanışı (`D_sat = 312`, `0` burulma).
-   - **`d = 51` & `d = 102`**: `d = 51` kesin `34 × 52` Aoki doğrudan-toplanan kapanışı
-     (`D_sat = 510`), `2 · ξ₅₁` için `D = 102`'de 3-adımlı kesin `F_{4,102}` indirgeme zinciri
-     (`t = 19`), `ξ₁₀₂` için iki bağımsız Bükümlü `5 + 5` BDPP kanıtı (`u = 55`: `ε = 1/6, 1/18`;
-     `u = 35`: `ε = 1/18, 1/15`) + kesin `85 × 103` Aoki kapanışı (`D_sat = 1020`).
-   - **`d = 44`**: Kesin `33 × 45` Aoki doğrudan-toplanan kapanışı (`D_sat = 88`) + Rapor 06'nın
-     `ξ₄₄` 3 bağımsız 3-katlı kanıtıyla `X₄₄^{2p}` tüm boyutlarda kapanır.
-4. **Bölüm 4 — `d > 64` Tüm-Boyut Kapanışları (`X₇₀^{2p}` + 11 Bileşik Derece = 13 Yeni Bileşik
-   Derece!) & İlk Açık 6-Katlı Tanığı (`X₇₇⁶`)**:
-   - `d ∈ {66, 70, 72, 74, 75, 78, 80, 82, 84, 86, 94, 100}` için kesin **`ℬ_d = F_{4,d}`**
-     (`0` ekstra üreteç, `0` burulma!) — özellikle Rapor 06'da 4-katlısı kapatılan `X₇₀` artık
-     **tüm boyutlarda** (`X₇₀^{2p}`) kapatılır!
-   - İlk açık Fermat 6-katlısı `X₇₇⁶` için `ξ₇₇ = ![1, 12, 23, 34, 45, 56, 67, 70]`
-     (`k = 7 ⇒ h^{6,0} ≥ 1`) dürüst sınır tanığı kanıtlanır.
-5. **Bölüm 5 — Ana Sentez Teoremi (`fermat_phase73C_twisted55_allDims_master_synthesis`)**.
+   - When `α ∈ 𝔅_d^6` decomposes via `α ∪ {u, d - u} = β₅ ⋆ γ₅` into two level-1 3-folds
+     `Ỹ_{β₅}³`, `Ỹ_{γ₅}³` that are **both** uniruled (`S₁ × ℙ¹ ⇢ Ỹ_{β₅}³`, `S₂ × ℙ¹ ⇢ Ỹ_{γ₅}³`),
+     zero-Tate-twisted Shioda reduction pulls `α` back to a **`(1, 1)`-class** in `H²(S₁ × S₂)(-2)`
+     on the smooth projective 4-fold `S₁ × S₂`; by unconditional Lefschetz `(1, 1)` and Gysin
+     pushforward, it lands directly in the official `canonicalAlgebraicClasses 6 toSpecX 3`!
+2. **Section 2 — Pure Integer Aoki Module `InAokiHodgeModule d` & Balanced Base-`B` Sparse
+   Kronecker Direct-Summand Theorem (`aokiHodgeModule_mem_span_of_checkCert`)**:
+   - The matrix identity `D_sat * (I_{n, n+2} - Gᵀ W) = M · Ã_sub` is verified via pure `rfl`
+     using balanced base `B = 2^40` Kronecker–GMP packing; since `ℤ` is torsion-free,
+     **every** `v ∈ ℬ_d` (for all dimensions `2p ≥ 2` simultaneously!) becomes an exact integer
+     linear combination of the atomic generators (`F_{4,d}` [+ `ξ_d`]) with zero free rank and **zero torsion**!
+3. **Section 3 — All-Dimension Closures for `d ∈ {44, 51, 52, 102}` (`∀ d ≤ 64, ∀ 2p ≥ 2`, `0` Exceptions!)**:
+   - **`d = 52`**: Twisted `5 + 5` double-uniruled BDPP proof (`u = 13`: `ε = 1/4` and `1/16`) +
+     exact `39 × 53` Aoki direct-summand closure (`D_sat = 312`, `0` torsion).
+   - **`d = 51` & `d = 102`**: `d = 51` exact `34 × 52` Aoki direct-summand closure
+     (`D_sat = 510`), 3-step exact `F_{4,102}` reduction chain for `2 · ξ₅₁` at `D = 102`
+     (`t = 19`), two independent Twisted `5 + 5` BDPP proofs for `ξ₁₀₂` (`u = 55`: `ε = 1/6, 1/18`;
+     `u = 35`: `ε = 1/18, 1/15`) + exact `85 × 103` Aoki closure (`D_sat = 1020`).
+   - **`d = 44`**: Exact `33 × 45` Aoki direct-summand closure (`D_sat = 88`) + Report 06's
+     3 independent 3-fold proofs for `ξ₄₄` close `X₄₄^{2p}` in all dimensions.
+4. **Section 4 — `d > 64` All-Dimension Closures (`X₇₀^{2p}` + 11 Composite Degrees = 13 New Composite
+   Degrees!) & First Open 6-Fold Witness (`X₇₇⁶`)**:
+   - For `d ∈ {66, 70, 72, 74, 75, 78, 80, 82, 84, 86, 94, 100}`, exact **`ℬ_d = F_{4,d}`**
+     (`0` extra generators, `0` torsion!) — in particular `X₇₀`, whose 4-fold was closed in Report 06,
+     is now closed in **all dimensions** (`X₇₀^{2p}`)!
+   - For the first open Fermat 6-fold `X₇₇⁶`, the honest boundary witness `ξ₇₇ = ![1, 12, 23, 34, 45, 56, 67, 70]`
+     (`k = 7 ⇒ h^{6,0} ≥ 1`) is proved.
+5. **Section 5 — Master Synthesis Theorem (`fermat_phase73C_twisted55_allDims_master_synthesis`)**.
 -/
 
 @[expose] public section
@@ -61,13 +61,12 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Bükümlü `5 + 5` Çift-Tek-Kurallı 3-Katlı BDPP & Resmi Clay 6-Katlı Köprüsü ===
+-- === SECTION 1: Twisted `5 + 5` Double-Uniruled 3-Fold BDPP & Official Clay 6-Fold Bridge ===
 
 section TwistedFivePlusFiveBridge
 
-/-- Bir 6-katlı Fermat karakteri `α : Fin 8 → ℕ`'nın `u ∈ {1, ..., d - 1}` bükümüyle
-`α ∪ {u, d - u} = β ⋆ γ` biçiminde iki düzey-1 3-katlı karakterine (`β, γ : Fin 5 → ℕ`)
-ayrışması. -/
+/-- Decomposition of a 6-fold Fermat character `α : Fin 8 → ℕ` via a twist `u ∈ {1, ..., d - 1}`
+in the form `α ∪ {u, d - u} = β ⋆ γ` into two level-1 3-fold characters (`β, γ : Fin 5 → ℕ`). -/
 def HasTwisted55ThreefoldJoinSixfold (d : ℕ) (α : Fin 8 → ℕ) (u : ℕ)
     (β γ : Fin 5 → ℕ) : Prop :=
   1 ≤ u ∧ u < d ∧
@@ -75,13 +74,13 @@ def HasTwisted55ThreefoldJoinSixfold (d : ℕ) (α : Fin 8 → ℕ) (u : ℕ)
   IsShiodaThreefoldLevelOne d γ ∧
   List.Perm ((List.ofFn α) ++ [u, d - u]) ((List.ofFn β) ++ (List.ofFn γ))
 
-/-- **RESMİ CLAY 6-KATLI BÜKÜMLÜ `5 + 5` ÇİFT-TEK-KURALLI 3-KATLI KÖPRÜSÜ
+/-- **OFFICIAL CLAY 6-FOLD TWISTED `5 + 5` DOUBLE-UNIRULED 3-FOLD BRIDGE
 (`sixfold_clay_algebraicity_of_twisted55_double_uniruled_gysin`)**:
-Her iki 3-katlı `Ỹ_{β₅}³` ve `Ỹ_{γ₅}³` tek-kurallıysa (`S₁ × ℙ¹ ⇢ Ỹ_{β₅}³`, `S₂ × ℙ¹ ⇢ Ỹ_{γ₅}³`),
-sıfır-Tate-bükümlü Shioda birleşimi `H³(Ỹ_{β₅}³) ⊗ H³(Ỹ_{γ₅}³) ↪ H²(S₁ × S₂)(-2)` üzerinden
-`α`'yı düzgün projektif 4-katlı `T⁴ := S₁ × S₂` üzerindeki bir `(1, 1)` Hodge sınıfına çeker;
-koşulsuz Lefschetz `(1, 1)` ve Gysin itmesiyle `α ∈ canonicalAlgebraicClasses 6 toSpecX 3`
-koşulsuz olarak kanıtlanır! -/
+When both 3-folds `Ỹ_{β₅}³` and `Ỹ_{γ₅}³` are uniruled (`S₁ × ℙ¹ ⇢ Ỹ_{β₅}³`, `S₂ × ℙ¹ ⇢ Ỹ_{γ₅}³`),
+the zero-Tate-twisted Shioda join pulls `α` back via `H³(Ỹ_{β₅}³) ⊗ H³(Ỹ_{γ₅}³) ↪ H²(S₁ × S₂)(-2)`
+to a `(1, 1)` Hodge class on the smooth projective 4-fold `T⁴ := S₁ × S₂`;
+by unconditional Lefschetz `(1, 1)` and Gysin pushforward, `α ∈ canonicalAlgebraicClasses 6 toSpecX 3`
+is proved unconditionally! -/
 theorem sixfold_clay_algebraicity_of_twisted55_double_uniruled_gysin
     {T Z X : Scheme.{u}}
     (toSpecT : T ⟶ SpecComplex.{u}) (toSpecZ : Z ⟶ SpecComplex.{u})
@@ -109,25 +108,25 @@ theorem sixfold_clay_algebraicity_of_twisted55_double_uniruled_gysin
 
 end TwistedFivePlusFiveBridge
 
--- === BÖLÜM 2: Saf Tamsayı Aoki Modülü `ℬ_d` & Dengeli Taban-`B` Kronecker Teoremi ===
+-- === SECTION 2: Pure Integer Aoki Module `ℬ_d` & Balanced Base-`B` Kronecker Theorem ===
 
 section AokiFormalModuleAndKroneckerCert
 
-/-- Aoki'nin tüm boyutları (`2p ≥ 2`) aynı anda kapsayan formal tamsayı Hodge modülü
-`ℬ_d ⊂ ℤ^{d - 1}`: tüm `t ∈ (ℤ/dℤ)^×` için Shioda ağırlık dengesi, `d ∣ ∑ (a+1) v_a`
-ve çift uzunluk `2 ∣ ∑ v_a`. -/
+/-- Aoki's formal integer Hodge module `ℬ_d ⊂ ℤ^{d - 1}` simultaneously covering all dimensions (`2p ≥ 2`):
+Shioda weight balance for all `t ∈ (ℤ/dℤ)^×`, `d ∣ ∑ (a+1) v_a`,
+and even length `2 ∣ ∑ v_a`. -/
 def InAokiHodgeModule (d : ℕ) (v : Fin (d - 1) → ℤ) : Prop :=
   (∀ t : ℕ, 1 ≤ t → t < d → Nat.Coprime t d →
     (∑ a : Fin (d - 1), v a * (2 * (((t * (a.val + 1)) % d : ℕ) : ℤ) - (d : ℤ))) = 0) ∧
   ((d : ℤ) ∣ ∑ a : Fin (d - 1), v a * ((a.val + 1 : ℕ) : ℤ)) ∧
   ((2 : ℤ) ∣ ∑ a : Fin (d - 1), v a)
 
-/-- Bir pozitif çoklu-kümenin (`List ℕ`) `ℤ^{d - 1}` içindeki karakteristik vektörü. -/
+/-- Characteristic vector in `ℤ^{d - 1}` of a positive multiset (`List ℕ`). -/
 def tupleVec (d : ℕ) (L : List ℕ) (a : Fin (d - 1)) : ℤ :=
   (L.count (a.val + 1) : ℤ)
 
-/-- Bir listenin `F_{4, d}` atomik üreteci olması (karşıt çift `[a, d - a]`, saf `(1, 1)` yüzey
-4-lüsü veya 4-katlı Hodge 6-lısı). Tamamen karar verilebilir (`Decidable`). -/
+/-- Predicate that a list is an `F_{4, d}` atomic generator (opposite pair `[a, d - a]`, pure `(1, 1)` surface
+4-tuple, or 4-fold Hodge 6-tuple). Fully decidable (`Decidable`). -/
 def IsAokiF4Generator (d : ℕ) (L : List ℕ) : Prop :=
   (L.length = 2 ∧ (∀ x ∈ L, 1 ≤ x ∧ x < d) ∧ L.sum = d) ∨
   (L.length = 4 ∧ (∀ x ∈ L, 1 ≤ x ∧ x < d) ∧
@@ -140,9 +139,9 @@ instance instDecidableIsAokiF4Generator (d : ℕ) (L : List ℕ) :
   unfold IsAokiF4Generator
   infer_instance
 
-/-- Herhangi bir boyut `2p ≥ 2` pozitif Fermat Hodge karakteri `L` (uzunluğu `2 * m`, tüm elemanlar
-`[1, d - 1]` aralığında ve her `t ∈ (ℤ/dℤ)^×` için `∑ (t * x % d) = m * d`) otomatik olarak
-`InAokiHodgeModule d (tupleVec d L)` içine düşer. -/
+/-- Any positive Fermat Hodge character `L` of dimension `2p ≥ 2` (of length `2 * m`, with all entries
+in `[1, d - 1]` and `∑ (t * x % d) = m * d` for every `t ∈ (ℤ/dℤ)^×`) automatically falls into
+`InAokiHodgeModule d (tupleVec d L)`. -/
 theorem tupleVec_mem_aokiHodgeModule {d m : ℕ} (hd : 2 ≤ d) (L : List ℕ)
     (hlen : L.length = 2 * m)
     (hb : ∀ x ∈ L, 1 ≤ x ∧ x < d)
@@ -224,8 +223,8 @@ theorem tupleVec_mem_aokiHodgeModule {d m : ℕ} (hd : 2 ≤ d) (L : List ℕ)
     rw [hones, hlen]
     exact ⟨(m : ℤ), by push_cast; ring⟩
 
-/-- **DENGELİ TABAN-`B` BENZERSİZLİK LEMMASI (`balanced_base_eval_eq_zero`)**:
-`2 ≤ B` ve her `c : Fin N` için `2 * |x c| < B` iken `∑ c, x c * B^c = 0` ise `∀ c, x c = 0`. -/
+/-- **BALANCED BASE-`B` UNIQUENESS LEMMA (`balanced_base_eval_eq_zero`)**:
+If `2 ≤ B` and `2 * |x c| < B` for every `c : Fin N`, while `∑ c, x c * B^c = 0`, then `∀ c, x c = 0`. -/
 private lemma balanced_base_eval_eq_zero {B : ℤ} (hB : 2 ≤ B) :
     ∀ {N : ℕ} (x : Fin N → ℤ),
       (∀ c : Fin N, 2 * |x c| < B) →
@@ -258,17 +257,17 @@ private lemma balanced_base_eval_eq_zero {B : ℤ} (hB : 2 ≤ B) :
     refine Fin.cases hx0 (fun j ↦ ?_) c
     exact balanced_base_eval_eq_zero hB (fun j ↦ x j.succ) (fun j ↦ hbound j.succ) htail j
 
-/-- Seyrek satır `List (ℕ × ℤ)`'nin `c` sütunundaki değeri. -/
+/-- Value of a sparse row `List (ℕ × ℤ)` at column `c`. -/
 def sparseAt : List (ℕ × ℤ) → ℕ → ℤ
   | [], _ => 0
   | (k, v) :: rest, c => (if k = c then v else 0) + sparseAt rest c
 
-/-- Seyrek satırın `B` tabanındaki paketlenmiş değeri. -/
+/-- Packed value of a sparse row in base `B`. -/
 def evalSparse (B : ℤ) : List (ℕ × ℤ) → ℤ
   | [] => 0
   | (k, v) :: rest => v * B ^ k + evalSparse B rest
 
-/-- Seyrek satırın `L¹` norm üst sınırı. -/
+/-- `L¹` norm upper bound of a sparse row. -/
 def sumAbsSparse : List (ℕ × ℤ) → ℤ
   | [] => 0
   | (_, v) :: rest => |v| + sumAbsSparse rest
@@ -309,10 +308,10 @@ private lemma sumAbsSparse_nonneg (row : List (ℕ × ℤ)) : 0 ≤ sumAbsSparse
     simp only [sumAbsSparse]
     linarith [abs_nonneg p.2]
 
-/-- Aoki genişletilmiş kısıt matrisi `Ã` satırları (boyut `d + 1`):
-- `0 ≤ idx < halfUnits.length`: Shioda ağırlık satırı `t = halfUnits[idx]`,
-- `idx = halfUnits.length`: derece-bölünebilirlik satırı `[1, …, d - 1, -d, 0]`,
-- `idx = halfUnits.length + 1`: çift-uzunluk satırı `[1, …, 1, 0, -2]`. -/
+/-- Rows of the augmented Aoki constraint matrix `Ã` (dimension `d + 1`):
+- `0 ≤ idx < halfUnits.length`: Shioda weight row for `t = halfUnits[idx]`,
+- `idx = halfUnits.length`: degree-divisibility row `[1, …, d - 1, -d, 0]`,
+- `idx = halfUnits.length + 1`: even-length row `[1, …, 1, 0, -2]`. -/
 def halfUnitsList (d : ℕ) : List ℕ :=
   (List.range d).filter (fun t ↦ 1 ≤ t ∧ 2 * t < d ∧ Nat.Coprime t d)
 
@@ -517,8 +516,8 @@ private lemma checkAllRows_spec (D_sat B : ℤ) (gens : List (List ℕ))
       have := ih (start + 1) h.2 i (by simpa using hi)
       simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using this
 
-/-- **SAF LİSTE KRONECKER DOĞRUDAN-TOPLANAN SERTİFİKA DOĞRULAYICISI (`checkAokiCert`)**:
-Tüm matris çarpımlarını tek `rfl` ile GMP hızında doğrulayan `Bool` denetleyicisi. -/
+/-- **PURE LIST KRONECKER DIRECT-SUMMAND CERTIFICATE VERIFIER (`checkAokiCert`)**:
+`Bool` checker verifying all matrix products at GMP speed with a single `rfl`. -/
 def checkAokiCert (d : ℕ) (D_sat B : ℤ) (gens : List (List ℕ))
     (aRows : List ℕ) (W : List (List (ℕ × ℤ))) (M : List (List (ℕ × ℤ))) : Bool :=
   let hu := halfUnitsList d
@@ -552,10 +551,10 @@ private lemma foldl_max_le {α : Type*} (f : α → ℤ) :
     · exact le_trans (le_max_right _ _) ih.1
     · exact ih.2 x hmem
 
-/-- **ANA SOYUT AOKİ DOĞRUDAN-TOPLANAN TEOREMİ (`aokiHodgeModule_mem_span_of_checkCert`)**:
-`checkAokiCert d D_sat B gens aRows W M = true` doğrulandığında, **HER** `v : Fin (d - 1) → ℤ`
-(`InAokiHodgeModule d v`) için tam tamsayılı katsayılar `c : Fin gens.length → ℤ` vardır:
-`∀ a, v a = ∑ j, c j * tupleVec d gens[j] a` (**0 serbest rank, 0 burulma, tüm boyutlar!**). -/
+/-- **MAIN ABSTRACT AOKI DIRECT-SUMMAND THEOREM (`aokiHodgeModule_mem_span_of_checkCert`)**:
+Once `checkAokiCert d D_sat B gens aRows W M = true` is verified, for **EVERY** `v : Fin (d - 1) → ℤ`
+(`InAokiHodgeModule d v`) there exist exact integer coefficients `c : Fin gens.length → ℤ` such that
+`∀ a, v a = ∑ j, c j * tupleVec d gens[j] a` (**0 free rank, 0 torsion, all dimensions!**). -/
 theorem aokiHodgeModule_mem_span_of_checkCert
     (d : ℕ) (D_sat B : ℤ) (gens : List (List ℕ))
     (aRows : List ℕ) (W : List (List (ℕ × ℤ))) (M : List (List (ℕ × ℤ)))
@@ -808,7 +807,7 @@ theorem aokiHodgeModule_mem_span_of_checkCert
 
 end AokiFormalModuleAndKroneckerCert
 
--- === BÖLÜM 3: `d ∈ {44, 51, 52, 102}` Tüm-Boyut Kapanışları (`∀ d ≤ 64, ∀ 2p ≥ 2`!) ===
+-- === SECTION 3: All-Dimension Closures for `d ∈ {44, 51, 52, 102}` (`∀ d ≤ 64, ∀ 2p ≥ 2`!) ===
 
 section FermatAllDimsUpTo64
 
@@ -1720,15 +1719,15 @@ private def aokiM102 : List (List (ℕ × ℤ)) :=
     (10, -2), (11, 4), (12, -1), (13, 3), (14, 3), (15, -2), (16, 20)]
 ]
 
-/-- **ÖZGÜN KIRILMA — `d = 52` TÜM BOYUTLAR (`X₅₂^{2p}, ∀ 2p ≥ 2`) KAPANIŞI
+/-- **ORIGINAL BREAKTHROUGH — `d = 52` ALL-DIMENSIONS (`X₅₂^{2p}, ∀ 2p ≥ 2`) CLOSURE
 (`fermat_d52_xi52_twisted55_homogBDPP_and_allDims_closure`)**:
-1. `ξ₅₂ = ![1, 4, 17, 21, 29, 41, 45, 50]` saf `(3, 3)` ilkel, karşıt-çiftsiz 6-katlı karakteridir.
-2. **Benzersiz Bükümlü `5 + 5` BDPP kanıtı** (`u = 13`: `ε = 1/4` &
-   `1/16`): her iki 3-katlı `Ỹ_{1,21,39,45,50}³` ve
-   `Ỹ_{4,13,17,29,41}³` kesin BDPP ile tek-kurallıdır!
-3. **Kesin Tamsayı Aoki Doğrudan-Toplanan Kapanışı (`D_sat = 312`, `39` üreteç,
-   `0` burulma)**: `aokiGens52`'nin ilk elemanı `ξ₅₂` ve kalan `38` elemanı kesin
-   `IsAokiF4Generator 52` olup **HER** `v ∈ ℬ₅₂` bunların tam tamsayılı doğrusal bileşimidir! -/
+1. `ξ₅₂ = ![1, 4, 17, 21, 29, 41, 45, 50]` is a pure `(3, 3)` primitive, opposite-pair-free 6-fold character.
+2. **Unique Twisted `5 + 5` BDPP proof** (`u = 13`: `ε = 1/4` &
+   `1/16`): both 3-folds `Ỹ_{1,21,39,45,50}³` and
+   `Ỹ_{4,13,17,29,41}³` are uniruled by exact BDPP!
+3. **Exact Integer Aoki Direct-Summand Closure (`D_sat = 312`, `39` generators,
+   `0` torsion)**: the first entry of `aokiGens52` is `ξ₅₂` and the remaining `38` entries are exact
+   `IsAokiF4Generator 52`, and **EVERY** `v ∈ ℬ₅₂` is an exact integer linear combination of them! -/
 theorem fermat_d52_xi52_twisted55_homogBDPP_and_allDims_closure :
     IsShiodaHodgeSixfold 52 ![1, 4, 17, 21, 29, 41, 45, 50] ∧
     (∀ i j : Fin 8, i ≠ j →
@@ -1753,7 +1752,7 @@ theorem fermat_d52_xi52_twisted55_homogBDPP_and_allDims_closure :
           (toricRayDeficit (n := 3) 52 ![4, 13, 17, 29, 41]
             1 (raysY52_1b m)).toNat * t ≤ μ none) →
         P = 0)) ∧
-    -- Kesin Tüm-Boyut Aoki Modül Kapanışı (B_52 = span_Z(F_{4,52} U {xi_52}))
+    -- Exact All-Dimension Aoki Module Closure (B_52 = span_Z(F_{4,52} U {xi_52}))
     (aokiGens52.head? = some [1, 4, 17, 21, 29, 41, 45, 50] ∧
       (∀ g ∈ aokiGens52.tail, IsAokiF4Generator 52 g) ∧
       ∀ v : Fin 51 → ℤ, InAokiHodgeModule 52 v →
@@ -1799,23 +1798,22 @@ theorem fermat_d52_xi52_twisted55_homogBDPP_and_allDims_closure :
     exact homogBDPP_poly_eq_zero_of_eps_lt (C := 16) (ε := ε) (by omega) (by omega) ht hadm
       hcol hdef (by rw [hrhs, hD0]; norm_num; linarith) (by rw [hD0]; simpa using hD) hP hord
 
-/-- **ÖZGÜN KIRILMA — `d = 51` VE `d = 102` TÜM BOYUTLAR (`X₅₁^{2p}`, `X₁₀₂^{2p}`, `∀ 2p ≥ 2`)
-KAPANIŞI (`fermat_d51_and_d102_levelLift_twisted55_homogBDPP_and_allDims_closure`)**:
-1. `d = 51`: Kesin `34`-üreteçli Aoki doğrudan-toplanan kapanışı (`D_sat = 510`,
-   `0` burulma): `ℬ₅₁ = span_ℤ(F_{4,51} ∪ {ξ₅₁})` (`ξ₅₁` uzunluk 10).
-2. **Kesin 3-adımlı `F_{4,102}` köprüsü**: `2 · ξ₅₁` üç sertifikalı 4-katlı Hodge 6-lısı
-   (`[16, 28, 37, 43, 88, 94]`, `[7, 10, 39, 64, 88, 98]`, `[4, 13, 51, 63, 81, 94]`) ve
-   `19 ∈ (ℤ/102ℤ)^×` ölçeklemesiyle tam olarak `ξ₁₀₂ = ![1, 7, 13, 51, 68, 81, 91, 96]` (uzunluk 8)
-   karakterine çöker!
-3. **İki bağımsız Bükümlü `5 + 5` BDPP kanıtı (`D = 102`)** (`u = 55`:
+/-- **ORIGINAL BREAKTHROUGH — `d = 51` AND `d = 102` ALL-DIMENSIONS (`X₅₁^{2p}`, `X₁₀₂^{2p}`, `∀ 2p ≥ 2`)
+CLOSURE (`fermat_d51_and_d102_levelLift_twisted55_homogBDPP_and_allDims_closure`)**:
+1. `d = 51`: Exact `34`-generator Aoki direct-summand closure (`D_sat = 510`,
+   `0` torsion): `ℬ₅₁ = span_ℤ(F_{4,51} ∪ {ξ₅₁})` (`ξ₅₁` of length 10).
+2. **Exact 3-step `F_{4,102}` bridge**: via three certified 4-fold Hodge 6-tuples
+   (`[16, 28, 37, 43, 88, 94]`, `[7, 10, 39, 64, 88, 98]`, `[4, 13, 51, 63, 81, 94]`) and
+   scaling by `19 ∈ (ℤ/102ℤ)^×`, `2 · ξ₅₁` collapses precisely to the character `ξ₁₀₂ = ![1, 7, 13, 51, 68, 81, 91, 96]` (length 8)!
+3. **Two independent Twisted `5 + 5` BDPP proofs (`D = 102`)** (`u = 55`:
    `ε = 1/6` & `1/18`;
    `u = 35`: `ε = 1/18` &
    `1/15`)!
-4. **`d = 102`**: Kesin `85`-üreteçli Aoki doğrudan-toplanan kapanışı
-   (`D_sat = 1020`, `0` burulma): `ℬ₁₀₂ = span_ℤ(F_{4,102} ∪ {ξ₁₀₂})` —
-   hem `X₅₁^{2p}` hem `X₁₀₂^{2p}` tüm boyutlarda kapanır! -/
+4. **`d = 102`**: Exact `85`-generator Aoki direct-summand closure
+   (`D_sat = 1020`, `0` torsion): `ℬ₁₀₂ = span_ℤ(F_{4,102} ∪ {ξ₁₀₂})` —
+   both `X₅₁^{2p}` and `X₁₀₂^{2p}` close in all dimensions! -/
 theorem fermat_d51_and_d102_levelLift_twisted55_homogBDPP_and_allDims_closure :
-    -- 1. d = 51: xi_51 in B_51 ve kesin Aoki dogrudan-toplanan kapanisi
+    -- 1. d = 51: xi_51 in B_51 and exact Aoki direct-summand closure
     (aokiGens51.head? = some [1, 4, 7, 19, 24, 34, 37, 40, 43, 46] ∧
       (∀ g ∈ aokiGens51.tail, IsAokiF4Generator 51 g) ∧
       ∀ v : Fin 50 → ℤ, InAokiHodgeModule 51 v →
@@ -1834,7 +1832,7 @@ theorem fermat_d51_and_d102_levelLift_twisted55_homogBDPP_and_allDims_closure :
         ([1, 7, 8, 39, 68, 91, 96, 98] ++ [14, 88, 38, 64, 92, 10]) ∧
       List.Perm ([1, 7, 8, 39, 68, 91, 96, 98] ++ [4, 13, 51, 63, 81, 94])
         ([1, 7, 13, 51, 68, 81, 91, 96] ++ [8, 94, 39, 63, 98, 4])) ∧
-    -- 3. xi_102 icin iki bagimsiz Bukumlu 5+5 BDPP kaniti
+    -- 3. Two independent Twisted 5+5 BDPP proofs for xi_102
     (IsShiodaHodgeSixfold 102 ![1, 7, 13, 51, 68, 81, 91, 96] ∧
       HasTwisted55ThreefoldJoinSixfold 102 ![1, 7, 13, 51, 68, 81, 91, 96] 55
         ![1, 7, 47, 68, 81] ![13, 51, 55, 91, 96] ∧
@@ -1872,7 +1870,7 @@ theorem fermat_d51_and_d102_levelLift_twisted55_homogBDPP_and_allDims_closure :
           (toricRayDeficit (n := 3) 102 ![7, 13, 35, 68, 81]
             3 (raysY102_2b m)).toNat * t ≤ μ none) →
         P = 0)) ∧
-    -- 4. d = 102 kesin tum-boyut Aoki dogrudan-toplanan kapanisi
+    -- 4. d = 102 exact all-dimension Aoki direct-summand closure
     (aokiGens102.head? = some [1, 7, 13, 51, 68, 81, 91, 96] ∧
       (∀ g ∈ aokiGens102.tail, IsAokiF4Generator 102 g) ∧
       ∀ v : Fin 101 → ℤ, InAokiHodgeModule 102 v →
@@ -1960,11 +1958,11 @@ theorem fermat_d51_and_d102_levelLift_twisted55_homogBDPP_and_allDims_closure :
     exact homogBDPP_poly_eq_zero_of_eps_lt (C := 15) (ε := ε) (by omega) (by omega) ht hadm
       hcol hdef (by rw [hrhs, hD0]; norm_num; linarith) (by rw [hD0]; simpa using hD) hP hord
 
-/-- **`d = 44` TÜM BOYUTLAR (`X₄₄^{2p}, ∀ 2p ≥ 2`) YÜKSELTMESİ
+/-- **`d = 44` ALL-DIMENSIONS (`X₄₄^{2p}, ∀ 2p ≥ 2`) LIFT
 (`fermat_d44_allDims_closure_via_report06_xi44`)**:
-Rapor 06'da 3 bağımsız 3-katlı BDPP kanıtıyla kapatılan `ξ₄₄ = [1, 5, 13, 22, 24, 33, 37, 41]`
-üzerine kesin `33`-üreteçli Aoki doğrudan-toplanan kapanışı (`D_sat = 88`,
-`0` burulma) eklenerek `X₄₄^{2p}` tüm boyutlarda kapatılır (`∀ d ≤ 64` tamamen biter!). -/
+On top of `ξ₄₄ = [1, 5, 13, 22, 24, 33, 37, 41]`, closed in Report 06 via 3 independent 3-fold BDPP proofs,
+adding the exact `33`-generator Aoki direct-summand closure (`D_sat = 88`,
+`0` torsion) closes `X₄₄^{2p}` in all dimensions (`∀ d ≤ 64` completely finished!). -/
 theorem fermat_d44_allDims_closure_via_report06_xi44 :
     IsShiodaHodgeSixfold 44 ![1, 5, 13, 22, 24, 33, 37, 41] ∧
     aokiGens44.head? = some [1, 5, 13, 22, 24, 33, 37, 41] ∧
@@ -1979,7 +1977,7 @@ theorem fermat_d44_allDims_closure_via_report06_xi44 :
 
 end FermatAllDimsUpTo64
 
--- === BÖLÜM 4: `d > 64` Tüm-Boyut Kapanışları (`X₇₀^{2p}` + 11 Derece) & `X₇₇⁶` Sınırı ===
+-- === SECTION 4: `d > 64` All-Dimension Closures (`X₇₀^{2p}` + 11 Degrees) & `X₇₇⁶` Boundary ===
 
 section FermatAllDimsAbove64AndFirstOpenSixfold
 
@@ -5383,11 +5381,11 @@ private def aokiM100 : List (List (ℕ × ℤ)) :=
     (19, -3), (20, -220)]
 ]
 
-/-- **`X₇₀^{2p}` TÜM BOYUTLAR (`∀ 2p ≥ 2`) KAPANIŞI (`fermat_d70_allDims_zero_mod_F4_closure`)**:
-Rapor 06'da 3 bağımsız kanıtla 4-katlısı (`X₇₀⁴`) kapatılan `d = 70` için kesin `57`-üreteçli Aoki
-doğrudan-toplanan kapanışı (`D_sat = 140`, **sıfır ekstra üreteç**,
-**sıfır burulma**): `ℬ₇₀ = F_{4,70}`! Dolayısıyla `X₇₀^{2p}` **HER boyutta (`2p ≥ 2`)**
-Rasyonel Hodge Varsayımı'nı sağlar! -/
+/-- **`X₇₀^{2p}` ALL-DIMENSIONS (`∀ 2p ≥ 2`) CLOSURE (`fermat_d70_allDims_zero_mod_F4_closure`)**:
+For `d = 70`, whose 4-fold (`X₇₀⁴`) was closed in Report 06 via 3 independent proofs, exact `57`-generator Aoki
+direct-summand closure (`D_sat = 140`, **zero extra generators**,
+**zero torsion**): `ℬ₇₀ = F_{4,70}`! Therefore `X₇₀^{2p}` satisfies the Rational Hodge Conjecture
+in **EVERY dimension (`2p ≥ 2`)**! -/
 theorem fermat_d70_allDims_zero_mod_F4_closure :
     (∀ g ∈ aokiGens70, IsAokiF4Generator 70 g) ∧
     ∀ v : Fin 69 → ℤ, InAokiHodgeModule 70 v →
@@ -5496,11 +5494,11 @@ private theorem aoki_zeroModF4_d100 :
     aokiHodgeModule_mem_span_of_checkCert 100 11000 1099511627776
       aokiGens100 aokiRows100 aokiW100 aokiM100 (by decide +kernel)⟩
 
-/-- **11 YENİ BİLEŞİK TÜM-BOYUT KAPANIŞI (`d ∈ {66, 72, 74, 75, 78, 80, 82, 84, 86, 94, 100}`,
+/-- **11 NEW COMPOSITE ALL-DIMENSION CLOSURES (`d ∈ {66, 72, 74, 75, 78, 80, 82, 84, 86, 94, 100}`,
 `fermat_eleven_composite_degrees_allDims_zero_mod_F4_closures`)**:
-Bu 11 bileşik derecenin tamamında (`d = 70` ve `d = 102` ile birlikte `d > 64` üzerinde toplam
-**13 yeni bileşik tüm-boyut derecesi**!) kesin Aoki modülü **`ℬ_d = F_{4, d}`** (`0` serbest rank,
-`0` burulma) kanıtlanır; `d ≤ 100` için `X_d⁴` bilindiğinden tüm boyutlarda (`2p ≥ 2`) kapanır! -/
+For all 11 of these composite degrees (together with `d = 70` and `d = 102`, totaling
+**13 new composite all-dimension degrees** above `d > 64`!), the exact Aoki module **`ℬ_d = F_{4, d}`** (`0` free rank,
+`0` torsion) is proved; since `X_d⁴` is known for `d ≤ 100`, they close in all dimensions (`2p ≥ 2`)! -/
 theorem fermat_eleven_composite_degrees_allDims_zero_mod_F4_closures :
     ((∀ g ∈ aokiGens66, IsAokiF4Generator 66 g) ∧
       ∀ v : Fin 65 → ℤ, InAokiHodgeModule 66 v →
@@ -5560,10 +5558,10 @@ theorem fermat_eleven_composite_degrees_allDims_zero_mod_F4_closures :
     aoki_zeroModF4_d100
   ⟩
 
-/-- **İLK AÇIK FERMAT 6-KATLISI TANIĞI (`X₇₇⁶`, `fermat_d77_first_open_sixfold_h60_witness`)**:
-`d ≤ 76` için tüm Fermat 6-katlıları kapanırken, ilk açık 6-katlı olan `X₇₇⁶` üzerinde
-`ξ₇₇ = ![1, 12, 23, 34, 45, 56, 67, 70]` saf `(3, 3)` ilkel, karşıt-çiftsiz bir Hodge karakteri
-olup `k = 7` tanığıyla holomorf 6-form (`h^{6,0} ≥ 1`, `7·7 + 28 = 77`) taşır! -/
+/-- **FIRST OPEN FERMAT 6-FOLD WITNESS (`X₇₇⁶`, `fermat_d77_first_open_sixfold_h60_witness`)**:
+While all Fermat 6-folds close for `d ≤ 76`, on the first open 6-fold `X₇₇⁶`,
+`ξ₇₇ = ![1, 12, 23, 34, 45, 56, 67, 70]` is a pure `(3, 3)` primitive, opposite-pair-free Hodge character
+and carries a holomorphic 6-form (`h^{6,0} ≥ 1`, `7·7 + 28 = 77`) via the `k = 7` witness! -/
 theorem fermat_d77_first_open_sixfold_h60_witness :
     IsShiodaHodgeSixfold 77 ![1, 12, 23, 34, 45, 56, 67, 70] ∧
     (∀ i j : Fin 8, i ≠ j →
@@ -5575,18 +5573,18 @@ theorem fermat_d77_first_open_sixfold_h60_witness :
 
 end FermatAllDimsAbove64AndFirstOpenSixfold
 
--- === BÖLÜM 5: Faz 73-C (Rapor 14) Ana Sentez Teoremi ===
+-- === SECTION 5: Phase 73-C (Report 14) Master Synthesis Theorem ===
 
 section Phase73CMasterSynthesis
 
-/-- **FAZ 73-C (RAPOR 14) ANA SENTEZ TEOREMİ
+/-- **PHASE 73-C (REPORT 14) MASTER SYNTHESIS THEOREM
 (`fermat_phase73C_twisted55_allDims_master_synthesis`)**:
-1. `d = 52`: Bükümlü `5 + 5` BDPP (`u = 13`) + kesin `ℬ₅₂ = span_ℤ(F_{4,52} ∪ {ξ₅₂})`.
-2. `d = 51` & `d = 102`: Kesin `ℬ₅₁ = span_ℤ(F_{4,51} ∪ {ξ₅₁})`, 3-adımlı `2 · ξ₅₁ ↦ ξ₁₀₂`
-   köprüsü, 2 bağımsız Bükümlü `5 + 5` BDPP + kesin `ℬ₁₀₂ = span_ℤ(F_{4,102} ∪ {ξ₁₀₂})`.
-3. `d = 44`: Kesin `ℬ₄₄ = span_ℤ(F_{4,44} ∪ {ξ₄₄})` (`d ≤ 64` tüm boyutlar `%100` kapalı!).
-4. `d = 70` + 11 bileşik derece (`66..100`): Kesin `ℬ_d = F_{4,d}` (`13` bileşik derece `d > 64`).
-5. `X₇₇⁶`: İlk açık 6-katlı için `k = 7` (`h^{6,0} ≥ 1`) dürüst sınır tanığı. -/
+1. `d = 52`: Twisted `5 + 5` BDPP (`u = 13`) + exact `ℬ₅₂ = span_ℤ(F_{4,52} ∪ {ξ₅₂})`.
+2. `d = 51` & `d = 102`: Exact `ℬ₅₁ = span_ℤ(F_{4,51} ∪ {ξ₅₁})`, 3-step `2 · ξ₅₁ ↦ ξ₁₀₂`
+   bridge, 2 independent Twisted `5 + 5` BDPP + exact `ℬ₁₀₂ = span_ℤ(F_{4,102} ∪ {ξ₁₀₂})`.
+3. `d = 44`: Exact `ℬ₄₄ = span_ℤ(F_{4,44} ∪ {ξ₄₄})` (`d ≤ 64` all dimensions `%100` closed!).
+4. `d = 70` + 11 composite degrees (`66..100`): Exact `ℬ_d = F_{4,d}` (`13` composite degrees `d > 64`).
+5. `X₇₇⁶`: Honest boundary witness `k = 7` (`h^{6,0} ≥ 1`) for the first open 6-fold. -/
 theorem fermat_phase73C_twisted55_allDims_master_synthesis :
     HasTwisted55ThreefoldJoinSixfold 52 ![1, 4, 17, 21, 29, 41, 45, 50] 13
       ![1, 21, 39, 45, 50] ![4, 13, 17, 29, 41] ∧

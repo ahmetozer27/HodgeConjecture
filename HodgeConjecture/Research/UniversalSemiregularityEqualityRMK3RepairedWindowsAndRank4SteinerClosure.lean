@@ -8,13 +8,13 @@ module
 public import HodgeConjecture.Research.UniversalDT4MatrixFactorizationRMK3AndDworkMirrorMonodromyClosure
 
 /-!
-# Faz 102 (Rapor 28): CY4 Ana Yarı-Düzenlilik Eşitliği, Evrensel `K3 × K3` Rank-2 Mod-4 &
-# Cerrahi Onarılmış RM Pencereleri (`χ = 26` & `SU(4)` `χ = 24`), `X₆` Genel-Rank `mod 2r` /
-# Rank-4 Steiner, Abelyen Serre Kararsızlığı, Verbitsky–Fujiki & `ℝ⁸` Kähler/Spin(7)
+# Phase 102 (Report 28): CY4 Master Semiregularity Equality, Universal `K3 × K3` Rank-2 Mod-4 &
+# Surgically Repaired RM Windows (`χ = 26` & `SU(4)` `χ = 24`), `X₆` General-Rank `mod 2r` /
+# Rank-4 Steiner, Abelian Serre Instability, Verbitsky–Fujiki & `ℝ⁸` Kähler/Spin(7)
 
-Bu bağımsız modül (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 102-A ve Faz 102-B'nin yalnızca **pozitif evrensel teoremlerini**
-(`parked_discoveries.md` §22–§23) Lean 4 çekirdeğinde koşulsuz biçimselleştirir.
+This standalone module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) unconditionally formalizes in the Lean 4 kernel only the **positive universal theorems**
+of Phase 102-A and Phase 102-B (`parked_discoveries.md` §22–§23).
 -/
 
 @[expose] public section
@@ -23,14 +23,14 @@ open scoped BigOperators
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: CY4 Ana Yarı-Düzenlilik Kesin Eşitliği (`∀ Field K`) ===
+-- === SECTION 1: CY4 Master Semiregularity Exact Equality (`∀ Field K`) ===
 
 section MasterSemiregularityEquality
 
-/-- **TEOREM 1 (`cy4_master_semiregularity_exact_equality`)**:
-Rapor 27 Teorem 4'ün kesin eşitliğe güçlendirilmesi! Herhangi bir cisim `K`, sonlu-boyutlu
-`V, W`, dejeneresiz bilineer eşleşme `B : V ≃ₗ[K] Module.Dual K V` ve herhangi bir
-doğrusal harita `σ : V →ₗ[K] Module.Dual K W` için `M := σ ∘ B⁻¹ ∘ σ.flip` olmak üzere:
+/-- **THEOREM 1 (`cy4_master_semiregularity_exact_equality`)**:
+Strengthening of Report 27 Theorem 4 to an exact equality! For any field `K`, finite-dimensional
+`V, W`, nondegenerate bilinear pairing `B : V ≃ₗ[K] Module.Dual K V`, and any
+linear map `σ : V →ₗ[K] Module.Dual K W`, with `M := σ ∘ B⁻¹ ∘ σ.flip`:
 **`finrank(range M) + finrank(ker σ) + finrank(ker σ ⊓ (ker σ)^⊥) = finrank V`**! -/
 theorem cy4_master_semiregularity_exact_equality
     {K : Type*} [Field K] {V W : Type*}
@@ -109,18 +109,18 @@ theorem cy4_master_semiregularity_exact_equality
 
 end MasterSemiregularityEquality
 
--- === BÖLÜM 2: `K3 × K3` Rank-2 Mod-4 Yasası, Onarılmış Pencereler #1 & #2 ve Brauer Özdeşliği ===
+-- === SECTION 2: `K3 × K3` Rank-2 Mod-4 Law, Repaired Windows #1 & #2, and Brauer Identity ===
 
 section K3xK3RepairedWindows
 
-/-- **TEOREM 2 (`k3xk3_rank2_mod4_and_repaired_rm_windows`)**:
-1. **Evrensel `K3 × K3` Rank-2 Mod-4 Yasası:** Her integral rank-2 yerel-serbest veri için
-   `12 ∣ (2 m₁ m₂ + G₂ - 4 (a₁ m₂ + a₂ m₁ + g₁₂))` ise **`χ(E, E) ≡ 2 a₁ a₂ (mod 4)`**!
-2. **Onarılmış Pencere #1 (`c₁ = H₁ + H₂`, `χ(E, E) = 26`, `dim Ext²₀ = 22 == c_NL(Δ)`):**
-   `(4 p₁ - 7)(4 p₂ - 7) = 49 + 8 k₂² - 40 D` ve `2 ∣ p₁ + p₂` (`mᵢ = 2 pᵢ`) iken
-   `12 ∣ num₄` ve **`χ(E, E) = 26`**! (`D ∈ {2, 3, 5, 7, 11}` simetrik/açık tanıklar!)
-3. **Onarılmış Pencere #2 (`r = 4` `SU(4)`, serbest `c₄ > 0`, `χ = 24`, `dim Ext²₀ = 20 == c_NL`):**
-   `D ∈ {2, 3, 5}` için açık kararlı tanıklar `(5, 6, 28)`, `(5, 7, 56)`, `(5, 5, 110)`! -/
+/-- **THEOREM 2 (`k3xk3_rank2_mod4_and_repaired_rm_windows`)**:
+1. **Universal `K3 × K3` Rank-2 Mod-4 Law:** For any integral rank-2 locally free data,
+   if `12 ∣ (2 m₁ m₂ + G₂ - 4 (a₁ m₂ + a₂ m₁ + g₁₂))`, then **`χ(E, E) ≡ 2 a₁ a₂ (mod 4)`**!
+2. **Repaired Window #1 (`c₁ = H₁ + H₂`, `χ(E, E) = 26`, `dim Ext²₀ = 22 == c_NL(Δ)`):**
+   When `(4 p₁ - 7)(4 p₂ - 7) = 49 + 8 k₂² - 40 D` and `2 ∣ p₁ + p₂` (`mᵢ = 2 pᵢ`),
+   `12 ∣ num₄` and **`χ(E, E) = 26`**! (`D ∈ {2, 3, 5, 7, 11}` symmetric/explicit witnesses!)
+3. **Repaired Window #2 (`r = 4` `SU(4)`, free `c₄ > 0`, `χ = 24`, `dim Ext²₀ = 20 == c_NL`):**
+   Explicit stable witnesses `(5, 6, 28)`, `(5, 7, 56)`, `(5, 5, 110)` for `D ∈ {2, 3, 5}`! -/
 theorem k3xk3_rank2_mod4_and_repaired_rm_windows :
     (∀ a₁ a₂ g₁₂ m₁ m₂ G₂ : ℤ,
       let num4 := 2 * m₁ * m₂ + G₂ - 4 * (a₁ * m₂ + a₂ * m₁ + g₁₂)
@@ -174,11 +174,11 @@ theorem k3xk3_rank2_mod4_and_repaired_rm_windows :
     have h2 : 8 * p₁ * p₂ - 14 * (p₁ + p₂) = 4 * k₂ ^ 2 - 20 * D := by linarith
     linarith
 
-/-- **TEOREM 3 (`k3xk3_caseB_odd_parity_and_brauer_twisted_identity`)**:
-1. Durum B (`3 m₂ = 20 D - 15`) her `D : ℤ` için `m₂ % 2 = 1` (tek!) zorlar.
-2. Brauer-bükümlü rank-2 özdeşliği: `4 (u - 2) (m₂ - 3) = 3 (χ - 24) + 4 (24 - 22 D)` iken
-   `χ = 24` ve `D ≥ 2` için `u ≤ 1` (`u ∈ {-1, 0, 1}`, yani `v₁² ∈ {-2, 0, 2}`) zorunludur ve
-   her üç değerde `m₂` tek olur! -/
+/-- **THEOREM 3 (`k3xk3_caseB_odd_parity_and_brauer_twisted_identity`)**:
+1. Case B (`3 m₂ = 20 D - 15`) forces `m₂ % 2 = 1` (odd!) for every `D : ℤ`.
+2. Brauer-twisted rank-2 identity: when `4 (u - 2) (m₂ - 3) = 3 (χ - 24) + 4 (24 - 22 D)`,
+   for `χ = 24` and `D ≥ 2` one must have `u ≤ 1` (`u ∈ {-1, 0, 1}`, i.e., `v₁² ∈ {-2, 0, 2}`), and
+   `m₂` is odd in all three cases! -/
 theorem k3xk3_caseB_odd_parity_and_brauer_twisted_identity :
     (∀ D m₂ : ℤ, 3 * m₂ = 20 * D - 15 → m₂ % 2 = 1) ∧
     (∀ D u m₂ : ℤ, 2 ≤ D → 4 ≤ m₂ →
@@ -197,17 +197,17 @@ theorem k3xk3_caseB_odd_parity_and_brauer_twisted_identity :
 
 end K3xK3RepairedWindows
 
--- === BÖLÜM 3: `X₆` Genel-Rank `mod 2r`, Rank-4 Steiner & Abelyen Serre Kararsızlığı ===
+-- === SECTION 3: `X₆` General-Rank `mod 2r`, Rank-4 Steiner & Abelian Serre Instability ===
 
 section X6GeneralRankAndSerre
 
-/-- **TEOREM 4 (`x6_general_rank_mod2r_and_rank4_steiner`)**:
-1. `X₆` üzerinde her `r ≥ 1`, `c₁ = c₃ = 0` ve düzeltilmiş Schwarzenberger koşulu
-   `12 ∣ c₂² - 2 c₄ - 15 d₂` (`q = χ(E) - 2r`) altında:
-   `6 (2 r² + c₂² + 2 r q) = 12 r² - 15 r d₂ + (6 + r) c₂² - 2 r c₄` ve
+/-- **THEOREM 4 (`x6_general_rank_mod2r_and_rank4_steiner`)**:
+1. On `X₆`, for every `r ≥ 1`, `c₁ = c₃ = 0`, and under the corrected Schwarzenberger condition
+   `12 ∣ c₂² - 2 c₄ - 15 d₂` (`q = χ(E) - 2r`):
+   `6 (2 r² + c₂² + 2 r q) = 12 r² - 15 r d₂ + (6 + r) c₂² - 2 r c₄` and
    **`χ(E, E) ≡ c₂² (mod 2 r)`**!
-2. Rank-4 Steiner demeti `E'_k = ker(O(k)⁵ → O(5k))` (`d₂ = 60 k², c₄ = 1230 k⁴`) için
-   `c₄ / d₂² = 41 / 120 > 5 / 24` ve `∀ k ≥ 1`,
+2. For the rank-4 Steiner bundle `E'_k = ker(O(k)⁵ → O(5k))` (`d₂ = 60 k², c₄ = 1230 k⁴`),
+   `c₄ / d₂² = 41 / 120 > 5 / 24` and `∀ k ≥ 1`,
    `χ(E'_k, E'_k) = 32 - 600 k² - 640 k⁴ ≤ -1208 < 0`! -/
 theorem x6_general_rank_mod2r_and_rank4_steiner :
     (∀ r d₂ c₂sq c₄ : ℤ, 1 ≤ r →
@@ -231,9 +231,9 @@ theorem x6_general_rank_mod2r_and_rank4_steiner :
     have hk4 : 1 ≤ k ^ 4 := by nlinarith
     nlinarith
 
-/-- **TEOREM 5 (`abelian_surface_serre_rank_ge3_mu_instability`)**:
-CY4 üzerinde `ω_A = O_A` abelyen yüzeyinin her rank `r ≥ 3` yerel-serbest Serre genişlemesi
-`0 → O(b)^{r-1} → E_r → I_A(k) → 0` (`b > k`) evrensel olarak `μ`-kararsızdır:
+/-- **THEOREM 5 (`abelian_surface_serre_rank_ge3_mu_instability`)**:
+Every rank `r ≥ 3` locally free Serre extension
+`0 → O(b)^{r-1} → E_r → I_A(k) → 0` (`b > k`) of an abelian surface with `ω_A = O_A` on a CY4 is universally `μ`-unstable:
 `μ(E_r) = ((r - 1) b + k) / r < b = μ(O(b))`! -/
 theorem abelian_surface_serre_rank_ge3_mu_instability :
     ∀ (r : ℕ), 3 ≤ r → ∀ (b k : ℚ), k < b →
@@ -245,17 +245,17 @@ theorem abelian_surface_serre_rank_ge3_mu_instability :
 
 end X6GeneralRankAndSerre
 
--- === BÖLÜM 4: Verbitsky–Fujiki `K3^{[2]}` Çift-Nokta & `ℝ⁸` Kähler/Spin(7) Özdeşlikleri ===
+-- === SECTION 4: Verbitsky–Fujiki `K3^{[2]}` Double-Point & `ℝ⁸` Kähler/Spin(7) Identities ===
 
 section VerbitskyFujikiAndSpin7
 
-/-- **TEOREM 6 (`verbitsky_fujiki_double_point_and_r8_kahler_spin7_identities`)**:
-1. `K3^{[2]}` üzerinde saf ölçeklemeli (`T₁ = 2 D, T₂ = 2 D²`) Verbitsky–Fujiki çift-nokta
-   ifadesi `25 * (2 δ_dp) = 3 (11 D² - 220 D + 200)` (`1 ≤ D ≤ 19` için kesin `< 0`,
+/-- **THEOREM 6 (`verbitsky_fujiki_double_point_and_r8_kahler_spin7_identities`)**:
+1. On `K3^{[2]}`, the Verbitsky–Fujiki double-point expression under pure scaling (`T₁ = 2 D, T₂ = 2 D²`)
+   is `25 * (2 δ_dp) = 3 (11 D² - 220 D + 200)` (strictly `< 0` for `1 ≤ D ≤ 19`,
    `D = 1..5 ⇒ -27, -588, -1083, -1512, -1875`).
-2. `ℝ⁸` üzerinde 4 dik 2-form bileşeninde (`ω`, `Λ^{1,1}₀`, `Λ^{2,0+0,2}_+`, `Λ^{2,0+0,2}_-`)
-   Chern–Weil Kähler (`(+3,-1,+1,+1)`), `Re Ω` (`(0,0,+2,-2)`) ve `Spin(7)` (`(+3,-1,+3,-1)`)
-   enerji özdeşlikleri (`∫ tr(F²) ∧ Re Ω = 0 ⇒ Spin(7) ⇔ HYM`)! -/
+2. On `ℝ⁸`, over the 4 orthogonal 2-form components (`ω`, `Λ^{1,1}₀`, `Λ^{2,0+0,2}_+`, `Λ^{2,0+0,2}_-`),
+   the Chern–Weil Kähler (`(+3,-1,+1,+1)`), `Re Ω` (`(0,0,+2,-2)`), and `Spin(7)` (`(+3,-1,+3,-1)`)
+   energy identities (`∫ tr(F²) ∧ Re Ω = 0 ⇒ Spin(7) ⇔ HYM`)! -/
 theorem verbitsky_fujiki_double_point_and_r8_kahler_spin7_identities :
     (∀ D : ℤ,
       25 * (2 * D ^ 2 - 24 * D + 24) - 10 * (4 * D + 6) * D - 2 * D ^ 2 + 25 * D ^ 2 =
@@ -274,8 +274,8 @@ theorem verbitsky_fujiki_double_point_and_r8_kahler_spin7_identities :
   have : (D - 1) * (D - 19) ≤ 0 := by nlinarith
   nlinarith
 
-/-- **TEOREM 7 (`phase102_semiregularity_rm_k3_repaired_and_x6_rank4_master_synthesis`)**:
-Faz 102 (Rapor 28) ana sentez teoremi. -/
+/-- **THEOREM 7 (`phase102_semiregularity_rm_k3_repaired_and_x6_rank4_master_synthesis`)**:
+Phase 102 (Report 28) master synthesis theorem. -/
 theorem phase102_semiregularity_rm_k3_repaired_and_x6_rank4_master_synthesis :
     (∀ D k₂ p₁ p₂ : ℤ,
       (4 * p₁ - 7) * (4 * p₂ - 7) = 49 + 8 * k₂ ^ 2 - 40 * D →

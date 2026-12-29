@@ -5,7 +5,7 @@ for the HodgeConjecture repository.
 
 Modes:
   --mode verify   Run all portable Python + C++ mathematical verification suites under scripts/verification/
-                  (sextic_426, g162_atypical_curves, core_barriers). Auto-detects OpenMP on Linux/Windows/macOS
+                  (sextic_426, g162_atypical_curves, core_barriers, dt4_hmf_and_g162_0d). Auto-detects OpenMP on Linux/Windows/macOS
                   and falls back cleanly to single-threaded Apple Clang on macOS without Homebrew libomp.
   --mode audit    Run the Lean 4 sorry / admit / custom-axiom / opaque source scanner (exact cross-platform
                   equivalent of scripts/audit_sorries.ps1) plus report link and path-hygiene checks.
@@ -104,13 +104,15 @@ def run_verify_suites(include_heavy_cpp=True):
     t0 = time.time()
     py = sys.executable
 
-    # 1. Python suites across all 3 verification folders
+    # 1. Python suites across all 4 verification folders
     py_jobs = [
         (ROOT / "scripts/verification/sextic_426", "src/verify_hensel_and_gate45.py"),
         (ROOT / "scripts/verification/g162_atypical_curves", "src/verify_c18_algebraic_proof.py"),
         (ROOT / "scripts/verification/g162_atypical_curves", "src/verify_chidden_structure.py"),
         (ROOT / "scripts/verification/core_barriers", "src/verify_positive_barriers.py"),
         (ROOT / "scripts/verification/core_barriers", "src/verify_negative_barriers.py"),
+        (ROOT / "scripts/verification/dt4_hmf_and_g162_0d", "src/verify_dt4_and_orlov_hmf.py"),
+        (ROOT / "scripts/verification/dt4_hmf_and_g162_0d", "src/verify_g162_k3_and_siegel_weil.py"),
     ]
     for cwd, script in py_jobs:
         print(f"\n--- Running {cwd.name}/{script} ---", flush=True)
@@ -175,8 +177,9 @@ def run_source_and_hygiene_audit(strict_no_sorry=True):
     decl_prefix = r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public|local|scoped|noncomputable|unsafe|meta)\s+)*"
     axiom_re = re.compile(decl_prefix + r"axiom\b")
     opaque_re = re.compile(decl_prefix + r"opaque\b")
+    escape_re = re.compile(r"\b(native_decide|unsafe)\b|@\[(?:extern|implemented_by|csimp)\b|IO\.Process")
 
-    sorries, axioms, opaques = [], [], []
+    sorries, axioms, opaques, escapes = [], [], [], []
     for lf in lean_files:
         lines = lf.read_text(encoding="utf-8", errors="replace").splitlines()
         block_depth = 0
@@ -208,20 +211,54 @@ def run_source_and_hygiene_audit(strict_no_sorry=True):
                 axioms.append(f"{rel}:{lineno}: {code.strip()}")
             if opaque_re.search(code):
                 opaques.append(f"{rel}:{lineno}: {code.strip()}")
+            if escape_re.search(code):
+                escapes.append(f"{rel}:{lineno}: {code.strip()}")
 
     print(f"  Lean files scanned:       {len(lean_files)}")
     print(f"  Custom axioms found:      {len(axioms)}")
     print(f"  Opaque declarations:      {len(opaques)}")
+    print(f"  Lean escapes/FFI found:   {len(escapes)}")
     print(f"  Sorries / admits found:   {len(sorries)}")
-    for hit in axioms + opaques + sorries:
+    for hit in axioms + opaques + escapes + sorries:
         print(f"    [HIT] {hit}")
 
     if axioms:
         raise RuntimeError("Audit failed: custom axioms are forbidden!")
     if opaques:
         raise RuntimeError("Audit failed: opaque declarations are forbidden!")
+    if escapes:
+        raise RuntimeError("Audit failed: native_decide / unsafe / @[extern] / @[implemented_by] / IO.Process are forbidden!")
     if strict_no_sorry and sorries:
         raise RuntimeError("Audit failed (--strict-no-sorry): sorry/admit detected!")
+
+    # Supply-chain & Trojan Source (CVE-2021-42574 BiDi) + unexpected executable binary scan
+    bidi_re = re.compile(r"[\u202a-\u202e\u2066-\u2069\u200e\u200f\u061c]")
+    skip_dirs = {".git", ".lake", "__pycache__", ".pytest_cache", ".vscode", "build", "logs", "runs", "scratch", "python_tests"}
+    text_exts = {".lean", ".py", ".cpp", ".hpp", ".h", ".c", ".yml", ".yaml", ".sh", ".ps1", ".toml", ".json", ".md", ".cff", ".txt", ".svg", ".html"}
+    text_names = {"Makefile", "Dockerfile", "CODEOWNERS", "LICENSE", "NOTICE", ".gitattributes", ".gitignore", ".dockerignore"}
+    banned_bin_exts = {".exe", ".dll", ".so", ".dylib", ".msi", ".bat", ".com", ".jar", ".pyc", ".whl"}
+    bidi_hits, binary_hits = [], []
+    scanned_sec_files = 0
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in skip_dirs]
+        for fname in filenames:
+            fp = Path(dirpath) / fname
+            rel_s = str(fp.relative_to(ROOT))
+            ext_l = fp.suffix.lower()
+            if ext_l in banned_bin_exts:
+                binary_hits.append(rel_s)
+            if ext_l in text_exts or fname in text_names:
+                scanned_sec_files += 1
+                if bidi_re.search(fp.read_text(encoding="utf-8", errors="replace")):
+                    bidi_hits.append(rel_s)
+
+    print(f"  Security files scanned:   {scanned_sec_files}")
+    print(f"  Trojan-Source BiDi hits:  {len(bidi_hits)}")
+    print(f"  Banned binary hits:       {len(binary_hits)}")
+    if bidi_hits:
+        raise RuntimeError(f"Trojan-Source Unicode BiDi control characters detected in: {bidi_hits[:10]}")
+    if binary_hits:
+        raise RuntimeError(f"Unexpected executable/binary files detected in: {binary_hits[:10]}")
 
     # Report, README, and verification doc link + local-PC/scratch path leak audit
     leak_re = re.compile(r"(C:\\Users|C:/Users|/scratch/|\\scratch\\)", re.I)
@@ -230,7 +267,7 @@ def run_source_and_hygiene_audit(strict_no_sorry=True):
     img_re = re.compile(r'src="([^"]+)"')
     path_like_re = re.compile(r"(/|\.(md|lean|py|cpp|cu|txt|toml|json|yml|yaml|png|gif|svg|html|sh|ps1|cff)$)", re.I)
     md_files = (
-        [ROOT / "README.md"]
+        [p for p in (ROOT / "README.md", ROOT / "AUDIT_REPORT.md", ROOT / "CONTRIBUTING.md", ROOT / "SECURITY.md") if p.is_file()]
         + sorted((ROOT / "reports").glob("*.md"))
         + sorted((ROOT / "scripts/verification").rglob("README.md"))
     )

@@ -46,7 +46,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Rosati Eşleniği Altında Determinant Değişmezliği (det(f†) = det(f)) ===
+-- === SECTION 1: Determinant Invariance Under Rosati Involution (det(f†) = det(f)) ===
 
 /-- **Rosati Determinant Invariance Theorem**: On ANY finite-dimensional polarized pure `ℚ`-Hodge
 structure `(V, Q)`, every `ℚ`-linear endomorphism `f` and its Rosati adjoint `f†` have the
@@ -116,7 +116,7 @@ theorem det_rosatiAdjointLinear {k : ℤ} (V : PolarizedHodgeStructure k)
   rw [← LinearMap.det_toMatrix b, ← LinearMap.det_toMatrix b]
   exact hBA
 
--- === BÖLÜM 2: Özel Ortogonal (SO_HS, det = +1) Cayley ve Evrensel İkileme Teoremi ===
+-- === SECTION 2: Special Orthogonal (SO_HS, det = +1) Cayley and Universal Doubling Theorem ===
 
 /-- **Skew-Adjoint Sign Determinant Symmetry**: For ANY skew-adjoint `S ∈ End_HS(V)` (`S† = -S`),
 `det(1 - S) = det(1 + S)`! -/
@@ -191,7 +191,7 @@ theorem universal_doubling_special_orthogonal_lift {k : ℤ} (V : PolarizedHodge
       (rosatiAdjoint_skewDouble V φ) hUeq inv1S hR
   exact ⟨U, hUiso, hdet1, hUeq⟩
 
--- === BÖLÜM 3: Schur Tümleyeni Spinör-Norm Determinantı ve Rasyonel 1-Parametreli Eğri ===
+-- === SECTION 3: Schur Complement Spinor-Norm Determinant and Rational 1-Parameter Curve ===
 
 /-- **Schur Complement Spinor-Norm Formula (Track 3 Novel Reduction)**:
 For EVERY `φ ∈ End_HS(V)` on a finite-dimensional polarized pure Hodge structure `(V, Q)`:

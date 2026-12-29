@@ -9,42 +9,42 @@ public import HodgeConjecture.DefectAlgebra.MoritaEquivalenceAndSpectralDefect
 public import HodgeConjecture.Research.GeneralKunnethAndExternalCycleProduct
 
 /-!
-# Faz 48C: Geometrik `z_Ph → e_br` Çapraz-Sektör Karıştırıcı Yasası & Çarpım (`X × Y`)
-# Künneth İniş / Saf-Dilim Ayrımı (`GeometricBridgeAndKunnethMixing`)
+# Phase 48C: Geometric `z_Ph → e_br` Cross-Sector Mixer Law & Product (`X × Y`)
+# Künneth Descent / Pure-Slice Separation (`GeometricBridgeAndKunnethMixing`)
 
-Bu modül **hiçbir yeni `structure` eklemeden** (`0 structure`, `0 sorry`, `0 admit`, `0` özel
-`axiom`, `0 opaque`), Faz 47A'da soyut düzeyde keşfedilen `z_Ph → e_br` geçişini
-(`matrix2_tensor_purePhantom_bridgeable_witness`) hem genel `ConiveauStarAlgebra` gömülmelerinde
-kesin bir **çapraz-sektör karıştırıcısı (cross-sector mixer)** denkliğine hem de resmi sıfır
-serbest alanlı Clay hedefinde gerçek `X^{d₁} × Y^{d₂}` çarpım çeşitlerine bağlar:
+Without adding **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom
+`axiom`, `0 opaque`), this module connects the `z_Ph → e_br` transition discovered abstractly in Phase 47A
+(`matrix2_tensor_purePhantom_bridgeable_witness`) both to an exact **cross-sector mixer** equivalence
+in general `ConiveauStarAlgebra` embeddings and to actual `X^{d₁} × Y^{d₂}` product varieties
+on the official zero-free-field Clay target:
 
-1. **Bölüm 1 — Soyut `z_Ph → e_br` Çapraz-Sektör Karıştırıcısı Denkliği**:
-   - Her `IsConiveauStarHom A B f` altında `zB := f(z_Ph(A)) ∈ B.hdgSub` için:
+1. **Section 1 — Abstract `z_Ph → e_br` Cross-Sector Mixer Equivalence**:
+   - Under any `IsConiveauStarHom A B f`, for `zB := f(z_Ph(A)) ∈ B.hdgSub`:
      **`central_phantom_escape_iff_exists_cross_sector_mixer`**:
      `z_Ph(B) * zB ≠ zB ↔ ∃ T : B.hdgSub, e_con(B) * T * zB ≠ 0`!
-   - **`central_to_bridgeable_iff_exists_cross_sector_mixer`**: Eğer `zB` hâlâ `R_B`'ye dikse
-     (`e_con(B) * zB = 0`, yani hayalet doğrudan yok edilmediyse), merkezî hayaletin `e_br(B)`
-     köprülenebilir hayalet bileşeni kazanması (`e_br(B) * zB ≠ 0`) **BİREBİR** bir çapraz-sektör
-     karıştırıcısı `T` (`e_con(B) * T * zB ≠ 0`) bulunmasına denktir!
-   - **`matrix2_tensor_cross_sector_mixer_witness`**: Faz 47A'nın `M₂(ℚ) ⊗ ℚ_Ph` modeli için açık
-     karıştırıcı tanığı `T = E₁₂ ⊗ 1` (`e_con * T * zB ≠ 0`, `z_Ph(B) = 0`, `e_br(B) ≠ 0`).
-2. **Bölüm 2 — Gerçek `X^{d₁} × Y^{d₂}` Üzerinde Künneth İniş & Hayalet Yokoluş Teoremleri**:
-   - **`kunneth_projection_descent_algebraic`**: Her `Γ ∈ Alg^{p + d₂}(X × Y)` için
+   - **`central_to_bridgeable_iff_exists_cross_sector_mixer`**: If `zB` is still orthogonal to `R_B`
+     (`e_con(B) * zB = 0`, i.e., the phantom has not been directly annihilated), then the central phantom
+     acquiring a nonzero bridgeable phantom component `e_br(B)` (`e_br(B) * zB ≠ 0`) is **STRICTLY EQUIVALENT**
+     to the existence of a cross-sector mixer `T` (`e_con(B) * T * zB ≠ 0`)!
+   - **`matrix2_tensor_cross_sector_mixer_witness`**: Explicit mixer witness `T = E₁₂ ⊗ 1` for the
+     `M₂(ℚ) ⊗ ℚ_Ph` model of Phase 47A (`e_con * T * zB ≠ 0`, `z_Ph(B) = 0`, `e_br(B) ≠ 0`).
+2. **Section 2 — Künneth Descent & Phantom Vanishing Theorems on Genuine `X^{d₁} × Y^{d₂}`**:
+   - **`kunneth_projection_descent_algebraic`**: For every `Γ ∈ Alg^{p + d₂}(X × Y)`,
      `(pr₁)_*(Γ) ∈ Alg^p(X)`.
-   - **`kunneth_unitTrace_section_descent_algebraic`**: `Tr_Y(τ) ≠ 0` olan her `τ ∈ H^{2d₂}(Y, ℚ)`
-     için `α ⊠ τ ∈ Alg^{p + d₂}(X × Y) → α ∈ Alg^p(X)`!
-   - **`kunneth_product_clayHodge_descent_of_topTrace_hodge`**: `X × Y` tam Clay Hodge sağlıyor ve
-     `Y` üzerinde `Tr_Y(τ) ≠ 0` sağlayan tek bir `τ ∈ Hdg^{d₂}(Y)` varsa, `X` koşulsuz tam
-     `SatisfiesClayHodgeConjecture d₁ toSpecX` sağlar!
-   - **`kunneth_bridge_annihilates_fourfold_phantom`**: 4-katlıda (`d₁ = 4, p = 2`) tek bir
-     `Γ ∈ Alg^{2 + d₂}(X × Y)` ile `(pr₁)_*(Γ) = c • α` (`c ≠ 0`) kurtarılan `α ∈ Hdg²(X)` sınıfı
-     koşulsuz cebirseldir ve `α ≠ 0` ise `unpolarizedPhantomSubspace (m := 2)` içinde kalamaz!
-3. **Bölüm 3 — Saf Dilim (`X × C`) vs. Çapraz-Künneth Karıştırma Zorunluluğu**:
-   - **`pure_slice_pushforward_mem_coniveauOne`**: Her `c ≥ 1` eşboyutlu pürüzsüz altvaryete
-     `i : C ↪ Y` (`d_C + c = d₂`) için `(id_X × i)_*(η)` daima `N¹_sm(X × Y)` içine düşer
-     (hatta `α ∈ Phantom(X)` iken bile `α ⊠ [C]` doğrudan 2-katmanlı `e_ind` katmanına girer!);
-     dolayısıyla `e_Ph(X)`'i gerçekten öldürmek için salt dilim itmesi yetmez, `X × Y` üzerinde
-     çapraz-Künneth cebirsel sınıfı (`Γ ∈ Alg(X × Y)`) gerekir.
+   - **`kunneth_unitTrace_section_descent_algebraic`**: For every `τ ∈ H^{2d₂}(Y, ℚ)` with `Tr_Y(τ) ≠ 0`,
+     `α ⊠ τ ∈ Alg^{p + d₂}(X × Y) → α ∈ Alg^p(X)`!
+   - **`kunneth_product_clayHodge_descent_of_topTrace_hodge`**: If `X × Y` satisfies the full Clay Hodge
+     Conjecture and there exists a single `τ ∈ Hdg^{d₂}(Y)` with `Tr_Y(τ) ≠ 0` on `Y`, then `X` unconditionally
+     satisfies full `SatisfiesClayHodgeConjecture d₁ toSpecX`!
+   - **`kunneth_bridge_annihilates_fourfold_phantom`**: On a 4-fold (`d₁ = 4, p = 2`), any class `α ∈ Hdg²(X)`
+     recovered via `(pr₁)_*(Γ) = c • α` (`c ≠ 0`) from a single `Γ ∈ Alg^{2 + d₂}(X × Y)` is
+     unconditionally algebraic and, if `α ≠ 0`, cannot remain inside `unpolarizedPhantomSubspace (m := 2)`!
+3. **Section 3 — Pure Slice (`X × C`) vs. Necessity of Cross-Künneth Mixing**:
+   - **`pure_slice_pushforward_mem_coniveauOne`**: For every smooth subvariety `i : C ↪ Y` of codimension
+     `c ≥ 1` (`d_C + c = d₂`), `(id_X × i)_*(η)` always lands in `N¹_sm(X × Y)` (even when `α ∈ Phantom(X)`,
+     `α ⊠ [C]` enters the 2-layer `e_ind` stratum directly!);
+     hence, pure slice pushforwards do not suffice to truly kill `e_Ph(X)` — a cross-Künneth algebraic class
+     (`Γ ∈ Alg(X × Y)`) on `X × Y` is required.
 -/
 
 @[expose] public section
@@ -59,7 +59,7 @@ open scoped BigOperators Matrix TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Soyut `z_Ph → e_br` Çapraz-Sektör Karıştırıcı Denkliği ===
+-- === SECTION 1: Abstract `z_Ph → e_br` Cross-Sector Mixer Equivalence ===
 
 namespace ConiveauStarAlgebra
 
@@ -67,7 +67,7 @@ section CrossSectorMixer
 
 variable {A B : ConiveauStarAlgebra.{u}}
 
-/-- `IsConiveauStarHom A B f` altında `z_Ph(A)`'nın `B.hdgSub` içindeki görüntüsü. -/
+/-- Image of `z_Ph(A)` in `B.hdgSub` under `IsConiveauStarHom A B f`. -/
 def pushCentralPhantom (f : A.carrier →ₐ[ℚ] B.carrier) (hf : IsConiveauStarHom A B f) :
     B.hdgSub :=
   ⟨f A.centralPhantomIdempotent.val, hf.2.1 _ A.centralPhantomIdempotent.prop⟩
@@ -89,9 +89,9 @@ lemma pushCentralPhantom_idem_star (f : A.carrier →ₐ[ℚ] B.carrier)
     rw [← hf.1, show A.starOp A.centralPhantomIdempotent.val = A.centralPhantomIdempotent.val from
       congrArg Subtype.val hz_star]
 
-/-- **`B.centralPhantomIdempotent * z = z` ↔ Tüm Çapraz-Sektör Karıştırıcıları Sıfır**:
-Her `z ∈ B.hdgSub` için `z_Ph(B) * z = z` olması **ANCAK VE ANCAK**
-`∀ T : B.hdgSub, e_con(B) * T * z = 0` olmasına denktir! -/
+/-- **`B.centralPhantomIdempotent * z = z` ↔ All Cross-Sector Mixers Vanish**:
+For every `z ∈ B.hdgSub`, `z_Ph(B) * z = z` holds **IF AND ONLY IF**
+`∀ T : B.hdgSub, e_con(B) * T * z = 0`! -/
 theorem centralPhantom_fixes_iff_no_cross_sector_mixer (B : ConiveauStarAlgebra.{u})
     (z : B.hdgSub) :
     B.centralPhantomIdempotent * z = z ↔ ∀ T : B.hdgSub, B.coniveauIdempotent * T * z = 0 := by
@@ -137,12 +137,12 @@ theorem centralPhantom_fixes_iff_no_cross_sector_mixer (B : ConiveauStarAlgebra.
       · intro q u _ hu; rw [smul_mul_assoc, hu, smul_zero]
     exact hspan B.centralConiveauIdempotent hzC_mem
 
-/-- **MERKEZÎ HAYALET KAÇIŞI ↔ ÇAPRAZ-SEKTÖR KARIŞTIRICISI
+/-- **CENTRAL PHANTOM ESCAPE ↔ CROSS-SECTOR MIXER
 (`central_phantom_escape_iff_exists_cross_sector_mixer`)**:
-Her `IsConiveauStarHom A B f` gömülmesi altında `zB := pushCentralPhantom f hf` için:
-`zB`'nin `B`'nin merkezî hayalet çekirdeğinden kaçması (`z_Ph(B) * zB ≠ zB`) **ANCAK VE ANCAK**
-`B.hdgSub` içinde `zB`'yi `R_B`'ye bağlayan bir çapraz-sektör karıştırıcısı `T` bulunmasıyla
-mümkündür (`∃ T : B.hdgSub, e_con(B) * T * zB ≠ 0`)! -/
+Under every embedding `IsConiveauStarHom A B f`, for `zB := pushCentralPhantom f hf`:
+`zB` escapes the central phantom kernel of `B` (`z_Ph(B) * zB ≠ zB`) **IF AND ONLY IF**
+there exists a cross-sector mixer `T` in `B.hdgSub` connecting `zB` to `R_B`
+(`∃ T : B.hdgSub, e_con(B) * T * zB ≠ 0`)! -/
 theorem central_phantom_escape_iff_exists_cross_sector_mixer
     (f : A.carrier →ₐ[ℚ] B.carrier) (hf : IsConiveauStarHom A B f) :
     let zB := pushCentralPhantom f hf
@@ -153,11 +153,11 @@ theorem central_phantom_escape_iff_exists_cross_sector_mixer
   push Not
   rfl
 
-/-- **`z_Ph → e_br` KÖPRÜLEME TAM DENKLİĞİ
+/-- **EXACT EQUIVALENCE FOR `z_Ph → e_br` BRIDGING
 (`central_to_bridgeable_iff_exists_cross_sector_mixer`)**:
-Eğer `zB := pushCentralPhantom f hf` hâlâ `R_B`'ye dikse (`e_con(B) * zB = 0`), o zaman
-`zB`'nin `B` içinde sıfırsız köprülenebilir hayalet bileşeni kazanması (`e_br(B) * zB ≠ 0`)
-**BİREBİR** bir çapraz-sektör karıştırıcısı `T` (`e_con(B) * T * zB ≠ 0`) varlığına denktir! -/
+If `zB := pushCentralPhantom f hf` is still orthogonal to `R_B` (`e_con(B) * zB = 0`), then
+`zB` acquiring a nonzero bridgeable phantom component in `B` (`e_br(B) * zB ≠ 0`)
+is **STRICTLY EQUIVALENT** to the existence of a cross-sector mixer `T` (`e_con(B) * T * zB ≠ 0`)! -/
 theorem central_to_bridgeable_iff_exists_cross_sector_mixer
     (f : A.carrier →ₐ[ℚ] B.carrier) (hf : IsConiveauStarHom A B f)
     (hOrtho : B.coniveauIdempotent * pushCentralPhantom f hf = 0) :
@@ -175,11 +175,11 @@ theorem central_to_bridgeable_iff_exists_cross_sector_mixer
   rw [hbr, sub_ne_zero, ne_comm]
   exact central_phantom_escape_iff_exists_cross_sector_mixer f hf
 
-/-- **SOMUT `M₂(ℚ) ⊗ ℚ_Ph` ÇAPRAZ-SEKTÖR KARIŞTIRICI TANIĞI
+/-- **CONCRETE `M₂(ℚ) ⊗ ℚ_Ph` CROSS-SECTOR MIXER WITNESS
 (`matrix2_tensor_cross_sector_mixer_witness`)**:
-Faz 47A'nın `M₂(ℚ) ⊗ ℚ_Ph` modelinde `A = purePhantomScalarModel` (`z_Ph(A) = 1`) →
-`B = matrix2BridgeableModel ⊗ purePhantomScalarModel` gömülmesi altında `zB = 1`, `z_Ph(B) = 0`,
-`e_br(B) ≠ 0`, ve **açık bir çapraz-sektör karıştırıcısı `T`** (`e_con(B) * T * zB ≠ 0`) vardır! -/
+In the `M₂(ℚ) ⊗ ℚ_Ph` model of Phase 47A, under the embedding `A = purePhantomScalarModel` (`z_Ph(A) = 1`) →
+`B = matrix2BridgeableModel ⊗ purePhantomScalarModel`, we have `zB = 1`, `z_Ph(B) = 0`,
+`e_br(B) ≠ 0`, and an **explicit cross-sector mixer `T`** (`e_con(B) * T * zB ≠ 0`)! -/
 theorem matrix2_tensor_cross_sector_mixer_witness :
     let B := ConiveauStarAlgebra.tensorProd matrix2BridgeableModel purePhantomScalarModel
     B.centralPhantomIdempotent = 0 ∧
@@ -206,7 +206,7 @@ end CrossSectorMixer
 
 end ConiveauStarAlgebra
 
--- === BÖLÜM 2: Gerçek `X^{d₁} × Y^{d₂}` Üzerinde Künneth İniş & Hayalet Yokoluş Teoremleri ===
+-- === SECTION 2: Künneth Descent & Phantom Vanishing Theorems on Genuine `X^{d₁} × Y^{d₂}` ===
 
 section GeometricKunnethDescent
 
@@ -215,9 +215,9 @@ variable {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
   [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
   [IsProjectiveOverSpecC toSpecX] [IsProjectiveOverSpecC toSpecY]
 
-/-- **KÜNNETH İZDÜŞÜM CEBİRSELLİK İNİŞİ (`kunneth_projection_descent_algebraic`)**:
-Her `p ≤ d₁` ve `X × Y` üzerindeki her cebirsel sınıf `Γ ∈ Alg^{p + d₂}(X × Y)` için
-birinci izdüşüm Gysin itmesi `(pr₁)_*(Γ)` doğrudan `Alg^p(X)` içindedir! -/
+/-- **KÜNNETH PROJECTION ALGEBRAICITY DESCENT (`kunneth_projection_descent_algebraic`)**:
+For every `p ≤ d₁` and every algebraic class `Γ ∈ Alg^{p + d₂}(X × Y)` on `X × Y`,
+the first-projection Gysin pushforward `(pr₁)_*(Γ)` lies directly in `Alg^p(X)`! -/
 theorem kunneth_projection_descent_algebraic {p : ℕ} (hp : p ≤ d₁)
     {Γ : RationalSingularCohomology
       (TopCat.of (ComplexPoints (fiberProdToSpecC toSpecX toSpecY))) (2 * (p + d₂))}
@@ -232,9 +232,9 @@ theorem kunneth_projection_descent_algebraic {p : ℕ} (hp : p ≤ d₁)
     (by omega) hp (by omega) z]
   exact ⟨_, rfl⟩
 
-/-- **SIFIRSIZ İZ KESİTİ İNİŞ TEOREMİ (`kunneth_unitTrace_section_descent_algebraic`)**:
-`Y` üzerinde `Tr_Y(τ) ≠ 0` sağlayan herhangi bir `τ ∈ H^{2 d₂}(Y, ℚ)` ve `p ≤ d₁` için:
-eğer dış çarpım `α ⊠ τ ∈ Alg^{p + d₂}(X × Y)` ise, **`α ∈ Alg^p(X)`** koşulsuz sağlanır! -/
+/-- **NONZERO TRACE SECTION DESCENT THEOREM (`kunneth_unitTrace_section_descent_algebraic`)**:
+For any `τ ∈ H^{2 d₂}(Y, ℚ)` satisfying `Tr_Y(τ) ≠ 0` on `Y` and any `p ≤ d₁`:
+if the exterior product satisfies `α ⊠ τ ∈ Alg^{p + d₂}(X × Y)`, then **`α ∈ Alg^p(X)`** holds unconditionally! -/
 theorem kunneth_unitTrace_section_descent_algebraic {p : ℕ} (hp : p ≤ d₁)
     {α : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecX)) (2 * p)}
     {τ : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecY)) (2 * d₂)}
@@ -271,11 +271,10 @@ theorem kunneth_unitTrace_section_descent_algebraic {p : ℕ} (hp : p ≤ d₁)
     (smoothProjective_canonicalTraceTop (d := d₂) (toSpecC := toSpecY) τ)⁻¹ hpush
   rwa [inv_smul_smul₀ hτ] at hsmul
 
-/-- **ÇARPIMDAN TABANA TAM CLAY HODGE İNİŞİ
+/-- **FULL CLAY HODGE DESCENT FROM PRODUCT TO BASE
 (`kunneth_product_clayHodge_descent_of_topTrace_hodge`)**:
-Eğer `X^{d₁} × Y^{d₂}` tam Clay Hodge sağlıyor ve `Y` üzerinde `Tr_Y(τ) ≠ 0` sağlayan tek bir
-`τ ∈ Hdg^{d₂}(Y)` varsa, o zaman **`X` koşulsuz tam `SatisfiesClayHodgeConjecture d₁ toSpecX`**
-sağlar! -/
+If `X^{d₁} × Y^{d₂}` satisfies the full Clay Hodge Conjecture and there exists a single `τ ∈ Hdg^{d₂}(Y)`
+on `Y` with `Tr_Y(τ) ≠ 0`, then **`X` unconditionally satisfies full `SatisfiesClayHodgeConjecture d₁ toSpecX`**! -/
 theorem kunneth_product_clayHodge_descent_of_topTrace_hodge
     (hXY : SatisfiesClayHodgeConjecture (d₁ + d₂) (fiberProdToSpecC toSpecX toSpecY))
     {τ : RationalSingularCohomology (TopCat.of (ComplexPoints toSpecY)) (2 * d₂)}
@@ -310,14 +309,13 @@ theorem kunneth_product_clayHodge_descent_of_topTrace_hodge
       hp hτ_ne (hXY (p + d₂) _ hcup_hodge)
   · exact satisfiesClayHodgeConjectureAt_of_gt_dim d₁ toSpecX (Nat.lt_of_not_ge hp) α hα
 
-/-- **4-KATLI KÜNNETH KÖPRÜSÜYLE CEBİRSELLİK & HAYALET AYRIŞIMI
+/-- **ALGEBRAICITY & PHANTOM DECOMPOSITION VIA 4-FOLD KÜNNETH BRIDGE
 (`kunneth_bridge_annihilates_fourfold_phantom`)**:
-Bir 4-katlı `X` üzerinde herhangi bir `α ∈ Hdg²(X)` sınıfı, herhangi bir `Y^{d₂}` yardımcısıyla
-`X × Y` üzerindeki tek bir cebirsel sınıf `Γ ∈ Alg^{2 + d₂}(X × Y)`'nin itmesi `(pr₁)_*(Γ) = c • α`
-(`c ≠ 0`) olarak elde edilebiliyorsa:
-1. `α ∈ Alg²(X)` koşulsuz sağlanır,
-2. `α ∈ N¹_sm H⁴(X)` sağlanıyorsa ve `α ≠ 0` ise `α` asla `unpolarizedPhantomSubspace 2 toSpecX`
-   içinde yer alamaz! -/
+If on a 4-fold `X` any class `α ∈ Hdg²(X)` can be obtained with some auxiliary `Y^{d₂}` as the
+pushforward `(pr₁)_*(Γ) = c • α` (`c ≠ 0`) of a single algebraic class `Γ ∈ Alg^{2 + d₂}(X × Y)` on `X × Y`:
+1. `α ∈ Alg²(X)` holds unconditionally,
+2. If `α ∈ N¹_sm H⁴(X)` and `α ≠ 0`, then `α` can never lie inside
+   `unpolarizedPhantomSubspace 2 toSpecX`! -/
 theorem kunneth_bridge_annihilates_fourfold_phantom {X₄ Y : Scheme.{u}} {d₂ : ℕ}
     {toSpecX₄ : X₄ ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 4 toSpecX₄] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -355,10 +353,10 @@ theorem kunneth_bridge_annihilates_fourfold_phantom {X₄ Y : Scheme.{u}} {d₂ 
     linarith
   exact ⟨hα_alg, hα_not_ph⟩
 
-/-- **4-KATLI KÜNNETH KÖPRÜSÜYLE TAM CLAY HODGE (`fourfold_clayHodge_of_kunneth_product_bridges`)**:
-Bir 4-katlı `X₄` üzerinde her `α ∈ Hdg²(X₄)` sınıfı bir yardımcı `Y^{d₂}` üzerinde
-`(pr₁)_*(Γ) = c • α` (`Γ ∈ Alg^{2 + d₂}(X₄ × Y)`, `c ≠ 0`) köprüsüne sahipse, `X₄` koşulsuz
-tam `SatisfiesClayHodgeConjecture 4 toSpecX₄` sağlar! -/
+/-- **FULL CLAY HODGE VIA 4-FOLD KÜNNETH BRIDGES (`fourfold_clayHodge_of_kunneth_product_bridges`)**:
+If on a 4-fold `X₄` every class `α ∈ Hdg²(X₄)` admits a bridge `(pr₁)_*(Γ) = c • α`
+(`Γ ∈ Alg^{2 + d₂}(X₄ × Y)`, `c ≠ 0`) over some auxiliary `Y^{d₂}`, then `X₄` unconditionally
+satisfies full `SatisfiesClayHodgeConjecture 4 toSpecX₄`! -/
 theorem fourfold_clayHodge_of_kunneth_product_bridges {X₄ : Scheme.{u}}
     {toSpecX₄ : X₄ ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension 4 toSpecX₄] [IsProjectiveOverSpecC toSpecX₄]
@@ -390,17 +388,17 @@ theorem fourfold_clayHodge_of_kunneth_product_bridges {X₄ : Scheme.{u}}
 
 end GeometricKunnethDescent
 
--- === BÖLÜM 3: Saf Dilim (`X × C`) vs. Çapraz-Künneth Karıştırma Zorunluluğu ===
+-- === SECTION 3: Pure Slice (`X × C`) vs. Necessity of Cross-Künneth Mixing ===
 
 section PureSliceVsCrossKunneth
 
-/-- **SAF DİLİM İTMESİ OTOMATİK `N¹_sm(X × Y)` İÇİNE DÜŞER
+/-- **PURE SLICE PUSHFORWARD AUTOMATICALLY LANDS IN `N¹_sm(X × Y)`
 (`pure_slice_pushforward_mem_coniveauOne`)**:
-Her pürüzsüz projektif `X^{d₁}`, `Y^{d₂}` ve `Y` içinde eşboyutu `c ≥ 1` olan her pürüzsüz projektif
-altvaryete `i : C ⟶ Y` (`d_C + c = d₂`) için `id_X × i : X × C ⟶ X × Y` itmesi, `η` cebirsel
-olmasa (hatta `α ∈ Phantom(X)` taşısa!) dahi daima `smoothConiveauSubspace 1 (d₁ + d₂) p`'ye düşer!
-Dolayısıyla `X × Y` üzerinde yalnızca saf dilim (`X × C`) itmeleri 2-katmanlı `e_ind` katmanında
-kalır; `e_Ph(X)`'i kırmak için çapraz-Künneth cebirsel sınıfı (`Γ ∈ Alg(X × Y)`) gerekir. -/
+For any smooth projective `X^{d₁}`, `Y^{d₂}`, and any smooth projective subvariety `i : C ⟶ Y` in `Y`
+of codimension `c ≥ 1` (`d_C + c = d₂`), the pushforward along `id_X × i : X × C ⟶ X × Y` always lands
+in `smoothConiveauSubspace 1 (d₁ + d₂) p`, even when `η` is non-algebraic (or even carries `α ∈ Phantom(X)`)!
+Consequently, on `X × Y`, pushforwards of pure slices (`X × C`) alone remain in the 2-layer `e_ind` stratum;
+breaking `e_Ph(X)` requires a cross-Künneth algebraic class (`Γ ∈ Alg(X × Y)`). -/
 theorem pure_slice_pushforward_mem_coniveauOne {X Y C : Scheme.{u}} {d₁ d₂ d_C c p : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     {toSpecC : C ⟶ SpecComplex.{u}}

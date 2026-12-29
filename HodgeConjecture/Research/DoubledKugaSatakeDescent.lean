@@ -45,7 +45,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: İkilenmiş Kuga–Satake Analitik İniş + Chow–GAGA Cebirsellik Köprüsü ===
+-- === SECTION 1: Doubled Kuga–Satake Analytic Descent + Chow–GAGA Algebraicity Bridge ===
 
 /-- **Doubled Kuga–Satake Analytic + Chow–GAGA Descent Package**:
 Separates the resolution of `DoubledKugaSatakeRMConjecture V AlgSub` into two clean geometric

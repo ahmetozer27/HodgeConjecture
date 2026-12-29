@@ -47,7 +47,7 @@ open HodgeConjecture HodgeConjecture.Cycles HodgeConjecture.Statement
 
 universe u
 
--- === BÖLÜM 1: Polarize Kuadratik Form ve Clifford Cebiri Köprüsü ===
+-- === SECTION 1: Polarized Quadratic Form and Clifford Algebra Bridge ===
 
 /-- Quadratic form `q_V(v) = Q(v, v)` associated to a polarized pure `ℚ`-Hodge structure `(V, Q)`.
 (Nontrivial on even-weight Hodge structures such as K3 weight-2 lattices!) -/
@@ -118,7 +118,7 @@ def cliffordEquivOfHodgeIsometry {k : ℤ} {V : PolarizedHodgeStructure k}
     { LinearEquiv.ofBijective f.toLinearMap (isHodgeIsometry_bijective f hf) with
       map_app' := fun v ↦ hf v v }
 
--- === BÖLÜM 2: Kol 1 × Kol 3 Sentezi — RM Endomorfizmasının Clifford Otomorfizmasına Taşınması ===
+-- === SECTION 2: Branch 1 × Branch 3 Synthesis — Transporting RM Endomorphism to Clifford Automorphism ===
 
 /-- **Universal Clifford Transport Theorem (Track 1 × Track 3 Synthesis)**:
 For ANY finite-dimensional polarized pure Hodge structure `V` (in particular, `T(S)_ℚ` of ANY
@@ -143,7 +143,7 @@ theorem hodgeEnd_lifts_to_doubled_clifford_aut {k : ℤ} (V : PolarizedHodgeStru
   refine ⟨U, Ψ, hUiso, hUeq, fun x ↦ ?_⟩
   exact CliffordAlgebra.map_apply_ι _ x
 
--- === BÖLÜM 3: Kuga–Satake Paketi ve Abelian Çeşitten K3'e Cebirsellik İnişi ===
+-- === SECTION 3: Kuga–Satake Bundle and Algebraicity Descent from Abelian Variety to K3 ===
 
 /-- **Kuga–Satake Correspondence Package**: models a smooth projective K3 product `k3Product`
 (`S × S` at codimension 2) linked to its Kuga–Satake abelian variety product `ksAbelianProduct`

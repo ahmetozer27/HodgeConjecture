@@ -35,7 +35,7 @@ universe u
 
 variable {X : Scheme.{u}} {R : Type*}
 
--- === BÖLÜM 1: Rasyonel Cebirsel Döngülerin ℚ-Vektör Uzayı Yapısı ===
+-- === SECTION 1: ℚ-Vector Space Structure of Rational Algebraic Cycles ===
 
 /-- Pointwise scalar multiplication of a rational algebraic cycle by `q : ℚ`. -/
 instance instSMulRatAlgebraicCycle (X : Scheme.{u}) : SMul ℚ (AlgebraicCycle X ℚ) where
@@ -76,7 +76,7 @@ instance instModuleRatAlgebraicCycle (X : Scheme.{u}) : Module ℚ (AlgebraicCyc
     ext x
     simp
 
--- === BÖLÜM 2: Eşboyut-p Cebirsel Döngüler Z^p(X)_ℚ ve Weil Bölenleriyle Uyum ===
+-- === SECTION 2: Codimension-p Algebraic Cycles Z^p(X)_ℚ and Compatibility with Weil Divisors ===
 
 /-- An algebraic cycle on a scheme `X` is purely of codimension `p` if every point in its support
 has coheight `p` (equivalently, every irreducible component has codimension `p`). -/

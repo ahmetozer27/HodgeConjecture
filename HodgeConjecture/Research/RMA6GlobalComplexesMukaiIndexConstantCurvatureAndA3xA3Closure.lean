@@ -8,61 +8,61 @@ module
 public import HodgeConjecture.Research.BKRMukaiChainingOG6AndRMA6PointwiseClosure
 
 /-!
-# Faz 143 (Rapor 49): Son Canlı `139-THM-QS` Yuvasına Küresel Saldırı — RM `A₆` Dengesiz
-# `R ≥ 6` (`E₆: α = 5, β = 1`) İki-Değişkenli Kohomoloji Halkası No-Go & Keskin `8 ≤ M`
-# (`143-W1`), Mukai İndeks-Mod-3 & Küresel BF Çekirdeği (`143-W2`), Küresel `∇F = 0` Yasağı
-# (`143-W3`), ve `A₃ × A₃'` Açık `V, W, E₁₂` İnşası & 9 Köşegen-Dışı RM Engeli (`143-W4`)
+# Phase 143 (Report 49): Global Attack on the Final Live `139-THM-QS` Slot — RM `A₆` Unbalanced
+# `R ≥ 6` (`E₆: α = 5, β = 1`) Bivariate Cohomology Ring No-Go & Sharp `8 ≤ M`
+# (`143-W1`), Mukai Index-Mod-3 & Global BF Kernel (`143-W2`), Global `∇F = 0` Prohibition
+# (`143-W3`), and `A₃ × A₃'` Explicit `V, W, E₁₂` Construction & 9 Off-Diagonal RM Obstructions (`143-W4`)
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 142'deki noktasal abelyen gerçekleşebilirlik sınırının (`142-W1`) hemen
-ardından `139-THM-QS`'nin son açık yuvası olan RM `A₆` dengesiz `R ≥ 6` (`E₆: α = 5, β = 1`)
-hedefine karşı kurulan tüm küresel cebirsel engelleri Lean 4 + Mathlib4 çekirdeğinde
-biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in the Lean 4 + Mathlib4 kernel all global algebraic obstructions
+constructed immediately after the pointwise abelian realizability bound (`142-W1`) in Phase 142
+against the final open slot of `139-THM-QS`, namely the RM `A₆` unbalanced `R ≥ 6` (`E₆: α = 5, β = 1`)
+target:
 
-## Ana Teoremler
+## Main Theorems
 
-1. `phase143_rm_a6_monad_and_four_term_complex_nogo_theorem` (`143-W1a`, 1B Biçimsel-Seri /
-   Tek-Polarizasyon Kesiti):
-   - 1B biçimsel kuvvet serisi momentleri (`m₀..m₆`, ör. `h⁶ ≠ 0` olan tek-polarizasyon kesiti)
-     üzerinde her iki işaret yönünde 3-terimli monad No-Go (`Q(x) ⇒ +16 α β s⁴ > 0` ve eşlenik
-     `x²(x² + 4 s²) ⇒ (A - B)² = -16 s² < 0`), sıfır-kalkülüs saf rasyonel `32 < 48 < 96`
-     4-terimli kompleks No-Go (`4 I₀ I₁ < J²`) ve `5 ≤ M` alt sınırı.
-2. `phase143_rm_a6_bivariate_cohomology_ring_monad_nogo_and_sharp_m8_theorem` (`143-W1b`, Gerçek
-   RM `A₆` Kohomoloji Halkası `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)`):
-   - **Kritik Halka-Bölümü Düzeltmesi & 16-Terimli Rasyonel Karşıt Örnek:** Gerçek RM `A₆`
-     kohomoloji halkasında `h₁⁴ = h₂⁴ = 0` olduğundan 16 kohomolojik denklem (`0 ≤ k₁, k₂ ≤ 3`)
-     `m₄,₀` ve `m₀,₄`'ü sabitlemez; 16-terimli açık rasyonel `- + -` monadı (`a₁ + a₂` boyunca
-     `A = -3/4, B = 3/4`) 16/16 denklemi tam sağlarken `m₄ = -515/3 ≠ 80` verir (köşegen
-     biçimsel serisinin `a₁ + a₂` boyunca doğrudan geçersizliğini kanıtlar!).
-   - **Gerçek Kohomoloji Halkasında Bileşen-Bazlı 3-Terimli & 4-Terimli No-Go:** Mukai indeks-0
-     morfizma sıralaması (`a₁` ve `a₂` boyunca ayrı ayrı) için yalnız 16 kohomolojik denklemle
-     `(a₂² + s²)(a₁ - A)(a₁ - B)` (çift-derece `(2, 2) ≤ (3, 3)`) ve `(a₂² + s²)(a₁ - A)(a₁ - B)
-     (a₁ - C)` (çift-derece `(3, 2) ≤ (3, 3)`) her iki işaret yönünde 3-terimli (`∀ α + β ≠ 0`)
-     ve 4-terimli (`∀ α ≠ β, α + β ≠ 0`) kompleksleri öldürür.
-   - **Keskin Evrensel Alt Sınır (`8 ≤ M`, `∀ α ≠ 0, β ≠ 0, s ≠ 0`):** Yalnız 16 kohomolojik
-     denklem üzerinden, hiçbir işaret veya ayrık-eğim varsayımı olmaksızın `4 × 4` Gram
-     determinantı (`det G = 16 α² β² s⁸ ≠ 0`) + Lagrange derece-düşüşüyle **`8 ≤ M`** kanıtlanır
-     (`M = 8` sayısal olarak gerçekleşebilir olduğundan keskindir!).
+1. `phase143_rm_a6_monad_and_four_term_complex_nogo_theorem` (`143-W1a`, 1D Formal-Series /
+   Single-Polarization Slice):
+   - On 1D formal power series moments (`m₀..m₆`, e.g. a single-polarization slice with `h⁶ ≠ 0`),
+     3-term monad No-Go in both sign directions (`Q(x) ⇒ +16 α β s⁴ > 0` and conjugate
+     `x²(x² + 4 s²) ⇒ (A - B)² = -16 s² < 0`), zero-calculus pure rational `32 < 48 < 96`
+     4-term complex No-Go (`4 I₀ I₁ < J²`), and the `5 ≤ M` lower bound.
+2. `phase143_rm_a6_bivariate_cohomology_ring_monad_nogo_and_sharp_m8_theorem` (`143-W1b`, True
+   RM `A₆` Cohomology Ring `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)`):
+   - **Critical Ring-Quotient Correction & 16-Term Rational Counterexample:** Since `h₁⁴ = h₂⁴ = 0`
+     in the true RM `A₆` cohomology ring, the 16 cohomological equations (`0 ≤ k₁, k₂ ≤ 3`) do not
+     fix `m₄,₀` and `m₀,₄`; an explicit 16-term rational `- + -` monad (`A = -3/4, B = 3/4` along
+     `a₁ + a₂`) satisfies all 16/16 equations exactly while giving `m₄ = -515/3 ≠ 80` (proving
+     directly the invalidity of the diagonal formal series along `a₁ + a₂`!).
+   - **Component-Wise 3-Term & 4-Term No-Go in the True Cohomology Ring:** For the Mukai index-0
+     morphism ordering (separately along `a₁` and `a₂`), using only the 16 cohomological equations,
+     `(a₂² + s²)(a₁ - A)(a₁ - B)` (bidegree `(2, 2) ≤ (3, 3)`) and `(a₂² + s²)(a₁ - A)(a₁ - B)
+     (a₁ - C)` (bidegree `(3, 2) ≤ (3, 3)`) kill 3-term (`∀ α + β ≠ 0`) and 4-term
+     (`∀ α ≠ β, α + β ≠ 0`) complexes in both sign directions.
+   - **Sharp Universal Lower Bound (`8 ≤ M`, `∀ α ≠ 0, β ≠ 0, s ≠ 0`):** Using only the 16 cohomological
+     equations, without any sign or distinct-slope assumption, the `4 × 4` Gram determinant
+     (`det G = 16 α² β² s⁸ ≠ 0`) + Lagrange degree-drop proves **`8 ≤ M`** (which is sharp since
+     `M = 8` is numerically realizable!).
 3. `phase143_rm_a6_mukai_index_mod3_and_bf_semiregularity_kernel_theorem` (`143-W2`):
-   - İrrasyonel RM eğim dejenere-olmazlığı, Mukai indeks-mod-3 (`{0, 3, 6}`, artan zincirde
-     `{0, 6}`), 16 `Sec₄` kohomoloji denkleminden **doğrudan** türetilen iki-değişkenli sıfırlama
-     + toplam BF haritasında koşulsuz açık 6B çekirdek (`M = 8`'de `120 < 129` açığını kapatır;
-     `M ≥ 9`'da boyut sayımı da `15 M - 129 ≥ 6` verir), göreli eşçekirdek (`≥ 15 M - 48 ≥ 72`,
-     `M ≥ 5` için `≥ 27`) ve derece-2 BF çekirdeği (`≥ 15 M - 39 ≥ 81`, `M ≥ 5` için `≥ 36`).
+   - Irrational RM slope non-degeneracy, Mukai index-mod-3 (`{0, 3, 6}`, in an ascending chain
+     `{0, 6}`), bivariate vanishing derived **directly** from the 16 `Sec₄` cohomology equations
+     + unconditional explicit 6D kernel in the total BF map (closes the `120 < 129` gap at `M = 8`;
+     at `M ≥ 9`, dimension counting also gives `15 M - 129 ≥ 6`), relative cokernel (`≥ 15 M - 48 ≥ 72`,
+     `≥ 27` for `M ≥ 5`), and degree-2 BF kernel (`≥ 15 M - 39 ≥ 81`, `≥ 36` for `M ≥ 5`).
 4. `phase143_rm_a6_global_constant_curvature_nogo_theorem` (`143-W3`):
-   - Küresel `∇F = 0` direkt-toplam pozitifliği vs `142-W1` noktasal `E₆` kökleri (`e₁² - 3 e₂ =
+   - Global `∇F = 0` direct-sum positivity vs `142-W1` pointwise `E₆` roots (`e₁² - 3 e₂ =
      21/2 > 0, e₂ = -3/2 < 0`).
-5. `phase143_a3xa3_explicit_vw_e12_chern_and_hrr_theorem` (`143-W4` Bölüm I):
+5. `phase143_a3xa3_explicit_vw_e12_chern_and_hrr_theorem` (`143-W4` Part I):
    - `h⁰(Θ, 2h) = 7`, GRR `ch(i_* V) = 2 sin h`, FM `ch(W) = 2 cos h`, `χ(W, i_* V) = -16`,
-     `3 ch(A) - 2 ch(B) = 2 ch(E₆)` (`E₁₂`, dengeli `(6, 6)` yansımasız zarf), evrensel
-     `χ(E, E) = -(8/9)(α² - β²) s⁶ d_pol < 0`, ve `χ(A₃', End₀(W₂)(h₂)) = -21 ⇒ 21 ≤ h¹`.
+     `3 ch(A) - 2 ch(B) = 2 ch(E₆)` (`E₁₂`, balanced `(6, 6)` reflection-free envelope), universal
+     `χ(E, E) = -(8/9)(α² - β²) s⁶ d_pol < 0`, and `χ(A₃', End₀(W₂)(h₂)) = -21 ⇒ 21 ≤ h¹`.
 6. `phase143_a3xa3_triangulated_obstruction_functoriality_and_offdiag_rm_theorem` (`143-W4` II):
-   - 5-satırlık üçgenlenmiş engel fonksiyonelliği (`∀ CommRing R`), **tam** tek-kaydırma
-     benzersizliği (`k ≥ 1 ⇒ 1 - k ≤ 0` fonksiyonellik; `k ≤ -2 ⇒ k + 1 < 0` ayrışma;
-     `(0 ≤ k + 1 ∧ 0 < 1 - k ∧ k % 2 ≠ 0) ↔ k = -1`), ve `∀ Field K` tensör sıfır-olmama ile
-     9 köşegen-dışı RM engeli.
+   - 5-line triangulated obstruction functoriality (`∀ CommRing R`), **exact** odd-shift
+     uniqueness (`k ≥ 1 ⇒ 1 - k ≤ 0` functoriality; `k ≤ -2 ⇒ k + 1 < 0` decomposition;
+     `(0 ≤ k + 1 ∧ 0 < 1 - k ∧ k % 2 ≠ 0) ↔ k = -1`), and 9 off-diagonal RM obstructions with
+     `∀ Field K` tensor non-vanishing.
 7. `phase143_rm_a6_global_complexes_mukai_index_and_a3xa3_master`:
-   - Tüm altı Faz 143 teoreminin birleşik ana sentezi.
+   - Unified master synthesis of all six Phase 143 theorems.
 -/
 
 open scoped BigOperators TensorProduct
@@ -70,10 +70,10 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 0: `Sec₄` CHERN KARAKTERİ & İKİ-DEĞİŞKENLİ MOMENT ÖZDEŞLİKLERİ ===
+-- === SECTION 0: `Sec₄` CHERN CHARACTER & BIVARIATE MOMENT IDENTITIES ===
 
-/-- `α cos(s(h₁+h₂)) + β cos(s(h₁-h₂))` Chern karakterinin `(k₁, k₂)` derecedeki
-(`h₁^{k₁} h₂^{k₂}` önündeki) kesin katsayısı (`0 ≤ k₁, k₂ ≤ 3`). -/
+/-- Exact coefficient of `α cos(s(h₁+h₂)) + β cos(s(h₁-h₂))` Chern character at bidegree `(k₁, k₂)`
+(in front of `h₁^{k₁} h₂^{k₂}`, `0 ≤ k₁, k₂ ≤ 3`). -/
 public def p143Sec4Coeff {K : Type*} [Field K] (α β s : K) (k₁ k₂ : ℕ) : K :=
   if (k₁ + k₂) % 2 = 1 then 0
   else
@@ -82,8 +82,8 @@ public def p143Sec4Coeff {K : Type*} [Field K] (α β s : K) (k₁ k₂ : ℕ) :
     let sg2 : K := (-1 : K) ^ k₂
     (α * sg + β * sg2 * sg) * s ^ (k₁ + k₂) / ((Nat.factorial k₁ * Nat.factorial k₂ : ℕ) : K)
 
-/-- `α cos(s(h₁+h₂)) + β cos(s(h₁-h₂))` Chern karakterinin `(k₁, k₂)` çift-dereceli
-faktöriyelsiz momenti `m_{k₁, k₂} = k₁! k₂! · p143Sec4Coeff α β s k₁ k₂`. -/
+/-- Factorial-free moment of bidegree `(k₁, k₂)` of the `α cos(s(h₁+h₂)) + β cos(s(h₁-h₂))`
+Chern character: `m_{k₁, k₂} = k₁! k₂! · p143Sec4Coeff α β s k₁ k₂`. -/
 public def p143Sec4Moment {K : Type*} [CommRing K] (α β s : K) (k₁ k₂ : ℕ) : K :=
   if (k₁ + k₂) % 2 = 1 then 0
   else
@@ -131,11 +131,11 @@ private lemma p143Sec4Moment_annihilate_right {K : Type*} [CommRing K]
     rw [hdiv, hexp, pow_succ, pow_add, pow_add]
     ring
 
--- === BÖLÜM 1A: 1B BİÇİMSEL-SERİ 3-TERİMLİ MONAD & 4-TERİMLİ KOMPLEKS NO-GO (`143-W1a`) ===
+-- === SECTION 1A: 1D FORMAL-SERIES 3-TERM MONAD & 4-TERM COMPLEX NO-GO (`143-W1a`) ===
 
-/-- `143-W1a(b)` yardımcı kübik-kök eşitsizliği: `I₀ ≤ 0 ∧ I₁ ≤ 0` altında saf cebirsel olarak
-`0 ≤ e₁`, `2 s² e₁ ≤ e₃`, `4 I₀ I₁ ≤ 32 α² s⁶ e₁²`, iki rejimde `J² ≥ 96 / 48` alt sınırları ve
-kesin `4 I₀ I₁ < J² ∧ I₀ I₁ < J²` kanıtlanır (`0` kalkülüs, `0` karekök). -/
+/-- `143-W1a(b)` helper cubic-root inequality: under `I₀ ≤ 0 ∧ I₁ ≤ 0`, purely algebraically
+proves `0 ≤ e₁`, `2 s² e₁ ≤ e₃`, `4 I₀ I₁ ≤ 32 α² s⁶ e₁²`, lower bounds `J² ≥ 96 / 48` in two
+regimes, and strict `4 I₀ I₁ < J² ∧ I₀ I₁ < J²` (`0` calculus, `0` square roots). -/
 private lemma p143_four_term_discriminant_strict_gt
     (α β s A B C : ℝ) (hβ : 0 < β) (hβα : β ≤ α) (hs : 0 < s)
     (hI0 : 4 * α * s ^ 2 * (A + B + C) - (α + β) * (A * B * C) ≤ 0)
@@ -248,9 +248,9 @@ private lemma p143_four_term_discriminant_strict_gt
   have hprod_nonneg : 0 ≤ I₀ * I₁ := mul_nonneg_of_nonpos_of_nonpos hI0 hI1
   exact ⟨he1_nonneg, he3_ge, h4prod, hcase_le, hcase_pos, hstrict4, by linarith⟩
 
-/-- `143-W1a(b)` çekirdeği: herhangi bir `M`, `x, c : Fin M → ℝ`, `α ≥ β > 0, s > 0` için
-`m₀..m₅` momentleri sağlanıyorsa hiçbir `(A, B, C)` üçlüsü için `∀ j, c_j(x_j-A)(x_j-B)(x_j-C) ≤ 0`
-olamaz (açık rasyonel `(λ x + μ)² ≥ 0` tanığı zıt kesin pozitif toplam verir). -/
+/-- `143-W1a(b)` core: for any `M`, `x, c : Fin M → ℝ`, `α ≥ β > 0, s > 0`, if the moments
+`m₀..m₅` hold, then for no triple `(A, B, C)` can `∀ j, c_j(x_j-A)(x_j-B)(x_j-C) ≤ 0` hold
+(an explicit rational `(λ x + μ)² ≥ 0` witness yields a contradictory strictly positive sum). -/
 private lemma p143_four_term_no_nonpos
     (M : ℕ) (x c : Fin M → ℝ) (α β s A B C : ℝ)
     (hβ : 0 < β) (hβα : β ≤ α) (hs : 0 < s)
@@ -317,19 +317,18 @@ private lemma p143_four_term_no_nonpos
     refine ⟨0, 1, ?_⟩
     rw [hform]; linarith
 
-/-- **143-W1a (1B Biçimsel-Seri / Tek-Polarizasyon Kesiti 3-Terimli Monad & Saf Rasyonel
-4-Terimli Kompleks No-Go Teoremi — `m₀..m₆`, Tüm `α ≥ β > 0, s > 0`):**
-*(Not: Gerçek RM `A₆` kohomoloji halkası `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)` içinde `h₁⁴ = h₂⁴ = 0` olduğundan
-`m₄,₀` ve `m₀,₄` serbesttir; gerçek 16-denklemli RM `A₆` kapanışı ve `8 ≤ M` keskin sınırı için
-bölüm 1B'deki `phase143_rm_a6_bivariate_cohomology_ring_monad_nogo_and_sharp_m8_theorem`'e
-bakınız.)*
-1. *(3-Terimli Monad, `- + -` yönü, `∀ α, β, s > 0`):*
-   `Q(x) = (4 α s² + (α + β) x²)(x - A)(x - B)` için `∑ c_j Q(x_j) = 16 α β s⁴ > 0`.
-2. *(3-Terimli Monad, `+ - +` yönü, `∀ α, s > 0`):*
-   `∑ c_j x_j² (x_j² + 4 s²)(x_j - A)(x_j - B) = 0` zorlar `(A - B)² = -16 s² < 0`.
-3. *(Saf Rasyonel 4-Terimli Kompleks No-Go, `32 < 48 < 96`, her iki işaret yönü):*
-   `4 I₀ I₁ < J²` saf cebirsel eşitsizliği ve her iki yönün imkânsızlığı.
-4. *(1B Biçimsel-Seri Alt Sınırı):* `5 ≤ M`. -/
+/-- **143-W1a (1D Formal-Series / Single-Polarization Slice 3-Term Monad & Pure Rational
+4-Term Complex No-Go Theorem — `m₀..m₆`, All `α ≥ β > 0, s > 0`):**
+*(Note: Since `h₁⁴ = h₂⁴ = 0` in the true RM `A₆` cohomology ring `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)`,
+`m₄,₀` and `m₀,₄` are free; for the true 16-equation RM `A₆` closure and sharp `8 ≤ M` bound,
+see `phase143_rm_a6_bivariate_cohomology_ring_monad_nogo_and_sharp_m8_theorem` in Section 1B.)*
+1. *(3-Term Monad, `- + -` direction, `∀ α, β, s > 0`):*
+   For `Q(x) = (4 α s² + (α + β) x²)(x - A)(x - B)`, `∑ c_j Q(x_j) = 16 α β s⁴ > 0`.
+2. *(3-Term Monad, `+ - +` direction, `∀ α, s > 0`):*
+   `∑ c_j x_j² (x_j² + 4 s²)(x_j - A)(x_j - B) = 0` forces `(A - B)² = -16 s² < 0`.
+3. *(Pure Rational 4-Term Complex No-Go, `32 < 48 < 96`, both sign directions):*
+   Pure algebraic inequality `4 I₀ I₁ < J²` and impossibility of both directions.
+4. *(1D Formal-Series Lower Bound):* `5 ≤ M`. -/
 public theorem phase143_rm_a6_monad_and_four_term_complex_nogo_theorem :
     (∀ (M : ℕ) (x c : Fin M → ℝ) (α β s A B : ℝ),
       0 < α → 0 < β → 0 < s →
@@ -541,11 +540,11 @@ public theorem phase143_rm_a6_monad_and_four_term_complex_nogo_theorem :
         · simp
         · simp
 
--- === BÖLÜM 1B: GERÇEK RM `A₆` KOHOMOLOJİ HALKASI `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)` NO-GO & KESKİN `8 ≤ M` ===
+-- === SECTION 1B: TRUE RM `A₆` COHOMOLOGY RING `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)` NO-GO & SHARP `8 ≤ M` ===
 
-/-- `143-W1b` yardımcı `4 × 4` Gram lemması: `α, β, s ≠ 0` için 16 kohomolojik denklemi sağlayan
-herhangi bir sonlu ağırlıklı nokta kümesi `(P', w)` üzerinde `Q(x, y) ∈ span{1, x, x², y, xy, x²y}`
-polinomunun tüm noktalarda `w p * Q(p.1, p.2) = 0` vermesi 6 katsayının tamamını sıfırlar
+/-- `143-W1b` helper `4 × 4` Gram lemma: for `α, β, s ≠ 0`, on any finite weighted point set `(P', w)`
+satisfying the 16 cohomological equations, having `Q(x, y) ∈ span{1, x, x², y, xy, x²y}` yield
+`w p * Q(p.1, p.2) = 0` at all points forces all 6 coefficients to vanish
 (`det G = 16 α² β² s⁸ ≠ 0`). -/
 private lemma p143_biv_P21_vanish_zero
     (P' : Finset (ℝ × ℝ)) (w : ℝ × ℝ → ℝ) (α β s : ℝ)
@@ -678,10 +677,10 @@ private lemma p143_biv_P21_vanish_zero
   exact ⟨by rw [hc20'] at hd00; linarith, hc10, hc20',
     by rw [hc21'] at hd01; linarith, hc11, hc21'⟩
 
-/-- `143-W1b` yardımcı Lagrange derece-düşüş lemması: `∑_{x ∈ S} v(x) x^k = 0` (`k = 0, 1, 2, 3`)
-ise `f(X) = ∑_{x ∈ S} C(v x) ∏_{y ∈ S \ {x}} (X - C y)` polinomu `f(x) = v(x) ∏_{y ≠ x} (x - y)`
-ve her `S.card ≤ d + 4` için `f.coeff d = 0` sağlar (hem `K ≤ 4 ⇒ v ≡ 0` hem `K ∈ {5,6,7} ⇒
-deg f ≤ K - 5` durumlarını tek seferde kanıtlar!). -/
+/-- `143-W1b` helper Lagrange degree-drop lemma: if `∑_{x ∈ S} v(x) x^k = 0` (`k = 0, 1, 2, 3`),
+then the polynomial `f(X) = ∑_{x ∈ S} C(v x) ∏_{y ∈ S \ {x}} (X - C y)` satisfies
+`f(x) = v(x) ∏_{y ≠ x} (x - y)` and `f.coeff d = 0` for all `S.card ≤ d + 4` (proving both
+`K ≤ 4 ⇒ v ≡ 0` and `K ∈ {5,6,7} ⇒ deg f ≤ K - 5` in a single stroke!). -/
 private lemma p143_lagrange_degree_drop (S : Finset ℝ) (v : ℝ → ℝ)
     (hv0 : ∑ x ∈ S, v x = 0)
     (hv1 : ∑ x ∈ S, v x * x = 0)
@@ -771,8 +770,8 @@ private lemma p143_lagrange_degree_drop (S : Finset ℝ) (v : ℝ → ℝ)
                 hdeg_zero x hx (d + 4) hd]; ring
             rw [hrew, hv0, hv1, hv2, hv3]; ring
 
-/-- `143-W1b` keskin `8 ≤ M` çekirdeği: 16 kohomolojik denklemi (`0 ≤ k₁, k₂ ≤ 3`) sağlayan
-keyfî (tekrarlı eğimli bile olabilen) bir ailede `α, β, s ≠ 0 ⇒ 8 ≤ M`. -/
+/-- `143-W1b` sharp `8 ≤ M` core: in an arbitrary family (even with repeated slopes) satisfying
+the 16 cohomological equations (`0 ≤ k₁, k₂ ≤ 3`), `α, β, s ≠ 0 ⇒ 8 ≤ M`. -/
 private lemma p143_biv_sharp_eight_le_M
     (M : ℕ) (a₁ a₂ c : Fin M → ℝ) (α β s : ℝ)
     (hα : α ≠ 0) (hβ : β ≠ 0) (hs : s ≠ 0)
@@ -1069,24 +1068,24 @@ private lemma p143_biv_sharp_eight_le_M
     have hmem : p ∈ F x := by rw [hp]; exact Finset.mem_singleton_self p
     exact (Finset.mem_filter.mp (Finset.mem_filter.mp hmem).1).2 hwp
 
-/-- **143-W1b (Gerçek RM `A₆` Kohomoloji Halkası `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)` 3-Terimli & 4-Terimli
-Kompleks No-Go, 16-Terimli Rasyonel Karşıt Örnek & Keskin `8 ≤ M` Teoremi):**
-1. *(16-Terimli Açık Rasyonel `- + -` Monadı, `a₁ + a₂` Boyunca):* Gerçek RM `A₆` kohomoloji
-   halkasında (`h₁⁴ = h₂⁴ = 0`, 16 denklem `0 ≤ k₁, k₂ ≤ 3`), 16 rasyonel terimden oluşan açık
-   `- + -` monadı (`A = -3/4, B = 3/4`) `E₆` (`α = 5, β = 1, s = 1`) için 16/16 denklemi tam
-   sağlarken `m₄ = -515/3 ≠ 80` ve `m₆ = -22765/12 ≠ -320` verir (`143-W1a`'daki biçimsel-seri
-   `m₄ = 80` koşulunun `a₁ + a₂` boyunca `h₁⁴ = h₂⁴ = 0` yüzünden geçersiz olduğunu kanıtlar!).
-2. *(Gerçek Kohomoloji Halkasında 1-Satırlık Bileşen-Bazlı 3-Terimli Monad No-Go, Her İki Yön):*
-   Yalnız 16 kohomolojik denklemle, `(a₂² + s²)(a₁ - A)(a₁ - B)` (çift-derece `(2, 2) ≤ (3, 3)`)
-   her `α + β ≠ 0, s ≠ 0` için `a₁` (ve simetrik olarak `a₂`) boyunca her iki işaret yönündeki
-   3-terimli monadı öldürür.
-3. *(Gerçek Kohomoloji Halkasında 2-Satırlık Bileşen-Bazlı 4-Terimli Kompleks No-Go, Her İki Yön):*
-   Yalnız 16 kohomolojik denklemle, `(a₂² + s²)(a₁ - A)(a₁ - B)(a₁ - C)` (çift-derece `(3, 2) ≤
-   (3, 3)`) her `α ≠ β, α + β ≠ 0, s ≠ 0` için `e₃ = s² e₁, e₂ = s²` çelişkisiyle `a₁` (ve `a₂`)
-   boyunca her iki işaret yönündeki 4-terimli kompleksi öldürür.
-4. *(Keskin Evrensel Alt Sınır `8 ≤ M`, `∀ α ≠ 0, β ≠ 0, s ≠ 0`):*
-   Yalnız 16 kohomolojik denklemle (sıfır işaret / ayrık-eğim varsayımı!), `4 × 4` Gram
-   determinantı (`det G = 16 α² β² s⁸ ≠ 0`) ve Lagrange derece-düşüşü **`8 ≤ M`** zorlar! -/
+/-- **143-W1b (True RM `A₆` Cohomology Ring `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)` 3-Term & 4-Term
+Complex No-Go, 16-Term Rational Counterexample & Sharp `8 ≤ M` Theorem):**
+1. *(16-Term Explicit Rational `- + -` Monad Along `a₁ + a₂`):* In the true RM `A₆` cohomology
+   ring (`h₁⁴ = h₂⁴ = 0`, 16 equations `0 ≤ k₁, k₂ ≤ 3`), an explicit `- + -` monad consisting of
+   16 rational terms (`A = -3/4, B = 3/4`) satisfies all 16/16 equations exactly for `E₆`
+   (`α = 5, β = 1, s = 1`) while giving `m₄ = -515/3 ≠ 80` and `m₆ = -22765/12 ≠ -320` (proving
+   that the formal-series `m₄ = 80` condition in `143-W1a` is invalid along `a₁ + a₂` due to `h₁⁴ = h₂⁴ = 0`!).
+2. *(1-Line Component-Wise 3-Term Monad No-Go in the True Cohomology Ring, Both Directions):*
+   Using only the 16 cohomological equations, `(a₂² + s²)(a₁ - A)(a₁ - B)` (bidegree `(2, 2) ≤ (3, 3)`)
+   kills the 3-term monad in both sign directions along `a₁` (and symmetrically `a₂`) for all
+   `α + β ≠ 0, s ≠ 0`.
+3. *(2-Line Component-Wise 4-Term Complex No-Go in the True Cohomology Ring, Both Directions):*
+   Using only the 16 cohomological equations, `(a₂² + s²)(a₁ - A)(a₁ - B)(a₁ - C)` (bidegree `(3, 2) ≤
+   (3, 3)`) kills the 4-term complex in both sign directions along `a₁` (and `a₂`) for all
+   `α ≠ β, α + β ≠ 0, s ≠ 0` via the contradiction `e₃ = s² e₁, e₂ = s²`.
+4. *(Sharp Universal Lower Bound `8 ≤ M`, `∀ α ≠ 0, β ≠ 0, s ≠ 0`):*
+   Using only the 16 cohomological equations (zero sign / distinct-slope assumption!), the `4 × 4` Gram
+   determinant (`det G = 16 α² β² s⁸ ≠ 0`) and Lagrange degree-drop force **`8 ≤ M`**! -/
 public theorem phase143_rm_a6_bivariate_cohomology_ring_monad_nogo_and_sharp_m8_theorem :
     (∃ (a₁ a₂ c : Fin 16 → ℚ),
       (∀ k₁ k₂ : Fin 4,
@@ -1405,41 +1404,41 @@ public theorem phase143_rm_a6_bivariate_cohomology_ring_monad_nogo_and_sharp_m8_
   · intro M a₁ a₂ c α β s hα hβ hs hm
     exact p143_biv_sharp_eight_le_M M a₁ a₂ c α β s hα hβ hs hm
 
--- === BÖLÜM 2: MUKAİ İNDEKS-MOD-3 & KÜRESEL BF YARI-DÜZENLİLİK ÇEKİRDEĞİ (`143-W2`) ===
+-- === SECTION 2: MUKAI INDEX-MOD-3 & GLOBAL BF SEMIREGULARITY KERNEL (`143-W2`) ===
 
-/-- RM `A₆` üzerinde `Δa₁ h₁ + Δa₂ h₂` eğim farkının 6 Hermit özdeğeri `(Δa₁³, Δa₂³)`
-içindeki kesin negatif özdeğer (Mumford/Morse indeks) sayısı. -/
+/-- Number of strictly negative eigenvalues (Mumford/Morse index) among the 6 Hermitian eigenvalues
+`(Δa₁³, Δa₂³)` of the slope difference `Δa₁ h₁ + Δa₂ h₂` on RM `A₆`. -/
 public noncomputable def p143RmA6Index (da₁ da₂ : ℝ) : ℕ :=
   (if da₁ < 0 then 3 else 0) + (if da₂ < 0 then 3 else 0)
 
-/-- RM `A₆` `E₁^{0,2} = ⨁_j H²(A₆, 𝒪)` (`15 M` boyut = `3 M + 9 M + 3 M`) üzerinde toplam
-Buchweitz–Flenner yarı-düzenlilik haritasının (`129` boyutlu `24 + 81 + 24` RM-NS hedefi)
-`(2, 0)` bloğundaki `8`-monomlu haritası (`k₁ ∈ {0, 1}, k₂ ∈ {0, 1, 2, 3}`). -/
+/-- The `8`-monomial map (`k₁ ∈ {0, 1}, k₂ ∈ {0, 1, 2, 3}`) in the `(2, 0)` block of the total
+Buchweitz–Flenner semiregularity map (`129`-dimensional `24 + 81 + 24` RM-NS target) on
+RM `A₆` `E₁^{0,2} = ⨁_j H²(A₆, 𝒪)` (`15 M` dimensions = `3 M + 9 M + 3 M`). -/
 public noncomputable def p143BFBlock20 (M : ℕ) (a₁ a₂ c : Fin M → ℝ) :
     (Fin M → ℝ) →ₗ[ℝ] (Fin 2 × Fin 4 → ℝ) where
   toFun lam k := ∑ j : Fin M, lam j * c j * a₁ j ^ k.1.val * a₂ j ^ k.2.val
   map_add' x y := by ext k; simp [add_mul, Finset.sum_add_distrib]
   map_smul' r x := by ext k; simp [Finset.mul_sum, mul_assoc]
 
-/-- RM `A₆` `E₁^{0,2}` üzerinde toplam BF haritasının `(0, 2)` bloğundaki `8`-monomlu
-haritası (`k₁ ∈ {0, 1, 2, 3}, k₂ ∈ {0, 1}`). -/
+/-- The `8`-monomial map (`k₁ ∈ {0, 1, 2, 3}, k₂ ∈ {0, 1}`) in the `(0, 2)` block of the total
+BF map on RM `A₆` `E₁^{0,2}`. -/
 public noncomputable def p143BFBlock02 (M : ℕ) (a₁ a₂ c : Fin M → ℝ) :
     (Fin M → ℝ) →ₗ[ℝ] (Fin 4 × Fin 2 → ℝ) where
   toFun lam k := ∑ j : Fin M, lam j * c j * a₁ j ^ k.1.val * a₂ j ^ k.2.val
   map_add' x y := by ext k; simp [add_mul, Finset.sum_add_distrib]
   map_smul' r x := by ext k; simp [Finset.mul_sum, mul_assoc]
 
-/-- RM `A₆` `E₁^{0,2}` üzerinde toplam BF haritasının `(1, 1)` bloğundaki `9`-monomlu
-haritası (`k₁ ∈ {0, 1, 2}, k₂ ∈ {0, 1, 2}`). -/
+/-- The `9`-monomial map (`k₁ ∈ {0, 1, 2}, k₂ ∈ {0, 1, 2}`) in the `(1, 1)` block of the total
+BF map on RM `A₆` `E₁^{0,2}`. -/
 public noncomputable def p143BFBlock11 (M : ℕ) (a₁ a₂ c : Fin M → ℝ) :
     (Fin M → ℝ) →ₗ[ℝ] (Fin 3 × Fin 3 → ℝ) where
   toFun lam k := ∑ j : Fin M, lam j * c j * a₁ j ^ k.1.val * a₂ j ^ k.2.val
   map_add' x y := by ext k; simp [add_mul, Finset.sum_add_distrib]
   map_smul' r x := by ext k; simp [Finset.mul_sum, mul_assoc]
 
-/-- RM `A₆` `E₁^{0,2} = (Fin 3 × Fin M) ⊕ (Fin 9 × Fin M) ⊕ (Fin 3 × Fin M)` (`15 M` boyut)
-üzerinde **tüm dereceli** Buchweitz–Flenner yarı-düzenlilik haritası `σ_tot^{BF}`
-(hedef: `3·8 + 9·9 + 3·8 = 129` boyutlu RM-NS kama altuzayı). -/
+/-- **All-degree** Buchweitz–Flenner semiregularity map `σ_tot^{BF}` on RM `A₆`
+`E₁^{0,2} = (Fin 3 × Fin M) ⊕ (Fin 9 × Fin M) ⊕ (Fin 3 × Fin M)` (`15 M` dimensions)
+(target: `3·8 + 9·9 + 3·8 = 129`-dimensional RM-NS wedge subspace). -/
 public noncomputable def p143RmA6BFTotalMap (M : ℕ) (a₁ a₂ c : Fin M → ℝ) :
     ((Fin 3 → Fin M → ℝ) × (Fin 9 → Fin M → ℝ) × (Fin 3 → Fin M → ℝ)) →ₗ[ℝ]
     ((Fin 3 → Fin 2 × Fin 4 → ℝ) × (Fin 9 → Fin 3 × Fin 3 → ℝ) × (Fin 3 → Fin 4 × Fin 2 → ℝ)) where
@@ -1450,8 +1449,8 @@ public noncomputable def p143RmA6BFTotalMap (M : ℕ) (a₁ a₂ c : Fin M → �
   map_add' x y := by ext <;> simp [map_add]
   map_smul' r x := by ext <;> simp [map_smul]
 
-/-- RM `A₆` `E₁^{0,2}` üzerinde **derece-2** Buchweitz–Flenner yarı-düzenlilik haritası
-`σ₂^{BF} : E₁^{0,2} → H⁴(A₆, Ω²)` (`3·2 + 9·3 + 3·2 = 39` boyutlu hedef). -/
+/-- **Degree-2** Buchweitz–Flenner semiregularity map `σ₂^{BF} : E₁^{0,2} → H⁴(A₆, Ω²)` on
+RM `A₆` `E₁^{0,2}` (`3·2 + 9·3 + 3·2 = 39`-dimensional target). -/
 public noncomputable def p143RmA6BFDeg2Map (M : ℕ) (a₁ a₂ c : Fin M → ℝ) :
     ((Fin 3 → Fin M → ℝ) × (Fin 9 → Fin M → ℝ) × (Fin 3 → Fin M → ℝ)) →ₗ[ℝ]
     ((Fin 3 → Fin 2 → ℝ) × (Fin 9 → Fin 3 → ℝ) × (Fin 3 → Fin 2 → ℝ)) where
@@ -1462,26 +1461,25 @@ public noncomputable def p143RmA6BFDeg2Map (M : ℕ) (a₁ a₂ c : Fin M → �
   map_add' x y := by ext <;> simp [map_add]
   map_smul' r x := by ext <;> simp [map_smul]
 
-/-- **143-W2 (Mukai İndeks-Mod-3 Yokluğu, 16 `Sec₄` Denkleminden Doğrudan Koşulsuz 6B Toplam
-BF Çekirdeği & Tüm-`M` Eşçekirdek / Derece-2 BF Çekirdeği Teoremi on RM `A₆`):**
-1. *(İrrasyonel RM Eğim Dejenere-Olmazlığı):* `s ∉ ℚ` iken her farklı rasyonel RM eğim çifti
-   `(q₁, q₂) ≠ (q₁', q₂')` için `Δa₁ ≠ 0 ∧ Δa₂ ≠ 0`.
-2. *(Mukai İndeks-Mod-3 & Artan Zincir Geçişliliği):* Her `da₁, da₂ : ℝ` için
-   `p143RmA6Index da₁ da₂ ∈ {0, 3, 6}` (`0 mod 3`, asla `{1, 2, 4, 5}`); artan zincirde her
-   `j ≠ k` çifti indeks `0` veya `6` taşır.
-3. *(16 `Sec₄` Kohomoloji Denkleminden Doğrudan Koşulsuz Açık 6B Toplam BF Çekirdeği):*
-   - İki-değişkenli `Sec₄` momentlerinin (`p143Sec4Moment`, `k₁! k₂! · p143Sec4Coeff`) kendisi
-     `m_{k₁+2, k₂} + s² m_{k₁, k₂} = 0` ve `m_{k₁, k₂+2} + s² m_{k₁, k₂} = 0` özdeşliklerini
-     sağlar;
-   - Dolayısıyla 16 kohomolojik `Sec₄` denklemini sağlayan HER `(M, a₁, a₂, c)` (`α, β, s ≠ 0`)
-     hem **`8 ≤ M`** zorlar hem de `λ^{(1)}_j = a₁ j ^ 2 + s² > 0`, `λ^{(2)}_j = a₂ j ^ 2 + s² > 0`
-     üzerinden **`6 ≤ finrank ℝ (ker (p143RmA6BFTotalMap M a₁ a₂ c))`** verir (özellikle
-     `M = 8`'de `15·8 = 120 < 129` açığını keskin olarak kapatır, `M ≥ 9`'da ise boyut sayımı
-     `6 ≤ 15 M - 129 ≤ finrank (ker σ_tot^{BF})` sınırıyla kesintisiz birleşir!).
-4. *(Kesin Eşçekirdek & Derece-2 BF Çekirdeği Sınırları):*
-   `Nat.choose 6 2 = 15`, `Nat.choose 12 2 = 66`, `66 - 18 = 48`; `5 ≤ M` için eşçekirdek
-   `≥ 15 M - 48 ≥ 27` (`8 ≤ M` için `≥ 72`, `HH²` toplamında `≥ 54`) ve derece-2 BF çekirdeği
-   `≥ 15 M - 39 ≥ 36` (`8 ≤ M` için `≥ 81`). -/
+/-- **143-W2 (Mukai Index-Mod-3 Absence, Unconditional 6D Total BF Kernel Directly from 16
+`Sec₄` Equations & All-`M` Cokernel / Degree-2 BF Kernel Theorem on RM `A₆`):**
+1. *(Irrational RM Slope Non-Degeneracy):* When `s ∉ ℚ`, for any distinct rational RM slope pair
+   `(q₁, q₂) ≠ (q₁', q₂')`, `Δa₁ ≠ 0 ∧ Δa₂ ≠ 0`.
+2. *(Mukai Index-Mod-3 & Ascending Chain Transitivity):* For all `da₁, da₂ : ℝ`,
+   `p143RmA6Index da₁ da₂ ∈ {0, 3, 6}` (`0 mod 3`, never `{1, 2, 4, 5}`); in an ascending chain,
+   every pair `j ≠ k` carries index `0` or `6`.
+3. *(Unconditional Explicit 6D Total BF Kernel Directly from the 16 `Sec₄` Cohomology Equations):*
+   - The bivariate `Sec₄` moments (`p143Sec4Moment`, `k₁! k₂! · p143Sec4Coeff`) themselves
+     satisfy the identities `m_{k₁+2, k₂} + s² m_{k₁, k₂} = 0` and `m_{k₁, k₂+2} + s² m_{k₁, k₂} = 0`;
+   - Consequently, EVERY `(M, a₁, a₂, c)` (`α, β, s ≠ 0`) satisfying the 16 cohomological `Sec₄`
+     equations both forces **`8 ≤ M`** and yields **`6 ≤ finrank ℝ (ker (p143RmA6BFTotalMap M a₁ a₂ c))`**
+     via `λ^{(1)}_j = a₁ j ^ 2 + s² > 0`, `λ^{(2)}_j = a₂ j ^ 2 + s² > 0` (in particular, it sharply
+     closes the `15·8 = 120 < 129` gap at `M = 8`, and at `M ≥ 9` merges seamlessly with the
+     dimension-counting bound `6 ≤ 15 M - 129 ≤ finrank (ker σ_tot^{BF})`!).
+4. *(Exact Cokernel & Degree-2 BF Kernel Bounds):*
+   `Nat.choose 6 2 = 15`, `Nat.choose 12 2 = 66`, `66 - 18 = 48`; for `5 ≤ M`, cokernel
+   `≥ 15 M - 48 ≥ 27` (`≥ 72` for `8 ≤ M`, `≥ 54` in `HH²` total) and degree-2 BF kernel
+   `≥ 15 M - 39 ≥ 36` (`≥ 81` for `8 ≤ M`). -/
 public theorem phase143_rm_a6_mukai_index_mod3_and_bf_semiregularity_kernel_theorem :
     (∀ (s : ℝ), (∀ q : ℚ, (q : ℝ) ≠ s) →
       ∀ (q₁ q₂ q₁' q₂' : ℚ), (q₁, q₂) ≠ (q₁', q₂') →
@@ -1712,19 +1710,18 @@ public theorem phase143_rm_a6_mukai_index_mod3_and_bf_semiregularity_kernel_theo
         _ = 39 := hcod
     omega
 
--- === BÖLÜM 3: KÜRESEL SABİT-EĞRİLİK (`∇F = 0`) YASAĞI & `142-W1` KONTRASTI (`143-W3`) ===
+-- === SECTION 3: GLOBAL CONSTANT-CURVATURE (`∇F = 0`) PROHIBITION & `142-W1` CONTRAST (`143-W3`) ===
 
-/-- **143-W3 (Küresel Sabit-Eğrilik / Yarı-Homojen Direkt-Toplam Yasağı — `142-W1` Kontrastı):**
-1. *(Küresel `∇F = 0` Pozitiflik Engeli):* Her `M : ℕ`, `r_k ≥ 0` ve `a_k, b_k : ℝ` için
-   `ch₂|_{h₁=h₂} = (1/2) ∑ r_k (a_k + b_k)² ≥ 0` ve `ch₂|_{h₁=-h₂} = (1/2) ∑ r_k (a_k - b_k)² ≥ 0`,
-   oysa her `α, β, s > 0` için `-2 α s² < 0` ve `-2 β s² < 0` — hiçbir küresel öteleme-değişmez
-   (`∇F = 0`) demet `Sec₄` sınıfını gerçekleştiremez!
-2. *(Noktasal `142-W1` vs Küresel `NS = ℝ h₁ ⊕ ℝ h₂` Ayrımı):* Her `u₁, u₂, u₃ : ℝ` için
-   `(u₁ + u₂ + u₃)² - 3(u₁ u₂ + u₁ u₃ + u₂ u₃) = ((u₁-u₂)² + (u₂-u₃)² + (u₃-u₁)²)/2 ≥ 0`
-   olup eşitlik (`e₁² = 3 e₂`) ancak ve ancak `u₁ = u₂ = u₃` (ve dolayısıyla `e₂ = 3 u₁² ≥ 0`)
-   olduğunda gerçekleşir; buna karşılık `142-W1`'in noktasal `E₆` kökleri (`e₁ = √6, e₂ = -3/2`)
-   `e₂ < 0` ve `e₁² - 3 e₂ = 21/2 > 0` vererek küresel skaler `h₁`-katına birleşmeyi kesin
-   olarak dışlar. -/
+/-- **143-W3 (Global Constant-Curvature / Semi-Homogeneous Direct-Sum Prohibition — `142-W1` Contrast):**
+1. *(Global `∇F = 0` Positivity Obstruction):* For all `M : ℕ`, `r_k ≥ 0`, and `a_k, b_k : ℝ`,
+   `ch₂|_{h₁=h₂} = (1/2) ∑ r_k (a_k + b_k)² ≥ 0` and `ch₂|_{h₁=-h₂} = (1/2) ∑ r_k (a_k - b_k)² ≥ 0`,
+   whereas `-2 α s² < 0` and `-2 β s² < 0` for all `α, β, s > 0` — no globally translation-invariant
+   (`∇F = 0`) bundle can realize the `Sec₄` class!
+2. *(Pointwise `142-W1` vs Global `NS = ℝ h₁ ⊕ ℝ h₂` Distinction):* For all `u₁, u₂, u₃ : ℝ`,
+   `(u₁ + u₂ + u₃)² - 3(u₁ u₂ + u₁ u₃ + u₂ u₃) = ((u₁-u₂)² + (u₂-u₃)² + (u₃-u₁)²)/2 ≥ 0`,
+   with equality (`e₁² = 3 e₂`) holding if and only if `u₁ = u₂ = u₃` (and hence `e₂ = 3 u₁² ≥ 0`);
+   by contrast, the pointwise `E₆` roots of `142-W1` (`e₁ = √6, e₂ = -3/2`) yield `e₂ < 0` and
+   `e₁² - 3 e₂ = 21/2 > 0`, strictly excluding coalescence into a global scalar `h₁`-multiple. -/
 public theorem phase143_rm_a6_global_constant_curvature_nogo_theorem :
     (∀ (M : ℕ) (r a b : Fin M → ℝ) (α β s : ℝ),
       (∀ k : Fin M, 0 ≤ r k) → 0 < α → 0 < β → 0 < s →
@@ -1781,26 +1778,26 @@ public theorem phase143_rm_a6_global_constant_curvature_nogo_theorem :
     have : 0 ≤ u₁ * u₁ + u₁ * u₁ + u₁ * u₁ := by nlinarith [sq_nonneg u₁]
     linarith
 
--- === BÖLÜM 4: `A₃ × A₃'` AÇIK `V, W, E₁₂` İNŞASI & HRR KİMLİKLERİ (`143-W4` BÖLÜM I) ===
+-- === SECTION 4: `A₃ × A₃'` EXPLICIT `V, W, E₁₂` CONSTRUCTION & HRR IDENTITIES (`143-W4` PART I) ===
 
-/-- **143-W4 Bölüm I (`A₃ × A₃'` Açık `V, W, E₁₂` İnşası, GRR/FM/HRR & Evrensel `χ(E, E)`):**
-1. *(`Θ = Sym²(C₃) ⊂ J(C₃)` & Serre Rank-2 Demeti `V`):*
-   `h⁰(Θ, 2h) = 2³ - 1 = 7` (`φ_{|2h|} : Θ → ℙ⁶` 2-to-1), GRR ile `ch(i_* V) = h(2 + h - h²/6)
-   (1 - h/2 + h²/6) = 2 h - (1/3) h³ = 2 sin h (mod h⁴)`, WIT₁ FM demeti `ch(W) = 2 - h² =
-   2 cos h (mod h⁴)` ve `χ(W, i_* V) = 6 · (2(-1/3) + (-1)(2)) = -16`.
-2. *(Açık Elemanter Modifikasyon `0 → E₁₂ → A^{⊕ 3} → B^{⊕ 2} → 0` & Yansımasız Çöküş):*
-   `A = W₁ ⊠ W₂` `(2, 2)`, `B = (i_* V₁) ⊠ (i_* V₂)` `(-2, 2)` için
-   `3 ch(A) - 2 ch(B) = 10 cos(h₁+h₂) + 2 cos(h₁-h₂) = 2 ch(E₆)` (`rk = 12`) — tüm 16
-   `(k₁, k₂) ∈ {0..3}²` katsayısında özdeş; buna karşın `B^{⊕ 2}` burulması çıkarıldığında
-   yansımasız zarf `E_t^{**}`'nın `A^{⊕ 3}` Chern karakteri dengeli `(6, 6)` (`α = β = 6`) olup
-   `140-THM-RM-SEC4` ile ölür.
-3. *(Evrensel RM `A₆` `χ(E, E)` Formülü):*
-   Her `α, β, s, d_pol : ℚ` için `ch(E)²`'nin `h₁³ h₂³` katsayısı özdeşçe
-   `-(8/9)(α² - β²) s⁶`, dolayısıyla `χ(E, E) = -(8/9)(α² - β²) s⁶ d_pol < 0`
-   (`α > β > 0, s > 0, d_pol > 0`; `d_pol = 36` için `-32(α² - β²)`).
-4. *(Kutup-1 Eşçekirdek Alt Sınırı `h¹(A₃', End₀(W₂)(h₂)) ≥ 21`):*
+/-- **143-W4 Part I (Explicit `A₃ × A₃'` Construction of `V, W, E₁₂`, GRR/FM/HRR & Universal `χ(E, E)`):**
+1. *(`Θ = Sym²(C₃) ⊂ J(C₃)` & Serre Rank-2 Bundle `V`):*
+   `h⁰(Θ, 2h) = 2³ - 1 = 7` (`φ_{|2h|} : Θ → ℙ⁶` 2-to-1), by GRR `ch(i_* V) = h(2 + h - h²/6)
+   (1 - h/2 + h²/6) = 2 h - (1/3) h³ = 2 sin h (mod h⁴)`, WIT₁ FM bundle `ch(W) = 2 - h² =
+   2 cos h (mod h⁴)` and `χ(W, i_* V) = 6 · (2(-1/3) + (-1)(2)) = -16`.
+2. *(Explicit Elementary Modification `0 → E₁₂ → A^{⊕ 3} → B^{⊕ 2} → 0` & Reflexive Collapse):*
+   For `A = W₁ ⊠ W₂` `(2, 2)`, `B = (i_* V₁) ⊠ (i_* V₂)` `(-2, 2)`,
+   `3 ch(A) - 2 ch(B) = 10 cos(h₁+h₂) + 2 cos(h₁-h₂) = 2 ch(E₆)` (`rk = 12`) — identical across all 16
+   `(k₁, k₂) ∈ {0..3}²` coefficients; in contrast, when the `B^{⊕ 2}` torsion is removed,
+   the `A^{⊕ 3}` Chern character of the reflexive hull `E_t^{**}` is balanced `(6, 6)` (`α = β = 6`) and
+   dies by `140-THM-RM-SEC4`.
+3. *(Universal RM `A₆` `χ(E, E)` Formula):*
+   For all `α, β, s, d_pol : ℚ`, the `h₁³ h₂³` coefficient of `ch(E)²` is identically
+   `-(8/9)(α² - β²) s⁶`, hence `χ(E, E) = -(8/9)(α² - β²) s⁶ d_pol < 0`
+   (`α > β > 0, s > 0, d_pol > 0`; `-32(α² - β²)` for `d_pol = 36`).
+4. *(Pole-1 Cokernel Lower Bound `h¹(A₃', End₀(W₂)(h₂)) ≥ 21`):*
    `ch(End₀(W₂)) = (2 - h²)² - 1 = 3 - 4 h² (mod h⁴)`, `χ(End₀(W₂)(h₂)) = 6(3/6 - 4) = -21`,
-   dolayısıyla `h³ = 0` (Serre ikiliği + eğim yarı-kararlılığı) altında `21 ≤ h¹`. -/
+   hence under `h³ = 0` (Serre duality + slope semistability), `21 ≤ h¹`. -/
 public theorem phase143_a3xa3_explicit_vw_e12_chern_and_hrr_theorem :
     ((2 ^ 3 - 1 = (7 : ℕ)) ∧
      (∀ h : ℚ,
@@ -1846,26 +1843,26 @@ public theorem phase143_a3xa3_explicit_vw_e12_chern_and_hrr_theorem :
     have hpos : 0 < (8 / 9 : ℚ) * (α ^ 2 - β ^ 2) * s ^ 6 * dPol := by positivity
     linarith
 
--- === BÖLÜM 5: ÜÇGENLENMİŞ ENGEL FONKSİYONELLİĞİ & 9 KÖŞEGEN-DIŞI RM ENGELİ (`143-W4` II) ===
+-- === SECTION 5: TRIANGULATED OBSTRUCTION FUNCTORIALITY & 9 OFF-DIAGONAL RM OBSTRUCTIONS (`143-W4` II) ===
 
-/-- **143-W4 Bölüm II (5-Satırlık Üçgenlenmiş Engel Fonksiyonelliği, Tüm Tek Kaydırmaların
-Kapanışı & 9 Köşegen-Dışı RM Yönü):**
-1. *(Evrensel Üçgenlenmiş Engel Fonksiyonelliği, `∀ CommRing R`):*
-   Herhangi bir `X → E → Y → X[1]` tam üçgeninde tek `Hom(X, Y[1]) = 0` varsayımı hem
-   `i_* : Ext²(X, X) → Ext²(X, E)` hem `p^* : Ext²(Y, Y) → Ext²(E, Y)` haritalarını birebir
-   kılar; dolayısıyla `i_*(ob_X) = i^*(ob_E)` ve `p^*(ob_Y) = p_*(ob_E)` fonksiyonelliği altında
-   `ob_E = 0 ⇒ ob_X = 0 ∧ ob_Y = 0` zorunludur.
-2. *(Tüm Tek `k ≠ -1` Kaydırmalarının Tam Kapanışı & Benzersiz `k = -1` Kalanı):*
-   - `1 ≤ k ↔ 1 - k ≤ 0`: tüm `k ≥ 1` kaydırmalarında `Ext^{1-k}(B, A) = 0` (fonksiyonellik
-     öldürür);
-   - `k ≤ -2 ↔ k + 1 < 0`: tüm `k ≤ -2` kaydırmalarında (özellikle tüm tek `k ≤ -3`) genişleme
-     sınıfı `Ext^{k+1}(A, B) = 0` olduğundan üçgen zorunlu olarak ayrışır (`A^{⊕b} ⊕ B^{⊕a}[k]`);
-   - Dolayısıyla `(0 ≤ k + 1 ∧ 0 < 1 - k ∧ k % 2 ≠ 0) ↔ k = -1`: `k = -1` (`0 → E₁₂ → A^{⊕3} →
-     B^{⊕2} → 0`) kesin olarak **tek** hayatta kalan tek kaydırmadır!
-3. *(Evrensel Tensör-Çarpım Sıfır-Olmama & 9 Köşegen-Dışı RM Yönü, `∀ Field K`):*
-   Her `K` cismi ve `K`-vektör uzayları `U, V` üzerinde `x ≠ 0 ∧ y ≠ 0 ⇒ x ⊗ₜ[K] y ≠ 0`
-   (`ob_{κ₁₂}(W₁ ⊠ W₂) = (α₁ · id_{W₁}) ⊠ (v₂ ⌟ At(W₂)) ≠ 0`); `3 × 3 = 9` köşegen-dışı
-   RM yönünün tamamında `A = W₁ ⊠ W₂` engellidir! -/
+/-- **143-W4 Part II (5-Line Triangulated Obstruction Functoriality, Closure of All Odd Shifts
+& 9 Off-Diagonal RM Directions):**
+1. *(Universal Triangulated Obstruction Functoriality, `∀ CommRing R`):*
+   In any exact triangle `X → E → Y → X[1]`, the single assumption `Hom(X, Y[1]) = 0` makes both
+   maps `i_* : Ext²(X, X) → Ext²(X, E)` and `p^* : Ext²(Y, Y) → Ext²(E, Y)` injective;
+   hence under the functoriality relations `i_*(ob_X) = i^*(ob_E)` and `p^*(ob_Y) = p_*(ob_E)`,
+   `ob_E = 0 ⇒ ob_X = 0 ∧ ob_Y = 0` is forced.
+2. *(Complete Closure of All Odd `k ≠ -1` Shifts & Unique `k = -1` Survivor):*
+   - `1 ≤ k ↔ 1 - k ≤ 0`: for all `k ≥ 1` shifts, `Ext^{1-k}(B, A) = 0` (functoriality
+     kills it);
+   - `k ≤ -2 ↔ k + 1 < 0`: for all `k ≤ -2` shifts (in particular all odd `k ≤ -3`), the extension
+     class `Ext^{k+1}(A, B) = 0`, so the triangle necessarily splits (`A^{⊕b} ⊕ B^{⊕a}[k]`);
+   - Hence `(0 ≤ k + 1 ∧ 0 < 1 - k ∧ k % 2 ≠ 0) ↔ k = -1`: `k = -1` (`0 → E₁₂ → A^{⊕3} →
+     B^{⊕2} → 0`) is strictly the **only** surviving odd shift!
+3. *(Universal Tensor-Product Nonvanishing & 9 Off-Diagonal RM Directions, `∀ Field K`):*
+   Over any field `K` and `K`-vector spaces `U, V`, `x ≠ 0 ∧ y ≠ 0 ⇒ x ⊗ₜ[K] y ≠ 0`
+   (`ob_{κ₁₂}(W₁ ⊠ W₂) = (α₁ · id_{W₁}) ⊠ (v₂ ⌟ At(W₂)) ≠ 0`); `A = W₁ ⊠ W₂` is obstructed in
+   all `3 × 3 = 9` off-diagonal RM directions! -/
 public theorem phase143_a3xa3_triangulated_obstruction_functoriality_and_offdiag_rm_theorem :
     (∀ (R : Type) [CommRing R]
        (VX VY VE WXE WEY : Type)
@@ -1932,20 +1929,19 @@ public theorem phase143_a3xa3_triangulated_obstruction_functoriality_and_offdiag
     rw [hval] at hev
     exact mul_ne_zero hi hj hev
 
--- === BÖLÜM 6: BİRLEŞİK FAZ 143 ANA SENTEZ TEOREMİ ===
+-- === SECTION 6: UNIFIED PHASE 143 MASTER SYNTHESIS THEOREM ===
 
-/-- **Faz 143 (Rapor 49) Birleşik Ana Teoremi:**
-Son canlı `139-THM-QS` yuvası (RM `A₆` dengesiz `R ≥ 6` / `E₆: α = 5, β = 1`) üzerindeki tüm
-küresel duvarların birleşik özeti:
-- `143-W1a`: 1B biçimsel-seri saf rasyonel `32 < 48 < 96` 4-terimli No-Go (`5 ≤ M`);
-- `143-W1b`: gerçek RM `A₆` kohomoloji halkası `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)` içinde 16-terimli açık
-  `- + -` karşıt örneği (`a₁ + a₂` boyunca `m₄ = -515/3`), bileşen-bazlı 3/4-terimli No-Go ve
-  **keskin evrensel `8 ≤ M`** (`∀ α, β, s ≠ 0`);
-- `143-W2`: Mukai indeks-mod-3 + 16 `Sec₄` denkleminden doğrudan `8 ≤ M ∧ 6 ≤ dim ker(σ_tot^{BF})`
-  + `M ≥ 9` için `6 ≤ 15 M - 129` + derece-2 BF çekirdeği `≥ 15 M - 39` (`≥ 81` at `M ≥ 8`);
-- `143-W3`: küresel `∇F = 0` yasağı;
-- `143-W4`: `A₃ × A₃'` evrensel `χ(E, E)`, `h¹(End₀(W₂)(h₂)) ≥ 21`, benzersiz tek kaydırma
-  `k = -1` ve 9 köşegen-dışı RM yönünde tensör sıfır-olmama. -/
+/-- **Phase 143 (Report 49) Unified Master Theorem:**
+Unified summary of all global walls on the last live `139-THM-QS` slot (RM `A₆` unbalanced `R ≥ 6` / `E₆: α = 5, β = 1`):
+- `143-W1a`: 1D formal-series pure rational `32 < 48 < 96` 4-term No-Go (`5 ≤ M`);
+- `143-W1b`: 16-term explicit `- + -` counterexample inside the real RM `A₆` cohomology ring `ℝ[h₁, h₂]/(h₁⁴, h₂⁴)`
+  (`m₄ = -515/3` along `a₁ + a₂`), componentwise 3/4-term No-Go, and
+  **sharp universal `8 ≤ M`** (`∀ α, β, s ≠ 0`);
+- `143-W2`: directly from Mukai index-mod-3 + 16 `Sec₄` equations, `8 ≤ M ∧ 6 ≤ dim ker(σ_tot^{BF})`
+  + `6 ≤ 15 M - 129` for `M ≥ 9` + degree-2 BF kernel `≥ 15 M - 39` (`≥ 81` at `M ≥ 8`);
+- `143-W3`: global `∇F = 0` prohibition;
+- `143-W4`: `A₃ × A₃'` universal `χ(E, E)`, `h¹(End₀(W₂)(h₂)) ≥ 21`, unique odd shift
+  `k = -1`, and tensor nonvanishing in 9 off-diagonal RM directions. -/
 public theorem phase143_rm_a6_global_complexes_mukai_index_and_a3xa3_master :
     (∀ (M : ℕ) (x c : Fin M → ℝ) (α β s : ℝ),
       0 < β → β ≤ α → 0 < s →

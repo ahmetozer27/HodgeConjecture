@@ -32,7 +32,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
 
 universe u
 
--- === BÖLÜM 1: Poincaré–Lelong Kapalı Pozitif (p, p)-Akımları ve Siu–Chow–GAGA Köprüsü ===
+-- === SECTION 1: Poincaré–Lelong Closed Positive (p, p)-Currents and the Siu–Chow–GAGA Bridge ===
 
 /-- **Zero-Free-Field Poincaré–Lelong & Siu–Lelong–GAGA Current Package** at codimension `p` on a
 smooth complex projective variety `toSpecC : X ⟶ Spec ℂ`:

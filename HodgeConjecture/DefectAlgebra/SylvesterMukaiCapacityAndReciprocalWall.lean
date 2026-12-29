@@ -9,39 +9,40 @@ public import HodgeConjecture.DefectAlgebra.SylvesterMukaiSignatureDefect
 public import HodgeConjecture.DefectAlgebra.DeformationMukaiCoupling
 
 /-!
-# Faz 52B: Nicel Sylvester–Mukai Kapasitesi, `ρ(Y) = 1` 4-Katlı Tek-FM NO-GO Duvarı,
-# Doyum Karşılıklı Sınır–Orta Takası & 6-Katlı İki-Katmanlı Kapasite Bölünmesi
+# Phase 52B: Quantitative Sylvester–Mukai Capacity, `ρ(Y) = 1` 4-Fold Single-FM NO-GO Wall,
+# Saturation Reciprocal Boundary–Middle Swap & 6-Fold Two-Tier Capacity Splitting
 
-Bu bağımsız modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`,
-`0` özel `axiom`, `0 opaque`), Faz 51B'nin Sylvester–Witt imza darboğazını nicel kapasite,
-çoklu-FM ortak alt sınırı, `ρ(Y) = 1` tek-FM NO-GO duvarı, doyum noktası karşılıklı takası ve
-6-katlı iki-katmanlı bölünme teoremlerine yükseltir:
+This standalone module, **without defining any new `structure`** (`0 structure`, `0 sorry`, `0 admit`,
+`0` custom `axiom`, `0 opaque`), upgrades the Sylvester–Witt signature bottleneck of Phase 51B to
+quantitative capacity, multi-FM partner lower bounds, the `ρ(Y) = 1` single-FM NO-GO wall,
+saturation-point reciprocal swap, and 6-fold two-tier splitting theorems:
 
-1. **Bölüm 1 — Genişletilmiş Kapasite, Çoklu-FM Alt Sınırı & Patlatma Kapasite Kayması**:
-   - `sylvester_mukai_extended_capacity_bound`: `LefBoundary(M₂) ⊔ A₀` içine düşen kesin-pozitif
-     `W` için `dim_ℚ W ≤ dim H^{d₂-1, d₂-1} + dim H^{2d₂} + dim A₀` (`= 1 + ρ(Y) + dim A₀`).
-   - `multi_fourierMukai_family_phantom_lower_bound`: Sonlu `{Φ_i : M → M_i}_{i ∈ s}` ailesi için
+1. **Section 1 — Extended Capacity, Multi-FM Lower Bound & Blowup Capacity Shift**:
+   - `sylvester_mukai_extended_capacity_bound`: For positive-definite `W` landing in
+     `LefBoundary(M₂) ⊔ A₀`, `dim_ℚ W ≤ dim H^{d₂-1, d₂-1} + dim H^{2d₂} + dim A₀` (`= 1 + ρ(Y) + dim A₀`).
+   - `multi_fourierMukai_family_phantom_lower_bound`: For a finite family `{Φ_i : M → M_i}_{i ∈ s}`,
      `dim_ℚ W ≤ ∑_{i ∈ s} (dim H^{d_i-1, d_i-1} + dim H^{2d_i}) ≤ s.card * (1 + ρ_max)`.
-   - `blowup_capacity_shift_sylvester_mukai`: `r` boyutlu ek istisnai bölen kapasiteyi en fazla
-     `+r` artırır.
-2. **Bölüm 2 — 4-Katlı `ρ(Y) = 1` Tek-FM NO-GO Duvarı & Doyum Karşılıklı Sınır–Orta Takası**:
-   - `fourfold_picardOne_singleFM_nogo_wall`: `dim H^{d₂-1, d₂-1} = 1`, `dim H^{2d₂} = 1`
-     (`1 + ρ = 2`, örn. Weil `A_t` veya düzgün hiperyüzey `X_d^4 ⊂ ℙ⁵`) hedefinde `3 ≤ dim_ℚ W`
-     olan hiçbir pozitif-kesin hayalet tek bir FM izometrisiyle `LefBoundary(M₂)` içine kaçamaz!
-   - `sylvester_mukai_saturation_orthogonal_neg_definite`: Kesin doyumda (`dim W = dim Nlow`,
-     `dim L = 2 * dim W`, `L` üzerinde dejeneresiz Mukai eşleşmesi), `W^⊥ ∩ L` kesin
-     **negatif-kesin** (`∀ y ≠ 0, ⟨y, y⟩ < 0`) ve tam `dim W` boyutludur!
-   - `sylvester_mukai_reciprocal_boundary_middle_swap`: 4-katlılar arası bijektif Mukai
-     izometrisinde doyum noktasında `Φ(LefBoundary(M₁))` zorunlu olarak orta kohomoloji
-     `hdgDegree 2(M₂)` içine sıfırsız iz düşürür (karşılıklı sınır ↔ orta takası)!
-3. **Bölüm 3 — 6-Katlı İki-Katmanlı Kapasite (`d = 6, m = 3`), Deformasyon Bağlaşımı & Sentez**:
+   - `blowup_capacity_shift_sylvester_mukai`: An `r`-dimensional extra exceptional divisor increases
+     capacity by at most `+r`.
+2. **Section 2 — 4-Fold `ρ(Y) = 1` Single-FM NO-GO Wall & Saturation Reciprocal Boundary–Middle Swap**:
+   - `fourfold_picardOne_singleFM_nogo_wall`: Into a target with `dim H^{d₂-1, d₂-1} = 1`,
+     `dim H^{2d₂} = 1` (`1 + ρ = 2`, e.g. Weil `A_t` or smooth hypersurface `X_d^4 ⊂ ℙ⁵`), no
+     positive-definite phantom with `3 ≤ dim_ℚ W` can escape into `LefBoundary(M₂)` via a
+     single FM isometry!
+   - `sylvester_mukai_saturation_orthogonal_neg_definite`: At exact saturation (`dim W = dim Nlow`,
+     `dim L = 2 * dim W`, nondegenerate Mukai pairing on `L`), `W^⊥ ∩ L` is strictly
+     **negative-definite** (`∀ y ≠ 0, ⟨y, y⟩ < 0`) and has dimension exactly `dim W`!
+   - `sylvester_mukai_reciprocal_boundary_middle_swap`: Under a bijective Mukai isometry between
+     4-folds at saturation, `Φ(LefBoundary(M₁))` necessarily projects non-trivially into middle
+     cohomology `hdgDegree 2(M₂)` (reciprocal boundary ↔ middle swap)!
+3. **Section 3 — 6-Fold Two-Tier Capacity (`d = 6, m = 3`), Deformation Coupling & Synthesis**:
    - `sixfold_lowerHalf_totally_isotropic` & `sixfold_two_tier_middle_escape_bound`:
-     `d₂ = 6` iken `Hdg_{≠ 3}(M₂)` içine düşen her kesin-pozitif `W` için
+     When `d₂ = 6`, for any positive-definite `W` landing in `Hdg_{≠ 3}(M₂)`,
      `dim_ℚ W ≤ dim H^{4,4} + (dim H^{5,5} + dim H^{6,6})` (`= dim Hdg²(Y) + (1 + ρ(Y))`)!
    - `deformation_sylvesterMukai_joint_escape_bound`: `DeformationDefectAlgebra` × Sylvester–Mukai.
-   - `geometric_sylvesterMukai_capacity_master_synthesis`: Resmi Clay
-     `geometricMukaiChernDefectAlgebra` üzerinde `3 ≤ dim PrimHdg^m(X)` tek-FM `ρ = 1` NO-GO
-     duvarı dahil ana sentez.
+   - `geometric_sylvesterMukai_capacity_master_synthesis`: Master synthesis including the single-FM
+     `ρ = 1` NO-GO wall for `3 ≤ dim PrimHdg^m(X)` on the formal Clay
+     `geometricMukaiChernDefectAlgebra`.
 -/
 
 @[expose] public section
@@ -56,12 +57,12 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Genişletilmiş Kapasite, Çoklu-FM Alt Sınırı & Patlatma Kayması ===
+-- === SECTION 1: Extended Capacity, Multi-FM Lower Bound & Blowup Shift ===
 
 section ExtendedCapacityAndMultiFM
 
-/-- Yardımcı: `W` üzerinde kesin-pozitif Mukai eşleşmesini koruyan `Φ` için `dim (map Φ W) = dim W`
-ve `map Φ W` üzerinde kesin pozitiflik. -/
+/-- Helper: For `Φ` preserving the positive-definite Mukai pairing on `W`, `dim (map Φ W) = dim W`
+and positive definiteness on `map Φ W`. -/
 private lemma mukai_posDef_map_finrank_and_pos (M₁ M₂ : MukaiChernDefectAlgebra.{u})
     (Φ : M₁.carrier →ₗ[ℚ] M₂.carrier)
     (hIso : ∀ u v : M₁.carrier, M₂.mukaiPairing (Φ u) (Φ v) = M₁.mukaiPairing u v)
@@ -93,10 +94,10 @@ private lemma submodule_finrank_sup_le {V : Type u} [AddCommGroup V] [Module ℚ
   have h := Submodule.finrank_sup_add_finrank_inf_eq U W
   omega
 
-/-- **GENİŞLETİLMİŞ SYLVESTER–MUKAİ KAPASİTE SINIRI (`sylvester_mukai_extended_capacity_bound`)**:
-`M₂.dim ≥ 3` iken Mukai izometrisi `Φ : M₁ → M₂`, kesin-pozitif `W ≤ M₁.carrier` altuzayını
-`lefschetzBoundarySub M₂ ⊔ A₀` içine (örneğin Lefschetz sınırı artı cebirsel orta altuzay `A₀`)
-gönderiyorsa:
+/-- **EXTENDED SYLVESTER–MUKAI CAPACITY BOUND (`sylvester_mukai_extended_capacity_bound`)**:
+When `M₂.dim ≥ 3`, if a Mukai isometry `Φ : M₁ → M₂` sends a positive-definite subspace
+`W ≤ M₁.carrier` into `lefschetzBoundarySub M₂ ⊔ A₀` (e.g., the Lefschetz boundary plus an
+algebraic middle subspace `A₀`), then:
 **`Module.finrank ℚ W ≤ dim H^{d₂-1, d₂-1}(M₂) + dim H^{2d₂}(M₂) + dim A₀`**! -/
 theorem sylvester_mukai_extended_capacity_bound
     (M₁ M₂ : MukaiChernDefectAlgebra.{u}) (hd₂ : 3 ≤ M₂.dim)
@@ -132,14 +133,14 @@ theorem sylvester_mukai_extended_capacity_bound
     exact hle
   omega
 
-/-- **ÇOKLU-FOURİER–MUKAİ AİLESİ HAYALET KAPASİTE ALT SINIRI
+/-- **MULTI-FOURIER–MUKAI FAMILY PHANTOM CAPACITY LOWER BOUND
 (`multi_fourierMukai_family_phantom_lower_bound`)**:
-Sonlu bir indeks kümesi `s : Finset ι` üzerinde, her `i ∈ s` için `d_i ≥ 3` hedefi `M_i`,
-Mukai izometrisi `Φ_i : M → M_i` ve `W_i ≤ W` altuzayı `Φ_i(W_i) ≤ lefschetzBoundarySub (M_i)`
-sağlıyor ve `W ≤ ⨆ i ∈ s, W_i` (aile tüm `W` hayaletini sınır kaçışıyla örtüyor) ise:
+Over a finite index set `s : Finset ι`, if for every `i ∈ s` the target `M_i` with `d_i ≥ 3`,
+Mukai isometry `Φ_i : M → M_i`, and subspace `W_i ≤ W` satisfy `Φ_i(W_i) ≤ lefschetzBoundarySub (M_i)`,
+and `W ≤ ⨆ i ∈ s, W_i` (the family covers the entire phantom `W` by boundary escape), then:
 1. **`dim_ℚ W ≤ ∑ i ∈ s, (dim H^{d_i-1, d_i-1}(M_i) + dim H^{2 d_i}(M_i))`**,
-2. Her `i ∈ s` için `dim H^{d_i-1, d_i-1}(M_i) + dim H^{2 d_i}(M_i) ≤ cap` ise
-   **`dim_ℚ W ≤ s.card * cap`** (minimum FM-ortak sayısı alt sınırı: `|s| ≥ ⌈dim W / cap⌉`)! -/
+2. If `dim H^{d_i-1, d_i-1}(M_i) + dim H^{2 d_i}(M_i) ≤ cap` for every `i ∈ s`, then
+   **`dim_ℚ W ≤ s.card * cap`** (minimum number of FM partners lower bound: `|s| ≥ ⌈dim W / cap⌉`)! -/
 theorem multi_fourierMukai_family_phantom_lower_bound {ι : Type*}
     (M : MukaiChernDefectAlgebra.{u})
     (s : Finset ι) (M_tgt : ι → MukaiChernDefectAlgebra.{u})
@@ -185,9 +186,10 @@ theorem multi_fourierMukai_family_phantom_lower_bound {ι : Type*}
   rw [Finset.sum_const, Finset.card_attach, smul_eq_mul] at h2
   exact le_trans h1 h2
 
-/-- **PATLATMA KAPASİTE KAYMASI (`blowup_capacity_shift_sylvester_mukai`)**:
-Hedefin Lefschetz sınırına `r` boyutlu ek istisnai bölen altuzayı `E_exc` (`dim E_exc = r`)
-eklendiğinde, Sylvester–Mukai sınır kaçış kapasitesi en fazla `+r` artar! -/
+/-- **BLOWUP CAPACITY SHIFT (`blowup_capacity_shift_sylvester_mukai`)**:
+When an `r`-dimensional extra exceptional divisor subspace `E_exc` (`dim E_exc = r`) is added
+to the Lefschetz boundary of the target, the Sylvester–Mukai boundary escape capacity increases
+by at most `+r`! -/
 theorem blowup_capacity_shift_sylvester_mukai
     (M₁ M₂ : MukaiChernDefectAlgebra.{u}) (hd₂ : 3 ≤ M₂.dim)
     (Φ : M₁.carrier →ₗ[ℚ] M₂.carrier)
@@ -203,15 +205,15 @@ theorem blowup_capacity_shift_sylvester_mukai
 
 end ExtendedCapacityAndMultiFM
 
--- === BÖLÜM 2: 4-Katlı ρ(Y) = 1 Tek-FM NO-GO Duvarı & Doyum Karşılıklı Takası ===
+-- === SECTION 2: 4-Fold ρ(Y) = 1 Single-FM NO-GO Wall & Saturation Reciprocal Swap ===
 
 section PicardOneWallAndReciprocalSwap
 
-/-- **4-KATLI `ρ(Y) = 1` TEK-FM NO-GO DUVARI (`fourfold_picardOne_singleFM_nogo_wall`)**:
-`M₂.dim ≥ 3`, `dim_ℚ H^{d₂-1, d₂-1}(M₂) = 1` ve `dim_ℚ H^{2d₂}(M₂) = 1` (`1 + ρ(Y) = 2`,
-örneğin Weil 4-katlısı `A_t` veya düzgün hiperyüzey `X_d^4 ⊂ ℙ⁵`!) sağlayan hiçbir hedefe,
-`3 ≤ Module.finrank ℚ W` boyutlu kesin-pozitif hiçbir hayalet altuzayı tek bir Mukai izometrisiyle
-`lefschetzBoundarySub M₂` içine gönderilemez! -/
+/-- **4-FOLD `ρ(Y) = 1` SINGLE-FM NO-GO WALL (`fourfold_picardOne_singleFM_nogo_wall`)**:
+Into no target satisfying `M₂.dim ≥ 3`, `dim_ℚ H^{d₂-1, d₂-1}(M₂) = 1`, and `dim_ℚ H^{2d₂}(M₂) = 1`
+(`1 + ρ(Y) = 2`, e.g. a Weil 4-fold `A_t` or smooth hypersurface `X_d^4 ⊂ ℙ⁵`!) can any
+positive-definite phantom subspace of dimension `3 ≤ Module.finrank ℚ W` be sent into
+`lefschetzBoundarySub M₂` via a single Mukai isometry! -/
 theorem fourfold_picardOne_singleFM_nogo_wall
     (M₁ M₂ : MukaiChernDefectAlgebra.{u}) (hd₂ : 3 ≤ M₂.dim)
     (hPic1 : Module.finrank ℚ (M₂.hdgDegree ⟨M₂.dim - 1, by omega⟩) = 1)
@@ -227,8 +229,9 @@ theorem fourfold_picardOne_singleFM_nogo_wall
   rw [hPic1, hTop1] at hle
   omega
 
-/-- Yardımcı: Simetrik bilineer formda `W ≤ L` üzerinde kesin pozitif olan altuzayın `L` içindeki
-dik tümleyeni `W^⊥_L` ile `W ⊓ W^⊥_L = ⊥`, `W ⊔ W^⊥_L = L` ve `dim(W^⊥_L) = dim L - dim W`. -/
+/-- Helper: For a symmetric bilinear form, the orthogonal complement `W^⊥_L` in `L` of a subspace
+`W ≤ L` on which the form is positive-definite satisfies `W ⊓ W^⊥_L = ⊥`, `W ⊔ W^⊥_L = L`, and
+`dim(W^⊥_L) = dim L - dim W`. -/
 private lemma posDef_orth_decomp_in_submodule {V : Type u} [AddCommGroup V] [Module ℚ V]
     [FiniteDimensional ℚ V]
     (B : V →ₗ[ℚ] V →ₗ[ℚ] ℚ)
@@ -251,8 +254,8 @@ private lemma posDef_orth_decomp_in_submodule {V : Type u} [AddCommGroup V] [Mod
     have hpos := hWpos x hxW hx0
     have h0 := hxP.2 x hxW
     linarith
-  -- `L →ₗ[ℚ] Module.Dual ℚ W` kısıtlama haritasının çekirdeği tam `Wperp`, ve `W` üzerindeki
-  -- kısıtı enjektif olduğundan `L →ₗ[ℚ] Dual W` örten, rank-nullity `dim W + dim Wperp = dim L`!
+  -- The kernel of the restriction map `L →ₗ[ℚ] Module.Dual ℚ W` is exactly `Wperp`, and since its
+  -- restriction to `W` is injective, `L →ₗ[ℚ] Dual W` is surjective, rank-nullity `dim W + dim Wperp = dim L`!
   let res : L →ₗ[ℚ] Module.Dual ℚ W :=
     { toFun := fun y ↦
         { toFun := fun w ↦ B w.val y.val
@@ -306,14 +309,14 @@ private lemma posDef_orth_decomp_in_submodule {V : Type u} [AddCommGroup V] [Mod
   have hsup_eq : W ⊔ Wperp = L := Submodule.eq_of_le_of_finrank_eq hsum_le hsum_fin
   exact ⟨hdisj, hsup_eq, hrn⟩
 
-/-- **DOYUM NOKTASI DİK TÜMLEYEN NEGATİF-KESİNLİĞİ
+/-- **SATURATION-POINT ORTHOGONAL COMPLEMENT NEGATIVE DEFINITENESS
 (`sylvester_mukai_saturation_orthogonal_neg_definite`)**:
-Çift boyutlu (`2 ∣ M₂.dim`, `3 ≤ M₂.dim`) bir `MukaiChernDefectAlgebra`'da
-`L := lefschetzBoundarySub M₂` üzerinde Mukai eşleşmesi dejeneresizse ve kesin-pozitif
-`W_im ≤ L` tam doyum boyutuna ulaşıyorsa (`dim W_im = dim Nlow` ve `dim L = 2 * dim W_im`,
-örneğin `ρ(Y) = 1` 4-katlıda `dim W_im = 2`):
-1. `W_im^⊥_L := {y ∈ L | ∀ w ∈ W_im, ⟨w, y⟩ = 0}` tam `dim W_im` boyutludur (`W_im ⊔ W_im^⊥_L = L`),
-2. **`W_im^⊥_L` KESİN NEGATİF-KESİNDİR**: `∀ y ∈ W_im^⊥_L, y ≠ 0 → M₂.mukaiPairing y y < 0`! -/
+In an even-dimensional (`2 ∣ M₂.dim`, `3 ≤ M₂.dim`) `MukaiChernDefectAlgebra`, if the Mukai
+pairing is nondegenerate on `L := lefschetzBoundarySub M₂` and a positive-definite `W_im ≤ L`
+reaches the exact saturation dimension (`dim W_im = dim Nlow` and `dim L = 2 * dim W_im`, e.g.,
+`dim W_im = 2` on a `ρ(Y) = 1` 4-fold):
+1. `W_im^⊥_L := {y ∈ L | ∀ w ∈ W_im, ⟨w, y⟩ = 0}` has dimension exactly `dim W_im` (`W_im ⊔ W_im^⊥_L = L`),
+2. **`W_im^⊥_L` IS STRICTLY NEGATIVE-DEFINITE**: `∀ y ∈ W_im^⊥_L, y ≠ 0 → M₂.mukaiPairing y y < 0`! -/
 theorem sylvester_mukai_saturation_orthogonal_neg_definite
     (M₂ : MukaiChernDefectAlgebra.{u}) (hd₂ : 3 ≤ M₂.dim) (heven : Even M₂.dim)
     (W_im : Submodule ℚ M₂.carrier)
@@ -358,7 +361,7 @@ theorem sylvester_mukai_saturation_orthogonal_neg_definite
   let Nlow := mukaiLowerBoundarySub M₂ (by omega)
   have hNlow_le : Nlow ≤ L := by
     change Nlow ≤ lefschetzBoundarySub M₂; rw [hlow.2.1]; exact le_sup_left
-  -- Yardımcı: `Wperp` içinde `0 < ⟨v, v⟩` olan hiçbir `v` olamaz (`W_im ⊕ ℚ·v` boyutu aşar!):
+  -- Helper: There can be no `v` in `Wperp` with `0 < ⟨v, v⟩` (`W_im ⊕ ℚ·v` exceeds the dimension!):
   have hno_pos : ∀ v ∈ Wperp, M₂.mukaiPairing v v ≤ 0 := by
     intro v hv
     by_contra hlt; push Not at hlt
@@ -407,12 +410,12 @@ theorem sylvester_mukai_saturation_orthogonal_neg_definite
     rw [hW'_dim] at hle
     have hSatN : Module.finrank ℚ L = Module.finrank ℚ W_im + Module.finrank ℚ Nlow := hSat'
     omega
-  -- Şimdi `y ∈ Wperp`, `y ≠ 0` için `⟨y, y⟩ = 0` olamaz (aksi hâlde `z ∈ Wperp` ile `⟨y, z⟩ ≠ 0`
-  -- seçip `t • y + z ∈ Wperp` pozitif normlu olur!):
+  -- Now for `y ∈ Wperp`, `y ≠ 0`, we cannot have `⟨y, y⟩ = 0` (otherwise, with `z ∈ Wperp` such that `⟨y, z⟩ ≠ 0`,
+  -- we can choose `t • y + z ∈ Wperp` to have positive norm!):
   refine ⟨hdisj, hsup, hdim, fun y hy hy0 ↦ ?_⟩
   have hle0 := hno_pos y hy
   refine lt_of_le_of_ne hle0 fun h0 ↦ ?_
-  -- `Wperp` üzerinde dejeneresizlik (`W_im ⊔ Wperp = L` ve `hNondegL`):
+  -- Non-degeneracy on `Wperp` (`W_im ⊔ Wperp = L` and `hNondegL`):
   have hex_z : ∃ z ∈ Wperp, M₂.mukaiPairing y z ≠ 0 := by
     by_contra hall; push Not at hall
     apply hy0
@@ -423,7 +426,7 @@ theorem sylvester_mukai_saturation_orthogonal_neg_definite
     rcases Submodule.mem_sup.mp hu with ⟨w, hw, z, hz, rfl⟩
     rw [mukaiPairing_add_right, hSymm y w, hy.2 w hw, hall z hz, add_zero]
   rcases hex_z with ⟨z, hz, hyz⟩
-  -- `t := (1 - ⟨z, z⟩) / (2 * ⟨y, z⟩)` seçelim ⇒ `⟨t • y + z, t • y + z⟩ = 1 > 0`!
+  -- Choose `t := (1 - ⟨z, z⟩) / (2 * ⟨y, z⟩)` ⇒ `⟨t • y + z, t • y + z⟩ = 1 > 0`!
   let t : ℚ := (1 - M₂.mukaiPairing z z) / (2 * M₂.mukaiPairing y z)
   let v : M₂.carrier := t • y + z
   have hv_mem : v ∈ Wperp := Wperp.add_mem (Wperp.smul_mem t hy) hz
@@ -438,15 +441,15 @@ theorem sylvester_mukai_saturation_orthogonal_neg_definite
     ring
   linarith [hno_pos v hv_mem]
 
-/-- **DOYUM NOKTASI KARŞILIKLI SINIR–ORTA TAKASI
+/-- **SATURATION-POINT RECIPROCAL BOUNDARY–MIDDLE SWAP
 (`sylvester_mukai_reciprocal_boundary_middle_swap`)**:
-4-katlılar (`M₁.dim = 4`, `M₂.dim = 4`) arasında bijektif bir Mukai izometrisi
-`Φ : M₁.carrier ≃ₗ[ℚ] M₂.carrier` için, kesin-pozitif orta altuzay `W ≤ M₁.hdgDegree 2`
-(`W ≠ ⊥`) hedef sınır `lefschetzBoundarySub M₂` içine düşüyorsa ve `dim LefB₁ ≥ dim LefB₂` ise:
-1. `Φ(lefschetzBoundarySub M₁)` ASLA `lefschetzBoundarySub M₂` içinde kalamaz
+For a bijective Mukai isometry `Φ : M₁.carrier ≃ₗ[ℚ] M₂.carrier` between 4-folds
+(`M₁.dim = 4`, `M₂.dim = 4`), if a positive-definite middle subspace `W ≤ M₁.hdgDegree 2`
+(`W ≠ ⊥`) lands inside the target boundary `lefschetzBoundarySub M₂` and `dim LefB₁ ≥ dim LefB₂`:
+1. `Φ(lefschetzBoundarySub M₁)` can NEVER remain inside `lefschetzBoundarySub M₂`
    (`¬ Submodule.map Φ.toLinearMap (lefschetzBoundarySub M₁) ≤ lefschetzBoundarySub M₂`),
-2. Dolayısıyla **zorunlu olarak `∃ x ∈ lefschetzBoundarySub M₁, M₂.gradeProj 2 (Φ x) ≠ 0`**
-   (sınır sınıfları hedef orta kohomolojiye sıçrar — karşılıklı sınır ↔ orta takası!)! -/
+2. Consequently, **necessarily `∃ x ∈ lefschetzBoundarySub M₁, M₂.gradeProj 2 (Φ x) ≠ 0`**
+   (boundary classes jump into the target middle cohomology — reciprocal boundary ↔ middle swap!)! -/
 theorem sylvester_mukai_reciprocal_boundary_middle_swap
     (M₁ M₂ : MukaiChernDefectAlgebra.{u}) (hd₁ : M₁.dim = 4) (hd₂ : M₂.dim = 4)
     (Φ : M₁.carrier ≃ₗ[ℚ] M₂.carrier)
@@ -464,7 +467,7 @@ theorem sylvester_mukai_reciprocal_boundary_middle_swap
     intro x hxW hxB
     have hxm : M₁.gradeProj ⟨2, by omega⟩ x = x := (hWmid hxW).2
     have hxB2 : M₁.gradeProj ⟨2, by omega⟩ x = 0 := by
-      -- `lefschetzBoundarySub M₁` yalnızca `p ∈ {0, 1, 3, 4}` ile gerilir!
+      -- `lefschetzBoundarySub M₁` is spanned exclusively by `p ∈ {0, 1, 3, 4}`!
       have hle_ker : lefschetzBoundarySub M₁ ≤ LinearMap.ker (M₁.gradeProj ⟨2, by omega⟩) := by
         refine iSup_le fun p ↦ iSup_le fun hp ↦ fun y hy ↦ ?_
         rw [LinearMap.mem_ker]
@@ -501,8 +504,8 @@ theorem sylvester_mukai_reciprocal_boundary_middle_swap
     rw [hfin_map, hfin_sup] at hle
     omega
   refine ⟨hnot_le, ?_⟩
-  -- `Φ x ∉ lefschetzBoundarySub M₂` olan `x ∈ lefschetzBoundarySub M₁` için `Φ x ∈ M₂.hdgSub`
-  -- olduğundan `M₂.gradeProj 2 (Φ x) ≠ 0` zorunludur!
+  -- For `x ∈ lefschetzBoundarySub M₁` with `Φ x ∉ lefschetzBoundarySub M₂`, since `Φ x ∈ M₂.hdgSub`,
+  -- `M₂.gradeProj 2 (Φ x) ≠ 0` is forced!
   have hex : ∃ x ∈ lefschetzBoundarySub M₁, Φ x ∉ lefschetzBoundarySub M₂ := by
     by_contra hall; push Not at hall
     apply hnot_le; rintro _ ⟨x, hx, rfl⟩; exact hall x hx
@@ -526,29 +529,29 @@ theorem sylvester_mukai_reciprocal_boundary_middle_swap
 
 end PicardOneWallAndReciprocalSwap
 
--- === BÖLÜM 3: 6-Katlı İki-Katmanlı Kapasite (d = 6), Deformasyon Bağlaşımı & Sentez ===
+-- === SECTION 3: 6-Fold Two-Tier Capacity (d = 6), Deformation Coupling & Synthesis ===
 
 section SixfoldTwoTierAndSynthesis
 
-/-- 6-katlı (`M.dim = 6`) alt-yarı (`H⁰ ⊕ H^{1,1} ⊕ H^{2,2}`) altuzayı. -/
+/-- Lower-half (`H⁰ ⊕ H^{1,1} ⊕ H^{2,2}`) subspace of a 6-fold (`M.dim = 6`). -/
 def mukaiSixfoldLowerHalfSub (M : MukaiChernDefectAlgebra.{u}) (hd : M.dim = 6) :
     Submodule ℚ M.carrier :=
   M.hdgDegree ⟨0, by omega⟩ ⊔ M.hdgDegree ⟨1, by omega⟩ ⊔ M.hdgDegree ⟨2, by omega⟩
 
-/-- 6-katlı (`M.dim = 6`) üst-yarı (`H^{4,4} ⊕ H^{5,5} ⊕ H^{6,6}`) altuzayı. -/
+/-- Upper-half (`H^{4,4} ⊕ H^{5,5} ⊕ H^{6,6}`) subspace of a 6-fold (`M.dim = 6`). -/
 def mukaiSixfoldUpperHalfSub (M : MukaiChernDefectAlgebra.{u}) (hd : M.dim = 6) :
     Submodule ℚ M.carrier :=
   M.hdgDegree ⟨4, by omega⟩ ⊔ M.hdgDegree ⟨5, by omega⟩ ⊔ M.hdgDegree ⟨6, by omega⟩
 
-/-- 6-katlı orta-dışı Hodge altuzayı
+/-- 6-fold off-middle Hodge subspace
 `Hdg_{≠ 3}(M) = H⁰ ⊕ H^{1,1} ⊕ H^{2,2} ⊕ H^{4,4} ⊕ H^{5,5} ⊕ H^{6,6}`. -/
 def mukaiSixfoldOffMiddleSub (M : MukaiChernDefectAlgebra.{u}) (hd : M.dim = 6) :
     Submodule ℚ M.carrier :=
   mukaiSixfoldLowerHalfSub M hd ⊔ mukaiSixfoldUpperHalfSub M hd
 
-/-- **6-KATLI ALT-YARI TAM İZOTROPİKLİĞİ (`sixfold_lowerHalf_totally_isotropic`)**:
-`M.dim = 6` için `N_low6 = H⁰ ⊕ H^{1,1} ⊕ H^{2,2}` tam izotropiktir (`p + q ≤ 4 < 6`),
-üst-yarı `N_high6 = H^{4,4} ⊕ H^{5,5} ⊕ H^{6,6}` ile ayrışıktır ve
+/-- **6-FOLD LOWER-HALF TOTAL ISOTROPY (`sixfold_lowerHalf_totally_isotropic`)**:
+For `M.dim = 6`, `N_low6 = H⁰ ⊕ H^{1,1} ⊕ H^{2,2}` is totally isotropic (`p + q ≤ 4 < 6`),
+disjoint from the upper-half `N_high6 = H^{4,4} ⊕ H^{5,5} ⊕ H^{6,6}`, and
 `dim Hdg_{≠ 3} = dim N_low6 + dim H^{4,4} + dim H^{5,5} + dim H^{6,6}`! -/
 theorem sixfold_lowerHalf_totally_isotropic (M : MukaiChernDefectAlgebra.{u}) (hd : M.dim = 6) :
     (∀ u ∈ mukaiSixfoldLowerHalfSub M hd, ∀ v ∈ mukaiSixfoldLowerHalfSub M hd,
@@ -672,12 +675,12 @@ theorem sixfold_lowerHalf_totally_isotropic (M : MukaiChernDefectAlgebra.{u}) (h
     exact h
   exact ⟨hiso, hdisj, hfin_off⟩
 
-/-- **6-KATLI İKİ-KATMANLI KAPASİTE BÖLÜNMESİ (`sixfold_two_tier_middle_escape_bound`)**:
-`M₂.dim = 6` (6-katlı hedef `Y`, örn. `A_t × E²`) iken, kesin-pozitif bir `W ≤ M₁.carrier`
-altuzayını orta-dışı `Hdg_{≠ 3}(M₂) = mukaiSixfoldOffMiddleSub M₂` içine gönderen her Mukai
-izometrisi `Φ : M₁ → M₂` için:
+/-- **6-FOLD TWO-TIER CAPACITY SPLITTING (`sixfold_two_tier_middle_escape_bound`)**:
+When `M₂.dim = 6` (a 6-fold target `Y`, e.g. `A_t × E²`), for every Mukai isometry `Φ : M₁ → M₂`
+sending a positive-definite subspace `W ≤ M₁.carrier` into the off-middle
+`Hdg_{≠ 3}(M₂) = mukaiSixfoldOffMiddleSub M₂`:
 **`Module.finrank ℚ W ≤ dim H^{4,4}(M₂) + (dim H^{5,5}(M₂) + dim H^{6,6}(M₂))`**
-(`= dim Hdg²(Y) + (1 + ρ(Y))` — 6-katlı orta hayaletleri eşboyut-2 Hodge sınıflarına bağlar!)! -/
+(`= dim Hdg²(Y) + (1 + ρ(Y))` — couples 6-fold middle phantoms to codimension-2 Hodge classes!)! -/
 theorem sixfold_two_tier_middle_escape_bound
     (M₁ M₂ : MukaiChernDefectAlgebra.{u}) (hd₂ : M₂.dim = 6)
     (Φ : M₁.carrier →ₗ[ℚ] M₂.carrier)
@@ -698,12 +701,12 @@ theorem sixfold_two_tier_middle_escape_bound
   rw [hm.2.1, h6.2.2] at hle
   omega
 
-/-- **DEFORMASYON × SYLVESTER–MUKAİ BİRLEŞİK KAÇIŞ KISITI
+/-- **DEFORMATION × SYLVESTER–MUKAI JOINT ESCAPE BOUND
 (`deformation_sylvesterMukai_joint_escape_bound`)**:
-Sıfır-hayaletli özel lif (`D.base.phantomIdempotent = 0`) üzerinden doğan bir deformasyon hayaleti
-(`D.birthPhantomIdempotent ≠ 0`) ve bir Mukai izometrisiyle `LefBoundary(M₂)` içine kaçan
-kesin-pozitif `W` birlikte bulunduğunda EŞZAMANLI olarak:
-1. `1 ≤ Module.finrank ℚ (LinearMap.ker D.sigma)` (yarı-düzenlilik çekirdeği sıfırsız!),
+When a deformation phantom (`D.birthPhantomIdempotent ≠ 0`) born over a zero-phantom special fiber
+(`D.base.phantomIdempotent = 0`) coexists with a positive-definite `W` escaping into `LefBoundary(M₂)`
+via a Mukai isometry, SIMULTANEOUSLY:
+1. `1 ≤ Module.finrank ℚ (LinearMap.ker D.sigma)` (semiregularity kernel is nonzero!),
 2. `Module.finrank ℚ W ≤ dim H^{d₂-1, d₂-1}(M₂) + dim H^{2d₂}(M₂)` (`= 1 + ρ(Y)`)! -/
 theorem deformation_sylvesterMukai_joint_escape_bound
     (D : DeformationDefectAlgebra.{u}) (h0 : D.base.phantomIdempotent = 0)
@@ -735,17 +738,14 @@ theorem deformation_sylvesterMukai_joint_escape_bound
   exact ⟨by omega,
     (fourierMukai_boundary_escape_dim_le_upperBoundary M₁ M₂ hd₂ Φ hIso W hWpos hMap).2⟩
 
-/-- **RESMİ CLAY SYLVESTER–MUKAİ KAPASİTE & `ρ = 1` TEK-FM NO-GO DUVARI ANA SENTEZİ
+/-- **OFFICIAL CLAY SYLVESTER–MUKAI CAPACITY & `ρ = 1` SINGLE-FM NO-GO WALL MASTER SYNTHESIS
 (`geometric_sylvesterMukai_capacity_master_synthesis`)**:
-Her çift boyutlu düzgün kompleks projektif `2m`-katlı `X / Spec ℂ` (`m ≥ 1`), her `d₂ ≥ 3`
-hedef `Y / Spec ℂ` ve Mukai izometrisi `Φ : TotalEven(X) → TotalEven(Y)` için:
-1. `Y` üzerinde `dim H^{d₂-1, d₂-1} = 1` ve `dim H^{2d₂} = 1` (`ρ(Y) = 1`) iken `3 ≤ dim_ℚ W`
-   boyutlu hiçbir ilkel orta Hodge altuzayı `W` tek bir FM izometrisiyle `LefBoundary(Y)` içine
-   gönderilemez,
-2. Genişletilmiş `LefBoundary(Y) ⊔ A₀` kapasitesi `dim H^{d₂-1, d₂-1} + dim H^{2d₂} + dim A₀`
-   ile sınırlıdır,
-3. `d₂ = 6` iken orta-dışı `Hdg_{≠ 3}(Y)` kaçışı `dim H^{4,4}(Y) + dim H^{5,5}(Y) + dim H^{6,6}(Y)`
-   ile sınırlıdır! -/
+For every even-dimensional smooth complex projective `2m`-fold `X / Spec ℂ` (`m ≥ 1`), every `d₂ ≥ 3`
+target `Y / Spec ℂ`, and every Mukai isometry `Φ : TotalEven(X) → TotalEven(Y)`:
+1. On `Y` with `dim H^{d₂-1, d₂-1} = 1` and `dim H^{2d₂} = 1` (`ρ(Y) = 1`), no primitive middle Hodge
+   subspace `W` of dimension `3 ≤ dim_ℚ W` can be sent into `LefBoundary(Y)` by a single FM isometry,
+2. The extended `LefBoundary(Y) ⊔ A₀` capacity is bounded by `dim H^{d₂-1, d₂-1} + dim H^{2d₂} + dim A₀`,
+3. When `d₂ = 6`, the off-middle `Hdg_{≠ 3}(Y)` escape is bounded by `dim H^{4,4}(Y) + dim H^{5,5}(Y) + dim H^{6,6}(Y)`! -/
 theorem geometric_sylvesterMukai_capacity_master_synthesis
     {X Y : Scheme.{u}} {m d₂ : ℕ} (hd₂ : 3 ≤ d₂)
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})

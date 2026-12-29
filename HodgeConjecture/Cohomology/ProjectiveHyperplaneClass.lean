@@ -57,7 +57,7 @@ open scoped Simplicial Real
 
 universe u
 
--- === BÖLÜM 1: Kompakt Homotopi Adım Lemması & Standart Simpleks Büzülmesi ===
+-- === SECTION 1: Compact Homotopy Step Lemma & Standard Simplex Contraction ===
 
 /-- Helper: a cluster point of `Filter.map u atTop` maps under a continuous function `g` to a
 cluster point of `Filter.map (g ∘ u) atTop`. -/
@@ -200,7 +200,7 @@ lemma continuous_simplexContract (n : ℕ) :
     continuous_subtypeVal.comp continuous_snd
   fun_prop
 
--- === BÖLÜM 2: ℂ^{N+1} Birim Küresi, Dik İzdüşüm P_{[w]} ve Hopf Demeti Simpleks Kaldırması ===
+-- === SECTION 2: Unit Sphere in ℂ^{N+1}, Orthogonal Projection P_{[w]}, and Hopf Bundle Simplex Lifting ===
 
 /-- Helper: continuity of finite sums indexed by `Fin m` into any topological additive monoid. -/
 private lemma continuous_sum_fin {X α : Type*} [TopologicalSpace X] [AddCommMonoid α]
@@ -513,7 +513,7 @@ theorem hopf_exists_continuous_lift {N n : ℕ}
       (f (.single 0)) (fun x ↦ by rw [simplexContract_zero])
   exact ⟨u, hu_cont, hu_unit, fun x hne ↦ by simpa only [simplexContract_one] using hu_mk x hne⟩
 
--- === BÖLÜM 3: S¹ Açı Kaldırması (Complex.arg), Benzersizlik ve Kenar Sarım Sayısı ===
+-- === SECTION 3: S¹ Angle Lifting (Complex.arg), Uniqueness, and Boundary Winding Number ===
 
 /-- Helper: phase function `e^{2πi θ}` on `ℝ`. -/
 def circleExp (θ : ℝ) : ℂ :=
@@ -773,7 +773,7 @@ theorem edgeWinding_boundary_of_simplex_map {ψ : StdSimplex ℝ (Fin 3) → ℂ
   rw [h00, h01, h10, h11, h20, h21]
   ring
 
--- === BÖLÜM 4: Kanonik Hopf–Chern 2-Eşdöngüsü (hopfChernCocycle) & d c₁ = 0 ===
+-- === SECTION 4: Canonical Hopf–Chern 2-Cocycle (hopfChernCocycle) & d c₁ = 0 ===
 
 /-- The universe-`u` topological space `ULift.{u} (ComplexProjectiveSpace N)` in `TopCat.{u}`. -/
 abbrev CPNTop (N : ℕ) : TopCat.{u} :=
@@ -1239,7 +1239,7 @@ def projHyperplaneClass (N : ℕ) :
     RationalSingularCohomology (complexPointsTop (projSpaceToSpecC.{u} N)) 2 :=
   singularCohomologyPullback (projSpaceToCPNTopIso.{u} N).hom 2 (cpnHyperplaneClass.{u} N)
 
--- === BÖLÜM 5: Açık 2-Simpleks ℂℙ¹ 2-Döngüsü ve c₁(𝒪(1)) ≠ 0 (∀ N ≥ 1) ===
+-- === SECTION 5: Explicit 2-Simplex ℂℙ¹ 2-Cycle and c₁(𝒪(1)) ≠ 0 (∀ N ≥ 1) ===
 
 /-- Helper: given any two singular 2-simplices `σ₁, σ₂` on `T` with identical faces
 `δ_i σ₁ = δ_i σ₂` (`i = 0, 1, 2`), produces a homology class `[σ₁ - σ₂] ∈ H₂(T, ℚ)` on which
@@ -1783,7 +1783,7 @@ theorem nontrivial_projSpace_cohomology_two {N : ℕ} (hN : 1 ≤ N) :
     Nontrivial (RationalSingularCohomology (complexPointsTop (projSpaceToSpecC.{u} N)) 2) :=
   ⟨⟨projHyperplaneClass.{u} N, 0, projHyperplaneClass_ne_zero.{u} hN⟩⟩
 
--- === BÖLÜM 6: Her Projektif Gömülmeden Gelen Kanonik Hiperdüzlem Sınıfı & Lefschetz Operatörü ===
+-- === SECTION 6: Canonical Hyperplane Class Induced by Every Projective Embedding & Lefschetz Operator ===
 
 end HodgeConjecture.Cohomology
 

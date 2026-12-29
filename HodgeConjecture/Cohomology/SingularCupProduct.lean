@@ -54,7 +54,7 @@ open scoped Simplicial
 
 universe u
 
--- === BÖLÜM 1: SimplexCategory İçinde Alexander–Whitney Ön/Arka Yüz Morfizmaları ===
+-- === SECTION 1: Alexander–Whitney Front/Back Face Morphisms in SimplexCategory ===
 
 /-- The Alexander–Whitney **front `p`-face** inclusion `⦋p⦌ ⟶ ⦋p + q⦌` (`i ↦ i`). -/
 def awFrontFace (p q : ℕ) : ⦋p⦌ ⟶ ⦋p + q⦌ :=
@@ -144,7 +144,7 @@ lemma awMiddle_back (p q : ℕ) :
   simp [SimplexCategory.δ, Fin.succAbove_zero]
   omega
 
--- === BÖLÜM 2: Rasyonel Tekil Eş-Zincirler, Eş-Sınır (d² = 0) ve Zincir-İkili Köprüsü ===
+-- === SECTION 2: Rational Singular Cochains, Coboundary (d² = 0) and Chain-Dual Bridge ===
 
 /-- Rational singular `p`-cochains on a topological space `T : TopCat.{u}`:
 functions from Mathlib's singular `p`-simplices `(TopCat.toSSet.obj T) _⦋p⦌` to `ℚ`. -/
@@ -305,7 +305,7 @@ theorem singularCoboundary_sq (T : TopCat.{u}) (p : ℕ) (α : SingularCochain T
     HomologicalComplex.d_comp_d, Limits.zero_comp]
   rfl
 
--- === BÖLÜM 3: Alexander–Whitney Cup Product ve Dereceli Leibniz Kuralı ===
+-- === SECTION 3: Alexander–Whitney Cup Product and Graded Leibniz Rule ===
 
 /-- **Alexander–Whitney Singular Cochain Cup Product**:
 `(α ⌣ β)(σ) = α(σ|_{front p}) · β(σ|_{back q})`. -/
@@ -539,7 +539,7 @@ theorem singularCoboundary_cup (T : TopCat.{u}) (p q : ℕ)
   linear_combination
     -(α (S.map (awFrontFace p (q + 1)).op σ) * β (S.map (awBackFace (p + 1) q).op σ')) * hcancel
 
--- === BÖLÜM 4: Tekil Kohomoloji Z^p / B^p, Evrensel Katsayı & RationalSingularCohomology ===
+-- === SECTION 4: Singular Cohomology Z^p / B^p, Universal Coefficients & RationalSingularCohomology ===
 
 /-- Rational singular `p`-cocycles `Z^p(T, ℚ) = ker(d^p)`. -/
 def singularCocycles (T : TopCat.{u}) (p : ℕ) : Submodule ℚ (SingularCochain T p) :=
@@ -883,7 +883,7 @@ lemma singularCohomologyEquivRational_mk (T : TopCat.{u}) (p : ℕ) (α : singul
       cocycleToRationalCohomology T p α :=
   rfl
 
--- === BÖLÜM 5: Kanonik Cup Product & Kanonik Lefschetz Operatörü (RationalSingularCohomology) ===
+-- === SECTION 5: Canonical Cup Product & Canonical Lefschetz Operator (RationalSingularCohomology) ===
 
 /-- Left coboundary cup product vanishes in cohomology (`(d γ) ⌣ β ∈ B^{p+1+q}`). -/
 private lemma coboundary_left_vanishes_on_homology {T : TopCat.{u}} {p q : ℕ}
@@ -1153,7 +1153,7 @@ def canonicalLefschetzOp (T : TopCat.{u}) (h : RationalSingularCohomology T 2) (
     RationalSingularCohomology T (2 * p) →ₗ[ℚ] RationalSingularCohomology T (2 * (p + 1)) :=
   (rationalSingularCupProduct T (2 * p) 2).flip h
 
--- === BÖLÜM 6: Cup Product ve Lefschetz Operatörünün Sürekli Haritalarda Funktoriyelliği ===
+-- === SECTION 6: Functoriality of Cup Product and Lefschetz Operator under Continuous Maps ===
 
 /-- Cochain pullback is adjoint to the chain-complex pushforward `SSet.chainComplexMap`. -/
 lemma cochainToChainHom_pullback {T₁ T₂ : TopCat.{u}} (f : T₁ ⟶ T₂) (p : ℕ)

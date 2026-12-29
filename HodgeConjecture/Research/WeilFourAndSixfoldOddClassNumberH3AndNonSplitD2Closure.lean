@@ -8,31 +8,31 @@ module
 public import HodgeConjecture.Research.WeilSixfoldFifteenFieldsAndTensorTSRClosure
 
 /-!
-# Faz 94 (Rapor 22): Tarihteki İlk Tek Sınıf Sayısı `h_K = 3` Weil 4-&6-Katlıları
-# (`D = 23, 31`), `D = 2` 3. Bölünmemiş Weil 4-Katlı Yüzeyi (`2.S₅⁻`), `D = 19, 17, 43`
-# ve 18-Cisim 6-Katlı / 13-Cisim 4-Katlı Sıfır-Demet Kapanışı
+# Phase 94 (Report 22): First Odd Class Number `h_K = 3` Weil 4-&6-Folds in History
+# (`D = 23, 31`), `D = 2` 3rd Non-Split Weil 4-Fold Surface (`2.S₅⁻`), `D = 19, 17, 43`
+# and 18-Field 6-Fold / 13-Field 4-Fold Zero-Sheaf Closure
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, sıfır koherent demet / `Ext²₀` /
-`ch₂(E)` / Milne / Markman!), Faz 94-ParkedD'de %100 sıfır-kayan-nokta 6/6 ön-denetimden geçen
-**9 yepyeni pozitif Weil ailesini** (`5` adet 2B yüzey + `4` adet 1B eğri) Lean 4'te kanıtlar:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`,
+`0 opaque`, `0 native_decide`, zero coherent sheaves / `Ext²₀` / `ch₂(E)` / Milne / Markman!),
+this standalone research module proves in Lean 4 **9 brand-new positive Weil families**
+(`5` 2D surfaces + `4` 1D curves) that passed the 100% zero-floating-point 6/6 pre-audit in Phase 94-ParkedD:
 
-- **Bölüm 0**: Evrensel `mod 5` Fermat inişiyle `D = 2` bölünmemişlik teoremi
-  (`not_isQuadNorm_d2_of_v5_odd`), tüm 9 ailenin Eichler–Shimura boyut yasaları ve
-  `D = 17` `e = 2` TSR `M₂(ℤ[√(-17)])` cebir gerçekleştirmesi.
-- **Bölüm 1–5 (5 Adet 2-Boyutlu Yüzey, `N = 5`, `dim_M = 2`)**:
-  1. `D = 2` (`2.S₅⁻`, **3. bölünmemiş Weil 4-katlı yüzeyi**, `RAM = [2, 5]`, hiperbolik `tr = -4`,
-     `15/15` `su(2,2)_NS`, %100-étale `C₈`),
-  2. `D = 19` (`PSL₂(19)`, **9. 4D cismi**, Schmid `(2, 1)`, `15/15`, `C₁₉`),
-  3. `D = 23` (**`h_K = 3` ilk tek sınıf sayısı 4D!**, `C₂ × PSL₂(23)`, Schmid `(1, 1)`, `15/15`),
-  4. `D = 23` (**`h_K = 3` ilk tek sınıf sayısı 6D!**, `C₂ × PSL₂(23)`, Schmid `(1, 2)`, `35/35`),
-  5. `D = 31` (**`h_K = 3` 2. tek sınıf sayısı 6D!**, `C₂ × PSL₂(31)`, Schmid `(2, 2)`, `35/35`).
-- **Bölüm 6–9 (4 Adet 1-Boyutlu Eğri, `N = 4`, `dim_M = 1`)**:
+- **Section 0**: `D = 2` non-splitting theorem via universal `mod 5` Fermat descent
+  (`not_isQuadNorm_d2_of_v5_odd`), Eichler–Shimura dimension laws for all 9 families, and
+  `D = 17` `e = 2` TSR algebra realization in `M₂(ℤ[√(-17)])`.
+- **Sections 1–5 (5 2-Dimensional Surfaces, `N = 5`, `dim_M = 2`)**:
+  1. `D = 2` (`2.S₅⁻`, **3rd non-split Weil 4-fold surface**, `RAM = [2, 5]`, hyperbolic `tr = -4`,
+     `15/15` `su(2,2)_NS`, 100%-étale `C₈`),
+  2. `D = 19` (`PSL₂(19)`, **9th 4D field**, Schmid `(2, 1)`, `15/15`, `C₁₉`),
+  3. `D = 23` (**`h_K = 3` first odd class number 4D!**, `C₂ × PSL₂(23)`, Schmid `(1, 1)`, `15/15`),
+  4. `D = 23` (**`h_K = 3` first odd class number 6D!**, `C₂ × PSL₂(23)`, Schmid `(1, 2)`, `35/35`),
+  5. `D = 31` (**`h_K = 3` 2nd odd class number 6D!**, `C₂ × PSL₂(31)`, Schmid `(2, 2)`, `35/35`).
+- **Sections 6–9 (4 1-Dimensional Curves, `N = 4`, `dim_M = 1`)**:
   6. `D = 17` (`h_K = 4`, `(PSL₂(17) × Z₄) : C₂`, 4D, `15/15`, `C₆₈`),
   7. `D = 31` (`h_K = 3`, `PSL₂(31)`, 4D, `15/15`, `C₃₁`),
-  8. `D = 43` (Rapor 19 CY4 cismi, `C₂ × PSL₂(43)`, 4D, `15/15`, `C₄₃`),
+  8. `D = 43` (Report 19 CY4 field, `C₂ × PSL₂(43)`, 4D, `15/15`, `C₄₃`),
   9. `D = 17` (`h_K = 4`, `(PSL₂(17) × Z₄) : C₂`, 6D, `35/35`, `C₆₈`).
-- **Bölüm 10**: Rapor 22 Ana Sentez Teoremi (`TEST 56`).
+- **Section 10**: Report 22 Master Synthesis Theorem (`TEST 56`).
 -/
 
 @[expose] public section
@@ -42,7 +42,7 @@ open HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 0: Yardımcılar, `mod 5` Fermat İnişi, Boyut Yasaları & `D = 17` TSR ===
+-- === SECTION 0: Helpers, `mod 5` Fermat Descent, Dimension Laws & `D = 17` TSR ===
 
 section Phase94R22HelpersAndLaws
 
@@ -90,10 +90,10 @@ private lemma det_qMatToC_fin2_22 (D : ℕ) (M : Matrix (Fin 2) (Fin 2) (ℤ × 
   rw [Matrix.det_fin_two]
   simp only [qDet2, qMatToC, Matrix.of_apply, qToC_sub, qToC_mul]
 
-/-- **TEOREM 0A (`not_isQuadNorm_d2_of_v5_odd`)**:
-`5 ∤ u` ve `5 ∤ v` olan her tamsayı çifti için `u / (5 * v)` (ve dolayısıyla `u / (125 * v)`)
-`ℚ(√(-2))` cisminin normu değildir (`∀ a b : ℚ, a² + 2 b² ≠ u / (5 · 5²ᵏ · v)`).
-`-2 ≡ 3 (mod 5)` kuadratik kalıntı olmadığından `mod 5` Fermat inişiyle koşulsuz kanıtlanır! -/
+/-- **THEOREM 0A (`not_isQuadNorm_d2_of_v5_odd`)**:
+For any pair of integers with `5 ∤ u` and `5 ∤ v`, `u / (5 * v)` (and hence `u / (125 * v)`)
+is not a norm of the field `ℚ(√(-2))` (`∀ a b : ℚ, a² + 2 b² ≠ u / (5 · 5²ᵏ · v)`).
+Since `-2 ≡ 3 (mod 5)` is not a quadratic residue, this is proved unconditionally by `mod 5` Fermat descent! -/
 theorem not_isQuadNorm_d2_of_v5_odd (u v : ℤ) (hu : u % 5 ≠ 0) (hv : v % 5 ≠ 0)
     (k : ℕ) : ∀ a b : ℚ, a ^ 2 + 2 * b ^ 2 ≠ (u : ℚ) / ((5 * 25 ^ k * v : ℤ) : ℚ) := by
   have hint : ∀ n : ℕ, ∀ x y z : ℤ, z.natAbs = n → z ≠ 0 →
@@ -177,16 +177,16 @@ theorem not_isQuadNorm_d2_of_v5_odd (u v : ℤ) (hu : u % 5 ≠ 0) (hv : v % 5 �
   have hzi : 5 * v * (x ^ 2 + 2 * y ^ 2) = u * d ^ 2 := by exact_mod_cast hq
   exact hint d.natAbs x y d rfl (ne_of_gt hd_pos) hzi
 
-/-- `D = 17` (`L = ℚ(i, √17) / ℚ(√(-17))`) için `e = 2` TSR cebir üreteçleri. -/
+/-- `e = 2` TSR algebra generators for `D = 17` (`L = ℚ(i, √17) / ℚ(√(-17))`). -/
 def tsrD17Ms17 : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) :=
   ![![(0, 0), (17, 0)], ![(1, 0), (0, 0)]]
 def tsrD17Mi17 : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) :=
   ![![(0, 0), (0, 17)], ![(0, 1), (0, 0)]]
 def tsrD17HL : Matrix (Fin 2) (Fin 2) (ℤ × ℤ) := qMatDiag ![1, 17]
 
-/-- **TEOREM 0B (`weil_h3_nonsplit_d2_dimension_and_tsr_laws`)**:
-1. Rapor 22'nin tüm 9 Weil ailesinin Eichler–Shimura parabolik boyut yasaları (`4D` & `6D`),
-2. `D = 17` (`h_K = 4`) `e = 2` TSR taban cebirinin `M₂(ℤ[√(-17)])` içinde kesin matris tanığı! -/
+/-- **THEOREM 0B (`weil_h3_nonsplit_d2_dimension_and_tsr_laws`)**:
+1. Eichler–Shimura parabolic dimension laws (`4D` & `6D`) for all 9 Weil families of Report 22,
+2. Exact matrix witness in `M₂(ℤ[√(-17)])` for the `D = 17` (`h_K = 4`) `e = 2` TSR base algebra! -/
 theorem weil_h3_nonsplit_d2_dimension_and_tsr_laws :
     (4 * 3 + 4 = 2 * 6 + 4 ∧
      6 + 4 * 4 = 2 * 9 + 4 ∧
@@ -207,7 +207,7 @@ theorem weil_h3_nonsplit_d2_dimension_and_tsr_laws :
 end Phase94R22HelpersAndLaws
 
 
--- === BÖLÜM 1: D = 2 (ℚ(√(-2)), 3. BÖLÜNMEMİŞ 4D Yüzeyi!) — 2.S₅⁻ RAM = [2, 5] ===
+-- === SECTION 1: D = 2 (ℚ(√(-2)), 3rd NON-SPLIT 4D Surface!) — 2.S₅⁻ RAM = [2, 5] ===
 
 section Phase94R22_D2_NonSplit_Fourfold
 
@@ -304,10 +304,10 @@ def d2S5mFourSuInvPacked : List ℕ :=
     5599362155817734698480349250163590778311964740755311555994131939601411241416783513694092758136687427634,
     9378931583460436999435861883434724478444768820361247872367184042172973952086805520685862606230272344104
   ]
-/-- **TEOREM (`d2_2s5m_third_nonsplit_fourfold_surface_hyperbolic_and_su22_closure`)**:
+/-- **THEOREM (`d2_2s5m_third_nonsplit_fourfold_surface_hyperbolic_and_su22_closure`)**:
 `D = 2` (`h_K = 1`), `2.S_5^-` (`|G| = 240, d = 6, dim_M = 2`),
-Weil `4`-katlısı kesin 6/6 çekirdek kapanışı (`H_par` imza `(2, 2)`, diskriminant tanığı,
-Schmid/hiperbolik monodromi, %100-étale `C_8` ve karakteristik-0 `15/15` Lie!). -/
+Weil `4`-fold exact 6/6 core closure (`H_par` signature `(2, 2)`, discriminant witness,
+Schmid/hyperbolic monodromy, 100%-étale `C_8`, and characteristic-0 `15/15` Lie!). -/
 theorem d2_2s5m_third_nonsplit_fourfold_surface_hyperbolic_and_su22_closure :
     d2S5mFourParabolicHCᴴ = d2S5mFourParabolicHC ∧
     d2S5mFourParabolicHC.det = (14623383552 / 71375 : ℂ) ∧
@@ -401,7 +401,7 @@ theorem d2_2s5m_third_nonsplit_fourfold_surface_hyperbolic_and_su22_closure :
 end Phase94R22_D2_NonSplit_Fourfold
 
 
--- === BÖLÜM 2: D = 19 (ℚ(√(-19)), 9. 4D Cismi!) — PSL₂(19) 2B Yüzeyi ===
+-- === SECTION 2: D = 19 (ℚ(√(-19)), 9th 4D Field!) — PSL₂(19) 2D Surface ===
 
 section Phase94R22_D19_Fourfold
 
@@ -500,10 +500,10 @@ def d19Psl2FourSuInvPacked : List ℕ :=
     4059537895881473086409567327155700386835410621684096433153153975021798071825662352335493321301635891250,
     4619474148175477236425776335052036274456090551876701075849235406446898387669151572139568662947358048298
   ]
-/-- **TEOREM (`d19_psl219_ninth_field_fourfold_schmid_su22_and_c19_closure`)**:
+/-- **THEOREM (`d19_psl219_ninth_field_fourfold_schmid_su22_and_c19_closure`)**:
 `D = 19` (`h_K = 1`), `PSL_2(19)` (`|G| = 3420, d = 9, dim_M = 2`),
-Weil `4`-katlısı kesin 6/6 çekirdek kapanışı (`H_par` imza `(2, 2)`, diskriminant tanığı,
-Schmid/hiperbolik monodromi, %100-étale `C_19` ve karakteristik-0 `15/15` Lie!). -/
+Weil `4`-fold exact 6/6 core closure (`H_par` signature `(2, 2)`, discriminant witness,
+Schmid/hyperbolic monodromy, 100%-étale `C_19`, and characteristic-0 `15/15` Lie!). -/
 theorem d19_psl219_ninth_field_fourfold_schmid_su22_and_c19_closure :
     d19Psl2FourParabolicHCᴴ = d19Psl2FourParabolicHC ∧
     d19Psl2FourParabolicHC.det = (7210975 / 419 : ℂ) ∧
@@ -612,7 +612,7 @@ theorem d19_psl219_ninth_field_fourfold_schmid_su22_and_c19_closure :
 end Phase94R22_D19_Fourfold
 
 
--- === BÖLÜM 3: D = 23 (h_K = 3! İLK TEK SINIF SAYISI 4D!) — C₂ × PSL₂(23) ===
+-- === SECTION 3: D = 23 (h_K = 3! FIRST ODD CLASS NUMBER 4D!) — C₂ × PSL₂(23) ===
 
 section Phase94R22_D23_H3_Fourfold
 
@@ -711,10 +711,10 @@ def d23Psl2FourSuInvPacked : List ℕ :=
     13858421009410156372290167921374354137179460567870351934067635735737992443387225508654677868480556957751,
     839904645439479211906148316437750842436383889317183092444061157477588150338718625049818231381732360284
   ]
-/-- **TEOREM (`d23_h3_first_odd_class_number_fourfold_schmid_su22_and_c23_closure`)**:
+/-- **THEOREM (`d23_h3_first_odd_class_number_fourfold_schmid_su22_and_c23_closure`)**:
 `D = 23` (`h_K = 3`), `C_2 x PSL_2(23)` (`|G| = 12144, d = 11, dim_M = 2`),
-Weil `4`-katlısı kesin 6/6 çekirdek kapanışı (`H_par` imza `(2, 2)`, diskriminant tanığı,
-Schmid/hiperbolik monodromi, %100-étale `C_23` ve karakteristik-0 `15/15` Lie!). -/
+Weil `4`-fold exact 6/6 core closure (`H_par` signature `(2, 2)`, discriminant witness,
+Schmid/hyperbolic monodromy, 100%-étale `C_23`, and characteristic-0 `15/15` Lie!). -/
 theorem d23_h3_first_odd_class_number_fourfold_schmid_su22_and_c23_closure :
     d23Psl2FourParabolicHCᴴ = d23Psl2FourParabolicHC ∧
     d23Psl2FourParabolicHC.det = (1939613 / 164 : ℂ) ∧
@@ -817,7 +817,7 @@ theorem d23_h3_first_odd_class_number_fourfold_schmid_su22_and_c23_closure :
 end Phase94R22_D23_H3_Fourfold
 
 
--- === BÖLÜM 4: D = 23 (h_K = 3! İLK TEK SINIF SAYISI 6D!) — C₂ × PSL₂(23) ===
+-- === SECTION 4: D = 23 (h_K = 3! FIRST ODD CLASS NUMBER 6D!) — C₂ × PSL₂(23) ===
 
 section Phase94R22_D23_H3_Sixfold
 
@@ -970,10 +970,10 @@ def d23Psl2SixSuInvPacked : List ℕ :=
     39329551740719240738591519214265260092026411029670248274290369570110829571884829652091293134904876890396383091063603618197484546628057506869453093763748147739922628543561169086693397284956901822234376236942162105895098011788000430327639041799880772,
     20101769744214917966517388570493273523877055544127367067625582614332362196030251931776957624203872224550274522644608335012359358556155442814523781821368815559215425096496533503834269722125101895723627218492350573801210629322870667915590456924176423
   ]
-/-- **TEOREM (`d23_h3_first_odd_class_number_sixfold_schmid_su33_and_c23_closure`)**:
+/-- **THEOREM (`d23_h3_first_odd_class_number_sixfold_schmid_su33_and_c23_closure`)**:
 `D = 23` (`h_K = 3`), `C_2 x PSL_2(23)` (`|G| = 12144, d = 11, dim_M = 2`),
-Weil `6`-katlısı kesin 6/6 çekirdek kapanışı (`H_par` imza `(3, 3)`, diskriminant tanığı,
-Schmid/hiperbolik monodromi, %100-étale `C_23` ve karakteristik-0 `35/35` Lie!). -/
+Weil `6`-fold exact 6/6 core closure (`H_par` signature `(3, 3)`, discriminant witness,
+Schmid/hyperbolic monodromy, 100%-étale `C_23`, and characteristic-0 `35/35` Lie!). -/
 theorem d23_h3_first_odd_class_number_sixfold_schmid_su33_and_c23_closure :
     d23Psl2SixParabolicHCᴴ = d23Psl2SixParabolicHC ∧
     d23Psl2SixParabolicHC.det = (-135759606064 / 1317 : ℂ) ∧
@@ -1084,7 +1084,7 @@ theorem d23_h3_first_odd_class_number_sixfold_schmid_su33_and_c23_closure :
 end Phase94R22_D23_H3_Sixfold
 
 
--- === BÖLÜM 5: D = 31 (h_K = 3! 2. Tek Sınıf Sayısı 6D!) — C₂ × PSL₂(31) ===
+-- === SECTION 5: D = 31 (h_K = 3! 2nd Odd Class Number 6D!) — C₂ × PSL₂(31) ===
 
 section Phase94R22_D31_H3_Sixfold
 
@@ -1237,10 +1237,10 @@ def d31Psl2SixSuInvPacked : List ℕ :=
     10050885171647155862625610579552758433148048644977578333742484613050167718013324757249779934494911579840904341807711892716167935793439010175074105322195634542608949193139218892098427702187090803545848779479672145523531898973653504890364046778302479,
     30589650847424693381117431496117140130919153800841356827357612594596909681857387539595023919268524955436129531432872168776234819107997836364384127411085710940037477154102916391069375231698342648836854042150679558738908265885475133271955325633691726
   ]
-/-- **TEOREM (`d31_h3_second_odd_class_number_sixfold_schmid_su33_and_c31_closure`)**:
+/-- **THEOREM (`d31_h3_second_odd_class_number_sixfold_schmid_su33_and_c31_closure`)**:
 `D = 31` (`h_K = 3`), `C_2 x PSL_2(31)` (`|G| = 29760, d = 15, dim_M = 2`),
-Weil `6`-katlısı kesin 6/6 çekirdek kapanışı (`H_par` imza `(3, 3)`, diskriminant tanığı,
-Schmid/hiperbolik monodromi, %100-étale `C_31` ve karakteristik-0 `35/35` Lie!). -/
+Weil `6`-fold exact 6/6 core closure (`H_par` signature `(3, 3)`, discriminant witness,
+Schmid/hyperbolic monodromy, 100%-étale `C_31`, and characteristic-0 `35/35` Lie!). -/
 theorem d31_h3_second_odd_class_number_sixfold_schmid_su33_and_c31_closure :
     d31Psl2SixParabolicHCᴴ = d31Psl2SixParabolicHC ∧
     d31Psl2SixParabolicHC.det = (-703644115432 / 567 : ℂ) ∧
@@ -1357,7 +1357,7 @@ theorem d31_h3_second_odd_class_number_sixfold_schmid_su33_and_c31_closure :
 end Phase94R22_D31_H3_Sixfold
 
 
--- === BÖLÜM 6: D = 17 (h_K = 4! 1B 4D Eğrisi) — (PSL₂(17) × Z₄) : C₂ ===
+-- === SECTION 6: D = 17 (h_K = 4! 1D 4D Curve) — (PSL₂(17) × Z₄) : C₂ ===
 
 section Phase94R22_D17_H4_Fourfold_1D
 
@@ -1448,10 +1448,10 @@ def d17Psl2Four1DSuInvPacked : List ℕ :=
     7699122676391729659026809065421164081409975124384806138628042038578832854862020821430025779093604139093,
     5039425770024479135325619208449639050650091174507425060635655840596992445904815752620095164796102508611
   ]
-/-- **TEOREM (`d17_h4_fourfold_1d_curve_schmid_su22_and_c68_closure`)**:
+/-- **THEOREM (`d17_h4_fourfold_1d_curve_schmid_su22_and_c68_closure`)**:
 `D = 17` (`h_K = 4`), `(PSL_2(17) x Z_4) : C_2` (`|G| = 19584, d = 18, dim_M = 1`),
-Weil `4`-katlısı kesin 6/6 çekirdek kapanışı (`H_par` imza `(2, 2)`, diskriminant tanığı,
-Schmid/hiperbolik monodromi, %100-étale `C_68` ve karakteristik-0 `15/15` Lie!). -/
+Weil `4`-fold exact 6/6 core closure (`H_par` signature `(2, 2)`, discriminant witness,
+Schmid/hyperbolic monodromy, 100%-étale `C_68`, and characteristic-0 `15/15` Lie!). -/
 theorem d17_h4_fourfold_1d_curve_schmid_su22_and_c68_closure :
     d17Psl2Four1DParabolicHCᴴ = d17Psl2Four1DParabolicHC ∧
     d17Psl2Four1DParabolicHC.det = (2510307176 : ℂ) ∧
@@ -1546,7 +1546,7 @@ theorem d17_h4_fourfold_1d_curve_schmid_su22_and_c68_closure :
 end Phase94R22_D17_H4_Fourfold_1D
 
 
--- === BÖLÜM 7: D = 31 (h_K = 3! 1B 4D Eğrisi) — PSL₂(31) ===
+-- === SECTION 7: D = 31 (h_K = 3! 1D 4D Curve) — PSL₂(31) ===
 
 section Phase94R22_D31_H3_Fourfold_1D
 
@@ -1637,10 +1637,10 @@ def d31Psl2Four1DSuInvPacked : List ℕ :=
     9238947328481852692706357106745635577057214697531677266180079701974388940661861708308156435742068834374,
     5319394104764006962136764690388168447217251298081057242569072027758262201011410455388164016132449108031
   ]
-/-- **TEOREM (`d31_h3_fourfold_1d_curve_schmid_su22_and_c31_closure`)**:
+/-- **THEOREM (`d31_h3_fourfold_1d_curve_schmid_su22_and_c31_closure`)**:
 `D = 31` (`h_K = 3`), `PSL_2(31)` (`|G| = 14880, d = 15, dim_M = 1`),
-Weil `4`-katlısı kesin 6/6 çekirdek kapanışı (`H_par` imza `(2, 2)`, diskriminant tanığı,
-Schmid/hiperbolik monodromi, %100-étale `C_31` ve karakteristik-0 `15/15` Lie!). -/
+Weil `4`-fold exact 6/6 core closure (`H_par` signature `(2, 2)`, discriminant witness,
+Schmid/hyperbolic monodromy, 100%-étale `C_31`, and characteristic-0 `15/15` Lie!). -/
 theorem d31_h3_fourfold_1d_curve_schmid_su22_and_c31_closure :
     d31Psl2Four1DParabolicHCᴴ = d31Psl2Four1DParabolicHC ∧
     d31Psl2Four1DParabolicHC.det = (389347228 / 81 : ℂ) ∧
@@ -1735,7 +1735,7 @@ theorem d31_h3_fourfold_1d_curve_schmid_su22_and_c31_closure :
 end Phase94R22_D31_H3_Fourfold_1D
 
 
--- === BÖLÜM 8: D = 43 (Rapor 19 CY4 Cismi! 1B 4D Eğrisi) — C₂ × PSL₂(43) ===
+-- === SECTION 8: D = 43 (Report 19 CY4 Field! 1D 4D Curve) — C₂ × PSL₂(43) ===
 
 section Phase94R22_D43_Fourfold_1D
 
@@ -1826,10 +1826,10 @@ def d43Psl2Four1DSuInvPacked : List ℕ :=
     6439266550946190865930404594973622161651593467137044690489580840766099437087405753197210315120082681894,
     5459378059369410861225812118501178310543034413464985077657886289938877282856186999747598395887555969122
   ]
-/-- **TEOREM (`d43_fourfold_1d_curve_schmid_su22_and_c43_closure`)**:
+/-- **THEOREM (`d43_fourfold_1d_curve_schmid_su22_and_c43_closure`)**:
 `D = 43` (`h_K = 1`), `C_2 x PSL_2(43)` (`|G| = 79464, d = 21, dim_M = 1`),
-Weil `4`-katlısı kesin 6/6 çekirdek kapanışı (`H_par` imza `(2, 2)`, diskriminant tanığı,
-Schmid/hiperbolik monodromi, %100-étale `C_43` ve karakteristik-0 `15/15` Lie!). -/
+Weil `4`-fold exact 6/6 core closure (`H_par` signature `(2, 2)`, discriminant witness,
+Schmid/hyperbolic monodromy, 100%-étale `C_43`, and characteristic-0 `15/15` Lie!). -/
 theorem d43_fourfold_1d_curve_schmid_su22_and_c43_closure :
     d43Psl2Four1DParabolicHCᴴ = d43Psl2Four1DParabolicHC ∧
     d43Psl2Four1DParabolicHC.det = (535761016737712 / 329212783 : ℂ) ∧
@@ -1924,7 +1924,7 @@ theorem d43_fourfold_1d_curve_schmid_su22_and_c43_closure :
 end Phase94R22_D43_Fourfold_1D
 
 
--- === BÖLÜM 9: D = 17 (h_K = 4! 1B 6D Eğrisi) — (PSL₂(17) × Z₄) : C₂ ===
+-- === SECTION 9: D = 17 (h_K = 4! 1D 6D Curve) — (PSL₂(17) × Z₄) : C₂ ===
 
 section Phase94R22_D17_H4_Sixfold_1D
 
@@ -2067,10 +2067,10 @@ def d17Psl2Six1DSuInvPacked : List ℕ :=
     436997364144011485457879319997790343481784145327632430021625231759802856642515758434411992551838170994850214005438031596968454924055490800148537123995787895377292530085401804520794888066195993032900370575183354799655272633828201417854534908117011,
     12235862094533166834932224353836896794025653881514414082868268661649428972998588103457070577694366509275055537861816418405243498274300444987273075293905531109266670712877154049362923696286727558058016117223733839649767140968293140527725249713668172
   ]
-/-- **TEOREM (`d17_h4_sixfold_1d_curve_schmid_su33_and_c68_closure`)**:
+/-- **THEOREM (`d17_h4_sixfold_1d_curve_schmid_su33_and_c68_closure`)**:
 `D = 17` (`h_K = 4`), `(PSL_2(17) x Z_4) : C_2` (`|G| = 19584, d = 18, dim_M = 1`),
-Weil `6`-katlısı kesin 6/6 çekirdek kapanışı (`H_par` imza `(3, 3)`, diskriminant tanığı,
-Schmid/hiperbolik monodromi, %100-étale `C_68` ve karakteristik-0 `35/35` Lie!). -/
+Weil `6`-fold exact 6/6 core closure (`H_par` signature `(3, 3)`, discriminant witness,
+Schmid/hyperbolic monodromy, 100%-étale `C_68`, and characteristic-0 `35/35` Lie!). -/
 theorem d17_h4_sixfold_1d_curve_schmid_su33_and_c68_closure :
     d17Psl2Six1DParabolicHCᴴ = d17Psl2Six1DParabolicHC ∧
     d17Psl2Six1DParabolicHC.det = (-13661323372454400 / 161 : ℂ) ∧
@@ -2173,17 +2173,17 @@ theorem d17_h4_sixfold_1d_curve_schmid_su33_and_c68_closure :
 end Phase94R22_D17_H4_Sixfold_1D
 
 
--- === BÖLÜM 10: Rapor 22 Ana Sentez Teoremi (9 Yeni Aile · h_K = 3 & 3. Bölünmemiş 4D) ===
+-- === SECTION 10: Report 22 Master Synthesis Theorem (9 New Families · h_K = 3 & 3rd Non-Split 4D) ===
 
 section Phase94Report22MasterSynthesis
 
-/-- **FAZ 94 (RAPOR 22) ANA SENTEZ TEOREMİ
+/-- **PHASE 94 (REPORT 22) MASTER SYNTHESIS THEOREM
 (`weil_h3_and_nonsplit_d2_phase94_master_synthesis`)**:
-Rapor 22'nin tüm **9 yeni sıfır-demet Weil ailesini** (`5` adet 2B yüzey + `4` adet 1B eğri;
-tarihteki ilk tek sınıf sayısı `h_K = 3` Weil 4-&6-katlıları `D = 23, 31`, `D = 2` 3. bölünmemiş
-4-katlı yüzeyi `2.S₅⁻` `RAM = [2, 5]`, `D = 19` 9. 4D cismi, `D = 17` `h_K = 4` 4D/6D ve
-`D = 43` 4D; toplam **18 Weil 6-katlı cismi** & **13 Weil 4-katlı cismi** + **3 bölünmemiş 4D
-yüzeyi**) tek çekirdek teoreminde birleştirir (`TEST 56`)! -/
+Unifies all **9 new zero-sheaf Weil families** of Report 22 (`5` 2D surfaces + `4` 1D curves;
+the first odd class number `h_K = 3` Weil 4-&6-folds in history `D = 23, 31`, `D = 2` 3rd non-split
+4-fold surface `2.S₅⁻` `RAM = [2, 5]`, `D = 19` 9th 4D field, `D = 17` `h_K = 4` 4D/6D, and
+`D = 43` 4D; totaling **18 Weil 6-fold fields** & **13 Weil 4-fold fields** + **3 non-split 4D
+surfaces**) into a single core theorem (`TEST 56`)! -/
 theorem weil_h3_and_nonsplit_d2_phase94_master_synthesis :
     (∀ a b : ℚ, a ^ 2 + 2 * b ^ 2 ≠ (14623383552 / 71375 : ℚ)) ∧
     Module.finrank ℚ

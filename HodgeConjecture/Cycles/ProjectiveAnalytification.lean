@@ -67,7 +67,7 @@ open scoped LinearAlgebra.Projectivization
 
 universe u
 
--- === BÖLÜM 1: Kompleks Taban Şeması Spec ℂ ve ℂ-Noktaları X(ℂ) ===
+-- === SECTION 1: Complex Base Scheme Spec ℂ and ℂ-Points X(ℂ) ===
 
 /-- The base scheme `Spec ℂ` in universe `u` (via `ULift.{u} ℂ`). -/
 abbrev SpecComplex : Scheme.{u} :=
@@ -304,7 +304,7 @@ lemma complexPointsTopMap_comp {X Y Z : Scheme.{u}}
   ext x
   exact congrArg Subtype.val (ComplexPoints.map_comp f g hf hg x)
 
--- === BÖLÜM 2: Kompleks Projektif Uzay ℙ^N_ℂ = Proj(ℂ[X₀,...,X_N]) ve Gerçek Projektiflik ===
+-- === SECTION 2: Complex Projective Space ℙ^N_ℂ = Proj(ℂ[X₀,...,X_N]) and True Projectivity ===
 
 /-- The graded homogeneous coordinate ring `ℂ[X₀, ..., X_N]` in universe `u`. -/
 abbrev ProjRing (N : ℕ) : Type u :=
@@ -559,7 +559,7 @@ def specComplexProjEmbedding : ProjectiveEmbedding (𝟙 SpecComplex.{u}) where
 instance instIsProjectiveSpecComplex : IsProjectiveOverSpecC (𝟙 SpecComplex.{u}) :=
   ⟨⟨specComplexProjEmbedding.{u}⟩⟩
 
--- === BÖLÜM 3: Klasik ℂℙ^N Topolojik Özellikleri (Kompakt, Hausdorff, Bağlantılı, Ayrık Değil) ===
+-- === SECTION 3: Classical ℂℙ^N Topological Properties (Compact, Hausdorff, Connected, Non-Discrete) ===
 
 /-- Complex projective `N`-space `ℂℙ^N = Projectivization ℂ (Fin (N + 1) → ℂ)` equipped with
 Mathlib's quotient Euclidean topology. -/
@@ -828,7 +828,7 @@ theorem not_discreteTopology_complexProjectiveSpace {N : ℕ} (hN : 1 ≤ N) :
       trivial
     exact hxy (Set.mem_singleton_iff.mp hy).symm
 
--- === BÖLÜM 4: Kanonik Eşleme ℙ^N_ℂ(ℂ) ≃ ℂℙ^N ===
+-- === SECTION 4: Canonical Identification ℙ^N_ℂ(ℂ) ≃ ℂℙ^N ===
 
 /-- The standard homogeneous ratio `X_j / X_i` in the degree-0 localization
 `(ℂ[X₀,...,X_N]_{X_i})₀`. -/
@@ -1602,7 +1602,7 @@ theorem continuous_toSchemePoint_cpnToProj (N : ℕ) :
     (continuous_evalProjRing_down _).comp continuous_subtypeVal
   exact isOpen_ne.preimage hcont
 
--- === BÖLÜM 5: Projektif Gömülme Analitik Topolojisi & Gömülmeden Bağımsızlık ===
+-- === SECTION 5: Projective Embedding Analytic Topology & Independence from Embedding ===
 
 /-- The canonical analytic embedding `X(ℂ) → ℂℙ^N` induced by a projective embedding
 `e : ProjectiveEmbedding toSpecC`. -/
@@ -2390,7 +2390,7 @@ instance instConnectedSpaceProjSpaceComplex (N : ℕ) :
   (projSpaceCanonicalHomeomorph.{u} N).symm.surjective.connectedSpace
     (projSpaceCanonicalHomeomorph.{u} N).symm.continuous
 
--- === BÖLÜM 6: Kapalı Alt-Şemalar, İzomorfizmalar & Projektif Analitifikasyon Kapanışı ===
+-- === SECTION 6: Closed Subschemes, Isomorphisms & Projective Analytification Closure ===
 
 /-- Composing a closed immersion `i : Z ⟶ X` with a projective embedding `e : X ↪ ℙ^N_ℂ`
 produces a projective embedding of `Z` into the same ambient `ℙ^N_ℂ`. -/
@@ -2475,7 +2475,7 @@ def homeomorph_of_iso_of_isProjective {X Y : Scheme.{u}}
     continuous_toFun := continuous_map_of_isProjective e.hom he
     continuous_invFun := continuous_map_of_isProjective e.inv he_inv }
 
--- === BÖLÜM 7: ℙ^N_ℂ Pürüzsüzlüğü (SmoothOfRelativeDimension N) & Afin Öklid ℂ^N Haritaları ===
+-- === SECTION 7: Smoothness of ℙ^N_ℂ (SmoothOfRelativeDimension N) & Affine Euclidean ℂ^N Charts ===
 
 /-- The structural ring homomorphism `ULift ℂ →+* (ℂ[X₀,...,X_N]_{X_i})₀` on standard chart `i`. -/
 def complexToAwayHom (N : ℕ) (i : Fin (N + 1)) :
@@ -2912,7 +2912,7 @@ def projChartHomeomorph (N : ℕ) (i : Fin (N + 1)) :
           Projectivization.continuous_mk hinvVec_cont hinvVec_ne
         exact (projSpaceCanonicalHomeomorph.{u} N).symm.continuous.comp hmk }
 
--- === BÖLÜM 8: Genel Nullstellensatz, Sonsuzluk & Pozitif Boyutlu Projektif Çeşitler ===
+-- === SECTION 8: Generic Nullstellensatz, Infinitude & Positive-Dimensional Projective Varieties ===
 
 /-- `ULift.{u} ℂ` is algebraically closed (`IsAlgClosed`), transported from
 `Complex.isAlgClosed`. -/

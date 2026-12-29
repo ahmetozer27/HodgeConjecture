@@ -9,45 +9,45 @@ public import HodgeConjecture.Research.WeilSixfoldCurvedExt2AndSemiHomogeneousLi
 public import HodgeConjecture.Research.K3DimFiveBiquaternionAndAllTwentyRanksComplete
 
 /-!
-# Faz 56A: 18. Evrensel NO-GO (Ayrık Yarı-Homojen Toplamlar), Değişmeli-Olmayan `[M, D_v M] ≠ 0`
-# Kaçışı & `Spin(2, 4) ≅ SU(2, 2)` 6-Boyutlu Clifford–Weil Birleşimi
+# Phase 56A: 18th Universal NO-GO (Split Semihomogeneous Sums), Non-Abelian `[M, D_v M] ≠ 0`
+# Escape & `Spin(2, 4) ≅ SU(2, 2)` 6-Dimensional Clifford–Weil Unification
 
-Bu modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`, `0` özel
-`axiom`, `0 opaque`, `0 native_decide`), Weil 6-katlısı `B₀ = A₀ × E²` üzerindeki ayrık
-yarı-homojen toplamların 1. mertebe engel duvarını tam evrensel (`∀ k r F`) biçimde kapatır ve
-`ρ = 16` (`dim T = 6`, imza `(2, 4)`) K3 Clifford cebirini `M₄(ℂ)` üzerinden `SU(2, 2)` Weil
-ailesine doğrudan bağlar:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom
+`axiom`, `0 opaque`, `0 native_decide`), this module closes the 1st-order obstruction wall of split
+semihomogeneous sums on the Weil 6-fold `B₀ = A₀ × E²` in full universality (`∀ k r F`) and
+directly connects the `ρ = 16` (`dim T = 6`, signature `(2, 4)`) K3 Clifford algebra via `M₄(ℂ)` to the `SU(2, 2)` Weil
+family:
 
-1. **Bölüm 1 — `H^{1,1}(B₀, ℝ)` (`36D`) Üzerinde 4 Weil KS Türevinin Tam `5D` Çekirdeği (`31/36`)**:
-   - `realH11Form12`, `realH11EvenBasis`, `realH11SubspaceB`: `B₀ = A₀ × E²` gerçel `(1,1)`-formları
-     için açık `36`-elemanlı taban (`LinearIndependent ℚ realH11EvenBasis`, `finrank = 36`).
-   - `weilSixfold_realH11_weilKS_kernel_eq_su22Hor`: 4 Weil KS türevi `(0,2), (1,2), (0,3), (1,3)`
-     altındaki tam çekirdek **birebir** `su22HorH11Subspace 1`'dir (`dim = 5`, `rank = 31/36`)!
-2. **Bölüm 2 — 18. Evrensel NO-GO Teoremi (`∀ k r F`)**:
-   - `symKSDeriv2Pair_sum_weighted_pow`: Her `k, r, F, q` için ağırlıklı kuvvet toplamlarının tam
-     Kodaira–Spencer Leibniz yasası.
-   - `symKSDeriv2Pair_eq_zero_of_mem_su22FullHorizontalAlgebra`: `su22FullHorizontalAlgebra 1`'in
-     her elemanı tüm 4 Weil KS türevi tarafından sıfırlanır.
-   - `weilSixfold_eighteenth_nogo_split_semihomogeneous_obstructed`: Her `k ≥ 1`, ağırlık `r` ve
-     gerçel `(1,1)` eğrilik ailesi `F_i ∈ realH11SubspaceB` için: eğer `∑ r_i F_i^m ∈ SU(2,2)-yatay`
-     (`m = 1..6`) ise bloksal Weil KS engel vektörü `ω_t(i) = D_t F_i` daima `ker(σ_q)` (`q = 0..5`)
-     içindedir; tüm `ω_t = 0` olursa `∀ i, F_i ∈ su22HorH11Subspace 1` olduğundan sistem **tüm Weil
-     sınıflarına kördür** (`horizontal_curvature_blind_to_weil`)! Karşıt-olumlu: Weil sınıfını
-     algılayan **HER** `%100 SU(2,2)` ayrık yarı-homojen toplam için `∃ t, ω_t ≠ 0 ∈ ker(σ_full)`!
-3. **Bölüm 3 — Somut `18`-Bloklu `WIT-3` Çarpışması (`dim ≥ 2`) vs. Değişmeli-Olmayan `M_54A_int`**:
-   - `weilSixfold_wit3_18block_weilKS_hits_ker_dim_ge_two`: `rot18BlockForm` (`18`-bloklu `WIT-3`)
-     için `ω_{(0,2)}, ω_{(1,2)} ∈ ker(rot18DiagSemiregMap)` ve doğrusal bağımsız (`dim ≥ 2`,
+1. **Section 1 — Exact `5D` Kernel (`31/36`) of the 4 Weil KS Derivatives on `H^{1,1}(B₀, ℝ)` (`36D`)**:
+   - `realH11Form12`, `realH11EvenBasis`, `realH11SubspaceB`: Explicit `36`-element basis for real `(1,1)`-forms on
+     `B₀ = A₀ × E²` (`LinearIndependent ℚ realH11EvenBasis`, `finrank = 36`).
+   - `weilSixfold_realH11_weilKS_kernel_eq_su22Hor`: The exact kernel under the 4 Weil KS derivatives `(0,2), (1,2), (0,3), (1,3)`
+     is **identically** `su22HorH11Subspace 1` (`dim = 5`, `rank = 31/36`)!
+2. **Section 2 — 18th Universal NO-GO Theorem (`∀ k r F`)**:
+   - `symKSDeriv2Pair_sum_weighted_pow`: Full Kodaira–Spencer Leibniz law of weighted power sums for all
+     `k, r, F, q`.
+   - `symKSDeriv2Pair_eq_zero_of_mem_su22FullHorizontalAlgebra`: Every element of `su22FullHorizontalAlgebra 1`
+     is annihilated by all 4 Weil KS derivatives.
+   - `weilSixfold_eighteenth_nogo_split_semihomogeneous_obstructed`: For every `k ≥ 1`, weights `r`, and
+     real `(1,1)` curvature family `F_i ∈ realH11SubspaceB`: if `∑ r_i F_i^m ∈ SU(2,2)-horizontal`
+     (`m = 1..6`), then the blockwise Weil KS obstruction vector `ω_t(i) = D_t F_i` always lies in `ker(σ_q)` (`q = 0..5`);
+     if all `ω_t = 0`, then `∀ i, F_i ∈ su22HorH11Subspace 1`, so the system is **blind to all Weil
+     classes** (`horizontal_curvature_blind_to_weil`)! Contrapositive: for **EVERY** `100% SU(2,2)` split semihomogeneous sum that
+     detects a Weil class, `∃ t, ω_t ≠ 0 ∈ ker(σ_full)`!
+3. **Section 3 — Concrete `18`-Block `WIT-3` Collision (`dim ≥ 2`) vs. Non-Abelian `M_54A_int`**:
+   - `weilSixfold_wit3_18block_weilKS_hits_ker_dim_ge_two`: For `rot18BlockForm` (`18`-block `WIT-3`),
+     `ω_{(0,2)}, ω_{(1,2)} ∈ ker(rot18DiagSemiregMap)` and are linearly independent (`dim ≥ 2`,
      `¬ Function.Injective`).
-   - `weilSixfold_nonabelian_m54a_breaks_diagonal_commutator_wall`: Köşegen ayrık toplamlarda
-     `[M, D_t M] = 0` özdeşken, değişmeli-olmayan `M_54A_int` üzerinde her `4` Weil KS yönünde
-     **`16/16`** girdi (`64/64` çift!) `[M, D_t M]_{i,j} ≠ (0, 0)`!
-4. **Bölüm 4 — `Spin(2, 4) ≅ SU(2, 2)` 6-Boyutlu Clifford–Weil Birleşimi (`ρ = 16` K3)**:
-   - `dimSix_volume_central_and_sq`: Her `F` cisminde `ω₆ = e₀e₁e₂e₃e₄e₅ ∈ Cl⁺_F(diag(a₀..a₅))`
-     merkezîdir ve `ω₆² = -(a₀a₁a₂a₃a₄a₅)`.
-   - `dimSix_signature_24_evenClifford_equiv_mat4_complex`: İmza `(2, 4)` (`a₀, a₁ > 0`,
-     `a₂..a₅ < 0`) üzerinde açık izomorfizma **`Cl⁺_ℝ(2, 4) ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ`**
-     (`dim_ℝ = 32`, `dim_ℂ = 16`), ve `(2, 3) → M₄(ℝ)` (`56C`) ile tam birleşim!
-   - `weilSixfold_phase56_eighteenth_nogo_and_spin24_master_synthesis`: Faz 56A ana sentezi.
+   - `weilSixfold_nonabelian_m54a_breaks_diagonal_commutator_wall`: Whereas `[M, D_t M] = 0` identically on diagonal split sums,
+     on non-Abelian `M_54A_int` in each of the `4` Weil KS directions,
+     **`16/16`** entries (`64/64` pairs!) satisfy `[M, D_t M]_{i,j} ≠ (0, 0)`!
+4. **Section 4 — `Spin(2, 4) ≅ SU(2, 2)` 6-Dimensional Clifford–Weil Unification (`ρ = 16` K3)**:
+   - `dimSix_volume_central_and_sq`: Over any field `F`, `ω₆ = e₀e₁e₂e₃e₄e₅ ∈ Cl⁺_F(diag(a₀..a₅))`
+     is central and `ω₆² = -(a₀a₁a₂a₃a₄a₅)`.
+   - `dimSix_signature_24_evenClifford_equiv_mat4_complex`: Over signature `(2, 4)` (`a₀, a₁ > 0`,
+     `a₂..a₅ < 0`), explicit isomorphism **`Cl⁺_ℝ(2, 4) ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ`**
+     (`dim_ℝ = 32`, `dim_ℂ = 16`), and full unification with `(2, 3) → M₄(ℝ)` (`56C`)!
+   - `weilSixfold_phase56_eighteenth_nogo_and_spin24_master_synthesis`: Phase 56A master synthesis.
 -/
 
 @[expose] public section
@@ -56,7 +56,7 @@ open scoped BigOperators TensorProduct
 
 namespace HodgeConjecture.Research
 
--- === YARDIMCI KOORDİNAT & DIŞ-CEBİR KÖPRÜLERİ ===
+-- === AUXILIARY COORDINATE & EXTERIOR-ALGEBRA BRIDGES ===
 
 section Phase56AHelpers
 
@@ -420,14 +420,14 @@ private lemma formValid12_of_bool_56A {l : Form12Z} (h : l.all (fun p ↦ p.1 < 
 
 end Phase56AHelpers
 
--- === BÖLÜM 1: H^{1,1}(B₀, ℝ) (36D) & 4 Weil KS Türevinin Tam 5D Çekirdeği (31/36) ===
+-- === SECTION 1: H^{1,1}(B₀, ℝ) (36D) & Exact 5D Kernel of the 4 Weil KS Derivatives (31/36) ===
 
 section RealH11WeilKSKernel
 
 /-- `B₀ = A₀ × E²` üzerinde 4 simetrik Weil Kodaira–Spencer yönü: `(0,2), (1,2), (0,3), (1,3)`. -/
 def weilKSPairs : Fin 4 → Fin 6 × Fin 6 := ![(0, 2), (1, 2), (0, 3), (1, 3)]
 
-/-- `0 ≤ p < q ≤ 5` için 15 indeks çifti. -/
+/-- 15 index pairs for `0 ≤ p < q ≤ 5`. -/
 def orderedPairs6 : Fin 15 → Fin 6 × Fin 6 :=
   ![(0, 1), (0, 2), (0, 3), (0, 4), (0, 5),
     (1, 2), (1, 3), (1, 4), (1, 5),
@@ -435,7 +435,7 @@ def orderedPairs6 : Fin 15 → Fin 6 × Fin 6 :=
     (3, 4), (3, 5),
     (4, 5)]
 
-/-- `H^{1,1}(B₀, ℝ)`'nin `36` elemanlı tam tamsayı tabanı (`Form12Z`):
+/-- Full `36`-element integer basis (`Form12Z`) of `H^{1,1}(B₀, ℝ)`:
 - `0..5`: `ω_p = e_{2p} ∧ e_{2p+1}`,
 - `6..20`: `Re(dz_p ∧ d̄z_q) = e_{2p} ∧ e_{2q} + e_{2p+1} ∧ e_{2q+1}`,
 - `21..35`: `Im(dz_p ∧ d̄z_q) = e_{2p+1} ∧ e_{2q} - e_{2p} ∧ e_{2q+1}`. -/
@@ -457,15 +457,15 @@ lemma realH11Form12_even : ∀ j : Fin 36, formEven12 (realH11Form12 j) := by
   have h : ∀ j : Fin 36, isEven12Bool (realH11Form12 j) = true := by decide +kernel
   exact fun j ↦ formEven12_of_bool (h j)
 
-/-- `H^{1,1}(B₀, ℝ)`'nin `EvenCohB` içindeki `36`-elemanlı açık tabanı. -/
+/-- Explicit `36`-element basis of `H^{1,1}(B₀, ℝ)` inside `EvenCohB`. -/
 noncomputable def realH11EvenBasis (j : Fin 36) : EvenCohB :=
   evalEvenB (realH11Form12 j) (realH11Form12_even j)
 
-/-- `B₀ = A₀ × E²` üzerindeki `36`-boyutlu gerçel `(1,1)`-Hodge altuzayı `H^{1,1}(B₀, ℚ)`. -/
+/-- The `36`-dimensional real `(1,1)`-Hodge subspace `H^{1,1}(B₀, ℚ)` on `B₀ = A₀ × E²`. -/
 noncomputable def realH11SubspaceB : Submodule ℚ EvenCohB :=
   Submodule.span ℚ (Set.range realH11EvenBasis)
 
-/-- `su22OpCols 7..14` ile 4 simetrik Weil KS türevi arasındaki indeks eşlemesi. -/
+/-- Index correspondence between `su22OpCols 7..14` and the 4 symmetric Weil KS derivatives. -/
 def weilKSToSU22Pair : Fin 4 → Fin 15 × Fin 15 :=
   ![(7, 8), (11, 12), (9, 10), (13, 14)]
 
@@ -546,9 +546,9 @@ lemma symKSDeriv2Pair_real_eq_su22GenOp (t : Fin 4) (x : CohB) :
         extDeriv (opToLin12 (ksIm2Cols (weilKSPairs t).2 (weilKSPairs t).1)) x = _
     rw [← hext_add, him, hext_neg]
 
-/-- **4 WEİL KS TÜREVİ `su22FullHorizontalAlgebra 1`'İ TAMAMEN SIFIRLAR
+/-- **THE 4 WEIL KS DERIVATIVES COMPLETELY ANNIHILATE `su22FullHorizontalAlgebra 1`
 (`symKSDeriv2Pair_eq_zero_of_mem_su22FullHorizontalAlgebra`)**:
-`su22FullHorizontalAlgebra 1` içindeki **HER** eleman `x` ve her Weil KS yönü `t : Fin 4` için
+For **EVERY** element `x` in `su22FullHorizontalAlgebra 1` and every Weil KS direction `t : Fin 4`,
 `symKSDeriv2Pair (weilKSPairs t).1 (weilKSPairs t).2 (x.val, 0) = (0, 0)`! -/
 theorem symKSDeriv2Pair_eq_zero_of_mem_su22FullHorizontalAlgebra (t : Fin 4) (x : EvenCohB)
     (hx : x ∈ su22FullHorizontalAlgebra 1) :
@@ -885,11 +885,11 @@ private def realH11NonHorPivot (j : Fin 36) : Fin 4 × Nat :=
 private def isNonHorIdx (j : Fin 36) : Bool :=
   (6 ≤ j.val && j.val ≤ 19) || (21 ≤ j.val && j.val ≤ 34)
 
-/-- **`H^{1,1}(B₀, ℝ)` (`36D`) ÜZERİNDE 4 WEİL KS TÜREVİNİN TAM `5D` ÇEKİRDEĞİ (`31/36`)
+/-- **EXACT `5D` KERNEL (`31/36`) OF THE 4 WEIL KS DERIVATIVES ON `H^{1,1}(B₀, ℝ)` (`36D`)
 (`weilSixfold_realH11_weilKS_kernel_eq_su22Hor`)**:
-1. `LinearIndependent ℚ realH11EvenBasis` ve `Module.finrank ℚ realH11SubspaceB = 36`,
-2. `su22HorH11Subspace 1 ≤ realH11SubspaceB` ve `Module.finrank ℚ (su22HorH11Subspace 1) = 5`,
-3. **Tam `5D` Çekirdek Teoremi (`rank = 31/36`)**: Her `F ∈ realH11SubspaceB` için:
+1. `LinearIndependent ℚ realH11EvenBasis` and `Module.finrank ℚ realH11SubspaceB = 36`,
+2. `su22HorH11Subspace 1 ≤ realH11SubspaceB` and `Module.finrank ℚ (su22HorH11Subspace 1) = 5`,
+3. **Exact `5D` Kernel Theorem (`rank = 31/36`)**: For every `F ∈ realH11SubspaceB`:
    `(∀ t : Fin 4, symKSDeriv2Pair (weilKSPairs t).1 (weilKSPairs t).2 (F.val, 0) = (0, 0)) ↔
      F ∈ su22HorH11Subspace 1`! -/
 theorem weilSixfold_realH11_weilKS_kernel_eq_su22Hor :
@@ -1141,14 +1141,14 @@ theorem weilSixfold_realH11_weilKS_kernel_eq_su22Hor :
 
 end RealH11WeilKSKernel
 
--- === BÖLÜM 2: 18. Evrensel NO-GO Teoremi (Ayrık Yarı-Homojen Toplamlar) ===
+-- === SECTION 2: 18th Universal NO-GO Theorem (Split Semihomogeneous Sums) ===
 
 section EighteenthUniversalNoGo
 
-/-- **GENEL `k`-BLOKLU AĞIRLIKLI KUVVET TOPLAMI KODAIRA–SPENCER LEİBNİZ YASASI
+/-- **GENERAL `k`-BLOCK WEIGHTED POWER SUM KODAIRA–SPENCER LEIBNIZ LAW
 (`symKSDeriv2Pair_sum_weighted_pow`)**:
-Her `k : ℕ`, ağırlık `r : Fin k → ℚ`, çift-dereceli eğrilik ailesi `F : Fin k → EvenCohB`, `q : ℕ`
-ve KS yönü `(a, b)` için:
+For every `k : ℕ`, weights `r : Fin k → ℚ`, even-degree curvature family `F : Fin k → EvenCohB`, `q : ℕ`,
+and KS direction `(a, b)`:
 `D_{a,b}(∑_i r_i F_i^{q+1}) = (q + 1) · ∑_i r_i · (D_{a,b} F_i) ∧ F_i^q`! -/
 theorem symKSDeriv2Pair_sum_weighted_pow {k : ℕ} (a b : Fin 6)
     (r : Fin k → ℚ) (F : Fin k → EvenCohB) (q : ℕ) :
@@ -1223,8 +1223,8 @@ theorem symKSDeriv2Pair_sum_weighted_pow {k : ℕ} (a b : Fin 6)
   · simp_rw [hterm, Finset.smul_sum]
   · simp_rw [hterm, Finset.smul_sum]
 
-/-- Ağırlıklı bloksal yarı-düzenlilik haritası `σ_full(r, F) : (Fin k → CohB × CohB) →ₗ[ℚ]
-(Fin 6 → CohB × CohB)` (`q = 0..5` için `v ↦ ∑_i r_i · v_i ∧ F_i^q`). -/
+/-- Weighted blockwise semiregularity map `σ_full(r, F) : (Fin k → CohB × CohB) →ₗ[ℚ]
+(Fin 6 → CohB × CohB)` (`v ↦ ∑_i r_i · v_i ∧ F_i^q` for `q = 0..5`). -/
 noncomputable def splitWeightedSemiregMap {k : ℕ} (r : Fin k → ℚ) (F : Fin k → EvenCohB) :
     (Fin k → CohB × CohB) →ₗ[ℚ] (Fin 6 → CohB × CohB) where
   toFun v := fun q ↦
@@ -1243,8 +1243,8 @@ noncomputable def splitWeightedSemiregMap {k : ℕ} (r : Fin k → ℚ) (F : Fin
        simp only [Algebra.smul_mul_assoc, mul_zero, sub_zero, zero_add, Finset.smul_sum]
        exact Finset.sum_congr rfl fun i _ ↦ smul_comm (r i) c _)
 
-/-- Yardımcı: `pullE γ` yalnızca `{8, 9, 10, 11}` indislerini kullandığından, `i < 8` taşıyan her
-`T : Finset (Fin 12)` için `extCoord 12 (pullE γ) T = 0`. -/
+/-- Helper: since `pullE γ` uses only indices `{8, 9, 10, 11}`, for every
+`T : Finset (Fin 12)` containing `i < 8`, `extCoord 12 (pullE γ) T = 0`. -/
 private lemma extCoord12_pullE_eq_zero_of_lt8 (γ : CohE) :
     ∀ T : Finset (Fin 12), (∃ i ∈ T, i.val < 8) → extCoord 12 (pullE γ) T = 0 := by
   induction γ using ExteriorAlgebra.induction with
@@ -1365,23 +1365,23 @@ private lemma intB_pullA_weilReA_mul_pullE (γ : CohE) :
     map_sub, map_add, map_neg, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, ← mul_assoc, h4,
     sub_self, add_zero, neg_zero]
 
-/-- **18. EVRENSEL NO-GO TEOREMİ (`weilSixfold_eighteenth_nogo_split_semihomogeneous_obstructed`)**:
-**KEYFİ** `k : ℕ` blok sayısı, **KEYFİ** rasyonel ağırlıklar `r : Fin k → ℚ` ve **KEYFİ** gerçel
-`(1,1)` eğrilik ailesi `F : Fin k → EvenCohB` (`∀ i, F i ∈ realH11SubspaceB`) için:
-Eğer `∑_i r_i F_i^m ∈ su22FullHorizontalAlgebra 1` (`m = 1..6`) ise:
-1. **(Evrensel `ker(σ_full)` Üyeliği)**: Her 4 Weil KS yönü `t : Fin 4` için bloksal engel vektörü
-   `ω_t(i) := symKSDeriv2Pair (weilKSPairs t).1 (weilKSPairs t).2 ((F i).val, 0)` doğrudan
-   **`ω_t ∈ LinearMap.ker (splitWeightedSemiregMap r F)`** sağlar (`q = 0` izsiz, `q = 1..5`
-   tüm yarı-düzenlilik bileşenleri sıfır)!
-2. **(Körlük İkiliği)**: Eğer tüm `ω_t = 0` ise `∀ i, F i ∈ su22HorH11Subspace 1` olur; dolayısıyla
-   her `m : ℕ` için ağırlıklı toplam `P_m := ∑_i r_i F_i^m` **TÜM WEİL SINIFLARINA KÖRDÜR**:
-   - `∀ ν, contractE2 P_m.val ν ∈ lefschetzAlgA 1` (sıfırsız `c•weilReA + d•weilImA` vurulamaz),
+/-- **18TH UNIVERSAL NO-GO THEOREM (`weilSixfold_eighteenth_nogo_split_semihomogeneous_obstructed`)**:
+For **ARBITRARY** block count `k : ℕ`, **ARBITRARY** rational weights `r : Fin k → ℚ`, and **ARBITRARY** real
+`(1,1)` curvature family `F : Fin k → EvenCohB` (`∀ i, F i ∈ realH11SubspaceB`):
+If `∑_i r_i F_i^m ∈ su22FullHorizontalAlgebra 1` (`m = 1..6`), then:
+1. **(Universal `ker(σ_full)` Membership)**: For each of the 4 Weil KS directions `t : Fin 4`, the blockwise obstruction vector
+   `ω_t(i) := symKSDeriv2Pair (weilKSPairs t).1 (weilKSPairs t).2 ((F i).val, 0)` directly satisfies
+   **`ω_t ∈ LinearMap.ker (splitWeightedSemiregMap r F)`** (`q = 0` traceless, `q = 1..5`
+   all semiregularity components zero)!
+2. **(Blindness Dichotomy)**: If all `ω_t = 0`, then `∀ i, F i ∈ su22HorH11Subspace 1`; consequently,
+   for every `m : ℕ`, the weighted sum `P_m := ∑_i r_i F_i^m` is **BLIND TO ALL WEIL CLASSES**:
+   - `∀ ν, contractE2 P_m.val ν ∈ lefschetzAlgA 1` (no nonzero `c•weilReA + d•weilImA` can be hit),
    - `intB (P_m.val * weilFormB.1) = 0 ∧ intB (P_m.val * weilFormB.2) = 0`,
    - `intB (P_m.val * (pullA weilReA * pullE volE)) = 0 ∧ intB (P_m.val * pullA weilReA) = 0`!
-3. **(Karşıt-Olumlu NO-GO Duvarı)**: Herhangi bir `m : ℕ` kuvvetinde herhangi bir Weil eşleşmesi
-   sıfırdan farklıysa:
+3. **(Contrapositive NO-GO Wall)**: If any Weil pairing at any power `m : ℕ` is
+   nonzero, then:
    **`∃ t : Fin 4, ω_t ≠ 0 ∧ ω_t ∈ LinearMap.ker (splitWeightedSemiregMap r F)`**,
-   **`LinearMap.ker (splitWeightedSemiregMap r F) ≠ ⊥`** ve
+   **`LinearMap.ker (splitWeightedSemiregMap r F) ≠ ⊥`**, and
    **`¬ Function.Injective (splitWeightedSemiregMap r F)`**!! -/
 theorem weilSixfold_eighteenth_nogo_split_semihomogeneous_obstructed {k : ℕ}
     (r : Fin k → ℚ) (F : Fin k → EvenCohB) (hF : ∀ i : Fin k, F i ∈ realH11SubspaceB)
@@ -1585,21 +1585,21 @@ theorem weilSixfold_eighteenth_nogo_split_semihomogeneous_obstructed {k : ℕ}
 
 end EighteenthUniversalNoGo
 
--- === BÖLÜM 3: 18-Bloklu WIT-3 Çarpışması (dim ≥ 2) vs. Değişmeli-Olmayan M_54A_int Kaçışı ===
+-- === SECTION 3: 18-Block WIT-3 Collision (dim ≥ 2) vs. Non-Abelian M_54A_int Escape ===
 
 section ConcreteWIT3AndNonAbelianEscape
 
-/-- `rot18BlockForm` üzerindeki ağırlıksız (`r_i = 1`) 18-bloklu yarı-düzenlilik haritası. -/
+/-- Unweighted (`r_i = 1`) 18-block semiregularity map on `rot18BlockForm`. -/
 noncomputable def rot18DiagSemiregMap :
     (Fin 18 → CohB × CohB) →ₗ[ℚ] (Fin 6 → CohB × CohB) :=
   splitWeightedSemiregMap (fun _ : Fin 18 ↦ (1 : ℚ)) rot18BlockForm
 
-/-- **SOMUT `18`-BLOKLU `WIT-3` WEİL KS ÇARPIŞMASI (`dim ker ≥ 2`)
+/-- **CONCRETE `18`-BLOCK `WIT-3` WEIL KS COLLISION (`dim ker ≥ 2`)
 (`weilSixfold_wit3_18block_weilKS_hits_ker_dim_ge_two`)**:
-Faz 55'in `%100 SU(2,2)` `18`-bloklu `WIT-3` ailesi (`rot18BlockForm`) üzerinde:
-1. Her `i : Fin 18` için `rot18BlockForm i ∈ realH11SubspaceB`,
-2. Tüm `4` Weil KS engel vektörü `ω_t` doğrudan `ker(rot18DiagSemiregMap)` içindedir,
-3. `ω_0` (`(0,2)`) ve `ω_1` (`(1,2)`) vektörleri **`ℚ`-doğrusal bağımsızdır** (`2 × 2` minör
+On Phase 55's `100% SU(2,2)` `18`-block `WIT-3` family (`rot18BlockForm`):
+1. For every `i : Fin 18`, `rot18BlockForm i ∈ realH11SubspaceB`,
+2. All `4` Weil KS obstruction vectors `ω_t` lie directly in `ker(rot18DiagSemiregMap)`,
+3. The vectors `ω_0` (`(0,2)`) and `ω_1` (`(1,2)`) are **`ℚ`-linearly independent** (`2 × 2` minor
    `det = 12 ≠ 0` ⇒ `¬ Function.Injective rot18DiagSemiregMap`)! -/
 theorem weilSixfold_wit3_18block_weilKS_hits_ker_dim_ge_two :
     let ω : Fin 4 → Fin 18 → CohB × CohB := fun t i ↦
@@ -1792,7 +1792,7 @@ theorem weilSixfold_wit3_18block_weilKS_hits_ker_dim_ge_two :
         (pullA weilReA * pullE volE)) ≠ 0 by rw [h2]; norm_num)))⟩).2.2
   exact ⟨hrot_mem, hnogo.1, hLI2, hnot_inj⟩
 
-/-- `4 × 4` kompleks dış-form matris komütatörü `[A, B]_{i,j} = (AB - BA)_{i,j}` (`CForm12Z`). -/
+/-- `4 × 4` complex exterior-form matrix commutator `[A, B]_{i,j} = (AB - BA)_{i,j}` (`CForm12Z`). -/
 def matCommC12 (A B : Fin 4 → Fin 4 → CForm12Z) (i j : Fin 4) : CForm12Z :=
   csub12Z (matMulC12 A B i j) (matMulC12 B A i j)
 
@@ -1823,13 +1823,13 @@ private lemma comm_m54a_t3 :
     ∀ i j : Fin 4, commNonzeroOk (matCommC12 m54A_12 (dM54A_dir 3) i j) = true := by
   decide +kernel
 
-/-- **DEĞİŞMELİ-OLMAYAN `M_54A_int` MATRİSİ KÖŞEGEN `[M, D_t M] = 0` DUVARINI `64/64` KIRAR
+/-- **NON-ABELIAN `M_54A_int` MATRIX BREAKS THE DIAGONAL `[M, D_t M] = 0` WALL `64/64`
 (`weilSixfold_nonabelian_m54a_breaks_diagonal_commutator_wall`)**:
-1. **Köşegen Sıfırlanma**: Her köşegen matris `M = diag(F_i)` (`F_i : EvenCohB`) ve her Weil KS
-   yönü `(a, b)` için matris komütatörü `[M, D_{a,b} M]` özdeş sıfırdır (`[M, D M]_{i,j} = 0`),
-2. **Değişmeli-Olmayan `M_54A_int` Kaçışı (`64/64` Sıfırsız!)**:
-   `M_54A_int` (`m54A_12`) üzerinde her `4` Weil KS yönü `t : Fin 4` ve her `(i, j) : Fin 4 × Fin 4`
-   (**`16/16`** girdi, toplam **`64/64`**!) için:
+1. **Diagonal Vanishing**: For every diagonal matrix `M = diag(F_i)` (`F_i : EvenCohB`) and every Weil KS
+   direction `(a, b)`, the matrix commutator `[M, D_{a,b} M]` is identically zero (`[M, D M]_{i,j} = 0`),
+2. **Non-Abelian `M_54A_int` Escape (`64/64` Nonzero!)**:
+   On `M_54A_int` (`m54A_12`), for all `4` Weil KS directions `t : Fin 4` and every `(i, j) : Fin 4 × Fin 4`
+   (**`16/16`** entries, **`64/64`** total!):
    **`evalBC (matCommC12 m54A_12 (fun u v ↦ symKSDeriv2C12 a b (m54A_12 u v)) i j) ≠ (0, 0)`**! -/
 theorem weilSixfold_nonabelian_m54a_breaks_diagonal_commutator_wall :
     (∀ {k : ℕ} (F : Fin k → EvenCohB) (a b : Fin 6) (i j : Fin k),
@@ -1930,11 +1930,11 @@ theorem weilSixfold_nonabelian_m54a_breaks_diagonal_commutator_wall :
 
 end ConcreteWIT3AndNonAbelianEscape
 
--- === BÖLÜM 4: Spin(2, 4) ≅ SU(2, 2) 6-Boyutlu Clifford–Weil Birleşimi (ρ = 16 K3) ===
+-- === SECTION 4: Spin(2, 4) ≅ SU(2, 2) 6-Dimensional Clifford–Weil Unification (ρ = 16 K3) ===
 
 section Spin24SixDimCliffordBridge
 
-/-- 6-boyutlu köşegen kuadratik form `Q₆(x) = ∑_{i=0}^5 a_i x_i²`. -/
+/-- 6-dimensional diagonal quadratic form `Q₆(x) = ∑_{i=0}^5 a_i x_i²`. -/
 def diagQuadForm6 {F : Type u} [Field F] (a₀ a₁ a₂ a₃ a₄ a₅ : F) :
     QuadraticForm F (Fin 6 → F) :=
   QuadraticMap.weightedSumSquares F ![a₀, a₁, a₂, a₃, a₄, a₅]
@@ -1948,7 +1948,7 @@ def diagQuadForm6 {F : Type u} [Field F] (a₀ a₁ a₂ a₃ a₄ a₅ : F) :
   rw [QuadraticMap.weightedSumSquares_apply, Fin.sum_univ_six]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, smul_eq_mul]
 
-/-- `diagQuadForm6` üreteçlerinin ters-değişmeliliği: `i ≠ j → e_i e_j = -(e_j e_i)`. -/
+/-- Anticommutativity of `diagQuadForm6` generators: `i ≠ j → e_i e_j = -(e_j e_i)`. -/
 lemma diagQuadForm6_iota_anticomm {F : Type u} [Field F] (a₀ a₁ a₂ a₃ a₄ a₅ : F)
     (i j : Fin 6) (hij : i ≠ j) :
     CliffordAlgebra.ι (diagQuadForm6 a₀ a₁ a₂ a₃ a₄ a₅) (Pi.single i 1) *
@@ -1964,7 +1964,7 @@ lemma diagQuadForm6_iota_anticomm {F : Type u} [Field F] (a₀ a₁ a₂ a₃ a�
   rw [hpol, map_zero] at hsum
   exact eq_neg_of_add_eq_zero_left hsum
 
-/-- `Cl⁺_F(diagQuadForm6)` hacim elemanı `ω₆ := (e₀e₁)(e₂e₃)(e₄e₅)`. -/
+/-- Volume element `ω₆ := (e₀e₁)(e₂e₃)(e₄e₅)` of `Cl⁺_F(diagQuadForm6)`. -/
 def dimSixEvenCliffordVolume {F : Type u} [Field F] (a₀ a₁ a₂ a₃ a₄ a₅ : F) :
     CliffordAlgebra.even (diagQuadForm6 a₀ a₁ a₂ a₃ a₄ a₅) :=
   let Q := diagQuadForm6 a₀ a₁ a₂ a₃ a₄ a₅
@@ -1972,11 +1972,11 @@ def dimSixEvenCliffordVolume {F : Type u} [Field F] (a₀ a₁ a₂ a₃ a₄ a�
   (CliffordAlgebra.even.ι Q).bilin (Pi.single 2 1) (Pi.single 3 1) *
   (CliffordAlgebra.even.ι Q).bilin (Pi.single 4 1) (Pi.single 5 1)
 
-/-- **`dim_F T = 6` HACİM ELEMANI MERKEZÎLİĞİ & KARESİ (`dimSix_volume_central_and_sq`)**:
-Her `F` cismi ve `a₀, …, a₅ : F` için `ω₆ := e₀e₁e₂e₃e₄e₅ ∈ Cl⁺_F(diag(a₀..a₅))`:
+/-- **`dim_F T = 6` VOLUME ELEMENT CENTRALITY & SQUARE (`dimSix_volume_central_and_sq`)**:
+For every field `F` and `a₀, …, a₅ : F`, `ω₆ := e₀e₁e₂e₃e₄e₅ ∈ Cl⁺_F(diag(a₀..a₅))` satisfies:
 1. **`ω₆ * ω₆ = algebraMap F _ (-(a₀ * a₁ * a₂ * a₃ * a₄ * a₅))`**,
-2. **`∀ z : Cl⁺_F, ω₆ * z = z * ω₆`** (her zaman merkezî!),
-3. Her `v : Fin 6 → F` için `ι(v) * ω₆ = -(ω₆ * ι(v))`! -/
+2. **`∀ z : Cl⁺_F, ω₆ * z = z * ω₆`** (always central!),
+3. For every `v : Fin 6 → F`, `ι(v) * ω₆ = -(ω₆ * ι(v))`! -/
 theorem dimSix_volume_central_and_sq {F : Type u} [Field F] (a₀ a₁ a₂ a₃ a₄ a₅ : F) :
     let Q := diagQuadForm6 a₀ a₁ a₂ a₃ a₄ a₅
     let ω := dimSixEvenCliffordVolume a₀ a₁ a₂ a₃ a₄ a₅
@@ -2141,7 +2141,7 @@ theorem dimSix_volume_central_and_sq {F : Type u} [Field F] (a₀ a₁ a₂ a₃
     exact hzC ω (Set.mem_singleton ω)
   exact ⟨hsq_om, hcent, hv_om⟩
 
-/-- **`Matrix (Fin 4) (Fin 4) ℝ ⊗_ℝ ℂ ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ`** yardımcısı. -/
+/-- **`Matrix (Fin 4) (Fin 4) ℝ ⊗_ℝ ℂ ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ`** helper. -/
 private noncomputable def mat4RealTensorComplexEquiv :
     (Matrix (Fin 4) (Fin 4) ℝ ⊗[ℝ] ℂ) ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ := by
   let f₁ : Matrix (Fin 4) (Fin 4) ℝ →ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ :=
@@ -2710,15 +2710,15 @@ private lemma dimSixToTensor5C_bilin (a₀ a₁ a₂ a₃ a₄ a₅ : ℝ)
 
 set_option maxHeartbeats 600000 in
 -- 6D Clifford even algebra equivalence Cl⁺_ℝ(2,4) ≃ Cl⁺_ℝ(2,3) ⊗ ℂ ≃ M₄(ℂ)
-/-- **`Spin(2, 4) ≅ SU(2, 2)` 6-BOYUTLU CLIFFORD–WEİL İZOMORFİZMASI
+/-- **`Spin(2, 4) ≅ SU(2, 2)` 6-DIMENSIONAL CLIFFORD–WEIL ISOMORPHISM
 (`dimSix_signature_24_evenClifford_equiv_mat4_complex`)**:
-İmza `(2, 4)` (`ρ = 16` K3 yüzeyinin `6D` aşkın kafesi `T_ℝ`: `a₀, a₁ > 0` ve
-`a₂, a₃, a₄, a₅ < 0`) üzerinde:
-1. Açık `ℝ`-cebir izomorfizması:
-   **`Cl⁺_ℝ(diag(a₀..a₅)) ≃ₐ[ℝ] Cl⁺_ℝ(diag(a₀..a₄)) ⊗_ℝ ℂ`** ve
+Over signature `(2, 4)` (`6D` transcendental lattice `T_ℝ` of a `ρ = 16` K3 surface: `a₀, a₁ > 0` and
+`a₂, a₃, a₄, a₅ < 0`):
+1. Explicit `ℝ`-algebra isomorphism:
+   **`Cl⁺_ℝ(diag(a₀..a₅)) ≃ₐ[ℝ] Cl⁺_ℝ(diag(a₀..a₄)) ⊗_ℝ ℂ`** and
    **`Cl⁺_ℝ(diag(a₀..a₅)) ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ`**!
-2. Gerçel boyut `Module.finrank ℝ (Cl⁺_ℝ(2, 4)) = 32` (`2^(6-1) = 16 × 2 = dim_ℝ M₄(ℂ)`),
-3. Merkezî hacim elemanı `J₆ = (√(a₀⋯a₅))⁻¹ • ω₆` doğrudan `J₆² = -1` sağlar! -/
+2. Real dimension `Module.finrank ℝ (Cl⁺_ℝ(2, 4)) = 32` (`2^(6-1) = 16 × 2 = dim_ℝ M₄(ℂ)`),
+3. The central volume element `J₆ = (√(a₀⋯a₅))⁻¹ • ω₆` directly satisfies `J₆² = -1`! -/
 theorem dimSix_signature_24_evenClifford_equiv_mat4_complex (a₀ a₁ a₂ a₃ a₄ a₅ : ℝ)
     (h0 : 0 < a₀) (h1 : 0 < a₁) (h2 : a₂ < 0) (h3 : a₃ < 0) (h4 : a₄ < 0) (h5 : a₅ < 0) :
     let Q₆ := diagQuadForm6 a₀ a₁ a₂ a₃ a₄ a₅
@@ -3042,15 +3042,15 @@ theorem dimSix_signature_24_evenClifford_equiv_mat4_complex (a₀ a₁ a₂ a₃
       Module.finrank_self]
   exact ⟨⟨eTensor⟩, ⟨eMat4C⟩, hfin32, hJ_sq, hJ_cent⟩
 
-/-- **FAZ 56A ANA SENTEZİ (`weilSixfold_phase56_eighteenth_nogo_and_spin24_master_synthesis`)**:
-1. `H^{1,1}(B₀, ℝ)` (`36D`) üzerinde 4 Weil KS türevinin tam çekirdeği `su22HorH11Subspace 1`
+/-- **PHASE 56A MASTER SYNTHESIS (`weilSixfold_phase56_eighteenth_nogo_and_spin24_master_synthesis`)**:
+1. Full kernel `su22HorH11Subspace 1` of the 4 Weil KS derivatives on `H^{1,1}(B₀, ℝ)` (`36D`)
    (`dim = 5`, `rank = 31/36`),
-2. 18. Evrensel NO-GO: Weil algılayan her `%100 SU(2,2)` ayrık yarı-homojen toplam (`∀ k r F`)
-   zorunlu olarak `ω_t ≠ 0 ∈ ker(σ_full)` üretir (`¬ Function.Injective`),
-3. Somut `18`-bloklu `WIT-3` (`dim ker ≥ 2`) karşısında değişmeli-olmayan `M_54A_int` (`64/64`
-   sıfırsız `[M, D_t M] ≠ 0`),
-4. `Spin(2, 4) ≅ SU(2, 2)` 6D Clifford–Weil birleşimi: imza `(2, 4)` üzerinde
-   `Cl⁺_ℝ(2, 4) ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ` (`dim_ℝ = 32`, `J₆² = -1` merkezî)! -/
+2. 18th Universal NO-GO: Every `%100 SU(2,2)` discrete semi-homogeneous sum (`∀ k r F`) that detects Weil
+   necessarily produces `ω_t ≠ 0 ∈ ker(σ_full)` (`¬ Function.Injective`),
+3. Concrete `18`-block `WIT-3` (`dim ker ≥ 2`) versus non-commutative `M_54A_int` (`64/64`
+   nonzero `[M, D_t M] ≠ 0`),
+4. `Spin(2, 4) ≅ SU(2, 2)` 6D Clifford–Weil unification: on signature `(2, 4)`,
+   `Cl⁺_ℝ(2, 4) ≃ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ` (`dim_ℝ = 32`, `J₆² = -1` central)! -/
 theorem weilSixfold_phase56_eighteenth_nogo_and_spin24_master_synthesis :
     (Module.finrank ℚ realH11SubspaceB = 36 ∧ Module.finrank ℚ (su22HorH11Subspace 1) = 5) ∧
     (¬ Function.Injective rot18DiagSemiregMap) ∧

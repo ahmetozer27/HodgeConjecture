@@ -11,56 +11,56 @@ public import HodgeConjecture.Research.MaximalEightDimRMK3AndSmoothQuarticClosur
 public import HodgeConjecture.Research.BrauerAzumayaWeilAttack
 
 /-!
-# Faz 114 (Rapor 31): Tarihteki İlk Hodge-Genel Bölünmemiş Weil 8-Katlıları (5 Cisim:
-# `D ∈ {6, 5, 2, 15, 3}`, Hepsi `su(4, 4)_NS` `63/63`), Saf Cebirsel Kodim-1 Geniş Bölen /
-# Tıkız Shimura Eğrisi Teoremi & 4 Yeni %100 Düzgün `X_5, X_6, X_7 ⊂ ℙ⁵` RM Hiperyüzey Ailesi
+# Phase 114 (Report 31): First Hodge-Generic Non-Split Weil 8-Folds in History (5 Fields:
+# `D ∈ {6, 5, 2, 15, 3}`, All `su(4, 4)_NS` `63/63`), Pure Algebraic Codim-1 Ample Divisor /
+# Compact Shimura Curve Theorem & 4 New 100% Smooth `X_5, X_6, X_7 ⊂ ℙ⁵` RM Hypersurface Families
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, sıfır ölü-uç!), Faz 114'ün iki büyük
-tarihi kırılımını Lean 4 çekirdeğinde koşulsuz biçimselleştirir:
+This self-contained research module unconditionally formalizes the two major historic breakthroughs
+of Phase 114 in the Lean 4 kernel **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, zero dead-ends!):
 
-1. **Bölüm 0 — Saf Cebirsel Kodim-1 Geniş Bölen & Tıkız Shimura Eğrisi Teoremi (`SU(p, p), p ≥ 3`)
-   + Evrensel `8 × 8` Kongrüans-İmza-Diskriminant Kaldırması**:
-   - `su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy`: Her `p ≥ 3` için Baily–Borel
-     sınır eşboyutu `p² - (p - 1)² = 2p - 1 ≥ 5 > 2`, orta sapkınlık `2p - 2 ≥ 4 > 2` ve
-     Vogan–Zuckerman `p ≥ 3 > 2` (⇒ `dim H² = 1`, her etkin bölen strictly ample!); her `D > 0`
-     ve her norm-dışı `δ ∉ Nm(ℚ(√(-D))×)` için `(1, 1)` Hermityen formu
-     `(a₁² + D b₁²) - δ (a₂² + D b₂²)` **koşulsuz anizotroptur** (⇒ Godement ölçütüyle tıkız,
-     sıfır-kusplu Shimura eğrisi `𝒲₂(K, 1/δ)`!).
-   - `hermitian_congruence_sig44_and_nonsplit_of_int`: Herhangi bir `8 × 8` `ℤ[√(-D)]` kongrüans
-     tanığından (`Pᴴ H P = diag(d)`, `P P⁻¹ = sc · I`, `∏ dᵢ ∉ Nm(K×)`) doğrudan `H_Cᴴ = H_C`,
-     kesin `(4, 4)` imzası ve **`∀ a b : ℚ, H_C.det ≠ a² + D b²`** (bölünmemişlik!) kaldırması.
+1. **Section 0 — Pure Algebraic Codim-1 Ample Divisor & Compact Shimura Curve Theorem (`SU(p, p), p ≥ 3`)
+   + Universal `8 × 8` Congruence–Signature–Discriminant Lifting**:
+   - `su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy`: For every `p ≥ 3`, the Baily–Borel
+     boundary codimension is `p² - (p - 1)² = 2p - 1 ≥ 5 > 2`, the middle perversity is `2p - 2 ≥ 4 > 2`,
+     and Vogan–Zuckerman gives `p ≥ 3 > 2` (⇒ `dim H² = 1`, every effective divisor is strictly ample!);
+     for every `D > 0` and every non-norm `δ ∉ Nm(ℚ(√(-D))×)`, the `(1, 1)` Hermitian form
+     `(a₁² + D b₁²) - δ (a₂² + D b₂²)` is **unconditionally anisotropic** (⇒ compact, cuspless
+     Shimura curve `𝒲₂(K, 1/δ)` by Godement's criterion!).
+   - `hermitian_congruence_sig44_and_nonsplit_of_int`: Direct lifting from any `8 × 8` `ℤ[√(-D)]`
+     congruence witness (`Pᴴ H P = diag(d)`, `P P⁻¹ = sc · I`, `∏ dᵢ ∉ Nm(K×)`) to `H_Cᴴ = H_C`,
+     exact `(4, 4)` signature, and **`∀ a b : ℚ, H_C.det ≠ a² + D b²`** (non-splitness!).
 
-2. **Bölüm 1–5 — TARİHTEKİ İLK HODGE-GENEL BÖLÜNMEMİŞ WEİL 8-KATLILARI (`n = 4, dim_A = 8`,
-   `MT = GU(4, 4)_NS`, BEŞ CİSİMDE TAM `63 / 63` `su(4, 4)_NS` MONODROMİ LİE CEBİRİ!)**:
-   - **Bölüm 1 (`D = 6`, `G₉₆ = C₂₄ ⋊ C₂²`, 4B, `RAM = [2, 3]`)**: Sıfır-yardımcılı dengeli `C₂₄`
-     (`g(B) = 4, s = 1, {8, 16}`, saf `ℙ⁴ → A₈`), 2 değişmeli ünipotent Schmid logaritması,
+2. **Sections 1–5 — FIRST HODGE-GENERIC NON-SPLIT WEIL 8-FOLDS IN HISTORY (`n = 4, dim_A = 8`,
+   `MT = GU(4, 4)_NS`, FULL `63 / 63` `su(4, 4)_NS` MONODROMY LIE ALGEBRA ACROSS ALL FIVE FIELDS!)**:
+   - **Section 1 (`D = 6`, `G₉₆ = C₂₄ ⋊ C₂²`, 4D, `RAM = [2, 3]`)**: Zero-auxiliary balanced `C₂₄`
+     (`g(B) = 4, s = 1, {8, 16}`, pure `ℙ⁴ → A₈`), 2 commuting unipotent Schmid logarithms,
      `63 × 63` Kronecker-GMP (`p = 53, B = 2²⁴`) `det ≠ 0` & `finrank ℚ = 63`!
-   - **Bölüm 2 (`D = 5`, `C₂₀ ⋊ C₄`, 3B, `RAM = [2, 5]`)**: Sıfır-yardımcılı dengeli `C₂₀`
-     (`g(B) = 3, s = 2, {5,5,15,15}`, saf `ℙ⁴ → A₈`), **3/3 tam periyot-ranklı** değişmeli
-     ünipotent Schmid konisi ve `63 / 63` `su(4, 4)_NS`!
-   - **Bölüm 3 (`D = 2`, `2.S₅⁻`, 3B, `RAM = [2, 5]`)**: **%100-ÉTALE `C₈ / H₄₀` (`s = 0`!!,
-     `g(B) = 5, n₀ = 4`, saf `ℙ⁴ → A₈`)**, rank-3 ünipotent Schmid ve `63 / 63` `su(4, 4)_NS`!
-   - **Bölüm 4 (`D = 15`, `G₇₂₀`, 4B, `RAM = [3, 5]`)**: 1-terimli dengeli `C₃₀` (`{6,12,18,24}`),
-     rank-2 ünipotent Schmid ve `63 / 63` `su(4, 4)_NS`!
-   - **Bölüm 5 (`D = 3`, `G₃₂`, 10-BOYUTLU `δ = -5`, `RAM = [3, 5]`)**: 3/3 değişmeli ünipotent
-     Schmid konisi ve `63 / 63` `su(4, 4)_NS`!
+   - **Section 2 (`D = 5`, `C₂₀ ⋊ C₄`, 3D, `RAM = [2, 5]`)**: Zero-auxiliary balanced `C₂₀`
+     (`g(B) = 3, s = 2, {5,5,15,15}`, pure `ℙ⁴ → A₈`), **3/3 full period-rank** commuting
+     unipotent Schmid cone, and `63 / 63` `su(4, 4)_NS`!
+   - **Section 3 (`D = 2`, `2.S₅⁻`, 3D, `RAM = [2, 5]`)**: **100%-ÉTALE `C₈ / H₄₀` (`s = 0`!!,
+     `g(B) = 5, n₀ = 4`, pure `ℙ⁴ → A₈`)**, rank-3 unipotent Schmid, and `63 / 63` `su(4, 4)_NS`!
+   - **Section 4 (`D = 15`, `G₇₂₀`, 4D, `RAM = [3, 5]`)**: 1-term balanced `C₃₀` (`{6,12,18,24}`),
+     rank-2 unipotent Schmid, and `63 / 63` `su(4, 4)_NS`!
+   - **Section 5 (`D = 3`, `G₃₂`, 10-DIMENSIONAL `δ = -5`, `RAM = [3, 5]`)**: 3/3 commuting unipotent
+     Schmid cone and `63 / 63` `su(4, 4)_NS`!
 
-3. **Bölüm 6 — DÖRT YENİ %100 DÜZGÜN `X_d ⊂ ℙ⁵` (`d = 5, 6, 7`) RM HİPERYÜZEY AİLESİ
-   (`Aut(X_d) = {1}`, `0` TEKİLLİK, `0` PATLATMA!)**:
-   - **Evrensel Üçgen-Eşitsizliği Dickson Düzgünlük Teoremi (`ℂ` üzerinde koşulsuz!)**:
-     Tarihteki ilk düzgün beşlik `X₅ ⊂ ℙ⁵` `ℚ(√5)` RM ailesi (`D₁₀`, `116B / 216`, tüm
-     `820B = 410 ⊕ 410` ilkel kohomoloji!) VE tarihteki ilk düzgün yedilik `X₇ ⊂ ℙ⁵` kübik
-     `ℚ(cos 2π/7)` RM ailesi (`D₁₄`, `320B / 756`, tüm `6666B = 2222 · 3` ve tüm `6/6` `H^{4,0}`!).
-   - **Düzgün Beşlik `X₅ ⊂ ℙ⁵` `ℚ(√2)` RM Ailesi (`D₁₆, 1neg`, `74B / 216`, `512B` RM)**:
-     Kesin Bézout + Cauchy (`‖q‖ ≤ 29`) + `C = 10¹⁵` üçgen eşitsizliği ile `ℂ` üzerinde koşulsuz
-     düzgünlük kanıtı!
-   - **MAKSİMAL `96B == h^{3,1}(W_{σ₅}) = 96` Düzgün Altılık CY4 `X₆ ⊂ ℙ⁵` `ℚ(√3)` RM Ailesi
-     (`D₂₄, 2neg, χ = 6`)**: Karakteristik 5'teki **HER** cisim (`CharP K 5`, özellikle `\bar{𝔽}₅`,
-     dolayısıyla tüm `ℂ`!) üzerinde 6 satırlık Frobenius kanıtıyla hem `X₆ ⊂ ℙ⁵` hem `Y_{2,6} ⊂ ℙ⁶`
-     için koşulsuz düzgünlük!
+3. **Section 6 — FOUR NEW 100% SMOOTH `X_d ⊂ ℙ⁵` (`d = 5, 6, 7`) RM HYPERSURFACE FAMILIES
+   (`Aut(X_d) = {1}`, `0` SINGULARITIES, `0` BLOW-UPS!)**:
+   - **Universal Triangle-Inequality Dickson Smoothness Theorem (unconditional over `ℂ`!)**:
+     The first smooth quintic `X₅ ⊂ ℙ⁵` `ℚ(√5)` RM family in history (`D₁₀`, `116B / 216`, full
+     `820B = 410 ⊕ 410` primitive cohomology!) AND the first smooth septic `X₇ ⊂ ℙ⁵` cubic
+     `ℚ(cos 2π/7)` RM family in history (`D₁₄`, `320B / 756`, all `6666B = 2222 · 3` and all `6/6` `H^{4,0}`!).
+   - **Smooth Quintic `X₅ ⊂ ℙ⁵` `ℚ(√2)` RM Family (`D₁₆, 1neg`, `74B / 216`, `512B` RM)**:
+     Unconditional smoothness proof over `ℂ` via exact Bézout + Cauchy (`‖q‖ ≤ 29`) + `C = 10¹⁵`
+     triangle inequality!
+   - **MAXIMAL `96B == h^{3,1}(W_{σ₅}) = 96` Smooth Sextic CY4 `X₆ ⊂ ℙ⁵` `ℚ(√3)` RM Family
+     (`D₂₄, 2neg, χ = 6`)**: Unconditional smoothness for both `X₆ ⊂ ℙ⁵` and `Y_{2,6} ⊂ ℙ⁶`
+     via a 6-line Frobenius proof over **EVERY** field of characteristic 5 (`CharP K 5`, in
+     particular `\bar{𝔽}₅`, hence all of `ℂ`!)!
 
-4. **Bölüm 7 — Rapor 31 Ana Sentez Teoremi (`TEST 65`)**.
+4. **Section 7 — Report 31 Master Synthesis Theorem (`TEST 65`)**.
 -/
 
 @[expose] public section
@@ -70,18 +70,18 @@ open HodgeConjecture HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 0: Saf Cebirsel Kodim-1 Geniş Bölen, Tıkız Shimura Eğrisi & 8×8 Kongrüans Kaldırma ===
+-- === SECTION 0: Pure Algebraic Codim-1 Ample Divisor, Compact Shimura Curve & 8×8 Congruence Lifting ===
 
 section Phase114AlgebraicDivisorAndCongruenceHelpers
 
-/-- **TEOREM 0A (`su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy`)**:
-1. Her `p ≥ 3` için `SU(p, p)` Shimura çeşidinin Baily–Borel sınır eşboyutu
-   `p² - (p - 1)² = 2p - 1 ≥ 5 > 2`, Goresky–MacPherson orta sapkınlığı `2p - 2 ≥ 4 > 2`
-   (`IH²(X̄^BB) ≅ H²(X)`) ve Vogan–Zuckerman eşiği `p ≥ 3 > 2` (`dim H² = 1` ⇒ her etkin bölen
-   `ℚ`-Cartier ve kesin geniştir!).
-2. Her `D > 0` (`D : ℚ`) ve her norm-dışı `δ ∉ Nm(ℚ(√(-D))×)` için `(1, 1)` Hermityen formu
-   `(a₁² + D b₁²) - δ (a₂² + D b₂²)` `ℚ⁴` üzerinde **koşulsuz anizotroptur** (⇒ Godement
-   ölçütüyle sıfır-kusplu, tıkız Shimura eğrisi `𝒲₂(K, 1/δ)`!). -/
+/-- **THEOREM 0A (`su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy`)**:
+1. For every `p ≥ 3`, the Baily–Borel boundary codimension of the `SU(p, p)` Shimura variety is
+   `p² - (p - 1)² = 2p - 1 ≥ 5 > 2`, the Goresky–MacPherson middle perversity is `2p - 2 ≥ 4 > 2`
+   (`IH²(X̄^BB) ≅ H²(X)`), and the Vogan–Zuckerman threshold is `p ≥ 3 > 2` (`dim H² = 1` ⇒ every
+   effective divisor is `ℚ`-Cartier and strictly ample!).
+2. For every `D > 0` (`D : ℚ`) and every non-norm `δ ∉ Nm(ℚ(√(-D))×)`, the `(1, 1)` Hermitian form
+   `(a₁² + D b₁²) - δ (a₂² + D b₂²)` is **unconditionally anisotropic** over `ℚ⁴` (⇒ cuspless,
+   compact Shimura curve `𝒲₂(K, 1/δ)` by Godement's criterion!). -/
 theorem su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy :
     (∀ p : ℕ, 3 ≤ p →
       p ^ 2 - (p - 1) ^ 2 = 2 * p - 1 ∧
@@ -133,8 +133,8 @@ theorem su_pp_baily_borel_codim_and_compact_shimura_curve_anisotropy :
       field_simp [hNne]
       linear_combination hbf + N * hnum
 
-/-- `ℤ[√(-D)]` elemanlarının `ℂ` içindeki çarpımsal kapalı altkümesi: her `n × n` `ℤ[√(-D)]`
-matrisinin determinantı yine `qToC D z` biçimindedir. -/
+/-- Multiplicatively closed subset of `ℤ[√(-D)]` elements inside `ℂ`: the determinant of every `n × n`
+`ℤ[√(-D)]` matrix is again of the form `qToC D z`. -/
 private lemma exists_qToC_det_qMatToC (D : ℕ) {n : ℕ}
     (M : Matrix (Fin n) (Fin n) (ℤ × ℤ)) :
     ∃ z : ℤ × ℤ, (qMatToC D M).det = qToC D z := by
@@ -166,12 +166,12 @@ private lemma exists_qToC_det_qMatToC (D : ℕ) {n : ℕ}
   refine ⟨qScale (Equiv.Perm.sign σ : ℤ) z, ?_⟩
   simp only [qMatToC, Matrix.of_apply, hz, qToC_scale, Units.smul_def, zsmul_eq_mul]
 
-/-- **TEOREM 0B (`hermitian_congruence_sig44_and_nonsplit_of_int`)**:
-Evrensel `8 × 8` `ℤ[√(-D)]` kongrüans-imza-diskriminant kaldırma teoremi:
-`H_int` Hermityen, `P_intᴴ · H_int · P_int = diag(d_int)`, `P_int · Pinv_int = sc_pinv · I`
-(`sc_pinv ≠ 0`, `sc_H > 0`), `d_int` tam `4` pozitif / `4` negatif ve `∏ dᵢ ∉ Nm(ℚ(√(-D))×)`
-ise `H_C = sc_H⁻¹ • qMatToC D H_int` Hermityendir, kesin `(4, 4)` imzalıdır ve
-**`∀ a b : ℚ, H_C.det ≠ ((a² + D b² : ℚ) : ℂ)`** (koşulsuz bölünmemiş!). -/
+/-- **THEOREM 0B (`hermitian_congruence_sig44_and_nonsplit_of_int`)**:
+Universal `8 × 8` `ℤ[√(-D)]` congruence–signature–discriminant lifting theorem:
+If `H_int` is Hermitian, `P_intᴴ · H_int · P_int = diag(d_int)`, `P_int · Pinv_int = sc_pinv · I`
+(`sc_pinv ≠ 0`, `sc_H > 0`), `d_int` has exactly `4` positive / `4` negative entries, and `∏ dᵢ ∉ Nm(ℚ(√(-D))×)`,
+then `H_C = sc_H⁻¹ • qMatToC D H_int` is Hermitian, has exact signature `(4, 4)`, and satisfies
+**`∀ a b : ℚ, H_C.det ≠ ((a² + D b² : ℚ) : ℂ)`** (unconditionally non-split!). -/
 theorem hermitian_congruence_sig44_and_nonsplit_of_int {D : ℕ}
     (H_int P_int Pinv_int : Matrix (Fin 8) (Fin 8) (ℤ × ℤ))
     (d_int : Fin 8 → ℤ) (sc_H sc_pinv : ℤ)
@@ -263,7 +263,7 @@ theorem hermitian_congruence_sig44_and_nonsplit_of_int {D : ℕ}
     rw [hbf, hmulQ]
   exact ⟨hHermC, hCongC, hPdetNe, hPos4, hNeg4, hNonSplit⟩
 
-/-- `mod 3` Fermat inişi: `a² + 6 b² ≠ 3` (ve `a² + 15 b² ≠ 30`). -/
+/-- `mod 3` Fermat descent: `a² + 6 b² ≠ 3` (and `a² + 15 b² ≠ 30`). -/
 private lemma not_int_quadNorm_d6_3 :
     ∀ x y z : ℤ, z ≠ 0 → x ^ 2 + 6 * y ^ 2 ≠ 3 * z ^ 2 := by
   suffices h : ∀ k : ℕ, ∀ x y z : ℤ, z.natAbs = k → z ≠ 0 →
@@ -406,7 +406,7 @@ private lemma rat_not_quadNorm_of_int_r31 {D n : ℤ}
 
 end Phase114AlgebraicDivisorAndCongruenceHelpers
 
--- === BÖLÜM 1: 1. Bölünmemiş Weil 8-Katlısı: `D = 6` (`G₉₆`, 4B, `RAM = [2, 3]`, Saf `C₂₄`!) ===
+-- === SECTION 1: 1st Non-Split Weil 8-Fold: `D = 6` (`G₉₆`, 4D, `RAM = [2, 3]`, Pure `C₂₄`!) ===
 
 section Phase114_r31G96D6
 
@@ -616,11 +616,11 @@ def r31G96D6Su63InvPacked : List ℕ :=
     102757800172469881153577040861296498021209977240416714462548200853533446397533990278136859294323637610569751465246118339304104762122545098262260262690908091490065033140189616106599508085701352317160500470313519241799069145573343911989601497221372970354510059325096525264225714165326746902778291891644185301602098337777545197911264040618049031078923852582601353375551560894000852133340331488156514860852492868047504668840275727274280356529552914120756
   ]
 
-/-- **TEOREM (g96_d6_first_nonsplit_weil_eightfold_closure)**:
-`K = ℚ(√(-6))` üzerinde `G₉₆ = C₂₄ ⋊ C₂²` (`|G| = 96, d = 4, r = 7, dim_M = 4`): kesin `(4, 4)`
-imzalı bölünmemiş `H_par` (`det ∉ Nm(ℚ(√(-6))×)`), 2 değişmeli ünipotent Schmid logaritması
-(`2×2` det `-6 ≠ 0`), sıfır-yardımcılı dengeli `C₂₄` `{8, 16}` (`g(B) = 4, s = 1, n₀ = 4, m = 8`)
-ve karakteristik-0 `63 / 63` `su(4, 4)_NS` Lie cebiri (`det ≠ 0, finrank ℚ = 63`)! -/
+/-- **THEOREM (g96_d6_first_nonsplit_weil_eightfold_closure)**:
+`G₉₆ = C₂₄ ⋊ C₂²` over `K = ℚ(√(-6))` (`|G| = 96, d = 4, r = 7, dim_M = 4`): non-split `H_par` with
+exact `(4, 4)` signature (`det ∉ Nm(ℚ(√(-6))×)`), 2 commuting unipotent Schmid logarithms
+(`2×2` det `-6 ≠ 0`), zero-auxiliary balanced `C₂₄` `{8, 16}` (`g(B) = 4, s = 1, n₀ = 4, m = 8`),
+and characteristic-0 `63 / 63` `su(4, 4)_NS` Lie algebra (`det ≠ 0, finrank ℚ = 63`)! -/
 theorem g96_d6_first_nonsplit_weil_eightfold_closure :
     r31G96D6ParabolicHCᴴ = r31G96D6ParabolicHC ∧
     (qMatToC 6 r31G96D6PparInt)ᴴ * r31G96D6ParabolicHC * qMatToC 6 r31G96D6PparInt =
@@ -673,7 +673,7 @@ theorem g96_d6_first_nonsplit_weil_eightfold_closure :
 end Phase114_r31G96D6
 
 
--- === BÖLÜM 2: 2. Bölünmemiş Weil 8-Katlısı: `D = 5` (`C₂₀ ⋊ C₄`, 3B, `3/3` Schmid & `C₂₀`!) ===
+-- === SECTION 2: 2nd Non-Split Weil 8-Fold: `D = 5` (`C₂₀ ⋊ C₄`, 3D, `3/3` Schmid & `C₂₀`!) ===
 
 section Phase114_r31C20D5
 
@@ -896,11 +896,11 @@ def r31C20D5Su63InvPacked : List ℕ :=
     119884123509642579839784278130667527570560054621119385882660105499686863826560321360184076909577396905564325683474212336385303010493999386882886113747373014553260796910137731442404877418435729589477237240602673177088293883672373734667464463195639482982597986563270042742091404923712950931161004955166367212258925923524778936389468157107133145373053300186568786791028038808856897279601495470474373798201491475985353870971944119585754167697072644423720
   ]
 
-/-- **TEOREM (c20c4_d5_nonsplit_weil_eightfold_3of3_schmid_closure)**:
-`K = ℚ(√(-5))` üzerinde `C₂₀ ⋊ C₄` (`|G| = 80, d = 4, r = 6, dim_M = 3`): kesin `(4, 4)` imzalı
-bölünmemiş `H_par` (`det ∉ Nm(ℚ(√(-5))×)`), **3/3 tam periyot-ranklı** değişmeli ünipotent Schmid
-konisi (`3×3` det `100 ≠ 0`), sıfır-yardımcılı dengeli `C₂₀` `{5, 5, 15, 15}`
-(`g(B) = 3, s = 2, n₀ = 4, m = 8`) ve karakteristik-0 `63 / 63` `su(4, 4)_NS`! -/
+/-- **THEOREM (c20c4_d5_nonsplit_weil_eightfold_3of3_schmid_closure)**:
+`C₂₀ ⋊ C₄` over `K = ℚ(√(-5))` (`|G| = 80, d = 4, r = 6, dim_M = 3`): non-split `H_par` with exact
+`(4, 4)` signature (`det ∉ Nm(ℚ(√(-5))×)`), **3/3 full period-rank** commuting unipotent Schmid
+cone (`3×3` det `100 ≠ 0`), zero-auxiliary balanced `C₂₀` `{5, 5, 15, 15}`
+(`g(B) = 3, s = 2, n₀ = 4, m = 8`), and characteristic-0 `63 / 63` `su(4, 4)_NS`! -/
 theorem c20c4_d5_nonsplit_weil_eightfold_3of3_schmid_closure :
     r31C20D5ParabolicHCᴴ = r31C20D5ParabolicHC ∧
     (qMatToC 5 r31C20D5PparInt)ᴴ * r31C20D5ParabolicHC * qMatToC 5 r31C20D5PparInt =
@@ -965,7 +965,7 @@ theorem c20c4_d5_nonsplit_weil_eightfold_3of3_schmid_closure :
 end Phase114_r31C20D5
 
 
--- === BÖLÜM 3: 3. Bölünmemiş Weil 8-Katlısı: `D = 2` (`2.S₅⁻`, 3B, %100-ÉTALE `C₈ / H₄₀`!) ===
+-- === SECTION 3: 3rd Non-Split Weil 8-Fold: `D = 2` (`2.S₅⁻`, 3D, 100%-ÉTALE `C₈ / H₄₀`!) ===
 
 section Phase114_r31S5mD2
 
@@ -1164,10 +1164,10 @@ def r31S5mD2Su63InvPacked : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- **TEOREM (s5m_d2_etale_c8_nonsplit_weil_eightfold_closure)**:
-`K = ℚ(√(-2))` üzerinde `2.S₅⁻` (`|G| = 240, d = 6, r = 6, dim_M = 3`): kesin `(4, 4)` imzalı
-bölünmemiş `H_par` (`det ∉ Nm(ℚ(√(-2))×)`), rank-3 ünipotent Schmid logaritması, **%100-ÉTALE
-`C₈ / H₄₀` (`s = 0`!, `g(B) = 5, n₀ = 4, m = 8`, sıfır yardımcı irrep!)** ve `63 / 63`
+/-- **THEOREM (s5m_d2_etale_c8_nonsplit_weil_eightfold_closure)**:
+`2.S₅⁻` over `K = ℚ(√(-2))` (`|G| = 240, d = 6, r = 6, dim_M = 3`): non-split `H_par` with exact
+`(4, 4)` signature (`det ∉ Nm(ℚ(√(-2))×)`), rank-3 unipotent Schmid logarithm, **100%-ÉTALE
+`C₈ / H₄₀` (`s = 0`!, `g(B) = 5, n₀ = 4, m = 8`, zero auxiliary irreps!)**, and `63 / 63`
 `su(4, 4)_NS`! -/
 theorem s5m_d2_etale_c8_nonsplit_weil_eightfold_closure :
     r31S5mD2ParabolicHCᴴ = r31S5mD2ParabolicHC ∧
@@ -1212,7 +1212,7 @@ theorem s5m_d2_etale_c8_nonsplit_weil_eightfold_closure :
 end Phase114_r31S5mD2
 
 
--- === BÖLÜM 4: 4. Bölünmemiş Weil 8-Katlısı: `D = 15` (`G₇₂₀`, 4B, 1-Terimli `C₃₀`!) ===
+-- === SECTION 4: 4th Non-Split Weil 8-Fold: `D = 15` (`G₇₂₀`, 4D, 1-Term `C₃₀`!) ===
 
 section Phase114_r31G720D15
 
@@ -1409,10 +1409,10 @@ def r31G720D15Su63InvPacked : List ℕ :=
     42815752198544721998115294857905571796682976689877647492234389506651209509063852819810486773793097426549007606372592137799085875427845206364574048815093204834603965141579196313744737795327885531417213190163678299351126066771831321870625577724099967988944445206076463659739137649338267044446259460409909531451032734969643308442333685698287013632894912107218942230446261372819396809833196197312173550437467549751761100143945329442401609156837070864404
   ]
 
-/-- **TEOREM (g720_d15_nonsplit_weil_eightfold_closure)**:
-`K = ℚ(√(-15))` üzerinde `G₇₂₀` (`|G| = 720, d = 4, r = 7, dim_M = 4`): kesin `(4, 4)` imzalı
-bölünmemiş `H_par` (`det ∉ Nm(ℚ(√(-15))×)`), rank-2 ünipotent Schmid logaritması, 1-terimli dengeli
-`C₃₀` `{6, 12, 18, 24}` (`g(B) = 21, s = 2`) ve karakteristik-0 `63 / 63` `su(4, 4)_NS`! -/
+/-- **THEOREM (g720_d15_nonsplit_weil_eightfold_closure)**:
+`G₇₂₀` over `K = ℚ(√(-15))` (`|G| = 720, d = 4, r = 7, dim_M = 4`): non-split `H_par` with exact
+`(4, 4)` signature (`det ∉ Nm(ℚ(√(-15))×)`), rank-2 unipotent Schmid logarithm, 1-term balanced
+`C₃₀` `{6, 12, 18, 24}` (`g(B) = 21, s = 2`), and characteristic-0 `63 / 63` `su(4, 4)_NS`! -/
 theorem g720_d15_nonsplit_weil_eightfold_closure :
     r31G720D15ParabolicHCᴴ = r31G720D15ParabolicHC ∧
     (qMatToC 15 r31G720D15PparInt)ᴴ * r31G720D15ParabolicHC * qMatToC 15 r31G720D15PparInt =
@@ -1459,7 +1459,7 @@ theorem g720_d15_nonsplit_weil_eightfold_closure :
 end Phase114_r31G720D15
 
 
--- === BÖLÜM 5: 5. Bölünmemiş Weil 8-Katlısı: `D = 3` (`G₃₂`, 10B `δ = -5`, `3/3` Schmid!) ===
+-- === SECTION 5: 5th Non-Split Weil 8-Fold: `D = 3` (`G₃₂`, 10D `δ = -5`, `3/3` Schmid!) ===
 
 section Phase114_r31G32D3
 
@@ -1682,10 +1682,10 @@ def r31G32D3Su63InvPacked : List ℕ :=
     428157515350189790051242904064712203069842829113083163112385596886292321815966441426278121691673997904613052958118568067459959690340750726083542078392555590395906264144198273444088326259026065169286965165357105146748811351279987710701211476101210247165055484188397746545263314716736977622396052975827923644951234256786538354795734961803749675059482315524528473709895713764731602231891521886132376401233259677004241031409727009759561467806804529381387
   ]
 
-/-- **TEOREM (g32_d3_10D_delta5_nonsplit_weil_eightfold_closure)**:
-`K = ℚ(√(-3))` üzerinde `G₃₂` (`|G| = 155.520, d = 4, r = 13, dim_M = 10`, `δ = -5`!): kesin
-`(4, 4)` imzalı bölünmemiş `H_par` (`det ∉ Nm(ℚ(√(-3))×)`), 3 değişmeli ünipotent Schmid
-logaritması (`3×3` det `-18 ≠ 0`) ve karakteristik-0 `63 / 63` `su(4, 4)_NS`! -/
+/-- **THEOREM (g32_d3_10D_delta5_nonsplit_weil_eightfold_closure)**:
+`G₃₂` over `K = ℚ(√(-3))` (`|G| = 155.520, d = 4, r = 13, dim_M = 10`, `δ = -5`!): non-split `H_par`
+with exact `(4, 4)` signature (`det ∉ Nm(ℚ(√(-3))×)`), 3 commuting unipotent Schmid
+logarithms (`3×3` det `-18 ≠ 0`), and characteristic-0 `63 / 63` `su(4, 4)_NS`! -/
 theorem g32_d3_10D_delta5_nonsplit_weil_eightfold_closure :
     r31G32D3ParabolicHCᴴ = r31G32D3ParabolicHC ∧
     (qMatToC 3 r31G32D3PparInt)ᴴ * r31G32D3ParabolicHC * qMatToC 3 r31G32D3PparInt =
@@ -1749,11 +1749,11 @@ theorem g32_d3_10D_delta5_nonsplit_weil_eightfold_closure :
 
 end Phase114_r31G32D3
 
--- === BÖLÜM 6: Dört Yeni %100 Düzgün `X_d ⊂ ℙ⁵` (`d = 5, 6, 7`) RM Hiperyüzey Ailesi ===
+-- === SECTION 6: Four New 100% Smooth `X_d ⊂ ℙ⁵` (`d = 5, 6, 7`) RM Hypersurface Families ===
 
 section Phase114SmoothHypersurfacesP5RM
 
-/-- Her cisim üzerinde `a ^ n = 0 → a = 0` yardımcı lemması. -/
+/-- Helper lemma `a ^ n = 0 → a = 0` over any field. -/
 private lemma eq_zero_of_pow_eq_zero_r31 {K : Type*} [Field K] {a : K} {n : ℕ}
     (h : a ^ n = 0) : a = 0 := by
   induction n with
@@ -1762,9 +1762,9 @@ private lemma eq_zero_of_pow_eq_zero_r31 {K : Type*} [Field K] {a : K} {n : ℕ}
     rw [pow_succ] at h
     exact (mul_eq_zero.mp h).elim ih id
 
-/-- **Evrensel Üçgen-Eşitsizliği Yardımcı Lemması (`abs_zero_of_fast_decay_sum`)**:
-`x₀ + x₁ + x₂ + x₃ + x₄ + x₅ = 0` (`xᵢ : ℂ`) ve her `k : Fin 6` için ya `‖x_k‖ = 0` ya da
-`(4^k · ‖x_k‖)^m = u` (`m ≥ 1, u > 0`) ise tüm `x_k = 0` olur! -/
+/-- **Universal Triangle-Inequality Helper Lemma (`abs_zero_of_fast_decay_sum`)**:
+If `x₀ + x₁ + x₂ + x₃ + x₄ + x₅ = 0` (`xᵢ : ℂ`) and for every `k : Fin 6` either `‖x_k‖ = 0` or
+`(4^k · ‖x_k‖)^m = u` (`m ≥ 1, u > 0`), then all `x_k = 0`! -/
 private lemma norm_eq_zero_of_fast_decay_sum {m : ℕ} (hm : 0 < m) {u : ℝ} (_hu : 0 < u)
     (x : Fin 6 → ℂ) (hsum : ∑ k : Fin 6, x k = 0)
     (hpow : ∀ k : Fin 6, ‖x k‖ = 0 ∨ ((4 : ℝ) ^ k.val * ‖x k‖) ^ m = u) :
@@ -1810,7 +1810,7 @@ private lemma norm_eq_zero_of_fast_decay_sum {m : ℕ} (hm : 0 < m) {u : ℝ} (_
           linarith
         linarith
       exact ⟨le_of_eq hxj, fun h ↦ absurd h (by omega)⟩
-  -- `x k₀ = - ∑_{j ≠ k₀} x j`, dolayısıyla `‖x k₀‖ ≤ ∑_{j ≠ k₀} ‖x j‖ < ‖x k₀‖`!
+  -- `x k₀ = - ∑_{j ≠ k₀} x j`, hence `‖x k₀‖ ≤ ∑_{j ≠ k₀} ‖x j‖ < ‖x k₀‖`!
   have hx_eq : x k₀ = -(∑ j ∈ Finset.univ.erase k₀, x j) := by
     have hadd := Finset.add_sum_erase Finset.univ x (Finset.mem_univ k₀)
     rw [hsum] at hadd
@@ -1850,19 +1850,19 @@ private lemma norm_eq_zero_of_fast_decay_sum {m : ℕ} (hm : 0 < m) {u : ℝ} (_
     nlinarith
   linarith
 
-/-- **TEOREM 6A (`smooth_quintic_x5_d10_and_septic_x7_d14_universal_closure`)**:
-Tarihteki ilk %100 düzgün beşlik `X₅ ⊂ ℙ⁵` (`D₁₀`, `ℚ(√5)` RM, `116B / 216`) VE tarihteki ilk
-%100 düzgün yedilik `X₇ ⊂ ℙ⁵` (`D₁₄`, kübik `ℚ(cos 2π/7)` RM, `320B / 756`):
-1. `∀ CommRing R` üzerinde kesin `D₅` ve `D₇` Dickson eleme & zincir-kuralı özdeşlikleri;
-2. **`ℂ` üzerinde %100 koşulsuz düzgünlük** (sıfır `ZMod p`, sıfır Galois, saf üçgen eşitsizliği!):
-   `F₅ = D₅(s, ∑ z_k²) + ∑ (2 · 2^{3(k+1)}) z_k⁵` (`X₅`) ve
-   `F₇ = D₇(s, ∑ z_k²) + ∑ (2 · 2^{5(k+1)}) z_k⁷` (`X₇`) için `∇F = 0 ⇒ (s, z₀..z₄) = 0`!
-3. Kesin eşdeğişken Hodge ayrışımı & modüli boyutu:
+/-- **THEOREM 6A (`smooth_quintic_x5_d10_and_septic_x7_d14_universal_closure`)**:
+First 100% smooth quintic `X₅ ⊂ ℙ⁵` in history (`D₁₀`, `ℚ(√5)` RM, `116B / 216`) AND first
+100% smooth septic `X₇ ⊂ ℙ⁵` in history (`D₁₄`, cubic `ℚ(cos 2π/7)` RM, `320B / 756`):
+1. Exact `D₅` and `D₇` Dickson elimination & chain-rule identities over `∀ CommRing R`;
+2. **100% unconditional smoothness over `ℂ`** (zero `ZMod p`, zero Galois, pure triangle inequality!):
+   `∇F = 0 ⇒ (s, z₀..z₄) = 0` for `F₅ = D₅(s, ∑ z_k²) + ∑ (2 · 2^{3(k+1)}) z_k⁵` (`X₅`) and
+   `F₇ = D₇(s, ∑ z_k²) + ∑ (2 · 2^{5(k+1)}) z_k⁷` (`X₇`)!
+3. Exact equivariant Hodge decomposition & moduli dimension:
    - `X₅`: `H⁴_prim = [0, 120, 580, 120, 0] (820) = W_{σ₁}[0, 70, 270, 70, 0] (410) ⊕`
-     `W_{σ₂}[0, 50, 310, 50, 0] (410)` (`W_fix = 0`, saf `ℚ(√5)` RM!), `15 + 127 - 26 = 116 / 216`.
+     `W_{σ₂}[0, 50, 310, 50, 0] (410)` (`W_fix = 0`, pure `ℚ(√5)` RM!), `15 + 127 - 26 = 116 / 216`.
    - `X₇`: `H⁴_prim = [6, 1161, 4332, 1161, 6] (6666) = W_{σ₁}[5, 455, 1302, 455, 5] (2222) ⊕`
      `W_{σ₂}[1, 375, 1470, 375, 1] (2222) ⊕ W_{σ₃}[0, 331, 1560, 331, 0] (2222)`
-     (`W_fix = 0`, tüm `6/6` `H^{4,0}` ve tüm `6666B` üzerinde saf kübik `ℚ(cos 2π/7)` RM!),
+     (`W_fix = 0`, pure cubic `ℚ(cos 2π/7)` RM on all `6/6` `H^{4,0}` and all `6666B`!),
      `15 + 331 - 26 = 320 / 756`. -/
 theorem smooth_quintic_x5_d10_and_septic_x7_d14_universal_closure :
     (∀ {R : Type*} [CommRing R] (x₀ x₁ : R),
@@ -1876,21 +1876,21 @@ theorem smooth_quintic_x5_d10_and_septic_x7_d14_universal_closure :
         x₁ * (7 * s ^ 5 + 28 * s ^ 3 * q + 21 * s * q ^ 2) = 7 * x₀ ^ 6) ∧
       ((7 * s ^ 6 + 35 * s ^ 4 * q + 42 * s ^ 2 * q ^ 2 + 7 * q ^ 3) -
         x₀ * (7 * s ^ 5 + 28 * s ^ 3 * q + 21 * s * q ^ 2) = 7 * x₁ ^ 6)) ∧
-    -- `X₅ ⊂ ℙ⁵` (`D₁₀`, `ℚ(√5)`) `ℂ` üzerinde koşulsuz düzgünlük!
+    -- Unconditional smoothness of `X₅ ⊂ ℙ⁵` (`D₁₀`, `ℚ(√5)`) over `ℂ`!
     (∀ (s : ℂ) (z : Fin 5 → ℂ),
       let Q := ∑ k : Fin 5, z k ^ 2
       5 * s ^ 4 + 15 * s ^ 2 * Q + 5 * Q ^ 2 = 0 →
       (∀ k : Fin 5, 2 * (5 * s ^ 3 + 10 * s * Q) * z k +
         5 * ((2 * 2 ^ (3 * (k.val + 1)) : ℕ) : ℂ) * z k ^ 4 = 0) →
       s = 0 ∧ ∀ k : Fin 5, z k = 0) ∧
-    -- `X₇ ⊂ ℙ⁵` (`D₁₄`, kübik `ℚ(cos 2π/7)`) `ℂ` üzerinde koşulsuz düzgünlük!
+    -- Unconditional smoothness of `X₇ ⊂ ℙ⁵` (`D₁₄`, cubic `ℚ(cos 2π/7)`) over `ℂ`!
     (∀ (s : ℂ) (z : Fin 5 → ℂ),
       let Q := ∑ k : Fin 5, z k ^ 2
       7 * s ^ 6 + 35 * s ^ 4 * Q + 42 * s ^ 2 * Q ^ 2 + 7 * Q ^ 3 = 0 →
       (∀ k : Fin 5, 2 * (7 * s ^ 5 + 28 * s ^ 3 * Q + 21 * s * Q ^ 2) * z k +
         7 * ((2 * 2 ^ (5 * (k.val + 1)) : ℕ) : ℂ) * z k ^ 6 = 0) →
       s = 0 ∧ ∀ k : Fin 5, z k = 0) ∧
-    -- Eşdeğişken Hodge ayrışımı & modüli boyutları!
+    -- Equivariant Hodge decomposition & moduli dimensions!
     ([0, 70, 270, 70, 0].sum = 410 ∧ [0, 50, 310, 50, 0].sum = 410 ∧
       410 + 410 = 820 ∧ 70 + 50 = 120 ∧ 270 + 310 = 580 ∧
       15 + 127 - 26 = 116 ∧ Nat.choose 10 5 - 36 = 216 ∧
@@ -2101,14 +2101,14 @@ theorem smooth_quintic_x5_d10_and_septic_x7_d14_universal_closure :
           exact eq_zero_of_pow_eq_zero_r31 ((mul_eq_zero.mp hx₀_eq).resolve_left (by norm_num))
         exact ⟨by rw [← hxs, hx0', hx1, add_zero], hzk0⟩
 
-/-- **TEOREM 6B (`smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure`)**:
-%100 düzgün beşlik `X₅ ⊂ ℙ⁵` (`D₁₆, 1neg`, `ℚ(√2)` RM, `74B / 216`, `512B` saf `ℚ(√2)` RM):
-1. `D₄(x₀ + x₁, -x₀ x₁) = x₀⁴ + x₁⁴` ve kesin Bézout özdeşliği `A(q) P(q) + B(q) T(q) = 2943360`;
-2. **`ℂ` üzerinde %100 koşulsuz düzgünlük**:
-   `F₅(s, z) = D₄(s, ∑ z_k²) z₀ + z₀⁴ z₁ + z₁⁵ + 10¹⁵ (z₂⁵ + z₃⁵ + z₄⁵)` için
-   `∇F₅ = 0 ⇒ (s, z) = 0`!
-3. Kesin eşdeğişken Hodge ayrışımı (`52 + 256 + 256 + 256 = 820`, `W_{σ₁} ⊕ W_{σ₃} = 512`) &
-   modüli boyutu (`11 + 81 - 18 = 74 / 216`). -/
+/-- **THEOREM 6B (`smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure`)**:
+100% smooth quintic `X₅ ⊂ ℙ⁵` (`D₁₆, 1neg`, `ℚ(√2)` RM, `74B / 216`, `512B` pure `ℚ(√2)` RM):
+1. `D₄(x₀ + x₁, -x₀ x₁) = x₀⁴ + x₁⁴` and exact Bézout identity `A(q) P(q) + B(q) T(q) = 2943360`;
+2. **100% unconditional smoothness over `ℂ`**:
+   `∇F₅ = 0 ⇒ (s, z) = 0` for
+   `F₅(s, z) = D₄(s, ∑ z_k²) z₀ + z₀⁴ z₁ + z₁⁵ + 10¹⁵ (z₂⁵ + z₃⁵ + z₄⁵)`!
+3. Exact equivariant Hodge decomposition (`52 + 256 + 256 + 256 = 820`, `W_{σ₁} ⊕ W_{σ₃} = 512`) &
+   moduli dimension (`11 + 81 - 18 = 74 / 216`). -/
 theorem smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure :
     (∀ {R : Type*} [CommRing R] (x₀ x₁ q : R),
       ((x₀ + x₁) ^ 4 + 4 * (x₀ + x₁) ^ 2 * (-(x₀ * x₁)) + 2 * (-(x₀ * x₁)) ^ 2 = x₀ ^ 4 + x₁ ^ 4) ∧
@@ -2163,7 +2163,7 @@ theorem smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure :
         rcases mul_eq_zero.mp h1 with h2 | h2
         · exact Or.inl ((mul_eq_zero.mp h2).resolve_left (by norm_num))
         · exact Or.inr h2
-      -- Her iki alt-durumda `ε ∈ {+1, -1}` ile `D₄ = 2 ε Q²` ve `4 s² + 4 Q = 4 ε Q`!
+      -- In both subcases, `D₄ = 2 ε Q²` and `4 s² + 4 Q = 4 ε Q` with `ε ∈ {+1, -1}`!
       have heps : ∃ eps : ℂ, eps ^ 2 = 1 ∧
           s ^ 4 + 4 * s ^ 2 * Q + 2 * Q ^ 2 = 2 * eps * Q ^ 2 ∧
           4 * s ^ 2 + 4 * Q = 4 * eps * Q := by
@@ -2175,7 +2175,7 @@ theorem smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure :
       rcases heps with ⟨eps, heps2, hD4, hDQ⟩
       rw [hD4, hDQ] at hd0
       rw [hDQ] at hd1 hd2 hd3 hd4
-      -- Şeffaf olmayan ölçeklenmiş serbest değişkenler (`Q = q z₀²`, `z_k = u_k z₀`)!
+      -- Opaque scaled free variables (`Q = q z₀²`, `z_k = u_k z₀`)!
       have hz02 : z₀ ^ 2 ≠ 0 := pow_ne_zero 2 hz0
       have hz04 : z₀ ^ 4 ≠ 0 := pow_ne_zero 4 hz0
       obtain ⟨q, hQ_eq⟩ : ∃ q : ℂ, Q = q * z₀ ^ 2 := ⟨Q / z₀ ^ 2, by field_simp [hz0]⟩
@@ -2207,7 +2207,7 @@ theorem smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure :
           linear_combination h0
         linear_combination 4 * hqsum + (2 * u₁ - eps * q * (q + 4)) * hu1_eq +
           q ^ 2 * (q + 4) ^ 2 * heps2
-      -- Cauchy sınırı: `‖q‖ ≤ 29`!
+      -- Cauchy bound: `‖q‖ ≤ 29`!
       have hq_le : ‖q‖ ≤ 29 := by
         by_contra hgt
         push Not at hgt
@@ -2263,7 +2263,7 @@ theorem smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure :
           linarith
         have hr := hr_step ‖q‖ hgt
         linarith
-      -- Bézout alt sınırı: `‖4 q - 4 - q² (q + 4)²‖ ≥ 2943360 / 185534861678469`!
+      -- Bézout lower bound: `‖4 q - 4 - q² (q + 4)²‖ ≥ 2943360 / 185534861678469`!
       have hBez : (-681984 - 569736 * q + 1340136 * q ^ 2 + 2976660 * q ^ 3 +
           2087460 * q ^ 4 + 676710 * q ^ 5 + 104580 * q ^ 6 + 6255 * q ^ 7) *
           (4 * q - 4 - q ^ 2 * (q + 4) ^ 2) = 2943360 := by
@@ -2296,7 +2296,7 @@ theorem smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure :
         rw [hT_eq, norm_mul, norm_mul, Complex.norm_ofNat, Complex.norm_ofNat] at hn
         have hnonneg : 0 ≤ 4 * ‖u₂ ^ 2 + u₃ ^ 2 + u₄ ^ 2‖ := by positivity
         nlinarith
-      -- Üst sınır: `‖u_k‖³ ≤ (8 · 29) / (5 · 10¹⁵)` (`k = 2, 3, 4`)!
+      -- Upper bound: `‖u_k‖³ ≤ (8 · 29) / (5 · 10¹⁵)` (`k = 2, 3, 4`)!
       have heps_n : ‖eps‖ = 1 := by
         have h1 := congrArg norm heps2
         rw [norm_pow, norm_one] at h1
@@ -2329,7 +2329,7 @@ theorem smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure :
       have hc2 := hu_cube u₂ (by rwa [← hz2_eq])
       have hc3 := hu_cube u₃ (by rwa [← hz3_eq])
       have hc4 := hu_cube u₄ (by rwa [← hz4_eq])
-      -- Her `k ∈ {2, 3, 4}` için `‖u_k²‖ ≤ 13 / 10¹⁰` (`(13/10¹⁰)³ = 2197/10³⁰ > 2152.96/10³⁰`)!
+      -- `‖u_k²‖ ≤ 13 / 10¹⁰` for every `k ∈ {2, 3, 4}` (`(13/10¹⁰)³ = 2197/10³⁰ > 2152.96/10³⁰`)!
       have hsmall : ∀ t : ℝ, t ^ 3 ≤ ((8 * 29 : ℝ) / (5 * 10 ^ 15)) ^ 2 →
           t ≤ 13 / 10 ^ 10 := by
         intro t hle
@@ -2348,24 +2348,24 @@ theorem smooth_quintic_x5_d16_qsqrt2_smoothness_and_hodge_closure :
         linarith
       linarith
 
-/-- **TEOREM 6C (`smooth_sextic_x6_d24_maximal_96D_qsqrt3_char5_smoothness_closure`)**:
-MAKSİMAL `96B == h^{3,1}(W_{σ₅}) = 96` %100 düzgün altılık CY4 `X₆ ⊂ ℙ⁵` (`D₂₄, 2neg, χ = 6`,
-`ℚ(√3)` RM, `1042B` saf `ℚ(√3)` RM):
-1. `D₆(x₀ + x₁, -x₀ x₁) = x₀⁶ + x₁⁶` ve `∂D₆/∂s = 6 s (s² + Q)(s² + 3 Q)`;
-2. **Karakteristik 5'teki HER cisim `K` (özellikle `\bar{𝔽}₅`, dolayısıyla tüm `ℂ`!) üzerinde
-   koşulsuz düzgünlük (6 satırlık Frobenius kanıtı!)**:
+/-- **THEOREM 6C (`smooth_sextic_x6_d24_maximal_96D_qsqrt3_char5_smoothness_closure`)**:
+MAXIMAL `96B == h^{3,1}(W_{σ₅}) = 96` 100% smooth sextic CY4 `X₆ ⊂ ℙ⁵` (`D₂₄, 2neg, χ = 6`,
+`ℚ(√3)` RM, `1042B` pure `ℚ(√3)` RM):
+1. `D₆(x₀ + x₁, -x₀ x₁) = x₀⁶ + x₁⁶` and `∂D₆/∂s = 6 s (s² + Q)(s² + 3 Q)`;
+2. **Unconditional smoothness over EVERY field `K` of characteristic 5 (in particular `\bar{𝔽}₅`, hence all of `ℂ`!)
+   (6-line Frobenius proof!)**:
+   `∇F₆ = 0 ⇒ (s, z₀, z₁, z₂, z₃, z₄) = 0` for
    `Q₂(z) = z₀ z₁ + z₂ z₃ + z₄²`,
-   `F₆(s, z) = D₆(s, Q₂) + 2 z₀⁵ z₂ + z₁⁵ z₃ + z₂⁵ z₁ + z₃⁵ z₀ + z₄⁵ z₀ + z₄⁵ z₁`
-   için `∇F₆ = 0 ⇒ (s, z₀, z₁, z₂, z₃, z₄) = 0`!
-3. Kesin eşdeğişken Hodge ayrışımı & **MAKSİMAL BİLEŞEN EŞİTLİĞİ (`96 == h^{3,1}(W_{σ₅})`)**:
+   `F₆(s, z) = D₆(s, Q₂) + 2 z₀⁵ z₂ + z₁⁵ z₃ + z₂⁵ z₁ + z₃⁵ z₀ + z₄⁵ z₀ + z₄⁵ z₁`!
+3. Exact equivariant Hodge decomposition & **MAXIMAL COMPONENT EQUALITY (`96 == h^{3,1}(W_{σ₅})`)**:
    `H⁴_prim(X₆) = 5 · 521 = 2605`, `W_{σ₅} = [1, 96, 327, 96, 1] (521)`,
-   `W_{σ₁} = [0, 104, 313, 104, 0] (521)`, modüli boyutu `9 + 101 - 14 = 96 == h^{3,1}(W_{σ₅})`! -/
+   `W_{σ₁} = [0, 104, 313, 104, 0] (521)`, moduli dimension `9 + 101 - 14 = 96 == h^{3,1}(W_{σ₅})`! -/
 theorem smooth_sextic_x6_d24_maximal_96D_qsqrt3_char5_smoothness_closure :
     (∀ {R : Type*} [CommRing R] (x₀ x₁ s q : R),
       ((x₀ + x₁) ^ 6 + 6 * (x₀ + x₁) ^ 4 * (-(x₀ * x₁)) +
         9 * (x₀ + x₁) ^ 2 * (-(x₀ * x₁)) ^ 2 + 2 * (-(x₀ * x₁)) ^ 3 = x₀ ^ 6 + x₁ ^ 6) ∧
       (6 * s ^ 5 + 24 * s ^ 3 * q + 18 * s * q ^ 2 = 6 * s * (s ^ 2 + q) * (s ^ 2 + 3 * q))) ∧
-    -- Karakteristik 5'teki HER cisim `K` (tüm `\bar{𝔽}₅`) üzerinde `0` tekillik ⇒ `ℂ`'de düzgün!
+    -- `0` singularities over EVERY field `K` of characteristic 5 (all of `\bar{𝔽}₅`) ⇒ smooth over `ℂ`!
     (∀ {K : Type*} [Field K] [CharP K 5] (s z₀ z₁ z₂ z₃ z₄ : K),
       let Q := z₀ * z₁ + z₂ * z₃ + z₄ ^ 2
       let dQ := s ^ 4 + 3 * s ^ 2 * Q + Q ^ 2
@@ -2389,7 +2389,7 @@ theorem smooth_sextic_x6_d24_maximal_96D_qsqrt3_char5_smoothness_closure :
       have : ((2 : ℕ) : K) ≠ 0 := by
         rw [ne_eq, CharP.cast_eq_zero_iff K 5]; decide
       simpa using this
-    -- Her 3 `hds` dalında `dQ² = Q⁴` (çünkü `dQ = ±Q²`!)
+    -- `dQ² = Q⁴` in all 3 `hds` branches (since `dQ = ±Q²`!)
     have hdQ_sq : dQ ^ 2 = Q ^ 4 := by
       rcases mul_eq_zero.mp hds with h1 | h3
       · rcases mul_eq_zero.mp h1 with hs0 | hs1
@@ -2470,20 +2470,20 @@ theorem smooth_sextic_x6_d24_maximal_96D_qsqrt3_char5_smoothness_closure :
 
 end Phase114SmoothHypersurfacesP5RM
 
--- === BÖLÜM 7: Faz 114 (Rapor 31) Ana Sentez Teoremi ===
+-- === SECTION 7: Phase 114 (Report 31) Master Synthesis Theorem ===
 
 section Phase114MasterSynthesis
 
-/-- **TEOREM 7 (`phase114_first_nonsplit_weil_eightfolds_and_smooth_Xd_rm_master_synthesis`)**:
-Faz 114 (Rapor 31) ana sentez teoremi:
-1. Saf cebirsel `SU(p, p)` (`p ≥ 3`) kodim-1 geniş bölen + anizotrop tıkız Shimura eğrisi teoremi;
-2. Beş farklı sanal karesel cisim (`D ∈ {6, 5, 2, 15, 3}`) üzerinde **tarihteki ilk Hodge-genel
-   bölünmemiş Weil 8-katlıları** (`G₉₆` 4B, `C₂₀ ⋊ C₄` 3B `3/3` Schmid, `2.S₅⁻` 3B %100-étale `C₈`,
-   `G₇₂₀` 4B, `G₃₂` 10B `δ = -5`): her birinde kesin `(4, 4)` imzası, koşulsuz `det ∉ Nm(K×)`,
-   değişmeli ünipotent Schmid konisi ve karakteristik-0 **`finrank ℚ = 63 / 63`** `su(4, 4)_NS`!
-3. Dört yeni %100 düzgün `X_d ⊂ ℙ⁵` (`d = 5, 6, 7`) RM hiperyüzey ailesi (`X₅` `116B` `ℚ(√5)`,
-   `X₅` `74B` `ℚ(√2)`, maksimal `X₆` `96B == h^{3,1}(W_{σ₅})` `ℚ(√3)`, `X₇` `320B` kübik
-   `ℚ(cos 2π/7)`): tümü `ℂ` üzerinde koşulsuz düzgünlük kanıtlı! -/
+/-- **THEOREM 7 (`phase114_first_nonsplit_weil_eightfolds_and_smooth_Xd_rm_master_synthesis`)**:
+Phase 114 (Report 31) master synthesis theorem:
+1. Purely algebraic `SU(p, p)` (`p ≥ 3`) codim-1 ample divisor + anisotropic compact Shimura curve theorem;
+2. Over five distinct imaginary quadratic fields (`D ∈ {6, 5, 2, 15, 3}`), **the first Hodge-generic
+   nonsplit Weil 8-folds in history** (`G₉₆` 4D, `C₂₀ ⋊ C₄` 3D `3/3` Schmid, `2.S₅⁻` 3D 100%-étale `C₈`,
+   `G₇₂₀` 4D, `G₃₂` 10D `δ = -5`): each with exact `(4, 4)` signature, unconditional `det ∉ Nm(K×)`,
+   commutative unipotent Schmid cone, and characteristic-0 **`finrank ℚ = 63 / 63`** `su(4, 4)_NS`!
+3. Four new 100% smooth `X_d ⊂ ℙ⁵` (`d = 5, 6, 7`) RM hypersurface families (`X₅` `116D` `ℚ(√5)`,
+   `X₅` `74D` `ℚ(√2)`, maximal `X₆` `96D == h^{3,1}(W_{σ₅})` `ℚ(√3)`, `X₇` `320D` cubic
+   `ℚ(cos 2π/7)`): all with unconditional smoothness proved over `ℂ`! -/
 theorem phase114_first_nonsplit_weil_eightfolds_and_smooth_Xd_rm_master_synthesis :
     (∀ (D δ : ℚ), 0 < D → (∀ a b : ℚ, a ^ 2 + D * b ^ 2 ≠ δ) →
       ∀ a₁ b₁ a₂ b₂ : ℚ,

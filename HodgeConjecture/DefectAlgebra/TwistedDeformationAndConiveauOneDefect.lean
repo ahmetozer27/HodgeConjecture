@@ -10,45 +10,44 @@ public import HodgeConjecture.DefectAlgebra.MukaiChernIntegralityAndDerivedDesce
 public import HodgeConjecture.Research.GeneralKunnethAndExternalCycleProduct
 
 /-!
-# Faz 55B: Bükümlü `Ext²₀` / `WIT-k` Yarı-Düzenlilik & 3-Katlı `N¹H³ × C` Resmi Clay Köprüsü
+# Phase 55B: Twisted `Ext²₀` / `WIT-k` Semiregularity & 3-Fold `N¹H³ × C` Formal Clay Bridge
 
-Bu bağımsız modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`,
-`0` özel `axiom`, `0 opaque`), Faz 55A'nın eğri/bükümlü Weil 6-katlı paradigma geçişi ile
-Faz 55D'nin `d = 70 #3* → X_{70}³ × C_{210}` 3-katlı-eğri indirgemesini tek çatı altında resmi
-sıfır-serbest-alanlı **`ClayMillenniumHodgeConjecture`** hedefine bağlar:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`,
+`0` custom `axiom`, `0 opaque`), this standalone module unifies Phase 55A's curved/twisted Weil 6-fold
+paradigm shift and Phase 55D's `d = 70 #3* → X_{70}³ × C_{210}` 3-fold-curve reduction under a single
+roof, connecting them to the formal zero-free-field **`ClayMillenniumHodgeConjecture`** target:
 
-1. **Bölüm 1 — Bükümlü `Ext²₀` / `WIT-k` Kusur Çöküşü (Düz `15(r² - 1) > 480` Duvarından Kaçış)**:
-   - `twisted_ext2_peirce_finrank_le_restricted_ker`: Tüm gerçek deformasyon engelleri bükümlü
-     altuzay `E_tw ≤ D.obsSpace` içine düştüğünde Peirce hayalet + köprü boyutu düz çekirdekle
-     değil **`dim_ℚ(ker(σ|_{E_tw}))`** ile üstten sınırlanır.
-   - `twisted_ext2_subspace_semireg_injective_kills_birth_phantom`: Çevre düz uzayda
-     `ker(D.sigma) ≠ ⊥` olsa dahi (`15(r² - 1) > 480`!), `ker(σ|_{E_tw}) = ⊥` sağlanırsa
-     `e_birth = 0`, `e_Ph(A_t) = 0`, `P(A_t) = ⊥` ve `R_t = ⊤` koşulsuz çıkar!
-   - `mukai_semihomogeneous_multiBlock_ext2_dimension_bound`: `k`-bloklu Mukai yarı-homojen
-     demette (`Ext²(E_i, E_j) = 0`, `i ≠ j`) gerçek izsiz `Ext²₀` boyutu `15(k - 1)` olup
-     toplam rank `r`'den bağımsızdır (`15(k - 1) ≤ 480 ↔ k ≤ 33`)!
-   - `twisted_ext2_escape_from_flat_rank_ge_six_wall_witness`: `dim D.obsSpace = 525 > 480`
-     (düz `r = 6` 15. NO-GO duvarı!) üzerinde `dim E_tw = 16`, `ker(σ|_{E_tw}) = ⊥` ile
-     `e_birth = 0` ve `e_Ph(A_t) = 0` sağlayan açık tanık!
+1. **Section 1 — Twisted `Ext²₀` / `WIT-k` Defect Collapse (Escaping the Flat `15(r² - 1) > 480` Wall)**:
+   - `twisted_ext2_peirce_finrank_le_restricted_ker`: Whenever all genuine deformation obstructions
+     fall into a twisted subspace `E_tw ≤ D.obsSpace`, the Peirce phantom + bridge dimension is
+     upper-bounded not by the flat kernel, but by **`dim_ℚ(ker(σ|_{E_tw}))`**.
+   - `twisted_ext2_subspace_semireg_injective_kills_birth_phantom`: Even if `ker(D.sigma) ≠ ⊥`
+     in the ambient flat space (`15(r² - 1) > 480`!), once `ker(σ|_{E_tw}) = ⊥` holds,
+     `e_birth = 0`, `e_Ph(A_t) = 0`, `P(A_t) = ⊥`, and `R_t = ⊤` follow unconditionally!
+   - `mukai_semihomogeneous_multiBlock_ext2_dimension_bound`: For a `k`-block Mukai semihomogeneous
+     bundle (`Ext²(E_i, E_j) = 0`, `i ≠ j`), the actual traceless `Ext²₀` dimension is `15(k - 1)`,
+     independent of total rank `r` (`15(k - 1) ≤ 480 ↔ k ≤ 33`)!
+   - `twisted_ext2_escape_from_flat_rank_ge_six_wall_witness`: Explicit witness on
+     `dim D.obsSpace = 525 > 480` (flat `r = 6` NO-GO wall #15!) with `dim E_tw = 16`,
+     `ker(σ|_{E_tw}) = ⊥`, yielding `e_birth = 0` and `e_Ph(A_t) = 0`!
 
-2. **Bölüm 2 — 3-Katlı × Eğri Genelleştirilmiş Hodge (`N¹H³(Y³) ⊗ H¹(C)`) Resmi Clay Köprüsü**:
-   - `threefold_curve_coniveauOne_gysin_algebraicity`: 3-katlı `Y³`'te coniveau-1 `N¹H³(Y³)`
-     sınıflarını taşıyan her düzgün projektif yüzey `S²` (`dim = 2`, Abel–Jacobi eğri ailesinin
-     toplam uzayı!) ve eğri `C` (`dim = 1`) için `S² × C` bir **3-katlıdır** (`dim = 3`);
-     herhangi bir `f : S² × C ⟶ Y³ × C` morfizması altında `S² × C` üzerindeki her `(1,1)` Hodge
-     sınıfının (`clay_lefschetz_one_one_unconditional 3` ile!) Gysin ileri-itimi koşulsuz olarak
-     `canonicalAlgebraicClasses (3 + 1) (Y³ × C) 2` içindedir!
-   - `threefold_curve_morphism_product_gysin_algebraicity`: `g : S² ⟶ Y³` morfizmasından kurulan
-     çarpım morfizması `g × id_C : S² × C ⟶ Y³ × C` altında her `β ∈ Hdg¹(S² × C)` sınıfının
-     ileri-itimi `Alg²(Y³ × C)` içindedir!
-   - `fourfold_finite_pushforward_and_coniveauOne_threefold_algebraicity`: `π : Z⁴ ⟶ X⁴`
-     morfizması altında `π_*(γ_Z) = c • α` (`c ≠ 0`) ve `γ_Z = β_alg + f_*(η)` (`T³` 3-katlısı,
-     `η ∈ Hdg¹(T³)`) ise **`α ∈ canonicalAlgebraicClasses 4 X⁴ 2`**!
-   - `fourfold_coniveauOne_threefold_kills_mukai_phantom_slice`: Aynı koşullar altında `α`
-     sınıfının `geometricMukaiChernDefectAlgebra` içindeki derece-2 hayalet dilimini öldürdüğü
-     kanıtlanır.
+2. **Section 2 — 3-Fold × Curve Generalized Hodge (`N¹H³(Y³) ⊗ H¹(C)`) Formal Clay Bridge**:
+   - `threefold_curve_coniveauOne_gysin_algebraicity`: For every smooth projective surface `S²`
+     carrying coniveau-1 classes `N¹H³(Y³)` on a 3-fold `Y³` (`dim = 2`, total space of the
+     Abel–Jacobi curve family!) and curve `C` (`dim = 1`), `S² × C` is a **3-fold** (`dim = 3`);
+     under any morphism `f : S² × C ⟶ Y³ × C`, the Gysin pushforward of every `(1,1)` Hodge class
+     on `S² × C` (via `clay_lefschetz_one_one_unconditional 3`!) lies unconditionally in
+     `canonicalAlgebraicClasses (3 + 1) (Y³ × C) 2`!
+   - `threefold_curve_morphism_product_gysin_algebraicity`: Under the product morphism
+     `g × id_C : S² × C ⟶ Y³ × C` built from `g : S² ⟶ Y³`, the pushforward of every class
+     `β ∈ Hdg¹(S² × C)` lies in `Alg²(Y³ × C)`!
+   - `fourfold_finite_pushforward_and_coniveauOne_threefold_algebraicity`: Under a morphism
+     `π : Z⁴ ⟶ X⁴`, if `π_*(γ_Z) = c • α` (`c ≠ 0`) and `γ_Z = β_alg + f_*(η)` (`T³` a 3-fold,
+     `η ∈ Hdg¹(T³)`), then **`α ∈ canonicalAlgebraicClasses 4 X⁴ 2`**!
+   - `fourfold_coniveauOne_threefold_kills_mukai_phantom_slice`: Under the same hypotheses, `α`
+     is proved to kill the degree-2 phantom slice in `geometricMukaiChernDefectAlgebra`.
 
-3. **Bölüm 3 — Faz 55B Ana Sentezi**: Bükümlü `Ext²₀` + 3-katlı `N¹H³` resmi Clay sentezi.
+3. **Section 3 — Phase 55B Master Synthesis**: Twisted `Ext²₀` + 3-fold `N¹H³` formal Clay synthesis.
 -/
 
 @[expose] public section
@@ -63,17 +62,18 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Bükümlü Ext²₀ / WIT-k Yarı-Düzenlilik & Düz 15(r²-1) Duvarından Kaçış ===
+-- === SECTION 1: Twisted Ext²₀ / WIT-k Semiregularity & Escaping the Flat 15(r²-1) Wall ===
 
 section TwistedExt2Semiregularity
 
-/-- **BÜKÜMLÜ `Ext²₀` PEİRCE–ÇEKİRDEK SINIRI (`twisted_ext2_peirce_finrank_le_restricted_ker`)**:
-Her `D : DeformationDefectAlgebra` ve her bükümlü engel altuzayı `E_tw : Submodule ℚ D.obsSpace`
-için, tüm yatay coniveau engelleri `E_tw` içine düşüyorsa (`∀ r ∈ R_hor, D.ob r ∈ E_tw`):
+/-- **TWISTED `Ext²₀` PEIRCE–KERNEL BOUND (`twisted_ext2_peirce_finrank_le_restricted_ker`)**:
+For every `D : DeformationDefectAlgebra` and every twisted obstruction subspace
+`E_tw : Submodule ℚ D.obsSpace`, if all horizontal coniveau obstructions fall inside `E_tw`
+(`∀ r ∈ R_hor, D.ob r ∈ E_tw`):
 1. `im(horRightOb) ≤ E_tw ⊓ ker(D.sigma)`,
 2. `dim_ℚ(im(horRightOb)) ≤ dim_ℚ(ker(D.sigma.domRestrict E_tw))`,
-3. Özel lifte `D.base.phantomIdempotent = 0` iken deforme 4-blok Peirce boyutu
-   **`dim_ℚ(P(A_t)) + dim_ℚ(B₁₂(A_t)) ≤ dim_ℚ(ker(D.sigma.domRestrict E_tw))`**! -/
+3. When `D.base.phantomIdempotent = 0` on the special fiber, the deformed 4-block Peirce dimension
+   satisfies **`dim_ℚ(P(A_t)) + dim_ℚ(B₁₂(A_t)) ≤ dim_ℚ(ker(D.sigma.domRestrict E_tw))`**! -/
 theorem twisted_ext2_peirce_finrank_le_restricted_ker
     (D : DeformationDefectAlgebra.{u})
     (E_tw : Submodule ℚ D.obsSpace)
@@ -107,12 +107,12 @@ theorem twisted_ext2_peirce_finrank_le_restricted_ker
   have hpeirce := (D.deformation_peirce_finrank_le_ker_semireg_of_specialFiber_zero h0).1
   omega
 
-/-- **BÜKÜMLÜ `Ext²₀` ENJEKTİFLİĞİ DOĞUM HAYALETİNİ ÖLDÜRÜR
+/-- **TWISTED `Ext²₀` INJECTIVITY KILLS THE BIRTH PHANTOM
 (`twisted_ext2_subspace_semireg_injective_kills_birth_phantom`)**:
-Çevre düz uzayda `LinearMap.ker D.sigma ≠ ⊥` olsa dahi (ör. `r ≥ 6` düz 15. NO-GO duvarı!),
-özel lifte `D.base.phantomIdempotent = 0`, tüm yatay engeller `E_tw` içinde ve
-**`LinearMap.ker (D.sigma.domRestrict E_tw) = ⊥`** ise:
-1. Her `r ∈ R_hor` için `D.ob r = 0` ve `D.deformedRightIdeal = ⊤`,
+Even if `LinearMap.ker D.sigma ≠ ⊥` in the ambient flat space (e.g. flat `r ≥ 6` NO-GO wall #15!),
+if `D.base.phantomIdempotent = 0` on the special fiber, all horizontal obstructions lie in `E_tw`, and
+**`LinearMap.ker (D.sigma.domRestrict E_tw) = ⊥`**, then:
+1. For every `r ∈ R_hor`, `D.ob r = 0` and `D.deformedRightIdeal = ⊤`,
 2. **`D.deformedAlgebra.phantomIdempotent = 0`**, **`D.birthPhantomIdempotent = 0`**,
    **`D.deformedAlgebra.phantomSector = ⊥`**! -/
 theorem twisted_ext2_subspace_semireg_injective_kills_birth_phantom
@@ -147,14 +147,14 @@ theorem twisted_ext2_subspace_semireg_injective_kills_birth_phantom
     D.birthPhantomIdempotent_properties.2.2.2.2.2.2.2.mpr (hRT.trans hHorTop.symm)
   exact ⟨hob0, hpT, hB0, D.deformedAlgebra.phantomSector_eq_bot_iff.1.mpr hpT, hRT⟩
 
-/-- **MUKAİ YARI-HOMOJEN ÇOK-BLOKLU `Ext²₀` BOYUT YASASI
+/-- **MUKAI SEMIHOMOGENEOUS MULTI-BLOCK `Ext²₀` DIMENSION LAW
 (`mukai_semihomogeneous_multiBlock_ext2_dimension_bound`)**:
-Abelyen 6-katlıda (`h^{0,2} = 15`, değer kümesi `480`):
-1. Herhangi bir `k ≥ 1` yarı-homojen toplananlı demette (`Ext²(E_i, E_j) = 0`, `i ≠ j`) gerçek
-   izsiz köşegen `Ext²₀` boyutu `15 * (k - 1)` olup **`15 * (k - 1) ≤ 480 ↔ k ≤ 33`**!
-2. Toplam rank `r ≥ 6` için düz `15 * (r² - 1) > 480` 15. NO-GO duvarı geçerliyken, `1 ≤ k ≤ 33`
-   sağlayan her `r ≥ 6` yarı-homojen ayrışımında `15 * (k - 1) ≤ 480 < 15 * (r² - 1)` kesin olarak
-   sağlanır (eğri modelde `r ≥ 6` penceresi açıktır)! -/
+On an abelian 6-fold (`h^{0,2} = 15`, codomain dimension `480`):
+1. For any bundle with `k ≥ 1` semihomogeneous summands (`Ext²(E_i, E_j) = 0`, `i ≠ j`), the actual
+   traceless diagonal `Ext²₀` dimension is `15 * (k - 1)`, and **`15 * (k - 1) ≤ 480 ↔ k ≤ 33`**!
+2. While the flat `15 * (r² - 1) > 480` NO-GO wall #15 holds for total rank `r ≥ 6`, in every `r ≥ 6`
+   semihomogeneous decomposition satisfying `1 ≤ k ≤ 33`, `15 * (k - 1) ≤ 480 < 15 * (r² - 1)` holds
+   strictly (the `r ≥ 6` window is open in the curved model)! -/
 theorem mukai_semihomogeneous_multiBlock_ext2_dimension_bound (k r : ℕ) (hk : 1 ≤ k) :
     (15 * (k - 1) ≤ 480 ↔ k ≤ 33) ∧
     (k ≤ 33 → 6 ≤ r → 15 * (k - 1) ≤ 480 ∧ 480 < 15 * (r * r - 1)) := by
@@ -162,15 +162,15 @@ theorem mukai_semihomogeneous_multiBlock_ext2_dimension_bound (k r : ℕ) (hk : 
   have hrr : 36 ≤ r * r := by nlinarith
   omega
 
-/-- **SOMUT `r = 6` DÜZ `525 > 480` DUVARINDAN BÜKÜMLÜ `16 < 480` KAÇIŞ TANIĞI
+/-- **CONCRETE TWISTED `16 < 480` ESCAPE WITNESS FROM THE `r = 6` FLAT `525 > 480` WALL
 (`twisted_ext2_escape_from_flat_rank_ge_six_wall_witness`)**:
-Sıfır hayaletli herhangi bir taban `A₀` (`A₀.phantomIdempotent = 0`) üzerinde:
-`obsSpace = Fin 525 → ℚ` (`dim = 525 = 15·(6² - 1) > 480`!) ve `semiSpace = Fin 480 → ℚ`
-(`dim = 480`, 15. NO-GO değer kümesi!) alınarak kurulan açık `DeformationDefectAlgebra D` için:
-1. Düz ortamda **`45 ≤ dim_ℚ(ker D.sigma)`** (`ker D.sigma ≠ ⊥`, düz 15. NO-GO duvarına çarpar!),
-2. `E_tw` (`dim = 16`, ilk `16` koordinat — `r = 6 direct_sum_M54A_SU22` bükümlü çekirdek modeli!)
-   üzerinde **`LinearMap.ker (D.sigma.domRestrict E_tw) = ⊥`**,
-3. Dolayısıyla düz `ker(σ) ≠ ⊥` olmasına rağmen **`D.birthPhantomIdempotent = 0`** ve
+Over any zero-phantom base `A₀` (`A₀.phantomIdempotent = 0`), for the explicit
+`DeformationDefectAlgebra D` built with `obsSpace = Fin 525 → ℚ` (`dim = 525 = 15·(6² - 1) > 480`!)
+and `semiSpace = Fin 480 → ℚ` (`dim = 480`, NO-GO #15 codomain!):
+1. In the flat ambient space, **`45 ≤ dim_ℚ(ker D.sigma)`** (`ker D.sigma ≠ ⊥`, hitting flat NO-GO wall #15!),
+2. On `E_tw` (`dim = 16`, first `16` coordinates — `r = 6 direct_sum_M54A_SU22` twisted kernel model!),
+   **`LinearMap.ker (D.sigma.domRestrict E_tw) = ⊥`**,
+3. Therefore, despite `ker(σ) ≠ ⊥` in the flat setting, **`D.birthPhantomIdempotent = 0`** and
    **`D.deformedAlgebra.phantomIdempotent = 0`**! -/
 theorem twisted_ext2_escape_from_flat_rank_ge_six_wall_witness
     (A₀ : ConiveauStarAlgebra.{0}) (h0 : A₀.phantomIdempotent = 0) :
@@ -247,19 +247,19 @@ theorem twisted_ext2_escape_from_flat_rank_ge_six_wall_witness
 
 end TwistedExt2Semiregularity
 
--- === BÖLÜM 2: 3-Katlı × Eğri Genelleştirilmiş Hodge (N¹H³ ⊗ H¹) Resmi Clay Köprüsü ===
+-- === SECTION 2: 3-Fold × Curve Generalized Hodge (N¹H³ ⊗ H¹) Formal Clay Bridge ===
 
 section ThreefoldCurveConiveauOneClayBridge
 
-/-- **3-KATLI × EĞRİ CONİVEAU-1 GYSİN CEBİRSELLİK TEOREMİ
+/-- **3-FOLD × CURVE CONIVEAU-1 GYSIN ALGEBRAICITY THEOREM
 (`threefold_curve_coniveauOne_gysin_algebraicity`)**:
-3-katlı `Y³`'te coniveau-1 (`N¹H³(Y³)`) sınıflarını taşıyan her düzgün projektif yüzey `S²`
-(`dim = 2`, Abel–Jacobi eğri ailesinin toplam uzayı), düzgün projektif 3-katlı `Y³` (`dim = 3`),
-düzgün projektif eğri `C` (`dim = 1`) ve her `Spec ℂ`-morfizması `f : S² × C ⟶ Y³ × C` için:
-`S² × C` 3-katlısı (`dim = 2 + 1 = 3`) üzerindeki **HER `(1,1)` Hodge sınıfı** `β ∈ Hdg¹(S² × C)`
-(koşulsuz Lefschetz `(1,1)` teoremiyle!) `f_*` altında (`2·3 - 2 = 4 = 2·4 - 4`) doğrudan
-**`Y³ × C` 4-katlısının** resmi cebirsel sınıfları
-**`canonicalAlgebraicClasses (3 + 1) (Y³ × C) 2`** içine düşer! -/
+For every smooth projective surface `S²` carrying coniveau-1 (`N¹H³(Y³)`) classes on a 3-fold `Y³`
+(`dim = 2`, total space of the Abel–Jacobi curve family), smooth projective 3-fold `Y³` (`dim = 3`),
+smooth projective curve `C` (`dim = 1`), and every `Spec ℂ`-morphism `f : S² × C ⟶ Y³ × C`:
+**EVERY `(1,1)` Hodge class** `β ∈ Hdg¹(S² × C)` on the 3-fold `S² × C` (`dim = 2 + 1 = 3`)
+(by the unconditional Lefschetz `(1,1)` theorem!) lands directly under `f_*` (`2·3 - 2 = 4 = 2·4 - 4`) in the
+formal algebraic classes **`canonicalAlgebraicClasses (3 + 1) (Y³ × C) 2`**
+of the **`Y³ × C` 4-fold**! -/
 theorem threefold_curve_coniveauOne_gysin_algebraicity
     {S Y C : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})
@@ -285,12 +285,12 @@ theorem threefold_curve_coniveauOne_gysin_algebraicity
     (d_Y := 2 + 1) (d_X := 3 + 1) (q := 1) (p_X := 2) f hf
     (by omega) (by omega) (by omega) hβ_alg
 
-/-- **YÜZEY-3-KATLI MORFİZMA ÇARPIMI (`g × id_C : S² × C ⟶ Y³ × C`) CEBİRSELLİĞİ
+/-- **SURFACE-TO-3-FOLD MORPHISM PRODUCT (`g × id_C : S² × C ⟶ Y³ × C`) ALGEBRAICITY
 (`threefold_curve_morphism_product_gysin_algebraicity`)**:
-3-katlı `Y³` içine giden herhangi bir coniveau-1 yüzey morfizması `g : S² ⟶ Y³`
-(`g ≫ toSpecY = toSpecS`) için kanonik çarpım morfizması `g × id_C : S² × C ⟶ Y³ × C` altındaki
-Gysin ileri-itimi, `S² × C` üzerindeki **HER `(1,1)` Hodge sınıfını**
-`canonicalAlgebraicClasses (3 + 1) (Y³ × C) 2`'ye taşır! -/
+For any coniveau-1 surface morphism `g : S² ⟶ Y³` into a 3-fold `Y³`
+(`g ≫ toSpecY = toSpecS`), the Gysin pushforward under the canonical product morphism
+`g × id_C : S² × C ⟶ Y³ × C` sends **EVERY `(1,1)` Hodge class** on `S² × C` into
+`canonicalAlgebraicClasses (3 + 1) (Y³ × C) 2`! -/
 theorem threefold_curve_morphism_product_gysin_algebraicity
     {S Y C : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})
@@ -320,13 +320,14 @@ theorem threefold_curve_morphism_product_gysin_algebraicity
     rw [← Category.assoc, pullback.lift_fst, Category.assoc, hg]
   exact (threefold_curve_coniveauOne_gysin_algebraicity toSpecS toSpecY toSpecC gId hgId hβ).2
 
-/-- **4-KATLI SONLU İLERİ-İTİM + İKİ-ÇİFTLİ/CONİVEAU-1 3-KATLI CEBİRSELLİK İNİŞİ
+/-- **4-FOLD FINITE PUSHFORWARD + TWO-PAIR/CONIVEAU-1 3-FOLD ALGEBRAICITY DESCENT
 (`fourfold_finite_pushforward_and_coniveauOne_threefold_algebraicity`)**:
-Düzgün projektif 4-katlılar `Z⁴, X⁴`, morfizma `π : Z⁴ ⟶ X⁴` (model: `X_{210}⁴ → X_{70}⁴`) ve
-düzgün projektif 3-katlı `T³` (`f : T³ ⟶ Z⁴`, model: `S² × C_{210} ⟶ X_{210}⁴`) için:
+For smooth projective 4-folds `Z⁴, X⁴`, morphism `π : Z⁴ ⟶ X⁴` (model: `X_{210}⁴ → X_{70}⁴`), and
+smooth projective 3-fold `T³` (`f : T³ ⟶ Z⁴`, model: `S² × C_{210} ⟶ X_{210}⁴`):
+if
 1. `π_*(γ_Z) = c • α` (`c : ℚ`, `c ≠ 0`),
-2. `γ_Z = β_alg + f_*(η)` (`β_alg ∈ Alg²(Z⁴)` iki-çiftli yüzey adımlarından, `η ∈ Hdg¹(T³)`)
-sağlanıyorsa **`α ∈ canonicalAlgebraicClasses 4 toSpecX 2`** koşulsuz kanıtlanır! -/
+2. `γ_Z = β_alg + f_*(η)` (`β_alg ∈ Alg²(Z⁴)` from two-pair surface steps, `η ∈ Hdg¹(T³)`)
+hold, then **`α ∈ canonicalAlgebraicClasses 4 toSpecX 2`** is proved unconditionally! -/
 theorem fourfold_finite_pushforward_and_coniveauOne_threefold_algebraicity
     {T Z X : Scheme.{u}}
     (toSpecT : T ⟶ SpecComplex.{u}) (toSpecZ : Z ⟶ SpecComplex.{u})
@@ -365,11 +366,11 @@ theorem fourfold_finite_pushforward_and_coniveauOne_threefold_algebraicity
   have hinv := Submodule.smul_mem (canonicalAlgebraicClasses 4 toSpecX 2) c⁻¹ hca
   rwa [smul_smul, inv_mul_cancel₀ hc, one_smul] at hinv
 
-/-- **CONİVEAU-1 3-KATLI İNİŞİ DERECE-2 MUKAİ HAYALET DİLİMİNİ ÖLDÜRÜR
+/-- **CONIVEAU-1 3-FOLD DESCENT KILLS THE DEGREE-2 MUKAI PHANTOM SLICE
 (`fourfold_coniveauOne_threefold_kills_mukai_phantom_slice`)**:
-`fourfold_finite_pushforward_and_coniveauOne_threefold_algebraicity` koşulları altında `α`,
-`geometricMukaiChernDefectAlgebra (d := 4) toSpecX eX` cebirinin `algDegree 2` altuzayına
-doğrudan girer! -/
+Under the hypotheses of `fourfold_finite_pushforward_and_coniveauOne_threefold_algebraicity`, `α`
+enters directly into the `algDegree 2` subspace of
+`geometricMukaiChernDefectAlgebra (d := 4) toSpecX eX`! -/
 theorem fourfold_coniveauOne_threefold_kills_mukai_phantom_slice
     {T Z X : Scheme.{u}}
     (toSpecT : T ⟶ SpecComplex.{u}) (toSpecZ : Z ⟶ SpecComplex.{u})
@@ -417,16 +418,16 @@ theorem fourfold_coniveauOne_threefold_kills_mukai_phantom_slice
 
 end ThreefoldCurveConiveauOneClayBridge
 
--- === BÖLÜM 3: Faz 55B Ana Sentezi (Bükümlü Ext²₀ + 3-Katlı Coniveau-1 Resmi Clay) ===
+-- === SECTION 3: Phase 55B Master Synthesis (Twisted Ext²₀ + 3-Fold Coniveau-1 Formal Clay) ===
 
 section Phase55BMasterSynthesis
 
-/-- **FAZ 55B ANA SENTEZİ (`phase55B_twisted_ext2_and_threefold_coniveau_master_synthesis`)**:
-1. Bükümlü `Ext²₀` enjektifliği (`ker(σ|_{E_tw}) = ⊥`) düz ortamda `ker(σ) ≠ ⊥` olsa dahi
-   `e_birth = 0` ve `e_Ph(A_t) = 0` verir (ve `1 ≤ k ≤ 33` Mukai yarı-homojen bloklarda tüm
-   `r ≥ 6` ranklarında `15(k - 1) ≤ 480 < 15(r² - 1)` sağlar),
-2. Düzgün projektif 3-katlı × eğri `Y³ × C` üzerinde coniveau-1 yüzey `S² ⟶ Y³` (`S² × C` 3-katlı!)
-   altında her `β ∈ Hdg¹(S² × C)` sınıfı koşulsuz olarak `Alg²(Y³ × C)` içine iner! -/
+/-- **PHASE 55B MASTER SYNTHESIS (`phase55B_twisted_ext2_and_threefold_coniveau_master_synthesis`)**:
+1. Twisted `Ext²₀` injectivity (`ker(σ|_{E_tw}) = ⊥`) yields `e_birth = 0` and `e_Ph(A_t) = 0` even
+   when `ker(σ) ≠ ⊥` in the flat ambient space (and in `1 ≤ k ≤ 33` Mukai semihomogeneous blocks,
+   gives `15(k - 1) ≤ 480 < 15(r² - 1)` across all ranks `r ≥ 6`),
+2. Over a smooth projective 3-fold × curve `Y³ × C`, under a coniveau-1 surface `S² ⟶ Y³`
+   (`S² × C` is a 3-fold!), every class `β ∈ Hdg¹(S² × C)` descends unconditionally into `Alg²(Y³ × C)`! -/
 theorem phase55B_twisted_ext2_and_threefold_coniveau_master_synthesis
     (D_def : DeformationDefectAlgebra.{u})
     (h0 : D_def.base.phantomIdempotent = 0)

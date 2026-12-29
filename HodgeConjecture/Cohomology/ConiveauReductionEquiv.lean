@@ -57,7 +57,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Holomorf Geri-Çekim `f^*` ve Kanonik `HodgeMorphism` Yapısı ===
+-- === SECTION 1: Holomorphic Pullback `f^*` and Canonical `HodgeMorphism` Structure ===
 
 section FunctorialPullback
 
@@ -342,7 +342,7 @@ theorem smoothProjective_pullback_mem_hodgeClasses {X Y : Scheme.{u}} {d₁ d₂
 
 end FunctorialPullback
 
--- === BÖLÜM 2: Kanonik Gysin İtişi `f_*`, Projeksiyon Formülü ve Deligne Kesinliği ===
+-- === SECTION 2: Canonical Gysin Pushforward `f_*`, Projection Formula, and Deligne Exactness ===
 
 section GysinPushforwardAndDeligneStrictness
 
@@ -1630,7 +1630,7 @@ theorem smoothProjective_gysinPushforward_strict_hodgeClasses {X Y : Scheme.{u}}
 
 end GysinPushforwardAndDeligneStrictness
 
--- === BÖLÜM 3: Kapalı Gömme Altında Döngü Sınıfı İtişi (`i_*(cl_p([W])) = cl_{p+c}([i(W)])`) ===
+-- === SECTION 3: Cycle Class Pushforward Under Closed Immersion (`i_*(cl_p([W])) = cl_{p+c}([i(W)])`) ===
 
 section ClosedImmersionCyclePushforward
 
@@ -2933,7 +2933,7 @@ theorem smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses
 
 end ClosedImmersionCyclePushforward
 
--- === BÖLÜM 4: Koşulsuz Sınır Durumları (`p = d`, `p = 0`) ve İlkel İndirgeme ===
+-- === SECTION 4: Unconditional Boundary Cases (`p = d`, `p = 0`) and Primitive Reduction ===
 
 section UnconditionalBoundaryAndPrimitiveReduction
 
@@ -3581,7 +3581,7 @@ theorem satisfiesClayHodgeConjecture_iff_primitive_le_half_dim {X : Scheme.{u}} 
 
 end UnconditionalBoundaryAndPrimitiveReduction
 
--- === BÖLÜM 5: Resmi `ClayMillenniumHodgeConjecture` Üzerinde Küresel Eşdüzey-1 Denkliği ===
+-- === SECTION 5: Global Codimension-1 Equivalence on the Formal `ClayMillenniumHodgeConjecture` ===
 
 section GlobalConiveauOneEquivalence
 

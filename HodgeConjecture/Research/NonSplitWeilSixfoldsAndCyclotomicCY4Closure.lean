@@ -11,45 +11,45 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
-# Faz 71-A & Faz 71-C: Dört Bölünmemiş Weil 6-Katlı Ailesi (`D ∈ {5, 2, 6, 15}`),
-# Evrensel Siklotomik Galois Sıfırlanma Teoremi (Mekanizma A+), 4 Yeni Tam-Düzgün CY4 Ailesi,
-# `X_{(3,4)}^{S₈}` İmza-`(5, 2)` Polarizasyonu & 3 Yeni Pozitif-Kare Yüzey Kafesi
+# Phase 71-A & Phase 71-C: Four Nonsplit Weil 6-Fold Families (`D ∈ {5, 2, 6, 15}`),
+# Universal Cyclotomic Galois Vanishing Theorem (Mechanism A+), 4 New Strictly-Smooth CY4 Families,
+# `X_{(3,4)}^{S₈}` Signature-`(5, 2)` Polarization & 3 New Positive-Square Surface Lattices
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, sıfır ölü-uç / No-Go teoremi!),
-Faz 71-A ve Faz 71-C'nin kesin sıfır-kayan-nokta doğrulanmış pozitif sonuçlarını biçimselleştirir:
+This standalone research module, **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, zero dead-end / No-Go theorems!),
+formalizes the exact zero-floating-point verified positive results of Phase 71-A and Phase 71-C:
 
-1. **Bölüm 0 — Evrensel Norm-Dışı Fermat İnişleri (`D ∈ {5, 2, 6, 15}`) & Kronecker-GMP
-   `ZMod p` Karakteristik-0 Rank Kaldırması**:
-   - `nonsplit_weil_sixfold_four_fields_not_quadNorm`: Dört bölünmemiş Weil 6-katlısı
-     ailesinin kesin Hermityen determinantlarının `ℚ(√(-D))` normu olmadığı (`a² + D b² ≠ -det`).
-   - `det_ne_zero_of_kronecker`: Taban `B = 2²⁴` Kronecker paketlemesiyle taşmasız (`n² M² < B`)
-     GMP `Nat` çarpımından doğrudan karakteristik-0 `det ≠ 0`, `Function.Bijective` ve
-     `finrank ℚ = n` kaldırması (sıfır `native_decide`).
+1. **Section 0 — Universal Non-Norm Fermat Descents (`D ∈ {5, 2, 6, 15}`) & Kronecker-GMP
+   `ZMod p` Characteristic-0 Rank Lifting**:
+   - `nonsplit_weil_sixfold_four_fields_not_quadNorm`: That the exact Hermitian determinants of the four
+     nonsplit Weil 6-fold families are not norms in `ℚ(√(-D))` (`a² + D b² ≠ -det`).
+   - `det_ne_zero_of_kronecker`: Direct characteristic-0 `det ≠ 0`, `Function.Bijective`, and
+     `finrank ℚ = n` lifting from overflow-free (`n² M² < B`) GMP `Nat` multiplication via base `B = 2²⁴`
+     Kronecker packing (zero `native_decide`).
 
-2. **Bölüm 1 — Faz 71-A: 6/6 Doğrulanmış Dört Bölünmemiş Weil 6-Katlı Ailesi**:
+2. **Section 1 — Phase 71-A: 6/6 Verified Four Nonsplit Weil 6-Fold Families**:
   - `c20_c4_d5_schmid_corner_and_zero_aux_c20_closure`: `C₂₀ ⋊ C₄` (`D = 5, N = 5, dim = 2`)
-    değişmeli ünipotent Schmid köşe rankı `2/2`, sıfır-yardımcılı `{5,5,15,15}` `C₂₀`-örtüsü ve
-    `su(3,3)_NS` rankı `35/35`.
-  - `s5m_d2_schmid_corner_and_etale_h40_closure`: `2.S₅⁻` (`D = 2, N = 5, dim = 2`) değişmeli
-    ünipotent Schmid köşe rankı `2/2`, sıfır-yardımcılı %100-étale `H₄₀ = C₅ ⋊ C₈` ve `35/35`.
-  - `g96_d6_and_g720_d15_sixfold_su33_and_carlson_rank_two_closure`: `G₉₆` (`D = 6`) ve `G₇₂₀`
-    (`D = 15`) için rank-2 ünipotent `N₁`, burulmasız sonsuz-mertebeli (`L₁ = I₂, Bl = I₂`)
-    Carlson uzantı ötelemeleri (`4/4` ve `2/2` ⇒ periyot rankı `≥ 2`) ve `su(3,3)_NS` `35/35`.
+    commuting unipotent Schmid corner rank `2/2`, zero-auxiliary `{5,5,15,15}` `C₂₀`-cover, and
+    `su(3,3)_NS` rank `35/35`.
+  - `s5m_d2_schmid_corner_and_etale_h40_closure`: `2.S₅⁻` (`D = 2, N = 5, dim = 2`) commuting
+    unipotent Schmid corner rank `2/2`, zero-auxiliary 100%-étale `H₄₀ = C₅ ⋊ C₈`, and `35/35`.
+  - `g96_d6_and_g720_d15_sixfold_su33_and_carlson_rank_two_closure`: For `G₉₆` (`D = 6`) and `G₇₂₀`
+    (`D = 15`), rank-2 unipotent `N₁`, torsion-free infinite-order (`L₁ = I₂, Bl = I₂`)
+    Carlson extension translations (`4/4` and `2/2` ⇒ period rank `≥ 2`), and `su(3,3)_NS` `35/35`.
 
-3. **Bölüm 2 — Faz 71-C: Evrensel Siklotomik Galois Sıfırlanma Teoremi (Mekanizma A+),
-   4 Yeni Tam-Düzgün %100-Her-Lif CY4 Ailesi, `X_{(3,4)}^{S₈}` Polarizasyonu & 3 Yüzey Kafesi**:
-   - `cyclotomic_galois_vanishing_hodge_eq_bot`: Her ağırlık-`2p` saf `ℚ`-Hodge yapısında
-     indirgenemez `P ∈ ℚ[X]` ve `W_ζ ⊓ H^{p,p} = ⊥` sağlayan kök `ζ ∈ ℂ` için `W ⊓ Hdg^p(V) = ⊥`
-     (tüm özel Noether–Lefschetz / CM lifleri dahil, sıfır BDPP, sıfır K3-birleşimi!).
+3. **Section 2 — Phase 71-C: Universal Cyclotomic Galois Vanishing Theorem (Mechanism A+),
+   4 New Strictly-Smooth 100%-Every-Fiber CY4 Families, `X_{(3,4)}^{S₈}` Polarization & 3 Surface Lattices**:
+   - `cyclotomic_galois_vanishing_hodge_eq_bot`: In every weight-`2p` pure `ℚ`-Hodge structure,
+     for an irreducible `P ∈ ℚ[X]` and a root `ζ ∈ ℂ` satisfying `W_ζ ⊓ H^{p,p} = ⊥`, `W ⊓ Hdg^p(V) = ⊥`
+     (including all special Noether–Lefschetz / CM fibers, zero BDPP, zero K3-union!).
    - `phase71C_four_strictly_smooth_every_fiber_cy4_families`: `7D X_{(2,5)} ⊂ ℙ¹×ℙ⁴`,
-     `7D X₁₀ ⊂ ℙ(1⁵,5)`, `4D X_{(6,6)} ⊂ ℙ(1⁴,2,3,3)`, `4D X_{(4,4)} ⊂ ℙ(1⁶,2)` + 6 çarpım
-     ve 7 Grassmannian CY4 kesin KLRY & Galois/bölüm sertifikaları.
-   - `x34_s8_unique_polarization_Q_ldlt_det_and_signature_5_2`: Tekil `7 × 7` polarizasyon `Q`
-     için kesin `Q = L · diag(D) · Lᵀ`, `det(L) = 1`, `det(Q) = 7142567040000000` ve imza `(5, 2)`.
+     `7D X₁₀ ⊂ ℙ(1⁵,5)`, `4D X_{(6,6)} ⊂ ℙ(1⁴,2,3,3)`, `4D X_{(4,4)} ⊂ ℙ(1⁶,2)` + 6 products
+     and 7 Grassmannian CY4 exact KLRY & Galois/quotient certificates.
+   - `x34_s8_unique_polarization_Q_ldlt_det_and_signature_5_2`: For the unique `7 × 7` polarization `Q`,
+     exact `Q = L · diag(D) · Lᵀ`, `det(L) = 1`, `det(Q) = 7142567040000000`, and signature `(5, 2)`.
    - `phase71C_three_new_positive_square_surface_lattices`: `X_{(2,5)}` (`+256, rk 8/8`),
-     `X_{(2,3,3)}` (`+912, rk 16/16`) ve `X_{(2,2,2,3)}` (`+864, rk 12/16`) Walsh–Hadamard.
-   - `phase71_nonsplit_weil_sixfolds_and_cyclotomic_cy4_master_synthesis`: Ana sentez teoremi.
+     `X_{(2,3,3)}` (`+912, rk 16/16`), and `X_{(2,2,2,3)}` (`+864, rk 12/16`) Walsh–Hadamard.
+   - `phase71_nonsplit_weil_sixfolds_and_cyclotomic_cy4_master_synthesis`: Master synthesis theorem.
 -/
 
 @[expose] public section
@@ -59,7 +59,7 @@ open HodgeConjecture HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 0: Evrensel Norm-Dışı Fermat İnişleri & Kronecker-GMP Karakteristik-0 Kaldırması ===
+-- === SECTION 0: Universal Non-Norm Fermat Descents & Kronecker-GMP Characteristic-0 Lifting ===
 
 section Phase71NormDescentAndKronecker
 
@@ -204,10 +204,10 @@ private lemma rat_not_quadNorm_of_int {D n : ℤ}
   have hzeq : x ^ 2 + D * y ^ 2 = n * d ^ 2 := by exact_mod_cast hq
   exact hint x y d (ne_of_gt hd_pos) hzeq
 
-/-- **TEOREM 0A (`nonsplit_weil_sixfold_four_fields_not_quadNorm`)**:
-Faz 71-A'daki TÜM `4 / 4` bölünmemiş Weil 6-katlısı ailesinin (`C₂₀ ⋊ C₄` over `ℚ(√(-5))`,
-`2.S₅⁻` over `ℚ(√(-2))`, `G₉₆` over `ℚ(√(-6))`, `G₇₂₀` over `ℚ(√(-15))`) kesin Hermityen
-parabolik determinantı için `-det(H_par) ∉ Nm(K^×)` (tamamı kesinlikle **BÖLÜNMEMİŞ**)! -/
+/-- **THEOREM 0A (`nonsplit_weil_sixfold_four_fields_not_quadNorm`)**:
+For the exact Hermitian parabolic determinant of ALL `4 / 4` nonsplit Weil 6-fold families in Phase 71-A
+(`C₂₀ ⋊ C₄` over `ℚ(√(-5))`, `2.S₅⁻` over `ℚ(√(-2))`, `G₉₆` over `ℚ(√(-6))`, `G₇₂₀` over `ℚ(√(-15))`),
+`-det(H_par) ∉ Nm(K^×)` (all are strictly **NONSPLIT**)! -/
 theorem nonsplit_weil_sixfold_four_fields_not_quadNorm :
     (∀ a b : ℚ, a ^ 2 + 5 * b ^ 2 ≠ (2 ^ 39 * 5 ^ 11 : ℚ)) ∧
     (∀ a b : ℚ, a ^ 2 + 2 * b ^ 2 ≠ (520083158203125 / 16384 : ℚ)) ∧
@@ -233,10 +233,10 @@ theorem nonsplit_weil_sixfold_four_fields_not_quadNorm :
     apply not_isQuadNorm_of_mod3 5 5 (by decide) (by decide) (a / 4500) (b / 4500)
     linear_combination h / (4500 ^ 2 : ℚ)
 
-/-- Kronecker taban `B = 2²⁴ = 16777216` (`35² · 101² = 12,496,225 < B`, sıfır taşma!). -/
+/-- Kronecker base `B = 2²⁴ = 16777216` (`35² · 101² = 12,496,225 < B`, zero overflow!). -/
 def kronBase : ℕ := 16777216
 
-/-- `x` sayısının taban-`B` ilk `n` basamağının `< M` olduğunu ve üstünün `0` olduğunu doğrular. -/
+/-- Verifies that the first `n` base-`B` digits of `x` are `< M` and all higher digits are `0`. -/
 def digitsLt (B M : ℕ) : ℕ → ℕ → Bool
   | 0, x => x == 0
   | n + 1, x => decide (x % B < M) && digitsLt B M n (x / B)
@@ -271,7 +271,7 @@ private lemma digitsLt_spec (B M : ℕ) (hB : 0 < B) :
       simp only [Fin.val_zero, pow_zero, Nat.div_one, mul_one, Fin.val_succ, hrest]
       exact (Nat.mod_add_div' x B).symm
 
-/-- Taşmasız Kronecker nokta çarpımı: `n² M² < B` ise `((P · Q) / B^{n-1}) % B = ∑ f k * g k`. -/
+/-- Overflow-free Kronecker dot product: if `n² M² < B`, then `((P · Q) / B^{n-1}) % B = ∑ f k * g k`. -/
 private lemma kronecker_dot_eq {n B M : ℕ} (hn : 1 ≤ n) (hB : 2 ≤ B)
     (hMB : n * n * M * M < B) (f g : Fin n → ℕ)
     (hf : ∀ k, f k < M) (hg : ∀ k, g k < M) :
@@ -372,14 +372,14 @@ private lemma kronecker_dot_eq {n B M : ℕ} (hn : 1 ≤ n) (hB : 2 ≤ B)
   rw [hPQ, Nat.add_mul_div_right _ _ hBpow, Nat.div_eq_of_lt hLlt, zero_add,
     Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hDlt]
 
-/-- Satır `pi` ile sütun listesi `qs` arasında Kronecker `mod p` sağ-ters kontrolü. -/
+/-- Kronecker `mod p` right-inverse check between row `pi` and column list `qs`. -/
 def kronChkRow (p B SH i : ℕ) (pi : ℕ) : ℕ → List ℕ → Bool
   | _, [] => true
   | j, qj :: qs =>
     ((((pi * qj) / SH) % B) % p == if i == j then 1 else 0) &&
       kronChkRow p B SH i pi (j + 1) qs
 
-/-- Tüm satırlar `ps` için Kronecker `mod p` sağ-ters kontrolü. -/
+/-- Kronecker `mod p` right-inverse check for all rows `ps`. -/
 def kronChkAll (p B SH : ℕ) (qs : List ℕ) : ℕ → List ℕ → Bool
   | _, [] => true
   | i, pi :: ps => kronChkRow p B SH i pi 0 qs && kronChkAll p B SH qs (i + 1) ps
@@ -412,11 +412,11 @@ private lemma kronChkAll_spec (p B SH : ℕ) (qs : List ℕ) :
     have ih := kronChkAll_spec p B SH qs (i0 + 1) ps h.2 r c (by omega) hc
     simpa [Nat.add_assoc, Nat.add_comm 1 r] using ih
 
-/-- Paketlenmiş `ps` satırlarından `Matrix (Fin n) (Fin n) ℤ` çıkarma. -/
+/-- Extracting `Matrix (Fin n) (Fin n) ℤ` from packed rows `ps`. -/
 def matOfPacked (n B : ℕ) (ps : List ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j ↦ ((((ps.getD i.val 0) / B ^ j.val) % B : ℕ) : ℤ)
 
-/-- Ters-paketlenmiş `qs` sütunlarından `Matrix (Fin n) (Fin n) (ZMod p)` çıkarma. -/
+/-- Extracting `Matrix (Fin n) (Fin n) (ZMod p)` from reverse-packed columns `qs`. -/
 def matOfPackedRevZMod (n B p : ℕ) (qs : List ℕ) : Matrix (Fin n) (Fin n) (ZMod p) :=
   Matrix.of fun k j ↦ ((((qs.getD j.val 0) / B ^ (n - 1 - k.val)) % B : ℕ) : ZMod p)
 
@@ -427,10 +427,10 @@ private lemma getD_mem_of_lt : ∀ (l : List ℕ) (k : ℕ), k < l.length → l.
     simp only [List.length_cons] at hk
     exact List.mem_cons_of_mem _ (getD_mem_of_lt l k (by omega))
 
-/-- **TEOREM 0B (`det_ne_zero_of_kronecker`)**:
-Evrensel Kronecker-GMP karakteristik-0 determinant & tam-rank kaldırma teoremi (`0 native_decide`):
-`kronChkAll p B (B^(n-1)) qs 0 ps = true` saf `rfl` sertifikasından doğrudan
-`A.det ≠ 0`, `A_ℚ.det ≠ 0`, `Function.Bijective` ve **`finrank ℚ (range A_ℚ.mulVecLin) = n`**! -/
+/-- **THEOREM 0B (`det_ne_zero_of_kronecker`)**:
+Universal Kronecker-GMP characteristic-0 determinant & full-rank lifting theorem (`0 native_decide`):
+directly from the pure `rfl` certificate `kronChkAll p B (B^(n-1)) qs 0 ps = true`,
+`A.det ≠ 0`, `A_ℚ.det ≠ 0`, `Function.Bijective`, and **`finrank ℚ (range A_ℚ.mulVecLin) = n`**! -/
 theorem det_ne_zero_of_kronecker {n p B M : ℕ} [NeZero p] [Nontrivial (ZMod p)]
     (hn : 1 ≤ n) (hB : 2 ≤ B) (hMB : n * n * M * M < B)
     (ps qs : List ℕ)
@@ -487,12 +487,12 @@ theorem det_ne_zero_of_kronecker {n p B M : ℕ} [NeZero p] [Nontrivial (ZMod p)
 
 end Phase71NormDescentAndKronecker
 
--- === BÖLÜM 1: Faz 71-A — Dört 6/6 Bölünmemiş Weil 6-Katlı Ailesi (`D ∈ {5, 2, 6, 15}`) ===
+-- === SECTION 1: Phase 71-A — Four 6/6 Nonsplit Weil 6-Fold Families (`D ∈ {5, 2, 6, 15}`) ===
 
 section Phase71ANonSplitWeilSixfolds
 
 set_option linter.style.longLine false in
-/-- `C₂₀ ⋊ C₄` (`D = 5`) Schmid köşesi 1. ünipotent Dehn logaritması `N₁ ∈ M₆(ℤ[√(-5)])`. -/
+/-- `C₂₀ ⋊ C₄` (`D = 5`) Schmid corner 1st unipotent Dehn logarithm `N₁ ∈ M₆(ℤ[√(-5)])`. -/
 def c20N1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)],
@@ -504,7 +504,7 @@ def c20N1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `C₂₀ ⋊ C₄` (`D = 5`) Schmid köşesi 2. ünipotent Dehn logaritması `N₂ ∈ M₆(ℤ[√(-5)])`. -/
+/-- `C₂₀ ⋊ C₄` (`D = 5`) Schmid corner 2nd unipotent Dehn logarithm `N₂ ∈ M₆(ℤ[√(-5)])`. -/
 def c20N2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(10, 2), (0, 0), (0, 0), (20, 4), (-10, -2), (20, 4)],
@@ -516,7 +516,7 @@ def c20N2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `C₂₀ ⋊ C₄` (`D = 5`) taban-`2²⁴` paketlenmiş `35 × 35` `su(3,3)_NS` satırları. -/
+/-- `C₂₀ ⋊ C₄` (`D = 5`) base-`2²⁴` packed `35 × 35` `su(3,3)_NS` rows. -/
 def c20Su33Packed : List ℕ :=
   [
     3721415322008051201615344449020195189587900878467724230585507803686924283918923797863737882106420953487734478126363180951527832169029304320,
@@ -557,7 +557,7 @@ def c20Su33Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `C₂₀ ⋊ C₄` (`D = 5`) ters-paketlenmiş `35 × 35` sağ-ters sütunları. -/
+/-- `C₂₀ ⋊ C₄` (`D = 5`) reverse-packed `35 × 35` right-inverse columns. -/
 def c20Su33InvPacked : List ℕ :=
   [
     34085611866334645720298284257955679136180265968335256071971863176272523890550842422121015692967928431525719903482399777404047671213167888462245474261073915169098512673307583541030175372683250822211962448952673185349483225507584248829735196468183118,
@@ -597,14 +597,14 @@ def c20Su33InvPacked : List ℕ :=
     9613890412196418842449320580598732241724947377079923033144306867294638606758080194260901107944523944619923092456655322442694394090266449080329252694204376454606494489357413823373668606109787001690177088473084683615353407754623451816556184586944571
   ]
 
-/-- **TEOREM 1A (`c20_c4_d5_schmid_corner_and_zero_aux_c20_closure`)**:
-`K = ℚ(√(-5))` (`D = 5, RAM = [2, 5], h_K = 2`) üzerindeki yeni bölünmemiş Weil 6-katlısı
-ailesi `C₂₀ ⋊ C₄` (`|G| = 80, N = 5, dim = 2`):
-1. Schmid sınır köşesinde iki değişmeli nilpotent logaritma (`N₁² = N₂² = 0`, `N₁ N₂ = N₂ N₁`)
-   sıfır-olmayan `2×2` minörle `ℚ`-lineer bağımsızdır (**Schmid köşe rankı `= 2 / 2`**),
-2. Sıfır-yardımcılı saf devirli `C₂₀`-örtüsü dengeli `{5, 5, 15, 15}`, `g(C/C₂₀) = 2`
-   (`2g - 2 = -8 + 2 + 2 + 3 + 3 = 2`) ve %100-étale `C₅`-altörtüsü sağlar,
-3. Monodromi Lie cebiri `su(3,3)_NS` kesin karakteristik-0 **`finrank ℚ = 35 / 35`**! -/
+/-- **THEOREM 1A (`c20_c4_d5_schmid_corner_and_zero_aux_c20_closure`)**:
+The new nonsplit Weil 6-fold family `C₂₀ ⋊ C₄` (`|G| = 80, N = 5, dim = 2`) over `K = ℚ(√(-5))`
+(`D = 5, RAM = [2, 5], h_K = 2`):
+1. At the Schmid boundary corner, two commuting nilpotent logarithms (`N₁² = N₂² = 0`, `N₁ N₂ = N₂ N₁`)
+   are `ℚ`-linearly independent via a nonzero `2×2` minor (**Schmid corner rank `= 2 / 2`**),
+2. Zero-auxiliary pure cyclic `C₂₀`-cover yields balanced `{5, 5, 15, 15}`, `g(C/C₂₀) = 2`
+   (`2g - 2 = -8 + 2 + 2 + 3 + 3 = 2`), and a 100%-étale `C₅`-subcover,
+3. Monodromy Lie algebra `su(3,3)_NS` has exact characteristic-0 **`finrank ℚ = 35 / 35`**! -/
 theorem c20_c4_d5_schmid_corner_and_zero_aux_c20_closure :
     qMatMul 5 c20N1 c20N1 = qMatZero 6 6 ∧
     qMatMul 5 c20N2 c20N2 = qMatZero 6 6 ∧
@@ -625,7 +625,7 @@ theorem c20_c4_d5_schmid_corner_and_zero_aux_c20_closure :
   exact ⟨by decide, by decide, by decide, by decide, by decide, hsu.1, hsu.2.2.2⟩
 
 set_option linter.style.longLine false in
-/-- `2.S₅⁻` (`D = 2`) Schmid köşesi 1. ünipotent Dehn logaritması `N₁ ∈ M₆(ℤ[√(-2)])`. -/
+/-- `2.S₅⁻` (`D = 2`) Schmid corner 1st unipotent Dehn logarithm `N₁ ∈ M₆(ℤ[√(-2)])`. -/
 def s5mN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(514500, -1591140), (2597062, -1012592), (249840, 1528680), (2659310, -1895500), (-1575260, 1419640), (-1748666, -115286)],
@@ -637,7 +637,7 @@ def s5mN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `2.S₅⁻` (`D = 2`) Schmid köşesi 2. ünipotent Dehn logaritması `N₂ ∈ M₆(ℤ[√(-2)])`. -/
+/-- `2.S₅⁻` (`D = 2`) Schmid corner 2nd unipotent Dehn logarithm `N₂ ∈ M₆(ℤ[√(-2)])`. -/
 def s5mN2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(134816, 66704), (94288, 41476), (143184, -27864), (-721056, -73020), (-950080, 493794), (114386, -383164)],
@@ -649,7 +649,7 @@ def s5mN2 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `2.S₅⁻` (`D = 2`) taban-`2²⁴` paketlenmiş `35 × 35` `su(3,3)_NS` satırları. -/
+/-- `2.S₅⁻` (`D = 2`) base-`2²⁴` packed `35 × 35` `su(3,3)_NS` rows. -/
 def s5mSu33Packed : List ℕ :=
   [
     1758208630955749464298865031430965130778326698831578522867081709373140810828807264764895328589060097110925240117580434574378874502405217491026744983935720878390805021967263717795080509427732607999568419041379842463606209773650,
@@ -690,7 +690,7 @@ def s5mSu33Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `2.S₅⁻` (`D = 2`) ters-paketlenmiş `35 × 35` sağ-ters sütunları. -/
+/-- `2.S₅⁻` (`D = 2`) reverse-packed `35 × 35` right-inverse columns. -/
 def s5mSu33InvPacked : List ℕ :=
   [
     34522605766236637936936386034323904179911887878278792033488906113527350849327580632472116835962315618074486697752745062517695869488657092901752993042951095364668195219332417048492793151754231175768210059000832114727653650614895436401371915585847316,
@@ -730,14 +730,14 @@ def s5mSu33InvPacked : List ℕ :=
     36707580344898852795258681046572721988550011793200318287539943362828410285665692530952641577750905553370393703107510652183902893214250600580791108478070308602438097272369299661968074401552091872879743551503371577485492843053314032785979705940508733
   ]
 
-/-- **TEOREM 1B (`s5m_d2_schmid_corner_and_etale_h40_closure`)**:
-`K = ℚ(√(-2))` (`D = 2, RAM = [2, 5], h_K = 1`) üzerindeki yeni bölünmemiş Weil 6-katlısı
-ailesi `2.S₅⁻` (`|G| = 240, N = 5, dim = 2`, Hilbert-90 inişi):
-1. Schmid sınır köşesinde iki değişmeli nilpotent logaritma (`N₁² = N₂² = 0`, `N₁ N₂ = N₂ N₁`)
-   kesin `ℚ`-lineer bağımsızdır (**Schmid köşe rankı `= 2 / 2`**),
-2. Alt-grup `H₄₀ = N(C₅) = C₅ ⋊ C₈` tam indeks `[2.S₅⁻ : H₄₀] = 240 / 40 = 6 = dim V₆` ile
-   sıfır-yardımcılı `Ind(ψ₁) = V₆` ve %100-étale `C₈`-örtüsü sağlar,
-3. Monodromi Lie cebiri `su(3,3)_NS` kesin karakteristik-0 **`finrank ℚ = 35 / 35`**! -/
+/-- **THEOREM 1B (`s5m_d2_schmid_corner_and_etale_h40_closure`)**:
+The new nonsplit Weil 6-fold family `2.S₅⁻` (`|G| = 240, N = 5, dim = 2`, Hilbert-90 descent) over
+`K = ℚ(√(-2))` (`D = 2, RAM = [2, 5], h_K = 1`):
+1. At the Schmid boundary corner, two commuting nilpotent logarithms (`N₁² = N₂² = 0`, `N₁ N₂ = N₂ N₁`)
+   are strictly `ℚ`-linearly independent (**Schmid corner rank `= 2 / 2`**),
+2. Subgroup `H₄₀ = N(C₅) = C₅ ⋊ C₈` of exact index `[2.S₅⁻ : H₄₀] = 240 / 40 = 6 = dim V₆`
+   yields zero-auxiliary `Ind(ψ₁) = V₆` and a 100%-étale `C₈`-cover,
+3. Monodromy Lie algebra `su(3,3)_NS` has exact characteristic-0 **`finrank ℚ = 35 / 35`**! -/
 theorem s5m_d2_schmid_corner_and_etale_h40_closure :
     qMatMul 2 s5mN1 s5mN1 = qMatZero 6 6 ∧
     qMatMul 2 s5mN2 s5mN2 = qMatZero 6 6 ∧
@@ -756,7 +756,7 @@ theorem s5m_d2_schmid_corner_and_etale_h40_closure :
   exact ⟨by decide, by decide, by decide, by decide, by decide, hsu.1, hsu.2.2.2⟩
 
 set_option linter.style.longLine false in
-/-- `G₉₆` (`D = 6`) 6-katlı sınır rank-2 ünipotent logaritması `N₁ ∈ M₆(ℤ[√(-6)])`. -/
+/-- `G₉₆` (`D = 6`) 6-fold boundary rank-2 unipotent logarithm `N₁ ∈ M₆(ℤ[√(-6)])`. -/
 def g96SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (-3, 0), (-3, 0), (6, -3), (9, 0)],
@@ -768,7 +768,7 @@ def g96SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G₉₆` (`D = 6`) burulmasız sonsuz-mertebeli (`L₁ = I₂, Bl = I₂`) Carlson uzantı kafesi. -/
+/-- `G₉₆` (`D = 6`) torsion-free infinite-order (`L₁ = I₂, Bl = I₂`) Carlson extension lattice. -/
 def g96EextPacked : List ℕ :=
   [
     37778951847682185887774,
@@ -778,7 +778,7 @@ def g96EextPacked : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G₉₆` (`D = 6`) Carlson uzantı sağ-tersi. -/
+/-- `G₉₆` (`D = 6`) Carlson extension right-inverse. -/
 def g96EextInvPacked : List ℕ :=
   [
     472236661516288577765470,
@@ -788,7 +788,7 @@ def g96EextInvPacked : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G₉₆` (`D = 6`) taban-`2²⁴` paketlenmiş `35 × 35` `su(3,3)_NS` satırları. -/
+/-- `G₉₆` (`D = 6`) base-`2²⁴` packed `35 × 35` `su(3,3)_NS` rows. -/
 def g96Su33Packed : List ℕ :=
   [
     186071811396878202163024828206540019501378227094357558935580967073967891956591714357798278571120985156194680610337719583883290612221345792,
@@ -829,7 +829,7 @@ def g96Su33Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G₉₆` (`D = 6`) ters-paketlenmiş `35 × 35` sağ-ters sütunları. -/
+/-- `G₉₆` (`D = 6`) reverse-packed `35 × 35` right-inverse columns. -/
 def g96Su33InvPacked : List ℕ :=
   [
     12235861469406767176910242509197395286193792727463849416747798978782084198240253633541202381518478806717295649149378863974951339093781403086096685683343701063165004926026773951621234484807519850641559889534313097278704969891745545478033014924509258,
@@ -870,7 +870,7 @@ def g96Su33InvPacked : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G₇₂₀` (`D = 15`) 6-katlı sınır rank-2 ünipotent logaritması `N₁ ∈ M₆(ℤ[√(-15)])`. -/
+/-- `G₇₂₀` (`D = 15`) 6-fold boundary rank-2 unipotent logarithm `N₁ ∈ M₆(ℤ[√(-15)])`. -/
 def g720SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ![
     ![(0, 0), (0, 0), (-240, -80), (0, 0), (40, 24), (320, 64)],
@@ -882,7 +882,7 @@ def g720SixN1 : Matrix (Fin 6) (Fin 6) (ℤ × ℤ) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G₇₂₀` (`D = 15`) burulmasız sonsuz-mertebeli (`L₁ = I₂, Bl = I₂`) Carlson uzantı kafesi. -/
+/-- `G₇₂₀` (`D = 15`) torsion-free infinite-order (`L₁ = I₂, Bl = I₂`) Carlson extension lattice. -/
 def g720EextPacked : List ℕ :=
   [
     50331663,
@@ -890,7 +890,7 @@ def g720EextPacked : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G₇₂₀` (`D = 15`) Carlson uzantı sağ-tersi. -/
+/-- `G₇₂₀` (`D = 15`) Carlson extension right-inverse. -/
 def g720EextInvPacked : List ℕ :=
   [
     1073741841,
@@ -898,7 +898,7 @@ def g720EextInvPacked : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G₇₂₀` (`D = 15`) taban-`2²⁴` paketlenmiş `35 × 35` `su(3,3)_NS` satırları. -/
+/-- `G₇₂₀` (`D = 15`) base-`2²⁴` packed `35 × 35` `su(3,3)_NS` rows. -/
 def g720Su33Packed : List ℕ :=
   [
     17862788821009234594716642535922332047883438413282422684004551513834278023751804293601243565729685179173345391855752646577149374969977765888,
@@ -939,7 +939,7 @@ def g720Su33Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `G₇₂₀` (`D = 15`) ters-paketlenmiş `35 × 35` sağ-ters sütunları. -/
+/-- `G₇₂₀` (`D = 15`) reverse-packed `35 × 35` right-inverse columns. -/
 def g720Su33InvPacked : List ℕ :=
   [
     34522606990442507427076132158414379884546089677175306520067981150047672474289266535835490517305272292760971577984332076564647897945203542148067524949423517767759273864051761484660258943122196129458919012210657743921595519713857644229752834253389841,
@@ -979,13 +979,13 @@ def g720Su33InvPacked : List ℕ :=
     38892554741232406725362458405482174139101943049107937589148835218624449195434353364001541702388802708486715121531056856972868665168590644602610594537775179655308751658010570620446775523235650942025790362593648310342626399389326131091365604116922415
   ]
 
-/-- **TEOREM 1C (`g96_d6_and_g720_d15_sixfold_su33_and_carlson_rank_two_closure`)**:
-`G₉₆` (`D = 6, RAM = [2, 3], N = 6`) ve `G₇₂₀` (`D = 15, RAM = [3, 5], N = 6`) bölünmemiş
-Weil 6-katlısı ailelerinin 6/6 kesin kapanışı:
-- Sıfırdan farklı nilpotent sınır Dehn burkulması `N₁` (`N₁² = 0, N₁ ≠ 0`),
-- Burulmasız sonsuz-mertebeli (`L₁ = I₂, Bl = I₂`) Carlson uzantı ötelemeleri
-  (`finrank ℚ = 4` ve `2` ⇒ sınır haritası sabit değil ⇒ periyot rankı `≥ 2`!),
-- Monodromi Lie cebiri `su(3,3)_NS` kesin karakteristik-0 **`finrank ℚ = 35 / 35`**! -/
+/-- **THEOREM 1C (`g96_d6_and_g720_d15_sixfold_su33_and_carlson_rank_two_closure`)**:
+6/6 exact closure of the `G₉₆` (`D = 6, RAM = [2, 3], N = 6`) and `G₇₂₀` (`D = 15, RAM = [3, 5], N = 6`)
+nonsplit Weil 6-fold families:
+- Nonzero nilpotent boundary Dehn twist `N₁` (`N₁² = 0, N₁ ≠ 0`),
+- Torsion-free infinite-order (`L₁ = I₂, Bl = I₂`) Carlson extension translations
+  (`finrank ℚ = 4` and `2` ⇒ boundary map is nonconstant ⇒ period rank `≥ 2`!),
+- Monodromy Lie algebra `su(3,3)_NS` has exact characteristic-0 **`finrank ℚ = 35 / 35`**! -/
 theorem g96_d6_and_g720_d15_sixfold_su33_and_carlson_rank_two_closure :
     (qMatMul 6 g96SixN1 g96SixN1 = qMatZero 6 6 ∧
      g96SixN1 0 2 ≠ (0, 0) ∧
@@ -1032,16 +1032,16 @@ theorem g96_d6_and_g720_d15_sixfold_su33_and_carlson_rank_two_closure :
 
 end Phase71ANonSplitWeilSixfolds
 
--- === BÖLÜM 2: Faz 71-C — Evrensel Siklotomik Galois Sıfırlanması, 4 CY4, `Q` & 3 Yüzey Kafesi ===
+-- === SECTION 2: Phase 71-C — Universal Cyclotomic Galois Vanishing, 4 CY4, `Q` & 3 Surface Lattices ===
 
 section Phase71CCyclotomicGaloisAndCY4
 
-/-- **TEOREM 2A (`cyclotomic_galois_vanishing_hodge_eq_bot`) — Mekanizma A+ (Evrensel Siklotomik
-Galois Sıfırlanma Teoremi)**:
-Her ağırlık-`2p` saf `ℚ`-Hodge yapısı `V` (tüm özel Noether–Lefschetz ve CM lifleri dahil!),
-`H^{p,p}`'yi koruyan `ℚ`-endomorfizması `g`, `g`-değişmez alt-uzay `W ≤ V_ℚ`, `W` üzerinde `g`'yi
-sıfırlayan indirgenemez `P ∈ ℚ[X]` (ör. siklotomik `Φ_m`) ve `W_ζ ⊓ H^{p,p} = ⊥` sağlayan bir
-kök `ζ ∈ ℂ` için **`W ⊓ V.hodgeClasses = ⊥`** (sıfır BDPP ve sıfır K3-birleşimiyle!). -/
+/-- **THEOREM 2A (`cyclotomic_galois_vanishing_hodge_eq_bot`) — Mechanism A+ (Universal Cyclotomic
+Galois Vanishing Theorem)**:
+For every weight-`2p` pure `ℚ`-Hodge structure `V` (including all special Noether–Lefschetz and CM fibers!),
+`H^{p,p}`-preserving `ℚ`-endomorphism `g`, `g`-invariant subspace `W ≤ V_ℚ`, irreducible `P ∈ ℚ[X]`
+annihilating `g` on `W` (e.g., cyclotomic `Φ_m`), and root `ζ ∈ ℂ` satisfying `W_ζ ⊓ H^{p,p} = ⊥`,
+**`W ⊓ V.hodgeClasses = ⊥`** (with zero BDPP and zero K3-union!). -/
 theorem cyclotomic_galois_vanishing_hodge_eq_bot
     {p : ℤ} (V : PureHodgeStructure (2 * p))
     (g : V.carrier →ₗ[ℚ] V.carrier)
@@ -1263,15 +1263,15 @@ theorem cyclotomic_galois_vanishing_hodge_eq_bot
     rw [← hQ_deg]; exact Polynomial.leadingCoeff_ne_zero.mpr hQ_ne
   exact hQlead (hΨx.symm.trans hΨ0)
 
-/-- Evrensel Calabi–Yau 4-katlı Klemm–Lian–Roan–Yau (KLRY) özdeşliği:
+/-- Universal Calabi–Yau 4-fold Klemm–Lian–Roan–Yau (KLRY) identity:
 `h^{2,2} + 2 h^{2,1} = 44 + 4 h^{1,1} + 4 h^{3,1}`. -/
 def klryCheck (h11 h21 h31 h22 : ℕ) : Bool :=
   h22 + 2 * h21 == 44 + 4 * h11 + 4 * h31
 
-/-- **TEOREM 2B (`phase71C_four_strictly_smooth_every_fiber_cy4_families`)**:
-Faz 71-C'nin dört yeni tam-düzgün %100-HER-LİF CY4 ailesi (`7D X_{(2,5)} ⊂ ℙ¹×ℙ⁴`,
-`7D X₁₀ ⊂ ℙ(1⁵,5)`, `4D X_{(6,6)} ⊂ ℙ(1⁴,2,3,3)`, `4D X_{(4,4)} ⊂ ℙ(1⁶,2)`) + 6 çarpım CY4
-ve 7 Grassmannian CY4 için kesin KLRY, bölüm kapsaması ve Galois sıfırlanma sertifikaları. -/
+/-- **THEOREM 2B (`phase71C_four_strictly_smooth_every_fiber_cy4_families`)**:
+Exact KLRY, quotient span, and Galois vanishing certificates for the four new strictly-smooth
+100%-EVERY-FIBER CY4 families of Phase 71-C (`7D X_{(2,5)} ⊂ ℙ¹×ℙ⁴`, `7D X₁₀ ⊂ ℙ(1⁵,5)`,
+`4D X_{(6,6)} ⊂ ℙ(1⁴,2,3,3)`, `4D X_{(4,4)} ⊂ ℙ(1⁶,2)`) + 6 product CY4s and 7 Grassmannian CY4s. -/
 theorem phase71C_four_strictly_smooth_every_fiber_cy4_families :
     (klryCheck 2 0 350 1452 = true ∧ 440 + 1000 + 10 = 1450 ∧ 15 - 3 - 5 = 7 ∧
      (1 + 0 + 0 + 0 = 1 ∧ 7 + 3 + 0 + 0 = 10 ∧ 0 + 5 + 5 + 0 = 10 ∧
@@ -1287,7 +1287,7 @@ theorem phase71C_four_strictly_smooth_every_fiber_cy4_families :
         (fun (h11, h31, h22) ↦ klryCheck h11 0 h31 h22) = true) := by
   decide
 
-/-- 1B `X_{(3,4)}^{S₈}(λ) ⊂ ℙ⁶` tekil `O(7, ℚ)`-değişmez `7 × 7` polarizasyon matrisi `Q`. -/
+/-- 1B `X_{(3,4)}^{S₈}(λ) ⊂ ℙ⁶` unique `O(7, ℚ)`-invariant `7 × 7` polarization matrix `Q`. -/
 def x34S8PolQ : Matrix (Fin 7) (Fin 7) ℤ :=
   ![
     ![1, -59, -44, -359, -404, -35, 81],
@@ -1300,7 +1300,7 @@ def x34S8PolQ : Matrix (Fin 7) (Fin 7) ℤ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `x34S8PolQ`'nun birim alt-üçgensel `L` çarpanı. -/
+/-- Unit lower-triangular factor `L` of `x34S8PolQ`. -/
 def x34S8PolL : Matrix (Fin 7) (Fin 7) ℚ :=
   ![
     ![(1 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ)],
@@ -1312,7 +1312,7 @@ def x34S8PolL : Matrix (Fin 7) (Fin 7) ℚ :=
     ![(81 : ℚ), (-28 / 29 : ℚ), (176 / 103 : ℚ), (-736 / 631 : ℚ), (-16448 / 11277 : ℚ), (-4075 / 2004 : ℚ), (1 : ℚ)]
   ]
 
-/-- `x34S8PolQ`'nun `LDLᵀ` Sylvester köşegen pivotları (`5` pozitif, `2` negatif). -/
+/-- `LDLᵀ` Sylvester diagonal pivots of `x34S8PolQ` (`5` positive, `2` negative). -/
 def x34S8PolD : Fin 7 → ℚ :=
   ![(1 : ℚ),
     (-3480 : ℚ),
@@ -1322,10 +1322,10 @@ def x34S8PolD : Fin 7 → ℚ :=
     (144288 / 1253 : ℚ),
     (5250 / 167 : ℚ)]
 
-/-- **TEOREM 2C (`x34_s8_unique_polarization_Q_ldlt_det_and_signature_5_2`)**:
-1B `X_{(3,4)}^{S₈}(λ) ⊂ ℙ⁶` (`[1, 1, 3, 1, 1]`) tekil polarizasyon matrisi `Q`:
+/-- **THEOREM 2C (`x34_s8_unique_polarization_Q_ldlt_det_and_signature_5_2`)**:
+1B `X_{(3,4)}^{S₈}(λ) ⊂ ℙ⁶` (`[1, 1, 3, 1, 1]`) unique polarization matrix `Q`:
 `Qᵀ = Q`, `Q_ℚ = L · diag(D) · Lᵀ`, `det(L) = 1`, `det(Q_ℚ) = 7142567040000000`
-(`2¹³ · 3¹³ · 5⁷ · 7`) ve Sylvester imzası `(5, 2)` (Hodge–Riemann ile birebir örtüşme!). -/
+(`2¹³ · 3¹³ · 5⁷ · 7`), and Sylvester signature `(5, 2)` (exact match with Hodge–Riemann!). -/
 theorem x34_s8_unique_polarization_Q_ldlt_det_and_signature_5_2 :
     x34S8PolQᵀ = x34S8PolQ ∧
     x34S8PolQ.map (Int.castRingHom ℚ) =
@@ -1368,36 +1368,36 @@ def wh8Mat : Matrix (Fin 8) (Fin 8) ℤ :=
     let m := i.val &&& j.val
     if ((m % 2) + ((m / 2) % 2) + ((m / 4) % 2)) % 2 == 0 then 1 else -1
 
-/-- `X_{(2,5)} ⊂ ℙ⁶` (`ℤ₂³`) 8 düzgün düzlem kesişim matrisi (`[17,-4,1,0]`). -/
+/-- `X_{(2,5)} ⊂ ℙ⁶` (`ℤ₂³`) 8 smooth planes intersection matrix (`[17,-4,1,0]`). -/
 def x25PlanesInter : Matrix (Fin 8) (Fin 8) ℤ :=
   Matrix.of fun i j ↦
     let x := Nat.xor i.val j.val
     let d := (x % 2) + ((x / 2) % 2) + ((x / 4) % 2)
     if d = 0 then 17 else if d = 1 then -4 else if d = 2 then 1 else 0
 
-/-- `X_{(2,5)}` 8 düzlem Walsh–Hadamard özdeğerleri. -/
+/-- `X_{(2,5)}` 8 planes Walsh–Hadamard eigenvalues. -/
 def x25PlanesEigs : Fin 8 → ℤ :=
   ![8, 12, 12, 20, 12, 20, 20, 32]
 
-/-- `X_{(2,3,3)} ⊂ ℙ⁷` (`ℤ₂⁴`) 16 düzgün kübik kesişim matrisi (`[15,-6,3,0,0]`). -/
+/-- `X_{(2,3,3)} ⊂ ℙ⁷` (`ℤ₂⁴`) 16 smooth cubics intersection matrix (`[15,-6,3,0,0]`). -/
 def x233CubicsInter : Matrix (Fin 16) (Fin 16) ℤ :=
   Matrix.of fun i j ↦
     let x := Nat.xor i.val j.val
     let d := (x % 2) + ((x / 2) % 2) + ((x / 4) % 2) + ((x / 8) % 2)
     if d = 0 then 15 else if d = 1 then -6 else if d = 2 then 3 else 0
 
-/-- `X_{(2,3,3)}` 16 kübik Walsh–Hadamard özdeğerleri. -/
+/-- `X_{(2,3,3)}` 16 cubics Walsh–Hadamard eigenvalues. -/
 def x233CubicsEigs : Fin 16 → ℤ :=
   ![9, 3, 3, 9, 3, 9, 9, 27, 3, 9, 9, 27, 9, 27, 27, 57]
 
-/-- `X_{(2,2,2,3)} ⊂ ℙ⁸` (`ℤ₂⁴ + z`) 16 düzgün kübik kesişim matrisi (`[12,-6,3,0,0]`). -/
+/-- `X_{(2,2,2,3)} ⊂ ℙ⁸` (`ℤ₂⁴ + z`) 16 smooth cubics intersection matrix (`[12,-6,3,0,0]`). -/
 def x2223CubicsInter : Matrix (Fin 16) (Fin 16) ℤ :=
   Matrix.of fun i j ↦
     let x := Nat.xor i.val j.val
     let d := (x % 2) + ((x / 2) % 2) + ((x / 4) % 2) + ((x / 8) % 2)
     if d = 0 then 12 else if d = 1 then -6 else if d = 2 then 3 else 0
 
-/-- `X_{(2,2,2,3)}` 16 kübik Walsh–Hadamard özdeğerleri. -/
+/-- `X_{(2,2,2,3)}` 16 cubics Walsh–Hadamard eigenvalues. -/
 def x2223CubicsEigs : Fin 16 → ℤ :=
   ![6, 0, 0, 6, 0, 6, 6, 24, 0, 6, 6, 24, 6, 24, 24, 54]
 
@@ -1473,11 +1473,11 @@ private lemma finrank_of_wh_diag {N : ℕ} (hN : (N : ℚ) ≠ 0)
       · simp [hj]
   rw [hrangeD, LinearMap.finrank_range_of_inj hemb_inj, Module.finrank_pi, Fintype.card_subtype]
 
-/-- **TEOREM 2D (`phase71C_three_new_positive_square_surface_lattices`)**:
-Faz 71-C'nin üç yeni pozitif-kareli cebirsel yüzey kafesi:
-1. `X_{(2,5)} ⊂ ℙ⁶` (`ℤ₂³`, 8 düzlem): `Z_all² = 64`, `Z_alt² = +256 > 0`, `rk = 8/8`,
-2. `X_{(2,3,3)} ⊂ ℙ⁷` (`ℤ₂⁴`, 16 kübik): `Z_all² = 144`, `Z_alt² = +912 > 0`, `rk = 16/16`,
-3. `X_{(2,2,2,3)} ⊂ ℙ⁸` (`ℤ₂⁴ + z`, 16 kübik): `Z_all² = 96`, `Z_alt² = +864 > 0`, `rk = 12/16`! -/
+/-- **THEOREM 2D (`phase71C_three_new_positive_square_surface_lattices`)**:
+Three new positive-square algebraic surface lattices of Phase 71-C:
+1. `X_{(2,5)} ⊂ ℙ⁶` (`ℤ₂³`, 8 planes): `Z_all² = 64`, `Z_alt² = +256 > 0`, `rk = 8/8`,
+2. `X_{(2,3,3)} ⊂ ℙ⁷` (`ℤ₂⁴`, 16 cubics): `Z_all² = 144`, `Z_alt² = +912 > 0`, `rk = 16/16`,
+3. `X_{(2,2,2,3)} ⊂ ℙ⁸` (`ℤ₂⁴ + z`, 16 cubics): `Z_all² = 96`, `Z_alt² = +864 > 0`, `rk = 12/16`! -/
 theorem phase71C_three_new_positive_square_surface_lattices :
     ((∑ i : Fin 8, ∑ j : Fin 8, x25PlanesInter i j) = 64 ∧
      (∑ i : Fin 8, ∑ j : Fin 8, wh8Mat i 7 * x25PlanesInter i j * wh8Mat j 7) = 256 ∧
@@ -1507,8 +1507,8 @@ theorem phase71C_three_new_positive_square_surface_lattices :
          ⟨by decide, by decide, by decide, hr233.trans hc233⟩,
          ⟨by decide, by decide, by decide, hr2223.trans hc2223⟩⟩
 
-/-- **ANA SENTEZ (`phase71_nonsplit_weil_sixfolds_and_cyclotomic_cy4_master_synthesis`)**:
-Faz 71-A ve Faz 71-C'nin tüm pozitif çekirdek kapanışlarını tek çatı altında birleştirir. -/
+/-- **MASTER SYNTHESIS (`phase71_nonsplit_weil_sixfolds_and_cyclotomic_cy4_master_synthesis`)**:
+Unifies all positive kernel closures of Phase 71-A and Phase 71-C under a single umbrella. -/
 theorem phase71_nonsplit_weil_sixfolds_and_cyclotomic_cy4_master_synthesis :
     (∀ a b : ℚ, a ^ 2 + 5 * b ^ 2 ≠ (2 ^ 39 * 5 ^ 11 : ℚ)) ∧
     (∀ a b : ℚ, a ^ 2 + 2 * b ^ 2 ≠ (520083158203125 / 16384 : ℚ)) ∧

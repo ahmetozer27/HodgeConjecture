@@ -10,48 +10,48 @@ public import HodgeConjecture.Research.AtiyahDefectAndSemiregularityTest
 public import HodgeConjecture.Research.EllipticFourthPowerClayHodge
 
 /-!
-# Faz 48A: Deformasyon Kusur Cebiri (`DeformationDefectAlgebra`), Hayalet Doğum İdempotenti &
-# Peirce–Yarı-Düzenlilik Sınırı
+# Phase 48A: Deformation Defect Algebra (`DeformationDefectAlgebra`), Birth Phantom Idempotent &
+# Peirce–Semiregularity Bound
 
-Bu modül, **çözümden tersine** yaklaşımın ilk sütununu kurarak özel liften (`A₀`, örn. Faz 46C'de
-`DefectAlgebra(E⁴) = 0` kanıtlanan Abelyen 4-katlı `E⁴`) genel lif `A_t`'ye deformasyon sırasında
-hayalet idempotenti `e_Ph(A_t)`'nin nasıl doğduğunu veya nasıl yok olduğunu modelleyen asgari
-soyut yapı **`DeformationDefectAlgebra`**'yı inşa eder (`1` minimal `structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`):
+Establishing the first pillar of the **reverse-from-resolution** approach, this module constructs the minimal
+abstract structure **`DeformationDefectAlgebra`** modeling how the phantom idempotent `e_Ph(A_t)` is born or
+vanishes during deformation from a special fiber (`A₀`, e.g., the Abelian 4-fold `E⁴` proved to satisfy
+`DefectAlgebra(E⁴) = 0` in Phase 46C) to a general fiber `A_t` (`1` minimal `structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`):
 
-1. **Bölüm 1 — `DeformationDefectAlgebra` Yapısı, Yatay & Deforme Yıldız-Cebirleri**:
-   - Temel `base : ConiveauStarAlgebra`, `⋆`-kapalı yatay Hodge alt-cebiri `horSub ≤ base.hdgSub`,
-     deformasyon engel uzayı `obsSpace`, sağ-ideal uyumlu engel haritası
-     `ob : horSub →ₗ[ℚ] obsSpace` ve Buchweitz–Flenner / Bloch yataylık kimliğini
-     (`∀ r ∈ R_hor, σ(ob r) = 0`) sağlayan yarı-düzenlilik haritası `sigma`.
-   - Aynı taşıyıcı `base.carrier` ve aynı `horSub` üzerinde iki `ConiveauStarAlgebra` inşa edilir:
-     - `horizontalAlgebra` (`A_hor`): deformasyon engeli öncesi yatay kısıtlama (`R_hor`),
-     - `deformedAlgebra` (`A_t`): engelsiz deforme olabilen sınıflar (`R_t = R_hor ∩ ker(ob)`).
-2. **Bölüm 2 — Hayalet Doğum İdempotenti `e_birth` & Nicel Peirce–`ker(σ)` Eşitsizliği**:
+1. **Section 1 — `DeformationDefectAlgebra` Structure, Horizontal & Deformed Star-Algebras**:
+   - Base `base : ConiveauStarAlgebra`, `⋆`-closed horizontal Hodge subalgebra `horSub ≤ base.hdgSub`,
+     deformation obstruction space `obsSpace`, right-ideal-compatible obstruction map
+     `ob : horSub →ₗ[ℚ] obsSpace`, and semiregularity map `sigma` satisfying the Buchweitz–Flenner / Bloch
+     horizontality identity (`∀ r ∈ R_hor, σ(ob r) = 0`).
+   - Two `ConiveauStarAlgebra` instances are built on the same carrier `base.carrier` and same `horSub`:
+     - `horizontalAlgebra` (`A_hor`): horizontal restriction before deformation obstruction (`R_hor`),
+     - `deformedAlgebra` (`A_t`): unobstructedly deformable classes (`R_t = R_hor ∩ ker(ob)`).
+2. **Section 2 — Birth Phantom Idempotent `e_birth` & Quantitative Peirce–`ker(σ)` Inequality**:
    - **`birthPhantomIdempotent := e_Ph(A_t) - e_Ph(A_hor)`**: `e_birth² = e_birth = e_birth⋆`,
-     `e_Ph(A_hor) * e_birth = 0`, `tr(e_Ph(A_t)) = tr(e_Ph(A_hor)) + tr(e_birth)` ve
+     `e_Ph(A_hor) * e_birth = 0`, `tr(e_Ph(A_t)) = tr(e_Ph(A_hor)) + tr(e_birth)`, and
      `e_birth = 0 ↔ R_t = R_hor`.
-   - **`deformation_birth_finrank_le_ker_semireg`**: Her `DeformationDefectAlgebra` için
-     `dim(R_t) + dim(im(horRightOb)) = dim(R_hor)` ve `dim(im(horRightOb)) ≤ dim(ker(σ))`.
-   - **`deformation_peirce_finrank_le_ker_semireg_of_specialFiber_zero`**: Özel lifte
-     `e_Ph(A_0) = 0` iken 4-blok Peirce boyutları doğrudan yarı-düzenlilik çekirdeğiyle sınırlanır:
+   - **`deformation_birth_finrank_le_ker_semireg`**: For every `DeformationDefectAlgebra`,
+     `dim(R_t) + dim(im(horRightOb)) = dim(R_hor)` and `dim(im(horRightOb)) ≤ dim(ker(σ))`.
+   - **`deformation_peirce_finrank_le_ker_semireg_of_specialFiber_zero`**: When `e_Ph(A_0) = 0` on the
+     special fiber, the 4-block Peirce dimensions are directly bounded by the semiregularity kernel:
      `dim(P(A_t)) + dim(B₁₂(A_t)) = dim(im(horRightOb)) ≤ dim(ker(σ))`!
-   - **`deformation_phantom_vanishes_of_semireg_injective`**: `e_Ph(A_0) = 0` ve `ker(σ) = ⊥`
-     altında genel lifte koşulsuz `e_Ph(A_t) = 0`, `e_birth = 0`, `P(A_t) = ⊥`!
-3. **Bölüm 3 — Birim Engeli Ölçütü & Türev vs. Sağ-Modül Dikotomisi**:
-   - **`deformation_phantom_vanishes_iff_unit_unobstructed`**: `e_Ph(A_0) = 0` iken
-     `e_Ph(A_t) = 0 ↔ ob(1) = 0` (veya tek bir sağ-tersinir engelsiz eleman bulunması).
-   - **`derivation_obstruction_kills_birth_phantom`**: Eğer `ob` bir cebir türevi (Leibniz kuralı)
-     olsaydı zorunlu olarak `ob(1) = 0` ve `e_Ph(A_t) = 0` olurdu; dolayısıyla hayalet doğumu
-     ancak birim-dışı sağ-modül engeli `ob(1) ∈ ker(σ) \ {0}` üzerinden gerçekleşebilir!
-4. **Bölüm 4 — Somut & Geometrik Kalibrasyonlar (`mixedSl3`, Doğum Tanığı, `E⁴` Özel Lifi)**:
-   - `mixedSl3_deformation_survival`: Faz 41 `mixedSl3Codim3Semireg` (`ker = ⊥`) üzerinde koşulsuz
-     `e_Ph(A_t) = 0` ve `e_birth = 0`.
-   - `phantom_birth_from_zero_specialFiber_witness`: `e_Ph(A_0) = 0` özel lifinden `dim ker(σ) = 1`
-     içinde `ob(1) ≠ 0` ile `e_birth = e_Ph(A_t) ≠ 0` doğuran kesin tanık.
-   - `ellipticFourthPower_specialFiber_deformation_bridge`: Faz 46C'nin koşulsuz
-     `ellipticCurve_fourthPower_geometric_defectAlgebra_zero` (`A_0 = E⁴`) teoreminin doğrudan
-     `DeformationDefectAlgebra` tabanına bağlanması.
+   - **`deformation_phantom_vanishes_of_semireg_injective`**: Under `e_Ph(A_0) = 0` and `ker(σ) = ⊥`,
+     unconditionally `e_Ph(A_t) = 0`, `e_birth = 0`, `P(A_t) = ⊥` on the general fiber!
+3. **Section 3 — Unit Obstruction Criterion & Derivation vs. Right-Module Dichotomy**:
+   - **`deformation_phantom_vanishes_iff_unit_unobstructed`**: When `e_Ph(A_0) = 0`,
+     `e_Ph(A_t) = 0 ↔ ob(1) = 0` (or the existence of a single right-invertible unobstructed element).
+   - **`derivation_obstruction_kills_birth_phantom`**: If `ob` were an algebra derivation (Leibniz rule),
+     we would necessarily have `ob(1) = 0` and `e_Ph(A_t) = 0`; hence phantom birth can occur
+     only through a non-unital right-module obstruction `ob(1) ∈ ker(σ) \ {0}`!
+4. **Section 4 — Concrete & Geometric Calibrations (`mixedSl3`, Birth Witness, `E⁴` Special Fiber)**:
+   - `mixedSl3_deformation_survival`: Unconditional `e_Ph(A_t) = 0` and `e_birth = 0` on Phase 41
+     `mixedSl3Codim3Semireg` (`ker = ⊥`).
+   - `phantom_birth_from_zero_specialFiber_witness`: Sharp witness generating `e_birth = e_Ph(A_t) ≠ 0`
+     via `ob(1) ≠ 0` inside `dim ker(σ) = 1` from a special fiber with `e_Ph(A_0) = 0`.
+   - `ellipticFourthPower_specialFiber_deformation_bridge`: Direct bridge linking Phase 46C's unconditional
+     theorem `ellipticCurve_fourthPower_geometric_defectAlgebra_zero` (`A_0 = E⁴`) to a
+     `DeformationDefectAlgebra` base.
 -/
 
 @[expose] public section
@@ -66,13 +66,12 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: DeformationDefectAlgebra Yapısı, Yatay & Deforme Yıldız-Cebirleri ===
+-- === SECTION 1: DeformationDefectAlgebra Structure, Horizontal & Deformed Star-Algebras ===
 
-/-- **Deformasyon Kusur Cebiri (`DeformationDefectAlgebra`)**:
-Bir özel-lif `ConiveauStarAlgebra` (`base`) üzerinde `⋆`-kapalı yatay Hodge alt-cebiri
-`horSub ≤ base.hdgSub`, sağ-ideal uyumlu deformasyon engel haritası `ob` ve yatay coniveau
-sınıflarında `σ ∘ ob = 0` (Buchweitz–Flenner / Bloch yataylık özdeşliği) sağlayan yarı-düzenlilik
-haritası `sigma`. -/
+/-- **Deformation Defect Algebra (`DeformationDefectAlgebra`)**:
+On a special-fiber `ConiveauStarAlgebra` (`base`), a `⋆`-closed horizontal Hodge subalgebra
+`horSub ≤ base.hdgSub`, a right-ideal-compatible deformation obstruction map `ob`, and a semiregularity
+map `sigma` satisfying `σ ∘ ob = 0` on horizontal coniveau classes (Buchweitz–Flenner / Bloch horizontality identity). -/
 structure DeformationDefectAlgebra where
   base : ConiveauStarAlgebra.{u}
   horSub : Subalgebra ℚ base.carrier
@@ -100,7 +99,7 @@ namespace DeformationDefectAlgebra
 
 variable (D : DeformationDefectAlgebra.{u})
 
-/-- `horSub` elemanını `base.hdgSub` içine gömer. -/
+/-- Embeds an element of `horSub` into `base.hdgSub`. -/
 def toBaseHdg (x : D.horSub) : D.base.hdgSub :=
   ⟨x.val, D.hor_le_hdg x.prop⟩
 
@@ -113,14 +112,14 @@ lemma toBaseHdg_add (x y : D.horSub) :
 lemma toBaseHdg_smul (q : ℚ) (x : D.horSub) :
     D.toBaseHdg (q • x) = q • D.toBaseHdg x := rfl
 
-/-- Yatay kısıtlanmış sağ coniveau ideali (`R_hor = R_0 ∩ H_hor`). -/
+/-- Horizontally restricted right coniveau ideal (`R_hor = R_0 ∩ H_hor`). -/
 def horRightIdeal : Submodule ℚ D.horSub where
   carrier := {x | D.toBaseHdg x ∈ D.base.rightIdeal}
   add_mem' {_ _} hx hy := Submodule.add_mem D.base.rightIdeal hx hy
   zero_mem' := Submodule.zero_mem D.base.rightIdeal
   smul_mem' q {_} hx := Submodule.smul_mem D.base.rightIdeal q hx
 
-/-- Deforme olmuş genel-lif engelsiz sağ coniveau ideali (`R_t = R_hor ∩ ker(ob)`). -/
+/-- Deformed general-fiber unobstructed right coniveau ideal (`R_t = R_hor ∩ ker(ob)`). -/
 def deformedRightIdeal : Submodule ℚ D.horSub where
   carrier := {x | D.toBaseHdg x ∈ D.base.rightIdeal ∧ D.ob x = 0}
   add_mem' {_ _} hx hy :=
@@ -148,8 +147,8 @@ def horizontalAlgebra : ConiveauStarAlgebra.{u} where
   rightIdeal := D.horRightIdeal
   rightIdeal_mul_right := fun b hr ↦ D.base.rightIdeal_mul_right (D.toBaseHdg b) hr
 
-/-- **Deforme Olmuş Genel-Lif Cebiri `A_t` (`deformedAlgebra`)**:
-`H_hor` üzerinde engelsiz (`ob r = 0`) sağ coniveau sınıflarının ürettiği `ConiveauStarAlgebra`. -/
+/-- **Deformed General-Fiber Algebra `A_t` (`deformedAlgebra`)**:
+`ConiveauStarAlgebra` generated on `H_hor` by unobstructed (`ob r = 0`) right coniveau classes. -/
 def deformedAlgebra : ConiveauStarAlgebra.{u} where
   carrier := D.base.carrier
   starOp := D.base.starOp
@@ -166,7 +165,7 @@ def deformedAlgebra : ConiveauStarAlgebra.{u} where
   rightIdeal_mul_right := fun b hr ↦
     ⟨D.base.rightIdeal_mul_right (D.toBaseHdg b) hr.1, D.ob_ker_rightIdeal b hr.1 hr.2⟩
 
-/-- `R_t ≤ R_hor` içermesi. -/
+/-- Inclusion `R_t ≤ R_hor`. -/
 lemma deformedRightIdeal_le_horRightIdeal : D.deformedRightIdeal ≤ D.horRightIdeal :=
   fun _ hx ↦ hx.1
 
@@ -186,7 +185,7 @@ theorem horizontal_phantom_eq_zero_of_base_zero (h0 : D.base.phantomIdempotent =
     D.horizontalAlgebra.phantomSector_eq_bot_iff.2.2.1.mpr h1
   exact ⟨hHorTop, hp0, D.horizontalAlgebra.phantomSector_eq_bot_iff.1.mpr hp0⟩
 
--- === BÖLÜM 2: Hayalet Doğum İdempotenti `e_birth` ve Nicel Peirce–`ker(σ)` Eşitsizliği ===
+-- === SECTION 2: Birth Phantom Idempotent `e_birth` and Quantitative Peirce–`ker(σ)` Inequality ===
 
 /-- `A_hor`'un hayalet idempotenti (`D.horSub` tipinde). -/
 abbrev horPhantom : D.horSub := D.horizontalAlgebra.phantomIdempotent
@@ -200,8 +199,8 @@ abbrev horConiveau : D.horSub := D.horizontalAlgebra.coniveauIdempotent
 /-- `A_t`'nin coniveau idempotenti (`D.horSub` tipinde). -/
 abbrev defConiveau : D.horSub := D.deformedAlgebra.coniveauIdempotent
 
-/-- **Hayalet Doğum İdempotenti (`birthPhantomIdempotent`)**:
-Deformasyon sırasında `A_hor`'dan `A_t`'ye geçerken *yeni doğan* hayalet projektörü:
+/-- **Birth Phantom Idempotent (`birthPhantomIdempotent`)**:
+The *newly born* phantom projector when passing from `A_hor` to `A_t` under deformation:
 `e_birth := e_Ph(A_t) - e_Ph(A_hor)`. -/
 def birthPhantomIdempotent : D.horSub :=
   D.defPhantom - D.horPhantom
@@ -228,12 +227,12 @@ private lemma coniveau_deformed_mul_hor :
     exact hst
   exact ⟨hright, hleft⟩
 
-/-- **HAYALET DOĞUM İDEMPOTENTİ AYRİŞIM TEOREMİ (`birthPhantomIdempotent_properties`)**:
-Her `DeformationDefectAlgebra` için (özel lifte `e_Ph(A_0) = 0` varsayılmasa bile!):
-1. `e_Ph(A_t) = e_Ph(A_hor) + e_birth` (dik `⋆`-idempotent ayrışımı),
-2. `e_birth² = e_birth` ve `e_birth⋆ = e_birth`,
-3. `e_Ph(A_hor) * e_birth = 0` ve `e_birth * e_Ph(A_hor) = 0`,
-4. `tr(e_Ph(A_t)) = tr(e_Ph(A_hor)) + tr(e_birth)` ve `0 ≤ tr(e_birth)`,
+/-- **BIRTH PHANTOM IDEMPOTENT DECOMPOSITION THEOREM (`birthPhantomIdempotent_properties`)**:
+For every `DeformationDefectAlgebra` (even without assuming `e_Ph(A_0) = 0` on the special fiber!):
+1. `e_Ph(A_t) = e_Ph(A_hor) + e_birth` (orthogonal `⋆`-idempotent decomposition),
+2. `e_birth² = e_birth` and `e_birth⋆ = e_birth`,
+3. `e_Ph(A_hor) * e_birth = 0` and `e_birth * e_Ph(A_hor) = 0`,
+4. `tr(e_Ph(A_t)) = tr(e_Ph(A_hor)) + tr(e_birth)` and `0 ≤ tr(e_birth)`,
 5. `e_birth = 0 ↔ R_t = R_hor`! -/
 theorem birthPhantomIdempotent_properties :
     let eH : D.horSub := D.horPhantom
@@ -324,20 +323,20 @@ theorem birthPhantomIdempotent_properties :
   exact ⟨by change eT = eH + (eT - eH); abel, heB_sq, heB_star, heH_eB, heB_eH,
     htr_add, htr_nn, hiff⟩
 
-/-- `R_hor` üzerine kısıtlanmış deformasyon engel haritası `horRightOb : R_hor →ₗ[ℚ] obsSpace`. -/
+/-- Deformation obstruction map restricted to `R_hor`: `horRightOb : R_hor →ₗ[ℚ] obsSpace`. -/
 def horRightOb : D.horRightIdeal →ₗ[ℚ] D.obsSpace where
   toFun r := D.ob r.val
   map_add' r s := D.ob.map_add r.val s.val
   map_smul' q r := D.ob.map_smul q r.val
 
-/-- Buchweitz–Flenner / Bloch yataylığı: `im(horRightOb) ≤ ker(sigma)`. -/
+/-- Buchweitz–Flenner / Bloch horizontality: `im(horRightOb) ≤ ker(sigma)`. -/
 theorem range_horRightOb_le_ker_sigma :
     LinearMap.range D.horRightOb ≤ LinearMap.ker D.sigma := by
   rintro _ ⟨r, rfl⟩
   rw [LinearMap.mem_ker]
   exact D.sigma_comp_ob_eq_zero r.val r.prop
 
-/-- `ker(horRightOb)` boyutu tam olarak `dim_ℚ(R_t)`'ye eşittir. -/
+/-- The dimension of `ker(horRightOb)` is strictly equal to `dim_ℚ(R_t)`. -/
 private lemma finrank_ker_horRightOb_eq :
     Module.finrank ℚ (LinearMap.ker D.horRightOb) = Module.finrank ℚ D.deformedRightIdeal := by
   let e : LinearMap.ker D.horRightOb ≃ₗ[ℚ] D.deformedRightIdeal :=
@@ -349,8 +348,8 @@ private lemma finrank_ker_horRightOb_eq :
       right_inv := fun _ ↦ rfl }
   exact e.finrank_eq
 
-/-- **NİCEL DOĞUM BOYUTU–YARI-DÜZENLİLİK EŞİTSİZLİĞİ (`deformation_birth_finrank_le_ker_semireg`)**:
-Her `DeformationDefectAlgebra` için:
+/-- **QUANTITATIVE BIRTH DIMENSION–SEMIREGULARITY INEQUALITY (`deformation_birth_finrank_le_ker_semireg`)**:
+For every `DeformationDefectAlgebra`:
 1. `dim_ℚ(R_t) + dim_ℚ(im(horRightOb)) = dim_ℚ(R_hor)`,
 2. `dim_ℚ(im(horRightOb)) ≤ dim_ℚ(ker(σ))`! -/
 theorem deformation_birth_finrank_le_ker_semireg :
@@ -364,11 +363,11 @@ theorem deformation_birth_finrank_le_ker_semireg :
     Submodule.finrank_mono D.range_horRightOb_le_ker_sigma
   exact ⟨by omega, h2⟩
 
-/-- **PEİRCE–YARI-DÜZENLİLİK ANA SINIRI
+/-- **MAIN PEIRCE–SEMIREGULARITY BOUND
 (`deformation_peirce_finrank_le_ker_semireg_of_specialFiber_zero`)**:
-Özel lifte `e_Ph(A_0) = 0` (ör. `A_0 = E⁴`) olduğunda, deforme olmuş genel lif `A_t`'nin
-4-blok Peirce ayrışımındaki hayalet + köprülenebilir blok boyut toplamı **KESİN OLARAK**
-yarı-düzenlilik çekirdeğiyle üstten sınırlanır:
+When `e_Ph(A_0) = 0` on the special fiber (e.g., `A_0 = E⁴`), the sum of the dimensions of the
+phantom and bridgeable blocks in the 4-block Peirce decomposition of the deformed general fiber `A_t`
+is **STRICTLY** bounded above by the semiregularity kernel:
 `dim_ℚ(P(A_t)) + dim_ℚ(B₁₂(A_t)) = dim_ℚ(im(horRightOb)) ≤ dim_ℚ(ker(σ))`! -/
 theorem deformation_peirce_finrank_le_ker_semireg_of_specialFiber_zero
     (h0 : D.base.phantomIdempotent = 0) :
@@ -402,10 +401,10 @@ theorem deformation_peirce_finrank_le_ker_semireg_of_specialFiber_zero
     omega
   exact ⟨hEq, hEq.le.trans hbirth.2⟩
 
-/-- **YARI-DÜZENLİLİK HAYALET YOKOLUŞ TEOREMİ
+/-- **SEMIREGULARITY PHANTOM VANISHING THEOREM
 (`deformation_phantom_vanishes_of_semireg_injective`)**:
-Özel lifte `e_Ph(A_0) = 0` ve yarı-düzenlilik haritası enjektif (`ker(σ) = ⊥`) ise, genel lifte
-hiç hayalet doğmaz: **`e_Ph(A_t) = 0`**, **`e_birth = 0`**, **`P(A_t) = ⊥`**, **`R_t = ⊤`**! -/
+If `e_Ph(A_0) = 0` on the special fiber and the semiregularity map is injective (`ker(σ) = ⊥`), then no
+phantom is born on the general fiber: **`e_Ph(A_t) = 0`**, **`e_birth = 0`**, **`P(A_t) = ⊥`**, **`R_t = ⊤`**! -/
 theorem deformation_phantom_vanishes_of_semireg_injective
     (h0 : D.base.phantomIdempotent = 0) (hker : LinearMap.ker D.sigma = ⊥) :
     D.deformedAlgebra.phantomIdempotent = 0 ∧
@@ -429,11 +428,11 @@ theorem deformation_phantom_vanishes_of_semireg_injective
     D.birthPhantomIdempotent_properties.2.2.2.2.2.2.2.mpr (hRT.trans hHorTop.symm)
   exact ⟨hpT, hB0, D.deformedAlgebra.phantomSector_eq_bot_iff.1.mpr hpT, hRT⟩
 
--- === BÖLÜM 3: Birim Engeli Ölçütü & Türev vs. Sağ-Modül Dikotomisi ===
+-- === SECTION 3: Unit Obstruction Criterion & Derivation vs. Right-Module Dichotomy ===
 
-/-- **BİRİM ENGELİ TAM DENKLİĞİ (`deformation_phantom_vanishes_iff_unit_unobstructed`)**:
-Özel lifte `e_Ph(A_0) = 0` iken genel lifte hayalet yokoluşu **BİREBİR** birim elemanının
-engelsiz olmasına denktir: `e_Ph(A_t) = 0 ↔ e_birth = 0 ↔ ob(1) = 0`! -/
+/-- **UNIT OBSTRUCTION EXACT EQUIVALENCE (`deformation_phantom_vanishes_iff_unit_unobstructed`)**:
+When `e_Ph(A_0) = 0` on the special fiber, phantom vanishing on the general fiber is **EQUIVALENT** to the
+unit element being unobstructed: `e_Ph(A_t) = 0 ↔ e_birth = 0 ↔ ob(1) = 0`! -/
 theorem deformation_phantom_vanishes_iff_unit_unobstructed
     (h0 : D.base.phantomIdempotent = 0) :
     (D.deformedAlgebra.phantomIdempotent = 0 ↔ D.ob 1 = 0) ∧
@@ -451,10 +450,10 @@ theorem deformation_phantom_vanishes_iff_unit_unobstructed
     rw [hhor0, sub_zero]; rfl
   exact ⟨h1, h2.trans h1⟩
 
-/-- **TERSİNİR ENGELSİZ ELEMAN KAÇIŞI
+/-- **INVERTIBLE UNOBSTRUCTED ELEMENT ESCAPE
 (`deformation_phantom_vanishes_of_unobstructed_rightInvertible`)**:
-Özel lifte `e_Ph(A_0) = 0` iken `H_hor` içinde sağ-tersinir (`u * v = 1`) ve engelsiz (`ob u = 0`)
-tek bir eleman bulunması dahi `e_Ph(A_t) = 0` sonucunu zorunlu kılar! -/
+When `e_Ph(A_0) = 0` on the special fiber, the existence of even a single right-invertible (`u * v = 1`) and
+unobstructed (`ob u = 0`) element in `H_hor` already forces `e_Ph(A_t) = 0`! -/
 theorem deformation_phantom_vanishes_of_unobstructed_rightInvertible
     (h0 : D.base.phantomIdempotent = 0) {u v : D.horSub} (huv : u * v = 1) (hu : D.ob u = 0) :
     D.deformedAlgebra.phantomIdempotent = 0 ∧ D.birthPhantomIdempotent = 0 := by
@@ -467,11 +466,11 @@ theorem deformation_phantom_vanishes_of_unobstructed_rightInvertible
   have hiff := D.deformation_phantom_vanishes_iff_unit_unobstructed h0
   exact ⟨hiff.1.mpr hob1, hiff.2.mpr hob1⟩
 
-/-- **TÜREV vs. SAĞ-MODÜL DİKOTOMİSİ (`derivation_obstruction_kills_birth_phantom`)**:
-Eğer engel haritası `ob`, birim-uyumlu herhangi bir sol/sağ eylem (`lAct 1 v = v`, `rAct 1 v = v`)
-altında bir **cebir türevi** (`ob(x * y) = lAct x (ob y) + rAct y (ob x)`) olsaydı, zorunlu
-olarak `ob(1) = 0` olur ve `e_Ph(A_0) = 0` altında hiçbir hayalet doğamazdı (`e_Ph(A_t) = 0`)!
-Gerçek hayalet doğumu zorunlu olarak `ob(1) ∈ ker(σ) \ {0}` birim-dışı sağ-modül kusurudur. -/
+/-- **DERIVATION vs. RIGHT-MODULE DICHOTOMY (`derivation_obstruction_kills_birth_phantom`)**:
+If the obstruction map `ob` were an **algebra derivation** (`ob(x * y) = lAct x (ob y) + rAct y (ob x)`)
+under any unital left/right action (`lAct 1 v = v`, `rAct 1 v = v`), then we would necessarily have
+`ob(1) = 0`, and no phantom could be born under `e_Ph(A_0) = 0` (`e_Ph(A_t) = 0`)!
+Genuine phantom birth is necessarily a non-unital right-module defect `ob(1) ∈ ker(σ) \ {0}`. -/
 theorem derivation_obstruction_kills_birth_phantom
     (h0 : D.base.phantomIdempotent = 0)
     (lAct rAct : D.horSub → D.obsSpace → D.obsSpace)
@@ -491,11 +490,11 @@ theorem derivation_obstruction_kills_birth_phantom
 
 end DeformationDefectAlgebra
 
--- === BÖLÜM 4: Somut & Geometrik Kalibrasyonlar (`mixedSl3`, Doğum Tanığı, `E⁴` Özel Lifi) ===
+-- === SECTION 4: Concrete & Geometric Calibrations (`mixedSl3`, Birth Witness, `E⁴` Special Fiber) ===
 
 section DeformationCalibrations
 
-/-- `mixedSl3Codim3Semireg` (Faz 41) üzerinde kurulan `DeformationDefectAlgebra` örneği. -/
+/-- `DeformationDefectAlgebra` instance constructed over `mixedSl3Codim3Semireg` (Phase 41). -/
 def mixedSl3DeformationModel (base : ConiveauStarAlgebra.{0})
     (horSub : Subalgebra ℚ base.carrier)
     (hor_le_hdg : horSub ≤ base.hdgSub)
@@ -518,10 +517,10 @@ def mixedSl3DeformationModel (base : ConiveauStarAlgebra.{0})
   sigma := mixedSl3Codim3Semireg
   sigma_comp_ob_eq_zero := hPersist
 
-/-- **FAZ 41 `mixedSl3` DEFORMASYON YAŞAM TEOREMİ (`mixedSl3_deformation_survival`)**:
-Faz 41'deki `mixedSl3Atiyah_codim3_semireg_injective` (`ker = ⊥`) nedeniyle, özel lifi
-`e_Ph(A_0) = 0` olan her `mixedSl3DeformationModel` genel lifte koşulsuz `e_Ph(A_t) = 0` ve
-`e_birth = 0` verir! -/
+/-- **PHASE 41 `mixedSl3` DEFORMATION SURVIVAL THEOREM (`mixedSl3_deformation_survival`)**:
+By `mixedSl3Atiyah_codim3_semireg_injective` (`ker = ⊥`) in Phase 41, every `mixedSl3DeformationModel` whose
+special fiber satisfies `e_Ph(A_0) = 0` unconditionally yields `e_Ph(A_t) = 0` and
+`e_birth = 0` on the general fiber! -/
 theorem mixedSl3_deformation_survival (base : ConiveauStarAlgebra.{0})
     (h0 : base.phantomIdempotent = 0)
     (horSub : Subalgebra ℚ base.carrier)
@@ -542,7 +541,7 @@ theorem mixedSl3_deformation_survival (base : ConiveauStarAlgebra.{0})
     mixedSl3Atiyah_codim3_semireg_injective.1
   exact ⟨h.1, h.2.1, h.2.2.1⟩
 
-/-- 1-boyutlu sıfır-hayalet özel lif cebiri (`R_0 = ⊤`, `e_Ph(A_0) = 0`). -/
+/-- 1-dimensional zero-phantom special fiber algebra (`R_0 = ⊤`, `e_Ph(A_0) = 0`). -/
 def scalarZeroBaseAlgebra : ConiveauStarAlgebra.{0} where
   carrier := ℚ
   starOp := LinearMap.id
@@ -558,7 +557,7 @@ def scalarZeroBaseAlgebra : ConiveauStarAlgebra.{0} where
   rightIdeal := ⊤
   rightIdeal_mul_right := fun _ _ ↦ trivial
 
-/-- 1-boyutlu sıfır-hayalet özel liften `σ = 0` (`dim ker(σ) = 1`) içine hayalet doğuran model. -/
+/-- Model generating a phantom from a 1-dimensional zero-phantom special fiber into `σ = 0` (`dim ker(σ) = 1`). -/
 def scalarBirthDeformationModel : DeformationDefectAlgebra.{0} where
   base := scalarZeroBaseAlgebra
   horSub := ⊤
@@ -577,12 +576,12 @@ def scalarBirthDeformationModel : DeformationDefectAlgebra.{0} where
   sigma := 0
   sigma_comp_ob_eq_zero := fun _ _ ↦ rfl
 
-/-- **SIFIR ÖZEL LİFTEN HAYALET DOĞUMU SOMUT TANIĞI
+/-- **CONCRETE WITNESS OF PHANTOM BIRTH FROM A ZERO SPECIAL FIBER
 (`phantom_birth_from_zero_specialFiber_witness`)**:
-Özel lifi `e_Ph(A_0) = 0` (`R_0 = ⊤`) olan, `dim ker(σ) = 1` ve `ob(1) = 1 ≠ 0` taşıyan somut
-`DeformationDefectAlgebra` örneği:
-`e_Ph(A_0) = 0`, `e_Ph(A_hor) = 0`, ama genel lifte **`e_birth = e_Ph(A_t) = 1 ≠ 0`** ve
-`dim P(A_t) = 1 = dim ker(σ)` (Peirce–`ker(σ)` sınırında kesin eşitlik)! -/
+A concrete `DeformationDefectAlgebra` instance with special fiber `e_Ph(A_0) = 0` (`R_0 = ⊤`), `dim ker(σ) = 1`,
+and `ob(1) = 1 ≠ 0`:
+`e_Ph(A_0) = 0`, `e_Ph(A_hor) = 0`, whereas on the general fiber **`e_birth = e_Ph(A_t) = 1 ≠ 0`** and
+`dim P(A_t) = 1 = dim ker(σ)` (exact equality at the Peirce–`ker(σ)` bound)! -/
 theorem phantom_birth_from_zero_specialFiber_witness :
     let D := scalarBirthDeformationModel
     D.base.phantomIdempotent = 0 ∧
@@ -641,14 +640,14 @@ theorem phantom_birth_from_zero_specialFiber_witness :
     rw [e.finrank_eq, Module.finrank_self]
   exact ⟨hbase0, hhor0, hp1, hb1, hb_ne, hP_dim, hker_dim⟩
 
-/-- **`E⁴` ÖZEL LİF GEOMETRİK DEFORMASYON KÖPRÜSÜ
+/-- **`E⁴` SPECIAL FIBER GEOMETRIC DEFORMATION BRIDGE
 (`ellipticFourthPower_specialFiber_deformation_bridge`)**:
-Faz 46C'de `DefectAlgebra(E⁴) = 0` olduğu koşulsuz kanıtlanan her eliptik eğri 4. kuvveti `E⁴`
-özel lifi üzerine kurulan HER `DeformationDefectAlgebra D` için:
-1. Yatay özel-lif hayaleti sıfırdır (`e_Ph(A_hor) = 0`), dolayısıyla `e_birth = e_Ph(A_t)`,
-2. Deformasyon sonrası hayalet + köprülenebilir blok boyutları
+For EVERY `DeformationDefectAlgebra D` built over the 4th power `E⁴` of an elliptic curve, whose
+`DefectAlgebra(E⁴) = 0` was proved unconditionally in Phase 46C:
+1. The horizontal special-fiber phantom is zero (`e_Ph(A_hor) = 0`), hence `e_birth = e_Ph(A_t)`,
+2. The post-deformation phantom + bridgeable block dimensions satisfy
    `dim(P(A_t)) + dim(B₁₂(A_t)) ≤ dim(ker σ)`,
-3. `e_Ph(A_t) = 0 ↔ ob(1) = 0`, ve özellikle `ker(σ) = ⊥ → e_Ph(A_t) = 0`! -/
+3. `e_Ph(A_t) = 0 ↔ ob(1) = 0`, and in particular `ker(σ) = ⊥ → e_Ph(A_t) = 0`! -/
 theorem ellipticFourthPower_specialFiber_deformation_bridge {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]

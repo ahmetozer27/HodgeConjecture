@@ -10,42 +10,43 @@ public import HodgeConjecture.Research.UniruledFourfoldClayHodge
 public import HodgeConjecture.Research.CohomologicalDiagonalHodgeTheorem
 
 /-!
-# Faz 44A: Fermat 4-Katlıları (`d ≤ 84`) Ağırlıklı-Fano Kaçışı, Kübik-Koni İlişkisi ve
-  Döngüsel Bölüm `H^{4,0}` Ultra-Sert Duvarı (`FermatQuotientAndSuperHardFrontier`)
+# Phase 44A: Fermat 4-Folds (`d ≤ 84`) Weighted-Fano Escape, Cubic-Cone Relation, and
+  the Cyclic Quotient `H^{4,0}` Ultra-Hard Wall (`FermatQuotientAndSuperHardFrontier`)
 
-Bu modül, **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 axiom`,
-`0 opaque`), Fermat 4-katlıları `X_D^4 ⊂ ℙ^5` üzerinde `d ≤ 84` + tek bileşik `d ≤ 75`
-aralığındaki `1.895` ilkel egzotik yörünge taramasının ortaya çıkardığı üç kesin yapısal katmanı
-biçimselleştirir:
+This module formalizes, **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 axiom`, `0 opaque`), the three exact structural layers revealed by scanning `1,895`
+primitive exotic orbits on Fermat 4-folds `X_D^4 ⊂ ℙ^5` in the range `d ≤ 84` + odd
+composite `d ≤ 75`:
 
-1. **Minimal Döngüsel Bölüm Hodge Profili ve Ağırlıklı-Fano İndeksi (`BÖLÜM 1`)**:
-   - `weightedFanoIndexSum D α := ∑ i : Fin 6, Nat.gcd D (α i)` ve ağırlıklı Fano kaçış koşulu
-     `HasWeightedFanoQuotient D α := D < weightedFanoIndexSum D α`.
-   - `cyclicQuotientWeightCount D α w`: `Y_α = X_D^4 / ker(χ_α)` minimal döngüsel bölümünün
-     ilkel `H^4(Y_α)` kohomolojisindeki ağırlık `w ∈ {1..5}` (`(5-w, w-1)` bidegree) boyutları;
-     kesin Hodge simetrisi `cyclicQuotientWeightCount_symm` (`h^{4,0} = h^{0,4}`,
-     `h^{3,1} = h^{1,3}`) ve `φ(D) ≤ h^{2,2}(Y_α)` (`cyclicQuotient_midWeight_ge_totient`).
-   - Kübik-koni monom ilişkisi `HasCubicConeRelationMod D α` (`a_i + a_j + a_k ≡ 3·a_l mod D`).
-2. **Aoki `d = 30` Ağırlıklı-Fano Kaçışı & `d = 42` Kübik-Koni Dikotomisi (`BÖLÜM 2`)**:
-   - **`fermat_d30_aoki_weightedFano_escape`**: Aoki'nin ünlü `d = 30: (1, 7, 15, 20, 20, 27)`
-     sınıfı, `d ≤ 84` içindeki `22` süper-sert yörünge arasında ağırlıklı-Fano kaçışına
-     (`∑ gcd = 40 > 30`, ağırlıklı Fano indeksi `10`) sahip **tek** tanık olup, bölüm Hodge
-     elması `(h^{4,0}, h^{3,1}, h^{2,2}, h^{1,3}, h^{0,4}) = (0, 1, 8, 1, 0)` verir.
-   - **`fermat_d42_superHard_cubicCone_and_nonFano`**: Her iki `d = 42` süper-sert tanığı
-     (`(1, 1, 15, 32, 38, 39)` ve `(2, 3, 16, 33, 36, 36)`) ağırlıklı-Fano değildir (`12 < 42`,
-     `22 < 42`), `h^{4,0} = 0` taşır ve kübik-koni ilişkisine (`1+32+39 ≡ 3·38`,
-     `2+16+33 ≡ 3·3 mod 42`) sahiptir.
-3. **İlk Kanıtlanabilir `H^{4,0} ≠ 0` Ultra-Sert Duvar Tanıkları (`d = 60, 78`) ve Geometrik
-   İkilik (`BÖLÜM 3`)**:
+1. **Minimal Cyclic Quotient Hodge Profile and Weighted-Fano Index (`SECTION 1`)**:
+   - `weightedFanoIndexSum D α := ∑ i : Fin 6, Nat.gcd D (α i)` and the weighted Fano escape
+     condition `HasWeightedFanoQuotient D α := D < weightedFanoIndexSum D α`.
+   - `cyclicQuotientWeightCount D α w`: dimensions of weight `w ∈ {1..5}` (`(5-w, w-1)`
+     bidegree) in the primitive `H^4(Y_α)` cohomology of the minimal cyclic quotient
+     `Y_α = X_D^4 / ker(χ_α)`; exact Hodge symmetry `cyclicQuotientWeightCount_symm`
+     (`h^{4,0} = h^{0,4}`, `h^{3,1} = h^{1,3}`) and `φ(D) ≤ h^{2,2}(Y_α)`
+     (`cyclicQuotient_midWeight_ge_totient`).
+   - Cubic-cone monomial relation `HasCubicConeRelationMod D α` (`a_i + a_j + a_k ≡ 3·a_l mod D`).
+2. **Aoki `d = 30` Weighted-Fano Escape & `d = 42` Cubic-Cone Dichotomy (`SECTION 2`)**:
+   - **`fermat_d30_aoki_weightedFano_escape`**: Aoki's famous `d = 30: (1, 7, 15, 20, 20, 27)`
+     class is the **unique** witness among the `22` super-hard orbits with `d ≤ 84` to have
+     a weighted-Fano escape (`∑ gcd = 40 > 30`, weighted Fano index `10`), yielding the
+     quotient Hodge diamond `(h^{4,0}, h^{3,1}, h^{2,2}, h^{1,3}, h^{0,4}) = (0, 1, 8, 1, 0)`.
+   - **`fermat_d42_superHard_cubicCone_and_nonFano`**: Both `d = 42` super-hard witnesses
+     (`(1, 1, 15, 32, 38, 39)` and `(2, 3, 16, 33, 36, 36)`) are non-weighted-Fano
+     (`12 < 42`, `22 < 42`), carry `h^{4,0} = 0`, and satisfy a cubic-cone relation
+     (`1+32+39 ≡ 3·38`, `2+16+33 ≡ 3·3 mod 42`).
+3. **First Provable `H^{4,0} ≠ 0` Ultra-Hard Wall Witnesses (`d = 60, 78`) and Geometric
+   Duality (`SECTION 3`)**:
    - **`fermat_d60_ultraHard_topForm_wall_witness`**: `d = 60: (1, 1, 41, 42, 46, 49)` —
-     süper-sert, ağırlıklı-Fano değil (`12 < 60`), kübik-koni yok, yarı-`3+3` yok ve `k = 3`
-     katı `(3, 3, 3, 6, 18, 27)` (toplam `60`) ile **`h^{4,0}(Y_α) = 1 > 0`** verir!
+     super-hard, non-weighted-Fano (`12 < 60`), no cubic-cone, no semi-`3+3`, and the
+     `k = 3` multiple `(3, 3, 3, 6, 18, 27)` (sum `60`) gives **`h^{4,0}(Y_α) = 1 > 0`**!
    - **`fermat_d78_ultraHard_topForm_wall_witness`**: `d = 78: (1, 12, 43, 55, 60, 63)` —
-     süper-sert, ağırlıklı-Fano değil (`18 < 78`), kübik-koni yok, yarı-`3+3` yok ve `k = 20`
-     katı `(20, 6, 2, 8, 30, 12)` (toplam `78`) ile **`h^{4,0}(Y_α) = 1 > 0`** verir!
-   - **`fourfold_quotient_topForm_wall_vs_uniruled_clay`**: Resmi Clay hedefinde
-     `H^{4,0}(Y) ≠ ⊥` (köşegen ayrışımı imkânsız, Faz 27C) vs `B³ × ℙ¹` baskınlığı (koşulsuz
-     tam 4-katlı Clay Hodge, Faz 43A) ikiliği.
+     super-hard, non-weighted-Fano (`18 < 78`), no cubic-cone, no semi-`3+3`, and the
+     `k = 20` multiple `(20, 6, 2, 8, 30, 12)` (sum `78`) gives **`h^{4,0}(Y_α) = 1 > 0`**!
+   - **`fourfold_quotient_topForm_wall_vs_uniruled_clay`**: The duality on the formal Clay
+     target between `H^{4,0}(Y) ≠ ⊥` (diagonal decomposition impossible, Phase 27C) vs.
+     `B³ × ℙ¹` dominance (unconditional full 4-fold Clay Hodge, Phase 43A).
 -/
 
 @[expose] public section
@@ -58,40 +59,40 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Döngüsel Bölüm Hodge Profili, Ağırlıklı-Fano İndeksi ve Kübik-Koni İlişkisi ===
+-- === SECTION 1: Cyclic Quotient Hodge Profile, Weighted-Fano Index, and Cubic-Cone Relation ===
 
 section QuotientHodgeProfile
 
-/-- Koordinat-kuvvet ağırlıklı Fano indeksi toplamı `∑_{i=0}^5 gcd(D, α_i)`.
-`D < weightedFanoIndexSum D α` olduğunda `y_i = x_i^{gcd(D, α_i)}` bölümü ağırlıklı Fano
-4-katlısı verir (`∑ w_i > D`). -/
+/-- Coordinate-power weighted Fano index sum `∑_{i=0}^5 gcd(D, α_i)`.
+When `D < weightedFanoIndexSum D α`, the quotient `y_i = x_i^{gcd(D, α_i)}` yields a
+weighted Fano 4-fold (`∑ w_i > D`). -/
 def weightedFanoIndexSum (D : ℕ) (α : Fin 6 → ℕ) : ℕ :=
   ∑ i : Fin 6, Nat.gcd D (α i)
 
-/-- Ağırlıklı Fano bölümü kaçış koşulu: `∑_{i=0}^5 gcd(D, α_i) > D`. -/
+/-- Weighted Fano quotient escape condition: `∑_{i=0}^5 gcd(D, α_i) > D`. -/
 def HasWeightedFanoQuotient (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   D < weightedFanoIndexSum D α
 
-/-- Kübik-koni monom ilişkisi: ayrık 4 koordinatta `a_i + a_j + a_k ≡ 3·a_l (mod D)`. -/
+/-- Cubic-cone monomial relation: `a_i + a_j + a_k ≡ 3·a_l (mod D)` on 4 distinct coordinates. -/
 def HasCubicConeRelationMod (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   ∃ i j k l : Fin 6, i < j ∧ j < k ∧ l ≠ i ∧ l ≠ j ∧ l ≠ k ∧
     (α i + α j + α k) % D = (3 * α l) % D
 
-/-- Minimal döngüsel bölüm `Y_α = X_D^4 / ker(χ_α)` ilkel `H^4` kohomolojisinde ağırlık `w`
-(`(5 - w, w - 1)` bidegree) taşıyan sıfırsız `k · α (mod D)` katlarının sayısı.
-Özelde `w = 1` değeri `h^{4,0}(Y_α)`, `w = 2` değeri `h^{3,1}(Y_α)`, `w = 3` değeri
-`h^{2,2}(Y_α)`'dır. -/
+/-- Number of nonzero multiples `k · α (mod D)` carrying weight `w` (`(5 - w, w - 1)` bidegree)
+in the primitive `H^4` cohomology of the minimal cyclic quotient `Y_α = X_D^4 / ker(χ_α)`.
+In particular, `w = 1` gives `h^{4,0}(Y_α)`, `w = 2` gives `h^{3,1}(Y_α)`, and `w = 3`
+gives `h^{2,2}(Y_α)`. -/
 def cyclicQuotientWeightCount (D : ℕ) (α : Fin 6 → ℕ) (w : ℕ) : ℕ :=
   ((Finset.Ioo 0 D).filter fun k ↦
     (∀ i : Fin 6, (k * α i) % D ≠ 0) ∧
     (∑ i : Fin 6, (k * α i) % D) = w * D).card
 
-/-- Minimal döngüsel bölüm `Y_α = X_D^4 / ker(χ_α)` üzerinde sıfırdan farklı holomorf 4-form
-(`h^{4,0}(Y_α) > 0`) engeli. -/
+/-- Nonzero holomorphic 4-form (`h^{4,0}(Y_α) > 0`) obstruction on the minimal cyclic
+quotient `Y_α = X_D^4 / ker(χ_α)`. -/
 def HasCyclicQuotientTopFormObstruction (D : ℕ) (α : Fin 6 → ℕ) : Prop :=
   0 < cyclicQuotientWeightCount D α 1
 
-/-- Yardımcı modüler tersleme: `(k * a) % D ≠ 0` ve `k < D` ise
+/-- Helper modular inversion: if `(k * a) % D ≠ 0` and `k < D`, then
 `((D - k) * a) % D = D - (k * a) % D`. -/
 private lemma sub_mul_mod_eq_sub_mod {D k a : ℕ} (hk : k < D) (hrem : (k * a) % D ≠ 0) :
     ((D - k) * a) % D = D - (k * a) % D := by
@@ -120,9 +121,9 @@ private lemma sub_mul_mod_eq_sub_mod {D k a : ℕ} (hk : k < D) (hrem : (k * a) 
     exact hq
   omega
 
-/-- **DÖNGÜSEL BÖLÜM HODGE SİMETRİSİ (`cyclicQuotientWeightCount_symm`)**:
-Her `D ≥ 2`, her `α : Fin 6 → ℕ` ve her `w ≤ 6` için
-`h^{5-w, w-1}(Y_α) = h^{w-1, 5-w}(Y_α)` (özelde `h^{4,0} = h^{0,4}` ve `h^{3,1} = h^{1,3}`). -/
+/-- **CYCLIC QUOTIENT HODGE SYMMETRY (`cyclicQuotientWeightCount_symm`)**:
+For every `D ≥ 2`, every `α : Fin 6 → ℕ`, and every `w ≤ 6`,
+`h^{5-w, w-1}(Y_α) = h^{w-1, 5-w}(Y_α)` (in particular `h^{4,0} = h^{0,4}` and `h^{3,1} = h^{1,3}`). -/
 theorem cyclicQuotientWeightCount_symm {D : ℕ} (α : Fin 6 → ℕ) {w : ℕ} (hw : w ≤ 6) :
     cyclicQuotientWeightCount D α w = cyclicQuotientWeightCount D α (6 - w) := by
   dsimp only [cyclicQuotientWeightCount]
@@ -175,9 +176,9 @@ theorem cyclicQuotientWeightCount_symm {D : ℕ} (α : Fin 6 → ℕ) {w : ℕ} 
         rw [← Nat.add_mul, Nat.sub_add_cancel hw]
       omega
 
-/-- **ORTA HODGE ALT SINIRI (`cyclicQuotient_midWeight_ge_totient`)**:
-Her Shioda 4-katlı Hodge karakteri `IsShiodaHodgeTuple D α` (`D ≥ 2`) için `D` ile aralarında
-asal tüm `k` katları `(2, 2)` ağırlığında kaldığından `φ(D) ≤ h^{2,2}(Y_α)` sağlanır! -/
+/-- **MIDDLE HODGE LOWER BOUND (`cyclicQuotient_midWeight_ge_totient`)**:
+For every Shioda 4-fold Hodge character `IsShiodaHodgeTuple D α` (`D ≥ 2`), since all
+multiples `k` coprime to `D` remain in weight `(2, 2)`, `φ(D) ≤ h^{2,2}(Y_α)` holds! -/
 theorem cyclicQuotient_midWeight_ge_totient {D : ℕ} (hD : 2 ≤ D) {α : Fin 6 → ℕ}
     (hSh : IsShiodaHodgeTuple D α) :
     Nat.totient D ≤ cyclicQuotientWeightCount D α 3 := by
@@ -203,7 +204,7 @@ theorem cyclicQuotient_midWeight_ge_totient {D : ℕ} (hD : 2 ≤ D) {α : Fin 6
     omega
   · exact hSh.2 k hk0 hkD hcop'
 
-/-- `HasCyclicQuotientTopFormObstruction D α` açık tanık karakterizasyonu. -/
+/-- Explicit witness characterization of `HasCyclicQuotientTopFormObstruction D α`. -/
 theorem hasCyclicQuotientTopFormObstruction_iff_exists (D : ℕ) (α : Fin 6 → ℕ) :
     HasCyclicQuotientTopFormObstruction D α ↔
       ∃ k : ℕ, 0 < k ∧ k < D ∧ (∀ i : Fin 6, (k * α i) % D ≠ 0) ∧
@@ -219,18 +220,18 @@ theorem hasCyclicQuotientTopFormObstruction_iff_exists (D : ℕ) (α : Fin 6 →
 
 end QuotientHodgeProfile
 
--- === BÖLÜM 2: Aoki `d = 30` Ağırlıklı-Fano Kaçışı & `d = 42` Kübik-Koni Dikotomisi ===
+-- === SECTION 2: Aoki `d = 30` Weighted-Fano Escape & `d = 42` Cubic-Cone Dichotomy ===
 
 section AokiAndD42Dichotomy
 
-/-- **AOKİ `d = 30` AĞIRLIKLI-FANO KAÇIŞ TEOREMİ (`fermat_d30_aoki_weightedFano_escape`)**:
-Aoki'nin sporadik süper-sert sınıfı `d = 30: (1, 7, 15, 20, 20, 27)`:
-1. Ağırlıklı Fano indeksi toplamı `∑ gcd(30, a_i) = 1 + 1 + 15 + 10 + 10 + 3 = 40 > 30`
-   (`HasWeightedFanoQuotient 30`, ağırlıklı Fano indeksi `10`!),
-2. Kübik-koni ilişkisi taşımaz (`¬ HasCubicConeRelationMod 30`),
-3. Minimal döngüsel bölüm `Y_α = X_30^4 / ker(χ_α)` Hodge elması tam olarak
-   `(h^{4,0}, h^{3,1}, h^{2,2}, h^{1,3}, h^{0,4}) = (0, 1, 8, 1, 0)` olup **`H^{4,0}` engeli
-   sıfırdır** (`¬ HasCyclicQuotientTopFormObstruction 30`)! -/
+/-- **AOKI `d = 30` WEIGHTED-FANO ESCAPE THEOREM (`fermat_d30_aoki_weightedFano_escape`)**:
+Aoki's sporadic super-hard class `d = 30: (1, 7, 15, 20, 20, 27)`:
+1. Weighted Fano index sum `∑ gcd(30, a_i) = 1 + 1 + 15 + 10 + 10 + 3 = 40 > 30`
+   (`HasWeightedFanoQuotient 30`, weighted Fano index `10`!),
+2. Carries no cubic-cone relation (`¬ HasCubicConeRelationMod 30`),
+3. The Hodge diamond of the minimal cyclic quotient `Y_α = X_30^4 / ker(χ_α)` is exactly
+   `(h^{4,0}, h^{3,1}, h^{2,2}, h^{1,3}, h^{0,4}) = (0, 1, 8, 1, 0)`, so the **`H^{4,0}`
+   obstruction is zero** (`¬ HasCyclicQuotientTopFormObstruction 30`)! -/
 theorem fermat_d30_aoki_weightedFano_escape :
     weightedFanoIndexSum 30 fermatD30AokiSuperHardTuple = 40 ∧
     HasWeightedFanoQuotient 30 fermatD30AokiSuperHardTuple ∧
@@ -259,12 +260,12 @@ theorem fermat_d30_aoki_weightedFano_escape :
   refine ⟨hwf, by dsimp [HasWeightedFanoQuotient]; omega, hno_cub, h1, h2, h3, h4, h5, ?_⟩
   dsimp [HasCyclicQuotientTopFormObstruction]; omega
 
-/-- **`d = 42` İKİ SÜPER-SERT TANIĞIN AĞIRLIKLI-FANO BAŞARISIZLIĞI, KÜBİK-KONİ KAÇIŞI &
-`h^{4,0} = 0` ELMA DİKOTOMİSİ (`fermat_d42_superHard_cubicCone_and_nonFano`)**:
-1. `(1, 1, 15, 32, 38, 39)`: `∑ gcd = 12 < 42` (Non-Fano), kübik-koni `1 + 32 + 39 ≡ 3·38 (mod 42)`,
-   bölüm Hodge elması `(0, 9, 20, 9, 0)` (`h^{4,0} = 0`).
-2. `(2, 3, 16, 33, 36, 36)`: `∑ gcd = 22 < 42` (Non-Fano), kübik-koni `2 + 16 + 33 ≡ 3·3 (mod 42)`,
-   bölüm Hodge elması `(0, 5, 26, 5, 0)` (`h^{4,0} = 0`). -/
+/-- **WEIGHTED-FANO FAILURE, CUBIC-CONE ESCAPE & `h^{4,0} = 0` DIAMOND DICHOTOMY OF THE
+TWO `d = 42` SUPER-HARD WITNESSES (`fermat_d42_superHard_cubicCone_and_nonFano`)**:
+1. `(1, 1, 15, 32, 38, 39)`: `∑ gcd = 12 < 42` (Non-Fano), cubic-cone `1 + 32 + 39 ≡ 3·38 (mod 42)`,
+   quotient Hodge diamond `(0, 9, 20, 9, 0)` (`h^{4,0} = 0`).
+2. `(2, 3, 16, 33, 36, 36)`: `∑ gcd = 22 < 42` (Non-Fano), cubic-cone `2 + 16 + 33 ≡ 3·3 (mod 42)`,
+   quotient Hodge diamond `(0, 5, 26, 5, 0)` (`h^{4,0} = 0`). -/
 theorem fermat_d42_superHard_cubicCone_and_nonFano :
     (weightedFanoIndexSum 42 fermatD42SuperHardBareTuple = 12 ∧
       ¬ HasWeightedFanoQuotient 42 fermatD42SuperHardBareTuple ∧
@@ -295,15 +296,15 @@ theorem fermat_d42_superHard_cubicCone_and_nonFano :
 
 end AokiAndD42Dichotomy
 
--- === BÖLÜM 3: İlk Kanıtlanabilir `H^{4,0} ≠ 0` Ultra-Sert Duvar Tanıkları (`d = 60, 78`) ===
+-- === SECTION 3: First Provable `H^{4,0} ≠ 0` Ultra-Hard Wall Witnesses (`d = 60, 78`) ===
 
 section UltraHardTopFormWalls
 
-/-- `d = 60` ilk ultra-sert `H^{4,0} ≠ 0` duvar tanığı: `(1, 1, 41, 42, 46, 49)`. -/
+/-- First `d = 60` ultra-hard `H^{4,0} ≠ 0` wall witness: `(1, 1, 41, 42, 46, 49)`. -/
 def fermatD60UltraHardTuple : Fin 6 → ℕ :=
   ![1, 1, 41, 42, 46, 49]
 
-/-- `d = 78` ikinci ultra-sert `H^{4,0} ≠ 0` duvar tanığı: `(1, 12, 43, 55, 60, 63)`. -/
+/-- Second `d = 78` ultra-hard `H^{4,0} ≠ 0` wall witness: `(1, 12, 43, 55, 60, 63)`. -/
 def fermatD78UltraHardTuple : Fin 6 → ℕ :=
   ![1, 12, 43, 55, 60, 63]
 
@@ -373,13 +374,14 @@ private lemma fermatD60UltraHard_isSuperHard :
     · exact hnz 3 (by decide)
   exact ⟨⟨hSh, rfl, hNoOpp, hNo33⟩, hNoQuad, hNoCoset, hNoLift⟩
 
-/-- **İLK KANITLANABİLİR `H^{4,0} ≠ 0` ULTRA-SERT DUVAR TANIĞI (`d = 60`)
+/-- **FIRST PROVABLE `H^{4,0} ≠ 0` ULTRA-HARD WALL WITNESS (`d = 60`)
 (`fermat_d60_ultraHard_topForm_wall_witness`)**:
 `d = 60: (1, 1, 41, 42, 46, 49)`:
-1. `IsSuperHardFermatFourfoldGap 60` (tüm standart Aoki–Shioda yöntemlerinden kaçar),
-2. Ağırlıklı-Fano değil (`∑ gcd = 12 < 60`), kübik-koni yok, yarı-`3+3` yok,
-3. Minimal döngüsel bölüm `Y_α = X_{60}^4 / ker(χ_α)` Hodge elması `(1, 11, 30, 11, 1)` olup
-   `k = 3` (`(3, 3, 3, 6, 18, 27)`, toplam `60`) ile **`h^{4,0}(Y_α) = 1 > 0`** verir! -/
+1. `IsSuperHardFermatFourfoldGap 60` (escapes all standard Aoki–Shioda methods),
+2. Non-weighted-Fano (`∑ gcd = 12 < 60`), no cubic-cone, no semi-`3+3`,
+3. The Hodge diamond of the minimal cyclic quotient `Y_α = X_{60}^4 / ker(χ_α)` is
+   `(1, 11, 30, 11, 1)`, and `k = 3` (`(3, 3, 3, 6, 18, 27)`, sum `60`) gives
+   **`h^{4,0}(Y_α) = 1 > 0`**! -/
 theorem fermat_d60_ultraHard_topForm_wall_witness :
     IsSuperHardFermatFourfoldGap 60 fermatD60UltraHardTuple ∧
     weightedFanoIndexSum 60 fermatD60UltraHardTuple = 12 ∧
@@ -469,11 +471,11 @@ private lemma fermatD78UltraHard_isSuperHard :
     · exact hnz 1 (by decide)
   exact ⟨⟨hSh, rfl, hNoOpp, hNo33⟩, hNoQuad, hNoCoset, hNoLift⟩
 
-/-- **İKİNCİ KANITLANABİLİR `H^{4,0} ≠ 0` ULTRA-SERT DUVAR TANIĞI (`d = 78`)
+/-- **SECOND PROVABLE `H^{4,0} ≠ 0` ULTRA-HARD WALL WITNESS (`d = 78`)
 (`fermat_d78_ultraHard_topForm_wall_witness`)**:
-`d = 78: (1, 12, 43, 55, 60, 63)` — süper-sert, ağırlıklı-Fano değil (`18 < 78`), kübik-koni yok,
-yarı-`3+3` yok ve `k = 20` katı `(20, 6, 2, 8, 30, 12)` (toplam `78`) ile **`h^{4,0}(Y_α) = 1`**
-(bölüm Hodge elması `(1, 11, 48, 11, 1)`)! -/
+`d = 78: (1, 12, 43, 55, 60, 63)` — super-hard, non-weighted-Fano (`18 < 78`), no
+cubic-cone, no semi-`3+3`, and the `k = 20` multiple `(20, 6, 2, 8, 30, 12)` (sum `78`)
+gives **`h^{4,0}(Y_α) = 1`** (quotient Hodge diamond `(1, 11, 48, 11, 1)`)! -/
 theorem fermat_d78_ultraHard_topForm_wall_witness :
     IsSuperHardFermatFourfoldGap 78 fermatD78UltraHardTuple ∧
     weightedFanoIndexSum 78 fermatD78UltraHardTuple = 18 ∧
@@ -503,13 +505,14 @@ theorem fermat_d78_ultraHard_topForm_wall_witness :
   exact ⟨fermatD78UltraHard_isSuperHard, hwf, by dsimp [HasWeightedFanoQuotient]; omega,
     hno_cub, hno_h33, by dsimp [HasCyclicQuotientTopFormObstruction]; omega, h1, h2, h3⟩
 
-/-- **GEOMETRİK İKİLİK: `H^{4,0} ≠ ⊥` KÖŞEGEN DUVARI vs. TEK-YÖNLÜ TAM 4-KATLI CLAY HODGE
+/-- **GEOMETRIC DUALITY: `H^{4,0} ≠ ⊥` DIAGONAL WALL vs. UNIRULED FULL 4-FOLD CLAY HODGE
 (`fourfold_quotient_topForm_wall_vs_uniruled_clay`)**:
-Herhangi bir indirgenemez pürüzsüz projektif 4-katlı `Y⁴` için:
-1. `H^{4,0}(Y) ≠ ⊥` ise `Y⁴` kohomolojik köşegen ayrışımına sahip OLAMAZ (Faz 27C);
-2. Buna karşılık `Y⁴` herhangi bir `B³ × ℙ¹` çarpımınca baskınlanıyorsa (`h_*(1) = deg • 1`,
-   `deg ≠ 0`), `Y⁴` resmi sıfır-serbest-alanlı tam `SatisfiesClayHodgeConjecture 4` sağlar
-   (Faz 43A)! -/
+For any irreducible smooth projective 4-fold `Y⁴`:
+1. If `H^{4,0}(Y) ≠ ⊥`, then `Y⁴` CANNOT admit a cohomological decomposition of the
+   diagonal (Phase 27C);
+2. Conversely, if `Y⁴` is dominated by any product `B³ × ℙ¹` (`h_*(1) = deg • 1`,
+   `deg ≠ 0`), then `Y⁴` satisfies the formal zero-free-field full
+   `SatisfiesClayHodgeConjecture 4` (Phase 43A)! -/
 theorem fourfold_quotient_topForm_wall_vs_uniruled_clay {Y : Scheme.{u}}
     (toSpecY : Y ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension 4 toSpecY]
     [IsProjectiveOverSpecC toSpecY] [IrreducibleSpace Y] :

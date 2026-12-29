@@ -9,14 +9,14 @@ public import HodgeConjecture.Research.UniversalGaloisTwistBlowupSurfaceNetAndMu
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
-# Faz 101 (Rapor 27): `X₆` `4×4` Kübik Matris Çarpanlara Ayırma, `DT₄` Parite & Rank-2/3
-# Tavanları, Unimodular Eliptik RM `K3 × K3` Sonsuz `SL₂` Penceresi, CY4 `W_obs` Radikal
-# Sınırı, Dwork `X₆(ψ)` `Γ̂`–Todd / `O(G, ℤ)` Monodromisi & Evrensel `O(2k+1)` Özdeğer Teoremi
+# Phase 101 (Report 27): `X₆` `4×4` Cubic Matrix Factorization, `DT₄` Parity & Rank-2/3
+# Ceilings, Unimodular Elliptic RM `K3 × K3` Infinite `SL₂` Window, CY4 `W_obs` Radical
+# Bound, Dwork `X₆(ψ)` `Γ̂`–Todd / `O(G, ℤ)` Monodromy & Universal `O(2k+1)` Eigenvalue Theorem
 
-Bu bağımsız modül (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 101-A (Seçenek 1: `DT₄` / `ch₂(E)` / `Ext²₀`) ve Faz 101-B (Seçenek 3:
-Ayna Simetrisi / Dwork `X₆(ψ)` / Fulton / `O(2k+1)`) yalnızca **pozitif yapısal teoremlerini**
-(`parked_discoveries.md` §20–§21) Lean 4 çekirdeğinde koşulsuz biçimselleştirir.
+This standalone module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) unconditionally formalizes in the Lean 4 kernel only the **positive structural theorems**
+(`parked_discoveries.md` §20–§21) of Phase 101-A (Option 1: `DT₄` / `ch₂(E)` / `Ext²₀`) and Phase 101-B (Option 3:
+Mirror Symmetry / Dwork `X₆(ψ)` / Fulton / `O(2k+1)`).
 -/
 
 @[expose] public section
@@ -26,29 +26,29 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: `X₆` `4 × 4` Kübik Matris Çarpanlara Ayırma (`∀ CommRing R`) ===
+-- === SECTION 1: `X₆` `4 × 4` Cubic Matrix Factorization (`∀ CommRing R`) ===
 
 section CubicMatrixFactorization
 
-/-- `S₂₇ = CI(3,3,3) ⊂ X₆ = V(q₁ f₁ + q₂ f₂ + q₃ f₃)` için `4×4` kübik matris `M₊`. -/
+/-- `4×4` cubic matrix `M₊` for `S₂₇ = CI(3,3,3) ⊂ X₆ = V(q₁ f₁ + q₂ f₂ + q₃ f₃)`. -/
 def cubicMFPlus {R : Type*} [CommRing R] (f₁ f₂ f₃ q₁ q₂ q₃ : R) : Matrix (Fin 4) (Fin 4) R :=
   !![q₁, q₂, q₃, 0;
      -f₂, f₁, 0, q₃;
      -f₃, 0, f₁, -q₂;
      0, -f₃, f₂, q₁]
 
-/-- Eşlenik `4×4` kübik matris çarpanı `M₋`. -/
+/-- Conjugate `4×4` cubic matrix factor `M₋`. -/
 def cubicMFMinus {R : Type*} [CommRing R] (f₁ f₂ f₃ q₁ q₂ q₃ : R) : Matrix (Fin 4) (Fin 4) R :=
   !![f₁, -q₂, -q₃, 0;
      f₂, q₁, 0, -q₃;
      f₃, 0, q₁, q₂;
      0, f₃, -f₂, f₁]
 
-/-- **TEOREM 1 (`x6_cubic_matrix_factorization_4x4_over_ring`)**:
-Her `CommRing R` ve `f₁, f₂, f₃, q₁, q₂, q₃ : R` için
-`M₊ * M₋ = M₋ * M₊ = (q₁ f₁ + q₂ f₂ + q₃ f₃) • 1` ve
+/-- **THEOREM 1 (`x6_cubic_matrix_factorization_4x4_over_ring`)**:
+For every `CommRing R` and `f₁, f₂, f₃, q₁, q₂, q₃ : R`,
+`M₊ * M₋ = M₋ * M₊ = (q₁ f₁ + q₂ f₂ + q₃ f₃) • 1` and
 `det M₊ = det M₋ = (q₁ f₁ + q₂ f₂ + q₃ f₃)²`!
-(`1:12` bölen duvarını atlayan rijit, `μ`-kararlı rank-2 ACM demeti `E₂(S₂₇)`'nin çekirdeği.) -/
+(Kernel of the rigid, `μ`-stable rank-2 ACM bundle `E₂(S₂₇)` bypassing the `1:12` divisor wall.) -/
 theorem x6_cubic_matrix_factorization_4x4_over_ring {R : Type*} [CommRing R]
     (f₁ f₂ f₃ q₁ q₂ q₃ : R) :
     let F := q₁ * f₁ + q₂ * f₂ + q₃ * f₃
@@ -72,18 +72,18 @@ theorem x6_cubic_matrix_factorization_4x4_over_ring {R : Type*} [CommRing R]
 
 end CubicMatrixFactorization
 
--- === BÖLÜM 2: `X₆` Evrensel `χ(E, E)` Parite Yasası & Rank-2/3 Yerel-Serbest Tavanları ===
+-- === SECTION 2: `X₆` Universal `χ(E, E)` Parity Law & Rank-2/3 Locally-Free Ceilings ===
 
 section X6DT4ParityAndCeilings
 
-/-- **TEOREM 2 (`x6_universal_chi_EE_parity_and_rank2_rank3_ceilings`)**:
-1. `X₆` üzerinde her `c ∈ ℤ` için `4 ∣ c⁴ + 15 c²`; Schwarzenberger (`d₃ ≡ (c+1) d₂ mod 2`)
-   ve Wu (`s ≡ d₂ mod 2`) altında `χ(E, E) = 2 r χ(E) - 2 r² + s - c d₃ - (c⁴ + 15 c²) / 2`
-   koşulsuz olarak `χ(E, E) ≡ d₂ (mod 2)` sağlar!
-2. Yerel-serbest (`c₄ = 0`) rank-2 ve rank-3 demetler için kesin HRR kuadratikleri:
+/-- **THEOREM 2 (`x6_universal_chi_EE_parity_and_rank2_rank3_ceilings`)**:
+1. On `X₆`, for every `c ∈ ℤ`, `4 ∣ c⁴ + 15 c²`; under Schwarzenberger (`d₃ ≡ (c+1) d₂ mod 2`)
+   and Wu (`s ≡ d₂ mod 2`), `χ(E, E) = 2 r χ(E) - 2 r² + s - c d₃ - (c⁴ + 15 c²) / 2`
+   unconditionally satisfies `χ(E, E) ≡ d₂ (mod 2)`!
+2. Exact HRR quadratics for locally free (`c₄ = 0`) rank-2 and rank-3 bundles:
    - Rank 2: `72 χ₂ = (δ - 45)² - 1449 + 96 γ²` (`χ₂ ≤ 2 ⇒ 32 γ² ≤ 531`,
      `χ₂ ≤ 428 ⇒ 32 γ² ≤ 10755`).
-   - Rank 3 (`c₁ c₃` özdeş sadeleşir!): `4 χ₃ = (d_eff - 15)² - 153 + 6 γ²`
+   - Rank 3 (`c₁ c₃` cancels identically!): `4 χ₃ = (d_eff - 15)² - 153 + 6 γ²`
      (`χ₃ ≤ 2 ⇒ 6 γ² ≤ 161`, `χ₃ ≤ 428 ⇒ 6 γ² ≤ 1865`). -/
 theorem x6_universal_chi_EE_parity_and_rank2_rank3_ceilings :
     (∀ c : ℤ, (4 : ℤ) ∣ c ^ 4 + 15 * c ^ 2) ∧
@@ -124,19 +124,19 @@ theorem x6_universal_chi_EE_parity_and_rank2_rank3_ceilings :
 
 end X6DT4ParityAndCeilings
 
--- === BÖLÜM 3: `K3 × K3` Mod-8 & Unimodular Eliptik RM Sonsuz `SL₂` Penceresi ===
+-- === SECTION 3: `K3 × K3` Mod-8 & Unimodular Elliptic RM Infinite `SL₂` Window ===
 
 section RMK3xK3OpenWindow
 
-/-- **TEOREM 3 (`k3xk3_rank2_mod8_and_unimodular_rm_sl2_family`)**:
-1. `K3 × K3` üzerinde `c₁ = c₃ = c₄ = 0` rank-2 yerel-serbest demetler (`c₂² = 12 k`) için
+/-- **THEOREM 3 (`k3xk3_rank2_mod8_and_unimodular_rm_sl2_family`)**:
+1. On `K3 × K3`, for rank-2 locally free bundles with `c₁ = c₃ = c₄ = 0` (`c₂² = 12 k`),
    `χ(E, E) = 8 (2 + 2 k - m₁ - m₂) ≡ 0 (mod 8)`.
-2. Unimodular eliptik `ρ = 2` RM `K3 × K3` (`NS = U`) açık `SL₂` penceresi (`∀ D : ℤ`):
-   - **Durum A** (`c₁ = 0`, `k₂ (E₁ ⊗ H₂)`): `(m₁ - 3)(m₂ - 3) = 2 k₂² + 12 - 10 D` ve
-     `m₁ + m₂` tek iken `12 ∣ 2 m₁ m₂ - 4 k₂² + 20 D` ve **`χ(E, E) = 24`**!
-     (`D ∈ {2, 3, 5, 7, 11}` için açık tanıklar: `(3,5,8), (4,5,10), (5,6,7), (6,5,10), (8,8,9)`!)
-   - **Durum B** (`k₂ = 0` sıfır kaydırma, `c₁ = H₁`, `m₁ = 2`, `M_{S₁}(2, H₁, 0) ≅ K3^{[2]}`):
-     `3 ∣ D` ve `3 m₂ = 20 D - 15` iken `12 ∣ 20 D` ve **`χ(E, E) = 24`**
+2. Explicit `SL₂` window for unimodular elliptic `ρ = 2` RM `K3 × K3` (`NS = U`) (`∀ D : ℤ`):
+   - **Case A** (`c₁ = 0`, `k₂ (E₁ ⊗ H₂)`): when `(m₁ - 3)(m₂ - 3) = 2 k₂² + 12 - 10 D` and
+     `m₁ + m₂` is odd, `12 ∣ 2 m₁ m₂ - 4 k₂² + 20 D` and **`χ(E, E) = 24`**!
+     (Explicit witnesses for `D ∈ {2, 3, 5, 7, 11}`: `(3,5,8), (4,5,10), (5,6,7), (6,5,10), (8,8,9)`!)
+   - **Case B** (`k₂ = 0` zero shift, `c₁ = H₁`, `m₁ = 2`, `M_{S₁}(2, H₁, 0) ≅ K3^{[2]}`):
+     when `3 ∣ D` and `3 m₂ = 20 D - 15`, `12 ∣ 20 D` and **`χ(E, E) = 24`**
      (`D = 3 ⇒ m₂ = 15, ch₄ = 5`)! -/
 theorem k3xk3_rank2_mod8_and_unimodular_rm_sl2_family :
     (∀ m₁ m₂ k : ℤ,
@@ -171,15 +171,15 @@ theorem k3xk3_rank2_mod8_and_unimodular_rm_sl2_family :
 
 end RMK3xK3OpenWindow
 
--- === BÖLÜM 4: CY4 Serre Kuadratik `W_obs` Radikal Sınırı (`∀ Field K`) ===
+-- === SECTION 4: CY4 Serre Quadratic `W_obs` Radical Bound (`∀ Field K`) ===
 
 section SerreQuadraticRadicalBound
 
-/-- **TEOREM 4 (`cy4_serre_quadratic_wobs_radical_bound`)**:
-Herhangi bir cisim `K` ve sonlu-boyutlu `K`-vektör uzayı `V` üzerinde dejeneresiz
-bilineer form `B : V →ₗ[K] Module.Dual K V` (`ker B = ⊥`) için, `U` dejeneresiz altuzay
-(`U ⊓ U^⊥ = ⊥`), `K_sub ≤ U^⊥` ve `W = K_sub ⊓ K_sub^⊥` radikal olmak üzere:
-1. `W` tamamen `B`-izotropiktir (`∀ x ∈ W, ∀ y ∈ W, B x y = 0`),
+/-- **THEOREM 4 (`cy4_serre_quadratic_wobs_radical_bound`)**:
+Over any field `K` and finite-dimensional `K`-vector space `V` with a nondegenerate
+bilinear form `B : V →ₗ[K] Module.Dual K V` (`ker B = ⊥`), for a nondegenerate subspace `U`
+(`U ⊓ U^⊥ = ⊥`), `K_sub ≤ U^⊥`, and radical `W = K_sub ⊓ K_sub^⊥`:
+1. `W` is totally `B`-isotropic (`∀ x ∈ W, ∀ y ∈ W, B x y = 0`),
 2. **`finrank K U + 2 * finrank K W ≤ finrank K V`** (`c_NL + 2 dim W_obs ≤ dim Ext²`!). -/
 theorem cy4_serre_quadratic_wobs_radical_bound
     {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -234,11 +234,11 @@ theorem cy4_serre_quadratic_wobs_radical_bound
 
 end SerreQuadraticRadicalBound
 
--- === BÖLÜM 5: Dwork `X₆(ψ)` `Γ̂`–Todd & Tamsayı `O(G_full, ℤ)` Monodromi Grubu ===
+-- === SECTION 5: Dwork `X₆(ψ)` `Γ̂`–Todd & Integer `O(G_full, ℤ)` Monodromy Group ===
 
 section DworkMirrorMonodromy
 
-/-- Dwork `X₆(ψ)` dikey `K`-teorisi tabanı `{O_pt, O_L, O_{H²}, O_H, O_{X₆}}` Euler eşleşmesi. -/
+/-- Euler pairing on the Dwork `X₆(ψ)` vertical `K`-theory basis `{O_pt, O_L, O_{H²}, O_H, O_{X₆}}`. -/
 def dworkGFull : Matrix (Fin 5) (Fin 5) ℤ :=
   !![0, 0, 0, 0, 1;
      0, 0, 0, -1, 1;
@@ -254,7 +254,7 @@ def dworkM0 : Matrix (Fin 5) (Fin 5) ℤ :=
      0, 0, -1, 1, 0;
      0, 0, 0, -1, 1]
 
-/-- Konifold küresel büküm (`S⁴` yansıması) matrisi `M_con`. -/
+/-- Conifold spherical twist (`S⁴` reflection) matrix `M_con`. -/
 def dworkMcon : Matrix (Fin 5) (Fin 5) ℤ :=
   !![1, 0, 0, 0, -1;
      0, 1, 0, 0, -1;
@@ -262,13 +262,13 @@ def dworkMcon : Matrix (Fin 5) (Fin 5) ℤ :=
      0, 0, 0, 1, 4;
      0, 0, 0, 0, -1]
 
-/-- **TEOREM 5 (`dwork_sextic_gamma_hat_todd_and_integer_monodromy`)**:
-1. Sembolik `∀ ξ : ℚ` için `h⁵ = 0` kesik halkasında `Γ̂_{2πi}(X₆) · Γ̂*_{2πi}(X₆) = Td(X₆)`
+/-- **THEOREM 5 (`dwork_sextic_gamma_hat_todd_and_integer_monodromy`)**:
+1. Symbolically for `∀ ξ : ℚ`, in the truncated ring `h⁵ = 0`, `Γ̂_{2πi}(X₆) · Γ̂*_{2πi}(X₆) = Td(X₆)`
    (`1 + (5/4) h² + (1/3) h⁴`).
-2. `5×5` simetrik tamsayı Euler eşleşmesi `dworkGFull` (`det = 6`) altında `dworkM0` ve
-   `dworkMcon` kesin ortogonal (`M G Mᵀ = G`), `dworkM0` tek MUM Jordan bloğu `J₅`
-   (`(M₀ - 1)⁴ ≠ 0 ∧ (M₀ - 1)⁵ = 0`), `dworkMcon² = 1` ve Gepner orbifold monodromisi
-   `(M_con * M₀)⁶ = 1` ile tam döngüsel polinom `∑_{k=0}^5 (M_con * M₀)^k = 0` sağlar! -/
+2. Under the `5×5` symmetric integer Euler pairing `dworkGFull` (`det = 6`), `dworkM0` and
+   `dworkMcon` are strictly orthogonal (`M G Mᵀ = G`), `dworkM0` is a single MUM Jordan block `J₅`
+   (`(M₀ - 1)⁴ ≠ 0 ∧ (M₀ - 1)⁵ = 0`), `dworkMcon² = 1`, and the Gepner orbifold monodromy
+   satisfies `(M_con * M₀)⁶ = 1` together with the full cyclotomic polynomial `∑_{k=0}^5 (M_con * M₀)^k = 0`! -/
 theorem dwork_sextic_gamma_hat_todd_and_integer_monodromy :
     (∀ ξ : ℚ,
       let g0 : ℚ := 1
@@ -294,16 +294,16 @@ theorem dwork_sextic_gamma_hat_todd_and_integer_monodromy :
 
 end DworkMirrorMonodromy
 
--- === BÖLÜM 6: Evrensel `O(2k+1)` Özdeğer Teoremi, FW Paritesi, Batyrev `6Δ⁵` & Fulton ===
+-- === SECTION 6: Universal `O(2k+1)` Eigenvalue Theorem, FW Parity, Batyrev `6Δ⁵` & Fulton ===
 
 section OddOrthogonalAndMirrorIdentities
 
-/-- **TEOREM 6 (`odd_orthogonal_fixed_eigenvalue_and_x6_mirror_identities`)**:
-1. Karakteristiği `≠ 2` olan her cisimde `g ∈ O(2k + 1, K)` (`gᵀ * g = 1`) için
-   **`(g - g.det • 1).det = 0`** (`det g` daima `g`'nin özdeğeridir — tek-boyutlu ortogonal
-   kohomolojide Dwork `O(5)` ve parite yasasının evrensel cebirsel çekirdeği!).
-2. `X₆` Freed–Witten çift-derece dışlaması (`∀ d' k m : ℤ, k * (2 * d') ≠ 3 * (2 * m - 1)`),
-   Batyrev `6Δ⁵` (`462` nokta, `h^{1,1} = 426`) ve Fulton fazlalık / çift-nokta özdeşlikleri! -/
+/-- **THEOREM 6 (`odd_orthogonal_fixed_eigenvalue_and_x6_mirror_identities`)**:
+1. Over every field of characteristic `≠ 2`, for `g ∈ O(2k + 1, K)` (`gᵀ * g = 1`),
+   **`(g - g.det • 1).det = 0`** (`det g` is always an eigenvalue of `g` — the universal algebraic
+   core of Dwork `O(5)` and the parity law in odd-dimensional orthogonal cohomology!).
+2. `X₆` Freed–Witten even-degree exclusion (`∀ d' k m : ℤ, k * (2 * d') ≠ 3 * (2 * m - 1)`),
+   Batyrev `6Δ⁵` (`462` points, `h^{1,1} = 426`), and Fulton excess / double-point identities! -/
 theorem odd_orthogonal_fixed_eigenvalue_and_x6_mirror_identities :
     (∀ {K : Type*} [Field K], (2 : K) ≠ 0 → ∀ (k : ℕ)
         (g : Matrix (Fin (2 * k + 1)) (Fin (2 * k + 1)) K),
@@ -360,8 +360,8 @@ theorem odd_orthogonal_fixed_eigenvalue_and_x6_mirror_identities :
       _ = 0 := add_neg_cancel _
   exact (mul_eq_zero.mp h2).resolve_left hchar
 
-/-- **TEOREM 7 (`phase101_dt4_rm_k3_and_dwork_mirror_master_synthesis`)**:
-Faz 101 (Rapor 27) ana sentez teoremi. -/
+/-- **THEOREM 7 (`phase101_dt4_rm_k3_and_dwork_mirror_master_synthesis`)**:
+Phase 101 (Report 27) master synthesis theorem. -/
 theorem phase101_dt4_rm_k3_and_dwork_mirror_master_synthesis :
     (∀ f₁ f₂ f₃ q₁ q₂ q₃ : ℚ,
       let F := q₁ * f₁ + q₂ * f₂ + q₃ * f₃

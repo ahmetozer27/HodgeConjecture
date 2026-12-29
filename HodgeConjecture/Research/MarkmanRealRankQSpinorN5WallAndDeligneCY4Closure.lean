@@ -9,47 +9,46 @@ public import HodgeConjecture.Research.MarkmanSecantEightfoldAndNonSplitBrauerOb
 public import Mathlib.LinearAlgebra.BilinearForm.Basic
 
 /-!
-# Faz 122–123 (Rapor 33): Markman Reel-Rank, `Q`-Spinör, `n = 5` Pürüzsüz 3-Katlı Duvarı ve
-# Negatif Çekirdek Deligne de Rham Kapaması
+# Phase 122–123 (Report 33): Markman Real-Rank, `Q`-Spinor, `n = 5` Smooth 3-Fold Wall, and
+# Negative Kernel Deligne de Rham Closure
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Rapor 32'nin açtığı iki son pozitif kapının (Faz 122: Kapı A `n = 5`
-tek-boyutlu `A¹⁰` secant/liaison duvarı ve Kapı B bölünmeyen `n = 3` `Q`-bükümlü spinör /
-hiperkähler köprüsü) ve rasyonel karşıt-örnek negatif çekirdek hattının (Faz 123: `Q5-A` gizli
-konik demet, `Q5-C` Shioda eklemi, evrensel `(1,1,1,1,1)` CY4 Deligne de Rham `D₂² = q·Y` ve
-`α₁` kriteri, `X₆` `(1,1,4,4,4,4)` kesin güç-serisi çarpanlaşması ve `X₇` `(2, 7, 14)` tıkız
-Shimura eğrisi) tüm kesin cebirsel teoremlerini Lean 4 çekirdeğinde biçimselleştirir.
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in the Lean 4 kernel all exact algebraic theorems of the two final positive gates opened by Report 32 (Phase 122: Gate A `n = 5`
+1-dimensional `A¹⁰` secant/liaison wall and Gate B non-split `n = 3` `Q`-twisted spinor /
+hyperkähler bridge) and of the rational counterexample negative-kernel line (Phase 123: `Q5-A` secret
+conic bundle, `Q5-C` Shioda join, universal `(1,1,1,1,1)` CY4 Deligne de Rham `D₂² = q·Y` and
+`α₁` criterion, `X₆` `(1,1,4,4,4,4)` exact power-series factorization, and `X₇` `(2, 7, 14)` compact
+Shimura curve).
 
-## Ana Teoremler
+## Main Theorems
 
-1. `cartan_real_rank_su_nn_to_so_2m_nogo_universal` (`Teorem 122-B1`):
-   Her `m : ℕ` için `(2, m)` imzalı `ℝ^{m+2}` uzayındaki her tam izotrop altuzay `dim ≤ 2`'dir;
-   her `n : ℕ` için `ℝ^{n, n}` uzayı `n`-boyutlu tam izotrop altuzay ve `su(n, n)` açık
-   `n`-boyutlu değişmeli ayrık Cartan altcebiri `𝔞_n` taşır; tüm `n ≥ 3` ve `m : ℕ` için
-   `n ≥ 3 > 2` Cartan reel-rank engeli `M_Weil(n ≥ 3)` ile hiçbir K3 / hiperkähler / `SO(2, m)`
-   ailesi arasında aşikâr olmayan Shimura / Hodge grubu morfizmi olamayacağını kanıtlar.
-2. `nonsplit_n3_q_spinor_isometry_and_sec2_rank12_collapse` (`Teorem 122-B2`):
-   `q_{-3} ⊕ (-Nrd_Q) ≅ U_ℚ^8` rasyonel hiperbolik izometrisi, belirsiz `(2, 2)` imza tanıkları ve
-   HER cisim `K` üzerinde 4-boyutlu `SU(3,3)_{NS}`-değişmez `Q`-spinör uzayı `W₄ ⊂ Λ^{ev}(K⁸)`
-   içindeki tüm `(c₁, c₂, c₃, c₄)` vektörlerinin `Sec₂(𝕊₄⁺)` içine çökerek evrensel olarak
-   `rk ≤ 12, ker ≥ 16` ve `(c₁,c₂) ≠ 0 ∧ (c₃,c₄) ≠ 0` iken kesin `rk = 12, ker = 16`
-   verdiğinin sembolik kanıtı.
-3. `n5_smooth_threefold_kt_miyaoka_window_and_liaison_real_exp_closure` (`Teorem 122-A1`):
-   `X⁵` içindeki herhangi bir pürüzsüz 3-katlı `Z` (`ch(I_Z) ∈ Sec₂(𝕊₅⁺)`) için tam kesişim
-   sayıları `M₀..M₃`, Khovanskii–Teissier + Miyaoka–Yau penceresi `29/12 ≤ t < 4`, `W₃(C₅)`
-   kalibrasyonu `(60, 80, 105, 136)` ve Peskine–Szpiro liaison çifte-involüsyonu + reel-üstel
-   kapalılığı (`Res_{1,2}(W₃) = e^{-θ} + θ e^{-2θ}`, `D = 1 > 0`).
+1. `cartan_real_rank_su_nn_to_so_2m_nogo_universal` (`Theorem 122-B1`):
+   For every `m : ℕ`, every totally isotropic subspace in `ℝ^{m+2}` with signature `(2, m)` has `dim ≤ 2`;
+   for every `n : ℕ`, `ℝ^{n, n}` carries an `n`-dimensional totally isotropic subspace and `su(n, n)` carries an explicit
+   `n`-dimensional abelian split Cartan subalgebra `𝔞_n`; for all `n ≥ 3` and `m : ℕ`, the
+   `n ≥ 3 > 2` Cartan real-rank obstruction proves that there can be no nontrivial Shimura / Hodge-group morphism between `M_Weil(n ≥ 3)` and any K3 / hyperkähler / `SO(2, m)`
+   family.
+2. `nonsplit_n3_q_spinor_isometry_and_sec2_rank12_collapse` (`Theorem 122-B2`):
+   The rational hyperbolic isometry `q_{-3} ⊕ (-Nrd_Q) ≅ U_ℚ^8`, indefinite `(2, 2)` signature witnesses, and
+   symbolic proof over EVERY field `K` that all `(c₁, c₂, c₃, c₄)` vectors in the 4-dimensional `SU(3,3)_{NS}`-invariant `Q`-spinor space `W₄ ⊂ Λ^{ev}(K⁸)`
+   collapse into `Sec₂(𝕊₄⁺)`, giving universally
+   `rk ≤ 12, ker ≥ 16`, and exact `rk = 12, ker = 16` when `(c₁,c₂) ≠ 0 ∧ (c₃,c₄) ≠ 0`.
+3. `n5_smooth_threefold_kt_miyaoka_window_and_liaison_real_exp_closure` (`Theorem 122-A1`):
+   For any smooth 3-fold `Z` in `X⁵` (`ch(I_Z) ∈ Sec₂(𝕊₅⁺)`), the complete-intersection
+   numbers `M₀..M₃`, Khovanskii–Teissier + Miyaoka–Yau window `29/12 ≤ t < 4`, `W₃(C₅)`
+   calibration `(60, 80, 105, 136)`, and Peskine–Szpiro liaison double-involution + real-exponential
+   closure (`Res_{1,2}(W₃) = e^{-θ} + θ e^{-2θ}`, `D = 1 > 0`).
 4. `phase123_q5a_secret_conic_bundle_and_q5c_shioda_join_closure`:
-   HER değişmeli halka `R` üzerinde `Q5-A` gizli konik-demet özdeşliği
-   `x₀⁵ + x₅⁵ = s(s⁴ - 5s²p + 5p²)` ve `Q5-C` ayrık Shioda-eklem / `τ`-simetri özdeşliği.
-5. `universal_cy4_deligne_derham_period_and_alpha1_criterion` (`Teorem 123-THM-1 & 123-THM-2`):
-   HER `2 ≠ 0` cismi `K` üzerinde `(1, 1, 1, 1, 1)` CY4 için Griffiths enlemeselliğinden
-   otomatik `D₂² = q·Y` ve kesin normalize-bağımsız Deligne Mutlak-Hodge engeli
-   `D₃/D₂ = Y'/(2Y) + α₁`, dört açık/kalibrasyon CY4 (`D = 3, 15, 19, 193`) diskriminantları,
-   `X₆(ψ)` `(1,1,4,4,4,4)` kesin güç-serisi özdeşliği `S₀ S₄ = 3 S₁ S₃` (`n = 0..7`) ve `X₇(ψ)`
-   `(2, 7, 14)` tıkız Shimura eğrisi hiperboliklik/alan özdeşliği.
+   Over EVERY commutative ring `R`, the `Q5-A` secret conic-bundle identity
+   `x₀⁵ + x₅⁵ = s(s⁴ - 5s²p + 5p²)` and the `Q5-C` disjoint Shioda-join / `τ`-symmetry identity.
+5. `universal_cy4_deligne_derham_period_and_alpha1_criterion` (`Theorem 123-THM-1 & 123-THM-2`):
+   Over EVERY field `K` with `2 ≠ 0`, for `(1, 1, 1, 1, 1)` CY4 from Griffiths transversality,
+   automatic `D₂² = q·Y` and the exact normalization-independent Deligne Absolute-Hodge obstruction
+   `D₃/D₂ = Y'/(2Y) + α₁`, the four open/calibration CY4 (`D = 3, 15, 19, 193`) discriminants,
+   the `X₆(ψ)` `(1,1,4,4,4,4)` exact power-series identity `S₀ S₄ = 3 S₁ S₃` (`n = 0..7`), and the `X₇(ψ)`
+   `(2, 7, 14)` compact Shimura curve hyperbolicity/area identity.
 6. `phase122_123_positive_and_negative_core_master_synthesis`:
-   `TEST 67` birleştirici ana teoremi.
+   The unifying master theorem of `TEST 67`.
 -/
 
 @[expose] public section
@@ -59,34 +58,34 @@ open HodgeConjecture HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === 1. Teorem 122-B1: Evrensel Cartan Reel-Rank Engeli (su(n, n) ⊄ so(2, m), n ≥ 3) ===
+-- === 1. Theorem 122-B1: Universal Cartan Real-Rank Obstruction (su(n, n) ⊄ so(2, m), n ≥ 3) ===
 
-/-- `(2, m)` imzalı standart kuadratik form `Q_{2, m}(x) = x₀² + x₁² - ∑_{j < m} x_{j+2}²`. -/
+/-- The standard quadratic form `Q_{2, m}(x) = x₀² + x₁² - ∑_{j < m} x_{j+2}²` of signature `(2, m)`. -/
 noncomputable def quadFormTwoM (m : ℕ) (x : Fin (m + 2) → ℝ) : ℝ :=
   x ⟨0, by omega⟩ ^ 2 + x ⟨1, by omega⟩ ^ 2 -
     ∑ j : Fin m, x ⟨j.val + 2, by omega⟩ ^ 2
 
-/-- `(n, n)` imzalı standart hiperbolik kuadratik form `Q_{n, n}(u, v) = ∑ u_i² - ∑ v_i²`. -/
+/-- The standard hyperbolic quadratic form `Q_{n, n}(u, v) = ∑ u_i² - ∑ v_i²` of signature `(n, n)`. -/
 noncomputable def quadFormNN (n : ℕ) (p : (Fin n → ℝ) × (Fin n → ℝ)) : ℝ :=
   (∑ i : Fin n, p.1 i ^ 2) - ∑ i : Fin n, p.2 i ^ 2
 
-/-- `ℝ^{2, m}`'den pozitif-tanımlı 2-düzleme izdüşüm `x ↦ (x₀, x₁)`. -/
+/-- Projection `x ↦ (x₀, x₁)` from `ℝ^{2, m}` onto the positive-definite 2-plane. -/
 noncomputable def projPosTwo (m : ℕ) : (Fin (m + 2) → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) where
   toFun x i := x ⟨i.val, by omega⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- `ℝ^{n, n}` içindeki köşegen `n`-boyutlu tam izotrop altuzay `W_n = {(v, v)}`. -/
+/-- The diagonal `n`-dimensional totally isotropic subspace `W_n = {(v, v)}` in `ℝ^{n, n}`. -/
 noncomputable def diagIsotropicNN (n : ℕ) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) :=
   LinearMap.range (LinearMap.prod LinearMap.id LinearMap.id)
 
-/-- `su(n, n)` içindeki `n`-boyutlu değişmeli ayrık Cartan matrisi
-`diag(t₀, ..., t_{n-1}, -t₀, ..., -t_{n-1})`. -/
+/-- The `n`-dimensional abelian split Cartan matrix `diag(t₀, ..., t_{n-1}, -t₀, ..., -t_{n-1})`
+in `su(n, n)`. -/
 def splitCartanMatrix (n : ℕ) (t : Fin n → ℝ) :
     Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ :=
   Matrix.diagonal (Sum.elim t (fun i => -t i))
 
-/-- `su(n, n)` ayrık Hermit / hiperbolik eşleşme matrisi `J_{n, n} = [[0, I_n], [I_n, 0]]`. -/
+/-- The `su(n, n)` split Hermitian / hyperbolic pairing matrix `J_{n, n} = [[0, I_n], [I_n, 0]]`. -/
 def splitHyperbolicJ (n : ℕ) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ :=
   Matrix.of fun r c =>
     match r, c with
@@ -94,13 +93,13 @@ def splitHyperbolicJ (n : ℕ) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ 
     | Sum.inr i, Sum.inl j => if i = j then 1 else 0
     | _, _ => 0
 
-/-- Teorem `122-B1` (Evrensel Cartan Reel-Rank Engeli):
-1. Her `m : ℕ` için `(ℝ^{m+2}, Q_{2, m})` içindeki her tam izotrop altuzay `W` için `dim W ≤ 2`.
-2. Her `n : ℕ` için `diagIsotropicNN n ⊂ ℝ^{n, n}` tam izotroptur ve `dim = n`.
-3. Her `n : ℕ` için `splitCartanMatrix n` matrisleri birbirleriyle değişmeli, izsiz (`trace = 0`),
-   `J_{n, n}`-ters-eşlenik (`Hᵀ J + J H = 0`) ve `n`-boyutlu doğrusal gömme (birebir) oluşturur.
-4. Tüm `n ≥ 3` ve tüm `m : ℕ` için `diagIsotropicNN n`'den `(ℝ^{m+2}, Q_{2, m})`'nin herhangi
-   bir tam izotrop altuzayı `W`'ye birebir doğrusal gönderim yoktur (`rk su(n,n) ≥ 3 > 2`). -/
+/-- Theorem `122-B1` (Universal Cartan Real-Rank Obstruction):
+1. For every `m : ℕ`, every totally isotropic subspace `W` in `(ℝ^{m+2}, Q_{2, m})` satisfies `dim W ≤ 2`.
+2. For every `n : ℕ`, `diagIsotropicNN n ⊂ ℝ^{n, n}` is totally isotropic with `dim = n`.
+3. For every `n : ℕ`, the `splitCartanMatrix n` matrices commute with one another, are traceless (`trace = 0`),
+   `J_{n, n}`-skew-adjoint (`Hᵀ J + J H = 0`), and form an `n`-dimensional linear embedding (injective).
+4. For all `n ≥ 3` and all `m : ℕ`, there is no injective linear map from `diagIsotropicNN n` to any
+   totally isotropic subspace `W` of `(ℝ^{m+2}, Q_{2, m})` (`rk su(n,n) ≥ 3 > 2`). -/
 theorem cartan_real_rank_su_nn_to_so_2m_nogo_universal :
     (∀ (m : ℕ) (W : Submodule ℝ (Fin (m + 2) → ℝ)),
       (∀ x ∈ W, quadFormTwoM m x = 0) →
@@ -207,12 +206,12 @@ theorem cartan_real_rank_su_nn_to_so_2m_nogo_universal :
     rw [(h_nn n).2] at hle1
     omega
 
--- === 2. Teorem 122-B2: Bölünmeyen n = 3 Q-Spinör İzometrisi ve Sec₂ Rank-12 / Ker-16 Çöküşü ===
+-- === 2. Theorem 122-B2: Non-Split n = 3 Q-Spinor Isometry and Sec₂ Rank-12 / Ker-16 Collapse ===
 
-/-- 4-boyutlu `SU(3,3)_{NS}`-değişmez `Q`-spinör vektörü `v = U₃∧(c₁u₃+c₂v₃) + V₃∧(c₃u₃+c₄v₃)`
-üzerinde `HH²(X⁴) = Λ²(L₂)` (`9 + 1 + 6 + 6 + 3 + 3 = 28` boyut) dış çarpım gönderiminin tam blok
-gösterimi `K²⁸ →ₗ[K] K¹⁸` (`0` [9D `U₃∧V₃`] + `0` [1D `u₃∧v₃`] + `3` çift `(c₄a - c₃b)` +
-`3` çift `(c₂p - c₁q)` + `3` `(c₃r, c₄r)` + `3` `(c₁s, c₂s)`). -/
+/-- The full block representation `K²⁸ →ₗ[K] K¹⁸` of the exterior multiplication map by `HH²(X⁴) = Λ²(L₂)` (`9 + 1 + 6 + 6 + 3 + 3 = 28` dimensions)
+on the 4-dimensional `SU(3,3)_{NS}`-invariant `Q`-spinor vector `v = U₃∧(c₁u₃+c₂v₃) + V₃∧(c₃u₃+c₄v₃)`
+(`0` [9D `U₃∧V₃`] + `0` [1D `u₃∧v₃`] + `3` pairs `(c₄a - c₃b)` +
+`3` pairs `(c₂p - c₁q)` + `3` `(c₃r, c₄r)` + `3` `(c₁s, c₂s)`). -/
 def qSpinorHH2Map {K : Type*} [CommRing K] (c₁ c₂ c₃ c₄ : K) :
     ((Fin 9 → K) × K × (Fin 3 → K × K) × (Fin 3 → K × K) × (Fin 3 → K) × (Fin 3 → K)) →ₗ[K]
     ((Fin 3 → K) × (Fin 3 → K) × (Fin 3 → K × K) × (Fin 3 → K × K)) where
@@ -226,16 +225,16 @@ def qSpinorHH2Map {K : Type*} [CommRing K] (c₁ c₂ c₃ c₄ : K) :
   map_smul' a x := by
     ext i <;> dsimp <;> ring
 
-/-- Teorem `122-B2` (`Q`-Spinör İzometrisi, `(2, 2)` İmza ve Evrensel `Sec₂` Rank-12 Çöküşü):
-1. `q_{-3} ⊕ (-Nrd_Q) ≅ U_ℚ^8`: Her değişmeli halka `R` üzerinde iki `(3, -1)` kuaterniyon norm
-   formunun farkı kesin 4-hiperbolik forma ayrışır ve `W₄` üzerinde `Nrd_Q` belirsiz `(2, 2)`
-   imzalıdır (`Nrd_Q(2,0,0,0) = 4 > 0`, `Nrd_Q(0,0,1,0) = -3 < 0`).
-2. `Sec₂` Çarpanlaşması: Her `v = c₁(U₃u₃) + c₂(U₃v₃) + c₃(V₃u₃) + c₄(V₃v₃)` vektörü doğrudan
-   `U₃(c₁u₃ + c₂v₃) + V₃(c₃u₃ + c₄v₃)` şeklinde iki saf spinörün toplamıdır (`W₄ ⊂ Sec₂(𝕊₄⁺)`).
-3. Evrensel Clifford/Hochschild Çöküşü: HER cisim `K` üzerinde ve TÜM `(c₁, c₂, c₃, c₄) : K⁴`
-   için `qSpinorHH2Map c₁ c₂ c₃ c₄ : K²⁸ →ₗ[K] K¹⁸` daima `rk ≤ 12` ve `ker ≥ 16` sağlar;
-   üstelik `(c₁ ≠ 0 ∨ c₂ ≠ 0) ∧ (c₃ ≠ 0 ∨ c₄ ≠ 0)` (özellikle `χ(v,v) = 2(c₁c₄ - c₂c₃) ≠ 0`)
-   iken **kesin** `rk = 12` ve `ker = 16`'dır! -/
+/-- Theorem `122-B2` (`Q`-Spinor Isometry, `(2, 2)` Signature, and Universal `Sec₂` Rank-12 Collapse):
+1. `q_{-3} ⊕ (-Nrd_Q) ≅ U_ℚ^8`: Over every commutative ring `R`, the difference of the two `(3, -1)` quaternion norm
+   forms splits into the exact 4-hyperbolic form, and on `W₄`, `Nrd_Q` has indefinite `(2, 2)`
+   signature (`Nrd_Q(2,0,0,0) = 4 > 0`, `Nrd_Q(0,0,1,0) = -3 < 0`).
+2. `Sec₂` Factorization: Every vector `v = c₁(U₃u₃) + c₂(U₃v₃) + c₃(V₃u₃) + c₄(V₃v₃)` is directly
+   a sum of two pure spinors as `U₃(c₁u₃ + c₂v₃) + V₃(c₃u₃ + c₄v₃)` (`W₄ ⊂ Sec₂(𝕊₄⁺)`).
+3. Universal Clifford/Hochschild Collapse: Over EVERY field `K` and for ALL `(c₁, c₂, c₃, c₄) : K⁴`,
+   `qSpinorHH2Map c₁ c₂ c₃ c₄ : K²⁸ →ₗ[K] K¹⁸` always satisfies `rk ≤ 12` and `ker ≥ 16`;
+   moreover, when `(c₁ ≠ 0 ∨ c₂ ≠ 0) ∧ (c₃ ≠ 0 ∨ c₄ ≠ 0)` (in particular `χ(v,v) = 2(c₁c₄ - c₂c₃) ≠ 0`),
+   we have **exact** `rk = 12` and `ker = 16`! -/
 theorem nonsplit_n3_q_spinor_isometry_and_sec2_rank12_collapse :
     (∀ {R : Type*} [CommRing R] (a b c d x y z w : R),
       (a ^ 2 + b ^ 2 - 3 * c ^ 2 - 3 * d ^ 2) - (x ^ 2 + y ^ 2 - 3 * z ^ 2 - 3 * w ^ 2) =
@@ -338,18 +337,17 @@ theorem nonsplit_n3_q_spinor_isometry_and_sec2_rank12_collapse :
         Submodule.map_top, LinearMap.finrank_range_of_inj hH_inj, hdim_mid]
     exact ⟨hrk_eq, by omega⟩
 
--- === 3. Teorem 122-A1: n = 5 Pürüzsüz 3-Katlı Khovanskii–Teissier/Miyaoka Penceresi & Liaison ===
+-- === 3. Theorem 122-A1: n = 5 Smooth 3-Fold Khovanskii–Teissier/Miyaoka Window & Liaison ===
 
-/-- `J(C₅)` üzerinde derece ≤ 5 kesilmiş Chern karakteri için `exp(a θ)` katsayıları. -/
+/-- Coefficients of `exp(a θ)` for the Chern character truncated at degree ≤ 5 on `J(C₅)`. -/
 def expCh5 (a : ℚ) : Fin 6 → ℚ := fun k => a ^ k.val
 
-/-- `ch(v)` için `e^{a θ}` bükümü: `(twistCh5 v a)_k = ∑_{j ≤ k} C(k, j) a^{k-j} v_j`. -/
+/-- The `e^{a θ}` twist for `ch(v)`: `(twistCh5 v a)_k = ∑_{j ≤ k} C(k, j) a^{k-j} v_j`. -/
 def twistCh5 (v : Fin 6 → ℚ) (a : ℚ) : Fin 6 → ℚ :=
   fun k => ∑ j : Fin 6,
     if j.val ≤ k.val then (Nat.choose k.val j.val : ℚ) * a ^ (k.val - j.val) * v j else 0
 
-/-- Kodim-2 Cohen–Macaulay altşeması `Z₁ ⊂ D₁ ∩ D₂` (`D_i ∈ |d_i θ|`) için Peskine–Szpiro
-artık şema `Z₂` Chern karakteri `ch(O_{Z₂})` dönüşümü. -/
+/-- Peskine–Szpiro residual-scheme `Z₂` Chern character `ch(O_{Z₂})` transformation for a codim-2 Cohen–Macaulay subscheme `Z₁ ⊂ D₁ ∩ D₂` (`D_i ∈ |d_i θ|`). -/
 def linkStepO5 (vO : Fin 6 → ℚ) (d₁ d₂ : ℚ) : Fin 6 → ℚ :=
   let vOm : Fin 6 → ℚ := fun k => (if k.val % 2 = 0 then (1 : ℚ) else -1) * vO k
   let vOmTw := twistCh5 vOm (-(d₁ + d₂))
@@ -357,20 +355,20 @@ def linkStepO5 (vO : Fin 6 → ℚ) (d₁ d₂ : ℚ) : Fin 6 → ℚ :=
     expCh5 (-d₁) k + expCh5 (-d₂) k - expCh5 (-(d₁ + d₂)) k + vOmTw k
   fun k => (if k.val = 0 then (1 : ℚ) else 0) - vI2 k
 
-/-- Teorem `122-A1` (`n = 5` Pürüzsüz 3-Katlı Penceresi `29/12 ≤ t < 4` & Peskine–Szpiro Liaison):
-1. `X⁵` içindeki `ch(I_Z) ∈ Sec₂(𝕊₅⁺)` sağlayan herhangi bir pürüzsüz 3-katlı `Z` için
-   `(M₀, M₁, M₂, M₃) = (60a₂, 40a₂S, 15a₂²(2t-1), a₂²S(24t-28))` (`t = S²/a₂`) kesin olarak:
+/-- Theorem `122-A1` (`n = 5` Smooth 3-Fold Window `29/12 ≤ t < 4` & Peskine–Szpiro Liaison):
+1. For any smooth 3-fold `Z` in `X⁵` satisfying `ch(I_Z) ∈ Sec₂(𝕊₅⁺)`,
+   `(M₀, M₁, M₂, M₃) = (60a₂, 40a₂S, 15a₂²(2t-1), a₂²S(24t-28))` (`t = S²/a₂`) satisfies exact:
    - Khovanskii–Teissier 1: `M₁² - M₀ M₂ = 100 a₂³ (9 - 2t)` (`≥ 0 ↔ t ≤ 9/2`),
    - Khovanskii–Teissier 2: `M₂² - M₁ M₃ = 5 a₂⁴ (-12 t² + 44 t + 45)`,
    - Miyaoka `(3c₂ - c₁²)·θ`: `2 M₂ - (3a₂/2) M₀ = 60 a₂² (t - 2)` (`≥ 0 ↔ t ≥ 2`),
    - Miyaoka `(3c₂ - c₁²)·c₁`: `2 M₃ - (3a₂/2) M₁ = 4 a₂² S (12t - 29)` (`≥ 0 ↔ t ≥ 29/12`),
-   - İmza `D = S² - 4a₂ < 0 ↔ t < 4`, pencere `29/12 ≤ t < 4`!
-2. `W₃(C₅)` kalibrasyonu (`a₂ = 1, S = 2, t = 4`) → `(60, 80, 105, 136)` ve `105·60 ≤ 80²`;
-   en küçük sayısal aday `(a₂, v₃, v₄, v₅) = (3, 9, -18, 27)` (`t = 3`, `D = -3`).
-3. Peskine–Szpiro Liaison: `ch(I_{W₃(C₅)}) = (1, 0, -1, 2, -3, 4)` kesin `(1 + θ) e^{-θ}`
-   katsayı vektörüdür (`D = 0`), çifte bağlantı her `(v, d₁, d₂)` için tam involüsyondur
-   (`linkStepO5 (linkStepO5 v d₁ d₂) d₁ d₂ = v`), ve `Res_{1,2}(W₃)` kesin olarak
-   `e^{-θ} + θ e^{-2θ}` (`[1, 0, -3, 11, -31, 79]`, reel kökler `-1, -2`, `D = 1 > 0`) verir! -/
+   - Signature `D = S² - 4a₂ < 0 ↔ t < 4`, window `29/12 ≤ t < 4`!
+2. `W₃(C₅)` calibration (`a₂ = 1, S = 2, t = 4`) → `(60, 80, 105, 136)` and `105·60 ≤ 80²`;
+   smallest numerical candidate `(a₂, v₃, v₄, v₅) = (3, 9, -18, 27)` (`t = 3`, `D = -3`).
+3. Peskine–Szpiro Liaison: `ch(I_{W₃(C₅)}) = (1, 0, -1, 2, -3, 4)` is the exact `(1 + θ) e^{-θ}`
+   coefficient vector (`D = 0`), double linkage is an exact involution for every `(v, d₁, d₂)`
+   (`linkStepO5 (linkStepO5 v d₁ d₂) d₁ d₂ = v`), and `Res_{1,2}(W₃)` yields exact
+   `e^{-θ} + θ e^{-2θ}` (`[1, 0, -3, 11, -31, 79]`, real roots `-1, -2`, `D = 1 > 0`)! -/
 theorem n5_smooth_threefold_kt_miyaoka_window_and_liaison_real_exp_closure :
     (∀ a₂ S : ℚ, 0 < a₂ → 0 < S →
       let t := S ^ 2 / a₂
@@ -421,15 +419,15 @@ theorem n5_smooth_threefold_kt_miyaoka_window_and_liaison_real_exp_closure :
       fin_cases k <;>
         norm_num [linkStepO5, twistCh5, expCh5, Fin.sum_univ_six, Nat.choose]
 
--- === 4. Faz 123: Q5-A Gizli Konik Demet & Q5-C Ayrık Shioda Eklemi Kapaması ===
+-- === 4. Phase 123: Q5-A Secret Conic Bundle & Q5-C Disjoint Shioda Join Closure ===
 
-/-- Faz 123 Negatif Çekirdek Kırmızı-Takım Kapaması:
-1. `Q5-A` Gizli Konik Demet Özdeşliği: HER değişmeli halka `R` üzerinde
-   `x₀⁵ + x₅⁵ = s(s⁴ - 5s²p + 5p²)` (`s = x₀ + x₅, p = x₀ x₅`); dolayısıyla `Q5-A`
-   hiperyüzeyi `p = x₀ x₅`'te kesin 2. derecedendir (gizli konik demet → rasyonel HC koşulsuz!).
-2. `Q5-C` Ayrık Shioda-Eklem Özdeşliği: `F_{Q5C}(t; x₀..x₅)` ayrık `(x₀,x₁,x₂)` ve `(x₃,x₄,x₅)`
-   düzlem beşinci-derece eğrilerinin doğrudan toplamıdır (`C_t #₅ C_t`) ve tersine çevirme
-   involüsyonu `τ(x₀..x₅) = (x₅..x₀)` altında tam değişmezdir (`[-2,1,1]` her `t`'de cebirsel!). -/
+/-- Phase 123 Negative Kernel Red-Team Closure:
+1. `Q5-A` Secret Conic Bundle Identity: Over EVERY commutative ring `R`,
+   `x₀⁵ + x₅⁵ = s(s⁴ - 5s²p + 5p²)` (`s = x₀ + x₅, p = x₀ x₅`); hence the `Q5-A`
+   hypersurface is of exact degree 2 in `p = x₀ x₅` (secret conic bundle → rational HC unconditional!).
+2. `Q5-C` Disjoint Shioda-Join Identity: `F_{Q5C}(t; x₀..x₅)` is the direct sum of disjoint `(x₀,x₁,x₂)` and `(x₃,x₄,x₅)`
+   plane quintic curves (`C_t #₅ C_t`) and is strictly invariant under the reversal
+   involution `τ(x₀..x₅) = (x₅..x₀)` (`[-2,1,1]` algebraic for all `t`!). -/
 theorem phase123_q5a_secret_conic_bundle_and_q5c_shioda_join_closure :
     (∀ {R : Type*} [CommRing R] (x₀ x₁ x₂ x₃ x₄ x₅ t : R),
       let s := x₀ + x₅
@@ -452,10 +450,10 @@ theorem phase123_q5a_secret_conic_bundle_and_q5c_shioda_join_closure :
   · intro R _ x₀ x₁ x₂ x₃ x₄ x₅ t
     constructor <;> ring
 
--- === 5. Teorem 123-THM-1 & 123-THM-2: Evrensel CY4 Deligne de Rham & X₆/X₇ Yapısı ===
+-- === 5. Theorem 123-THM-1 & 123-THM-2: Universal CY4 Deligne de Rham & X₆/X₇ Structure ===
 
-/-- `X₆(ψ)` `(1, 1, 4, 4, 4, 4)` sektöründeki `S_a(z) / S_a(0)` (`a ∈ {0, 1, 3, 4}`) kesin
-rasyonel Taylor katsayısı `n` (özyinelemeli tam `ℚ` hesabı). -/
+/-- The `n`-th exact rational Taylor coefficient of `S_a(z) / S_a(0)` (`a ∈ {0, 1, 3, 4}`) in the `X₆(ψ)` `(1, 1, 4, 4, 4, 4)` sector
+(recursive exact `ℚ` computation). -/
 def x6Sec4Coeff (a : ℕ) : ℕ → ℚ
   | 0 => 1
   | n + 1 =>
@@ -465,27 +463,27 @@ def x6Sec4Coeff (a : ℕ) : ℕ → ℚ
       ((6 * k + a + 4) / 6) * ((6 * k + a + 5) / 6) * ((6 * k + a + 6) / 6)
     x6Sec4Coeff a n * (num / den)
 
-/-- `(S₀/S₀(0))*(S₄/S₄(0)) - (S₁/S₁(0))*(S₃/S₃(0))` konvolüsyonunun `n`-inci `ℚ` katsayısı. -/
+/-- The `n`-th `ℚ` coefficient of the convolution `(S₀/S₀(0))*(S₄/S₄(0)) - (S₁/S₁(0))*(S₃/S₃(0))`. -/
 def x6Sec4BilinearDefect (n : ℕ) : ℚ :=
   ∑ k ∈ Finset.range (n + 1),
     (x6Sec4Coeff 0 k * x6Sec4Coeff 4 (n - k) - x6Sec4Coeff 1 k * x6Sec4Coeff 3 (n - k))
 
-/-- Teorem `123-THM-1` & `123-THM-2` (Evrensel `(1, 1, 1, 1, 1)` CY4 Deligne de Rham Kriteri,
-Dört Çekirdek CY4 Diskriminantı, `X₆` Kesin Çarpanlaşma & `X₇` `(2, 7, 14)` Shimura Eğrisi):
-1. **Evrensel Deligne de Rham Özdeşliği (HER `2 ≠ 0` cismi `K` üzerinde!):**
-   `(1, 1, 1, 1, 1)` Hodge tipinde Griffiths enlemeselliği sağlayan herhangi bir çiftdoğrusal
-   eşleşme `B` ve `⟨γ, e₀⟩ = ⟨γ, e₁⟩ = 0`, `⟨γ, γ⟩ = q ≠ 0` olan her `(2, 2)` sınıfı `γ`
-   (`e₂ = α₀ e₀ + α₁ e₁ + β γ`) için:
+/-- Theorem `123-THM-1` & `123-THM-2` (Universal `(1, 1, 1, 1, 1)` CY4 Deligne de Rham Criterion,
+Four Core CY4 Discriminants, `X₆` Exact Factorization & `X₇` `(2, 7, 14)` Shimura Curve):
+1. **Universal Deligne de Rham Identity (Over EVERY field `K` with `2 ≠ 0`!):**
+   For any bilinear pairing `B` satisfying Griffiths transversality in Hodge type `(1, 1, 1, 1, 1)`
+   and any `(2, 2)` class `γ` with `⟨γ, e₀⟩ = ⟨γ, e₁⟩ = 0`, `⟨γ, γ⟩ = q ≠ 0`
+   (`e₂ = α₀ e₀ + α₁ e₁ + β γ`):
    - `β = D₂ / q`,
-   - **`D₂² = q · Y`** (otomatik rasyonellik — tek başına hiçbir zaman Deligne engeli olmaz!),
-   - **`2 Y D₃ = (Y' + 2 α₁ Y) D₂`** ve `D₂ ≠ 0` iken **`D₃ / D₂ = Y' / (2 Y) + α₁`**
-     (gerçek, normalize-bağımsız Deligne Mutlak-Hodge engeli: `D₃ / D₂ ∈ ℚ ↔ α₁ ∈ ℚ`!).
-2. **Dört Çekirdek Non-CM CY4 (`D = 3, 15, 19, 193`) Yukawa Diskriminant & `α₁` Özdeşlikleri:**
+   - **`D₂² = q · Y`** (automatic rationality — never a Deligne obstruction on its own!),
+   - **`2 Y D₃ = (Y' + 2 α₁ Y) D₂`** and when `D₂ ≠ 0`, **`D₃ / D₂ = Y' / (2 Y) + α₁`**
+     (the true, normalization-independent Deligne Absolute-Hodge obstruction: `D₃ / D₂ ∈ ℚ ↔ α₁ ∈ ℚ`!).
+2. **Four Core Non-CM CY4 (`D = 3, 15, 19, 193`) Yukawa Discriminant & `α₁` Identities:**
    `X_{3,4}` (`D=3`), `X_{2,2,4}` (`D=15`, `α₁ = -1/4 - 1/30 = -17/60`), `X_{6,2}` (`D=19`,
    `1 - (3/5)⁶ = 16·49·19/5⁶`), `X_{6,1}` (`D=193`, `1 + (3/4)⁶ = 25·193/4⁶`).
-3. **`X₆(ψ)` `(1,1,4,4,4,4)` Kesin Güç-Serisi Bilinear Özdeşliği & `X₇(ψ)` `(2, 7, 14)` Shimura:**
-   `∀ n ∈ {0..7}, x6Sec4BilinearDefect n = 0` (`S₀ S₄ = 3 S₁ S₃` kesin formal özdeşliği!) ve
-   `1/2 + 1/7 + 1/14 = 5/7 < 1`, hiperbolik alan `1 - 5/7 = 2/7 = 12 · (1/42)`. -/
+3. **`X₆(ψ)` `(1,1,4,4,4,4)` Exact Power-Series Bilinear Identity & `X₇(ψ)` `(2, 7, 14)` Shimura:**
+   `∀ n ∈ {0..7}, x6Sec4BilinearDefect n = 0` (`S₀ S₄ = 3 S₁ S₃` exact formal identity!) and
+   `1/2 + 1/7 + 1/14 = 5/7 < 1`, hyperbolic area `1 - 5/7 = 2/7 = 12 · (1/42)`. -/
 theorem universal_cy4_deligne_derham_period_and_alpha1_criterion :
     (∀ {K : Type*} [Field K] (_h2 : (2 : K) ≠ 0) {V : Type*} [AddCommGroup V] [Module K V]
       (B : LinearMap.BilinForm K V)
@@ -559,15 +557,14 @@ theorem universal_cy4_deligne_derham_period_and_alpha1_criterion :
     linear_combination h2YD3
   · decide +kernel
 
--- === 6. Faz 122–123 (Rapor 33) Birleştirici Ana Teorem (TEST 67) ===
+-- === 6. Phase 122–123 (Report 33) Unifying Master Theorem (TEST 67) ===
 
-/-- Faz 122–123 (Rapor 33) Birleştirici Ana Sentez Teoremi:
-Pozitif çekirdek son iki dar kapısının (Kapı B Cartan reel-rank `n ≥ 3 > 2` + `Q`-spinör
-`rk = 12, ker = 16` çöküşü; Kapı A `n = 5` pürüzsüz 3-katlı `29/12 ≤ t < 4` penceresi +
-Peskine–Szpiro reel-üstel kapalılığı) ve negatif çekirdek rasyonel engel hattının (`Q5-A`
-gizli konik demet, `Q5-C` Shioda eklemi, evrensel CY4 Deligne de Rham `D₂² = qY` &
-`D₃/D₂ = Y'/(2Y) + α₁`, `X₆` `S₀ S₄ = 3 S₁ S₃` ve `X₇` `(2, 7, 14)` tıkız Shimura eğrisi)
-tam çekirdek sentezi. -/
+/-- Phase 122–123 (Report 33) Unifying Master Synthesis Theorem:
+Full kernel synthesis of the final two narrow positive-kernel gates (Gate B Cartan real-rank `n ≥ 3 > 2` + `Q`-spinor
+`rk = 12, ker = 16` collapse; Gate A `n = 5` smooth 3-fold `29/12 ≤ t < 4` window +
+Peskine–Szpiro real-exponential closure) and of the negative-kernel rational obstruction line (`Q5-A`
+secret conic bundle, `Q5-C` Shioda join, universal CY4 Deligne de Rham `D₂² = qY` &
+`D₃/D₂ = Y'/(2Y) + α₁`, `X₆` `S₀ S₄ = 3 S₁ S₃`, and `X₇` `(2, 7, 14)` compact Shimura curve). -/
 theorem phase122_123_positive_and_negative_core_master_synthesis :
     (∀ (n m : ℕ) (W : Submodule ℝ (Fin (m + 2) → ℝ)),
       3 ≤ n → (∀ x ∈ W, quadFormTwoM m x = 0) →

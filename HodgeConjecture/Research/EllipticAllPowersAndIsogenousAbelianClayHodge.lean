@@ -11,43 +11,42 @@ public import HodgeConjecture.DefectAlgebra.MoritaEquivalenceAndSpectralDefect
 public import Mathlib.GroupTheory.Perm.List
 
 /-!
-# Faz 47B: Tüm Boyutlarda (`n : ℕ`) Koşulsuz Abelyen Kuvvet `E^n`, İzogen Abelyen `n`-Katlılar &
-# Sonsuz-Boyutlu `DefectAlgebra(E^{2m}) = 0` Kulesi
+# Phase 47B: Unconditional Abelian Powers `E^n` in All Dimensions (`n : ℕ`), Isogenous Abelian `n`-Folds &
+# Infinite-Dimensional Tower `DefectAlgebra(E^{2m}) = 0`
 
-Bu modül, Faz 46C'nin 4-katlı `E⁴` teoremini **TÜM doğal sayı boyutlarına (`n = 0, 1, 2, 3, 4, 5,
-6, 7, 8, ... → ∞`)** genelleştirir (`0` yeni `structure`, `0 sorry`, `0 admit`, `0` özel `axiom`,
+This module generalizes Phase 46C's 4-fold `E⁴` theorem to **ALL natural number dimensions (`n = 0, 1, 2, 3, 4, 5,
+6, 7, 8, ... → ∞`)** (`0` new `structure`, `0 sorry`, `0 admit`, `0` custom `axiom`,
 `0 opaque`, `LONG = 0`):
 
-1. **Bölüm 1 — Saf Cebir (`weightOne_dimTwo_tensorEven_hodge_eq_pairings`, Tüm `r : ℕ`)**:
-   - Ağırlık-1, `dim_ℚ V = 2` olan her etkili saf `ℚ`-Hodge yapısı `V` üzerinde `V^{⊗ m}`
-     koordinat modeli `((Fin m → Fin 2) → ℚ)` için kanonik polarize Hodge yapısı.
-   - **CM-olmayan durumda (`∀ r ≥ 1`)**: `Hdg^r(Sym^{2r}(V)) = ⊥` (tamamen elemanter `(u² + s u v +
-     n v²)^r` ağırlık-0/1/2 katsayı kanıtı!).
-   - **Transpozisyon çekirdeği**: `ker(Sym : V^{⊗ 2r} → Sym^{2r}(V)) = ⨆_{i < j} im(ι_{ij})`.
-   - **Tümevarım + Polarize Yarı-Basitlik**: **CM veya CM-olmayan** her `V` ve **HER `r : ℕ`**
-     için `Hdg^r(V^{⊗ 2r})` uzayı `Hdg¹(V ⊗ V)^{⊗ r}`'nin `S_{2r}`-permütasyonları tarafından
-     gerilir!
-2. **Bölüm 2 — Tümevarımlı `E^n` Şeması, Komşu Takas Otomorfizmaları & Yinelenmiş Künneth**:
-   - `ellipticPowScheme toSpecE n` (`E⁰ = Spec ℂ`, `E^{n+1} = E^n × E`), otomatik
-     `SmoothOfRelativeDimension n` ve `IsProjectiveOverSpecC`.
-   - Komşu faktör takas involüsyonu `prodSwapLastTwo`, `ellipticPowAdjSwap` ve her `σ ∈ S_n`
-     için `Alg^p(E^n)` ile `N¹_sm(E^n)` koruyan şema otomorfizmaları.
-   - Her `n : ℕ` ve `k : ℕ` için yinelenmiş Künneth ayrışımı ve `(p, p)`-Hodge bileşen uyumu.
-3. **Bölüm 3 — Tüm Boyutlarda Koşulsuz `E^n` Clay Hodge, İzogen Abelyen `n`-Katlılar &
-   `DefectAlgebra(E^{2m}) = 0` Kulesi**:
-   - **`ellipticCurve_pow_clayHodge_unconditional`**: **HER `n : ℕ`** ve **HER eliptik eğri `E`**
-     (CM veya CM-olmayan!) için koşulsuz tam `SatisfiesClayHodgeConjecture n (E^n)`!
+1. **Section 1 — Pure Algebra (`weightOne_dimTwo_tensorEven_hodge_eq_pairings`, All `r : ℕ`)**:
+   - Canonical polarized Hodge structure on the coordinate model `((Fin m → Fin 2) → ℚ)` of `V^{⊗ m}`
+     for any effective pure `ℚ`-Hodge structure `V` of weight 1 and `dim_ℚ V = 2`.
+   - **In the non-CM case (`∀ r ≥ 1`)**: `Hdg^r(Sym^{2r}(V)) = ⊥` (completely elementary weight-0/1/2
+     coefficient proof of `(u² + s u v + n v²)^r`!).
+   - **Transposition kernel**: `ker(Sym : V^{⊗ 2r} → Sym^{2r}(V)) = ⨆_{i < j} im(ι_{ij})`.
+   - **Induction + Polarized Semisimplicity**: For any `V` (**CM or non-CM**) and **EVERY `r : ℕ`**,
+     the space `Hdg^r(V^{⊗ 2r})` is spanned by `S_{2r}`-permutations of `Hdg¹(V ⊗ V)^{⊗ r}`!
+2. **Section 2 — Inductive `E^n` Scheme, Adjacent Swap Automorphisms & Iterated Künneth**:
+   - `ellipticPowScheme toSpecE n` (`E⁰ = Spec ℂ`, `E^{n+1} = E^n × E`), automatic
+     `SmoothOfRelativeDimension n` and `IsProjectiveOverSpecC`.
+   - Adjacent factor swap involution `prodSwapLastTwo`, `ellipticPowAdjSwap`, and scheme automorphisms
+     preserving `Alg^p(E^n)` and `N¹_sm(E^n)` for every `σ ∈ S_n`.
+   - Iterated Künneth decomposition and `(p, p)`-Hodge component compatibility for all `n : ℕ` and `k : ℕ`.
+3. **Section 3 — Unconditional Clay Hodge for `E^n` in All Dimensions, Isogenous Abelian `n`-Folds &
+   `DefectAlgebra(E^{2m}) = 0` Tower**:
+   - **`ellipticCurve_pow_clayHodge_unconditional`**: Unconditional full `SatisfiesClayHodgeConjecture n (E^n)`
+     for **EVERY `n : ℕ`** and **EVERY elliptic curve `E`** (CM or non-CM!)!
    - **`ellipticCurve_pow_hodgePiece_top_ne_bot`** &
-     **`ellipticCurve_pow_not_cohomologicalDiagonalDecomposition`**: Her `n ≥ 1` için
-     `H^{n, 0}(E^n) ≠ ⊥` ve köşegen ayrışımı yok!
-   - **`isogenous_to_ellipticPow_clayHodge_unconditional`**: Her `n : ℕ` için `E^n → A^n` baskın
-     morfizması kabul eden **HER** pürüzsüz projektif `n`-katlı (`E^n`'e izogen her Abelyen
-     `n`-katlı ve pürüzsüz sonlu bölümler!) için koşulsuz tam `SatisfiesClayHodgeConjecture n`!
-   - **`ellipticCurve_evenPow_geometric_defectAlgebra_zero`**: Her `m ≥ 1` için `E^{2m}` üzerinde
-     tam 2-katmanlı & çok-katmanlı `DefectAlgebra(E^{2m}) = 0` (`e_Ph = z_Ph = e_br = e_ind = 0`,
+     **`ellipticCurve_pow_not_cohomologicalDiagonalDecomposition`**: For every `n ≥ 1`,
+     `H^{n, 0}(E^n) ≠ ⊥` and no diagonal decomposition!
+   - **`isogenous_to_ellipticPow_clayHodge_unconditional`**: Unconditional full `SatisfiesClayHodgeConjecture n`
+     for **EVERY** smooth projective `n`-fold admitting a dominant morphism `E^n → A^n` (every Abelian
+     `n`-fold isogenous to `E^n` and smooth finite quotients!) for every `n : ℕ`!
+   - **`ellipticCurve_evenPow_geometric_defectAlgebra_zero`**: Full 2-layer & multi-layer
+     `DefectAlgebra(E^{2m}) = 0` on `E^{2m}` for every `m ≥ 1` (`e_Ph = z_Ph = e_br = e_ind = 0`,
      `e_alg = 1`, `Δ₀ = 0`)!
    - **`ellipticCurve_pow_prod_hodgeTate_clayHodge`** &
-     **`ellipticCurve_pow_smoothBlowupChain_clayHodge`**: Tüm `E^n × T_HT` ve `SmoothBlowupChain`!
+     **`ellipticCurve_pow_smoothBlowupChain_clayHodge`**: All `E^n × T_HT` and `SmoothBlowupChain`!
 -/
 
 @[expose] public section
@@ -65,14 +64,14 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Saf Cebir — Tüm `r : ℕ` İçin Ağırlık-1 `dim_ℚ V = 2` Tensör Kuvveti Teoremi ===
+-- === SECTION 1: Pure Algebra — Weight-1 `dim_ℚ V = 2` Tensor Power Theorem for All `r : ℕ` ===
 
 section PureAlgebraAllTensorPowers
 
-/-- `m`-katlı koordinat tensör uzayı `((Fin m → Fin 2) → ℚ)`. -/
+/-- `m`-fold coordinate tensor space `((Fin m → Fin 2) → ℚ)`. -/
 abbrev CoordTensor (m : ℕ) : Type := (Fin m → Fin 2) → ℚ
 
-/-- `CoordTensor m` üzerinde `σ ∈ S_m` permütasyon doğrusal otomorfizması:
+/-- Permutation linear automorphism of `σ ∈ S_m` on `CoordTensor m`:
 `(σ • c) s = c (s ∘ σ)`. -/
 def coordPermAct (m : ℕ) (σ : Equiv.Perm (Fin m)) :
     CoordTensor m →ₗ[ℚ] CoordTensor m where
@@ -114,7 +113,7 @@ lemma coordPermAct_mul (m : ℕ) (σ τ : Equiv.Perm (Fin m)) :
   apply LinearMap.ext; intro c; ext s
   simp only [coordPermAct_apply, LinearMap.comp_apply, Function.comp_def, Equiv.Perm.mul_apply]
 
-/-- `CoordTensor m` üzerinde simetrileştirme projektörü
+/-- Symmetrization projector on `CoordTensor m`:
 `Sym c s = (m!)⁻¹ * ∑ σ : S_m, c (s ∘ σ)`. -/
 def coordSymProj (m : ℕ) : CoordTensor m →ₗ[ℚ] CoordTensor m :=
   ((Nat.factorial m : ℚ)⁻¹) • ∑ σ : Equiv.Perm (Fin m), coordPermAct m σ
@@ -133,8 +132,8 @@ lemma coordSymProj_perm_inv (m : ℕ) (c : CoordTensor m) (τ : Equiv.Perm (Fin 
   refine Fintype.sum_equiv (Equiv.mulLeft τ) _ _ fun σ ↦ ?_
   rfl
 
-/-- İki farklı indis `i ≠ j` için `CoordTensor m` içinde `Fin (m - 2)` koordinatlarıyla
-antisimetrik `ω`-ekleme (veya doğrudan `Fin m → Fin 2` üzerinde `(i, j)`-çifti ekleme):
+/-- Antisymmetric `ω`-insertion into `CoordTensor m` with `Fin (m - 2)` coordinates for two distinct
+indices `i ≠ j` (or directly inserting an `(i, j)`-pair on `Fin m → Fin 2`):
 `coordWedgeInsert m i j` `CoordTensor n →ₗ[ℚ] CoordTensor (n + 2)`! -/
 def insertTwoIdx {n : ℕ} (i j : Fin (n + 2)) (hij : i < j) : Fin n → Fin (n + 2) :=
   fun k ↦ i.succAbove ((j.pred (ne_of_gt (lt_of_le_of_lt (Nat.zero_le _) hij))).succAbove k)
@@ -176,7 +175,7 @@ private lemma insertTwoIdx_surj_compl {n : ℕ} (i j : Fin (n + 2)) (hij : i < j
   obtain ⟨k, rfl⟩ := Fin.exists_succAbove_eq hbj'
   exact ⟨k, rfl⟩
 
-/-- Kanonik ayrıştırma bijeksiyonu `Fin 2 ⊕ Fin n ≃ Fin (n + 2)` (`inl 0 ↦ i`, `inl 1 ↦ j`,
+/-- Canonical decomposition bijection `Fin 2 ⊕ Fin n ≃ Fin (n + 2)` (`inl 0 ↦ i`, `inl 1 ↦ j`,
 `inr k ↦ insertTwoIdx i j hij k`). -/
 private def insertTwoEquiv {n : ℕ} (i j : Fin (n + 2)) (hij : i < j) :
     Fin 2 ⊕ Fin n ≃ Fin (n + 2) where
@@ -207,7 +206,7 @@ private def insertTwoEquiv {n : ℕ} (i j : Fin (n + 2)) (hij : i < j) :
         simp only [hai, haj, ↓reduceIte, hex, ↓reduceDIte]
         exact Classical.choose_spec hex
 
-/-- `(i, j)` yuvalarına `ω = e₀ ⊗ e₁ - e₁ ⊗ e₀` yerleştiren doğrusal gömülme
+/-- Linear embedding inserting `ω = e₀ ⊗ e₁ - e₁ ⊗ e₀` into slots `(i, j)`:
 `CoordTensor n →ₗ[ℚ] CoordTensor (n + 2)`. -/
 def coordWedgeInsert {n : ℕ} (i j : Fin (n + 2)) (hij : i < j) :
     CoordTensor n →ₗ[ℚ] CoordTensor (n + 2) where
@@ -296,9 +295,9 @@ private lemma coordSwap_sub_mem_range_wedgeInsert {n : ℕ} (i j : Fin (n + 2)) 
         · rw [Equiv.swap_apply_of_ne_of_ne hai haj]
     simp [hsi1, hsj1, hsw]
 
-/-- **TRANSPOZİSYON ÇEKİRDEĞİ TEOREMİ (`ker_coordSymProj_eq_iSup_wedgeInsert`)**:
-Her `n : ℕ` için `ker(coordSymProj (n + 2))` tam olarak tüm `i < j` çiftleri boyunca
-`coordWedgeInsert i j` görüntülerinin supremumudur! -/
+/-- **TRANSPOSITION KERNEL THEOREM (`ker_coordSymProj_eq_iSup_wedgeInsert`)**:
+For every `n : ℕ`, `ker(coordSymProj (n + 2))` equals precisely the supremum of the images
+of `coordWedgeInsert i j` over all pairs `i < j`! -/
 theorem ker_coordSymProj_eq_iSup_wedgeInsert (n : ℕ) :
     LinearMap.ker (coordSymProj (n + 2)) =
       ⨆ (i : Fin (n + 2)) (j : Fin (n + 2)) (hij : i < j),
@@ -387,10 +386,10 @@ theorem ker_coordSymProj_eq_iSup_wedgeInsert (n : ℕ) :
       linarith
     rw [hsum0, mul_zero]
 
-/-- Karmaşıklaştırılmış koordinat tensör uzayı `((Fin m → Fin 2) → ℂ)`. -/
+/-- Complexified coordinate tensor space `((Fin m → Fin 2) → ℂ)`. -/
 abbrev CoordTensorC (m : ℕ) : Type := (Fin m → Fin 2) → ℂ
 
-/-- Kanonik `ℂ`-doğrusal eşleme `Complexification (CoordTensor m) ≃ₗ[ℂ] CoordTensorC m`. -/
+/-- Canonical `ℂ`-linear equivalence `Complexification (CoordTensor m) ≃ₗ[ℂ] CoordTensorC m`. -/
 def coordComplexEquiv (m : ℕ) :
     Complexification (CoordTensor m) ≃ₗ[ℂ] CoordTensorC m :=
   let liftQ : Complexification (CoordTensor m) →ₗ[ℚ] CoordTensorC m :=
@@ -496,7 +495,7 @@ lemma coordComplexEquiv_baseChange_wedgeInsert {n : ℕ} (i j : Fin (n + 2)) (hi
     dsimp only [coordWedgeInsert, LinearMap.coe_mk, AddHom.coe_mk]
     split_ifs <;> simp
 
-/-- `τ ∈ ℂ \ ℝ` için saf `(p, m - p)` koordinat Hodge taban vektörü (`f : Fin m → Bool`). -/
+/-- Pure `(p, m - p)` coordinate Hodge basis vector (`f : Fin m → Bool`) for `τ ∈ ℂ \ ℝ`. -/
 def coordHodgeBasis (τ : ℂ) (m : ℕ) (f : Fin m → Bool) : CoordTensorC m :=
   fun s ↦ ∏ k : Fin m, if s k = 0 then (1 : ℂ) else if f k then τ else starRingEnd ℂ τ
 
@@ -521,8 +520,8 @@ lemma coordHodgeBasis_perm (τ : ℂ) (m : ℕ) (f : Fin m → Bool) (σ : Equiv
   refine Fintype.prod_equiv σ _ _ fun k ↦ ?_
   simp
 
-/-- `coordHodgeBasis τ m` ailesinin `CoordTensorC m` üzerinde `ℂ`-doğrusal bağımsızlığı ve
-taban olması (`τ ≠ starRingEnd ℂ τ`). -/
+/-- `ℂ`-linear independence and spanning property of the family `coordHodgeBasis τ m`
+on `CoordTensorC m` (`τ ≠ starRingEnd ℂ τ`). -/
 lemma coordHodgeBasis_linearIndependent (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (m : ℕ) :
     LinearIndependent ℂ (coordHodgeBasis τ m) := by
   induction m with
@@ -596,7 +595,7 @@ lemma coordHodgeBasis_linearIndependent (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ
     · exact hF0 _
     · exact hT0 _
 
-/-- `coordHodgeBasis τ m` ailesinin `CoordTensorC m` üzerinde `ℂ`-tabanı. -/
+/-- `ℂ`-basis of the family `coordHodgeBasis τ m` on `CoordTensorC m`. -/
 def coordHodgeModuleBasis (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (m : ℕ) :
     Module.Basis (Fin m → Bool) ℂ (CoordTensorC m) :=
   basisOfLinearIndependentOfCardEqFinrank (coordHodgeBasis_linearIndependent τ hτ m)
@@ -605,14 +604,14 @@ def coordHodgeModuleBasis (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (m : ℕ)
         Fintype.card_fin]
       simp)
 
-/-- Koordinat tensör modelinin `p`-inci Hodge parçası `H^{p, m - p}`. -/
+/-- The `p`-th Hodge piece `H^{p, m - p}` of the coordinate tensor model. -/
 def coordHodgePiece (τ : ℂ) (m : ℕ) (p : ℤ) :
     Submodule ℂ (Complexification (CoordTensor m)) :=
   (Submodule.span ℂ {z : CoordTensorC m |
     ∃ f : Fin m → Bool, ((Finset.univ.filter (fun k ↦ f k = true)).card : ℤ) = p ∧
       z = coordHodgeBasis τ m f}).comap (coordComplexEquiv m).toLinearMap
 
-/-- Koordinat tensör modeli üzerinde saf `ℚ`-Hodge yapısı (`PureHodgeStructure m`). -/
+/-- Pure `ℚ`-Hodge structure (`PureHodgeStructure m`) on the coordinate tensor model. -/
 def coordPureHodgeStructure (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (m : ℕ) :
     PureHodgeStructure.{0} m where
   carrier := CoordTensor m
@@ -730,8 +729,8 @@ def coordPureHodgeStructure (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (m : �
         ext s; simp
       rw [hsm]; exact Submodule.smul_mem _ _ hu
 
-/-- Yardımcı: `coordPureHodgeStructure τ hτ m` üzerinde Weil operatörünün taban vektörlerindeki
-değeri: `C(e_f) = (∏ k, if f k then I else -I) • e_f`. -/
+/-- Helper: value of the Weil operator on basis vectors of `coordPureHodgeStructure τ hτ m`:
+`C(e_f) = (∏ k, if f k then I else -I) • e_f`. -/
 private lemma coordPureHodgeStructure_weilOperator_basis (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ)
     (m : ℕ) (f : Fin m → Bool) :
     (coordPureHodgeStructure τ hτ m).weilOperator
@@ -774,10 +773,10 @@ private lemma coordPureHodgeStructure_weilOperator_basis (τ : ℂ) (hτ : τ �
     congr 1; omega
   rw [hprod]
 
-/-- **AĞIRLIK-1 `dim = 2` TENSÖR KUVVETİ KANONİK POLARİZASYONU
+/-- **CANONICAL POLARIZATION OF WEIGHT-1 `dim = 2` TENSOR POWERS
 (`coordPolarizedHodgeStructure`)**:
-Her `τ ∈ ℂ \ ℝ` ve her `m : ℕ` için `CoordTensor m` kanonik olarak polarize saf `ℚ`-Hodge
-yapısıdır! -/
+For every `τ ∈ ℂ \ ℝ` and every `m : ℕ`, `CoordTensor m` is canonically a polarized pure `ℚ`-Hodge
+structure! -/
 def coordPolarizedHodgeStructure (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (m : ℕ) :
     PolarizedHodgeStructure m :=
   let ε : ℚ := if 0 < τ.im then 1 else -1
@@ -1069,7 +1068,7 @@ def coordPolarizedHodgeStructure (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (m
           · positivity
           · positivity } }
 
-/-- Çift ağırlıklı (`2 * r`) koordinat saf Hodge yapısı (`PureHodgeStructure (2 * (r : ℤ))`). -/
+/-- Even-weight (`2 * r`) coordinate pure Hodge structure (`PureHodgeStructure (2 * (r : ℤ))`). -/
 def coordEvenPureHodgeStructure (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (r : ℕ) :
     PureHodgeStructure (2 * (r : ℤ)) where
   carrier := CoordTensor (2 * r)
@@ -1082,7 +1081,7 @@ def coordEvenPureHodgeStructure (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (r 
     have hidx : ((2 * r : ℕ) : ℤ) - p = 2 * (r : ℤ) - p := by push_cast; ring
     rwa [hidx] at h
 
-/-- Çift ağırlıklı (`2 * r`) koordinat polarize Hodge yapısı. -/
+/-- Even-weight (`2 * r`) coordinate polarized Hodge structure. -/
 def coordEvenPolarizedHodgeStructure (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (r : ℕ) :
     PolarizedHodgeStructure (2 * (r : ℤ)) where
   toPureHodgeStructure := coordEvenPureHodgeStructure τ hτ r
@@ -1123,7 +1122,7 @@ def coordEvenPolarizedHodgeStructure (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ
           rw [hidx]; rfl
         rwa [hweil] }
 
-/-- Yardımcı: `complexifySubmodule` kesişimleri ve ayrıklığı korur (`ℚ`-düzlük). -/
+/-- Helper: `complexifySubmodule` preserves intersections and disjointness (`ℚ`-flatness). -/
 private lemma coord_complexifySubmodule_inf {V : Type u} [AddCommGroup V] [Module ℚ V]
     (W₁ W₂ : Submodule ℚ V) :
     complexifySubmodule (W₁ ⊓ W₂) = complexifySubmodule W₁ ⊓ complexifySubmodule W₂ := by
@@ -1148,7 +1147,7 @@ private lemma coord_complexifySubmodule_disjoint {V : Type u} [AddCommGroup V] [
   rw [h.eq_bot, coord_complexifySubmodule_bot, Submodule.mem_bot] at hinf
   exact hinf
 
-/-- İki `HodgeSubstructure`'ın kesişimi yine bir `HodgeSubstructure`'dır. -/
+/-- The intersection of two `HodgeSubstructure`s is again a `HodgeSubstructure`. -/
 private def hodgeSubstructureInf {k : ℤ} {V : PureHodgeStructure.{u} k}
     (W₁ W₂ : HodgeSubstructure V) : HodgeSubstructure V where
   toSubmodule := W₁.toSubmodule ⊓ W₂.toSubmodule
@@ -1160,7 +1159,7 @@ private def hodgeSubstructureInf {k : ℤ} {V : PureHodgeStructure.{u} k}
     intro p
     exact ⟨h1 p, h2 p⟩
 
-/-- İki `HodgeSubstructure`'ın direkt toplamında `(W₁ ⊕ W₂) ∩ Hdg^p` ayrışımı. -/
+/-- Decomposition of `(W₁ ⊕ W₂) ∩ Hdg^p` in the direct sum of two `HodgeSubstructure`s. -/
 private lemma hodgeClasses_mem_of_disjoint_sup {p : ℕ} {V : PureHodgeStructure.{u} (2 * (p : ℤ))}
     (W₁ W₂ : HodgeSubstructure V) (hdisj : Disjoint W₁.toSubmodule W₂.toSubmodule)
     {x₁ x₂ : V.carrier} (hx₁ : x₁ ∈ W₁.toSubmodule) (hx₂ : x₂ ∈ W₂.toSubmodule)
@@ -1218,10 +1217,10 @@ private lemma hodgeClasses_mem_of_disjoint_sup {p : ℕ} {V : PureHodgeStructure
   exact ⟨hreconst c1 (fun r hr ↦ (h0_both r hr).1),
          hreconst c2 (fun r hr ↦ (h0_both r hr).2)⟩
 
-/-- **POLARİZE HODGE YARI-BASİTLİĞİYLE SONLU TOPLAMDA HODGE SINIFI AYRİŞIMI
+/-- **HODGE CLASS DECOMPOSITION IN A FINITE SUM VIA POLARIZED HODGE SEMISIMPLICITY
 (`hodgeClasses_mem_sup_of_polarized`)**:
-Her polarize saf `ℚ`-Hodge yapısı `V` (çift ağırlık `2p`) ve iki Hodge alt-yapısı `W₁, W₂` için:
-`x ∈ Hdg^p(V) ∩ (W₁ ⊔ W₂)` ise `x = x₁ + x₂` (`x₁ ∈ W₁ ∩ Hdg^p`, `x₂ ∈ W₂ ∩ Hdg^p`)! -/
+For every polarized pure `ℚ`-Hodge structure `V` (even weight `2p`) and two Hodge substructures `W₁, W₂`:
+if `x ∈ Hdg^p(V) ∩ (W₁ ⊔ W₂)`, then `x = x₁ + x₂` (`x₁ ∈ W₁ ∩ Hdg^p`, `x₂ ∈ W₂ ∩ Hdg^p`)! -/
 theorem hodgeClasses_mem_sup_of_polarized {p : ℕ} (V : PolarizedHodgeStructure (2 * (p : ℤ)))
     (W₁ W₂ : HodgeSubstructure V.toPureHodgeStructure)
     {x : V.toPureHodgeStructure.carrier}
@@ -1254,7 +1253,7 @@ theorem hodgeClasses_mem_sup_of_polarized {p : ℕ} (V : PolarizedHodgeStructure
   have hsplit := hodgeClasses_mem_of_disjoint_sup W₁ W₂' hdisj hw1a hbW2' hx_hdg
   exact ⟨w₁ + a, hw1a, b, hbW2, hsplit.1, hsplit.2, hsum_eq⟩
 
-/-- İki `HodgeSubstructure`'ın supremumu yine bir `HodgeSubstructure`'dır. -/
+/-- The supremum of two `HodgeSubstructure`s is again a `HodgeSubstructure`. -/
 private def hodgeSubstructureSup {p : ℕ} (V : PolarizedHodgeStructure (2 * (p : ℤ)))
     (W₁ W₂ : HodgeSubstructure V.toPureHodgeStructure) :
     HodgeSubstructure V.toPureHodgeStructure where
@@ -1293,8 +1292,8 @@ private def hodgeSubstructureSup {p : ℕ} (V : PolarizedHodgeStructure (2 * (p 
     exact Submodule.add_mem _ (Submodule.mem_sup_left (W₁.hodge_decomp z₁ hz₁ r))
       (Submodule.mem_sup_right (W₂.hodge_decomp z₂ hz₂ r))
 
-/-- Sonlu indis kümesi üzerinde `HodgeSubstructure` ailesinin supremumundaki her Hodge sınıfı,
-bileşenlerin Hodge sınıflarının toplamıdır! -/
+/-- Every Hodge class in the supremum of a family of `HodgeSubstructure`s over a finite index set
+is a sum of Hodge classes of the components! -/
 private lemma hodgeClasses_mem_finset_sup_of_polarized {p : ℕ} {ι : Type*}
     (V : PolarizedHodgeStructure (2 * (p : ℤ)))
     (W : ι → HodgeSubstructure V.toPureHodgeStructure) (s : Finset ι)
@@ -1334,8 +1333,8 @@ private lemma hodgeClasses_mem_finset_sup_of_polarized {p : ℕ} {ι : Type*}
     exact Submodule.add_mem _ (Submodule.mem_sup_left ⟨hx₁, hx₁_hdg⟩)
       (Submodule.mem_sup_right (ih hx₂_hdg hx₂))
 
-/-- Yardımcı: `coordWedgeInsert i j hij` görüntüsü `coordHodgePiece` içinde
-`(n, p)` ile `(n + 2, p + 1)` Hodge parçalarını eşler! -/
+/-- Helper: the image of `coordWedgeInsert i j hij` maps the `(n, p)` and `(n + 2, p + 1)`
+Hodge pieces in `coordHodgePiece`! -/
 private lemma coordWedgeInsert_hodge_shift (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ)
     {n : ℕ} (i j : Fin (n + 2)) (hij : i < j) (p : ℤ)
     (x : Complexification (CoordTensor n))
@@ -1494,7 +1493,7 @@ private lemma coordWedgeInsert_hodge_shift (τ : ℂ) (hτ : τ ≠ starRingEnd 
   rintro _ ⟨f, hf, rfl⟩
   exact hmem_basis f hf
 
-/-- Yardımcı: `DirectSum` sonlu toplamının bir bileşende değerlendirilmesi. -/
+/-- Helper: evaluation of a finite sum of `DirectSum` at a component. -/
 private lemma directSum_finset_sum_apply {ι α : Type*} {M : ι → Type*}
     [∀ i, AddCommMonoid (M i)] (s : Finset α) (f : α → ⨁ i, M i) (i : ι) :
     (∑ x ∈ s, f x) i = ∑ x ∈ s, f x i := by
@@ -1651,9 +1650,9 @@ private lemma coordWedgeInsert_mem_hodgeClasses_iff (τ : ℂ) (hτ : τ ≠ sta
     have hidx : (r : ℤ) + 1 = ((r + 1 : ℕ) : ℤ) := by push_cast; ring
     rwa [hidx] at h
 
-/-- **CM-OLMAYAN DURUMDA `Hdg^r(Sym^{2r}(V)) = ⊥` (`coordSym_hodge_eq_zero_of_nonCM`)**:
-Her `r ≥ 1` ve CM-olmayan (`∀ a b c : ℚ, a τ² + b τ + c = 0 → a = b = c = 0`) her `τ ∈ ℂ \ ℝ`
-için `S_{2r}`-değişmez her `(r, r)`-Hodge sınıfı özdeş sıfırdır! -/
+/-- **`Hdg^r(Sym^{2r}(V)) = ⊥` IN THE NON-CM CASE (`coordSym_hodge_eq_zero_of_nonCM`)**:
+For every `r ≥ 1` and every non-CM `τ ∈ ℂ \ ℝ` (`∀ a b c : ℚ, a τ² + b τ + c = 0 → a = b = c = 0`),
+every `S_{2r}`-invariant `(r, r)`-Hodge class is identically zero! -/
 theorem coordSym_hodge_eq_zero_of_nonCM (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ)
     (hnonCM : ∀ a b c : ℚ, (a : ℂ) * τ ^ 2 + (b : ℂ) * τ + (c : ℂ) = 0 →
       a = 0 ∧ b = 0 ∧ c = 0)
@@ -2192,12 +2191,12 @@ theorem coordSym_hodge_eq_zero_of_nonCM (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ
   rw [coordComplexEquiv_complexificationMap] at h0
   exact Rat.cast_injective (α := ℂ) (by simpa using h0)
 
-/-- `r` adet 2-katlı koordinat tensörünün `2r`-katlı dış çarpımı. -/
+/-- `2r`-fold exterior product of `r` 2-fold coordinate tensors. -/
 def coordPairProd (r : ℕ) (u : Fin r → CoordTensor 2) : CoordTensor (2 * r) :=
   fun s ↦ ∏ j : Fin r, u j (fun t : Fin 2 ↦ s ⟨2 * j.val + t.val, by omega⟩)
 
-/-- `2r`-katlı koordinat tensöründe tüm `S_{2r}`-permütasyonlu ikili `(1, 1)`-Hodge
-eşleştirmelerinin gerdiği `ℚ`-altuzayı (`coordPairingSpan τ hτ r`). -/
+/-- `ℚ`-subspace of the `2r`-fold coordinate tensor spanned by all `S_{2r}`-permuted
+pairwise `(1, 1)`-Hodge pairings (`coordPairingSpan τ hτ r`). -/
 def coordPairingSpan (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (r : ℕ) :
     Submodule ℚ (CoordTensor (2 * r)) :=
   Submodule.span ℚ
@@ -2206,7 +2205,7 @@ def coordPairingSpan (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (r : ℕ) :
         (∀ j : Fin r, u j ∈ (coordEvenPureHodgeStructure τ hτ 1).hodgeClasses) ∧
         c = coordPermAct (2 * r) σ (coordPairProd r u)}
 
-/-- Yardımcı: `coordPairingSpan` her `σ ∈ S_{2r}` permütasyonu altında kapalıdır. -/
+/-- Helper: `coordPairingSpan` is closed under every permutation `σ ∈ S_{2r}`. -/
 private lemma coordPairingSpan_perm_mem (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (r : ℕ)
     (σ : Equiv.Perm (Fin (2 * r))) {c : CoordTensor (2 * r)}
     (hc : c ∈ coordPairingSpan τ hτ r) :
@@ -2221,8 +2220,8 @@ private lemma coordPairingSpan_perm_mem (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ
   rw [← LinearMap.comp_apply, ← coordPermAct_mul]
   exact Submodule.subset_span ⟨σ * σ₀, u, hu, rfl⟩
 
-/-- Yardımcı: `CoordTensor 2` içindeki kanonik `ω = e₀ ⊗ e₁ - e₁ ⊗ e₀` her zaman
-`(coordEvenPureHodgeStructure τ hτ 1).hodgeClasses` içindedir! -/
+/-- Helper: the canonical `ω = e₀ ⊗ e₁ - e₁ ⊗ e₀` in `CoordTensor 2` is always
+in `(coordEvenPureHodgeStructure τ hτ 1).hodgeClasses`! -/
 private def coordOmega2 : CoordTensor 2 :=
   fun s ↦ if s 0 = 0 ∧ s 1 = 1 then 1 else if s 0 = 1 ∧ s 1 = 0 then -1 else 0
 
@@ -2240,7 +2239,7 @@ private lemma coordOmega2_mem_hodgeClasses (τ : ℂ) (hτ : τ ≠ starRingEnd 
     ext s; rw [coordComplexEquiv_complexificationMap]; simp [coordHodgeBasis]
   exact (coordWedgeInsert_mem_hodgeClasses_iff τ hτ (r := 0) 0 1 (by decide) _).mpr h0
 
-/-- CM durumunda tüm `r : ℕ` için `hodgeClasses ≤ coordPairingSpan`. -/
+/-- In the CM case, `hodgeClasses ≤ coordPairingSpan` for all `r : ℕ`. -/
 private lemma coordTensorEven_hodge_le_pairings_CM (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (r : ℕ)
     (hCM : ∃ a b c : ℚ, (a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) ∧
       (a : ℂ) * τ ^ 2 + (b : ℂ) * τ + (c : ℂ) = 0) :
@@ -2526,7 +2525,7 @@ private lemma coordTensorEven_hodge_le_pairings_CM (τ : ℂ) (hτ : τ ≠ star
     change (π 1) • x = x; rw [hπ1, one_smul]
   rwa [hval] at hret
 
-/-- CM-olmayan durumda tüm `r : ℕ` için `hodgeClasses ≤ coordPairingSpan`. -/
+/-- In the non-CM case, `hodgeClasses ≤ coordPairingSpan` for all `r : ℕ`. -/
 private lemma coordTensorEven_hodge_le_pairings_nonCM (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ)
     (hnonCM : ∀ a b c : ℚ, (a : ℂ) * τ ^ 2 + (b : ℂ) * τ + (c : ℂ) = 0 →
       a = 0 ∧ b = 0 ∧ c = 0) :
@@ -2679,7 +2678,7 @@ private lemma coordTensorEven_hodge_le_pairings_nonCM (τ : ℂ) (hτ : τ ≠ s
       exact Submodule.subset_span ⟨σ', u', hu', rfl⟩
     exact hsub_le hc_split
 
-/-- Ters içerme: `coordPairingSpan τ hτ r ≤ (coordEvenPureHodgeStructure τ hτ r).hodgeClasses`. -/
+/-- Reverse inclusion: `coordPairingSpan τ hτ r ≤ (coordEvenPureHodgeStructure τ hτ r).hodgeClasses`. -/
 private lemma coordPairingSpan_le_hodge (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (r : ℕ) :
     coordPairingSpan τ hτ r ≤ (coordEvenPureHodgeStructure τ hτ r).hodgeClasses := by
   refine Submodule.span_le.mpr ?_
@@ -2834,9 +2833,9 @@ private lemma coordPairingSpan_le_hodge (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ
       (fun k hk ↦ ⟨σ k, by simpa using hk, by simp⟩)
   simpa [Function.comp_apply, hbij] using hf
 
-/-- **TÜM `r : ℕ` İÇİN KOORDİNAT TENSÖR EŞLEŞTİRME TEOREMİ
+/-- **COORDINATE TENSOR PAIRING THEOREM FOR ALL `r : ℕ`
 (`coordTensorEven_hodge_eq_pairings`)**:
-**CM VEYA CM-OLMAYAN** her `τ ∈ ℂ \ ℝ` ve **HER `r : ℕ`** için:
+For every **CM OR NON-CM** `τ ∈ ℂ \ ℝ` and **EVERY `r : ℕ`**:
 `(coordEvenPureHodgeStructure τ hτ r).hodgeClasses = coordPairingSpan τ hτ r`! -/
 theorem coordTensorEven_hodge_eq_pairings (τ : ℂ) (hτ : τ ≠ starRingEnd ℂ τ) (r : ℕ) :
     (coordEvenPureHodgeStructure τ hτ r).hodgeClasses = coordPairingSpan τ hτ r := by
@@ -2854,14 +2853,14 @@ theorem coordTensorEven_hodge_eq_pairings (τ : ℂ) (hτ : τ ≠ starRingEnd �
 
 end PureAlgebraAllTensorPowers
 
--- === BÖLÜM 2: Tümevarımlı `E^n` Şeması, Komşu Takaslar & Yinelenmiş Künneth ===
+-- === SECTION 2: Inductive `E^n` Scheme, Adjacent Swaps & Iterated Künneth ===
 
 section EllipticPowersGeometryAndSwaps
 
-/-- Yardımcı: Eşit boyutlu `Spec ℂ`-izomorfizması `f : X^d ⟶ Y^d`, `g : Y^d ⟶ X^d`
-(`f ≫ g = 𝟙 X`, `g ≫ f = 𝟙 Y`) üst derece izini koruyorsa (`traceTop (f^* β) = traceTop β`),
-hem `f_* (1) = 1` hem `g_* (1) = 1` hem `f^* α = g_* α` sağlanır; dolayısıyla `f^*` tüm `p : ℕ`
-derecelerinde hem `Alg^p` hem de her `c : ℕ` için `N^c_sm` altuzaylarını korur! -/
+/-- Helper: If an equidimensional `Spec ℂ`-isomorphism `f : X^d ⟶ Y^d`, `g : Y^d ⟶ X^d`
+(`f ≫ g = 𝟙 X`, `g ≫ f = 𝟙 Y`) preserves the top-degree trace (`traceTop (f^* β) = traceTop β`),
+then `f_* (1) = 1`, `g_* (1) = 1`, and `f^* α = g_* α` all hold; hence `f^*` preserves
+both `Alg^p` and the subspaces `N^c_sm` for every `c : ℕ` in all degrees `p : ℕ`! -/
 theorem iso_pullback_preserves_alg_and_coniveau {X Y : Scheme.{u}} {d : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -2952,7 +2951,7 @@ theorem iso_pullback_preserves_alg_and_coniveau {X Y : Scheme.{u}} {d : ℕ}
     rw [hsub.elim (smoothProjective_pullback (d₁ := d) (d₂ := d) f hf (2 * p) α) 0]
     exact ⟨fun _ ↦ Submodule.zero_mem _, fun _ _ ↦ Submodule.zero_mem _⟩
 
-/-- Birleşme izomorfizması `(A × B) × C ⟶ A × (B × C)`. -/
+/-- Associativity isomorphism `(A × B) × C ⟶ A × (B × C)`. -/
 def fiberProdAssoc {A B C : Scheme.{u}}
     (toSpecA : A ⟶ SpecComplex.{u}) (toSpecB : B ⟶ SpecComplex.{u})
     (toSpecC : C ⟶ SpecComplex.{u}) :
@@ -2969,7 +2968,7 @@ def fiberProdAssoc {A B C : Scheme.{u}}
         show fiberProdToSpecC toSpecB toSpecC = fiberProdFst toSpecB toSpecC ≫ toSpecB from rfl,
         pullback.lift_fst_assoc, Category.assoc, fiberProdSnd_comm])
 
-/-- Ters birleşme izomorfizması `A × (B × C) ⟶ (A × B) × C`. -/
+/-- Inverse associativity isomorphism `A × (B × C) ⟶ (A × B) × C`. -/
 def fiberProdAssocInv {A B C : Scheme.{u}}
     (toSpecA : A ⟶ SpecComplex.{u}) (toSpecB : B ⟶ SpecComplex.{u})
     (toSpecC : C ⟶ SpecComplex.{u}) :
@@ -3338,7 +3337,7 @@ private lemma fiberProdAssoc_traceTop_pullback {A B C : Scheme.{u}} {dA dB dC : 
         rw [hsub.elim u 0]
         simp only [TensorProduct.zero_tmul, map_zero]
 
-/-- Son iki çarpanı takas eden şema involüsyonu `prodSwapLastTwo : (A × E) × E ⟶ (A × E) × E`. -/
+/-- Scheme involution swapping the last two factors `prodSwapLastTwo : (A × E) × E ⟶ (A × E) × E`. -/
 def prodSwapLastTwo {A E : Scheme.{u}}
     (toSpecA : A ⟶ SpecComplex.{u}) (toSpecE : E ⟶ SpecComplex.{u}) :
     fiberProdSpecComplex (fiberProdToSpecC toSpecA toSpecE) toSpecE ⟶
@@ -3629,7 +3628,7 @@ private lemma prodSwapLastTwo_traceTop_pullback {A E : Scheme.{u}} {dA : ℕ}
           (toSpecC := toSpecAE) (m := a.val) hgt
         rw [hsub.elim uv 0, TensorProduct.zero_tmul, map_zero, map_zero, map_zero]
 
-/-- Yardımcı: Sol çarpım `f × 𝟙 Y` geri-çekmesi dış çarpımı korur. -/
+/-- Helper: Pullback along the left product `f × 𝟙 Y` preserves the exterior product. -/
 private lemma pullback_fiberProdMapLeft_externalProd {X Y : Scheme.{u}} {d₁ d₂ a b : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -3730,7 +3729,7 @@ private lemma fiberProdMapLeft_traceTop_pullback {X Y : Scheme.{u}} {d₁ d₂ :
           (toSpecC := toSpecX) (m := a.val) hgt
         rw [hsub.elim u 0, TensorProduct.zero_tmul, map_zero, map_zero, map_zero]
 
-/-- Tümevarımlı `n`-inci kuvvet `(E^n, E^n → Spec ℂ)` çifti (`0` yeni `structure`):
+/-- Inductive `n`-th power pair `(E^n, E^n → Spec ℂ)` (`0` new `structure`s):
 `0 ↦ (Spec ℂ, 𝟙)`, `n + 1 ↦ (E^n × E, fiberProdToSpecC)`. -/
 def ellipticPowPair {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u}) :
     ℕ → Σ X : Scheme.{u}, (X ⟶ SpecComplex.{u})
@@ -3739,11 +3738,11 @@ def ellipticPowPair {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u}) :
     let prev := ellipticPowPair toSpecE n
     ⟨fiberProdSpecComplex prev.2 toSpecE, fiberProdToSpecC prev.2 toSpecE⟩
 
-/-- `E^n` şeması (`0` yeni `structure`). -/
+/-- The scheme `E^n` (`0` new `structure`s). -/
 abbrev ellipticPowScheme {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u}) (n : ℕ) :
     Scheme.{u} := (ellipticPowPair toSpecE n).fst
 
-/-- `E^n ⟶ Spec ℂ` yapı morfizması (`0` yeni `structure`). -/
+/-- Structure morphism `E^n ⟶ Spec ℂ` (`0` new `structure`s). -/
 abbrev ellipticPowToSpecC {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u}) (n : ℕ) :
     ellipticPowScheme toSpecE n ⟶ SpecComplex.{u} := (ellipticPowPair toSpecE n).snd
 
@@ -3764,8 +3763,8 @@ instance instProjectiveEllipticPow {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex
     inferInstanceAs
       (IsProjectiveOverSpecC (fiberProdToSpecC (ellipticPowToSpecC toSpecE n) toSpecE))
 
-/-- `E^{i + 2 + m}` üzerinde `i`-inci ve `(i + 1)`-inci `E` çarpanlarını takas eden komşu
-involüsyon ve `Spec ℂ`-uyumluluk çifti. -/
+/-- Adjacent involution swapping the `i`-th and `(i + 1)`-th `E` factors on `E^{i + 2 + m}`
+together with its `Spec ℂ`-compatibility pair. -/
 def ellipticPowAdjSwapPair {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u}) (i : ℕ) :
     ∀ m : ℕ, { f : ellipticPowScheme toSpecE (i + 2 + m) ⟶
         ellipticPowScheme toSpecE (i + 2 + m) //
@@ -3777,8 +3776,8 @@ def ellipticPowAdjSwapPair {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u}) (i
     ⟨fiberProdMap prev.val (𝟙 E) prev.prop (Category.id_comp toSpecE),
      fiberProdMap_comm prev.val (𝟙 E) prev.prop (Category.id_comp toSpecE)⟩
 
-/-- `E^{i + 2 + m}` üzerinde `i`-inci ve `(i + 1)`-inci `E` çarpanlarını takas eden komşu
-involüsyon `ellipticPowAdjSwap toSpecE i m`. -/
+/-- Adjacent involution `ellipticPowAdjSwap toSpecE i m` swapping the `i`-th and `(i + 1)`-th
+`E` factors on `E^{i + 2 + m}`. -/
 def ellipticPowAdjSwap {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u}) (i m : ℕ) :
     ellipticPowScheme toSpecE (i + 2 + m) ⟶ ellipticPowScheme toSpecE (i + 2 + m) :=
   (ellipticPowAdjSwapPair toSpecE i m).val
@@ -3842,7 +3841,7 @@ theorem ellipticPowAdjSwap_preserves_alg_and_coniveau {E : Scheme.{u}}
     (ellipticPowAdjSwap_comp_self toSpecE i m) (ellipticPowAdjSwap_comp_self toSpecE i m)
     (ellipticPowAdjSwap_traceTop toSpecE i m) p α
 
-/-- Derece dizisi `deg : Fin n → ℕ` için yinelenmiş Künneth tensör modülü (`ModuleCat ℚ`). -/
+/-- Iterated Künneth tensor module (`ModuleCat ℚ`) for degree tuple `deg : Fin n → ℕ`. -/
 def EllipticDegTensorMod {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [IsProjectiveOverSpecC toSpecE] :
     (n : ℕ) → (Fin n → ℕ) → ModuleCat.{u} ℚ
@@ -3854,7 +3853,7 @@ def EllipticDegTensorMod {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
       (↑(EllipticDegTensorMod toSpecE n (fun i ↦ deg i.castSucc)) ⊗[ℚ]
         RationalSingularCohomology (TopCat.of (ComplexPoints toSpecE)) (deg (Fin.last n)))
 
-/-- Derece dizisi `deg : Fin n → ℕ` için yinelenmiş Künneth tensör uzayı. -/
+/-- Iterated Künneth tensor space for degree tuple `deg : Fin n → ℕ`. -/
 abbrev EllipticDegTensor {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [IsProjectiveOverSpecC toSpecE] (n : ℕ) (deg : Fin n → ℕ) : Type u :=
   ↑(EllipticDegTensorMod toSpecE n deg)
@@ -3870,7 +3869,7 @@ private lemma ellipticDegTensor_inductionOn {E : Scheme.{u}} (toSpecE : E ⟶ Sp
     (ha : ∀ x y, motive x → motive y → motive (x + y)) : motive t :=
   TensorProduct.inductionOn t ht ha
 
-/-- Derece `deg : Fin n → ℕ` için yinelenmiş dış çarpım gömülmesi
+/-- Iterated exterior product embedding for degree `deg : Fin n → ℕ`:
 `ellipticKunnethMap : EllipticDegTensor n deg →ₗ[ℚ] H^{∑ deg}(E^n)`. -/
 def ellipticKunnethMap {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE] :
@@ -3902,11 +3901,11 @@ private lemma ellipticKunnethMap_succ_tmul {E : Scheme.{u}} (toSpecE : E ⟶ Spe
   erw [LinearMap.comp_apply, TensorProduct.lift.tmul, LinearMap.comp_apply, cohomCastEquiv_apply]
   rfl
 
-/-- Toplamı `k` olan `n`-li derece dizilerinin sonlu indeks kümesi. -/
+/-- Finite index set of `n`-tuples of degrees summing to `k`. -/
 abbrev EllipticDegIdx (n k : ℕ) : Type :=
   {deg : Fin n → Fin (k + 1) // ∑ i : Fin n, (deg i).val = k}
 
-/-- `EllipticDegIdx n k` bileşenine `H^k(E^n)`'den gömme. -/
+/-- Inclusion of the `EllipticDegIdx n k` component into `H^k(E^n)`. -/
 def ellipticKunnethIncl {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
     (n k : ℕ) (idx : EllipticDegIdx n k) :
@@ -3953,7 +3952,7 @@ private lemma ellipticKunnethIncl_succ_tmul {E : Scheme.{u}} (toSpecE : E ⟶ Sp
   refine (ellipticKunnethIncl_apply toSpecE (n + 1) k idx (u ⊗ₜ[ℚ] v)).trans ?_
   rw [ellipticKunnethMap_succ_tmul, ellipticPow_cohomCast_comp]
 
-/-- `H^k(E^n)`'den `EllipticDegIdx n k` bileşenine Künneth izdüşümü. -/
+/-- Künneth projection from `H^k(E^n)` onto the `EllipticDegIdx n k` component. -/
 def ellipticKunnethProj {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE] :
     ∀ (n k : ℕ) (idx : EllipticDegIdx n k),
@@ -4455,10 +4454,10 @@ private lemma ellipticPow_hodgePiece_le_iSup_deg {E : Scheme.{u}} (toSpecE : E �
     rw [Finset.sup_univ_eq_iSup]
     exact hx_sup
 
-/-- **YİNELENMİŞ KÜNNETH BİLEŞENLERİNİN HODGE SINIFI KORUNUMU
+/-- **HODGE CLASS PRESERVATION FOR ITERATED KÜNNETH COMPONENTS
 (`ellipticKunneth_component_mem_hodgeClasses`)**:
-Her `n, p : ℕ`, her `α ∈ Hdg^p(E^n)` ve her `idx : EllipticDegIdx n (2 * p)` için,
-`α`'nın `idx` Künneth bileşeni tek başına `Hdg^p(E^n)` içindedir! -/
+For all `n, p : ℕ`, every `α ∈ Hdg^p(E^n)`, and every `idx : EllipticDegIdx n (2 * p)`,
+the `idx` Künneth component of `α` lies individually in `Hdg^p(E^n)`! -/
 theorem ellipticKunneth_component_mem_hodgeClasses {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -4572,7 +4571,7 @@ theorem ellipticKunneth_component_mem_hodgeClasses {E : Scheme.{u}}
   rw [hbc, hw_idx, hw idx]
   exact (hz_mem idx (Finset.mem_univ idx)).1
 
-/-- Yardımcı: `prodSwapLastTwo` geri-çekmesinin üçlü dış çarpım `cohomCast` normal formu. -/
+/-- Helper: `cohomCast` normal form of the triple exterior product under `prodSwapLastTwo` pullback. -/
 private lemma ellipticPowAdjSwap_zero_triple_eq {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -4646,7 +4645,7 @@ private lemma ellipticPowAdjSwap_zero_triple_eq {E : Scheme.{u}}
   rw [cohomCast_comp, map_smul] at hfin
   exact hfin.symm
 
-/-- Yardımcı: `ellipticPowToSpecC (i + 1)` üzerindeki `cohomCast` + dış çarpım adım indirgemesi. -/
+/-- Helper: `cohomCast` + exterior product step reduction on `ellipticPowToSpecC (i + 1)`. -/
 private lemma ellipticPow_cohomCast_externalProd_step {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -4669,7 +4668,7 @@ private lemma ellipticPow_cohomCast_externalProd_step {E : Scheme.{u}}
         (toSpecY := toSpecE) s1 b z w') := by
   subst h1; subst h3; rfl
 
-/-- Yardımcı: `ellipticPowAdjSwap i 0` taban durumunun sol taraf (`ellipticKunnethIncl`) açılımı. -/
+/-- Helper: Expansion of the left-hand side (`ellipticKunnethIncl`) in the base case `ellipticPowAdjSwap i 0`. -/
 private lemma ellipticPowAdjSwap_zero_incl_L {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -4734,7 +4733,7 @@ private lemma ellipticPowAdjSwap_zero_incl_L {E : Scheme.{u}}
   rw [ellipticKunnethMap_succ_tmul,
     ellipticPow_cohomCast_externalProd_step toSpecE i k hsum1' hsum2' hL, hx_eq]
 
-/-- Yardımcı: `ellipticPowAdjSwap i 0` taban durumunun sağ taraf (`pullback`) açılımı. -/
+/-- Helper: Expansion of the right-hand side (`pullback`) in the base case `ellipticPowAdjSwap i 0`. -/
 private lemma ellipticPowAdjSwap_zero_incl_R {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -4816,7 +4815,7 @@ private lemma ellipticPowAdjSwap_zero_incl_R {E : Scheme.{u}}
   rw [ellipticKunnethMap_succ_tmul,
     ellipticPow_cohomCast_externalProd_step toSpecE i k hsum1 hsum2 hR]
 
-/-- Yardımcı: `ellipticPowAdjSwap i 0` taban durumunun saf tensör (`(u ⊗ v) ⊗ w`) adımı. -/
+/-- Helper: Pure tensor (`(u ⊗ v) ⊗ w`) step in the base case `ellipticPowAdjSwap i 0`. -/
 private lemma ellipticPowAdjSwap_zero_incl_tmul {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -4888,7 +4887,7 @@ private lemma ellipticPowAdjSwap_zero_incl_tmul {E : Scheme.{u}}
     hL_eq.trans (hmid.trans hR_eq.symm)
   exact hfin
 
-/-- Yardımcı: `ellipticPowAdjSwap i 0` taban durumu için Künneth görüntü korunumu. -/
+/-- Helper: Preservation of the Künneth image for the base case `ellipticPowAdjSwap i 0`. -/
 private lemma ellipticPowAdjSwap_pullback_mem_range_zero {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -4919,8 +4918,8 @@ private lemma ellipticPowAdjSwap_pullback_mem_range_zero {E : Scheme.{u}}
       rw [hadd, map_add]; exact Submodule.add_mem _ h₁ h₂
   | ha t₁ t₂ h₁ h₂ => rw [map_add, map_add]; exact Submodule.add_mem _ h₁ h₂
 
-/-- Yardımcı: `ellipticPowAdjSwap i m` geri-çekmesi `ellipticKunnethIncl` görüntüsünü
-komşu iki dereceyi takas edilmiş görüntünün içine gönderir! -/
+/-- Helper: Pullback along `ellipticPowAdjSwap i m` maps the image of `ellipticKunnethIncl`
+into the image with the two adjacent degrees swapped! -/
 private lemma ellipticPowAdjSwap_pullback_mem_range {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -5059,7 +5058,7 @@ private lemma ellipticPowAdjSwap_pullback_mem_range {E : Scheme.{u}}
       rw [hu'_eq]
     | ha t₁ t₂ h₁ h₂ => rw [map_add, map_add]; exact Submodule.add_mem _ h₁ h₂
 
-/-- Taban `B : Fin 2 ≃_ℚ H¹(E)` ile `CoordTensor m →ₗ[ℚ] H^m(E^m)` tüm-birler Künneth gömülmesi. -/
+/-- All-ones Künneth embedding `CoordTensor m →ₗ[ℚ] H^m(E^m)` with respect to the basis `B : Fin 2 ≃_ℚ H¹(E)`. -/
 def ellipticAllOnesMap {E : Scheme.{u}} (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
     (B : Module.Basis (Fin 2) ℚ
@@ -5132,8 +5131,7 @@ private lemma ellipticAllOnesMap_succ_succ_apply {E : Scheme.{u}}
           (ellipticAllOnesMap toSpecE B m (fun s ↦ c (Fin.snoc (Fin.snoc s 1) 1))) (B 1)) (B 1) :=
   rfl
 
-/-- Yardımcı: `H⁰(Spec ℂ)` üzerinde `rationalSingularCupUnit ≠ 0` ve her eleman `q • 1`
-biçimindedir. -/
+/-- Helper: On `H⁰(Spec ℂ)`, `rationalSingularCupUnit ≠ 0` and every element is of the form `q • 1`. -/
 private lemma specComplex_H0_eq_smul_cupUnit :
     rationalSingularCupUnit (TopCat.of (ComplexPoints (𝟙 SpecComplex.{u}))) ≠ 0 ∧
     ∀ x : RationalSingularCohomology (TopCat.of (ComplexPoints (𝟙 SpecComplex.{u}))) 0,
@@ -5778,8 +5776,8 @@ private lemma ellipticPowAdjSwap_pullback_allOnes {E : Scheme.{u}}
               Fin.snoc_castSucc]
     rw [hsn 0, hsn 1]; abel
 
-/-- Yardımcı: Herhangi bir transpozisyon `(a, b)` (`a < b`) komşu transpozisyonların bileşkesi
-olarak `CoordTensor m` üzerinde `Alg` ve `N^c_sm` korunumunu aktarır. -/
+/-- Helper: Any transposition `(a, b)` (`a < b`), expressed as a composition of adjacent transpositions,
+transfers preservation of `Alg` and `N^c_sm` on `CoordTensor m`. -/
 private lemma ellipticAllOnes_perm_preserves_alg_and_coniveau {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -5926,8 +5924,8 @@ private lemma ellipticAllOnes_perm_preserves_alg_and_coniveau {E : Scheme.{u}}
     have h2 := hswap a b (coordPermAct (2 * r) f c)
     exact ⟨fun hA ↦ h2.1 (h1.1 hA), fun ch hC ↦ h2.2 ch (h1.2 ch hC)⟩
 
-/-- Yardımcı: `CoordTensor 2` Hodge sınıfının `E × E` üzerindeki dış çarpımı `Hdg¹(E × E)`
-ve `Alg¹(E × E)` içindedir. -/
+/-- Helper: The exterior product on `E × E` of a Hodge class in `CoordTensor 2` lies in `Hdg¹(E × E)`
+and `Alg¹(E × E)`. -/
 private lemma ellipticAllOnes_pairEE_hodge_and_alg {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6079,8 +6077,8 @@ private lemma ellipticAllOnes_pairEE_hodge_and_alg {E : Scheme.{u}}
     rw [LinearMap.baseChange_id, LinearMap.id_apply]; rfl
   exact ⟨hpair_hdg, clay_lefschetz_one_one_unconditional (1 + 1) toSpecEE pairEE hpair_hdg⟩
 
-/-- Yardımcı: `fiberProdAssoc` geri-çekmesi `ellipticAllOnesMap (2*r) ⊠ pairEE` dış çarpımını
-`ellipticAllOnesMap (2*(r+1))` sınıfına dönüştürür. -/
+/-- Helper: Pullback along `fiberProdAssoc` transforms the exterior product `ellipticAllOnesMap (2*r) ⊠ pairEE`
+into an `ellipticAllOnesMap (2*(r+1))` class. -/
 private lemma ellipticAllOnes_pairProd_assoc_pullback_eq {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6177,9 +6175,9 @@ private lemma ellipticAllOnes_pairProd_assoc_pullback_eq {E : Scheme.{u}}
   simp only [map_smul, map_add, LinearMap.add_apply, LinearMap.smul_apply] at hsucc2
   rw [hsucc2]; dsimp only [x₀]; abel
 
-/-- Yardımcı: `coordPairProd r u` (`∀ j, u j ∈ Hdg¹`) sınıfı `ellipticAllOnesMap` altında
-her `r : ℕ` için `Alg^r(E^{2r})` içindedir; ayrıca `r ≥ 1` ve `Hdg¹(E × E) ≤ N¹_sm` ise
-`N¹_sm H^{2r}(E^{2r})` içindedir! -/
+/-- Helper: The image of `coordPairProd r u` (`∀ j, u j ∈ Hdg¹`) under `ellipticAllOnesMap`
+lies in `Alg^r(E^{2r})` for all `r : ℕ`; moreover, if `r ≥ 1` and `Hdg¹(E × E) ≤ N¹_sm`,
+it lies in `N¹_sm H^{2r}(E^{2r})`! -/
 private lemma ellipticAllOnes_pairProd_mem_alg_and_coniveau {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6318,8 +6316,8 @@ private lemma ellipticAllOnes_pairProd_mem_alg_and_coniveau {E : Scheme.{u}}
         inferInstance (instProjectiveEllipticPow toSpecE (2 * (r + 1))) _ _ htr_z).2
         (hpres.2 1 hex')
 
-/-- Ağırlık-1, `dim_ℚ V = 2` etkili saf Hodge yapısında her `ℚ`-tabanı `B` için
-`V^{1,0} = ℂ · (B 0 + τ B 1)` ve `V^{0,1} = ℂ · (B 0 + τ̄ B 1)` sağlayan `τ ∈ ℂ \ ℝ` vardır. -/
+/-- In an effective pure Hodge structure of weight 1 with `dim_ℚ V = 2`, for every `ℚ`-basis `B`
+there exists `τ ∈ ℂ \ ℝ` satisfying `V^{1,0} = ℂ · (B 0 + τ B 1)` and `V^{0,1} = ℂ · (B 0 + τ̄ B 1)`. -/
 theorem weightOne_dimTwo_exists_tau_public (V : PureHodgeStructure.{u} 1)
     (heff : ∀ r : ℤ, r < 0 ∨ 1 < r → V.hodgePiece r = ⊥)
     (B : Module.Basis (Fin 2) ℚ V.carrier) :
@@ -6459,10 +6457,10 @@ theorem weightOne_dimTwo_exists_tau_public (V : PureHodgeStructure.{u} 1)
       have h := V.hodgeSymmetry 1 w₁ hw₁_mem; rwa [hconj_w] at h
   exact ⟨τ, hτ_ne, hspan1, hspan0⟩
 
-/-- **TÜM-BİRLER KÜNNETH BİLEŞENİ TEOREMİ (`ellipticAllOnes_hodge_mem_alg_and_coniveau`)**:
-Her `r : ℕ` ve `E^{2r}` üzerinde `(1, 1, …, 1)` Künneth bileşenindeki **HER** Hodge sınıfı
-`α ∈ Hdg^r(E^{2r})` koşulsuz olarak `Alg^r(E^{2r})` içindedir; ayrıca `r ≥ 1` ve
-`Hdg¹(E × E) ≤ N¹_sm H²(E × E)` ise `N¹_sm H^{2r}(E^{2r})` içindedir! -/
+/-- **ALL-ONES KÜNNETH COMPONENT THEOREM (`ellipticAllOnes_hodge_mem_alg_and_coniveau`)**:
+For every `r : ℕ`, **EVERY** Hodge class `α ∈ Hdg^r(E^{2r})` in the `(1, 1, …, 1)` Künneth component
+on `E^{2r}` lies unconditionally in `Alg^r(E^{2r})`; moreover, if `r ≥ 1` and
+`Hdg¹(E × E) ≤ N¹_sm H²(E × E)`, it lies in `N¹_sm H^{2r}(E^{2r})`! -/
 theorem ellipticAllOnes_hodge_mem_alg_and_coniveau {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6544,12 +6542,12 @@ theorem ellipticAllOnes_hodge_mem_alg_and_coniveau {E : Scheme.{u}}
 
 end EllipticPowersGeometryAndSwaps
 
--- === BÖLÜM 3: Tüm Boyutlarda Koşulsuz `E^n` Clay Hodge, İzogen `A^n` & `DefectAlgebra = 0` ===
+-- === SECTION 3: Unconditional `E^n` Clay Hodge in All Dimensions, Isogenous `A^n` & `DefectAlgebra = 0` ===
 
 section EllipticAllPowersClayHodgeAndDefectZero
 
-/-- Yardımcı: Herhangi bir derecesi `> 2` olan `EllipticDegTensor` alt-tensörü `Subsingleton`'dır
-(çünkü `E` 1-boyutlu olduğundan `m > 2` için `H^m(E) = 0`). -/
+/-- Helper: Any `EllipticDegTensor` subtensor having some degree `> 2` is a `Subsingleton`
+(since `E` is 1-dimensional, `H^m(E) = 0` for `m > 2`). -/
 private lemma ellipticDegTensor_subsingleton_of_exists_gt_two {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE] :
@@ -6586,8 +6584,8 @@ private lemma ellipticDegTensor_subsingleton_of_exists_gt_two {E : Scheme.{u}}
         | ha z₁ z₂ h₁ h₂ => rw [h₁, h₂, add_zero]
       rw [hzero x, hzero y]
 
-/-- Yardımcı: Eğri `E` (`d = 1`) üzerinde `H^{2q}(E)` (`q ≤ 1`) saf `(q, q)`-Hodge yapısına
-sahiptir (`s ≠ q` için `hodgePiece s = ⊥`). -/
+/-- Helper: On the curve `E` (`d = 1`), `H^{2q}(E)` (`q ≤ 1`) has a pure `(q, q)`-Hodge structure
+(`hodgePiece s = ⊥` for `s ≠ q`). -/
 private lemma ellipticCurve_evenCohom_hodgePiece_eq_bot_of_ne {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6623,8 +6621,8 @@ private lemma ellipticCurve_evenCohom_hodgePiece_eq_bot_of_ne {E : Scheme.{u}}
     · exact hgt1 s hgt
     · exact hsym_kill s (hgt1 _ (by omega))
 
-/-- Yardımcı: Eğri `E` (`d = 1`) üzerinde `H^{2q}(E)` (`q ≤ 1`) içindeki her sınıf
-`Alg^q(E)` içindedir; ayrıca `q = 1` ise `N¹_sm H²(E)` içindedir! -/
+/-- Helper: On the curve `E` (`d = 1`), every class in `H^{2q}(E)` (`q ≤ 1`)
+lies in `Alg^q(E)`; moreover, if `q = 1`, it lies in `N¹_sm H²(E)`! -/
 private lemma ellipticCurve_evenCohom_mem_alg_and_coniveau {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6650,7 +6648,7 @@ private lemma ellipticCurve_evenCohom_mem_alg_and_coniveau {E : Scheme.{u}}
   rintro rfl
   rw [topCohom_eq_smoothConiveauOne_unconditional (d := 1) (by omega) toSpecE]; trivial
 
-/-- Yardımcı: `i + 2 + m` boyutunda tek bir komşu takas adımı (`i ↔ i + 1`). -/
+/-- Helper: A single adjacent swap step (`i ↔ i + 1`) in dimension `i + 2 + m`. -/
 private lemma ellipticPow_adjSwap_step {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6701,7 +6699,7 @@ private lemma ellipticPow_adjSwap_step {E : Scheme.{u}}
   rw [hback] at hpres
   exact ⟨β, hβ_R, hβ_H, hpres.1, hpres.2 1⟩
 
-/-- Yardımcı: Keyfî `d = n + 1` boyutunda `i + 1 < d` için tek komşu takas adımı. -/
+/-- Helper: A single adjacent swap step for `i + 1 < d` in arbitrary dimension `d = n + 1`. -/
 private lemma ellipticPow_adjSwap_step_dim {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6749,8 +6747,8 @@ private lemma ellipticPow_adjSwap_step_dim {E : Scheme.{u}}
     rw [Equiv.swap_apply_right]
   exact hgen d (by omega) hi idx α hR hH
 
-/-- Yardımcı: Seçilen herhangi bir koordinatı `i₀` komşu takaslarla son koordinata (`Fin.last n`)
-kabarcık-sıralama ile taşır. -/
+/-- Helper: Moves any chosen coordinate `i₀` to the last coordinate (`Fin.last n`) via
+bubble-sorting with adjacent swaps. -/
 private lemma ellipticPow_bubble_to_last {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE] :
@@ -6787,8 +6785,8 @@ private lemma ellipticPow_bubble_to_last {E : Scheme.{u}}
     rw [hi0_eq] at hval₁
     exact ⟨idx', β, hval₂.trans hval₁, hR₂, hH₂, fun h ↦ hAlg₁ (hAlg₂ h), fun h ↦ hCon₁ (hCon₂ h)⟩
 
-/-- Yardımcı: `E^{n+1}` kohomolojisinden `E` üzerindeki bir doğrusal fonksiyonel ile `E^n`
-üzerine Künneth soyma haritası. -/
+/-- Helper: Künneth peeling map from the cohomology of `E^{n+1}` onto `E^n` via a linear
+functional on `E`. -/
 private def ellipticPowPeelMap {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6807,7 +6805,7 @@ private def ellipticPowPeelMap {E : Scheme.{u}}
       ((LinearMap.proj aIdx).comp K.symm.toLinearMap)
   (TensorProduct.rid ℚ _).toLinearMap.comp ((LinearMap.lTensor _ φ).comp projA)
 
-/-- Yardımcı: `ellipticPowPeelMap`'in dış çarpım üzerindeki değeri. -/
+/-- Helper: Value of `ellipticPowPeelMap` on an exterior product. -/
 private lemma ellipticPowPeelMap_ext {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6862,7 +6860,7 @@ private lemma ellipticPowPeelMap_ext {E : Scheme.{u}}
     rw [dite_eq_right_of_eq_false (eq_false ha), Pi.single_eq_of_ne (Ne.symm ha),
       LinearEquiv.map_zero, map_zero, LinearEquiv.map_zero]
 
-/-- Yardımcı: `ellipticPowPeelMap` her Hodge sınıfını `Hdg^{p - q}(E^n)` içine gönderir! -/
+/-- Helper: `ellipticPowPeelMap` maps every Hodge class into `Hdg^{p - q}(E^n)`! -/
 private lemma ellipticPowPeelMap_mem_hodgeClasses {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -6986,8 +6984,8 @@ private lemma ellipticPowPeelMap_mem_hodgeClasses {E : Scheme.{u}}
   rw [hmap] at hmem
   exact hmem
 
-/-- Yardımcı: Son koordinat derecesi çift (`2 * q`, `q ≤ 1`) olan bir Künneth-bileşeni Hodge sınıfı
-`α ∈ Hdg^p(E^{n+1})` üzerindeki `E` çarpanını soyarak `E^n` üzerine indirger. -/
+/-- Helper: Reduces a Künneth-component Hodge class `α ∈ Hdg^p(E^{n+1})` whose last coordinate
+degree is even (`2 * q`, `q ≤ 1`) onto `E^n` by peeling off the `E` factor. -/
 private lemma ellipticPow_peel_last_even {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -7189,7 +7187,7 @@ private lemma ellipticPow_peel_last_even {E : Scheme.{u}}
         rw [h0, map_zero, LinearMap.zero_apply, map_zero]
         exact Submodule.zero_mem _
 
-/-- Yardımcı: `n = m` boyut eşitliği altında `E^n` için `Alg^p` ve `N¹_sm` aktarımı. -/
+/-- Helper: Transfer of `Alg^p` and `N¹_sm` for `E^n` under the dimension equality `n = m`. -/
 private lemma ellipticPow_allOnes_cast_dim {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -7227,8 +7225,8 @@ private lemma ellipticPow_allOnes_cast_dim {E : Scheme.{u}}
     exact htr _ _ hf_eq idx.prop _ t
   exact ellipticAllOnes_hodge_mem_alg_and_coniveau toSpecE hdim p hRange hH
 
-/-- **ANA TÜMEVARIM: HER BOYUT `n : ℕ` VE HER EŞBOYUT `p : ℕ` İÇİN `E^n` ÜZERİNDE
-`Hdg^p(E^n) ≤ Alg^p(E^n)` VE `Hdg^p(E^n) ≤ N¹_sm H^{2p}(E^n)` (`1 ≤ p`)**! -/
+/-- **MAIN INDUCTION: FOR EVERY DIMENSION `n : ℕ` AND EVERY CODIMENSION `p : ℕ` ON `E^n`,
+`Hdg^p(E^n) ≤ Alg^p(E^n)` AND `Hdg^p(E^n) ≤ N¹_sm H^{2p}(E^n)` (`1 ≤ p`)**! -/
 private lemma ellipticCurve_pow_hodge_mem_alg_and_coniveau {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -7310,12 +7308,12 @@ private lemma ellipticCurve_pow_hodge_mem_alg_and_coniveau {E : Scheme.{u}}
     · rw [hdecomp]; exact Submodule.sum_mem _ fun idx _ ↦ (hcomp idx).1
     · rw [hdecomp]; exact Submodule.sum_mem _ fun idx _ ↦ (hcomp idx).2 hp hCon1
 
-/-- **TÜM BOYUTLARDA (`n ∈ ℕ`) KOŞULSUZ ABELYEN KUVVET `E^n` CLAY HODGE TEOREMİ
+/-- **UNCONDITIONAL ABELIAN POWER `E^n` CLAY HODGE THEOREM IN ALL DIMENSIONS (`n ∈ ℕ`)
 (`ellipticCurve_pow_clayHodge_unconditional`)**:
-**HER doğal sayı `n : ℕ` (`n = 0, 1, 2, 3, 4, 5, 6, … → ∞`)** ve **HER eliptik eğri `E / Spec ℂ`**
-(`finrank ℚ H¹(E) = 2`, CM veya CM-olmayan, sıfır `[IrreducibleSpace]` varsayımı!) için
-`n`-boyutlu Abelyen kuvvet `E^n` resmi sıfır-serbest-alanlı
-`SatisfiesClayHodgeConjecture n (ellipticPowToSpecC toSpecE n)` koşulunu **KOŞULSUZ** sağlar! -/
+For **EVERY natural number `n : ℕ` (`n = 0, 1, 2, 3, 4, 5, 6, … → ∞`)** and **EVERY elliptic curve `E / Spec ℂ`**
+(`finrank ℚ H¹(E) = 2`, CM or non-CM, zero `[IrreducibleSpace]` hypotheses!),
+the `n`-dimensional Abelian power `E^n` **UNCONDITIONALLY** satisfies the formal zero-free-field
+`SatisfiesClayHodgeConjecture n (ellipticPowToSpecC toSpecE n)` condition! -/
 theorem ellipticCurve_pow_clayHodge_unconditional {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -7325,10 +7323,10 @@ theorem ellipticCurve_pow_clayHodge_unconditional {E : Scheme.{u}}
     SatisfiesClayHodgeConjecture n (ellipticPowToSpecC toSpecE n) :=
   fun p α hα ↦ (ellipticCurve_pow_hodge_mem_alg_and_coniveau toSpecE hdim n p α hα).1
 
-/-- **TÜM BOYUTLARDA `Hdg^p(E^n) ≤ N¹_sm H^{2p}(E^n)` CONIVEAU TEOREMİ
+/-- **CONIVEAU THEOREM `Hdg^p(E^n) ≤ N¹_sm H^{2p}(E^n)` IN ALL DIMENSIONS
 (`ellipticCurve_pow_hodge_le_coniveauOne`)**:
-`Hdg¹(E × E) ≤ N¹_sm H²(E × E)` sağlayan her eliptik eğri `E` (tüm CM-olmayan eliptik eğriler ve
-skaler-olmayan endomorfizmalı CM eğrileri!) ve her `n : ℕ`, `1 ≤ p` için
+For every elliptic curve `E` satisfying `Hdg¹(E × E) ≤ N¹_sm H²(E × E)` (all non-CM elliptic curves and
+CM curves with non-scalar endomorphisms!) and every `n : ℕ`, `1 ≤ p`,
 `Hdg^p(E^n) ≤ smoothConiveauSubspace 1 n p (ellipticPowToSpecC toSpecE n)`. -/
 theorem ellipticCurve_pow_hodge_le_coniveauOne {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
@@ -7347,10 +7345,10 @@ theorem ellipticCurve_pow_hodge_le_coniveauOne {E : Scheme.{u}}
       smoothConiveauSubspace 1 n p (ellipticPowToSpecC toSpecE n) :=
   fun α hα ↦ (ellipticCurve_pow_hodge_mem_alg_and_coniveau toSpecE hdim n p α hα).2 hp hCon1
 
-/-- **HER BOYUTTA `H^{n, 0}(E^n) ≠ ⊥` TEK-YÖNLÜ-OLMAMA KANITI
+/-- **PROOF OF NON-UNIRULEDNESS `H^{n, 0}(E^n) ≠ ⊥` IN EVERY DIMENSION
 (`ellipticCurve_pow_hodgePiece_top_ne_bot`)**:
-Her eliptik eğri `E` (`finrank ℚ H¹(E) = 2`) ve her `n : ℕ` için en üst holomorfik form parçası
-`H^{n, 0}(E^n)` kesinlikle sıfırsızdır (`≠ ⊥`)! -/
+For every elliptic curve `E` (`finrank ℚ H¹(E) = 2`) and every `n : ℕ`, the top holomorphic form piece
+`H^{n, 0}(E^n)` is strictly non-zero (`≠ ⊥`)! -/
 theorem ellipticCurve_pow_hodgePiece_top_ne_bot {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -7401,10 +7399,10 @@ theorem ellipticCurve_pow_hodgePiece_top_ne_bot {E : Scheme.{u}}
   intro hbot
   exact hz_ne ((Submodule.mem_bot ℂ).mp (hbot ▸ hz_mem))
 
-/-- **TÜM BOYUTLARDA (`n ≥ 1`) `E^n` KÖŞEGEN AYRIŞIMI ÇÜRÜTMESİ
+/-- **REFUTATION OF DIAGONAL DECOMPOSITION OF `E^n` IN ALL DIMENSIONS (`n ≥ 1`)
 (`ellipticCurve_pow_not_cohomologicalDiagonalDecomposition`)**:
-Her eliptik eğri `E` ve her `n ≥ 1` için `E^n` üzerinde `HasCohomologicalDiagonalDecomposition`
-**KANITLI OLARAK YANLIŞTIR** (çünkü `H^{n, 0}(E^n) ≠ ⊥`)! -/
+For every elliptic curve `E` and every `n ≥ 1`, `HasCohomologicalDiagonalDecomposition` on `E^n`
+is **PROVABLY FALSE** (because `H^{n, 0}(E^n) ≠ ⊥`)! -/
 theorem ellipticCurve_pow_not_cohomologicalDiagonalDecomposition {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -7415,11 +7413,11 @@ theorem ellipticCurve_pow_not_cohomologicalDiagonalDecomposition {E : Scheme.{u}
   not_cohomologicalDiagonalDecomposition_of_topHolomorphicForm_ne_bot (d := n)
     (ellipticPowToSpecC toSpecE n) (ellipticCurve_pow_hodgePiece_top_ne_bot toSpecE hdim n)
 
-/-- **`E^n`'E İZOGEN / BASKINLANAN HER ABELYEN `n`-KATLI İÇİN KOŞULSUZ TAM CLAY HODGE
+/-- **UNCONDITIONAL FULL CLAY HODGE FOR EVERY ABELIAN `n`-FOLD ISOGENOUS TO / DOMINATED BY `E^n`
 (`isogenous_to_ellipticPow_clayHodge_unconditional`)**:
-Her `n : ℕ` ve `E^n → A^n` baskın morfizması (`f_*(1) = deg • 1`, `deg ≠ 0`) kabul eden **HER**
-pürüzsüz projektif `n`-katlı `A^n` (özelde `E^n`'e izogen her Abelyen `n`-katlı ve pürüzsüz
-sonlu bölümleri!) koşulsuz tam `SatisfiesClayHodgeConjecture n toSpecA` sağlar! -/
+For every `n : ℕ` and **EVERY** smooth projective `n`-fold `A^n` admitting a dominant morphism
+`E^n → A^n` (`f_*(1) = deg • 1`, `deg ≠ 0`) (in particular, every Abelian `n`-fold isogenous to `E^n`
+and its smooth finite quotients!), unconditional full `SatisfiesClayHodgeConjecture n toSpecA` holds! -/
 theorem isogenous_to_ellipticPow_clayHodge_unconditional {E A : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -7437,12 +7435,12 @@ theorem isogenous_to_ellipticPow_clayHodge_unconditional {E A : Scheme.{u}}
   satisfiesClayHodgeConjecture_of_dominated f hf deg hdeg hdom
     (ellipticCurve_pow_clayHodge_unconditional toSpecE hdim n)
 
-/-- **SONSUZ-BOYUTLU (`d = 2m`, `m = 1, 2, 3, … → ∞`) TEK-YÖNLÜ-OLMAYAN `DefectAlgebra(E^{2m}) = 0`
-KULESİ (`ellipticCurve_evenPow_geometric_defectAlgebra_zero`)**:
-`Hdg¹(E × E) ≤ N¹_sm H²(E × E)` sağlayan her eliptik eğri `E`, **HER `m ≥ 1`**, ve **HER**
-projektif gömülme `e : ProjectiveEmbedding (E^{2m})` için `E^{2m}` (`H^{2m, 0} ≠ ⊥`,
-`¬ HasCohomologicalDiagonalDecomposition`!) üzerindeki tüm `DefectAlgebra` hayalet değişmezleri
-ve `m`-katmanlı spektral kulenin 0. katmanı tümüyle çöker:
+/-- **INFINITE-DIMENSIONAL (`d = 2m`, `m = 1, 2, 3, … → ∞`) NON-UNIRULED `DefectAlgebra(E^{2m}) = 0`
+TOWER (`ellipticCurve_evenPow_geometric_defectAlgebra_zero`)**:
+For every elliptic curve `E` satisfying `Hdg¹(E × E) ≤ N¹_sm H²(E × E)`, **EVERY `m ≥ 1`**, and **EVERY**
+projective embedding `e : ProjectiveEmbedding (E^{2m})`, all `DefectAlgebra` phantom invariants on `E^{2m}`
+(`H^{2m, 0} ≠ ⊥`, `¬ HasCohomologicalDiagonalDecomposition`!) and level 0 of the `m`-layered spectral tower
+collapse completely:
 `e_Ph = 0, z_Ph = 0, e_br = 0, P = ⊥, tr(e_Ph) = 0, R = ⊤, e_ind = 0, e_alg = 1, Δ₀ = 0`! -/
 theorem ellipticCurve_evenPow_geometric_defectAlgebra_zero {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
@@ -7493,11 +7491,11 @@ theorem ellipticCurve_evenPow_geometric_defectAlgebra_zero {E : Scheme.{u}}
   have hΔ0 : Δ ⟨0, by omega⟩ = 0 := hΔ.2.2.1.trans h0.1
   exact ⟨h0.1, h0.2.1, h0.2.2.1, h0.2.2.2.1, h0.2.2.2.2.1, h0.2.2.2.2.2, hInd0, heAlg1, hΔ0⟩
 
-/-- **TÜM BOYUTLARDA `E^n × T_HT` VE `T_HT × E^n` KOŞULSUZ TAM CLAY HODGE
+/-- **UNCONDITIONAL FULL CLAY HODGE FOR `E^n × T_HT` AND `T_HT × E^n` IN ALL DIMENSIONS
 (`ellipticCurve_pow_prod_hodgeTate_clayHodge`)**:
-Her eliptik eğri `E`, her `n : ℕ` ve Hodge–Tate monoidindeki her `T_HT^{d_T}` (`ℙ^r`, Enriques /
-Del Pezzo / Godeaux / rasyonel yüzeyler, çarpımları ve patlatmaları!) için hem `E^n × T_HT` hem
-de `T_HT × E^n` koşulsuz tam Clay Hodge sağlar! -/
+For every elliptic curve `E`, every `n : ℕ`, and every `T_HT^{d_T}` in the Hodge–Tate monoid (`ℙ^r`,
+Enriques / Del Pezzo / Godeaux / rational surfaces, their products and blowups!), both `E^n × T_HT` and
+`T_HT × E^n` satisfy unconditional full Clay Hodge! -/
 theorem ellipticCurve_pow_prod_hodgeTate_clayHodge {E T : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]
@@ -7515,13 +7513,13 @@ theorem ellipticCurve_pow_prod_hodgeTate_clayHodge {E T : Scheme.{u}}
    hodgeTate_left_prod_clayHodge_of_base hHT.1 hHT.2.1 hHT.2.2
       (ellipticCurve_pow_clayHodge_unconditional toSpecE hdim n)⟩
 
-/-- **TÜM BOYUTLARDA `E^n` PATLATMA ZİNCİRİ VE `ClayHodgeCenter` KAPATMASI
+/-- **BLOWUP CHAIN AND `ClayHodgeCenter` CLOSURE OF `E^n` IN ALL DIMENSIONS
 (`ellipticCurve_pow_smoothBlowupChain_clayHodge`)**:
-Her eliptik eğri `E` ve her `n : ℕ` için:
-1. `E^n`'e sonlu `SmoothBlowupChainGeneral n` ile bağlı **HER** `n`-katlı `X^n` tam Clay Hodge
-   sağlar,
-2. `E^n` koşulsuz olarak `ClayHodgeCenter` sınıfına üyedir (her yüksek boyutlu patlatmada geçerli
-   merkez!). -/
+For every elliptic curve `E` and every `n : ℕ`:
+1. **EVERY** `n`-fold `X^n` connected to `E^n` by a finite `SmoothBlowupChainGeneral n` satisfies
+   full Clay Hodge,
+2. `E^n` unconditionally belongs to the class `ClayHodgeCenter` (a valid center in every
+   higher-dimensional blowup!). -/
 theorem ellipticCurve_pow_smoothBlowupChain_clayHodge {E : Scheme.{u}}
     (toSpecE : E ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 1 toSpecE] [IsProjectiveOverSpecC toSpecE]

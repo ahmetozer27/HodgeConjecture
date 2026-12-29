@@ -8,39 +8,39 @@ module
 public import HodgeConjecture.Research.ProductCY4F1SaturationAndSexticNoetherLefschetzClosure
 
 /-!
-# Faz 79-C / 80 (Rapor 18): Non-CM Reel-Karesel Calabi–Yau 4-Katlısı `X_{3,4}(-16, 3)` (`D = 3`)
-# Üzerinde İlk Açık `ℚ`-Rasyonel Cebirsel 2-Döngü `\widetilde{S}_+` & İnhomojen PF Kapanışı
+# Phase 79-C / 80 (Report 18): First Explicit `ℚ`-Rational Algebraic 2-Cycle `\widetilde{S}_+`
+# & Inhomogeneous PF Closure on the Non-CM Real-Quadratic Calabi–Yau 4-Fold `X_{3,4}(-16, 3)` (`D = 3`)
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`), non-Abelyen, non-CM, `h^{4,0} = 1`
-Calabi–Yau 4-katlısı `X_{3,4}(-16, 3) ⊂ ℙ⁶` (`D = 3`, `|G_{432}| = 432`, pürüzsüz çözünümü
-`\widetilde{X}_{3,4}(-16, 3)`) üzerindeki açık `(2,2)` Hodge sınıfı `γ_open` için keşfedilen
-**ilk açık `ℚ`-rasyonel cebirsel 2-döngünün** (`\widetilde{S}_+ - σ_x(\widetilde{S}_+)`) tüm
-sıfır-kayan-nokta cebirsel sertifikalarını Lean 4 çekirdeğinde kanıtlar:
+This standalone research module proves in the Lean 4 kernel, **without defining any new `structure`**
+(`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`), all
+zero-floating-point algebraic certificates for the **first explicit `ℚ`-rational algebraic 2-cycle**
+(`\widetilde{S}_+ - σ_x(\widetilde{S}_+)`) discovered for the open `(2,2)` Hodge class `γ_open` on the
+non-Abelian, non-CM, `h^{4,0} = 1` Calabi–Yau 4-fold `X_{3,4}(-16, 3) ⊂ ℙ⁶` (`D = 3`,
+`|G_{432}| = 432`, smooth resolution `\widetilde{X}_{3,4}(-16, 3)`):
 
-1. **Bölüm 1 — Açık `ℚ`-Rasyonel Cebirsel Yüzey `\widetilde{S}_+ ⊂ Y₀(1) ⊂ X_{3,4}(-16, 3)`**:
-   - `x34_d3_explicit_surface_Splus_on_X34_over_ring`: Her değişmeli halka `R` üzerinde `L = 0`,
-     `F₃ = 0`, `F₄ = 0`, `X₁X₂X₃ = U⁴`, `σ'_x ∘ σ_z` (`sgn_{S₃} ⊠ sgn_{S₄} = +1`) değişmezliği
-     ve torus pürüzsüzlük ayrımı (`6912 ≠ -331776`).
-2. **Bölüm 2 — Lif-Bazlı 4-İzogeni `f_β : C₀(β) → E_Hesse(α)` & Kesin Jakobiyen Oranı**:
+1. **Section 1 — Explicit `ℚ`-Rational Algebraic Surface `\widetilde{S}_+ ⊂ Y₀(1) ⊂ X_{3,4}(-16, 3)`**:
+   - `x34_d3_explicit_surface_Splus_on_X34_over_ring`: Over every commutative ring `R`, `L = 0`,
+     `F₃ = 0`, `F₄ = 0`, `X₁X₂X₃ = U⁴`, `σ'_x ∘ σ_z` (`sgn_{S₃} ⊠ sgn_{S₄} = +1`) invariance,
+     and torus smoothness separation (`6912 ≠ -331776`).
+2. **Section 2 — Fiberwise 4-Isogeny `f_β : C₀(β) → E_Hesse(α)` & Exact Jacobian Ratio**:
    - `x34_d3_four_isogeny_C0_to_EHesse_and_jacobian_norm`: `X₁ + X₂ + X₃ = -D·Q`,
-     `X₁X₂X₃ = (Y₁Y₂Y₃)² D³`, kesin `f_β^*(ω_E) = -4 Y₁Y₂Y₃ ω_{C₀}` geri-çekim özdeşliği ve
-     `Res_{P=β}(Ω₃/(P-β)) = -ω_simp` Jakobiyen kanıtı.
-3. **Bölüm 3 — 14-Terimli `S₄`-Eşdeğişken `K₄(β)` Griffiths–Dwork Teoremi**:
-   - `k4_quartic_s4_equivariant_griffiths_dwork_exact_identity`: `K₄(β) : P(u) = β` üzerinde
-     14-terimli kesin `(V₁, V₂, V₃)` ile `L_{K3}(1/(P-β)) = β · div(V₃/q³ + V₂/q² + V₁/q)`.
-4. **Bölüm 4 — Eliptik `E_α` Griffiths–Dwork & Kesin `ℚ`-Taylor İnhomojen PF Eşleşmesi**:
-   - `x34_d3_elliptic_griffiths_dwork_and_exact_taylor_GW_match`: `L_E^(α)`, `L_E^(x)` türetmesi
-     ve `ψ₁(1-ε)` üzerinde 3 kesin rasyonel mertebede (`25/288 ≠ 0`, `-125/1944`, `-1175/34992`)
-     Griffiths–Walcher sağ-tarafıyla özdeş eşleşme.
-5. **Bölüm 5 — 6. Mertebe Tensör-Çarpım PF `L_ten = L_E ⊗ L_{K3}` & Kesin `R_W(x) ≠ 0`**:
-   - `x34_d3_tensor_PF_Lten_nonvanishing_and_wronskian_closure`: `ℚ(x)` üzerinde tüm 6 bağlantı
-     adımı `c₀..c₆`, tüm 6 Wronskiyen adımı `w₀..w₆`, tam homojen sıfırlanma `∑ a_m c_m = 0` ve
-     sıfırdan farklı `L_ten(τ_W)/W(x) = R_W(x) ≠ 0` (payda-temizli `Q₁₄(1) = 0, Q₁₄(2) ≠ 0`).
-6. **Bölüm 6 — 4 Tekillik Yerel Üsleri, Deligne–Zucker Ağırlık Sıfırlanması & `Δδ = +1`**:
-   - `x34_d3_deligne_zucker_puncture_exponents_IH1_dim5_and_delta_jump`: Tüm 4 tekillikte
-     `Gr^W_4 = 0`, `dim IH¹(ℙ¹, 𝕍) = 12 - (0 + 0 + 4 + 3) = 5` ve `14` asallık `Δδ = 6 - 5 = 1`.
-7. **Bölüm 7 — Ana Sentez Teoremi**:
+     `X₁X₂X₃ = (Y₁Y₂Y₃)² D³`, exact `f_β^*(ω_E) = -4 Y₁Y₂Y₃ ω_{C₀}` pullback identity, and
+     `Res_{P=β}(Ω₃/(P-β)) = -ω_simp` Jacobian proof.
+3. **Section 3 — 14-Term `S₄`-Equivariant `K₄(β)` Griffiths–Dwork Theorem**:
+   - `k4_quartic_s4_equivariant_griffiths_dwork_exact_identity`: On `K₄(β) : P(u) = β`,
+     `L_{K3}(1/(P-β)) = β · div(V₃/q³ + V₂/q² + V₁/q)` with exact 14-term `(V₁, V₂, V₃)`.
+4. **Section 4 — Elliptic `E_α` Griffiths–Dwork & Exact `ℚ`-Taylor Inhomogeneous PF Match**:
+   - `x34_d3_elliptic_griffiths_dwork_and_exact_taylor_GW_match`: Derivation of `L_E^(α)`, `L_E^(x)`
+     and identical match with the Griffiths–Walcher right-hand side at 3 exact rational orders on
+     `ψ₁(1-ε)` (`25/288 ≠ 0`, `-125/1944`, `-1175/34992`).
+5. **Section 5 — Order-6 Tensor-Product PF `L_ten = L_E ⊗ L_{K3}` & Exact `R_W(x) ≠ 0`**:
+   - `x34_d3_tensor_PF_Lten_nonvanishing_and_wronskian_closure`: Over `ℚ(x)`, all 6 connection
+     steps `c₀..c₆`, all 6 Wronskian steps `w₀..w₆`, full homogeneous vanishing `∑ a_m c_m = 0`, and
+     nonzero `L_ten(τ_W)/W(x) = R_W(x) ≠ 0` (denominator-cleared `Q₁₄(1) = 0, Q₁₄(2) ≠ 0`).
+6. **Section 6 — 4-Singularity Local Exponents, Deligne–Zucker Weight Vanishing & `Δδ = +1`**:
+   - `x34_d3_deligne_zucker_puncture_exponents_IH1_dim5_and_delta_jump`: At all 4 singularities,
+     `Gr^W_4 = 0`, `dim IH¹(ℙ¹, 𝕍) = 12 - (0 + 0 + 4 + 3) = 5`, and `14`-primality `Δδ = 6 - 5 = 1`.
+7. **Section 7 — Master Synthesis Theorem**:
    - `x34_d3_noncm_cy4_explicit_two_cycle_phase80_master_synthesis`.
 -/
 
@@ -51,20 +51,20 @@ open HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Açık `ℚ`-Rasyonel Yüzey `\widetilde{S}_+ ⊂ Y₀(1) ⊂ X_{3,4}(-16, 3)` ===
+-- === SECTION 1: Explicit `ℚ`-Rational Surface `\widetilde{S}_+ ⊂ Y₀(1) ⊂ X_{3,4}(-16, 3)` ===
 
 section Phase80X34SurfaceSplus
 
-/-- **TEOREM 1 (`x34_d3_explicit_surface_Splus_on_X34_over_ring`)**:
-Her değişmeli halka `R` (özelde `ℤ, ℚ, ℂ`) ve her `y₁, y₂, y₃ ∈ R` için `\widetilde{S}_+`
-parametrizasyonu:
-1. Hiperdüzlem `z₀ + z₁ + z₂ + z₃ = 0` (`Y₀(1)`),
-2. Kübik `F₃ = z₀³ + z₁³ + z₂³ + z₃³ - 3 · (8 y₁ y₂ y₃) = 0`,
-3. Kuartik `F₄ = N₁ + N₂ + N₃ + 16 z₀ z₁ z₂ z₃ · D = 0` (temizlenmiş paydalı),
-4. Çarpım `N₁ · N₂ · N₃ = (8 y₁ y₂ y₃)⁴ · D³` (`X₁ X₂ X₃ = U⁴`),
-5. `σ'_x ∘ σ_z` değişmezliği (`(y₁, -y₃, -y₂)` altında `z₀ ↔ z₁`, `z₂, z₃` sabit, `N₁` sabit,
-   `N₂ ↔ N₃`, `U` sabit — `sgn_{S₃} ⊠ sgn_{S₄} = (-1)(-1) = +1` sıfır parite engeli!),
-6. Torus pürüzsüzlüğü (`6912 ≠ -331776`, konifold `z_con = 1/6912 ≠ -1/331776 = z₁`). -/
+/-- **THEOREM 1 (`x34_d3_explicit_surface_Splus_on_X34_over_ring`)**:
+For every commutative ring `R` (in particular `ℤ, ℚ, ℂ`) and all `y₁, y₂, y₃ ∈ R`, the `\widetilde{S}_+`
+parametrization:
+1. Hyperplane `z₀ + z₁ + z₂ + z₃ = 0` (`Y₀(1)`),
+2. Cubic `F₃ = z₀³ + z₁³ + z₂³ + z₃³ - 3 · (8 y₁ y₂ y₃) = 0`,
+3. Quartic `F₄ = N₁ + N₂ + N₃ + 16 z₀ z₁ z₂ z₃ · D = 0` (denominator-cleared),
+4. Product `N₁ · N₂ · N₃ = (8 y₁ y₂ y₃)⁴ · D³` (`X₁ X₂ X₃ = U⁴`),
+5. `σ'_x ∘ σ_z` invariance (under `(y₁, -y₃, -y₂)`: `z₀ ↔ z₁`, `z₂, z₃` fixed, `N₁` fixed,
+   `N₂ ↔ N₃`, `U` fixed — `sgn_{S₃} ⊠ sgn_{S₄} = (-1)(-1) = +1`, zero parity obstruction!),
+6. Torus smoothness (`6912 ≠ -331776`, conifold `z_con = 1/6912 ≠ -1/331776 = z₁`). -/
 theorem x34_d3_explicit_surface_Splus_on_X34_over_ring :
     (∀ {R : Type*} [CommRing R] (y₁ y₂ y₃ : R),
       let z₀ := y₁ + y₂ + y₃
@@ -112,18 +112,18 @@ theorem x34_d3_explicit_surface_Splus_on_X34_over_ring :
 
 end Phase80X34SurfaceSplus
 
--- === BÖLÜM 2: Lif-Bazlı 4-İzogeni `f_β : C₀(β) → E_Hesse(α)` & Jakobiyen Oranı ===
+-- === SECTION 2: Fiberwise 4-Isogeny `f_β : C₀(β) → E_Hesse(α)` & Jacobian Ratio ===
 
 section Phase80FourIsogenyAndJacobian
 
-/-- **TEOREM 2 (`x34_d3_four_isogeny_C0_to_EHesse_and_jacobian_norm`)**:
-Her değişmeli halka `R` üzerinde lif-bazlı 4-izogeni `f_β : C₀(β) → E_Hesse(α)` özdeşlikleri:
-1. `X₁ + X₂ + X₃ = -D · Q(Y)` ve `X₁ X₂ X₃ = (Y₁ Y₂ Y₃)² · D³`,
+/-- **THEOREM 2 (`x34_d3_four_isogeny_C0_to_EHesse_and_jacobian_norm`)**:
+Over every commutative ring `R`, the fiberwise 4-isogeny `f_β : C₀(β) → E_Hesse(α)` identities:
+1. `X₁ + X₂ + X₃ = -D · Q(Y)` and `X₁ X₂ X₃ = (Y₁ Y₂ Y₃)² · D³`,
 2. `(X₁ + X₂ + X₃)³ · (Y₁ Y₂ Y₃)² + X₁ X₂ X₃ · Q(Y)³ = 0`,
-3. Kesin geri-çekim diferansiyel özdeşliği `f_β^*(ω_E) = -4 Y₁ Y₂ Y₃ ω_{C₀}` (paydasız
-   `ℤ[Y₁, Y₂]` özdeşliği: `lhs_pull + 4 Y₁ Y₂ · (Q · dF_E/dX₁) = 0`),
-4. Kesin simpleks Jakobiyeni `S₃³ · det(∂(s₁³/S₃, s₂³/S₃)/∂(s₁, s₂)) = 9 (s₁ s₂ s₃)²`
-   (`Res_{P=β}(du₀∧du₁∧du₂ / (P - β)) = -ω_simp` normalizasyonu). -/
+3. Exact pullback differential identity `f_β^*(ω_E) = -4 Y₁ Y₂ Y₃ ω_{C₀}` (denominator-free
+   `ℤ[Y₁, Y₂]` identity: `lhs_pull + 4 Y₁ Y₂ · (Q · dF_E/dX₁) = 0`),
+4. Exact simplex Jacobian `S₃³ · det(∂(s₁³/S₃, s₂³/S₃)/∂(s₁, s₂)) = 9 (s₁ s₂ s₃)²`
+   (`Res_{P=β}(du₀∧du₁∧du₂ / (P - β)) = -ω_simp` normalization). -/
 theorem x34_d3_four_isogeny_C0_to_EHesse_and_jacobian_norm :
     (∀ {R : Type*} [CommRing R] (Y₁ Y₂ Y₃ : R),
       let D := (Y₁ - Y₂) * (Y₂ - Y₃) * (Y₃ - Y₁)
@@ -165,11 +165,11 @@ theorem x34_d3_four_isogeny_C0_to_EHesse_and_jacobian_norm :
 
 end Phase80FourIsogenyAndJacobian
 
--- === BÖLÜM 3: 14-Terimli `S₄`-Eşdeğişken `K₄(β)` Griffiths–Dwork Teoremi ===
+-- === SECTION 3: 14-Term `S₄`-Equivariant `K₄(β)` Griffiths–Dwork Theorem ===
 
 section Phase80K4GriffithsDwork
 
-/-- `K₄(β)` üzerinde 14-terimli `S₄`-eşdeğişken Griffiths–Dwork vektör alanı (`V₁, V₂, V₃`). -/
+/-- 14-term `S₄`-equivariant Griffiths–Dwork vector field (`V₁, V₂, V₃`) on `K₄(β)`. -/
 def k4P (u₀ u₁ u₂ : ℚ) : ℚ := u₀ * u₁ * u₂ * (1 - u₀ - u₁ - u₂)
 
 def k4E2 (u₀ u₁ u₂ : ℚ) : ℚ :=
@@ -207,7 +207,7 @@ def k4V3 (u₀ u₁ u₂ : ℚ) (i : Fin 4) : ℚ :=
   (1 / 6 : ℚ) * k4E3 u₀ u₁ u₂ * k4Proj3 u₀ u₁ u₂ i
 
 
-/-- `k4E2, k4E3, k4P, k4Proj1..3` için kesin sembolik kısmi türevler (`∂/∂u_k`, `k ∈ {0, 1, 2}`). -/
+/-- Exact symbolic partial derivatives (`∂/∂u_k`, `k ∈ {0, 1, 2}`) for `k4E2, k4E3, k4P, k4Proj1..3`. -/
 def k4dE2 (u₀ u₁ u₂ : ℚ) (k : Fin 3) : ℚ :=
   let u := ![u₀, u₁, u₂, 1 - u₀ - u₁ - u₂]
   u 3 - u k.castSucc
@@ -230,7 +230,7 @@ def k4dProj3 (u₀ u₁ u₂ : ℚ) (k : Fin 3) : ℚ :=
   let u := ![u₀, u₁, u₂, 1 - u₀ - u₁ - u₂]
   (3 / 4 : ℚ) * (3 * u k.castSucc ^ 2 + u 3 ^ 2)
 
-/-- `div(V₁)`, `div(V₂)`, `div(V₃)` (çarpım kuralıyla kesin diverjans). -/
+/-- `div(V₁)`, `div(V₂)`, `div(V₃)` (exact divergence via the product rule). -/
 def k4DivV1 : ℚ := 24
 
 def k4DivV2 (u₀ u₁ u₂ : ℚ) : ℚ :=
@@ -293,14 +293,14 @@ private lemma k4_symmetric_contractions (u₀ u₁ u₂ : ℚ) :
   refine ⟨by ring, by ring, by ring, by ring, by ring, by ring, by ring, by ring,
     by ring, by ring⟩
 
-/-- **TEOREM 3 (`k4_quartic_s4_equivariant_griffiths_dwork_exact_identity`)**:
-Kuartik K3 ailesi `K₄(β) : P(u) = u₀u₁u₂(1 - u₀ - u₁ - u₂) = β` üzerinde 14-terimli kesin
-`S₄`-eşdeğişken Griffiths–Dwork teoremi:
-1. `S₄`-teğetlik (`∑_{i=0}^3 V_{m,i} = 0`),
-2. 4 kutup mertebesinin tamamında kesin polinom özdeşliği (`div V₁ = 24`,
+/-- **THEOREM 3 (`k4_quartic_s4_equivariant_griffiths_dwork_exact_identity`)**:
+Exact 14-term `S₄`-equivariant Griffiths–Dwork theorem on the quartic K3 family
+`K₄(β) : P(u) = u₀u₁u₂(1 - u₀ - u₁ - u₂) = β`:
+1. `S₄`-tangency (`∑_{i=0}^3 V_{m,i} = 0`),
+2. Exact polynomial identities across all 4 pole orders (`div V₁ = 24`,
    `div V₂ - V₁·∇P = 1 - 816 P`, `div V₃ - 2 V₂·∇P = -6 P + 2304 P²`,
    `-3 V₃·∇P = 6 P² - 1536 P³`),
-3. Her `b ∈ ℚ` için küresel `L_{K3}(1/(P-b)) = b · div(V₃/q³ + V₂/q² + V₁/q)` (`q = P - b`)! -/
+3. Global `L_{K3}(1/(P-b)) = b · div(V₃/q³ + V₂/q² + V₁/q)` (`q = P - b`) for every `b ∈ ℚ`! -/
 theorem k4_quartic_s4_equivariant_griffiths_dwork_exact_identity (u₀ u₁ u₂ b : ℚ) :
     (∑ i : Fin 4, k4V1 u₀ u₁ u₂ i) = 0 ∧
     (∑ i : Fin 4, k4V2 u₀ u₁ u₂ i) = 0 ∧
@@ -402,19 +402,19 @@ theorem k4_quartic_s4_equivariant_griffiths_dwork_exact_identity (u₀ u₁ u₂
 
 end Phase80K4GriffithsDwork
 
--- === BÖLÜM 4: Eliptik `E_α` Griffiths–Dwork & Kesin `ℚ`-Taylor İnhomojen PF ===
+-- === SECTION 4: Elliptic `E_α` Griffiths–Dwork & Exact `ℚ`-Taylor Inhomogeneous PF ===
 
 section Phase80EllipticAndTaylorGW
 
-/-- **TEOREM 4 (`x34_d3_elliptic_griffiths_dwork_and_exact_taylor_GW_match`)**:
-1. Eliptik eğri `E_α : y² = s² - 4 α (s + 1)³` üzerinde kesin Griffiths–Dwork özdeşliği:
-   `a(27a - 1)·(12(s+1)⁶ + c₁·2(s+1)³ f + c₀ f²) = P'(s)·f - (3/2)·P(s)·f'`, yani
-   `L_E^(α) = (27α - 1) θ_α² + 27α θ_α + 6α` ve `x = 1/(27α)` için
+/-- **THEOREM 4 (`x34_d3_elliptic_griffiths_dwork_and_exact_taylor_GW_match`)**:
+1. Exact Griffiths–Dwork identity on the elliptic curve `E_α : y² = s² - 4 α (s + 1)³`:
+   `a(27a - 1)·(12(s+1)⁶ + c₁·2(s+1)³ f + c₀ f²) = P'(s)·f - (3/2)·P(s)·f'`, i.e.,
+   `L_E^(α) = (27α - 1) θ_α² + 27α θ_α + 6α`, and for `x = 1/(27α)`:
    `L_E^(x) = (x - 1) θ_x² + θ_x - 2/9`.
-2. `x = 1 - ε` çevresinde `L_E^(x)`'in analitik çözümü `u(1-ε) = ∑ d_n ε^n` (`d₀ = 6`)
-   ve `ψ₁(1-ε)` membran integralinin kesin `ℚ` Taylor katsayıları `C₁..C₅` üzerinde:
-   - `x = 1` kutup sadeleşmesi (`56 · d₀ - 252 · g₀ = 0`),
-   - 3 kesin rasyonel mertebede (`ε⁰, ε¹, ε²`) **`L_{K3}(ψ₁) == GW_RHS`**:
+2. Around `x = 1 - ε`, on the analytic solution `u(1-ε) = ∑ d_n ε^n` (`d₀ = 6`) of `L_E^(x)`
+   and the exact `ℚ` Taylor coefficients `C₁..C₅` of the membrane integral `ψ₁(1-ε)`:
+   - pole cancellation at `x = 1` (`56 · d₀ - 252 · g₀ = 0`),
+   - **`L_{K3}(ψ₁) == GW_RHS`** to 3 exact rational orders (`ε⁰, ε¹, ε²`):
      `[ε⁰] = 25 / 288 ≠ 0`, `[ε¹] = -125 / 1944`, `[ε²] = -1175 / 34992`! -/
 theorem x34_d3_elliptic_griffiths_dwork_and_exact_taylor_GW_match :
     (∀ {R : Type*} [CommRing R] (a s : R),
@@ -463,11 +463,11 @@ theorem x34_d3_elliptic_griffiths_dwork_and_exact_taylor_GW_match :
 
 end Phase80EllipticAndTaylorGW
 
--- === BÖLÜM 5: 6. Mertebe Tensör-Çarpım PF `L_ten = L_E ⊗ L_{K3}` & `R_W(x) ≠ 0` ===
+-- === SECTION 5: 6th-Order Tensor-Product PF `L_ten = L_E ⊗ L_{K3}` & `R_W(x) ≠ 0` ===
 
 section Phase80TensorPFAndWronskian
 
-/-- Kesin `List ℤ` tek-değişkenli polinom aritmetiği (`0` yeni `structure`, `0 native_decide`). -/
+/-- Exact `List ℤ` univariate polynomial arithmetic (`0` new `structure`, `0 native_decide`). -/
 def zpTrim (p : List ℤ) : List ℤ :=
   (p.reverse.dropWhile (· == 0)).reverse
 
@@ -494,7 +494,7 @@ def zpDeriv : List ℤ → List ℤ
   | [] => []
   | _ :: p => zpDerivAux 1 p
 
-/-- `θ(p) = x · p'(x)` polinom türevi. -/
+/-- Polynomial derivative `θ(p) = x · p'(x)`. -/
 def zpTheta (p : List ℤ) : List ℤ := 0 :: zpDeriv p
 
 def zpEq (p q : List ℤ) : Bool := zpTrim p == zpTrim q
@@ -503,7 +503,7 @@ def zpEvalQ : List ℤ → ℚ → ℚ
   | [], _ => 0
   | a :: p, x => (a : ℚ) + x * zpEvalQ p x
 
-/-- Rasyonel fonksiyon eşitliği: `p₁ / q₁ = p₂ / q₂ ⟺ p₁ · q₂ = p₂ · q₁`. -/
+/-- Rational function equality: `p₁ / q₁ = p₂ / q₂ ⟺ p₁ · q₂ = p₂ · q₁`. -/
 def rfEq (u v : List ℤ × List ℤ) : Bool :=
   zpEq (zpMul u.1 v.2) (zpMul v.1 u.2)
 
@@ -585,7 +585,7 @@ private lemma rfEvalQ_eq_of_rfEq {u v : List ℤ × List ℤ} (h : rfEq u v = tr
   exact hmul
 
 
-/-- `L_E^(x)` ve `L_{K3}^(x)` bağlantı katsayıları (`B₁, B₀, K₂, K₁, K₀`) ile `A_monic, B_monic`. -/
+/-- Connection coefficients (`B₁, B₀, K₂, K₁, K₀`) of `L_E^(x)` and `L_{K3}^(x)` together with `A_monic, B_monic`. -/
 def x34B1 : List ℤ × List ℤ := ([1], [-1, 1])
 def x34B0 : List ℤ × List ℤ := ([-2], [-9, 9])
 def x34K2 : List ℤ × List ℤ := ([0, 3], [96, 2])
@@ -594,7 +594,7 @@ def x34K0 : List ℤ × List ℤ := ([0, 3], [1536, 32])
 def x34Amon : List ℤ × List ℤ := ([51, 5], [192, -188, -4])
 def x34Bmon : List ℤ × List ℤ := ([-189, -63], [192, -188, -4])
 
-/-- `M_ten = M_E ⊗ I₃ + I₂ ⊗ M_K` (`6 × 6`) bağlantı matrisinin tek adım uygulaması:
+/-- Single-step application of the `6 × 6` connection matrix `M_ten = M_E ⊗ I₃ + I₂ ⊗ M_K`:
 `c_{m+1}[j] = θ(c_m[j]) + ∑_i c_m[i] · M_ten[i, j]`. -/
 def x34StepC (c : Fin 6 → List ℤ × List ℤ) : Fin 6 → List ℤ × List ℤ :=
   let negB0 : List ℤ × List ℤ := (zpNeg x34B0.1, x34B0.2)
@@ -611,7 +611,7 @@ def x34StepC (c : Fin 6 → List ℤ × List ℤ) : Fin 6 → List ℤ × List �
     rfAdd (rfAdd (rfAdd (rfAdd (rfTheta (c 5)) (c 2)) (c 4)) (rfMul (c 5) negB1))
       (rfMul (c 5) negK2)]
 
-/-- İnhomojen Wronskiyen adımı: `w_{m+1} = θ(w_m) - B₁ w_m + c_m[2] B_monic - c_m[5] A_monic`. -/
+/-- Inhomogeneous Wronskian step: `w_{m+1} = θ(w_m) - B₁ w_m + c_m[2] B_monic - c_m[5] A_monic`. -/
 def x34StepW (c : Fin 6 → List ℤ × List ℤ) (w : List ℤ × List ℤ) : List ℤ × List ℤ :=
   rfAdd (rfSub (rfTheta w) (rfMul x34B1 w))
     (rfSub (rfMul (c 2) x34Bmon) (rfMul (c 5) x34Amon))
@@ -1061,17 +1061,17 @@ def rfSum7 (f : Fin 7 → List ℤ × List ℤ) : List ℤ × List ℤ :=
   rfAdd (rfAdd (rfAdd (f 0) (f 1)) (rfAdd (f 2) (f 3)))
     (rfAdd (rfAdd (f 4) (f 5)) (f 6))
 
-/-- **TEOREM 5 (`x34_d3_tensor_PF_Lten_nonvanishing_and_wronskian_closure`)**:
-6. mertebe tensör-çarpım Picard–Fuchs operatörü `L_ten = L_E^(x) ⊗ L_{K3}^(x)` üzerinde
-tüm `x ∈ ℚ` için kesin çekirdek-doğrulamalı polinom sertifikası:
-1. 6 bağlantı yineleme adımının tamamı (`c_{m+1} = M_ten-step(c_m)`) `ℚ(x)`'te özdeştir,
-2. 6 Wronskiyen inhomojen yineleme adımının tamamı (`w_{m+1} = stepW(c_m, w_m)`) `ℚ(x)`'te özdeştir,
-3. Homojen sıfırlanma: her `j ∈ Fin 6` için `∑_{m=0}^6 a_m(x) c_m[j](x) = 0` (`L_ten` tüm
-   çarpım periyotlarını `Ω_E^(i) · Ω_{K3}^(j)` sıfırlar!),
-4. İnhomojen normal fonksiyon görüntüsü `∑_{m=0}^6 a_m(x) w_m(x) = R_W(x)` özdeşliği,
-5. Sıfırsızlık ve kutup sadeleşmesi: `R_W(2) = 1789639885529617613 / 3189103800412320000 ≠ 0`,
-   `R_W(-1) ≠ 0`, `R_W(3) ≠ 0`, ve payda-temizli `Q₁₄(1) = 0` (`W(x) = c₀ x/(x-1)` kutbunu
-   tam sadeleştirir!) ama `Q₁₄(2) ≠ 0` — yani `τ_W ∉ ker(L_ten)` (`ν_W` koşulsuz burulmasız!). -/
+/-- **THEOREM 5 (`x34_d3_tensor_PF_Lten_nonvanishing_and_wronskian_closure`)**:
+Exact kernel-verified polynomial certificate for all `x ∈ ℚ` on the 6th-order tensor-product
+Picard–Fuchs operator `L_ten = L_E^(x) ⊗ L_{K3}^(x)`:
+1. All 6 connection recurrence steps (`c_{m+1} = M_ten-step(c_m)`) hold identically in `ℚ(x)`,
+2. All 6 inhomogeneous Wronskian recurrence steps (`w_{m+1} = stepW(c_m, w_m)`) hold identically in `ℚ(x)`,
+3. Homogeneous annihilation: `∑_{m=0}^6 a_m(x) c_m[j](x) = 0` for all `j ∈ Fin 6` (`L_ten`
+   annihilates all product periods `Ω_E^(i) · Ω_{K3}^(j)`!),
+4. Inhomogeneous normal function image identity `∑_{m=0}^6 a_m(x) w_m(x) = R_W(x)`,
+5. Nonvanishing and pole cancellation: `R_W(2) = 1789639885529617613 / 3189103800412320000 ≠ 0`,
+   `R_W(-1) ≠ 0`, `R_W(3) ≠ 0`, and denominator-cleared `Q₁₄(1) = 0` (completely cancels the
+   `W(x) = c₀ x/(x-1)` pole!) while `Q₁₄(2) ≠ 0` — hence `τ_W ∉ ker(L_ten)` (`ν_W` is unconditionally nontorsion!). -/
 theorem x34_d3_tensor_PF_Lten_nonvanishing_and_wronskian_closure :
     (∀ m : Fin 6, ∀ j : Fin 6, rfEq (x34StepC (x34C m.castSucc) j) (x34C m.succ j) = true) ∧
     (∀ m : Fin 6, rfEq (x34StepW (x34C m.castSucc) (x34W m.castSucc)) (x34W m.succ) = true) ∧
@@ -1089,25 +1089,25 @@ theorem x34_d3_tensor_PF_Lten_nonvanishing_and_wronskian_closure :
 
 end Phase80TensorPFAndWronskian
 
--- === BÖLÜM 6: 4 Tekillik Yerel Üsleri, Deligne–Zucker Ağırlık Sıfırlanması & `Δδ = +1` ===
+-- === SECTION 6: Local Exponents at 4 Singularities, Deligne–Zucker Weight Vanishing & `Δδ = +1` ===
 
 section Phase80DeligneZuckerAndDefect
 
-/-- **TEOREM 6 (`x34_d3_deligne_zucker_puncture_exponents_IH1_dim5_and_delta_jump`)**:
-`𝕍 = R¹ℰ(1/(27x)) ⊗ R²_tr 𝒦₄(-x/12288)` (`rk = 6`) yerel sisteminin tüm 4 tekilliğinde
-(`x ∈ {0, 1, -48, ∞}`) yerel üs çarpanlaşması, ağırlık dışlaması ve kesişim kohomolojisi boyutu:
-1. `x = 0`: `L_E^(0)` indisiyel polinomu `r² - r + 2/9 = (r - 1/3)(r - 2/3)` (`1` özdeğeri yok
+/-- **THEOREM 6 (`x34_d3_deligne_zucker_puncture_exponents_IH1_dim5_and_delta_jump`)**:
+Local exponent factorization, weight exclusion, and intersection cohomology dimension at all 4
+singularities (`x ∈ {0, 1, -48, ∞}`) of the local system `𝕍 = R¹ℰ(1/(27x)) ⊗ R²_tr 𝒦₄(-x/12288)` (`rk = 6`):
+1. `x = 0`: `L_E^(0)` indicial polynomial `r² - r + 2/9 = (r - 1/3)(r - 2/3)` (no eigenvalue `1`
    ⇒ `dim coker(T₀ - 1) = 0`),
-2. `x = ∞`: `L_{K3}^(∞)` indisiyel polinomu `r³ - (3/2)r² + (11/16)r - 3/32 =
-   (r - 1/4)(r - 1/2)(r - 3/4)` (`1` özdeğeri yok ⇒ `dim coker(T_∞ - 1) = 0`),
-3. `x = -48`: `L_{K3}^(-48)` indisiyel `r(r - 1)(r - 1/2)` (yarı-basit yansıma ⇒
-   `dim coker(T_{-48} - 1) = 2 · 2 = 4`, saf ağırlık `3 + 2 = 5`, `Gr^W_4 = 0`),
-4. `x = 1`: `L_E^(1)` indisiyel `r² = 0` (`I₁` unipotent ⇒ `dim coker(T₁ - 1) = 1 · 3 = 3`,
-   saf ağırlık `4 + 2 = 6`, `Gr^W_4 = 0`),
-5. Euler karakteristiği & Deligne–Zucker boyutu: `dim H¹(U, 𝕍) = (4 - 2) · 6 = 12`,
-   `dim IH¹(ℙ¹, 𝕍) = 12 - (0 + 0 + 4 + 3) = 5 = dim H⁴_prim(X_{3,4})^{G_{432}}` ve
-   `W₄ H¹(U, 𝕍) = IH¹(ℙ¹, 𝕍)` (sıfır ağırlık-4 sınır defekti!),
-6. `14` asallık (`p = 5..53`) `Z_c = Y₀(c)/D_Y` nokta sayımı: `Δδ = 6 - 5 = 1 > 0`! -/
+2. `x = ∞`: `L_{K3}^(∞)` indicial polynomial `r³ - (3/2)r² + (11/16)r - 3/32 =
+   (r - 1/4)(r - 1/2)(r - 3/4)` (no eigenvalue `1` ⇒ `dim coker(T_∞ - 1) = 0`),
+3. `x = -48`: `L_{K3}^(-48)` indicial `r(r - 1)(r - 1/2)` (semisimple reflection ⇒
+   `dim coker(T_{-48} - 1) = 2 · 2 = 4`, pure weight `3 + 2 = 5`, `Gr^W_4 = 0`),
+4. `x = 1`: `L_E^(1)` indicial `r² = 0` (`I₁` unipotent ⇒ `dim coker(T₁ - 1) = 1 · 3 = 3`,
+   pure weight `4 + 2 = 6`, `Gr^W_4 = 0`),
+5. Euler characteristic & Deligne–Zucker dimension: `dim H¹(U, 𝕍) = (4 - 2) · 6 = 12`,
+   `dim IH¹(ℙ¹, 𝕍) = 12 - (0 + 0 + 4 + 3) = 5 = dim H⁴_prim(X_{3,4})^{G_{432}}` and
+   `W₄ H¹(U, 𝕍) = IH¹(ℙ¹, 𝕍)` (zero weight-4 boundary defect!),
+6. Point counts on `Z_c = Y₀(c)/D_Y` across `14` primes (`p = 5..53`): `Δδ = 6 - 5 = 1 > 0`! -/
 theorem x34_d3_deligne_zucker_puncture_exponents_IH1_dim5_and_delta_jump :
     (∀ r : ℚ, r ^ 2 - r + 2 / 9 = (r - 1 / 3) * (r - 2 / 3)) ∧
     (∀ r : ℚ, r ^ 3 - (3 / 2 : ℚ) * r ^ 2 + (11 / 16 : ℚ) * r - 3 / 32 =
@@ -1119,22 +1119,21 @@ theorem x34_d3_deligne_zucker_puncture_exponents_IH1_dim5_and_delta_jump :
 
 end Phase80DeligneZuckerAndDefect
 
--- === BÖLÜM 7: Rapor 18 Ana Sentez Teoremi ===
+-- === SECTION 7: Report 18 Master Synthesis Theorem ===
 
 section Phase80Report18MasterSynthesis
 
-/-- **FAZ 79-C / 80 (RAPOR 18) ANA SENTEZ TEOREMİ
+/-- **PHASE 79-C / 80 (REPORT 18) MASTER SYNTHESIS THEOREM
 (`x34_d3_noncm_cy4_explicit_two_cycle_phase80_master_synthesis`)**:
-Non-Abelyen, non-CM, `h^{4,0} = 1` Calabi–Yau 4-katlısı `X_{3,4}(-16, 3) ⊂ ℙ⁶` (`D = 3`,
-pürüzsüz çözünümü `\widetilde{X}_{3,4}(-16, 3)`) üzerinde ilk açık `ℚ`-rasyonel cebirsel
-2-döngü `\widetilde{S}_+ - σ_x(\widetilde{S}_+)` kapanışının tüm çekirdek sertifikalarını
-birleştirir (`TEST 52`):
-1. `\widetilde{S}_+ ⊂ Y₀(1) ⊂ X_{3,4}(-16, 3)` evrensel `F₃ = F₄ = L = 0` özdeşlikleri,
-2. Lif-bazlı 4-izogeni `f_β : C₀(β) → E_Hesse(α)` ve `f_β^*(ω_E) = -4 Y₁Y₂Y₃ ω_{C₀}`,
-3. 14-terimli `S₄`-eşdeğişken `K₄(β)` Griffiths–Dwork özdeşliği,
-4. `x = 1` çevresinde 3-mertebeli kesin `ℚ`-Taylor `L_{K3}(ψ₁) == GW_RHS` (`25/288 ≠ 0`),
-5. 6. mertebe tensör PF `L_ten = L_E ⊗ L_{K3}` tam homojen sıfırlanma & `R_W(2) ≠ 0` (`Q₁₄(1)=0`),
-6. 4 tekillik yerel üsleri, `Gr^W_4 = 0` ve `dim IH¹(ℙ¹, 𝕍) = 12 - 7 = 5`. -/
+Unifies all kernel certificates for the closure of the first explicit `ℚ`-rational algebraic
+2-cycle `\widetilde{S}_+ - σ_x(\widetilde{S}_+)` on the non-Abelian, non-CM, `h^{4,0} = 1`
+Calabi–Yau 4-fold `X_{3,4}(-16, 3) ⊂ ℙ⁶` (`D = 3`, smooth resolution `\widetilde{X}_{3,4}(-16, 3)`) (`TEST 52`):
+1. Universal `F₃ = F₄ = L = 0` identities for `\widetilde{S}_+ ⊂ Y₀(1) ⊂ X_{3,4}(-16, 3)`,
+2. Fiberwise 4-isogeny `f_β : C₀(β) → E_Hesse(α)` and `f_β^*(ω_E) = -4 Y₁Y₂Y₃ ω_{C₀}`,
+3. 14-term `S₄`-equivariant `K₄(β)` Griffiths–Dwork identity,
+4. 3-order exact `ℚ`-Taylor `L_{K3}(ψ₁) == GW_RHS` (`25/288 ≠ 0`) around `x = 1`,
+5. Full homogeneous annihilation of the 6th-order tensor PF `L_ten = L_E ⊗ L_{K3}` & `R_W(2) ≠ 0` (`Q₁₄(1)=0`),
+6. Local exponents at the 4 singularities, `Gr^W_4 = 0`, and `dim IH¹(ℙ¹, 𝕍) = 12 - 7 = 5`. -/
 theorem x34_d3_noncm_cy4_explicit_two_cycle_phase80_master_synthesis :
     (∀ y₁ y₂ y₃ : ℚ,
       let z₀ := y₁ + y₂ + y₃

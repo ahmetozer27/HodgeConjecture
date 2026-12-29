@@ -9,61 +9,61 @@ public import HodgeConjecture.Research.BidirectionalExt1KahlerBianchiHRClosedBox
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
 /-!
-# Faz 134 (Rapor 44): Genel 10B `A₄` Üzerinde Kapalı-Biçimli `3`-Eşleşmeli `J₂`-Kovaryant
-# Tüm-`1,296` Kuartik-Sıfır Çözüm, Kompleks-Eşlenik `(0, 2)`-Düzlem & Lif-Toplamı Yasası,
-# Evrensel Sıfır-`Case C2` Kapalı Kartezyen `Q(V)` Teoremi, Bölünmemiş `δ = 2` (`ch₄ > 0`)
-# Weil 4-Katlısı ve Açık 2026 Bölünmemiş Weil 6-Katlısı (`δ = 2, 3`) Tüm-Derece Sertifikaları
+# Phase 134 (Report 44): Closed-Form `3`-Matching `J₂`-Covariant
+# All-`1,296` Quartic-Zero Solution on Generic 10D `A₄`, Complex-Conjugate `(0, 2)`-Plane & Fiber-Sum Law,
+# Universal Zero-`Case C2` Closed Cartesian `Q(V)` Theorem, Non-Split `δ = 2` (`ch₄ > 0`)
+# Weil 4-Fold, and Open 2026 Non-Split Weil 6-Fold (`δ = 2, 3`) All-Degree Certificates
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 134'te kanıtlanan beş evrensel teoremi ve birleşik ana sentezi Lean 4'te
-biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in Lean 4 the five universal theorems proved in Phase 134
+and their unified master synthesis:
 
-## Ana Teoremler
+## Main Theorems
 
 1. `phase134_a4_closed_form_3matching_j2_covariant_o2_hym_and_quartic_renorm` (`134-THM-1`):
-   - Genel 10B `A₄` deformasyonunda (`2 · orb(1, 1, -1, -1)`, rank `12`), her simetrik `μ` ve
-     `c_{ij}² = -2 μ_{ij}` için kapalı-biçimli `3`-eşleşmeli `J₂`-kovaryant çözüm `x_exact(μ)`:
-     (i) tüm `24` aktif köşegen `O(t²)` denklemini özdeş sıfırlar (`A⁺ A⁺ + A⁻ A⁻ = -2 μ I₂`),
-     (ii) tüm `48` komşu üçgeni özdeş sıfırlar (`A⁺_{ad} A⁺_{db} = 0`, `A⁻_{ad} A⁻_{db} = 0`),
-     (iii) otomatik HYM kararlılığı (`D_a = 0`) sağlar,
-     (iv) tüm karşıt 4-döngü karelerini özdeş sıfırlar,
-     (v) `J₂`-Heisenberg kipleri `(f_+, m_a) ⊥ (m_0, m_1)` ile `Term 3A = 0`, `E_{00} E_{10} = 0`
-         ile `Term 3B = 0`, `[W_diag, W_diag] = 0` ve tüm `τ ∈ ℍ` için evrensel kuartik
-         renormalizasyon yasasını (`τ = i` için `q_{m0} + q_{m1} = 0 ⇒ Ω_{4,diag} = 0`, genel `τ`
-         için saf `At(δμ_ren)`) kanıtlar,
-     (vi) `A₅` (`orb(1,1,1,-1,-1)`) kenar sayısı `30`'un `4`'e bölünmeme sınırını verir
+   - In the generic 10D `A₄` deformation (`2 · orb(1, 1, -1, -1)`, rank `12`), for every symmetric `μ` and
+     `c_{ij}² = -2 μ_{ij}`, the closed-form `3`-matching `J₂`-covariant solution `x_exact(μ)`:
+     (i) identically annihilates all `24` active diagonal `O(t²)` equations (`A⁺ A⁺ + A⁻ A⁻ = -2 μ I₂`),
+     (ii) identically annihilates all `48` adjacent triangles (`A⁺_{ad} A⁺_{db} = 0`, `A⁻_{ad} A⁻_{db} = 0`),
+     (iii) provides automatic HYM stability (`D_a = 0`),
+     (iv) identically annihilates all opposite 4-cycle squares,
+     (v) proves `Term 3A = 0` via `J₂`-Heisenberg modes `(f_+, m_a) ⊥ (m_0, m_1)`, `Term 3B = 0` via
+         `E_{00} E_{10} = 0`, `[W_diag, W_diag] = 0`, and the universal quartic renormalization law
+         for all `τ ∈ ℍ` (`q_{m0} + q_{m1} = 0 ⇒ Ω_{4,diag} = 0` for `τ = i`, pure `At(δμ_ren)`
+         for general `τ`),
+     (vi) gives the non-divisibility bound by `4` on the edge count `30` of `A₅` (`orb(1,1,1,-1,-1)`)
           (`¬ 4 ∣ 30`).
 2. `phase134_exact_conj_plane_and_cartesian_fiber_conservation` (`134-THM-2`):
-   - (i) **Kompleks-Eşlenik `(0, 2)`-Düzlem Yasası (`∀ n, ∀ μ u v`):** Hermit rank-2 farkı
-     `N = u u† - v v†` için `At(μ, N) = ((μ u) ∧ ū) - ((μ v) ∧ v̄)`; somut Hermit tanıkta
-     `⟨At(μ, N), ū_+ ∧ ū_-⟩ = 16 ≠ 0` iken eşleniksiz `⟨At(μ, N), u_+ ∧ u_-⟩ = 0` olur.
-   - (ii) **Evrensel Kartezyen Lif-Toplamı Korunum Yasası (`∀ n, ∀ V`):** Salt Kartezyen
-     satır+sütun kenarlı `Q_cart(V) = V × V` üzerinde sabit `b` lifinde `a` üzerinden
-     toplamak tüm satır ve sütun kenarlarını `V̄_b ∧ (-)` altında özdeş yok eder ve
-     `∑_a m_{a,b} (At(μ, V_a V_a†) ∧ V̄_b) = 0` korunum engelini zorunlu kılar.
+   - (i) **Complex-Conjugate `(0, 2)`-Plane Law (`∀ n, ∀ μ u v`):** For a Hermitian rank-2 difference
+     `N = u u† - v v†`, `At(μ, N) = ((μ u) ∧ ū) - ((μ v) ∧ v̄)`; on the concrete Hermitian witness,
+     `⟨At(μ, N), ū_+ ∧ ū_-⟩ = 16 ≠ 0`, whereas the unconjugated pairing gives `⟨At(μ, N), u_+ ∧ u_-⟩ = 0`.
+   - (ii) **Universal Cartesian Fiber-Sum Conservation Law (`∀ n, ∀ V`):** On the purely Cartesian
+     graph `Q_cart(V) = V × V` with row+column edges, summing over `a` in a fixed `b`-fiber
+     identically cancels all row and column edges under `V̄_b ∧ (-)` and enforces the conservation
+     obstruction `∑_a m_{a,b} (At(μ, V_a V_a†) ∧ V̄_b) = 0`.
 3. `phase134_closed_cartesian_quiver_zero_case_c2_theorem` (`134-THM-3`):
-   - **Evrensel Sıfır-`Case C2` Kapalı Kartezyen `Q(V)` Teoremi (`∀ AddCommGroup G, ∀ V`):**
-     `0 = r u - r u` köşesini içeren `Q(V) = {r u - r v}` üzerinde, komşu olmayan her
-     `(M₁, M₂) = (r u₁ - r v₁, r u₂ - r v₂)` çifti için `X = r u₁ - r v₂` ve `Y = r u₂ - r v₁`
-     kesinlikle farklıdır (`X ≠ Y`) ve iki ayrı 2-adımlı yol verir (`0` açık 1-yol `Case C2`!).
+   - **Universal Zero-`Case C2` Closed Cartesian `Q(V)` Theorem (`∀ AddCommGroup G, ∀ V`):**
+     On `Q(V) = {r u - r v}` containing the vertex `0 = r u - r u`, for every non-adjacent pair
+     `(M₁, M₂) = (r u₁ - r v₁, r u₂ - r v₂)`, `X = r u₁ - r v₂` and `Y = r u₂ - r v₁`
+     are strictly distinct (`X ≠ Y`) and provide two distinct 2-step paths (`0` open 1-path `Case C2`!).
 4. `phase134_nonsplit_delta2_weil4_det4_u72_certificate` (`134-THM-4`):
-   - Bölünmemiş `δ = 2` (`E_ω⁴, H = diag(1,1,1,2)`, `2 ∉ Nm(ℚ(√-3)×)`) üzerinde `4` yörüngeli
-     minimal `U = 72` (`m = 1`, ağırlıklar `24, 12, 24, 12`) kesin tam-sayı sertifikası:
-     tüm matrislerde `tr(H⁻¹ M) = 0`, `det(M) = +4 > 0`, `ch₁ = 0`, `ch₃ = 0`,
-     `ch₂ = 36 Θ_H² + 48 Re(W_+)` (`W_+ = 48 > 0`) ve `ch₄ = +288 > 0`.
+   - Exact integer certificate on non-split `δ = 2` (`E_ω⁴, H = diag(1,1,1,2)`, `2 ∉ Nm(ℚ(√-3)×)`) with `4` orbits
+     and minimal `U = 72` (`m = 1`, weights `24, 12, 24, 12`):
+     for all matrices, `tr(H⁻¹ M) = 0`, `det(M) = +4 > 0`, `ch₁ = 0`, `ch₃ = 0`,
+     `ch₂ = 36 Θ_H² + 48 Re(W_+)` (`W_+ = 48 > 0`), and `ch₄ = +288 > 0`.
 5. `phase134_nonsplit_weil6_primitivity_and_exact_all_degree_certificates` (`134-THM-5`):
-   - (i) **Evrensel Weil 6-Katlı İlkellik Teoremi (`ExteriorAlgebra ℂ (Fin 12 → ℂ)`):**
-     Her `δ : ℂ` için `Θ_H ∧ W_+ = 0` özdeşliği (`H^{4,4}_Weil = ℚ Θ_H⁴`, `H^{5,5}_Weil = ℚ Θ_H⁵`)
-     ve her rank-`≤ 4` matriste `m ≥ 5` determinantların sıfırlanması (`ch₅ = ch₆ = 0`).
-   - (ii) **Açık 2026 Bölünmemiş `δ = 2` Weil 6-Katlısı (`E_ω⁶`, `S₆(2K = 5)`):** `15`
-     pozitif yörüngeli kesin tam-sayı sertifikası: `ch₁ = 0` (`m_A = m_B = m_C = 0`),
+   - (i) **Universal Weil 6-Fold Primitivity Theorem (`ExteriorAlgebra ℂ (Fin 12 → ℂ)`):**
+     For every `δ : ℂ`, the identity `Θ_H ∧ W_+ = 0` (`H^{4,4}_Weil = ℚ Θ_H⁴`, `H^{5,5}_Weil = ℚ Θ_H⁵`)
+     and the vanishing of `m ≥ 5` determinants for every rank-`≤ 4` matrix (`ch₅ = ch₆ = 0`).
+   - (ii) **Open 2026 Non-Split `δ = 2` Weil 6-Fold (`E_ω⁶`, `S₆(2K = 5)`):** Exact integer certificate
+     with `15` positive orbits: `ch₁ = 0` (`m_A = m_B = m_C = 0`),
      `ch₂ = a₂ Θ_H²`, `ch₃ = c₃ Θ_H³ + W_+` (`W_+ = 5,575,120,361 > 0`), `ch₄ = a₄ Θ_H⁴`,
      `ch₅ = ch₆ = 0`.
-   - (iii) **Açık 2026 Bölünmemiş `δ = 3` Weil 6-Katlısı (`E_i⁶`, `S₆(3K = 7)`):** `16`
-     pozitif yörüngeli kesin tam-sayı sertifikası: `ch₁ = 0` (`m_A = m_B = m_C = 0`),
-     `ch₂..ch₄` kesin, `W_+ = 54,765,485,905 > 0`, `ch₅ = ch₆ = 0`.
+   - (iii) **Open 2026 Non-Split `δ = 3` Weil 6-Fold (`E_i⁶`, `S₆(3K = 7)`):** Exact integer certificate
+     with `16` positive orbits: `ch₁ = 0` (`m_A = m_B = m_C = 0`),
+     `ch₂..ch₄` exact, `W_+ = 54,765,485,905 > 0`, `ch₅ = ch₆ = 0`.
 6. `phase134_miracle_a4_quartic_zero_closed_cartesian_delta3_and_nonsplit_weil6_master`:
-   - Tüm beş evrensel Faz 134 teoreminin birleşik ana sentezi (`134-THM-6`).
+   - Unified master synthesis of all five universal Phase 134 theorems (`134-THM-6`).
 -/
 
 open scoped BigOperators
@@ -71,9 +71,9 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: GENEL 10B `A₄` KAPALI-BİÇİMLİ 3-EŞLEŞMELİ `J₂`-KOVARYANT ÇÖZÜM & KUARTİK YASA ===
+-- === SECTION 1: GENERIC 10D `A₄` CLOSED-FORM 3-MATCHING `J₂`-COVARIANT SOLUTION & QUARTIC LAW ===
 
-/-- Oktahedron `orb(1, 1, -1, -1) ⊂ {±1}⁴` köşeleri (`6` köşe). -/
+/-- Vertices of the octahedron `orb(1, 1, -1, -1) ⊂ {±1}⁴` (`6` vertices). -/
 public def p134OctVert : Fin 6 → Fin 4 → ℤ
   | 0, 0 => -1 | 0, 1 => -1 | 0, 2 =>  1 | 0, 3 =>  1
   | 1, 0 => -1 | 1, 1 =>  1 | 1, 2 => -1 | 1, 3 =>  1
@@ -82,7 +82,7 @@ public def p134OctVert : Fin 6 → Fin 4 → ℤ
   | 4, 0 =>  1 | 4, 1 => -1 | 4, 2 =>  1 | 4, 3 => -1
   | 5, 0 =>  1 | 5, 1 =>  1 | 5, 2 => -1 | 5, 3 => -1
 
-/-- Karşıt köşe involüsyonu `opp(a) = 5 - a` (`v_{opp(a)} = -v_a`). -/
+/-- Antipodal vertex involution `opp(a) = 5 - a` (`v_{opp(a)} = -v_a`). -/
 public def p134Opp : Fin 6 → Fin 6
   | 0 => 5
   | 1 => 4
@@ -91,21 +91,21 @@ public def p134Opp : Fin 6 → Fin 6
   | 4 => 1
   | 5 => 0
 
-/-- `K₄`'ün üç kusursuz eşleşmesi: `M1 = {(0,1),(2,3)} ↦ 0`, `M2 = {(0,2),(1,3)} ↦ 1`,
+/-- The three perfect matchings of `K₄`: `M1 = {(0,1),(2,3)} ↦ 0`, `M2 = {(0,2),(1,3)} ↦ 1`,
 `M3 = {(0,3),(1,2)} ↦ 2`. -/
 public def p134Match (i j : Fin 4) : Fin 3 :=
   if (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 2) then 0
   else if (i = 0 ∧ j = 2) ∨ (i = 2 ∧ j = 0) ∨ (i = 1 ∧ j = 3) ∨ (i = 3 ∧ j = 1) then 1
   else 2
 
-/-- Oktahedron yönlü kenar koşulu: `a → b` `(i, j)` boyunca (`v_a[i] = +1, v_a[j] = -1` ve
+/-- Octahedron directed edge condition: `a → b` along `(i, j)` (`v_a[i] = +1, v_a[j] = -1` and
 `v_b = v_a - 2 e_i + 2 e_j`). -/
 public def p134IsEdge (a b : Fin 6) (i j : Fin 4) : Prop :=
   i ≠ j ∧ p134OctVert a i = 1 ∧ p134OctVert a j = -1 ∧
   ∀ s : Fin 4, p134OctVert b s =
     if s = i then -1 else if s = j then 1 else p134OctVert a s
 
-/-- Her köşe `a ∈ Fin 6` için kendisine değen iki eşleşmenin `(slot 0, slot 1)` ataması:
+/-- Assignment `(slot 0, slot 1)` of the two matchings incident to each vertex `a ∈ Fin 6`:
 `0, 5 : M3 ↦ 0, M2 ↦ 1`; `1, 4 : M3 ↦ 0, M1 ↦ 1`; `2, 3 : M2 ↦ 0, M1 ↦ 1`. -/
 public def p134Slot : Fin 6 → Fin 3 → Fin 2
   | 0, 2 => 0
@@ -121,7 +121,7 @@ public def p134Slot : Fin 6 → Fin 3 → Fin 2
   | 5, 2 => 0
   | 5, _ => 1
 
-/-- `Fin 2` yuva çevirme (`0 ↔ 1`). -/
+/-- `Fin 2` slot flip (`0 ↔ 1`). -/
 public def p134Flip : Fin 2 → Fin 2
   | 0 => 1
   | 1 => 0
@@ -130,12 +130,12 @@ public def p134Flip : Fin 2 → Fin 2
 public def p134EUnit (r c : Fin 2) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.of fun i j => if i = r ∧ j = c then 1 else 0
 
-/-- Kapalı-biçimli `J₂`-kovaryant `A⁺_{ab}` matris bloğu (`e_+` özuzayı). -/
+/-- Closed-form `J₂`-covariant `A⁺_{ab}` matrix block (`e_+` eigenspace). -/
 public def p134Ap (c : Fin 4 → Fin 4 → ℂ) (a b : Fin 6) (i j : Fin 4) :
     Matrix (Fin 2) (Fin 2) ℂ :=
   c i j • p134EUnit (p134Slot a (p134Match i j)) (p134Slot b (p134Match i j))
 
-/-- Kapalı-biçimli `J₂`-kovaryant `A⁻_{ab}` matris bloğu (`e_-` özuzayı, `σ_x A⁺ σ_x`). -/
+/-- Closed-form `J₂`-covariant `A⁻_{ab}` matrix block (`e_-` eigenspace, `σ_x A⁺ σ_x`). -/
 public def p134Am (c : Fin 4 → Fin 4 → ℂ) (a b : Fin 6) (i j : Fin 4) :
     Matrix (Fin 2) (Fin 2) ℂ :=
   c i j • p134EUnit (p134Flip (p134Slot a (p134Match i j)))
@@ -178,17 +178,17 @@ private lemma p134Flip_ne_self : ∀ r : Fin 2, r ≠ p134Flip r := by decide
 private lemma p134Flip_ne_of_ne {r s : Fin 2} (h : r ≠ s) : p134Flip r ≠ p134Flip s := by
   fin_cases r <;> fin_cases s <;> simp [p134Flip] at h ⊢
 
-/-- **TEOREM `134-THM-1` (Genel 10B `A₄` Kapalı-Biçimli 3-Eşleşmeli `J₂`-Kovaryant Çözüm,
-Otomatik HYM, Tüm-`1,296` Kuartik-Sıfır & Evrensel `τ`-Renormalizasyon Yasası):**
-Her simetrik `μ : Fin 4 → Fin 4 → ℂ` ve `c i j = c j i`, `c i j ^ 2 = -2 * μ i j` için:
-1. Köşegen `O(t²)`: tüm kenarlarda `A⁺_{ab} A⁺_{ba} + A⁻_{ab} A⁻_{ba} = -2 μ_{ij} I₂`,
-2. Komşu üçgen `O(t²)`: tüm 48 üçgende `A⁺_{ad} A⁺_{db} = 0 ∧ A⁻_{ad} A⁻_{db} = 0`,
-3. Otomatik HYM kararlılığı: tüm kenarlarda `D_{a;ab} = D_{a;ba}` (`D_a = 0` özdeş),
-4. Karşıt 4-döngü kare `O(t²)`: aynı eşleşmedeki iki yol iptal olur, karma `A⁺ A⁻ = 0`,
-5. Kuartik `O(t⁴)`: `(f_+, m_a) ⊥ (m_0, m_1)` (`Term 3A = 0`), `E_{00} E_{10} = 0` (`Term 3B = 0`),
-   `[I₂, σ_z] = 0` (`[W_diag, W_diag] = 0`) ve tüm `τ ∈ ℍ` için evrensel kuartik renormalizasyon
-   yasası (`τ = i`'de `q_{m0} + q_{m1} = 0 ⇒ Ω_{4,diag} = 0`, genel `τ`'da `At(δμ_ren)`),
-6. `A₅` (`orb(1,1,1,-1,-1)`) kombinatorik sınırı: `12 = 3 * 4` iken `¬ (4 ∣ 30)`. -/
+/-- **THEOREM `134-THM-1` (Generic 10D `A₄` Closed-Form 3-Matching `J₂`-Covariant Solution,
+Automatic HYM, All-`1,296` Quartic-Zero & Universal `τ`-Renormalization Law):**
+For every symmetric `μ : Fin 4 → Fin 4 → ℂ` and `c i j = c j i`, `c i j ^ 2 = -2 * μ i j`:
+1. Diagonal `O(t²)`: on all edges `A⁺_{ab} A⁺_{ba} + A⁻_{ab} A⁻_{ba} = -2 μ_{ij} I₂`,
+2. Adjacent triangle `O(t²)`: on all 48 triangles `A⁺_{ad} A⁺_{db} = 0 ∧ A⁻_{ad} A⁻_{db} = 0`,
+3. Automatic HYM stability: on all edges `D_{a;ab} = D_{a;ba}` (`D_a = 0` identically),
+4. Opposite 4-cycle square `O(t²)`: the two paths in the same matching cancel, mixed `A⁺ A⁻ = 0`,
+5. Quartic `O(t⁴)`: `(f_+, m_a) ⊥ (m_0, m_1)` (`Term 3A = 0`), `E_{00} E_{10} = 0` (`Term 3B = 0`),
+   `[I₂, σ_z] = 0` (`[W_diag, W_diag] = 0`), and the universal quartic renormalization law for all `τ ∈ ℍ`
+   (`q_{m0} + q_{m1} = 0 ⇒ Ω_{4,diag} = 0` at `τ = i`, `At(δμ_ren)` at general `τ`),
+6. Combinatorial boundary of `A₅` (`orb(1,1,1,-1,-1)`): `12 = 3 * 4` whereas `¬ (4 ∣ 30)`. -/
 public theorem phase134_a4_closed_form_3matching_j2_covariant_o2_hym_and_quartic_renorm :
     (∀ (μ c : Fin 4 → Fin 4 → ℂ),
       (∀ i j, c i j = c j i) →
@@ -252,42 +252,42 @@ public theorem phase134_a4_closed_form_3matching_j2_covariant_o2_hym_and_quartic
     · intro qm0 qm1 μpu μru μpv μrv
       rw [← add_smul, ← add_mul]
 
--- === BÖLÜM 2: KOMPLEKS-EŞLENİK `(0, 2)`-DÜZLEM YASASI & KARTEZYEN LİF-TOPLAMI KORUNUMU ===
+-- === SECTION 2: COMPLEX-CONJUGATE `(0, 2)`-PLANE LAW & CARTESIAN FIBER-SUM CONSERVATION ===
 
 /-- Simetrik `μ` ve `M` matrisinden `(0, 2)` Atiyah 2-formu `(μ M)_{ij} - (μ M)_{ji}`. -/
 public def p134AtiyahForm {n : ℕ} (μ M : Matrix (Fin n) (Fin n) ℂ) (i j : Fin n) : ℂ :=
   (μ * M) i j - (μ * M) j i
 
-/-- Rank-1 Hermit dış çarpım `u u†`. -/
+/-- Rank-1 Hermitian outer product `u u†`. -/
 public def p134Rank1Herm {n : ℕ} (u : Fin n → ℂ) : Matrix (Fin n) (Fin n) ℂ :=
   Matrix.of fun i j => u i * star (u j)
 
-/-- İki vektörün kama 2-formu `(a ∧ b)_{ij} = a_i b_j - a_j b_i`. -/
+/-- Wedge 2-form of two vectors `(a ∧ b)_{ij} = a_i b_j - a_j b_i`. -/
 public def p134Wedge2 {n : ℕ} (a b : Fin n → ℂ) (i j : Fin n) : ℂ :=
   a i * b j - a j * b i
 
-/-- Bir 2-form `ω` ile bir 1-form `w`'nin kama 3-formu `(ω ∧ w)_{ijl}`. -/
+/-- Wedge 3-form of a 2-form `ω` and a 1-form `w`, `(ω ∧ w)_{ijl}`. -/
 public def p134Wedge21 {n : ℕ} (ω : Fin n → Fin n → ℂ) (w : Fin n → ℂ) (i j l : Fin n) : ℂ :=
   ω i j * w l + ω j l * w i + ω l i * w j
 
-/-- İki 2-formun Hermit iç çarpımı `∑_{i, j} conj(β_{ij}) α_{ij}`. -/
+/-- Hermitian inner product of two 2-forms `∑_{i, j} conj(β_{ij}) α_{ij}`. -/
 public def p134Inner2 {n : ℕ} (α β : Fin n → Fin n → ℂ) : ℂ :=
   ∑ i : Fin n, ∑ j : Fin n, star (β i j) * α i j
 
-/-- **TEOREM `134-THM-2` (Kompleks-Eşlenik `(0, 2)`-Düzlem Yasası & Evrensel Kartezyen
-Lif-Toplamı Korunum Yasası):**
-1. Her `n`, her `μ` ve her `u, v : Fin n → ℂ` için
+/-- **THEOREM `134-THM-2` (Complex-Conjugate `(0, 2)`-Plane Law & Universal Cartesian
+Fiber-Sum Conservation Law):**
+1. For all `n`, all `μ`, and all `u, v : Fin n → ℂ`,
    `At(μ, u u† - v v†) = ((μ u) ∧ ū) - ((μ v) ∧ v̄)`.
-2. Somut Hermit tanıkta `u_+ = (1, i, 0, 0)`, `u_- = (0, 0, 1, -i)`,
-   `μ = -(E_{02} + E_{20} + E_{13} + E_{31})` için `At(μ, N) = 2 (ū_+ ∧ ū_-)` olur:
-   gerçek eşlenikli düzlem çiftlenmesi `⟨At(μ, N), ū_+ ∧ ū_-⟩ = 16 ≠ 0` iken eşleniksiz düzlem
-   çiftlenmesi `⟨At(μ, N), u_+ ∧ u_-⟩ = 0` olarak özdeş çöker.
-3. **Evrensel Kartezyen Lif-Toplamı Korunum Yasası:** `V : Fin k → Fin n → ℂ` üzerindeki saf
-   Kartezyen `Q_cart(V) = V × V` grafında simetrik sütun kenarı akışı
-   `pCol(a, a', b) = pCol(a', a, b)` (`(a, b) ↔ (a', b)` kenarı `a`'da `+p (V̄_a ∧ V̄_{a'})`,
-   `a'`'de `+p (V̄_{a'} ∧ V̄_a)`) ve keyfi satır kenarı akışı `pRow` için sabit `b` lifinde
-   `V̄_b` ile kamalayıp `a` üzerinden toplamak `∑_a m_{a,b} (At(μ, V_a V_a†) ∧ V̄_b) = 0`
-   korunum engelini zorunlu kılar! -/
+2. On the concrete Hermitian witness `u_+ = (1, i, 0, 0)`, `u_- = (0, 0, 1, -i)`,
+   `μ = -(E_{02} + E_{20} + E_{13} + E_{31})`, we have `At(μ, N) = 2 (ū_+ ∧ ū_-)`:
+   the true conjugated plane pairing gives `⟨At(μ, N), ū_+ ∧ ū_-⟩ = 16 ≠ 0`, whereas the unconjugated
+   plane pairing collapses identically to `⟨At(μ, N), u_+ ∧ u_-⟩ = 0`.
+3. **Universal Cartesian Fiber-Sum Conservation Law:** On the purely Cartesian graph `Q_cart(V) = V × V`
+   over `V : Fin k → Fin n → ℂ`, for symmetric column-edge flow
+   `pCol(a, a', b) = pCol(a', a, b)` (the edge `(a, b) ↔ (a', b)` carries `+p (V̄_a ∧ V̄_{a'})` at `a`
+   and `+p (V̄_{a'} ∧ V̄_a)` at `a'`) and arbitrary row-edge flow `pRow`, wedging with `V̄_b`
+   in a fixed `b`-fiber and summing over `a` enforces the conservation obstruction
+   `∑_a m_{a,b} (At(μ, V_a V_a†) ∧ V̄_b) = 0`! -/
 public theorem phase134_exact_conj_plane_and_cartesian_fiber_conservation :
     (∀ {n : ℕ} (μ : Matrix (Fin n) (Fin n) ℂ) (u v : Fin n → ℂ) (i j : Fin n),
       p134AtiyahForm μ (p134Rank1Herm u - p134Rank1Herm v) i j =
@@ -418,20 +418,20 @@ public theorem phase134_exact_conj_plane_and_cartesian_fiber_conservation :
     have h2 : (2 : ℂ) * S = 0 := by linear_combination hneg
     exact (mul_eq_zero.mp h2).resolve_left (by norm_num)
 
--- === BÖLÜM 3: EVRENSEL SIFIR-`Case C2` KAPALI KARTEZYEN `Q(V)` TEOREMİ ===
+-- === SECTION 3: UNIVERSAL ZERO-`Case C2` CLOSED CARTESIAN `Q(V)` THEOREM ===
 
-/-- **TEOREM `134-THM-3` (Evrensel Sıfır-`Case C2` Kapalı Kartezyen `Q(V)` Teoremi):**
-Herhangi bir değişmeli toplamsal grup `G` (ör. `Matrix (Fin n) (Fin n) ℂ`), herhangi bir küme `V`,
-herhangi bir harita `r : V → G` (`v ↦ v v†`) ve her sıfır-dışı `r u - r v` ile `2(r u - r v)`
-farkını içeren herhangi bir kenar yüklemi `IsRank11 : G → Prop` için, `0 = r u - r u` köşesini
-içeren kapalı Kartezyen küme `Q(V) = {r u - r v : u, v ∈ V}` üzerinde komşu olmayan her
-`M₁ = r u₁ - r v₁` ve `M₂ = r u₂ - r v₂` (`M₁ ≠ M₂`, `¬ IsRank11 (M₁ - M₂)`) çifti için
-`X = r u₁ - r v₂ ∈ Q(V)` ve `Y = r u₂ - r v₁ ∈ Q(V)` ara köşeleri:
-1. Kesinlikle farklıdır (`X ≠ Y`) ve `M₁, M₂`'den ayrıdır,
-2. İki ayrı 2-adımlı yol oluşturur (`IsRank11 (M₁ - X) ∧ IsRank11 (X - M₂)` ve
+/-- **THEOREM `134-THM-3` (Universal Zero-`Case C2` Closed Cartesian `Q(V)` Theorem):**
+For any commutative additive group `G` (e.g. `Matrix (Fin n) (Fin n) ℂ`), any set `V`,
+any map `r : V → G` (`v ↦ v v†`), and any edge predicate `IsRank11 : G → Prop` containing every nonzero
+difference `r u - r v` and `2(r u - r v)`, on the closed Cartesian set
+`Q(V) = {r u - r v : u, v ∈ V}` containing the vertex `0 = r u - r u`, for every non-adjacent pair
+`M₁ = r u₁ - r v₁` and `M₂ = r u₂ - r v₂` (`M₁ ≠ M₂`, `¬ IsRank11 (M₁ - M₂)`),
+the intermediate vertices `X = r u₁ - r v₂ ∈ Q(V)` and `Y = r u₂ - r v₁ ∈ Q(V)`:
+1. Are strictly distinct (`X ≠ Y`) and distinct from `M₁, M₂`,
+2. Form two distinct 2-step paths (`IsRank11 (M₁ - X) ∧ IsRank11 (X - M₂)` and
    `IsRank11 (M₁ - Y) ∧ IsRank11 (Y - M₂)`).
-Dolayısıyla her kapalı Kartezyen graf `Q(V)`'de komşu-olmayan 1-yol `Case C2` açık çift sayısı
-**kesin sıfırdır (`0`)**! -/
+Hence in every closed Cartesian graph `Q(V)`, the number of non-adjacent 1-path `Case C2` open pairs
+is **identically zero (`0`)**! -/
 public theorem phase134_closed_cartesian_quiver_zero_case_c2_theorem
     {G : Type*} [AddCommGroup G] {V : Type*} (r : V → G) (IsRank11 : G → Prop)
     (h_diff : ∀ u v : V, r u ≠ r v → IsRank11 (r u - r v))
@@ -482,27 +482,27 @@ public theorem phase134_closed_cartesian_quiver_zero_case_c2_theorem
     h1 ▸ h_diff v₂ v₁ hv, h2 ▸ h_diff u₁ u₂ hu,
     h3 ▸ h_diff u₁ u₂ hu, h4 ▸ h_diff v₂ v₁ hv⟩
 
--- === BÖLÜM 4: BÖLÜNMEMİŞ `δ = 2` (`E_ω⁴`, `ch₄ > 0`) MİNİMAL 4-YÖRÜNGELİ `U = 72` SERTİFİKASI ===
+-- === SECTION 4: NON-SPLIT `δ = 2` (`E_ω⁴`, `ch₄ > 0`) MINIMAL 4-ORBIT `U = 72` CERTIFICATE ===
 
-/-- Bölünmemiş `δ = 2` (`H = diag(1,1,1,2)`) üzerindeki dört `det = +4` yörünge temsilcisi. -/
+/-- Four `det = +4` orbit representatives on non-split `δ = 2` (`H = diag(1,1,1,2)`). -/
 public def p134D2Mat : Fin 4 → Matrix (Fin 4) (Fin 4) ℤ
   | 0 => ![![-1,  0,  0,  0], ![ 0,  0,  0, -2], ![ 0,  0,  1,  0], ![ 0, -2,  0,  0]]
   | 1 => ![![-1,  0,  0,  0], ![ 0,  1,  0,  0], ![ 0,  0,  0,  2], ![ 0,  0,  2,  0]]
   | 2 => ![![ 0, -1,  0, -1], ![-1,  0, -1,  0], ![ 0, -1,  0,  1], ![-1,  0,  1,  0]]
   | 3 => ![![ 0,  0,  1, -1], ![ 0,  0, -1, -1], ![ 1, -1,  0,  0], ![-1, -1,  0,  0]]
 
-/-- `G₄₈ × {±1}` yörünge boyutları (`U = 24 + 12 + 24 + 12 = 72`, tekdüze `m = 1`!). -/
+/-- `G₄₈ × {±1}` orbit sizes (`U = 24 + 12 + 24 + 12 = 72`, uniform `m = 1`!). -/
 public def p134D2OrbSize : Fin 4 → ℤ
   | 0 => 24
   | 1 => 12
   | 2 => 24
   | 3 => 12
 
-/-- `2 × 2` tam-sayı minörü `-(M_{ik} M_{jl} - M_{il} M_{jk})`. -/
+/-- `2 × 2` integer minor `-(M_{ik} M_{jl} - M_{il} M_{jk})`. -/
 public def p134Min2 (M : Matrix (Fin 4) (Fin 4) ℤ) (i j k l : Fin 4) : ℤ :=
   -(M i k * M j l - M i l * M j k)
 
-/-- `4×4` tam-sayı matrisinin açık determinant açılımı. -/
+/-- Explicit determinant expansion of a `4×4` integer matrix. -/
 private lemma p134_det_fin4 (M : Matrix (Fin 4) (Fin 4) ℤ) :
     M.det =
       M 0 0 * (M 1 1 * (M 2 2 * M 3 3 - M 2 3 * M 3 2) -
@@ -521,14 +521,14 @@ private lemma p134_det_fin4 (M : Matrix (Fin 4) (Fin 4) ℤ) :
   simp [Fin.sum_univ_four, Matrix.det_fin_three, Matrix.submatrix_apply, Fin.succAbove]
   ring
 
-/-- **TEOREM `134-THM-4` (Bölünmemiş `δ = 2` [`E_ω⁴, H = diag(1,1,1,2)`] `det = +4` Minimal
-4-Yörüngeli `U = 72` Egzotik Weil Sertifikası):**
-1. Bölünmemişlik: `∀ x y : ℚ, x² + 3 y² ≠ 2` (`2 ∉ Nm(ℚ(√-3)×)`).
-2. Dört yörünge matrisinin her biri kesin eğim-0 (`2(M₀₀+M₁₁+M₂₂) + M₃₃ = 0`) ve kesin pozitif
-   determinantlıdır (`Matrix.det (p134D2Mat k) = 4 > 0`).
-3. Tekdüze `m = 1` ağırlıklarıyla (`U = 72` doğru demeti) `G₄₈ × {±1}`-ortalanmış Chern karakteri:
+/-- **THEOREM `134-THM-4` (Non-Split `δ = 2` [`E_ω⁴, H = diag(1,1,1,2)`] `det = +4` Minimal
+4-Orbit `U = 72` Exotic Weil Certificate):**
+1. Non-splitting: `∀ x y : ℚ, x² + 3 y² ≠ 2` (`2 ∉ Nm(ℚ(√-3)×)`).
+2. Each of the four orbit matrices has exact slope 0 (`2(M₀₀+M₁₁+M₂₂) + M₃₃ = 0`) and strictly positive
+   determinant (`Matrix.det (p134D2Mat k) = 4 > 0`).
+3. With uniform `m = 1` weights (`U = 72` line bundles), the `G₄₈ × {±1}`-averaged Chern character is:
    `ch₁ = 0`, `ch₃ = 0`, `ch₂ = 36 Θ_H² + 48 Re(W_+)` (`d₀₁ = d₀₂ = 36`, `d₀₃ = d₂₃ = 72 = 2·36`,
-   `W_+ = 48 > 0`), ve `ch₄ = +288 > 0`! -/
+   `W_+ = 48 > 0`), and `ch₄ = +288 > 0`! -/
 public theorem phase134_nonsplit_delta2_weil4_det4_u72_certificate :
     (∀ x y : ℚ, x ^ 2 + 3 * y ^ 2 ≠ 2) ∧
     (∀ k : Fin 4,
@@ -551,13 +551,13 @@ public theorem phase134_nonsplit_delta2_weil4_det4_u72_certificate :
     simp only [Fin.sum_univ_four, p134_det_fin4]
     decide
 
--- === BÖLÜM 5: AÇIK 2026 BÖLÜNMEMİŞ WEİL 6-KATLILARI (`δ = 2, 3`) İLKELLİK & SERTİFİKA ===
+-- === SECTION 5: OPEN 2026 NON-SPLIT WEIL 6-FOLDS (`δ = 2, 3`) PRIMITIVITY & CERTIFICATE ===
 
-/-- `ExteriorAlgebra ℂ (Fin 12 → ℂ)` üzerinde `dz₀..dz₅` ve `d̄z₀..d̄z₅` temel 1-formları. -/
+/-- Basis 1-forms `dz₀..dz₅` and `d̄z₀..d̄z₅` on `ExteriorAlgebra ℂ (Fin 12 → ℂ)`. -/
 public noncomputable def p134ExtBasis (k : Fin 12) : ExteriorAlgebra ℂ (Fin 12 → ℂ) :=
   ExteriorAlgebra.ι ℂ (Pi.single k (1 : ℂ))
 
-/-- Weil 6-katlı Kähler 2-formu `Θ_H(δ) = ∑_{k=0}^4 dz_k ∧ d̄z_k + δ dz_5 ∧ d̄z_5`. -/
+/-- Weil 6-fold Kähler 2-form `Θ_H(δ) = ∑_{k=0}^4 dz_k ∧ d̄z_k + δ dz_5 ∧ d̄z_5`. -/
 public noncomputable def p134ThetaH6 (δ : ℂ) : ExteriorAlgebra ℂ (Fin 12 → ℂ) :=
   p134ExtBasis 0 * p134ExtBasis 6 +
   p134ExtBasis 1 * p134ExtBasis 7 +
@@ -566,7 +566,7 @@ public noncomputable def p134ThetaH6 (δ : ℂ) : ExteriorAlgebra ℂ (Fin 12 �
   p134ExtBasis 4 * p134ExtBasis 10 +
   δ • (p134ExtBasis 5 * p134ExtBasis 11)
 
-/-- Weil 6-katlı kompleks `(3, 3)` egzotik 3-formu `W_+ = dz₀ ∧ dz₁ ∧ dz₂ ∧ d̄z₃ ∧ d̄z₄ ∧ d̄z₅`. -/
+/-- Weil 6-fold complex `(3, 3)` exotic 3-form `W_+ = dz₀ ∧ dz₁ ∧ dz₂ ∧ d̄z₃ ∧ d̄z₄ ∧ d̄z₅`. -/
 public noncomputable def p134WeilW6 : ExteriorAlgebra ℂ (Fin 12 → ℂ) :=
   p134ExtBasis 0 * p134ExtBasis 1 * p134ExtBasis 2 *
   p134ExtBasis 9 * p134ExtBasis 10 * p134ExtBasis 11
@@ -646,7 +646,7 @@ private lemma p134ThetaH6_mul_W6_eq_zero (δ : ℂ) : p134ThetaH6 δ * p134WeilW
         = (p134ExtBasis 2 * p134ExtBasis 8 * (p134ExtBasis 0 * p134ExtBasis 1 * p134ExtBasis 2)) *
           (p134ExtBasis 9 * p134ExtBasis 10 * p134ExtBasis 11) := by simp [mul_assoc]
       _ = 0 := by rw [step, zero_mul]
-  -- Yardımcı: `e_k * (e_a * e_b * e_c)` hareketi (3 eleman geçip `e_k` ile çarpışır)
+  -- Helper: movement of `e_k * (e_a * e_b * e_c)` (passes through 3 elements and collides with `e_k`)
   have hpass3 : ∀ (k a b c : Fin 12),
       p134ExtBasis k * (p134ExtBasis a * p134ExtBasis b * p134ExtBasis c) =
       -(p134ExtBasis a * p134ExtBasis b * p134ExtBasis c * p134ExtBasis k) := by
@@ -703,8 +703,8 @@ private lemma p134ThetaH6_mul_W6_eq_zero (δ : ℂ) : p134ThetaH6 δ * p134WeilW
       _ = 0 := by rw [p134Ext_sq_zero 11]; simp
   simp only [p134ThetaH6, add_mul, smul_mul_assoc, h0, h1, h2, h3, h4, h5, smul_zero, add_zero]
 
-/-- Evrensel rank-`≤ 4` determinant sıfırlanması: her `m ≥ 5` ve her 4 vektör `u₁, u₂, v₁, v₂` için
-`M = u₁ u₁ᵀ + u₂ u₂ᵀ - v₁ v₁ᵀ - v₂ v₂ᵀ` matrisinin determinantı özdeş `0`'dır (`ch₅ = ch₆ = 0`). -/
+/-- Universal rank-`≤ 4` determinant vanishing: for every `m ≥ 5` and every 4 vectors `u₁, u₂, v₁, v₂`,
+the determinant of `M = u₁ u₁ᵀ + u₂ u₂ᵀ - v₁ v₁ᵀ - v₂ v₂ᵀ` is identically `0` (`ch₅ = ch₆ = 0`). -/
 private lemma p134_det_rank4_sum_eq_zero {m : ℕ} (hm : 5 ≤ m) (u₁ u₂ v₁ v₂ : Fin m → ℚ) :
     Matrix.det (Matrix.of fun i j =>
       u₁ i * u₁ j + u₂ i * u₂ j - v₁ i * v₁ j - v₂ i * v₂ j) = 0 := by
@@ -746,7 +746,7 @@ private lemma p134_det_rank4_sum_eq_zero {m : ℕ} (hm : 5 ≤ m) (u₁ u₂ v�
     rw [hsplit, h0, h1, h2, h3]; ring
   exact Matrix.exists_mulVec_eq_zero_iff.mp ⟨x, hxne, hMx⟩
 
-/-- 6-bileşenli tam-sayı vektör kısaltması (sıfır yeni `structure`, hızlı çekirdek indirgemesi). -/
+/-- 6-component integer vector abbreviation (zero new `structure`, fast kernel reduction). -/
 public abbrev P134V6 := ℤ × ℤ × ℤ × ℤ × ℤ × ℤ
 
 /-- Küre normu kontrolü: `δ (v₀² + v₁² + v₂² + v₃² + v₄²) + v₅² == targetNorm`. -/
@@ -754,19 +754,19 @@ public def p134V6NormEq (δ targetNorm : ℤ) (v : P134V6) : Bool :=
   let (x0, x1, x2, x3, x4, x5) := v
   δ * (x0 * x0 + x1 * x1 + x2 * x2 + x3 * x3 + x4 * x4) + x5 * x5 == targetNorm
 
-/-- `3×3` simetrik matris determinantı (`a00, a01, a02, a11, a12, a22`). -/
+/-- `3×3` symmetric matrix determinant (`a00, a01, a02, a11, a12, a22`). -/
 public def p134SymDet3 (a00 a01 a02 a11 a12 a22 : ℤ) : ℤ :=
   a00 * (a11 * a22 - a12 * a12) -
   a01 * (a01 * a22 - a12 * a02) +
   a02 * (a01 * a12 - a11 * a02)
 
-/-- `3×3` genel blok determinantı (`W_+ = -det(M_{012, 345})`). -/
+/-- `3×3` general block determinant (`W_+ = -det(M_{012, 345})`). -/
 public def p134GenDet3 (b00 b01 b02 b10 b11 b12 b20 b21 b22 : ℤ) : ℤ :=
   b00 * (b11 * b22 - b12 * b21) -
   b01 * (b10 * b22 - b12 * b20) +
   b02 * (b10 * b21 - b11 * b20)
 
-/-- `4×4` simetrik matris determinantı (Laplace `2×2` açılımı). -/
+/-- `4×4` symmetric matrix determinant (Laplace `2×2` expansion). -/
 public def p134SymDet4 (a00 a01 a02 a03 a11 a12 a13 a22 a23 a33 : ℤ) : ℤ :=
   let q01 := a00 * a11 - a01 * a01
   let q02 := a00 * a12 - a01 * a02
@@ -781,7 +781,7 @@ public def p134SymDet4 (a00 a01 a02 a03 a11 a12 a13 a22 a23 a33 : ℤ) : ℤ :=
   let p23 := a22 * a33 - a23 * a23
   q01 * p23 - q02 * p13 + q03 * p12 + q12 * p03 - q13 * p02 + q23 * q23
 
-/-- `p134SymDet4` ile `Matrix.det` özdeşliği (Laplace açılımının biçimsel güvencesi). -/
+/-- Identity between `p134SymDet4` and `Matrix.det` (formal guarantee of the Laplace expansion). -/
 private lemma p134SymDet4_eq_det (a00 a01 a02 a03 a11 a12 a13 a22 a23 a33 : ℤ) :
     p134SymDet4 a00 a01 a02 a03 a11 a12 a13 a22 a23 a33 =
       Matrix.det (Matrix.of ![![a00, a01, a02, a03],
@@ -792,8 +792,8 @@ private lemma p134SymDet4_eq_det (a00 a01 a02 a03 a11 a12 a13 a22 a23 a33 : ℤ)
   simp [p134SymDet4]
   ring
 
-/-- 21 üst-üçgen girdisinden bir Weil-6 yörüngesinin temizlenmiş paydalı `20` tam-sayı invaryantını
-doğrudan toplama ekler (sıfır `List.zipWith`, sıfır `Fin 6` dolaylaması). -/
+/-- Directly adds the `20` cleared-denominator integer invariants of a Weil-6 orbit from its 21
+upper-triangular entries to the accumulator (zero `List.zipWith`, zero `Fin 6` indirection). -/
 public def p134AccumSym (w : ℤ)
     (m00 m01 m02 m03 m04 m05 m11 m12 m13 m14 m15 m22 m23 m24 m25 m33 m34 m35 m44 m45 m55 : ℤ)
     (acc : ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ ×
@@ -855,7 +855,7 @@ public def p134AccumSym (w : ℤ)
    atAAC + w * tAAC, atABC + w * tABC, atBBC + w * tBBC, awp + w * wp,
    aqAA + w * qAA, aqAB + w * qAB, aq5A + w * q5A, aq5AB + w * q5AB, aq5BB + w * q5BB)
 
-/-- Dört 6-vektörden rank-4 `M = u₁ u₁ᵀ + u₂ u₂ᵀ - v₁ v₁ᵀ - v₂ v₂ᵀ` kurup invaryantları toplar. -/
+/-- Constructs rank-4 `M = u₁ u₁ᵀ + u₂ u₂ᵀ - v₁ v₁ᵀ - v₂ v₂ᵀ` from four 6-vectors and accumulates the invariants. -/
 public def p134AccumOrbit
     (acc : ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ ×
            ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ × ℤ)
@@ -877,8 +877,8 @@ public def p134AccumOrbit
     (e a5 b5 c5 d5 a5 b5 c5 d5)
     acc
 
-/-- Bir Weil-6 vektör kümesinin küre normu `δ(v₀²+...+v₄²)+v₅² = K_target` ve tüm-derece `ch₁..ch₄`
-+ `W_+ = W_target > 0` doğrulayıcısı (saf `ℤ` karar prosedürü). -/
+/-- Verifier for the sphere norm `δ(v₀²+...+v₄²)+v₅² = K_target` and all-degree `ch₁..ch₄`
++ `W_+ = W_target > 0` of a Weil-6 vector set (pure `ℤ` decision procedure). -/
 public def p134CheckW6Cert (δ targetNorm targetWp : ℤ)
     (cert : List (ℤ × P134V6 × P134V6 × P134V6 × P134V6)) : Bool :=
   let normOk := cert.all fun (w, u₁, u₂, v₁, v₂) =>
@@ -897,8 +897,8 @@ public def p134CheckW6Cert (δ targetNorm targetWp : ℤ)
   2 * qAB == 3 * qAA && 2 * q5A == δ * qAA && q5AB == 3 * δ * qAA && 2 * q5BB == 3 * δ * qAA &&
   wp == targetWp && wp > 0
 
-/-- Açık 2026 bölünmemiş `δ = 2` Weil 6-katlısı (`E_ω⁶`, `S₆(2K = 5)`) 15-yörüngeli
-kesin `ch₁ = 0` sertifikası. -/
+/-- Open 2026 non-split `δ = 2` Weil 6-fold (`E_ω⁶`, `S₆(2K = 5)`) 15-orbit
+exact `ch₁ = 0` certificate. -/
 public def p134W6CertDelta2 :
     List (ℤ × P134V6 × P134V6 × P134V6 × P134V6) :=
   [( 583623708, ( 0, 0,-1, 0,-1, 1), ( 1,-1, 0, 0, 0, 1),
@@ -932,8 +932,8 @@ public def p134W6CertDelta2 :
    (1668691024, ( 1, 0,-1, 0, 0, 1), ( 0, 0, 1, 1, 0, 1),
                 ( 0, 1, 0, 0, 1, 1), ( 0, 0,-1, 0,-1, 1))]
 
-/-- Açık 2026 bölünmemiş `δ = 3` Weil 6-katlısı (`E_i⁶`, `S₆(3K = 7)`) 16-yörüngeli
-kesin `ch₁ = 0` sertifikası. -/
+/-- Open 2026 non-split `δ = 3` Weil 6-fold (`E_i⁶`, `S₆(3K = 7)`) 16-orbit
+exact `ch₁ = 0` certificate. -/
 public def p134W6CertDelta3 :
     List (ℤ × P134V6 × P134V6 × P134V6 × P134V6) :=
   [(10921794773, ( 0, 1, 1, 0, 0, 1), ( 1, 0, 0, 0,-1, 1),
@@ -969,16 +969,16 @@ public def p134W6CertDelta3 :
    (13597916551, ( 1, 0, 1, 0, 0, 1), ( 0, 1, 0, 0,-1, 1),
                  ( 1, 0, 0, 1, 0, 1), ( 0, 0, 0, 1, 1, 1))]
 
-/-- **TEOREM `134-THM-5` (Açık 2026 Bölünmemiş Weil 6-Katlıları — Evrensel İlkellik
-`Θ_H ∧ W_+ = 0`, Rank-`≤ 4` `ch₅ = ch₆ = 0` Yasası ve `δ = 2, 3` Kesin Tüm-Derece Sertifikaları):**
-1. Her `δ : ℂ` için dış cebir `ExteriorAlgebra ℂ (Fin 12 → ℂ)` içinde `Θ_H(δ) ∧ W_+ = 0` özdeş
-   olarak sağlanır (`H^{4,4}_Weil = ℚ Θ_H⁴`, `H^{5,5}_Weil = ℚ Θ_H⁵`).
-2. Her `m ≥ 5` ve her 4 vektör `u₁, u₂, v₁, v₂ : Fin m → ℚ` için rank-4 matrisinin determinantı
-   özdeş `0`'dır (tüm `5×5` ve `6×6` minörler ⇒ `ch₅ = ch₆ = 0` evrensel!).
-3. Açık 2026 bölünmemiş `δ = 2` (`E_ω⁶, S₆(2K = 5)`) 15-yörüngeli sertifikası tüm 20 `ch₁..ch₄`
-   Weil-6 denklemini (`ch₁ = 0` kesin!) ve `W_+ = 5,575,120,361 > 0` koşulunu sağlar.
-4. Açık 2026 bölünmemiş `δ = 3` (`E_i⁶, S₆(3K = 7)`) 16-yörüngeli sertifikası tüm 20 `ch₁..ch₄`
-   Weil-6 denklemini (`ch₁ = 0` kesin!) ve `W_+ = 54,765,485,905 > 0` koşulunu sağlar. -/
+/-- **THEOREM `134-THM-5` (Open 2026 Non-Split Weil 6-Folds — Universal Primitivity
+`Θ_H ∧ W_+ = 0`, Rank-`≤ 4` `ch₅ = ch₆ = 0` Law, and `δ = 2, 3` Exact All-Degree Certificates):**
+1. For every `δ : ℂ`, `Θ_H(δ) ∧ W_+ = 0` holds identically in the exterior algebra
+   `ExteriorAlgebra ℂ (Fin 12 → ℂ)` (`H^{4,4}_Weil = ℚ Θ_H⁴`, `H^{5,5}_Weil = ℚ Θ_H⁵`).
+2. For every `m ≥ 5` and every 4 vectors `u₁, u₂, v₁, v₂ : Fin m → ℚ`, the determinant of the rank-4
+   matrix is identically `0` (all `5×5` and `6×6` minors ⇒ `ch₅ = ch₆ = 0` universally!).
+3. The open 2026 non-split `δ = 2` (`E_ω⁶, S₆(2K = 5)`) 15-orbit certificate satisfies all 20 `ch₁..ch₄`
+   Weil-6 equations (`ch₁ = 0` exact!) and `W_+ = 5,575,120,361 > 0`.
+4. The open 2026 non-split `δ = 3` (`E_i⁶, S₆(3K = 7)`) 16-orbit certificate satisfies all 20 `ch₁..ch₄`
+   Weil-6 equations (`ch₁ = 0` exact!) and `W_+ = 54,765,485,905 > 0`. -/
 public theorem phase134_nonsplit_weil6_primitivity_and_exact_all_degree_certificates :
     (∀ δ : ℂ, p134ThetaH6 δ * p134WeilW6 = 0) ∧
     (∀ {m : ℕ}, 5 ≤ m → ∀ (u₁ u₂ v₁ v₂ : Fin m → ℚ),
@@ -990,15 +990,15 @@ public theorem phase134_nonsplit_weil6_primitivity_and_exact_all_degree_certific
     fun hm u₁ u₂ v₁ v₂ => p134_det_rank4_sum_eq_zero hm u₁ u₂ v₁ v₂,
     by decide, by decide⟩
 
--- === BÖLÜM 6: FAZ 134 BİRLEŞİK ANA SENTEZİ ===
+-- === SECTION 6: PHASE 134 UNIFIED MASTER SYNTHESIS ===
 
-/-- **TEOREM `134-THM-6` (Faz 134 / Rapor 44 Birleşik Ana Sentezi):**
-Genel 10B `A₄` kapalı-biçimli `3`-eşleşmeli `J₂`-kovaryant çözüm + kuartik renormalizasyon
-(`134-THM-1`), kompleks-eşlenik `(0, 2)`-düzlem & Kartezyen lif-toplamı korunum yasası
-(`134-THM-2`), evrensel sıfır-`Case C2` kapalı Kartezyen `Q(V)` teoremi (`134-THM-3`), bölünmemiş
-`δ = 2` (`det = +4`, `U = 72`) Weil 4-katlı sertifikası (`134-THM-4`), ve açık 2026 bölünmemiş
-Weil 6-katlı (`δ = 2, 3`) ilkellik + tüm-derece `ch₁ = 0, ch₂..ch₆` sertifikaları (`134-THM-5`)
-tek çatı altında toplanır. -/
+/-- **THEOREM `134-THM-6` (Phase 134 / Report 44 Unified Master Synthesis):**
+Brings together under one roof the generic 10D `A₄` closed-form `3`-matching `J₂`-covariant
+solution + quartic renormalization (`134-THM-1`), the complex-conjugate `(0, 2)`-plane & Cartesian
+fiber-sum conservation law (`134-THM-2`), the universal zero-`Case C2` closed Cartesian `Q(V)` theorem
+(`134-THM-3`), the non-split `δ = 2` (`det = +4`, `U = 72`) Weil 4-fold certificate (`134-THM-4`),
+and the open 2026 non-split Weil 6-fold (`δ = 2, 3`) primitivity + all-degree `ch₁ = 0, ch₂..ch₆`
+certificates (`134-THM-5`). -/
 public theorem phase134_miracle_a4_quartic_zero_closed_cartesian_delta3_and_nonsplit_weil6_master :
     ((∀ (μ c : Fin 4 → Fin 4 → ℂ),
         (∀ i j, c i j = c j i) →

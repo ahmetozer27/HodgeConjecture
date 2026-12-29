@@ -7,44 +7,45 @@ module
 public import HodgeConjecture.Research.BrauerAzumayaWeilAttack
 
 /-!
-# Faz 38: Sıfır-`structure` Somut Teoremler — `δ = 3` K3 İmkânsızlığı ve 6-Katlı Diskriminant İptali
+# Phase 38: Zero-`structure` Concrete Theorems — `δ = 3` K3 Impossibility and 6-Fold Discriminant Cancellation
 
-Bu bağımsız modül **tek bir yeni `structure` dahi tanımlamadan**, tamamen somut `ℚ`-vektör
-uzayları ve açık doğrusal operatörler üzerinde üç gerçek matematiksel teorem kanıtlar (`0 sorry`,
+This standalone module proves three genuine mathematical theorems entirely over concrete `ℚ`-vector
+spaces and explicit linear operators **without defining a single new `structure`** (`0 sorry`,
 `0 axiom`, `0 opaque`):
 
-1. **Bölüm 1 — `ExtTwoK4 = ⋀²_K K⁴` Üzerinde Somut `su(h_δ)` Eylemi ve `δ = 1` K3 Bölünmesi**:
-   - `h_δ = diag(1, 1, -1, -δ)` için 7 açık `su(h_δ)` üreteci (`suCartan01`, `suCartan02`,
-     `suCartan03`, `suCartanHalf`, `suRoot01`, `suRoot12`, `suRoot03 δ`) tanımlanır ve hepsinin
-     Hermityen formu ters-simetrik koruduğu (`su_generators_skewHermitian`) ile `⋆_{h_δ}`
-     yıldızıyla değiştiği (`su_generators_comm_hodgeStar`) koşulsuz kanıtlanır.
-   - `discOne_k3Subspace_suInvariant_and_h20_eq_one`: `δ = 1` iken `W₆⁺ = ker(⋆_{h₁} - id)`
-     özgün, sıfırdan farklı bir `su(h₁)`-değişmez alt uzaydır (`dim_ℚ = 6`, Hodge `(2,0)+(0,2)`
-     parçası `dim_ℚ = 2`, yani tam K3 tipi `h^{2,0} = 1`).
+1. **Section 1 — Concrete `su(h_δ)` Action on `ExtTwoK4 = ⋀²_K K⁴` and `δ = 1` K3 Splitting**:
+   - Seven explicit `su(h_δ)` generators (`suCartan01`, `suCartan02`, `suCartan03`,
+     `suCartanHalf`, `suRoot01`, `suRoot12`, `suRoot03 δ`) are defined for `h_δ = diag(1, 1, -1, -δ)`
+     and unconditionally proved to preserve the Hermitian form skew-symmetrically
+     (`su_generators_skewHermitian`) and commute with the star `⋆_{h_δ}`
+     (`su_generators_comm_hodgeStar`).
+   - `discOne_k3Subspace_suInvariant_and_h20_eq_one`: when `δ = 1`, `W₆⁺ = ker(⋆_{h₁} - id)` is a
+     proper, nonzero `su(h₁)`-invariant subspace (`dim_ℚ = 6`, Hodge `(2,0)+(0,2)`
+     part has `dim_ℚ = 2`, i.e., exact K3 type `h^{2,0} = 1`).
 
-2. **Bölüm 2 — `δ = 3`'te Koşulsuz `ℚ`-İndirgenemezlik ve K3 / Hiperkähler İmkânsızlık Teoremi**:
-   - `discThree_V12_irreducible_over_Q`: `δ = 3` (`K = ℚ(i)`) için `ExtTwoK4` içindeki **her**
-     `su(h₃)`-değişmez `ℚ`-alt uzayı `U` zorunlu olarak `U = ⊥ ∨ U = ⊤` sağlar! Kanıt, Cartan
-     projektörleri `I + H_j²` ve `S_{05}` üzerindeki `(-1, 3)_ℚ` bölümlü cebir normu
-     `a₀² + a₁² - 3a₂² - 3a₃² ≠ 0` (`quat_neg1_three_isDivision`) ile tamamen açık ve somuttur.
-   - `hodgeOpV12_range_finrank_eq_four`: `V₁₂` üzerindeki Hodge `(2,0)+(0,2)` görüntüsünün
-     `dim_ℚ = 4` (`h^{2,0} = 2`) olduğu kanıtlanır.
+2. **Section 2 — Unconditional `ℚ`-Irreducibility at `δ = 3` and K3 / Hyperkähler Impossibility Theorem**:
+   - `discThree_V12_irreducible_over_Q`: for `δ = 3` (`K = ℚ(i)`), **every** `su(h₃)`-invariant
+     `ℚ`-subspace `U` inside `ExtTwoK4` necessarily satisfies `U = ⊥ ∨ U = ⊤`! The proof is
+     completely explicit and concrete via Cartan projectors `I + H_j²` and the `(-1, 3)_ℚ` division
+     algebra norm `a₀² + a₁² - 3a₂² - 3a₃² ≠ 0` on `S_{05}` (`quat_neg1_three_isDivision`).
+   - `hodgeOpV12_range_finrank_eq_four`: proves that the Hodge `(2,0)+(0,2)` image on `V₁₂`
+     has `dim_ℚ = 4` (`h^{2,0} = 2`).
    - `discThree_no_nonzero_k3_hodge_morphism` & `discThree_no_nonzero_morphism_from_V12_to_k3`:
-     Hangi Betti sayısına sahip olursa olsun (`b₂ = 22` K3 yüzeyi, `b₂ = 23` hiperkähler, kübik
-     4-katlı, Abelian yüzey) `dim_ℚ(range J_H) ≤ 2` (`h^{2,0} ≤ 1`) sağlayan **her** Hodge
-     uzayı `H` için, `H → V₁₂` ve `V₁₂ → H` yönündeki **her** `su(h₃)`-eşdeğişir Hodge morfizması
-     **özdeş sıfırdır (`φ = 0`, `ψ = 0`)**!
+     For **every** Hodge space `H` satisfying `dim_ℚ(range J_H) ≤ 2` (`h^{2,0} ≤ 1`), regardless
+     of its Betti number (`b₂ = 22` K3 surface, `b₂ = 23` hyperkähler, cubic 4-fold, Abelian
+     surface), **every** `su(h₃)`-equivariant Hodge morphism `H → V₁₂` and `V₁₂ → H` is
+     **identically zero (`φ = 0`, `ψ = 0`)**!
 
-3. **Bölüm 3 — 6-Katlı Diskriminant İptali (`B_t = A_t × E²`, Keyfi `δ ≠ 0`) ve CY3 `(1,9,9,1)`**:
-   - `A_t⁴` (`diag(1, 1, -1, -δ)`) ile CM Abelian yüzeyi `E²` (`diag(1, -δ)`) çarpıldığında
-     `h₆(δ) = diag(1, 1, 1, -1, -δ, -δ)` formunun determinantı `-δ²` olur.
-   - `sixfoldInvolution_sq_eq_id`: **Keyfi `δ ≠ 0`** için (özellikle `δ = 3` ve `δ = 2`!),
-     `ℚ(√δ)` genişlemesine gitmeden `τ₆ = δ⁻¹ ⋆_{h₆(δ)}` doğrudan `ℚ` üzerinde `τ₆² = id` sağlar!
-   - `sixfold_CY3Subspace_finrank_and_hodge_split`: Sabit uzay `W₂₀⁺ = {ξ | τ₆ ξ = ξ}` tam
-     `dim_ℚ = 20` olup `(3,0)+(0,3)` parçası `dim_ℚ = 2` (`h^{3,0} = 1`) ve `(2,1)+(1,2)` parçası
-     `dim_ℚ = 18` (`h^{2,1} = 9`) — yani tam **Calabi–Yau 3-katlı `(1, 9, 9, 1)`** tipindedir.
+3. **Section 3 — 6-Fold Discriminant Cancellation (`B_t = A_t × E²`, Arbitrary `δ ≠ 0`) and CY3 `(1,9,9,1)`**:
+   - Taking the product of `A_t⁴` (`diag(1, 1, -1, -δ)`) with the CM Abelian surface `E²`
+     (`diag(1, -δ)`) yields the form `h₆(δ) = diag(1, 1, 1, -1, -δ, -δ)` of determinant `-δ²`.
+   - `sixfoldInvolution_sq_eq_id`: For **arbitrary `δ ≠ 0`** (in particular `δ = 3` and `δ = 2`!),
+     `τ₆ = δ⁻¹ ⋆_{h₆(δ)}` satisfies `τ₆² = id` directly over `ℚ`, without passing to `ℚ(√δ)`!
+   - `sixfold_CY3Subspace_finrank_and_hodge_split`: The fixed subspace `W₂₀⁺ = {ξ | τ₆ ξ = ξ}` has
+     exact `dim_ℚ = 20`, with `(3,0)+(0,3)` part of `dim_ℚ = 2` (`h^{3,0} = 1`) and `(2,1)+(1,2)`
+     part of `dim_ℚ = 18` (`h^{2,1} = 9`) — i.e., exact **Calabi–Yau 3-fold `(1, 9, 9, 1)`** type.
 
-4. **Bölüm 4 — Tam Somut Sentez (`weil_fourfold_vs_sixfold_concrete_dichotomy`)**.
+4. **Section 4 — Full Concrete Synthesis (`weil_fourfold_vs_sixfold_concrete_dichotomy`)**.
 -/
 
 @[expose] public section
@@ -55,15 +56,15 @@ namespace HodgeConjecture.Research
 
 open scoped BigOperators
 
--- === BÖLÜM 1: ExtTwoK4 Üzerinde Somut su(h_δ) Üreteçleri ve δ = 1 K3 Bölünmesi ===
+-- === SECTION 1: Concrete su(h_δ) Generators on ExtTwoK4 and δ = 1 K3 Splitting ===
 
 section ConcreteSuActionAndDiscOne
 
-/-- `i`-çarpımı `(a, b) ↦ (-b, a)` `K = ℚ(i)` üzerinde. -/
+/-- Multiplication by `i`, `(a, b) ↦ (-b, a)`, over `K = ℚ(i)`. -/
 def qiMulI (z : ℚ × ℚ) : ℚ × ℚ := (-z.2, z.1)
 
-/-- `su(h_δ)` Cartan üreteci `H₁ = diag(i, -i, 0, 0)`'nın `⋀²_K K⁴` üzerindeki türevi:
-`(0,1)` ve `(2,3)` üzerinde `0`, `(0,2),(0,3)` üzerinde `+i`, `(1,2),(1,3)` üzerinde `-i`. -/
+/-- Derivation of the `su(h_δ)` Cartan generator `H₁ = diag(i, -i, 0, 0)` on `⋀²_K K⁴`:
+`0` on `(0,1)` and `(2,3)`, `+i` on `(0,2),(0,3)`, `-i` on `(1,2),(1,3)`. -/
 def suCartan01 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   toFun ξ
     | 0 => (0, 0)
@@ -77,8 +78,8 @@ def suCartan01 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   map_smul' q x := by
     funext i; fin_cases i <;> (ext <;> dsimp [qiMulI] <;> ring)
 
-/-- `su(h_δ)` Cartan üreteci `H₂ = diag(i, 0, -i, 0)`'nın `⋀²_K K⁴` üzerindeki türevi:
-`(0,2)` ve `(1,3)` üzerinde `0`. -/
+/-- Derivation of the `su(h_δ)` Cartan generator `H₂ = diag(i, 0, -i, 0)` on `⋀²_K K⁴`:
+`0` on `(0,2)` and `(1,3)`. -/
 def suCartan02 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   toFun ξ
     | 0 => qiMulI (ξ 0)
@@ -92,8 +93,8 @@ def suCartan02 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   map_smul' q x := by
     funext i; fin_cases i <;> (ext <;> dsimp [qiMulI] <;> ring)
 
-/-- `su(h_δ)` Cartan üreteci `H₃ = diag(i, 0, 0, -i)`'nın `⋀²_K K⁴` üzerindeki türevi:
-`(0,3)` ve `(1,2)` üzerinde `0`. -/
+/-- Derivation of the `su(h_δ)` Cartan generator `H₃ = diag(i, 0, 0, -i)` on `⋀²_K K⁴`:
+`0` on `(0,3)` and `(1,2)`. -/
 def suCartan03 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   toFun ξ
     | 0 => qiMulI (ξ 0)
@@ -107,9 +108,9 @@ def suCartan03 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   map_smul' q x := by
     funext i; fin_cases i <;> (ext <;> dsimp [qiMulI] <;> ring)
 
-/-- `su(h_δ)` Cartan üreteci `(1/2) H₀ = (1/2) diag(i, i, -i, -i)`'nın `⋀²_K K⁴` üzerindeki
-türevi: `(0,1)` üzerinde `+i`, `(2,3)` üzerinde `-i`, geri kalan `(1,1)` bileşenlerinde `0`.
-Aynı zamanda `V₁₂` üzerindeki kesin Hodge `(2,0) ⊕ (0,2)` operatörüdür! -/
+/-- Derivation of the `su(h_δ)` Cartan generator `(1/2) H₀ = (1/2) diag(i, i, -i, -i)` on `⋀²_K K⁴`:
+`+i` on `(0,1)`, `-i` on `(2,3)`, and `0` on the remaining `(1,1)` components.
+Also the exact Hodge `(2,0) ⊕ (0,2)` operator on `V₁₂`! -/
 def suCartanHalf : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   toFun ξ
     | 0 => qiMulI (ξ 0)
@@ -123,7 +124,7 @@ def suCartanHalf : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   map_smul' q x := by
     funext i; fin_cases i <;> (ext <;> dsimp [qiMulI] <;> ring)
 
-/-- `su(h_δ)` kök üreteci `X₀₁` (`e₀ ↦ -e₁, e₁ ↦ e₀`)'nın `⋀²_K K⁴` üzerindeki türevi. -/
+/-- Derivation of the `su(h_δ)` root generator `X₀₁` (`e₀ ↦ -e₁, e₁ ↦ e₀`) on `⋀²_K K⁴`. -/
 def suRoot01 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   toFun ξ
     | 0 => (0, 0)
@@ -151,7 +152,7 @@ def suRoot12 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   map_smul' q x := by
     funext i; fin_cases i <;> (ext <;> simp)
 
-/-- `su(h_δ)` kök üreteci `X₀₃(δ)` (`e₀ ↦ e₃, e₃ ↦ δ e₀`)'nın `⋀²_K K⁴` üzerindeki türevi. -/
+/-- Derivation of the `su(h_δ)` root generator `X₀₃(δ)` (`e₀ ↦ e₃, e₃ ↦ δ e₀`) on `⋀²_K K⁴`. -/
 def suRoot03 (δ : ℚ) : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   toFun ξ
     | 0 => qsmul (-δ) (ξ 4)
@@ -165,13 +166,13 @@ def suRoot03 (δ : ℚ) : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 where
   map_smul' q x := by
     funext i; fin_cases i <;> (ext <;> dsimp [qsmul] <;> ring)
 
-/-- `V₁₂` üzerindeki somut Hodge operatörü (`(2,0) ⊕ (0,2)` üzerinde `±2i`, `(1,1)` üzerinde `0`):
+/-- Concrete Hodge operator on `V₁₂` (`±2i` on `(2,0) ⊕ (0,2)`, `0` on `(1,1)`):
 `hodgeOpV12 = 2 • suCartanHalf`. -/
 def hodgeOpV12 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 := (2 : ℚ) • suCartanHalf
 
-/-- **HERMİTYEN TERS-SİMETRİ DOĞRULAMASI (`su_generators_skewHermitian`)**:
-Yedi somut operatörün her biri `h_δ = diag(1, 1, -1, -δ)`'nın `⋀²_K K⁴` üzerindeki Hermityen
-formunu ters-simetrik korur: `h(X η, ξ) + h(η, X ξ) = 0` — yani gerçekten `su(h_δ)` içindedirler! -/
+/-- **HERMITIAN SKEW-SYMMETRY VERIFICATION (`su_generators_skewHermitian`)**:
+Each of the seven concrete operators preserves the Hermitian form of `h_δ = diag(1, 1, -1, -δ)` on
+`⋀²_K K⁴` skew-symmetrically: `h(X η, ξ) + h(η, X ξ) = 0` — i.e., they truly lie in `su(h_δ)`! -/
 theorem su_generators_skewHermitian (δ : ℚ) (η ξ : ExtTwoK4) :
     let h := extTwoHermitian 1 1 1 (-1) (-δ)
     (h (suCartan01 η) ξ + h η (suCartan01 ξ) = 0) ∧
@@ -186,8 +187,8 @@ theorem su_generators_skewHermitian (δ : ℚ) (η ξ : ExtTwoK4) :
     (ext <;> (simp [h, extTwoHermitian, suCartan01, suCartan02, suCartan03, suCartanHalf,
       suRoot01, suRoot12, suRoot03, qiMulI, qmul, qconj, qsmul]; ring))
 
-/-- **HODGE YILDIZIYLA DEĞİŞME DOĞRULAMASI (`su_generators_comm_hodgeStar`)**:
-Yedi somut `su(h_δ)` operatörünün tamamı `⋆_{h_δ} = weilHodgeStar 1 1 (-1) (-δ)` ile değişir! -/
+/-- **HODGE STAR COMMUTATION VERIFICATION (`su_generators_comm_hodgeStar`)**:
+All seven concrete `su(h_δ)` operators commute with `⋆_{h_δ} = weilHodgeStar 1 1 (-1) (-δ)`! -/
 theorem su_generators_comm_hodgeStar (δ : ℚ) (ξ : ExtTwoK4) :
     let st := weilHodgeStar 1 1 (-1) (-δ)
     (st (suCartan01 ξ) = suCartan01 (st ξ)) ∧
@@ -203,7 +204,7 @@ theorem su_generators_comm_hodgeStar (δ : ℚ) (ξ : ExtTwoK4) :
       (ext <;> simp [st, weilHodgeStar, suCartan01, suCartan02, suCartan03, suCartanHalf,
         suRoot01, suRoot12, suRoot03, qiMulI, qconj, qsmul]))
 
-/-- Bir `ℚ`-alt uzayı `U ≤ ExtTwoK4`'ün somut `su(h_δ)` üreteçleri altında değişmezliği. -/
+/-- Invariance of a `ℚ`-subspace `U ≤ ExtTwoK4` under the concrete `su(h_δ)` generators. -/
 def IsSuInvariant (δ : ℚ) (U : Submodule ℚ ExtTwoK4) : Prop :=
   (∀ x ∈ U, suCartan01 x ∈ U) ∧
   (∀ x ∈ U, suCartan02 x ∈ U) ∧
@@ -213,7 +214,7 @@ def IsSuInvariant (δ : ℚ) (U : Submodule ℚ ExtTwoK4) : Prop :=
   (∀ x ∈ U, suRoot12 x ∈ U) ∧
   (∀ x ∈ U, suRoot03 δ x ∈ U)
 
-/-- `δ = 1` için 6-boyutlu K3-tipi sabit alt uzay `W₆⁺ = {ξ | ⋆_{h₁}(ξ) = ξ}`. -/
+/-- 6-dimensional K3-type fixed subspace `W₆⁺ = {ξ | ⋆_{h₁}(ξ) = ξ}` for `δ = 1`. -/
 def discOneK3Subspace : Submodule ℚ ExtTwoK4 where
   carrier := {ξ | weilHodgeStar 1 1 (-1) (-1) ξ = ξ}
   zero_mem' := by
@@ -238,9 +239,9 @@ def discOneK3Subspace : Submodule ℚ ExtTwoK4 where
        · dsimp [weilHodgeStar, qconj, qsmul]; linear_combination q * hxf
        · dsimp [weilHodgeStar, qconj, qsmul]; linear_combination q * hxs)
 
-/-- **`δ = 1` K3 BÖLÜNMESİ (`discOne_k3Subspace_suInvariant_and_h20_eq_one`)**:
-`δ = 1` iken `W₆⁺` özgün (`≠ ⊥`, `≠ ⊤`), `su(h₁)`-değişmez bir 6-boyutlu `ℚ`-alt uzayıdır
-ve Hodge `(2,0)+(0,2)` görüntüsünün boyutu `2` (`h^{2,0} = 1`, K3-tipi!)'dir. -/
+/-- **`δ = 1` K3 SPLITTING (`discOne_k3Subspace_suInvariant_and_h20_eq_one`)**:
+When `δ = 1`, `W₆⁺` is a proper (`≠ ⊥`, `≠ ⊤`), `su(h₁)`-invariant 6-dimensional `ℚ`-subspace
+and its Hodge `(2,0)+(0,2)` image has dimension `2` (`h^{2,0} = 1`, K3-type!). -/
 theorem discOne_k3Subspace_suInvariant_and_h20_eq_one :
     IsSuInvariant 1 discOneK3Subspace ∧
     discOneK3Subspace ≠ ⊥ ∧
@@ -276,7 +277,7 @@ theorem discOne_k3Subspace_suInvariant_and_h20_eq_one :
     have hm : e0 ∈ discOneK3Subspace := by rw [h]; trivial
     have h5 := congrArg Prod.fst (congrFun hm 5)
     simp [weilHodgeStar, qconj, qsmul, e0] at h5
-  -- Açık ℚ-doğrusal eşyapı `discOneK3Subspace ≃ₗ[ℚ] (Fin 6 → ℚ)`
+  -- Explicit ℚ-linear equivalence `discOneK3Subspace ≃ₗ[ℚ] (Fin 6 → ℚ)`
   let eK3 : discOneK3Subspace ≃ₗ[ℚ] (Fin 6 → ℚ) :=
     { toFun := fun ⟨ξ, _⟩ ↦ ![(ξ 0).1, (ξ 0).2, (ξ 1).1, (ξ 1).2, (ξ 2).1, (ξ 2).2]
       map_add' := fun ⟨x, _⟩ ⟨y, _⟩ ↦ by funext k; fin_cases k <;> rfl
@@ -293,7 +294,7 @@ theorem discOne_k3Subspace_suInvariant_and_h20_eq_one :
   have hfin6 : Module.finrank ℚ discOneK3Subspace = 6 := by
     rw [eK3.finrank_eq, Module.finrank_pi_fintype]
     simp
-  -- Açık ℚ-doğrusal eşyapı `Submodule.map hodgeOpV12 discOneK3Subspace ≃ₗ[ℚ] (ℚ × ℚ)`
+  -- Explicit ℚ-linear equivalence `Submodule.map hodgeOpV12 discOneK3Subspace ≃ₗ[ℚ] (ℚ × ℚ)`
   have hmem_map : ∀ a b : ℚ,
       a • k3DescentBasis 0 + b • k3DescentBasis 1 ∈
         Submodule.map hodgeOpV12 discOneK3Subspace := by
@@ -325,24 +326,24 @@ theorem discOne_k3Subspace_suInvariant_and_h20_eq_one :
 
 end ConcreteSuActionAndDiscOne
 
--- === BÖLÜM 2: δ = 3 Koşulsuz ℚ-İndirgenemezlik ve K3 / Hiperkähler İmkânsızlık Teoremi ===
+-- === SECTION 2: δ = 3 Unconditional ℚ-Irreducibility and K3 / Hyperkähler Impossibility Theorem ===
 
 section DiscThreeIrreducibilityAndK3Impossibility
 
-/-- Standart 12-boyutlu `ExtTwoK4` taban vektörleri: `e_{i, 0} = (1, 0)` veya `e_{i, 1} = (0, 1)`
-yalnızca `i : Fin 6` bileşeninde. -/
+/-- Standard 12-dimensional `ExtTwoK4` basis vectors: `e_{i, 0} = (1, 0)` or `e_{i, 1} = (0, 1)`
+only in component `i : Fin 6`. -/
 private def extStd (i : Fin 6) (p : ℚ × ℚ) : ExtTwoK4 :=
   fun j ↦ if j = i then p else (0, 0)
 
-/-- Cartan projektörü `P₀₅ = I + H₁²`: yalnızca `0` ve `5` bileşenlerini tutar. -/
+/-- Cartan projector `P₀₅ = I + H₁²`: keeps only components `0` and `5`. -/
 private def proj05 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 :=
   LinearMap.id + suCartan01 ∘ₗ suCartan01
 
-/-- Cartan projektörü `P₁₄ = I + H₂²`: yalnızca `1` ve `4` bileşenlerini tutar. -/
+/-- Cartan projector `P₁₄ = I + H₂²`: keeps only components `1` and `4`. -/
 private def proj14 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 :=
   LinearMap.id + suCartan02 ∘ₗ suCartan02
 
-/-- Cartan projektörü `P₂₃ = I + H₃²`: yalnızca `2` ve `3` bileşenlerini tutar. -/
+/-- Cartan projector `P₂₃ = I + H₃²`: keeps only components `2` and `3`. -/
 private def proj23 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 :=
   LinearMap.id + suCartan03 ∘ₗ suCartan03
 
@@ -358,11 +359,11 @@ private lemma proj23_apply (ξ : ExtTwoK4) :
     proj23 ξ = fun i ↦ if i = 2 ∨ i = 3 then ξ i else (0, 0) := by
   funext i; fin_cases i <;> (ext <;> simp [proj23, suCartan03, qiMulI])
 
-/-- `B := X₁₂ ∘ X₀₃(3)`: `S₀₅` üzerinde `B² = 3 · id` ve `A B = -B A` sağlayan `su(h₃)` elemanı! -/
+/-- `B := X₁₂ ∘ X₀₃(3)`: element of `su(h₃)` satisfying `B² = 3 · id` and `A B = -B A` on `S₀₅`! -/
 private def opB3 : ExtTwoK4 →ₗ[ℚ] ExtTwoK4 := suRoot12 ∘ₗ suRoot03 3
 
 set_option linter.unusedTactic false in
-/-- Yardımcı: `S₀₅` içindeki sıfırdan farklı her `v ∈ U` için `e₀₁ = extStd 0 (1, 0) ∈ U`! -/
+/-- Helper: for every nonzero `v ∈ U` in `S₀₅`, `e₀₁ = extStd 0 (1, 0) ∈ U`! -/
 private lemma mem_e01_of_nonzero_in_S05 {U : Submodule ℚ ExtTwoK4} (hU : IsSuInvariant 3 U)
     (v : ExtTwoK4) (hvU : v ∈ U) (hv_ne : v ≠ 0)
     (hv_supp : v 1 = (0, 0) ∧ v 2 = (0, 0) ∧ v 3 = (0, 0) ∧ v 4 = (0, 0)) :
@@ -409,7 +410,7 @@ private lemma mem_e01_of_nonzero_in_S05 {U : Submodule ℚ ExtTwoK4} (hU : IsSuI
   rw [he01]
   exact Submodule.smul_mem _ _ hwU
 
-/-- Yardımcı: `e₀₁ ∈ U` olduğunda `U` tüm 12 taban vektörünü kapsar (`U = ⊤`). -/
+/-- Helper: once `e₀₁ ∈ U`, `U` spans all 12 basis vectors (`U = ⊤`). -/
 private lemma eq_top_of_mem_e01 {U : Submodule ℚ ExtTwoK4} (hU : IsSuInvariant 3 U)
     (he01 : extStd 0 (1, 0) ∈ U) : U = ⊤ := by
   have he0_1 : extStd 0 (0, 1) ∈ U := by
@@ -472,9 +473,9 @@ private lemma eq_top_of_mem_e01 {U : Submodule ℚ ExtTwoK4} (hU : IsSuInvariant
     (Submodule.add_mem _ (Submodule.add_mem _ (Submodule.add_mem _ ?_ ?_) ?_) ?_) ?_) ?_)
     ?_) ?_) ?_) ?_) ?_) ?_ <;> exact Submodule.smul_mem _ _ ‹_›
 
-/-- **KOŞULSUZ `ℚ`-İNDİRGENEMEZLİK TEOREMİ (`discThree_V12_irreducible_over_Q`)**:
-Sıfır `structure`, sıfır aksiyom! `(K = ℚ(i), δ = 3)` Weil formunda `V₁₂ = ⋀²_K K⁴` üzerindeki
-**her** `su(h₃)`-değişmez `ℚ`-alt uzayı ya `⊥` ya da `⊤`'tür! -/
+/-- **UNCONDITIONAL `ℚ`-IRREDUCIBILITY THEOREM (`discThree_V12_irreducible_over_Q`)**:
+Zero `structure`s, zero axioms! In the `(K = ℚ(i), δ = 3)` Weil form, **every** `su(h₃)`-invariant
+`ℚ`-subspace on `V₁₂ = ⋀²_K K⁴` is either `⊥` or `⊤`! -/
 theorem discThree_V12_irreducible_over_Q (U : Submodule ℚ ExtTwoK4) (hU : IsSuInvariant 3 U) :
     U = ⊥ ∨ U = ⊤ := by
   by_cases hbot : U = ⊥
@@ -488,7 +489,7 @@ theorem discThree_V12_irreducible_over_Q (U : Submodule ℚ ExtTwoK4) (hU : IsSu
     have hp05U : proj05 u ∈ U := Submodule.add_mem _ huU (hU.1 _ (hU.1 u huU))
     have hp14U : proj14 u ∈ U := Submodule.add_mem _ huU (hU.2.1 _ (hU.2.1 u huU))
     have hp23U : proj23 u ∈ U := Submodule.add_mem _ huU (hU.2.2.1 _ (hU.2.2.1 u huU))
-    -- `proj05 u`, `proj14 u`, `proj23 u` toplamı `u ≠ 0` olduğundan en az biri sıfırdan farklı!
+    -- Since the sum of `proj05 u`, `proj14 u`, and `proj23 u` is `u ≠ 0`, at least one of them is nonzero!
     have hsum : proj05 u + proj14 u + proj23 u = u := by
       funext i; rw [Pi.add_apply, Pi.add_apply, proj05_apply, proj14_apply, proj23_apply]
       fin_cases i <;> (ext <;> simp)
@@ -498,7 +499,7 @@ theorem discThree_V12_irreducible_over_Q (U : Submodule ℚ ExtTwoK4) (hU : IsSu
       rw [proj05_apply]; exact ⟨rfl, rfl, rfl, rfl⟩
     · push Not at h05
       by_cases h14 : proj14 u ≠ 0
-      · -- `X₁₂` haritası `proj14 u ≠ 0`'ı `S₀₅` içine sıfırdan farklı taşır!
+      · -- The map `X₁₂` sends `proj14 u ≠ 0` into `S₀₅` with a nonzero image!
         let v := suRoot12 (proj14 u)
         have hvU : v ∈ U := hU.2.2.2.2.2.1 _ hp14U
         have hv_ne : v ≠ 0 := by
@@ -516,7 +517,7 @@ theorem discThree_V12_irreducible_over_Q (U : Submodule ℚ ExtTwoK4) (hU : IsSu
       · push Not at h14
         have h23 : proj23 u ≠ 0 := by
           intro h23; rw [h05, h14, h23, add_zero, add_zero] at hsum; exact hu_ne hsum.symm
-        -- `X₁₂ ∘ X₀₁` haritası `proj23 u ≠ 0`'ı `S₀₅` içine sıfırdan farklı taşır!
+        -- The map `X₁₂ ∘ X₀₁` sends `proj23 u ≠ 0` into `S₀₅` with a nonzero image!
         let v := suRoot12 (suRoot01 (proj23 u))
         have hvU : v ∈ U := hU.2.2.2.2.2.1 _ (hU.2.2.2.2.1 _ hp23U)
         have hv_ne : v ≠ 0 := by
@@ -561,12 +562,13 @@ theorem hodgeOpV12_range_finrank_eq_four :
   rw [e4.finrank_eq]
   simp [Module.finrank_prod, Module.finrank_self]
 
-/-- **SIFIR-`structure` K3 / HİPERKÄHLER İMKÂNSIZLIK TEOREMİ — GELEN YÖN
+/-- **ZERO-`structure` K3 / HYPERKÄHLER IMPOSSIBILITY THEOREM — INCOMING DIRECTION
 (`discThree_no_nonzero_k3_hodge_morphism`)**:
-Hangi Betti sayısına sahip olursa olsun (`b₂ = 22` K3, `b₂ = 23` hiperkähler, kübik 4-katlı,
-Abelian yüzey), `h^{2,0} ≤ 1` (`Module.finrank ℚ (LinearMap.range J_H) ≤ 2`) sağlayan **her**
-`ℚ`-Hodge uzayı `(H, J_H)` için, görüntüsü `su(h₃)`-değişmez olan her Hodge morfizması
-`φ : H →ₗ[ℚ] ExtTwoK4` (`hodgeOpV12 ∘ₗ φ = φ ∘ₗ J_H`) **ÖZDEŞ SIFIRDIR (`φ = 0`)**! -/
+Regardless of its Betti number (`b₂ = 22` K3, `b₂ = 23` hyperkähler, cubic 4-fold,
+Abelian surface), for **every** `ℚ`-Hodge space `(H, J_H)` satisfying `h^{2,0} ≤ 1`
+(`Module.finrank ℚ (LinearMap.range J_H) ≤ 2`), every Hodge morphism
+`φ : H →ₗ[ℚ] ExtTwoK4` (`hodgeOpV12 ∘ₗ φ = φ ∘ₗ J_H`) whose image is `su(h₃)`-invariant
+is **IDENTICALLY ZERO (`φ = 0`)**! -/
 theorem discThree_no_nonzero_k3_hodge_morphism {H : Type*} [AddCommGroup H] [Module ℚ H]
     (J_H : H →ₗ[ℚ] H) [Module.Finite ℚ (LinearMap.range J_H)]
     (hh20 : Module.finrank ℚ (LinearMap.range J_H) ≤ 2)
@@ -593,11 +595,11 @@ theorem discThree_no_nonzero_k3_hodge_morphism {H : Type*} [AddCommGroup H] [Mod
       le_trans (Submodule.finrank_map_le φ (LinearMap.range J_H)) hh20
     omega
 
-/-- **SIFIR-`structure` K3 / HİPERKÄHLER İMKÂNSIZLIK TEOREMİ — GİDEN YÖN
+/-- **ZERO-`structure` K3 / HYPERKÄHLER IMPOSSIBILITY THEOREM — OUTGOING DIRECTION
 (`discThree_no_nonzero_morphism_from_V12_to_k3`)**:
-Çekirdeği `su(h₃)`-değişmez olan ve `V₁₂`'den herhangi bir `h^{2,0} ≤ 1` Hodge uzayına
-(`finrank ℚ (range J_H) ≤ 2`) giden her Hodge morfizması `ψ : ExtTwoK4 →ₗ[ℚ] H` de
-**ÖZDEŞ SIFIRDIR (`ψ = 0`)**! -/
+Every Hodge morphism `ψ : ExtTwoK4 →ₗ[ℚ] H` whose kernel is `su(h₃)`-invariant and
+which maps from `V₁₂` to any `h^{2,0} ≤ 1` Hodge space (`finrank ℚ (range J_H) ≤ 2`) is also
+**IDENTICALLY ZERO (`ψ = 0`)**! -/
 theorem discThree_no_nonzero_morphism_from_V12_to_k3 {H : Type*} [AddCommGroup H] [Module ℚ H]
     (J_H : H →ₗ[ℚ] H) [Module.Finite ℚ (LinearMap.range J_H)]
     (hh20 : Module.finrank ℚ (LinearMap.range J_H) ≤ 2)
@@ -627,17 +629,17 @@ theorem discThree_no_nonzero_morphism_from_V12_to_k3 {H : Type*} [AddCommGroup H
 
 end DiscThreeIrreducibilityAndK3Impossibility
 
--- === BÖLÜM 3: 6-Katlı Diskriminant İptali (A_t × E², Keyfi δ ≠ 0) ve CY3 (1, 9, 9, 1) ===
+-- === SECTION 3: 6-Fold Discriminant Cancellation (A_t × E², Arbitrary δ ≠ 0) and CY3 (1, 9, 9, 1) ===
 
 section SixfoldDiscriminantCancellation
 
-/-- 6-katlı `B_t = A_t × E²` üzerindeki 20-boyutlu `K`-uzayı `⋀³_K K⁶` (`dim_ℚ = 40`).
-Sıralama: `{0..5}`'in sözlük sırasındaki 20 adet 3-elemanlı altkümesi (`j ↔ j.rev = 19 - j`
-tümleyen çiftleri; `j = 0 ↔ (0,1,2)` tipi `(3,0)`, `j = 19 ↔ (3,4,5)` tipi `(0,3)`,
-`j = 1..18` tipi `(2,1)` ve `(1,2)`). -/
+/-- The 20-dimensional `K`-space `⋀³_K K⁶` (`dim_ℚ = 40`) on the 6-fold `B_t = A_t × E²`.
+Ordering: the 20 3-element subsets of `{0..5}` in lexicographic order (`j ↔ j.rev = 19 - j`
+complementary pairs; `j = 0 ↔ (0,1,2)` of type `(3,0)`, `j = 19 ↔ (3,4,5)` of type `(0,3)`,
+`j = 1..18` of types `(2,1)` and `(1,2)`). -/
 abbrev ExtThreeK6 : Type := Fin 20 → (ℚ × ℚ)
 
-/-- `h₆(δ) = diag(1, 1, 1, -1, -δ, -δ)` (`det = -δ²`) için `⋆_{h₆(δ)}` katsayıları. -/
+/-- Coefficients of `⋆_{h₆(δ)}` for `h₆(δ) = diag(1, 1, 1, -1, -δ, -δ)` (`det = -δ²`). -/
 def sixfoldStarCoeff (δ : ℚ) : Fin 20 → ℚ :=
   ![δ ^ 2, δ ^ 2, -δ, δ, -(δ ^ 2), δ, -δ, δ, -δ, 1,
     δ ^ 2, -δ, δ, -δ, δ, -1, δ, -δ, 1, 1]
@@ -646,13 +648,13 @@ private lemma sixfoldStarCoeff_mul_rev (δ : ℚ) (j : Fin 20) :
     sixfoldStarCoeff δ j * sixfoldStarCoeff δ j.rev = δ ^ 2 := by
   fin_cases j <;> (dsimp [sixfoldStarCoeff, Fin.rev]; ring)
 
-/-- `⋀³_K K⁶` üzerinde `h₆(δ) = diag(1, 1, 1, -1, -δ, -δ)` eşlenik-doğrusal Hodge yıldızı. -/
+/-- The conjugate-linear Hodge star of `h₆(δ) = diag(1, 1, 1, -1, -δ, -δ)` on `⋀³_K K⁶`. -/
 def sixfoldHodgeStar (δ : ℚ) (ξ : ExtThreeK6) : ExtThreeK6 :=
   fun j ↦ qsmul (sixfoldStarCoeff δ j) (qconj (ξ j.rev))
 
-/-- **6-KATLI KARE YASASI (`sixfoldHodgeStar_sq_eq_disc_sq`)**:
-**Her** `δ ∈ ℚ` için `(⋆_{h₆(δ)})² = +δ² · id` (negatif işaret `(-1)^{3·3} = -1` ile
-`det(h₆) = -δ²` birbirini iptal eder ve tam bir rasyonel kare `+δ²` üretir!). -/
+/-- **6-FOLD SQUARE LAW (`sixfoldHodgeStar_sq_eq_disc_sq`)**:
+For **every** `δ ∈ ℚ`, `(⋆_{h₆(δ)})² = +δ² · id` (the minus sign `(-1)^{3·3} = -1` and
+`det(h₆) = -δ²` cancel each other and produce an exact rational square `+δ²`!). -/
 theorem sixfoldHodgeStar_sq_eq_disc_sq (δ : ℚ) (ξ : ExtThreeK6) :
     sixfoldHodgeStar δ (sixfoldHodgeStar δ ξ) = fun j ↦ qsmul (δ ^ 2) (ξ j) := by
   funext j
@@ -667,13 +669,13 @@ theorem sixfoldHodgeStar_sq_eq_disc_sq (δ : ℚ) (ξ : ExtThreeK6) :
         = (sixfoldStarCoeff δ j * sixfoldStarCoeff δ j.rev) * (ξ j).2 := by ring
       _ = δ ^ 2 * (ξ j).2 := by rw [hmul]
 
-/-- **KEYFİ `δ ≠ 0` İÇİN RASYONEL 6-KATLI İNVOLÜSYON `τ₆ := δ⁻¹ · ⋆_{h₆(δ)}`**. -/
+/-- **RATIONAL 6-FOLD INVOLUTION `τ₆ := δ⁻¹ · ⋆_{h₆(δ)}` FOR ARBITRARY `δ ≠ 0`**. -/
 def sixfoldInvolution (δ : ℚ) (ξ : ExtThreeK6) : ExtThreeK6 :=
   fun j ↦ qsmul δ⁻¹ (sixfoldHodgeStar δ ξ j)
 
-/-- **6-KATLI DİSKRİMİNANT İPTALİ (`sixfoldInvolution_sq_eq_id`)**:
-**Her** `δ ≠ 0` için (özellikle norm-dışı `δ = 3` ve `δ = 2`!), hiçbir `ℚ(√δ)` genişlemesine
-gerek kalmadan `τ₆² = id` doğrudan `ℚ` üzerinde sağlanır! -/
+/-- **6-FOLD DISCRIMINANT CANCELLATION (`sixfoldInvolution_sq_eq_id`)**:
+For **every** `δ ≠ 0` (in particular, the non-norms `δ = 3` and `δ = 2`!), without needing any
+`ℚ(√δ)` extension, `τ₆² = id` holds directly over `ℚ`! -/
 theorem sixfoldInvolution_sq_eq_id (δ : ℚ) (hδ : δ ≠ 0) (ξ : ExtThreeK6) :
     sixfoldInvolution δ (sixfoldInvolution δ ξ) = ξ := by
   funext j
@@ -690,7 +692,7 @@ theorem sixfoldInvolution_sq_eq_id (δ : ℚ) (hδ : δ ≠ 0) (ξ : ExtThreeK6)
     rw [h2, hmul]
     field_simp [hδ]
 
-/-- `B_t = A_t × E²` üzerinde `τ₆`-sabit 20-boyutlu Calabi–Yau 3-katlı tipi `ℚ`-alt uzayı
+/-- The `τ₆`-fixed 20-dimensional Calabi–Yau 3-fold-type `ℚ`-subspace on `B_t = A_t × E²`,
 `W₂₀⁺ = {ξ ∈ ExtThreeK6 | τ₆ ξ = ξ}`. -/
 def sixfoldCY3Subspace (δ : ℚ) : Submodule ℚ ExtThreeK6 where
   carrier := {ξ | sixfoldInvolution δ ξ = ξ}
@@ -714,7 +716,7 @@ def sixfoldCY3Subspace (δ : ℚ) : Submodule ℚ ExtThreeK6 where
     · dsimp [sixfoldInvolution, sixfoldHodgeStar, qsmul, qconj]
       linear_combination q * hxs
 
-/-- `W₂₀⁺` içindeki `(3,0) ⊕ (0,3)` alt uzayı (yalnızca `j = 0` ve `j = 19` bileşenleri). -/
+/-- The `(3,0) ⊕ (0,3)` subspace inside `W₂₀⁺` (only the `j = 0` and `j = 19` components). -/
 def sixfoldCY3_h30Part (δ : ℚ) : Submodule ℚ (sixfoldCY3Subspace δ) where
   carrier := {v | ∀ j : Fin 20, j ≠ 0 → j ≠ 19 → v.val j = (0, 0)}
   zero_mem' _ _ _ := rfl
@@ -725,7 +727,7 @@ def sixfoldCY3_h30Part (δ : ℚ) : Submodule ℚ (sixfoldCY3Subspace δ) where
     change q • x.val j = (0, 0)
     rw [hx j h0 h19]; ext <;> simp
 
-/-- `W₂₀⁺` içindeki `(2,1) ⊕ (1,2)` alt uzayı (`j = 0` ve `j = 19` sıfır, geri kalan 9 çift). -/
+/-- The `(2,1) ⊕ (1,2)` subspace inside `W₂₀⁺` (`j = 0` and `j = 19` zero, the remaining 9 pairs). -/
 def sixfoldCY3_h21Part (δ : ℚ) : Submodule ℚ (sixfoldCY3Subspace δ) where
   carrier := {v | v.val 0 = (0, 0) ∧ v.val 19 = (0, 0)}
   zero_mem' := ⟨rfl, rfl⟩
@@ -842,13 +844,13 @@ private def sixfoldEquivH30 (δ : ℚ) (hδ : δ ≠ 0) :
         dsimp only [sixfoldLiftH30]; simp [h0, h19]
   right_inv p := by dsimp only [sixfoldLiftH30]; simp
 
-/-- **6-KATLI CALABİ–YAU 3-KATLI `(1, 9, 9, 1)` PARÇALANMASI
+/-- **6-FOLD CALABI–YAU 3-FOLD `(1, 9, 9, 1)` DECOMPOSITION
 (`sixfold_CY3Subspace_finrank_and_hodge_split`)**:
-**Her** `δ ≠ 0` için (özellikle `δ = 3` ve `δ = 2`!):
+For **every** `δ ≠ 0` (in particular, `δ = 3` and `δ = 2`!):
 1. `dim_ℚ W₂₀⁺ = 20`,
-2. `dim_ℚ (W₂₀⁺)^{3,0 ⊕ 0,3} = 2` (yani `h^{3,0} = h^{0,3} = 1`!),
-3. `dim_ℚ (W₂₀⁺)^{2,1 ⊕ 1,2} = 18` (yani `h^{2,1} = h^{1,2} = 9`!),
-4. `W₂₀⁺ = (W₂₀⁺)^{3,0 ⊕ 0,3} ⊕ (W₂₀⁺)^{2,1 ⊕ 1,2}` (doğrudan toplam)! -/
+2. `dim_ℚ (W₂₀⁺)^{3,0 ⊕ 0,3} = 2` (i.e., `h^{3,0} = h^{0,3} = 1`!),
+3. `dim_ℚ (W₂₀⁺)^{2,1 ⊕ 1,2} = 18` (i.e., `h^{2,1} = h^{1,2} = 9`!),
+4. `W₂₀⁺ = (W₂₀⁺)^{3,0 ⊕ 0,3} ⊕ (W₂₀⁺)^{2,1 ⊕ 1,2}` (direct sum)! -/
 theorem sixfold_CY3Subspace_finrank_and_hodge_split (δ : ℚ) (hδ : δ ≠ 0) :
     Module.finrank ℚ (sixfoldCY3Subspace δ) = 20 ∧
     Module.finrank ℚ (sixfoldCY3_h30Part δ) = 2 ∧
@@ -895,21 +897,21 @@ theorem sixfold_CY3Subspace_finrank_and_hodge_split (δ : ℚ) (hδ : δ ≠ 0) 
 
 end SixfoldDiscriminantCancellation
 
--- === BÖLÜM 4: Sıfır-`structure` Tam Sentez ===
+-- === SECTION 4: Zero-`structure` Full Synthesis ===
 
 section ConcreteSynthesis
 
-/-- **FAZ 38 SIFIR-`structure` SENTEZİ (`weil_fourfold_vs_sixfold_concrete_dichotomy`)**:
-Tek bir yeni `structure` dahi kullanmadan 4-katlılar (`δ = 1` vs `δ = 3`) ile 6-katlı
-`B_t = A_t × E²` diskriminant iptali arasındaki tam matematiksel ayrımı kanıtlar:
-1. `δ = 1` (4-katlı): `V₁₂` içinde özgün 6-boyutlu `su(h₁)`-değişmez K3-tipi (`h^{2,0} = 1`)
-   alt uzay `W₆⁺` vardır;
-2. `δ = 3` (4-katlı): `V₁₂` `ℚ` üzerinde **koşulsuz indirgenemezdir** (`h^{2,0} = 2`) ve
-   `h^{2,0} ≤ 1` sağlayan **hiçbir** Hodge uzayı (K3, hiperkähler, kübik 4-katlı, Abelian yüzey)
-   ile `V₁₂` arasında sıfırdan farklı `su(h₃)`-eşdeğişir Hodge morfizması **olamaz**;
-3. `B_t = A_t × E²` (6-katlı, **keyfi `δ ≠ 0`**, özellikle `δ = 3` ve `δ = 2`!): diskriminant
-   tamamen iptal olur (`τ₆² = id` over `ℚ`) ve `⋀³_K K⁶`, tam `(1, 9, 9, 1)` Calabi–Yau 3-katlı
-   tipinde 20-boyutlu `ℚ`-alt uzayına bölünür! -/
+/-- **PHASE 38 ZERO-`structure` SYNTHESIS (`weil_fourfold_vs_sixfold_concrete_dichotomy`)**:
+Without using even a single new `structure`, proves the exact mathematical dichotomy between
+4-folds (`δ = 1` vs `δ = 3`) and the 6-fold `B_t = A_t × E²` discriminant cancellation:
+1. `δ = 1` (4-fold): inside `V₁₂` there is a unique 6-dimensional `su(h₁)`-invariant K3-type
+   (`h^{2,0} = 1`) subspace `W₆⁺`;
+2. `δ = 3` (4-fold): `V₁₂` is **unconditionally irreducible** over `ℚ` (`h^{2,0} = 2`), and
+   there can be **no** nonzero `su(h₃)`-equivariant Hodge morphism between `V₁₂` and **any**
+   Hodge space satisfying `h^{2,0} ≤ 1` (K3, hyperkähler, cubic 4-fold, Abelian surface);
+3. `B_t = A_t × E²` (6-fold, **arbitrary `δ ≠ 0`**, in particular `δ = 3` and `δ = 2`!): the
+   discriminant cancels completely (`τ₆² = id` over `ℚ`) and `⋀³_K K⁶` splits into a
+   20-dimensional `ℚ`-subspace of exact `(1, 9, 9, 1)` Calabi–Yau 3-fold type! -/
 theorem weil_fourfold_vs_sixfold_concrete_dichotomy (δ : ℚ) (hδ : δ ≠ 0) :
     (IsSuInvariant 1 discOneK3Subspace ∧
       Module.finrank ℚ discOneK3Subspace = 6 ∧

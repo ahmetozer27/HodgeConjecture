@@ -64,7 +64,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Standart Öklid k-Simpleksi, Afin Simpleks Haritaları & StdSimplex Uyumu ===
+-- === SECTION 1: Standard Euclidean k-Simplex, Affine Simplex Maps & StdSimplex Compatibility ===
 
 /-- The standard Euclidean `k`-simplex
 `Δ^k = { x : Fin k → ℝ | (∀ j, 0 ≤ x j) ∧ ∑ j, x j ≤ 1 }`. -/
@@ -467,7 +467,7 @@ theorem fderiv_faceEmbed_succ (k : ℕ) (m : Fin (k + 1)) (x : Fin k → ℝ) (j
         fun hs ↦ h (Fin.succAbove_right_injective hs)
       simp [Pi.single_eq_of_ne h, Pi.single_eq_of_ne hne]
 
--- === BÖLÜM 2: Öklid Simpleks Stokes Teoremi (euclidean_simplex_stokes) ===
+-- === SECTION 2: Euclidean Simplex Stokes Theorem (euclidean_simplex_stokes) ===
 
 /-- Integration of a `k`-form on the standard Euclidean `k`-simplex `Δ^k`. -/
 def euclideanSimplexIntegral (k : ℕ)
@@ -1212,7 +1212,7 @@ theorem euclidean_simplex_stokes {k : ℕ}
         funext fun j ↦ fderiv_faceEmbed_succ (m + 1) r x j
       rw [harg]
 
--- === BÖLÜM 3: Pürüzsüz Tekil Simpleks Kümesi, ∫_σ α & Global Manifold Simpleks Stokes ===
+-- === SECTION 3: Smooth Singular Simplex Set, ∫_σ α & Global Manifold Simplex Stokes ===
 
 /-- A singular `k`-simplex `σ : Δ^k → M` is **smooth** (`IsSmoothSimplex`) if it extends to a
 `C^∞` map `g : U → M` on an open neighborhood `U ⊇ stdEuclideanSimplex k`. -/
@@ -1924,7 +1924,7 @@ theorem simplexIntegral_conj {n k : ℕ} {M : Type u}
     rw [hfun, Complex.conjCLE.toContinuousLinearMap.integral_comp_comm hint]
     rfl
 
--- === BÖLÜM 4: Pürüzsüz Tekil Kohomoloji & Kanonik de Rham–Tekil Karşılaştırma Köprüsü ===
+-- === SECTION 4: Smooth Singular Cohomology & Canonical de Rham–Singular Comparison Bridge ===
 
 /-- Complex-valued smooth singular `k`-cochains on a complex manifold `M`. -/
 abbrev SmoothSingularCochain (n : ℕ) (M : Type u)
@@ -2441,7 +2441,7 @@ def harmonicToSmoothSingular {n : ℕ} {M : Type u}
     HarmonicDeRhamForms g k →ₗ[ℂ] SmoothSingularCohomology n M k :=
   (deRhamToSmoothSingular n M k).comp (harmonicToDeRham g k)
 
--- === BÖLÜM 5A: Eşlenik Uyumu & Harmoniklerden Kanonik hodgePiece Köprüsü ===
+-- === SECTION 5A: Conjugation Compatibility & Canonical hodgePiece Bridge from Harmonics ===
 
 /-- Pointwise complex conjugation on smooth singular `k`-cochains `C^k_{sm}(M, ℂ)`. -/
 def smoothSingularCochainConj (n : ℕ) (M : Type u)
@@ -2767,7 +2767,7 @@ theorem fubiniStudyPower_mem_canonicalHodgePiece {N m : ℕ} (hm : m ≤ N)
   harmonicBidegree_mem_canonicalHodgePiece (by omega) (fubiniStudyKahlerMetric.{u} N) h
     (harmonicBidegree_fubiniStudyPower.{u} hm)
 
--- === BÖLÜM 5B: Spec ℂ ≅ ℙ⁰_ℂ Üzerinde Tam İzomorfizma & Nokta Hodge Parçası Uyumu ===
+-- === SECTION 5B: Full Isomorphism over Spec ℂ ≅ ℙ⁰_ℂ & Point Hodge Piece Compatibility ===
 
 /-- `ComplexPoints (projSpaceToSpecC.{u} 0)` has a unique point (`ℙ⁰_ℂ(ℂ) ≅ {*}`). -/
 @[instance_reducible]
@@ -3426,7 +3426,7 @@ theorem specComplex_canonicalHodgePiece_eq_pointHodgePiece (p : ℕ) (r : ℤ) :
     subst hx
     simp
 
--- === BÖLÜM 5C: ℙ^N_ℂ(ℂ) (N ≥ 1) Üzerinde Açık Pürüzsüz ℙ¹ 2-Döngüsü ve Sıfırsızlık ===
+-- === SECTION 5C: Explicit Smooth ℙ¹ 2-Cycle on ℙ^N_ℂ(ℂ) (N ≥ 1) and Nonvanishing ===
 
 /-- Local-chart criterion for `IsSmoothSimplex`: a continuous map `g : ℝ^k → M` that is locally
 `C^∞` in at least one atlas chart near every point defines a genuine smooth singular `k`-simplex

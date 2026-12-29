@@ -39,7 +39,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Ortogonal Tümleyen Spin Elemanı S_⊥ ve Kiral Operatörlerle Değişme ===
+-- === SECTION 1: Orthogonal Complement Spin Element S_⊥ and Commutation with Chiral Operators ===
 
 /-- Any even Clifford element `s ∈ Cl⁺(V ⊕ V)` that commutes with `J₁` and `J₂` (such as any
 element of `Cl⁺(P^⊥ ⊕ P^⊥)`) automatically commutes with `P_+`, `J_+`, `P_-`, and `J_-`! -/
@@ -82,7 +82,7 @@ theorem orthogonalSpin_preserves_summand_and_comm_JPlus {k : ℤ} {V : Polarized
     rw [← mul_assoc, ← hP, mul_assoc, hxP]
   · rw [← mul_assoc, ← hJ, mul_assoc]
 
--- === BÖLÜM 2: S = Σ(μ) * S_⊥ Çarpanlı Spin Kaldırmasının M_+ Üzerindeki Ağırlık-1 Ayrışması ===
+-- === SECTION 2: Weight-1 Decomposition on M_+ of the Factored Spin Lift S = Σ(μ) * S_⊥ ===
 
 /-- **Factored Spin Action Theorem on the Doubled Kuga–Satake Summand `M_+`**:
 Let `S := Σ(μ) * S_⊥` and `S⁻¹ := S_⊥⁻¹ * Σ(μ)⁻¹`, where `S_⊥` commutes with `J₁` and `J₂`.

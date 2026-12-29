@@ -56,7 +56,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: İyi Örtü Mayer–Vietoris Tümevarımı ile Evrensel Sonlu Boyutluluk ===
+-- === SECTION 1: Universal Finite-Dimensionality via Good Cover Mayer–Vietoris Induction ===
 
 /-- **Middle-Term Finite-Dimensionality for Exact Sequences**:
 if `A →[f] B →[g] C` is exact at `B` and `A, C` are finite-dimensional over a field `K`,
@@ -371,7 +371,7 @@ theorem smoothProjective_harmonicDeRhamForms_finite
     (harmonicToCInfDeRham (e.holomorphicImmersion (d := d)).inducedKahlerMetric k)
     (harmonicToCInfDeRham_injective (e.holomorphicImmersion (d := d)).inducedKahlerMetric)
 
--- === BÖLÜM 2: Kanonik C^∞ de Rham İzi, canonicalTraceTopC ≠ 0 & Çift Derece Nontriviality ===
+-- === SECTION 2: Canonical C^∞ de Rham Trace, canonicalTraceTopC ≠ 0 & Bidegree Nontriviality ===
 
 /-- **Canonical Top-Degree `C^∞` de Rham Orientation Trace**
 `cinfDeRhamTraceTop : H^{2n}_{dR,C^∞}(M, ℂ) →ₗ[ℂ] ℂ`, descending `manifoldIntegral n M` along
@@ -510,7 +510,7 @@ theorem smoothProjective_nontrivial_rationalSingularCohomology_even {X : Scheme.
       rw [ha, hb, add_zero]
   exact hy_ne hy0
 
--- === BÖLÜM 3: C^∞ de Rham Dış Çarpımı ve Evrensel Poincaré İntegrasyon Eşleşmesi ===
+-- === SECTION 3: C^∞ de Rham Exterior Product and Universal Poincaré Integration Pairing ===
 
 @[simp]
 lemma cinfWedge_inChart {n p q : ℕ} {M : Type*}

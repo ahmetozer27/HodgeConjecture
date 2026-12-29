@@ -8,67 +8,68 @@ module
 public import HodgeConjecture.Research.HypersurfaceAllDegreeBlowupX4SixfoldS30AndPureCYClosure
 
 /-!
-# Faz 146 (Rapor 52): İlk 3B Hodge-Jenerik Durum-II Kuaterniyonik `Q_K`-Abelyen 8-Katlı `A₈`
-Tam Hodge Varsayımı Kapanışı (`G₁₃₈₂₄ = Dic₁₂ ∘ ⟨W(F₄), iτ⟩`, Tüm Dereceler `p = 1..4`: `E^{2,2}`
-+ `W_K^{4,±}`), Evrensel Durum-II `G`-Örtü Tavanları, Markman RM `A₄` Higgs-Bölünme Engeli ve
-Açık Fano 6-Katlı `X₄⁶` (`141D`, `A₃^*/A₃` Koset Tabanları & `K3 ↪ K3^{[3]}`)
+# Phase 146 (Report 52): First 3D Hodge-Generic Case-II Quaternionic `Q_K`-Abelian 8-Fold `A₈`
+Full Hodge Conjecture Closure (`G₁₃₈₂₄ = Dic₁₂ ∘ ⟨W(F₄), iτ⟩`, All Degrees `p = 1..4`: `E^{2,2}`
++ `W_K^{4,±}`), Universal Case-II `G`-Cover Ceilings, Markman RM `A₄` Higgs-Splitting Obstruction,
+and Open Fano 6-Fold `X₄⁶` (`141D`, `A₃^*/A₃` Coset Floors & `K3 ↪ K3^{[3]}`)
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Faz 146'nın beş ana teoremini + birleşik ana sentez teoremini (toplam `6`
-`public theorem`) Lean 4 + Mathlib4 çekirdeğinde sıfır-kayan-nokta biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes zero-floating-point in the Lean 4 + Mathlib4 kernel the five main
+theorems + unified master synthesis theorem of Phase 146 (`6` `public theorem`s in total):
 
-## Ana Teoremler
+## Main Theorems
 
 1. `phase146_g13824_generators_parabolicH_sig22_and_qk_orb10_theorem` (`146-THM-CASE2-A8-3D`,
-   Bölüm I):
-   - `G₁₃₈₂₄ = Dic₁₂ ∘ ⟨W(F₄), iτ⟩` (`|G| = 13,824`, `K = ℚ(√(-2))`, `Q_K = (-1,-3)_ℚ ⊗ K`,
-     Floccari'nin açık bıraktığı `T_{OG6-II}` Durum-II bölme cebiri) üzerindeki açık 1-düğümlü
-     étale sınır `[3,2,2,2,2,2]` üreteç 6'lısı `t₁ = (G₀..G₅)` (`G₄ = G₅`, `G₀ G₁ G₂ G₃ = I₈`,
-     tüm üreteçler üniter, mertebeler `[3,2,2,2,2,2]`, kodboyut toplamı `20 = 2·8 + 4`).
-   - `t₁` üzerindeki `4 × 4` parabolik Hermit biçimi `H_par`: kesin unimodüler eşlenik
-     `P H_par Pᴴ = diag(d₀, d₁, d₂, d₃)` (`det P = 1`, `det H_par = +2`), HER İKİ `±√6` reel
-     gömümünde koşulsuz `(2, 2)` Sylvester imzası.
-   - `E^{2,2}(A₈, ℚ)` (`10B`) üzerinde `(-1, -3)_ℚ^× ⊂ Q_K^×` yörüngesinin tam `10/10` germe
-     sertifikası (`10` pozitif-normlu kuaterniyon elemanı, kesin `M₁₀ · Inv₁₀ = 24 I₁₀`,
-     `det = 82,944 · 3²⁰ ≠ 0`) + tam Hodge halkası boyutları (`4, 20, 36, 55`) ve bölüm yüzeyi
-     değişmezleri (`g(C_u) = 8065`, `p_g(Sym²(C_u)/H_{K3}) = 4692`).
-2. `phase146_g13824_char0_ks_rank3_and_mq_posdef_theorem` (`146-THM-CASE2-A8-3D`, Bölüm II):
-   - Rasyonel `(u_q, v_q) = (2, 3)` (`λ = 7595/2187, q = 155/324`) noktasında kesin karakteristik-0
-     Kodaira–Spencer periyot matrisi `M₃_clean` (`Q₀₀ = Q₁₁`, düğüm kalıntısı `M_q = I₂ > 0`),
-     tam tamsayı determinantı `det(M₃_clean) = 1,145,127,669,192,000 ≠ 0`, `ℚ` ölçek özdeşliği
-     `233667633743375 / 3³⁰` ve doğrudan `ℂ` üzerine kaldırılmış koşulsuz
-     `Module.finrank ℂ (LinearMap.range M₃_ℂ.mulVecLin) = 3` (`𝒟_{2,2}(Q_K)` içinde düzgün
-     kodboyut-1 `3B` gömme) kanıtı.
+   Part I):
+   - Explicit 1-nodal étale boundary `[3,2,2,2,2,2]` 6-tuple of generators `t₁ = (G₀..G₅)` on
+     `G₁₃₈₂₄ = Dic₁₂ ∘ ⟨W(F₄), iτ⟩` (`|G| = 13,824`, `K = ℚ(√(-2))`, `Q_K = (-1,-3)_ℚ ⊗ K`,
+     the Case-II division algebra `T_{OG6-II}` left open by Floccari) (`G₄ = G₅`, `G₀ G₁ G₂ G₃ = I₈`,
+     all generators unitary, orders `[3,2,2,2,2,2]`, codimension sum `20 = 2·8 + 4`).
+   - `4 × 4` parabolic Hermitian form `H_par` on `t₁`: exact unimodular congruence
+     `P H_par Pᴴ = diag(d₀, d₁, d₂, d₃)` (`det P = 1`, `det H_par = +2`), unconditional `(2, 2)`
+     Sylvester signature at BOTH `±√6` real embeddings.
+   - Complete `10/10` spanning certificate of the `(-1, -3)_ℚ^× ⊂ Q_K^×` orbit on
+     `E^{2,2}(A₈, ℚ)` (`10B`) (`10` positive-norm quaternion elements, exact `M₁₀ · Inv₁₀ = 24 I₁₀`,
+     `det = 82,944 · 3²⁰ ≠ 0`) + full Hodge ring dimensions (`4, 20, 36, 55`) and quotient surface
+     invariants (`g(C_u) = 8065`, `p_g(Sym²(C_u)/H_{K3}) = 4692`).
+2. `phase146_g13824_char0_ks_rank3_and_mq_posdef_theorem` (`146-THM-CASE2-A8-3D`, Part II):
+   - Exact characteristic-0 Kodaira–Spencer period matrix `M₃_clean` at the rational point
+     `(u_q, v_q) = (2, 3)` (`λ = 7595/2187, q = 155/324`) (`Q₀₀ = Q₁₁`, nodal residue `M_q = I₂ > 0`),
+     exact integer determinant `det(M₃_clean) = 1,145,127,669,192,000 ≠ 0`, `ℚ` scaling identity
+     `233667633743375 / 3³⁰`, and direct lift to `ℂ` proving unconditionally
+     `Module.finrank ℂ (LinearMap.range M₃_ℂ.mulVecLin) = 3` (smooth codimension-1 `3B`
+     embedding in `𝒟_{2,2}(Q_K)`).
 3. `phase146_g13824_brauer5_z24_87classes_paired_schoen_and_contraction_theorem`
-   (`146-THM-CASE2-A8-3D`, Bölüm III):
-   - Rapor 05'in `5`-terimli Brauer sertifikasının `G₁₃₈₂₄`'ün TÜM `87/87` eşlenik sınıfında
-     (`27` tek çift + `33` öz-karşıt sıfır sınıf, `2·3510 + 6804 = 13824`) `ℤ[ζ₂₄]` üzerinde
-     kesin `m = 1` kaldırması (`coeffs = [-1, 1, 1, 1, -1]`).
-   - Genelleştirilmiş Eşli-Karşıt-Üs Schoen cebirsel sertifikası: tüm `5/5` döngüsel örtüde
-     `g(B_j) ∈ {201, 37, 57, 169, 47} ≥ 37`, %100 eşli-karşıt üsler, `-220+48+64+168-58 = +2`.
-   - `9/9` tek indirgenemez temsilin (`3` Tip-III `FS = -1` dengeli `2=2, 3=3, 3=3`) kesin
-     `∑ m_j dim M_τ = 2 n₀(j)` (`440, 96, 128, 336, 116`) ve çekirdek-doğrulanmış dış-cebir
-     daraltma kanıtı (`A₆` kırmızı-takım `γ₆_L ∧ ω₆ = 0` vs dengeli `γ₆_L ∧ γ₆_R = +1 ≠ 0`,
-     `A₇` `γ₇ ∧ ω₇² = +2 ≠ 0`, `A₈` `L₂ ∧ L̄₀ = +1 ≠ 0`).
+   (`146-THM-CASE2-A8-3D`, Part III):
+   - Exact `m = 1` lift over `ℤ[ζ₂₄]` of Report 05's `5`-term Brauer certificate across ALL `87/87`
+     conjugacy classes of `G₁₃₈₂₄` (`27` odd pairs + `33` self-conjugate zero classes,
+     `2·3510 + 6804 = 13824`, `coeffs = [-1, 1, 1, 1, -1]`).
+   - Generalized Paired-Conjugate-Exponent Schoen algebraic certificate: on all `5/5` cyclic
+     covers `g(B_j) ∈ {201, 37, 57, 169, 47} ≥ 37`, 100% paired-conjugate exponents,
+     `-220+48+64+168-58 = +2`.
+   - Exact `∑ m_j dim M_τ = 2 n₀(j)` (`440, 96, 128, 336, 116`) for `9/9` odd irreducible
+     representations (`3` Type-III `FS = -1` balanced `2=2, 3=3, 3=3`) and kernel-verified
+     exterior-algebra contraction proof (`A₆` red-team `γ₆_L ∧ ω₆ = 0` vs balanced
+     `γ₆_L ∧ γ₆_R = +1 ≠ 0`, `A₇` `γ₇ ∧ ω₇² = +2 ≠ 0`, `A₈` `L₂ ∧ L̄₀ = +1 ≠ 0`).
 4. `phase146_case2_gcover_ceilings_and_rm_a4_higgs_obstruction_theorem`
    (`146-THM-CASE2-CEILINGS` + `146-THM-RM-A4-HIGGS`):
-   - Evrensel Schur-indeks-2 `G`-örtü tavanları (`N ≤ d + 2`, `2 N ≤ m + 10`, `2.A₄ ∘ G₂₄`
-     `N ≤ 5`, `G₁₃₈₂₄` saf 2-altgrup `m = 2/6` & `[2⁶]` imkânsızlığı, `Dic₁₂ ∘ G_{H₄}` `TAU₈`
-     sıfır-iz engeli).
-   - Markman (`arXiv:2509.23079`) RM `A₄` `Sec₄` engelleri: BF eşiği `χ ≤ 14`, evrensel kafes
-     sınırı `c_min ≥ 4 ⇒ χ_min = 4 c_min² ≥ 64 > 14`, kaymasız `4 d_F ≥ 20 > 14`, ve `D = 5,
-     r = 2, χ = 12` (`L = ℚ(i, √5)`) Hartshorne–Serre `i_{Θ*} E₂` 2B izsiz Higgs alanı `Ψ_g`
-     (`tr = 0, det = -g²`, `ext¹ ≥ 11 ⇒ ext² ≥ 32 > 28`).
+   - Universal Schur-index-2 `G`-cover ceilings (`N ≤ d + 2`, `2 N ≤ m + 10`, `2.A₄ ∘ G₂₄`
+     `N ≤ 5`, `G₁₃₈₂₄` pure 2-subgroup `m = 2/6` & `[2⁶]` impossibility,
+     `Dic₁₂ ∘ G_{H₄}` `TAU₈` zero-trace obstruction).
+   - Markman (`arXiv:2509.23079`) RM `A₄` `Sec₄` obstructions: BF threshold `χ ≤ 14`, universal
+     lattice bound `c_min ≥ 4 ⇒ χ_min = 4 c_min² ≥ 64 > 14`, shift-free `4 d_F ≥ 20 > 14`, and
+     `D = 5, r = 2, χ = 12` (`L = ℚ(i, √5)`) Hartshorne–Serre `i_{Θ*} E₂` 2D traceless Higgs field
+     `Ψ_g` (`tr = 0, det = -g²`, `ext¹ ≥ 11 ⇒ ext² ≥ 32 > 28`).
 5. `phase146_x4_sixfold_141d_ku_a3_coset_and_k3_in_k33_theorem` (`146-THM-X46-141D-KU-A3`):
-   - İlk açık Fano 6-katlı `X₄⁶ ⊂ ℙ⁷`: `141D` `X₄⁶/ℤ₂` (`[0⁵,1³], tw=0`, `h = (0,125,537)`,
-     `rk = 787`, `384` düzgün `h^{5,1}=0` bölümün benzersiz maksimumu, `dP₂`-lifleme `K_Y =
-     (-3,-1)`) vs lineer `128D` `Bl_{W_CY4}(ℙ³×ℙ³)` (`K_W = (0,0)`, `h^{5,1} = 1`).
-   - Evrensel `∀ u : Fin 3 → ℤ` `A₃^*/A₃ ≅ ℤ/4ℤ` koset-taban teoremi (`{0: 0, 1: 3/4, 2: 1,
-     3: 3/4}`) + `9/9` düzgün 3-katlı fazlalık sertifikası (`Π₃, Q₃: 0`; diğerleri `2..8`).
-   - Kesin `K3^{[3]}` HRR özdeşliği (`15 q³, 108 q², 3120 q`), `e(K3^{[3]}) = 3200`, kodboyut-4
-     `[S]² = 0` ve kare-olmayan `D = 3` (`Hilb^{ℤ₃}(S₀) ⊂ S₀^{[3]}`).
+   - First open Fano 6-fold `X₄⁶ ⊂ ℙ⁷`: `141D` `X₄⁶/ℤ₂` (`[0⁵,1³], tw=0`, `h = (0,125,537)`,
+     `rk = 787`, unique maximum among `384` smooth `h^{5,1}=0` quotients, `dP₂`-fibration
+     `K_Y = (-3,-1)`) vs linear `128D` `Bl_{W_CY4}(ℙ³×ℙ³)` (`K_W = (0,0)`, `h^{5,1} = 1`).
+   - Universal `∀ u : Fin 3 → ℤ` `A₃^*/A₃ ≅ ℤ/4ℤ` coset-floor theorem (`{0: 0, 1: 3/4, 2: 1,
+     3: 3/4}`) + `9/9` smooth 3-fold excess certificate (`Π₃, Q₃: 0`; others `2..8`).
+   - Exact `K3^{[3]}` HRR identity (`15 q³, 108 q², 3120 q`), `e(K3^{[3]}) = 3200`, codimension-4
+     `[S]² = 0` and non-square `D = 3` (`Hilb^{ℤ₃}(S₀) ⊂ S₀^{[3]}`).
 6. `phase146_case2_qk_a8_g13824_master_synthesis`:
-   - Tüm beş Faz 146 teoreminin birleşik ana sentezi.
+   - Unified master synthesis of all five Phase 146 theorems.
 -/
 
 open scoped BigOperators
@@ -76,28 +77,28 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: BİKUADRATİK HALKA `LInt = ℤ[√(-2), √(-3)]` VE `G₁₃₈₂₄` `t₁` ÜRETEÇLERİ ===
+-- === SECTION 1: BIQUADRATIC RING `LInt = ℤ[√(-2), √(-3)]` AND `G₁₃₈₂₄` `t₁` GENERATORS ===
 
-/-- `LInt = ℤ × ℤ × ℤ × ℤ`, `(a₀, a₁, a₂, a₃)` ile `a₀ + a₁√(-2) + a₂√(-3) + a₃√6`
-bikuadratik tamsayısını temsil eder (`√(-2)·√(-3) = -√6` yerine `u = √(-2), v = √(-3),
-w = -uv = √6`, yani `u² = -2, v² = -3, w² = 6, uv = -w` yerine pozitif taban
-`a₃ = √6 = -√(-2)√(-3)` ile tutarlı: `(a₀ + a₁ u + a₂ v + a₃ (-uv))`? Hayır: Python tanımında
-`u·v = +w`, `w² = +6`, `u·w = -2v`, `v·w = -3u`, yani `u = i√2, v = i√3, w = -i²√6 = +√6`
-değil `u = i√2, v = -i√3 ⇒ uv = +√6, u² = -2, v² = -3, w² = 6, uw = -2v, vw = -3u`!). -/
+/-- `LInt = ℤ × ℤ × ℤ × ℤ`, with `(a₀, a₁, a₂, a₃)` representing the biquadratic integer
+`a₀ + a₁√(-2) + a₂√(-3) + a₃√6` (consistent with the positive basis `a₃ = √6 = -√(-2)√(-3)`
+using `u = √(-2), v = √(-3), w = -uv = √6`, i.e., `u² = -2, v² = -3, w² = 6, uv = -w`
+rather than `√(-2)·√(-3) = -√6`: `(a₀ + a₁ u + a₂ v + a₃ (-uv))`? No: in the Python definition
+`u·v = +w`, `w² = +6`, `u·w = -2v`, `v·w = -3u`, meaning not `u = i√2, v = i√3, w = -i²√6 = +√6`
+but `u = i√2, v = -i√3 ⇒ uv = +√6, u² = -2, v² = -3, w² = 6, uw = -2v, vw = -3u`!). -/
 public abbrev P146L := ℤ × ℤ × ℤ × ℤ
 
-/-- `P146L` sıfırı. -/
+/-- Zero of `P146L`. -/
 public def p146L0 : P146L := (0, 0, 0, 0)
 
 /-- `P146L` toplama. -/
 public def p146LAdd (x y : P146L) : P146L :=
   (x.1 + y.1, x.2.1 + y.2.1, x.2.2.1 + y.2.2.1, x.2.2.2 + y.2.2.2)
 
-/-- `P146L` çıkarma. -/
+/-- Subtraction on `P146L`. -/
 public def p146LSub (x y : P146L) : P146L :=
   (x.1 - y.1, x.2.1 - y.2.1, x.2.2.1 - y.2.2.1, x.2.2.2 - y.2.2.2)
 
-/-- `P146L` çarpma (`u² = -2, v² = -3, uv = w, w² = 6, uw = -2v, vw = -3u`). -/
+/-- Multiplication on `P146L` (`u² = -2, v² = -3, uv = w, w² = 6, uw = -2v, vw = -3u`). -/
 public def p146LMul (x y : P146L) : P146L :=
   let (a0, a1, a2, a3) := x
   let (b0, b1, b2, b3) := y
@@ -106,15 +107,15 @@ public def p146LMul (x y : P146L) : P146L :=
    a0 * b2 + a2 * b0 - 2 * a1 * b3 - 2 * a3 * b1,
    a0 * b3 + a3 * b0 + a1 * b2 + a2 * b1)
 
-/-- `P146L` karmaşık eşlenik (`u ↦ -u, v ↦ -v, w ↦ +w`). -/
+/-- Complex conjugation on `P146L` (`u ↦ -u, v ↦ -v, w ↦ +w`). -/
 public def p146LConj (x : P146L) : P146L :=
   (x.1, -x.2.1, -x.2.2.1, x.2.2.2)
 
-/-- `Fin n → P146L` toplamı. -/
+/-- Sum over `Fin n → P146L`. -/
 public def p146LSum {n : ℕ} (f : Fin n → P146L) : P146L :=
   (∑ i, (f i).1, ∑ i, (f i).2.1, ∑ i, (f i).2.2.1, ∑ i, (f i).2.2.2)
 
-/-- `P146L` matris çarpımı. -/
+/-- Matrix multiplication over `P146L`. -/
 public def p146LMatMul {n : ℕ} (A B : Matrix (Fin n) (Fin n) P146L) :
     Matrix (Fin n) (Fin n) P146L :=
   fun i j ↦ p146LSum (fun k ↦ p146LMul (A i k) (B k j))
@@ -124,18 +125,18 @@ public def p146LHerm {n : ℕ} (A : Matrix (Fin n) (Fin n) P146L) :
     Matrix (Fin n) (Fin n) P146L :=
   fun i j ↦ p146LConj (A j i)
 
-/-- `P146L` ölçekli birim matris `s · Iₙ`. -/
+/-- Scaled identity matrix `s · Iₙ` over `P146L`. -/
 public def p146LScaleI {n : ℕ} (s : ℤ) : Matrix (Fin n) (Fin n) P146L :=
   fun i j ↦ if i = j then (s, 0, 0, 0) else p146L0
 
-/-- `P146L` `3 × 3` determinantı. -/
+/-- `3 × 3` determinant over `P146L`. -/
 public def p146LDet3 (M : Matrix (Fin 3) (Fin 3) P146L) : P146L :=
   let m0 := p146LSub (p146LMul (M 1 1) (M 2 2)) (p146LMul (M 1 2) (M 2 1))
   let m1 := p146LSub (p146LMul (M 1 0) (M 2 2)) (p146LMul (M 1 2) (M 2 0))
   let m2 := p146LSub (p146LMul (M 1 0) (M 2 1)) (p146LMul (M 1 1) (M 2 0))
   p146LAdd (p146LSub (p146LMul (M 0 0) m0) (p146LMul (M 0 1) m1)) (p146LMul (M 0 2) m2)
 
-/-- `P146L` `4 × 4` determinantı (Laplace açılımı). -/
+/-- `4 × 4` determinant over `P146L` (Laplace expansion). -/
 public def p146LDet4 (M : Matrix (Fin 4) (Fin 4) P146L) : P146L :=
   let sub (c : Fin 4) : Matrix (Fin 3) (Fin 3) P146L :=
     fun r j ↦ M r.succ (c.succAbove j)
@@ -145,8 +146,8 @@ public def p146LDet4 (M : Matrix (Fin 4) (Fin 4) P146L) : P146L :=
   let t3 := p146LMul (M 0 3) (p146LDet3 (sub 3))
   p146LSub (p146LAdd (p146LSub t0 t1) t2) t3
 
-/-- `G₁₃₈₂₄ = Dic₁₂ ∘ ⟨W(F₄), iτ⟩` üzerindeki 1-düğümlü étale sınır `[3,2,2,2,2,2]`
-üreteç 6'lısı `4 · G₀ .. 4 · G₅` (`G₄ = G₅`, `G₀ G₁ G₂ G₃ = I₈`). -/
+/-- 1-nodal étale boundary `[3,2,2,2,2,2]` generator 6-tuple `4 · G₀ .. 4 · G₅`
+on `G₁₃₈₂₄ = Dic₁₂ ∘ ⟨W(F₄), iτ⟩` (`G₄ = G₅`, `G₀ G₁ G₂ G₃ = I₈`). -/
 public def p146T1G0 : Matrix (Fin 8) (Fin 8) P146L :=
   ![
     ![(1, 0, 1, 0), (1, 0, 1, 0), (-1, 0, -1, 0), (1, 0, 1, 0), (0, 0, 0, 0), (0, 0, 0, 0),
@@ -256,7 +257,7 @@ public def p146T1HPar6 : Matrix (Fin 4) (Fin 4) P146L :=
     ![(-1, -1, -1, -1), (3, 0, 3, 0), (0, -2, 0, -2), (0, 0, 0, 0)]
   ]
 
-/-- `P · H_par · Pᴴ = diag(d₀, d₁, d₂, d₃)` unimodüler köşegenleştirme matrisi `276 · P`. -/
+/-- Unimodular diagonalizing matrix `276 · P` satisfying `P · H_par · Pᴴ = diag(d₀, d₁, d₂, d₃)`. -/
 public def p146T1P276 : Matrix (Fin 4) (Fin 4) P146L :=
   ![
     ![(276, 0, 0, 0), (0, 0, 0, 0), (276, 0, 0, 0), (0, 0, 0, 0)],
@@ -266,32 +267,32 @@ public def p146T1P276 : Matrix (Fin 4) (Fin 4) P146L :=
       (-534, 120, -66, -240)]
   ]
 
-/-- Köşegen pivot vektörü `(6 · 276²) · (d₀, d₁, d₂, d₃)`. -/
+/-- Diagonal pivot vector `(6 · 276²) · (d₀, d₁, d₂, d₃)`. -/
 public def p146T1Pivs : Fin 4 → P146L :=
   ![(-609408, 0, 0, 0), (457056, 0, 0, 0), (-1066464, 0, 0, 380880), (1251936, 0, 0, 447120)]
 
-/-- Köşegen matris `diag(p146T1Pivs)`. -/
+/-- Diagonal matrix `diag(p146T1Pivs)`. -/
 public def p146T1Diag : Matrix (Fin 4) (Fin 4) P146L :=
   fun i j ↦ if i = j then p146T1Pivs i else p146L0
 
-/-- `(-1, -3)_ℚ^× ⊂ Q_K^×` yörüngesi için `10` pozitif-normlu kuaterniyon elemanı `(a, c, e, p)`. -/
+/-- `10` positive-norm quaternion elements `(a, c, e, p)` for the `(-1, -3)_ℚ^× ⊂ Q_K^×` orbit. -/
 public def p146QKOrb10Gens : Fin 10 → ℤ × ℤ × ℤ × ℤ :=
   ![
     (1, 0, 0, 0), (2, 1, 0, 0), (0, 0, 1, 0), (0, 0, 2, 1), (1, 0, 1, 0),
     (1, 0, 0, 1), (1, 1, 1, 0), (1, 1, 0, 1), (0, 1, 1, 1), (1, 2, 1, 1)
   ]
 
-/-- Gaussian tamsayı çarpımı `ℤ[i]`. -/
+/-- Gaussian integer multiplication in `ℤ[i]`. -/
 public def p146GIMul (u v : ℤ × ℤ) : ℤ × ℤ :=
   (u.1 * v.1 - u.2 * v.2, u.1 * v.2 + u.2 * v.1)
 
-/-- Gaussian tamsayı kuvveti `uⁿ`. -/
+/-- Gaussian integer power `uⁿ`. -/
 public def p146GIPow (u : ℤ × ℤ) : ℕ → ℤ × ℤ
   | 0 => (1, 0)
   | n + 1 => p146GIMul (p146GIPow u n) u
 
-/-- `E^{2,2}(A₈, ℚ)` (`10B`) üzerinde `(-1, -3)_ℚ^×` yörünge matrisi `M₁₀` (sütun `3ᵏ`
-ölçeksizleştirilmiş, doğrudan `p146QKOrb10Gens`'ten hesaplanır!). -/
+/-- `(-1, -3)_ℚ^×` orbit matrix `M₁₀` on `E^{2,2}(A₈, ℚ)` (`10B`) (column `3ᵏ`
+descaled, computed directly from `p146QKOrb10Gens`!). -/
 public def p146QKOrb10Mat : Matrix (Fin 10) (Fin 10) ℤ :=
   fun r c ↦
     let g := p146QKOrb10Gens r
@@ -301,7 +302,7 @@ public def p146QKOrb10Mat : Matrix (Fin 10) (Fin 10) ℤ :=
     let m := p146GIMul (p146GIPow x (4 - k)) (p146GIPow y k)
     if c.val % 2 = 0 then m.1 else m.2
 
-/-- `p146QKOrb10Mat` için kesin tamsayı ters tanığı `24 · M₁₀⁻¹`. -/
+/-- Exact integer inverse witness `24 · M₁₀⁻¹` for `p146QKOrb10Mat`. -/
 public def p146QKOrb10Inv24 : Matrix (Fin 10) (Fin 10) ℤ :=
   ![
     ![24, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -316,10 +317,10 @@ public def p146QKOrb10Inv24 : Matrix (Fin 10) (Fin 10) ℤ :=
     ![0, 0, -7, -1, 0, 0, 0, 0, 0, 0]
   ]
 
-/-- **Faz 146 Teorem 1 (`146-THM-CASE2-A8-3D`, Bölüm I):**
-`G₁₃₈₂₄` 1-düğümlü étale `[3,2,2,2,2,2]` üreteçleri, parabolik Hermit `H_par` kesin `(2, 2)`
-Sylvester imzası (`det = +2`), `10 × 10` `Q_K^×`-yörünge tam germe (`M₁₀ · Inv₂₄ = 24 I₁₀`),
-Case-II `A₈` tam Hodge halkası (`4, 20, 36, 55`) ve bölüm yüzeyi değişmezleri. -/
+/-- **Phase 146 Theorem 1 (`146-THM-CASE2-A8-3D`, Part I):**
+`G₁₃₈₂₄` 1-nodal étale `[3,2,2,2,2,2]` generators, exact `(2, 2)` Sylvester signature of the
+parabolic Hermitian form `H_par` (`det = +2`), `10 × 10` `Q_K^×`-orbit full spanning
+(`M₁₀ · Inv₂₄ = 24 I₁₀`), Case-II `A₈` full Hodge ring (`4, 20, 36, 55`), and quotient surface invariants. -/
 public theorem phase146_g13824_generators_parabolicH_sig22_and_qk_orb10_theorem :
     (p146LMatMul p146T1G0 (p146LHerm p146T1G0) = p146LScaleI 16 ∧
      p146LMatMul p146T1G1 (p146LHerm p146T1G1) = p146LScaleI 16 ∧
@@ -437,10 +438,10 @@ public theorem phase146_g13824_generators_parabolicH_sig22_and_qk_orb10_theorem 
   intro f1 f2
   positivity
 
--- === BÖLÜM 2: KESİN KARAKTERİSTİK-0 `3 / 3` KODAIRA–SPENCER PERİYOT RANKI ===
+-- === SECTION 2: EXACT CHARACTERISTIC-0 `3 / 3` KODAIRA–SPENCER PERIOD RANK ===
 
-/-- `(u_q, v_q) = (2, 3)` (`λ = 7595/2187, q = 155/324`) noktasında satır-temizlenmiş
-kesin tamsayı `3 × 3` Kodaira–Spencer matrisi `M₃_clean` (`P146L` üzerinde). -/
+/-- Row-cleared exact integer `3 × 3` Kodaira–Spencer matrix `M₃_clean` (over `P146L`)
+at the point `(u_q, v_q) = (2, 3)` (`λ = 7595/2187, q = 155/324`). -/
 public def p146KSM3Clean : Matrix (Fin 3) (Fin 3) P146L :=
   ![
     ![(4060225, 0, 0, 0), (-326430, 0, 0, 0), (-1417176, 0, 0, 0)],
@@ -448,7 +449,7 @@ public def p146KSM3Clean : Matrix (Fin 3) (Fin 3) P146L :=
     ![(0, 0, 0, 0),       (0, 0, 0, 2015),    (0, 0, 0, 15876)]
   ]
 
-/-- `M₃_clean` matrisinin `s₆ ∈ ℂ` (`s₆² = 6`) gömümü ile `M₃(ℂ)` üzerine kaldırılması. -/
+/-- Lifting of the matrix `M₃_clean` onto `M₃(ℂ)` via the embedding `s₆ ∈ ℂ` (`s₆² = 6`). -/
 public def p146KSM3Complex (s6 : ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=
   ![
     ![(4060225 : ℂ), (-326430 : ℂ), (-1417176 : ℂ)],
@@ -456,10 +457,10 @@ public def p146KSM3Complex (s6 : ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=
     ![0,             2015 * s6,     15876 * s6]
   ]
 
-/-- **Faz 146 Teorem 2 (`146-THM-CASE2-A8-3D`, Bölüm II — Char-0 `3/3` KS Rankı):**
-`M₃_clean` determinantı `LInt` üzerinde `(1145127669192000, 0, 0, 0) ≠ 0`, `ℚ` ölçekli
-determinantı `233667633743375 / 3³⁰`, düğüm Fay kalıntısı `M_q = I₂ > 0`, ve her `s₆² = 6`
-için `ℂ` üzerinde `det(M₃_ℂ) = 1145127669192000 ≠ 0`, `Function.Bijective` ve
+/-- **Phase 146 Theorem 2 (`146-THM-CASE2-A8-3D`, Part II — Char-0 `3/3` KS Rank):**
+The determinant of `M₃_clean` over `LInt` is `(1145127669192000, 0, 0, 0) ≠ 0`, its `ℚ`-scaled
+determinant is `233667633743375 / 3³⁰`, the nodal Fay residue is `M_q = I₂ > 0`, and for every `s₆² = 6`
+over `ℂ`, `det(M₃_ℂ) = 1145127669192000 ≠ 0`, `Function.Bijective`, and
 `Module.finrank ℂ (LinearMap.range M₃_ℂ.mulVecLin) = 3`. -/
 public theorem phase146_g13824_char0_ks_rank3_and_mq_posdef_theorem :
     p146LDet3 p146KSM3Clean = (1145127669192000, 0, 0, 0) ∧
@@ -499,15 +500,15 @@ public theorem phase146_g13824_char0_ks_rank3_and_mq_posdef_theorem :
     rw [hRange, finrank_top, Module.finrank_fin_fun]
   exact ⟨hDetC, hDetNe, hBij, hRk⟩
 
--- === BÖLÜM 3: `ℤ[ζ₂₄]` `87/87` `m = 1` BRAUER-5, EŞLİ-KARŞIT-ÜS SCHOEN VE `9/9` DARALTMA ===
+-- === SECTION 3: `ℤ[ζ₂₄]` `87/87` `m = 1` BRAUER-5, PAIRED-OPPOSITE-EXPONENT SCHOEN, AND `9/9` REDUCTION ===
 
-/-- `G₁₃₈₂₄` (`13,824`, `87` eşlenik sınıfı = `27` tek çift + `33` öz-karşıt sıfır sınıf)
-üzerinde `27` tek çift sınıfın büyüklükleri (`2 · ∑ = 7,020`, `33` öz-karşıt toplamı `6,804`). -/
+/-- Sizes of the `27` odd pairs of classes on `G₁₃₈₂₄` (`13,824`, `87` conjugacy classes = `27` odd pairs + `33` self-opposite zero classes)
+(`2 · ∑ = 7,020`, sum of the `33` self-opposite classes `6,804`). -/
 public def p146G13824OddClassSizes : Fin 27 → ℕ :=
   ![192, 64, 24, 36, 16, 1, 144, 96, 12, 576, 192, 72, 108, 48,
     3, 432, 288, 36, 384, 128, 48, 72, 32, 2, 288, 192, 24]
 
-/-- `ℤ[ζ₂₄]` (`φ(24) = 8`) üzerinde `χ = ρ₂ ⊗ V₄` karakterinin `27` tek çiftteki değerleri. -/
+/-- Values of the character `χ = ρ₂ ⊗ V₄` over `ℤ[ζ₂₄]` (`φ(24) = 8`) on the `27` odd pairs. -/
 public def p146G13824ChiOdd27 : Fin 27 → Fin 8 → ℤ :=
   ![
     ![-2, 0, 0, 0, 0, 0, 0, 0],
@@ -539,8 +540,8 @@ public def p146G13824ChiOdd27 : Fin 27 → Fin 8 → ℤ :=
     ![0, 2, 0, -2, 0, -2, 0, 0]
   ]
 
-/-- Rapor 05 Brauer-5 kaldırması `K_j = C₆ ∘ H_j` (`j = 0..4`, katsayılar `[-1, 1, 1, 1, -1]`)
-terim `0` (`|K₀| = 36`, `g(B₀) = 201`, `n₀ = 220`). -/
+/-- Report 05 Brauer-5 lifting `K_j = C₆ ∘ H_j` (`j = 0..4`, coefficients `[-1, 1, 1, 1, -1]`)
+term `0` (`|K₀| = 36`, `g(B₀) = 201`, `n₀ = 220`). -/
 public def p146Brauer5T0 : Fin 27 → Fin 8 → ℤ :=
   ![
     ![0, 0, 0, 0, 0, 0, 0, 0],
@@ -700,8 +701,8 @@ public def p146Brauer5T4 : Fin 27 → Fin 8 → ℤ :=
     ![0, 4, 0, -4, 0, -4, 0, 0]
   ]
 
-/-- `G₁₃₈₂₄`'ün `9` tek indirgenemez temsilinin (`τ = ρ₂ ⊗ η`) `dim_ℂ(M_τ)` ve `5`-terim
-çokluk matrisi `[j₀(-), j₁(+), j₂(+), j₃(+), j₄(-)]`. -/
+/-- `dim_ℂ(M_τ)` and `5`-term multiplicity matrix `[j₀(-), j₁(+), j₂(+), j₃(+), j₄(-)]`
+of the `9` odd irreducible representations (`τ = ρ₂ ⊗ η`) of `G₁₃₈₂₄`. -/
 public def p146Odd9DimM : Fin 9 → ℤ :=
   ![4, 12, 12, 4, 16, 48, 32, 36, 36]
 
@@ -709,7 +710,7 @@ public def p146Odd9DimM : Fin 9 → ℤ :=
 public def p146Odd9FS : Fin 9 → ℤ :=
   ![0, 0, 0, 0, -1, -1, -1, 0, 0]
 
-/-- `9 × 5` çokluk matrisi `m_j(τ)` (`τ = 3` hedef `χ = ρ₂ ⊗ V₄`). -/
+/-- `9 × 5` multiplicity matrix `m_j(τ)` (`τ = 3` target `χ = ρ₂ ⊗ V₄`). -/
 public def p146Odd9Mults : Fin 9 → Fin 5 → ℤ :=
   ![
     ![1, 0, 1, 0, 0],
@@ -727,7 +728,7 @@ public def p146Odd9Mults : Fin 9 → Fin 5 → ℤ :=
 public def p146Brauer5TwoN0 : Fin 5 → ℤ :=
   ![440, 96, 128, 336, 116]
 
-/-- İki bit-maskesi `m₁, m₂` arasındaki dış-cebir ters-sıralama (inversion) paritesi (`n ≤ 8`). -/
+/-- Exterior-algebra inversion parity between two bitmasks `m₁, m₂` (`n ≤ 8`). -/
 public def p146MaskInvParity (m1 m2 : ℕ) : Bool :=
   (List.range 8).foldl (fun acc i ↦
     if (m1 >>> i) &&& 1 = 1 then
@@ -736,7 +737,7 @@ public def p146MaskInvParity (m1 m2 : ℕ) : Bool :=
       xor acc (cnt % 2 = 1)
     else acc) false
 
-/-- Seyrek bit-maske dış-cebir çarpımı `a ∧ b` (`List (ℕ × ℤ)`). -/
+/-- Sparse bitmask exterior-algebra product `a ∧ b` (`List (ℕ × ℤ)`). -/
 public def p146Wedge (a b : List (ℕ × ℤ)) : List (ℕ × ℤ) :=
   let raw := a.flatMap fun (m1, c1) ↦
     b.filterMap fun (m2, c2) ↦
@@ -762,9 +763,9 @@ public def p146Gam6R : List (ℕ × ℤ) := [(12, 1)]
 public def p146Gam8L2 : List (ℕ × ℤ) := [(195, 1)]
 public def p146Gam8R0 : List (ℕ × ℤ) := [(60, 1)]
 
-/-- **Faz 146 Teorem 3 (`146-THM-CASE2-A8-3D`, Bölüm III — `ℤ[ζ₂₄]` Brauer-5, Schoen & Daraltma):**
-`87/87` sınıf `m = 1` kimliği, `5/5` eşli-karşıt-üs & `g(B_j) ≥ 37` Schoen sertifikası, `9/9`
-tek indirgenemez temsil denklemleri (tüm Tip-III `FS = -1` dengeli), ve dış-cebir daraltma. -/
+/-- **Phase 146 Theorem 3 (`146-THM-CASE2-A8-3D`, Part III — `ℤ[ζ₂₄]` Brauer-5, Schoen & Reduction):**
+`87/87` class `m = 1` identity, `5/5` paired-opposite-exponent & `g(B_j) ≥ 37` Schoen certificate, `9/9`
+odd irreducible representation equations (all Type-III `FS = -1` balanced), and exterior-algebra reduction. -/
 public theorem phase146_g13824_brauer5_z24_87classes_paired_schoen_and_contraction_theorem :
     (∀ c : Fin 27, ∀ d : Fin 8,
       -p146Brauer5T0 c d + p146Brauer5T1 c d + p146Brauer5T2 c d +
@@ -806,7 +807,7 @@ public theorem phase146_g13824_brauer5_z24_87classes_paired_schoen_and_contracti
   refine ⟨hB5, ⟨hSz, by norm_num, ⟨by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num⟩, fun n e ↦ by ring⟩, hOdd, hExt⟩
 
--- === BÖLÜM 4: DURUM-II `G`-ÖRTÜ TAVANLARI VE MARKMAN RM `A₄` HIGGS-BÖLÜNME ENGELİ ===
+-- === SECTION 4: CASE-II `G`-COVER CEILINGS AND MARKMAN RM `A₄` HIGGS-SPLITTING OBSTRUCTION ===
 
 /-- `i_{Θ*} E₂` üzerindeki izsiz `2 × 2` Higgs matrisi `Ψ_g = g I₂ - s ⊗ f` (`f(s) = 2 g`):
 `![![g - s₀ f₀, -s₀ f₁], ![-s₁ f₀, g - s₁ f₁]]`. -/
@@ -814,11 +815,11 @@ public def p146HiggsPsi {R : Type} [CommRing R] (g s0 s1 f0 f1 : R) :
     Matrix (Fin 2) (Fin 2) R :=
   ![![g - s0 * f0, -(s0 * f1)], ![-(s1 * f0), g - s1 * f1]]
 
-/-- **Faz 146 Teorem 4 (`146-THM-CASE2-CEILINGS` + `146-THM-RM-A4-HIGGS`):**
-Evrensel Schur-indeks-2 `G`-örtü tavanları (`N ≤ d + 2`, `2.A₄ ∘ G₂₄` `N ≤ 5`, `G₁₃₈₂₄` `[2⁶]`
-imkânsızlığı ve saf 2-altgrup `m = 2/6` engeli) + Markman (`arXiv:2509.23079`) RM `A₄` `Sec₄`
-kafes sınırı (`χ_min ≥ 64 > 14`, kaymasız `4 d_F ≥ 20 > 14`) ve `D = 5, r = 2, χ = 12`
-Hartshorne–Serre `E₂` izsiz Higgs-bölünme engeli (`tr Ψ_g = 0, det Ψ_g = -g²`,
+/-- **Phase 146 Theorem 4 (`146-THM-CASE2-CEILINGS` + `146-THM-RM-A4-HIGGS`):**
+Universal Schur-index-2 `G`-cover ceilings (`N ≤ d + 2`, `2.A₄ ∘ G₂₄` `N ≤ 5`, `G₁₃₈₂₄` `[2⁶]`
+impossibility, and pure 2-subgroup `m = 2/6` obstruction) + Markman (`arXiv:2509.23079`) RM `A₄` `Sec₄`
+lattice bound (`χ_min ≥ 64 > 14`, shift-free `4 d_F ≥ 20 > 14`) and `D = 5, r = 2, χ = 12`
+Hartshorne–Serre `E₂` traceless Higgs-splitting obstruction (`tr Ψ_g = 0, det Ψ_g = -g²`,
 `ext¹ ≥ 11 ⇒ ext² ≥ 32 > 28`). -/
 public theorem phase146_case2_gcover_ceilings_and_rm_a4_higgs_obstruction_theorem :
     ((∀ d N : ℕ, 2 * N ≤ 2 * d + 4 → N ≤ d + 2) ∧
@@ -854,7 +855,7 @@ public theorem phase146_case2_gcover_ceilings_and_rm_a4_higgs_obstruction_theore
       simp only [p146HiggsPsi, Matrix.cons_val_zero, Matrix.cons_val_one]
       linear_combination g * (-hsf)
 
--- === BÖLÜM 5: AÇIK FANO 6-KATLI `X₄⁶` (`141D`, `A₃^*/A₃` KOSET TABANLARI) VE `K3 ↪ K3^[3]` ===
+-- === SECTION 5: EXPLICIT FANO 6-FOLD `X₄⁶` (`141D`, `A₃^*/A₃` COSET BASES) AND `K3 ↪ K3^[3]` ===
 
 /-- `A₃` Cartan matrisi `C_{A₃}` ve `4 · C_{A₃}⁻¹`. -/
 public def p146CartanA3 : Matrix (Fin 3) (Fin 3) ℤ :=
@@ -863,11 +864,11 @@ public def p146CartanA3 : Matrix (Fin 3) (Fin 3) ℤ :=
 public def p146CartanA3Inv4 : Matrix (Fin 3) (Fin 3) ℤ :=
   ![![3, 2, 1], ![2, 4, 2], ![1, 2, 3]]
 
-/-- `A₃^*` ölçekli kuadratik formu `4 · χ_alg(u) = uᵀ (4 C_{A₃}⁻¹) u`. -/
+/-- Scaled quadratic form on `A₃^*`: `4 · χ_alg(u) = uᵀ (4 C_{A₃}⁻¹) u`. -/
 public def p146A3DualForm4 (u : Fin 3 → ℤ) : ℤ :=
   ∑ i : Fin 3, ∑ j : Fin 3, u i * p146CartanA3Inv4 i j * u j
 
-/-- Rapor 51'deki `9` düzgün 3-katlının `(d, 4|γ|², 4χ, 4·excess)` sertifika tablosu. -/
+/-- Certificate table `(d, 4|γ|², 4χ, 4·excess)` for the `9` smooth 3-folds in Report 51. -/
 public def p146Ku9FoldsTable : Fin 9 → ℤ × ℤ × ℤ × ℤ :=
   ![
     (1,  81,  84,  0),
@@ -881,18 +882,18 @@ public def p146Ku9FoldsTable : Fin 9 → ℤ × ℤ × ℤ × ℤ :=
     (16, 256, 288, 32)
   ]
 
-/-- `A₃^*/A₃ ≅ ℤ/4ℤ` koset tabanı (4 ile ölçeklenmiş): `0 ↦ 0, 1 ↦ 3, 2 ↦ 4, 3 ↦ 3`. -/
+/-- `A₃^*/A₃ ≅ ℤ/4ℤ` coset basis (scaled by 4): `0 ↦ 0, 1 ↦ 3, 2 ↦ 4, 3 ↦ 3`. -/
 public def p146A3CosetFloor4 (d : ℤ) : ℤ :=
   match d % 4 with
   | 0 => 0
   | 2 => 4
   | _ => 3
 
-/-- **Faz 146 Teorem 5 (`146-THM-X46-141D-KU-A3`):**
-İlk açık Fano 6-katlı `X₄⁶ ⊂ ℙ⁷` (`141D` `X₄⁶/ℤ₂` vs lineer `128D` `Bl_{W_CY4}(ℙ³×ℙ³)`),
-**evrensel `∀ u : Fin 3 → ℤ` `A₃^*/A₃` koset-taban teoremi** (`{0: 0, 1: 3/4, 2: 1, 3: 3/4}` +
-`9/9` düzgün 3-katlı fazlalık sertifikası) ve `K3 ↪ K3^{[3]}` HRR (`15 q³, 108 q², 3120 q`,
-`e = 3200`, kare-olmayan `D = 3`). -/
+/-- **Phase 146 Theorem 5 (`146-THM-X46-141D-KU-A3`):**
+First explicit Fano 6-fold `X₄⁶ ⊂ ℙ⁷` (`141D` `X₄⁶/ℤ₂` vs linear `128D` `Bl_{W_CY4}(ℙ³×ℙ³)`),
+**universal `∀ u : Fin 3 → ℤ` `A₃^*/A₃` coset-basis theorem** (`{0: 0, 1: 3/4, 2: 1, 3: 3/4}` +
+`9/9` smooth 3-fold excess certificate), and `K3 ↪ K3^{[3]}` HRR (`15 q³, 108 q², 3120 q`,
+`e = 3200`, non-square `D = 3`). -/
 public theorem phase146_x4_sixfold_141d_ku_a3_coset_and_k3_in_k33_theorem :
     ((175 - 34 = 141 ∧ 2 * 125 + 537 = 787 ∧ 141 > 110 ∧ 787 > 669) ∧
      ((-5 + 2 : ℤ) = -3 ∧ (-3 + 2 : ℤ) = -1) ∧
@@ -979,14 +980,14 @@ public theorem phase146_x4_sixfold_141d_ku_a3_coset_and_k3_in_k33_theorem :
     ⟨fun q ↦ by ring, ⟨by norm_num, by norm_num, by norm_num⟩,
       ⟨by norm_num, by norm_num⟩, hNotSq3⟩⟩
 
--- === BÖLÜM 6: FAZ 146 BİRLEŞİK ANA SENTEZ TEOREMİ ===
+-- === SECTION 6: PHASE 146 UNIFIED MASTER SYNTHESIS THEOREM ===
 
-/-- **Faz 146 (Rapor 52) Birleşik Ana Sentez Teoremi:**
-`G₁₃₈₂₄` 3B Hodge-jenerik Durum-II `Q_K`-abelyen 8-katlı `A₈` tam Hodge Varsayımı kapanışını
-(üreteçler + `(2,2)` `H_par` + `10/10` `Q_K^×` yörünge + char-0 `3/3` KS + `87/87` `m=1`
-`ℤ[ζ₂₄]` Brauer-5 + `5/5` eşli-karşıt-üs Schoen + `9/9` dış-cebir daraltma), evrensel
-Durum-II tavanlarını, Markman RM `A₄` Higgs-bölünme engelini ve açık Fano `X₄⁶` / `K3^[3]`
-teoremlerini tek çekirdek teoreminde birleştirir. -/
+/-- **Phase 146 (Report 52) Unified Master Synthesis Theorem:**
+Combines the full Hodge Conjecture closure of the `G₁₃₈₂₄` 3D Hodge-generic Case-II `Q_K`-abelian 8-fold `A₈`
+(generators + `(2,2)` `H_par` + `10/10` `Q_K^×` orbit + char-0 `3/3` KS + `87/87` `m=1`
+`ℤ[ζ₂₄]` Brauer-5 + `5/5` paired-opposite-exponent Schoen + `9/9` exterior-algebra reduction), universal
+Case-II ceilings, the Markman RM `A₄` Higgs-splitting obstruction, and the explicit Fano `X₄⁶` / `K3^[3]`
+theorems into a single core theorem. -/
 public theorem phase146_case2_qk_a8_g13824_master_synthesis :
     (p146LMatMul (p146LMatMul p146T1P276 p146T1HPar6) (p146LHerm p146T1P276) = p146T1Diag ∧
      p146LDet4 p146T1HPar6 = (2 * 6 ^ 4, 0, 0, 0) ∧

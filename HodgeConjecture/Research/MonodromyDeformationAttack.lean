@@ -8,57 +8,58 @@ module
 public import HodgeConjecture.Research.ProductDiagonalAttack
 
 /-!
-# Faz 32: Hodge İdempotentleri, Büyük Monodromi ve Deformasyon / Özelleştirme Katılığı
+# Phase 32: Hodge Idempotents, Large Monodromy, and Deformation / Specialization Rigidity
 # (`MonodromyDeformationAttack`)
 
-Bu bağımsız araştırma modülü, Faz 27–31 dosyalarının hiçbirine dokunmadan **Seçenek 1**'i
-(**Dal B** saldırısı: `End_Hdg(K(X))`, büyük monodromi ve deformasyon / özelleştirme katılığı)
-biçimselleştirir:
+This standalone research module formalizes **Option 1** (**Branch B** attack:
+`End_Hdg(K(X))`, large monodromy, and deformation / specialization rigidity) without touching
+any of the Phase 27–31 files:
 
-1. **`K(X)` Üzerinde Hodge Endomorfizmaları ve Öz-Eşlenik İdempotent Engeli (`BÖLÜM 1`)**:
-   - Herhangi bir saf `ℚ`-Hodge yapısı `V` üzerinde `HodgeEndomorphism V` (karmaşıklaştırması tüm
-     `H^{r, k - r}` parçalarını koruyan `ℚ`-lineer dönüşümler) tanımlanır.
-   - `K(X) = Phantom_{2m}(X) ⊕⊥ T_{tr}(X)` ayrışımının `Phantom_{2m}(X)` üzerine dik izdüşümü
-     `phantomKernelIdempotent` olarak açıkça inşa edilir ve bunun `K(X)` üzerinde **öz-eşlenik
-     idempotent bir Hodge endomorfizması** olduğu kanıtlanır
+1. **Hodge Endomorphisms on `K(X)` and Self-Adjoint Idempotent Obstruction (`SECTION 1`)**:
+   - Defines `HodgeEndomorphism V` on any pure `ℚ`-Hodge structure `V` (`ℚ`-linear maps whose
+     complexification preserves all `H^{r, k - r}` pieces).
+   - Explicitly constructs the orthogonal projection onto `Phantom_{2m}(X)` in the decomposition
+     `K(X) = Phantom_{2m}(X) ⊕⊥ T_{tr}(X)` as `phantomKernelIdempotent` and proves it is a
+     **self-adjoint idempotent Hodge endomorphism** on `K(X)`
      (`phantomKernelIdempotent_spec`).
    - **`phantomProjector_eq_zero_of_no_nontrivial_hodgeIdempotent_on_kernel`**:
-     `T_{tr}(X) ≠ ⊥` sağlayan (özellikle `H^{2m, 0}(X) ≠ 0` olan **HER**) indirgenemez `2m`-katlıda
-     `K(X)` üzerinde önemsiz-olmayan öz-eşlenik Hodge idempotenti yoksa (ör. `End_Hdg(K(X))` bir
-     bölüm cebiri — `ℚ`, CM cismi veya kuaterniyon bölme cebiri — ise), **`(Π_{Phantom})_* = 0`
-     koşulsuz olarak kanıtlanır**!
-   - Faz 29'un baskılama teoremiyle birleştirilerek bu tür bir `W^{2m}` tarafından baskılanan her
-     `X^{2m}` üzerinde `(Π_{Phantom}(e_X))_* = 0` elde edilir
+     For **EVERY** irreducible `2m`-fold satisfying `T_{tr}(X) ≠ ⊥` (in particular with
+     `H^{2m, 0}(X) ≠ 0`), if `K(X)` has no non-trivial self-adjoint Hodge idempotent (e.g., if
+     `End_Hdg(K(X))` is a division algebra — `ℚ`, a CM field, or a quaternion division algebra),
+     then **`(Π_{Phantom})_* = 0` is proved unconditionally**!
+   - Combining with the Phase 29 domination theorem yields `(Π_{Phantom}(e_X))_* = 0` on every
+     `X^{2m}` dominated by such a `W^{2m}`
      (`phantomProjector_eq_zero_of_dominated_by_no_hodgeIdempotent`).
-2. **Büyük Monodromi ve Sabit-Kısım Sönme Teoremleri (`BÖLÜM 2`)**:
-   - `MonodromyRepOnKernel`: Bir `G` grubunun `K(X)` üzerinde polarizasyonu koruyan doğrusal
-     monodromi gösterimi.
+2. **Large Monodromy and Fixed-Part Vanishing Theorems (`SECTION 2`)**:
+   - `MonodromyRepOnKernel`: Linear polarization-preserving monodromy representation of a group `G`
+     on `K(X)`.
    - **`phantomProjector_eq_zero_of_monodromy_fixes_phantom_and_no_fixed`**:
-     Deligne–André rejimi (çok genel lifte `Phantom` sınıfları monodromi-sabit, ancak `K(X)` içinde
-     sıfırdan farklı `G`-sabit vektör yok) altında **`(Π_{Phantom})_* = 0`** ve böyle bir `W^{2m}`
-     tarafından baskılanan her `X^{2m}` üzerinde **`(Π_{Phantom}(e_X))_* = 0`** koşulsuz kanıtlanır.
-   - **`phantomProjector_eq_zero_of_irreducible_monodromy_on_kernel`**: `K(X)` indirgenemez bir
-     `G`-gösterimiyse ve `G` üzerinde `K(X)` önemsiz etki etmiyorsa (`∃ g v, ρ g v ≠ v`),
-     `G`-sabit her hayalet sınıfı sıfırdır.
-3. **Homolojik Lif Deformasyonu ve Öz-Kesişim Korunumu (`BÖLÜM 3`)**:
-   - `HomologousFiberPair`: Aynı pürüzsüz projektif `(2m + r)`-katlı toplam uzay `𝒳` içinde
-     `(i_s)_*(1_{X_s}) = (i_0)_*(1_{X_0})` sağlayan herhangi iki pürüzsüz projektif `2m`-katlı lif
-     `i_0 : X_0 ↪ 𝒳` ve `i_s : X_s ↪ 𝒳`.
-   - **`homologousFiber_selfPairing_eq`**: Yayılan her global sınıf `α̃ ∈ H^{2m}(𝒳, ℚ)` için
-     öz-kesişim tam olarak korunur:
+     Under the Deligne–André regime (`Phantom` classes are monodromy-invariant on a very general
+     fiber, yet there is no non-zero `G`-invariant vector in `K(X)`), **`(Π_{Phantom})_* = 0`** and
+     **`(Π_{Phantom}(e_X))_* = 0`** on every `X^{2m}` dominated by such a `W^{2m}` are proved
+     unconditionally.
+   - **`phantomProjector_eq_zero_of_irreducible_monodromy_on_kernel`**: If `K(X)` is an irreducible
+     `G`-representation and `G` acts non-trivially on `K(X)` (`∃ g v, ρ g v ≠ v`), then every
+     `G`-invariant phantom class is zero.
+3. **Homological Fiber Deformation and Self-Intersection Preservation (`SECTION 3`)**:
+   - `HomologousFiberPair`: Any two smooth projective `2m`-fold fibers `i_0 : X_0 ↪ 𝒳` and
+     `i_s : X_s ↪ 𝒳` inside the same smooth projective `(2m + r)`-fold total space `𝒳` satisfying
+     `(i_s)_*(1_{X_s}) = (i_0)_*(1_{X_0})`.
+   - **`homologousFiber_selfPairing_eq`**: For every spreading global class `α̃ ∈ H^{2m}(𝒳, ℚ)`,
+     the self-intersection is preserved exactly:
      `⟨i_s^* α̃, i_s^* α̃⟩_{X_s} = ⟨i_0^* α̃, i_0^* α̃⟩_{X_0}`!
-   - **`homologousFiber_gysin_pairing_eq`**: Her `w_0 ∈ H^{2m}(X_0)`, `w_s ∈ H^{2m}(X_s)` için
-     `(i_0)_*(w_0) = (i_s)_*(w_s)` ise `⟨w_s, i_s^* α̃⟩_{X_s} = ⟨w_0, i_0^* α̃⟩_{X_0}`!
-4. **Varyasyonel Özelleştirme Transferi ve Engelli Döngü İkilemi (`BÖLÜM 4`)**:
-   - **`phantom_eq_zero_of_homologous_spread_to_coniveauOne_transfer`**: `α ∈ Phantom_{2m}(X_0)`
-     sınıfı `α̃ ∈ H^{2m}(𝒳)` ile bir `X_s` lifine yayılıyorsa ve `i_s^* α̃` sınıfını tespit eden
-     bir `w_s ∈ N^1_sm H^{2m}(X_s)` sınıfı `X_0`'daki bir `w_0 ∈ N^1_sm H^{2m}(X_0)` sınıfına
-     homolojik olarak aktarılabiliyorsa (`(i_0)_*(w_0) = (i_s)_*(w_s)`), **`α = 0` zorunludur**!
-   - **`phantom_forces_obstructed_coniveauOne_or_isolated_hodgeLocus`**: Bir hayalet sınıfı
-     `α ≠ 0` herhangi bir hayaletsiz life (`Phantom(X_s) = 0`) yayılabiliyorsa, `X_s` üzerinde
-     **homolojik olarak `X_0`'daki `N^1_sm` içine taşınamayan (engelli / obstructed)** bir
-     `w_s ∈ N^1_sm H^{2m}(X_s)` sınıfı doğurmak zorundadır — tam olarak Grothendieck'in açık
-     Varyasyonel Hodge Varsayımı sınırı!
+   - **`homologousFiber_gysin_pairing_eq`**: For any `w_0 ∈ H^{2m}(X_0)`, `w_s ∈ H^{2m}(X_s)`, if
+     `(i_0)_*(w_0) = (i_s)_*(w_s)`, then `⟨w_s, i_s^* α̃⟩_{X_s} = ⟨w_0, i_0^* α̃⟩_{X_0}`!
+4. **Variational Specialization Transfer and Obstructed Cycle Dilemma (`SECTION 4`)**:
+   - **`phantom_eq_zero_of_homologous_spread_to_coniveauOne_transfer`**: If a class
+     `α ∈ Phantom_{2m}(X_0)` spreads to a fiber `X_s` via `α̃ ∈ H^{2m}(𝒳)` and a class
+     `w_s ∈ N^1_sm H^{2m}(X_s)` detecting `i_s^* α̃` can be homologically transferred to a class
+     `w_0 ∈ N^1_sm H^{2m}(X_0)` on `X_0` (`(i_0)_*(w_0) = (i_s)_*(w_s)`), then **`α = 0` is forced**!
+   - **`phantom_forces_obstructed_coniveauOne_or_isolated_hodgeLocus`**: If a phantom class
+     `α ≠ 0` can spread to any phantom-free fiber (`Phantom(X_s) = 0`), then it must generate a
+     class `w_s ∈ N^1_sm H^{2m}(X_s)` on `X_s` that is **homologically obstructed from being
+     transferred into `N^1_sm` on `X_0`** — precisely the open boundary of Grothendieck's
+     Variational Hodge Conjecture!
 -/
 
 @[expose] public section
@@ -73,7 +74,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === YEREL YARDIMCILAR (Orta Eşleşme ve Gysin İz İndirgemesi) ===
+-- === LOCAL HELPERS (Middle Pairing and Gysin Trace Reduction) ===
 
 section LocalDeformationHelpers
 
@@ -146,7 +147,7 @@ private lemma mda_primitivePolarization_form_eq {X : Scheme.{u}} {m : ℕ}
 
 end LocalDeformationHelpers
 
--- === BÖLÜM 1: K(X) Üzerinde Hodge Endomorfizmaları ve Öz-Eşlenik İdempotent Engeli ===
+-- === SECTION 1: Hodge Endomorphisms on K(X) and Self-Adjoint Idempotent Obstruction ===
 
 section HodgeEndomorphismIdempotentObstruction
 
@@ -463,7 +464,7 @@ theorem phantomProjector_eq_zero_of_dominated_by_no_hodgeIdempotent {W X : Schem
 
 end HodgeEndomorphismIdempotentObstruction
 
--- === BÖLÜM 2: Büyük Monodromi ve Sabit-Kısım Sönme Teoremleri ===
+-- === SECTION 2: Large Monodromy and Fixed-Part Vanishing Theorems ===
 
 section BigMonodromyVanishing
 
@@ -552,7 +553,7 @@ theorem phantomProjector_eq_zero_of_irreducible_monodromy_on_kernel {G : Type*} 
 
 end BigMonodromyVanishing
 
--- === BÖLÜM 3: Homolojik Lif Deformasyonu ve Öz-Kesişim Korunumu ===
+-- === SECTION 3: Homological Fiber Deformation and Self-Intersection Preservation ===
 
 section HomologousFiberDeformation
 
@@ -702,7 +703,7 @@ theorem homologousFiber_gysin_pairing_eq {X₀ Xₛ : Scheme.{u}} {m r : ℕ}
 
 end HomologousFiberDeformation
 
--- === BÖLÜM 4: Varyasyonel Özelleştirme Transferi ve Engelli Döngü İkilemi ===
+-- === SECTION 4: Variational Specialization Transfer and Obstructed Cycle Dilemma ===
 
 section VariationalSpecializationObstruction
 

@@ -36,7 +36,7 @@ open CategoryTheory AlgebraicGeometry HodgeConjecture HodgeConjecture.Cycles
 
 universe u
 
--- === BÖLÜM 1: Voisin Köşegen Ayrışması ve Alt-Çeşit Desteği Paketi ===
+-- === SECTION 1: Voisin Diagonal Decomposition and Subvariety Support Package ===
 
 /-- **Voisin Diagonal Support Package (Zero-Free-Field)**: models a cohomological decomposition
 of the diagonal on `X / Spec ℂ` at codimension `p`, factoring every canonical Hodge class
@@ -101,7 +101,7 @@ theorem clayHodgeConjectureAt_of_diagonal_support_dim_le_three
   clayHodgeConjectureAt_of_diagonal_support D
     (clayHodgeConjecture_of_dim_le_three D.supportDim D.supportToSpecC axY hdimY q)
 
--- === BÖLÜM 2: Dallanmamış Kohomoloji (Unramified Cohomology) Engel İkiliği ===
+-- === SECTION 2: Unramified Cohomology Obstruction Duality ===
 
 /-- **Unramified Cohomology Obstruction** (Colliot-Thélène–Voisin pattern, zero-free-field):
 a `ℚ`-linear invariant `nrEval : H^{2p}_sing(X(ℂ), ℚ) →ₗ[ℚ] NRTarget` vanishing on every canonical
@@ -154,7 +154,7 @@ theorem refutes_hodge_and_diagonal_of_unramified_obstruction
     not_satisfiesClayHodgeConjectureAt_of_obstruction U.toObstructionInvariant hα hne
   refine ⟨hfail, fun q D hY ↦ hfail (clayHodgeConjectureAt_of_diagonal_support D hY)⟩
 
--- === BÖLÜM 3: Projektif 4-Katlılarda (X_d ⊂ ℙ⁵, d ≥ 5) İlkel (Primitive) Ayrışma İndirgemesi ===
+-- === SECTION 3: Primitive Decomposition Reduction on Projective 4-Folds (X_d ⊂ ℙ⁵, d ≥ 5) ===
 
 /-- **Fourfold Primitive Cohomology Splitting** (`H⁴(X, ℚ) = ℚ · h² ⊕ P⁴(X)`, zero-free-field):
 Packages a smooth projective fourfold `X / Spec ℂ` (`d = 4`) whose middle cohomology splits into

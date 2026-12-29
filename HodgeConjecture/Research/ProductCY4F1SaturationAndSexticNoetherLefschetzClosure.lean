@@ -8,44 +8,44 @@ module
 public import HodgeConjecture.Research.NonSplitWeilSixfoldsAndCyclotomicCY4Closure
 
 /-!
-# Faz 73-A (Rapor 16): Evrensel Galois-Eşli `F¹`-Doygunluk, 7 Yeni Çarpım CY4,
-# `X₆ ⊂ ℙ⁵` Evrensel `Aut(X₆) = {1}` Sınırı, BKU Eşiği & Horrocks–Mumford Monadı
+# Phase 73-A (Report 16): Universal Galois-Coupled `F¹`-Saturation, 7 New Product CY4s,
+# `X₆ ⊂ ℙ⁵` Universal `Aut(X₆) = {1}` Bound, BKU Threshold & Horrocks–Mumford Monad
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`,
-`0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`, sıfır No-Go!),
-Faz 73-A'nın kesin sıfır-kayan-nokta doğrulanmış pozitif sonuçlarını biçimselleştirir:
+This standalone research module **without defining any new `structure`** (`0 structure`,
+`0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, zero No-Go!),
+formalizes the exact zero-floating-point verified positive results of Phase 73-A:
 
-1. **Bölüm 1 — Evrensel Galois-Eşli 1. Mertebe IVHS & İkili Sıfırlayıcı Motoru**:
-   - `galois_coupled_first_order_ivhs_hodge_eq_bot`: Her ağırlık-`2p` saf `ℚ`-Hodge
-     yapısı `V`, `g`-değişmez `W` (`P(g) = 0`), yatay Hodge alt-uzayı `Hflat` ve tek
-     bir Galois-eşlenik özuzayda birebir 1. mertebe IVHS `∇` için **`W ⊓ Hflat = ⊥`**.
-   - `dual_annihilator_quotient_ivhs_injective`: `ℓ · J₃ᵀ = 0` (`ℤ`) ve `det(A) ≠ 0`
-     (`ℚ`) üzerinden sıfır-paydalı karakteristik-0 `ker(∇) = 0` kaldırması.
+1. **Section 1 — Universal Galois-Coupled First-Order IVHS & Dual Annihilator Engine**:
+   - `galois_coupled_first_order_ivhs_hodge_eq_bot`: For every weight-`2p` pure `ℚ`-Hodge
+     structure `V`, `g`-invariant `W` (`P(g) = 0`), horizontal Hodge subspace `Hflat`, and
+     first-order IVHS `∇` injective on a single Galois-conjugate eigenspace, **`W ⊓ Hflat = ⊥`**.
+   - `dual_annihilator_quotient_ivhs_injective`: Zero-denominator characteristic-0
+     `ker(∇) = 0` lifting via `ℓ · J₃ᵀ = 0` (`ℤ`) and `det(A) ≠ 0` (`ℚ`).
 
-2. **Bölüm 2 — 7 Yeni Düzgün Çarpım CY4 Ailesi (`6/6` Hiperyüzey + `2` Kodim-2 CICY4)**:
+2. **Section 2 — 7 New Smooth Product CY4 Families (`6/6` Hypersurfaces + `2` Codim-2 CICY4s)**:
    - `x34_p2p3_mds_smoothness_and_exact_char0_ivhs_closure`: `6D X_(3,4)` MDS
-     düzgünlüğü (`3×4` Vandermonde) + tek `ℓ ∈ ℤ²⁴` (`det = 5184`) ⇒ `ker(∇) = 0`.
+     smoothness (`3×4` Vandermonde) + single `ℓ ∈ ℤ²⁴` (`det = 5184`) ⇒ `ker(∇) = 0`.
    - `p1p5_13_13_exact_resultant_smoothness_and_cayley_ivhs_closure`:
-     `12D ℙ¹×ℙ⁵[(1,3),(1,3)]` bileşke düzgünlüğü + Cayley `ℓ ∈ ℤ⁹⁶` ⇒ `ker(∇) = 0`.
-   - `x224_p1p1p3_exact_char0_dual_annihilator_ivhs_closure`: `10D X_(2,2,4)` tek
-     `ℓ ∈ ℤ⁶⁴` (`max|ℓ| = 538`) + `9×9` tersinirlik ⇒ `ker(∇) = 0`.
+     `12D ℙ¹×ℙ⁵[(1,3),(1,3)]` resultant smoothness + Cayley `ℓ ∈ ℤ⁹⁶` ⇒ `ker(∇) = 0`.
+   - `x224_p1p1p3_exact_char0_dual_annihilator_ivhs_closure`: `10D X_(2,2,4)` single
+     `ℓ ∈ ℤ⁶⁴` (`max|ℓ| = 538`) + `9×9` invertibility ⇒ `ker(∇) = 0`.
    - `remaining_four_product_cy4_families_char0_kronecker_ivhs_closure`: `X_(2,3,3)`
-     (`15/15`, `18/18`), `X_(2,2,2,3)` (`33/33`), `X_(2,2,2,2,2)` (`66/66`) ve
-     `ℙ³×ℙ³[(2,2),(2,2)]` (`54/54`) Kronecker-GMP (`B = 2²⁴, p = 53`) kapanışları.
+     (`15/15`, `18/18`), `X_(2,2,2,3)` (`33/33`), `X_(2,2,2,2,2)` (`66/66`), and
+     `ℙ³×ℙ³[(2,2),(2,2)]` (`54/54`) Kronecker-GMP (`B = 2²⁴, p = 53`) closures.
 
-3. **Bölüm 3 — `X₆ ⊂ ℙ⁵` Evrensel `Aut(X₆) = {1}` Sınırı (`≤ 270`, ∀ Asal `ℓ`) & BKU**:
-   - `sextic_aut_locus_universal_bound_270`: Tüm asallar `ℓ`, sabit-olmayan `a` ve
-     karakterler `c` için `|E_c(a)| - 1 - dim C_{PGL(6)}(a) ≤ 270` (eşitlik `ℓ = 2`).
-   - `sextic_bku_sharp_atypicality_threshold_and_min_mt_codim`: `X₃..X₈` tablosu ve
-     `(1,426,1751,426,1)` yapısının tüm öz dik ayrışımları için `codim_D ≥ 427 > 426`.
+3. **Section 3 — `X₆ ⊂ ℙ⁵` Universal `Aut(X₆) = {1}` Bound (`≤ 270`, ∀ Prime `ℓ`) & BKU**:
+   - `sextic_aut_locus_universal_bound_270`: For all primes `ℓ`, non-constant `a`, and
+     characters `c`, `|E_c(a)| - 1 - dim C_{PGL(6)}(a) ≤ 270` (equality at `ℓ = 2`).
+   - `sextic_bku_sharp_atypicality_threshold_and_min_mt_codim`: `X₃..X₈` table and
+     `codim_D ≥ 427 > 426` for all proper orthogonal decompositions of `(1,426,1751,426,1)`.
 
-4. **Bölüm 4 — `k ≤ 125` Çarpık Düzlem Pozitif-Tanımlılığı, Horrocks–Mumford & 24 Yüzey**:
-   - `sextic_skew_planes_universal_gram_posdef_and_thresholds`: `∀ 1 ≤ k ≤ 125` ilkel
-     Gram pozitif-tanımlılığı, keskin `k ≤ 16` ve `Aut = {1}` eşiği `k ≤ 8`.
-   - `horrocks_mumford_monad_exact_complex_over_Z_and_sextic_24_surfaces`: `ℤ` üzerinde
-     kesin `q ∘ p = 0` Horrocks–Mumford monadı + `10` CI-olmayan ve `14` CI yüzey.
+4. **Section 4 — `k ≤ 125` Skew Plane Positive-Definiteness, Horrocks–Mumford & 24 Surfaces**:
+   - `sextic_skew_planes_universal_gram_posdef_and_thresholds`: `∀ 1 ≤ k ≤ 125` primitive
+     Gram positive-definiteness, sharp `k ≤ 16`, and `Aut = {1}` threshold `k ≤ 8`.
+   - `horrocks_mumford_monad_exact_complex_over_Z_and_sextic_24_surfaces`: Exact
+     `q ∘ p = 0` Horrocks–Mumford monad over `ℤ` + `10` non-CI and `14` CI surfaces.
 
-5. **Bölüm 5 — Ana Sentez (`product_cy4_f1_saturation_and_sextic_nl_phase73A_master_synthesis`)**.
+5. **Section 5 — Master Synthesis (`product_cy4_f1_saturation_and_sextic_nl_phase73A_master_synthesis`)**.
 -/
 
 @[expose] public section
@@ -55,16 +55,16 @@ open HodgeConjecture HodgeConjecture.Research
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Evrensel Galois-Eşli 1. Mertebe IVHS & İkili Sıfırlayıcı Motoru ===
+-- === SECTION 1: Universal Galois-Coupled First-Order IVHS & Dual Annihilator Engine ===
 
 section GaloisCoupledIVHSAndDualAnnihilator
 
-/-- **TEOREM 1A (`galois_coupled_first_order_ivhs_hodge_eq_bot`)**:
-**Evrensel Galois-Eşli 1. Mertebe IVHS / `F¹`-Doygunluk Teoremi**:
-Her ağırlık-`2p` saf `ℚ`-Hodge yapısı `V`, `H^{p,p}`'yi koruyan `g`, `g`-değişmez `W`
-(indirgenemez `P(g) = 0`), `P(ζ) = 0`, `g`-değişmez yatay Hodge alt-uzayı `Hflat` ve
-`Hflat ≤ ker ∇` sağlayan `ℂ`-lineer `∇` tek Galois-eşlenik özuzay `W_ζ ∩ H^{p,p}`
-üzerinde birebirse **`W ⊓ Hflat = ⊥`**! -/
+/-- **THEOREM 1A (`galois_coupled_first_order_ivhs_hodge_eq_bot`)**:
+**Universal Galois-Coupled First-Order IVHS / `F¹`-Saturation Theorem**:
+For every weight-`2p` pure `ℚ`-Hodge structure `V`, `g` preserving `H^{p,p}`, `g`-invariant `W`
+(irreducible `P(g) = 0`), `P(ζ) = 0`, `g`-invariant horizontal Hodge subspace `Hflat`, and
+`ℂ`-linear `∇` satisfying `Hflat ≤ ker ∇` that is injective on the single Galois-conjugate
+eigenspace `W_ζ ∩ H^{p,p}`, **`W ⊓ Hflat = ⊥`**! -/
 theorem galois_coupled_first_order_ivhs_hodge_eq_bot
     {p : ℤ} (V : PureHodgeStructure (2 * p))
     {E : Type*} [AddCommGroup E] [Module ℂ E]
@@ -106,15 +106,15 @@ theorem galois_coupled_first_order_ivhs_hodge_eq_bot
   rw [hbot] at hmem
   exact hmem
 
-/-- Seyrek `ℤ` satır vektörünün `c` bileşeni (`row` içindeki `(col, coeff)` toplamı). -/
+/-- The `c`-th component of a sparse `ℤ` row vector (sum of `(col, coeff)` entries in `row`). -/
 def sparseRowCoeff (row : List (ℕ × ℤ)) (c : ℕ) : ℤ :=
   row.foldl (fun acc cv ↦ if cv.1 == c then acc + cv.2 else acc) 0
 
-/-- Seyrek `ℤ` satır vektörü ile yoğun `ℓ : List ℤ` vektörünün kesin `ℤ` nokta çarpımı. -/
+/-- Exact `ℤ` dot product of a sparse `ℤ` row vector with a dense vector `ℓ : List ℤ`. -/
 def sparseDot (row : List (ℕ × ℤ)) (ℓ : List ℤ) : ℤ :=
   row.foldl (fun acc cv ↦ acc + cv.2 * ℓ.getD cv.1 0) 0
 
-/-- Tüm seyrek Jacobian satırlarının indekslerinin `< n3` ve `ℓ` nokta çarpımının `0` oluşu. -/
+/-- Condition that every sparse Jacobian row has indices `< n3` and dot product `0` with `ℓ`. -/
 def checkDualAnnihilator (n3 : ℕ) (j3 : List (List (ℕ × ℤ))) (ℓ : List ℤ) : Bool :=
   j3.all fun row ↦
     row.all (fun cv ↦ decide (cv.1 < n3)) && (sparseDot row ℓ == 0)
@@ -171,12 +171,12 @@ private lemma sum_sparseRowCoeff_mul_eq_sparseDot (n3 : ℕ) (ℓ : List ℤ) :
       simp [hne]
     · intro h; exact absurd (Finset.mem_univ c0) h
 
-/-- **TEOREM 1B (`dual_annihilator_quotient_ivhs_injective`)**:
-**Sıfır-Paydalı Karakteristik-0 Jacobian Bölüm-Uzayı IVHS Birebirlik Teoremi**:
-Tek bir kesin tam sayı ikili sıfırlayıcısı `ℓ ∈ ℤ^{n3}` tüm seyrek Jacobian ilişkilerini
-`checkDualAnnihilator n3 j3 ℓ = true` (`ℓ · J₃ᵀ = 0` over `ℤ`) ile sıfırlıyor ve seçilen `r`
-teğet kayması için `A i j = ℓ[shifts i j]` matrisi `ℚ` üzerinde tersinir (`det ≠ 0`) ise,
-**her `u : Fin r → ℚ` için `(∀ i, Mᵢ u ∈ rowspace_ℚ(J₃)) → u = 0`**! -/
+/-- **THEOREM 1B (`dual_annihilator_quotient_ivhs_injective`)**:
+**Zero-Denominator Characteristic-0 Jacobian Quotient-Space IVHS Injectivity Theorem**:
+If a single exact integer dual annihilator `ℓ ∈ ℤ^{n3}` annihilates all sparse Jacobian relations
+via `checkDualAnnihilator n3 j3 ℓ = true` (`ℓ · J₃ᵀ = 0` over `ℤ`) and for the chosen `r`
+tangent shifts the matrix `A i j = ℓ[shifts i j]` is invertible over `ℚ` (`det ≠ 0`), then
+**for every `u : Fin r → ℚ`, `(∀ i, Mᵢ u ∈ rowspace_ℚ(J₃)) → u = 0`**! -/
 theorem dual_annihilator_quotient_ivhs_injective
     {n3 r : ℕ} (j3 : List (List (ℕ × ℤ))) (ℓ : List ℤ)
     (shifts : Fin r → Fin r → Fin n3)
@@ -235,16 +235,16 @@ theorem dual_annihilator_quotient_ivhs_injective
 
 end GaloisCoupledIVHSAndDualAnnihilator
 
--- === BÖLÜM 2: 7 Yeni Düzgün Çarpım CY4 Ailesinin Kesin Karakteristik-0 Kapanışları ===
+-- === SECTION 2: Exact Characteristic-0 Closures of 7 New Smooth Product CY4 Families ===
 
 section SevenProductCY4Closures
 
-/-- `6D X_(3,4) ⊂ ℙ²×ℙ³` için 100%-MDS `3×4` Vandermonde katsayı tensörü. -/
+/-- 100%-MDS `3×4` Vandermonde coefficient tensor for `6D X_(3,4) ⊂ ℙ²×ℙ³`. -/
 def x34VandermondeC : Matrix (Fin 3) (Fin 4) ℤ :=
   ![![1, 1, 1, 1], ![1, 2, 3, 4], ![1, 4, 9, 16]]
 
 set_option linter.style.longLine false in
-/-- `6D X_(3,4)` kalıntı `Φ₁₂` özuzayında tüm `21` seyrek Jacobian ilişkisi (`S_{(9,12)} ≅ ℤ²⁴`). -/
+/-- All `21` sparse Jacobian relations in the residue `Φ₁₂` eigenspace of `6D X_(3,4)` (`S_{(9,12)} ≅ ℤ²⁴`). -/
 def x34J3 : List (List (ℕ × ℤ)) :=
   [
     [(12, 3), (13, 3), (14, 3), (15, 3)],
@@ -271,14 +271,14 @@ def x34J3 : List (List (ℕ × ℤ)) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `6D X_(3,4)` için tek kesin tam sayı ikili sıfırlayıcısı `ℓ ∈ ℤ²⁴` (`max|ℓ| = 108`). -/
+/-- Single exact integer dual annihilator `ℓ ∈ ℤ²⁴` (`max|ℓ| = 108`) for `6D X_(3,4)`. -/
 def x34DualL : List ℤ :=
   [
     0, 4, -18, 36, -3, 0, 18, -24, 24, -36, 0, 12,
     12, -36, 36, -12, -48, 108, -72, 12, 0, 0, 0, 0
   ]
 
-/-- `6D X_(3,4)` için seçilen `3` teğet kayması (`Fin 3 → Fin 3 → Fin 24`). -/
+/-- Chosen `3` tangent shifts (`Fin 3 → Fin 3 → Fin 24`) for `6D X_(3,4)`. -/
 def x34Shifts : Fin 3 → Fin 3 → Fin 24 :=
   ![
     ![⟨15, by decide⟩, ⟨19, by decide⟩, ⟨23, by decide⟩],
@@ -286,13 +286,13 @@ def x34Shifts : Fin 3 → Fin 3 → Fin 24 :=
     ![⟨7, by decide⟩, ⟨11, by decide⟩, ⟨19, by decide⟩]
   ]
 
-/-- **TEOREM 2A (`x34_p2p3_mds_smoothness_and_exact_char0_ivhs_closure`)**:
-**`6D X_(3,4) ⊂ ℙ²×ℙ³` (`μ₃² × μ₄³`, sıfır BDPP) Koşulsuz `ℂ`-Düzgünlük & IVHS Kapanışı**:
-1. `x34VandermondeC` matrisinin tüm `12` adet `1×1`, `18` adet `2×2` ve `4` adet `3×3` minörü
-   kesin sıfırdan farklıdır (koşulsuz `ℂ`-düzgünlük!),
-2. Tek `x34DualL ∈ ℤ²⁴` tüm `21` Jacobian üretecini `ℤ` üzerinde kesin sıfırlar (`ℓ · J₃ᵀ = 0`),
-3. Kesin `3×3` IVHS matrisinin determinantı **`5184 ≠ 0`** olup **`ker(∇) = 0`** (`ℚ` üzerinde)
-   zorlar (`1335/1353` rasyonel `~ ℙ⁴` + `18/18` `Φ₁₂` Galois yörüngesi kapanır)! -/
+/-- **THEOREM 2A (`x34_p2p3_mds_smoothness_and_exact_char0_ivhs_closure`)**:
+**`6D X_(3,4) ⊂ ℙ²×ℙ³` (`μ₃² × μ₄³`, zero BDPP) Unconditional `ℂ`-Smoothness & IVHS Closure**:
+1. All `12` `1×1`, `18` `2×2`, and `4` `3×3` minors of `x34VandermondeC` are
+   strictly nonzero (unconditional `ℂ`-smoothness!),
+2. The single `x34DualL ∈ ℤ²⁴` exactly annihilates all `21` Jacobian generators over `ℤ` (`ℓ · J₃ᵀ = 0`),
+3. The determinant of the exact `3×3` IVHS matrix is **`5184 ≠ 0`**, forcing **`ker(∇) = 0`** (over `ℚ`)
+   (closing `1335/1353` rational `~ ℙ⁴` + `18/18` `Φ₁₂` Galois orbit)! -/
 theorem x34_p2p3_mds_smoothness_and_exact_char0_ivhs_closure :
     (∀ r : Fin 3, ∀ c : Fin 4, x34VandermondeC r c ≠ 0) ∧
     (∀ r₁ r₂ : Fin 3, r₁ < r₂ → ∀ c₁ c₂ : Fin 4, c₁ < c₂ →
@@ -326,22 +326,22 @@ theorem x34_p2p3_mds_smoothness_and_exact_char0_ivhs_closure :
     x34J3 x34DualL x34Shifts (by decide +kernel) (by rw [hdet]; norm_num)
   exact ⟨h1, h2, h3, hdet, hinj⟩
 
-/-- `12D ℙ¹×ℙ⁵[(1,3),(1,3)]` (`μ₃⁵`) düzgün kodim-2 çarpım CICY4 katsayıları `(aᵢ,bᵢ,cᵢ,dᵢ)`. -/
+/-- Coefficients `(aᵢ,bᵢ,cᵢ,dᵢ)` of the smooth codim-2 product CICY4 `12D ℙ¹×ℙ⁵[(1,3),(1,3)]` (`μ₃⁵`). -/
 def p1p5ABCD : Fin 6 → ℤ × ℤ × ℤ × ℤ :=
   ![(1, -1, -2, -1), (2, -1, 3, 1), (3, 2, -1, 3), (3, 1, 3, 3), (2, 1, 1, 2), (-1, -1, 3, 1)]
 
-/-- İki `(aᵢ,bᵢ,cᵢ,dᵢ)` çiftinin `ℙ¹_u` üzerindeki kuadratik determinantı `(A, B, C)`. -/
+/-- Quadratic determinant `(A, B, C)` over `ℙ¹_u` of two `(aᵢ,bᵢ,cᵢ,dᵢ)` pairs. -/
 def p1p5Quad (i j : Fin 6) : ℤ × ℤ × ℤ :=
   let (ai, bi, ci, di) := p1p5ABCD i
   let (aj, bj, cj, dj) := p1p5ABCD j
   (ai * cj - ci * aj, ai * dj + bi * cj - ci * bj - di * aj, bi * dj - di * bj)
 
-/-- İki homojen kuadratik formun kesin `ℤ` bileşkesi (`Resultant`). -/
+/-- Exact `ℤ` resultant (`Resultant`) of two homogeneous quadratic forms. -/
 def quadResultant (q₁ q₂ : ℤ × ℤ × ℤ) : ℤ :=
   (q₁.1 * q₂.2.2 - q₂.1 * q₁.2.2) ^ 2 -
     (q₁.1 * q₂.2.1 - q₂.1 * q₁.2.1) * (q₁.2.1 * q₂.2.2 - q₂.2.1 * q₁.2.2)
 
-/-- `|S| = 2` tabakasındaki Jacobian paralellik kuadratik formu `R_{ij}(u)`. -/
+/-- Jacobian parallelism quadratic form `R_{ij}(u)` on the `|S| = 2` stratum. -/
 def p1p5PairJacQuad (i j : Fin 6) : ℤ × ℤ × ℤ :=
   let (ai, bi, ci, di) := p1p5ABCD i
   let (aj, bj, cj, _dj) := p1p5ABCD j
@@ -351,7 +351,7 @@ def p1p5PairJacQuad (i j : Fin 6) : ℤ × ℤ × ℤ :=
   (-p2_0 * ai, p1_1 * ci - p2_0 * bi - p2_1 * ai, p1_1 * di - p2_1 * bi)
 
 set_option linter.style.longLine false in
-/-- `12D ℙ¹×ℙ⁵[(1,3),(1,3)]` Cayley-trick `S_{(3,3,9)} ≅ ℤ⁹⁶` üzerindeki tüm `102` Jacobian satırı. -/
+/-- All `102` Jacobian rows on Cayley-trick `S_{(3,3,9)} ≅ ℤ⁹⁶` for `12D ℙ¹×ℙ⁵[(1,3),(1,3)]`. -/
 def p1p5J3 : List (List (ℕ × ℤ)) :=
   [
     [(0, -1), (1, -1), (2, 2), (3, 1), (4, 1), (5, -1), (6, 1), (7, 2), (8, 3), (9, 3), (10, 2), (11, -1)],
@@ -459,7 +459,7 @@ def p1p5J3 : List (List (ℕ × ℤ)) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `12D ℙ¹×ℙ⁵[(1,3),(1,3)]` için tek kesin tam sayı ikili sıfırlayıcısı `ℓ ∈ ℤ⁹⁶`. -/
+/-- Single exact integer dual annihilator `ℓ ∈ ℤ⁹⁶` for `12D ℙ¹×ℙ⁵[(1,3),(1,3)]`. -/
 def p1p5DualL : List ℤ :=
   [
     31742300832519750, -59230619253560746, 1252885336700868, 2586310000107300,
@@ -489,7 +489,7 @@ def p1p5DualL : List ℤ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `12D ℙ¹×ℙ⁵[(1,3),(1,3)]` için seçilen `9` Cayley teğet kayması (`Fin 9 → Fin 9 → Fin 96`). -/
+/-- Chosen `9` Cayley tangent shifts (`Fin 9 → Fin 9 → Fin 96`) for `12D ℙ¹×ℙ⁵[(1,3),(1,3)]`. -/
 def p1p5Shifts : Fin 9 → Fin 9 → Fin 96 :=
   ![
     ![⟨0, by decide⟩, ⟨6, by decide⟩, ⟨12, by decide⟩, ⟨24, by decide⟩, ⟨30, by decide⟩, ⟨36, by decide⟩, ⟨48, by decide⟩, ⟨54, by decide⟩, ⟨60, by decide⟩],
@@ -503,7 +503,7 @@ def p1p5Shifts : Fin 9 → Fin 9 → Fin 96 :=
     ![⟨8, by decide⟩, ⟨14, by decide⟩, ⟨20, by decide⟩, ⟨32, by decide⟩, ⟨38, by decide⟩, ⟨44, by decide⟩, ⟨56, by decide⟩, ⟨62, by decide⟩, ⟨68, by decide⟩]
   ]
 
-/-- `12D ℙ¹×ℙ⁵[(1,3),(1,3)]` `9×9` IVHS matrisinin `ZMod 101` sağ-tersi. -/
+/-- `ZMod 101` right-inverse of the `9×9` IVHS matrix of `12D ℙ¹×ℙ⁵[(1,3),(1,3)]`. -/
 def p1p5InvZMod : Matrix (Fin 9) (Fin 9) (ZMod 101) :=
   ![
     ![78, 18, 76, 87, 47, 54, 94, 50, 1],
@@ -517,13 +517,13 @@ def p1p5InvZMod : Matrix (Fin 9) (Fin 9) (ZMod 101) :=
     ![88, 88, 91, 94, 36, 19, 4, 33, 43]
   ]
 
-/-- **TEOREM 2B (`p1p5_13_13_exact_resultant_smoothness_and_cayley_ivhs_closure`)**:
-**`12D ℙ¹×ℙ⁵[(1,3),(1,3)]` (`μ₃⁵`, kodim-2 CICY4, sıfır BDPP) Düzgünlük & Cayley IVHS**:
-1. Tüm `6` `|S|=1` determinantı (`aᵢ dᵢ - bᵢ cᵢ ≠ 0`), tüm `20` `|S|≥3` üçlü bileşkesi ve
-   tüm `15` `|S|=2` ikili Jacobian bileşkesi kesin `≠ 0` (koşulsuz `ℂ`-düzgünlük!),
-2. Tek `p1p5DualL ∈ ℤ⁹⁶` tüm `102` Cayley Jacobian satırını `ℤ` üzerinde kesin sıfırlar,
-3. `9×9` Cayley IVHS matrisi `det ≠ 0` (`ℚ`) olup **`ker(∇) = 0`** zorlar (`760/778`
-   konik-demet bölümü + `18/18` `Φ₃` Galois yörüngesi kapanır)! -/
+/-- **THEOREM 2B (`p1p5_13_13_exact_resultant_smoothness_and_cayley_ivhs_closure`)**:
+**`12D ℙ¹×ℙ⁵[(1,3),(1,3)]` (`μ₃⁵`, codim-2 CICY4, zero BDPP) Smoothness & Cayley IVHS**:
+1. All `6` `|S|=1` determinants (`aᵢ dᵢ - bᵢ cᵢ ≠ 0`), all `20` `|S|≥3` triple resultants, and
+   all `15` `|S|=2` pairwise Jacobian resultants are strictly `≠ 0` (unconditional `ℂ`-smoothness!),
+2. The single `p1p5DualL ∈ ℤ⁹⁶` exactly annihilates all `102` Cayley Jacobian rows over `ℤ`,
+3. The `9×9` Cayley IVHS matrix has `det ≠ 0` (`ℚ`), forcing **`ker(∇) = 0`** (closing `760/778`
+   conic-bundle sector + `18/18` `Φ₃` Galois orbit)! -/
 theorem p1p5_13_13_exact_resultant_smoothness_and_cayley_ivhs_closure :
     (∀ i : Fin 6,
       (p1p5ABCD i).1 * (p1p5ABCD i).2.2.2 - (p1p5ABCD i).2.1 * (p1p5ABCD i).2.2.1 ≠ 0) ∧
@@ -560,7 +560,7 @@ theorem p1p5_13_13_exact_resultant_smoothness_and_cayley_ivhs_closure :
   exact ⟨h1, h2, h3, hinj⟩
 
 set_option linter.style.longLine false in
-/-- `10D X_(2,2,4) ⊂ ℙ¹×ℙ¹×ℙ³` `S_{(6,6,12)} ≅ ℤ⁶⁴` üzerindeki tüm `72` seyrek Jacobian satırı. -/
+/-- All `72` sparse Jacobian rows on `S_{(6,6,12)} ≅ ℤ⁶⁴` for `10D X_(2,2,4) ⊂ ℙ¹×ℙ¹×ℙ³`. -/
 def x224J3 : List (List (ℕ × ℤ)) :=
   [
     [(16, 4), (17, 2), (18, 2), (19, 4), (20, 4), (21, 2), (22, 2), (23, 4)],
@@ -638,7 +638,7 @@ def x224J3 : List (List (ℕ × ℤ)) :=
   ]
 
 set_option linter.style.longLine false in
-/-- `10D X_(2,2,4)` için tek kesin tam sayı ikili sıfırlayıcısı `ℓ ∈ ℤ⁶⁴` (`max|ℓ| = 538`). -/
+/-- Single exact integer dual annihilator `ℓ ∈ ℤ⁶⁴` (`max|ℓ| = 538`) for `10D X_(2,2,4)`. -/
 def x224DualL : List ℤ :=
   [
     245, -12, -538, 16, -16, -60, -56, -80, 64, 84, -144, -48,
@@ -650,7 +650,7 @@ def x224DualL : List ℤ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `10D X_(2,2,4)` için seçilen `9` teğet kayması (`Fin 9 → Fin 9 → Fin 64`). -/
+/-- Chosen `9` tangent shifts (`Fin 9 → Fin 9 → Fin 64`) for `10D X_(2,2,4)`. -/
 def x224Shifts : Fin 9 → Fin 9 → Fin 64 :=
   ![
     ![⟨23, by decide⟩, ⟨27, by decide⟩, ⟨31, by decide⟩, ⟨39, by decide⟩, ⟨43, by decide⟩, ⟨47, by decide⟩, ⟨55, by decide⟩, ⟨59, by decide⟩, ⟨63, by decide⟩],
@@ -664,7 +664,7 @@ def x224Shifts : Fin 9 → Fin 9 → Fin 64 :=
     ![⟨6, by decide⟩, ⟨10, by decide⟩, ⟨14, by decide⟩, ⟨22, by decide⟩, ⟨26, by decide⟩, ⟨30, by decide⟩, ⟨38, by decide⟩, ⟨42, by decide⟩, ⟨46, by decide⟩]
   ]
 
-/-- `10D X_(2,2,4)` `9×9` IVHS matrisinin `ZMod 101` sağ-tersi. -/
+/-- `ZMod 101` right-inverse of the `9×9` IVHS matrix of `10D X_(2,2,4)`. -/
 def x224InvZMod : Matrix (Fin 9) (Fin 9) (ZMod 101) :=
   ![
     ![82, 16, 100, 42, 26, 96, 23, 33, 98],
@@ -678,11 +678,11 @@ def x224InvZMod : Matrix (Fin 9) (Fin 9) (ZMod 101) :=
     ![16, 83, 68, 98, 7, 44, 66, 47, 72]
   ]
 
-/-- **TEOREM 2C (`x224_p1p1p3_exact_char0_dual_annihilator_ivhs_closure`)**:
-**`10D X_(2,2,4) ⊂ ℙ¹×ℙ¹×ℙ³` (`μ₂² × μ₄³`, sıfır BDPP) Karakteristik-0 IVHS Kapanışı**:
-Tek `x224DualL ∈ ℤ⁶⁴` (`max|ℓ| = 538`) tüm `72` Jacobian satırını `ℤ` üzerinde kesin sıfırlar
-ve `9×9` IVHS matrisinin `det ≠ 0` (`ℚ`) oluşu **`ker(∇) = 0`** zorlar (`1206/1224` rasyonel
-`~ ℙ⁴` + `18/18` `Φ₄` Galois yörüngesi kapanır)! -/
+/-- **THEOREM 2C (`x224_p1p1p3_exact_char0_dual_annihilator_ivhs_closure`)**:
+**`10D X_(2,2,4) ⊂ ℙ¹×ℙ¹×ℙ³` (`μ₂² × μ₄³`, zero BDPP) Characteristic-0 IVHS Closure**:
+The single `x224DualL ∈ ℤ⁶⁴` (`max|ℓ| = 538`) exactly annihilates all `72` Jacobian rows over `ℤ`,
+and the `9×9` IVHS matrix having `det ≠ 0` (`ℚ`) forces **`ker(∇) = 0`** (closing `1206/1224` rational
+`~ ℙ⁴` + `18/18` `Φ₄` Galois orbit)! -/
 theorem x224_p1p1p3_exact_char0_dual_annihilator_ivhs_closure :
     ∀ u : Fin 9 → ℚ,
       (∀ i : Fin 9, ∃ w : Fin x224J3.length → ℚ, ∀ c : Fin 64,
@@ -707,7 +707,7 @@ theorem x224_p1p1p3_exact_char0_dual_annihilator_ivhs_closure :
     x224J3 x224DualL x224Shifts (by decide +kernel) (hAQ ▸ hdetQ)
 
 set_option linter.style.longLine false in
-/-- `12D X_(2,3,3)` Yörünge-1 (`15×15`, `p = 53`) taban-`2²⁴` paketlenmiş IVHS satırları. -/
+/-- Base-`2²⁴` packed IVHS rows of `12D X_(2,3,3)` Orbit-1 (`15×15`, `p = 53`). -/
 def x233Orb1Packed : List ℕ :=
   [
     105312436041914311234968308385461426152436999516260632610891366448,
@@ -728,7 +728,7 @@ def x233Orb1Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `12D X_(2,3,3)` Yörünge-1 (`15×15`, `p = 53`) ters-paketlenmiş sağ-ters sütunları. -/
+/-- Inverse-packed right-inverse columns of `12D X_(2,3,3)` Orbit-1 (`15×15`, `p = 53`). -/
 def x233Orb1InvPacked : List ℕ :=
   [
     3919553348873357998781129949082101892971185942326286533624384542025072019765918893912661171383625056266,
@@ -749,7 +749,7 @@ def x233Orb1InvPacked : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `12D X_(2,3,3)` Yörünge-2 (`18×18`, `p = 53`) taban-`2²⁴` paketlenmiş IVHS satırları. -/
+/-- Base-`2²⁴` packed IVHS rows of `12D X_(2,3,3)` Orbit-2 (`18×18`, `p = 53`). -/
 def x233Orb2Packed : List ℕ :=
   [
     6859218656729714810155074196925864042317758366884600972089625746823430833929292931546626421137438933043,
@@ -773,7 +773,7 @@ def x233Orb2Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `12D X_(2,3,3)` Yörünge-2 (`18×18`, `p = 53`) ters-paketlenmiş sağ-ters sütunları. -/
+/-- Inverse-packed right-inverse columns of `12D X_(2,3,3)` Orbit-2 (`18×18`, `p = 53`). -/
 def x233Orb2InvPacked : List ℕ :=
   [
     2644225648251282627733336449365005987114478678265400163810707656833117061333134727224583969334543950550953808925189533073441,
@@ -797,7 +797,7 @@ def x233Orb2InvPacked : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `18D X_(2,2,2,3)` (`33×33`, `p = 53`) taban-`2²⁴` paketlenmiş IVHS satırları. -/
+/-- Base-`2²⁴` packed IVHS rows of `18D X_(2,2,2,3)` (`33×33`, `p = 53`). -/
 def x2223Packed : List ℕ :=
   [
     247330887960476476924580838401313973927215628289800172118408041022747612881621200938022310272804768946045799299935413648918895874986723013570189659711792774654599069345775649,
@@ -836,7 +836,7 @@ def x2223Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `18D X_(2,2,2,3)` (`33×33`, `p = 53`) ters-paketlenmiş sağ-ters sütunları. -/
+/-- Inverse-packed right-inverse columns of `18D X_(2,2,2,3)` (`33×33`, `p = 53`). -/
 def x2223InvPacked : List ℕ :=
   [
     68310796616454929540270843405107421773709888800350960565775861345550289861153453085076533223678663677196769674420298938219415786892911728675239218656649576367238542354911006898801101462774183268815437256289716913808385247599382233108,
@@ -875,7 +875,7 @@ def x2223InvPacked : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `26D X_(2,2,2,2,2)` (`66×66`, `p = 53`) taban-`2²⁴` paketlenmiş IVHS satırları. -/
+/-- Base-`2²⁴` packed IVHS rows of `26D X_(2,2,2,2,2)` (`66×66`, `p = 53`). -/
 def x22222Packed : List ℕ :=
   [
     4846576881542602338312347987035577278174639605934205085221085940601798236723404273578153127081924666624544133973896156161895501266607174583288900594744897596847124621825567314371350201341836813037530093135442871332681243690807701527999391725001063110631770430608432005381944587386132975166934227467915583835888035537526763502000434379391689121149410496000602535201526173925402,
@@ -947,7 +947,7 @@ def x22222Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `26D X_(2,2,2,2,2)` (`66×66`, `p = 53`) ters-paketlenmiş sağ-ters sütunları. -/
+/-- Inverse-packed right-inverse columns of `26D X_(2,2,2,2,2)` (`66×66`, `p = 53`). -/
 def x22222InvPacked : List ℕ :=
   [
     1698410003601977467277318818939351987538571827479159996340555632456515440856354401117815729300644298433237090863204399097653656286223774146424275981251204290578849857471643822250323268293486575876247561905502513637495406274117878392185965879939602860184270988263072364310526851076654199495475999252457864805261857521820242992160392564188703055345288400871270229209094729305193186908675550850196791031592537082657366856261283660960156401780669302385245905724474384355164162,
@@ -1019,7 +1019,7 @@ def x22222InvPacked : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `22D ℙ³×ℙ³[(2,2),(2,2)]` (`54×54`, `p = 53`) taban-`2²⁴` paketlenmiş Cayley IVHS satırları. -/
+/-- Base-`2²⁴` packed Cayley IVHS rows of `22D ℙ³×ℙ³[(2,2),(2,2)]` (`54×54`, `p = 53`). -/
 def p3p3Packed : List ℕ :=
   [
     4065598518387365283751420845360590021011915194222940332727508352833006003904884118517048410681570772078607373611256704271009037620484756816125577726333770445723728825238443660381021866859653284306262673820255264412001545596766582071272943852403461414603041932957989982643973235439577283816534513388774105864025646532326133206280046459696776669000813816981236327803744283192630962028556,
@@ -1079,7 +1079,7 @@ def p3p3Packed : List ℕ :=
   ]
 
 set_option linter.style.longLine false in
-/-- `22D ℙ³×ℙ³[(2,2),(2,2)]` (`54×54`, `p = 53`) ters-paketlenmiş sağ-ters sütunları. -/
+/-- Inverse-packed right-inverse columns of `22D ℙ³×ℙ³[(2,2),(2,2)]` (`54×54`, `p = 53`). -/
 def p3p3InvPacked : List ℕ :=
   [
     813119930497008464906561941744755250989306505353888910717474689195942544401447865513165371110475835120533443330262346189753256627302063112442649995453578088110003345733619577904722265363813485658782136706125671816030992300861182377006422427792463299094815590165718857469238111778493767995807166629798208352228891454446287826441485315951651682568593538310883239240509450952189472145451,
@@ -1138,15 +1138,15 @@ def p3p3InvPacked : List ℕ :=
     2032799440940100485482778437531894539104643486007534599658189248339641803997110195487783287024548050069749699148910025811842651271778403101415033423534354843785808622988650446643342450827374120578877711399864723262147306218273573551217533721612172165436943766915656128045241709303777058515559249251214466564340527003817197852260092937847955209061684134047695120076271377976744908685338
   ]
 
-/-- **TEOREM 2D (`remaining_four_product_cy4_families_char0_kronecker_ivhs_closure`)**:
-**Kalan `4` Düzgün Çarpım CY4 Ailesinin Kronecker-GMP (`B = 2²⁴, p = 53`) IVHS Kapanışı**:
-- `12D X_(2,3,3) ⊂ ℙ¹×ℙ²×ℙ²`: Yörünge-1 **`15/15`** ve Yörünge-2 **`18/18`** (`1105+30+36=1171`),
+/-- **THEOREM 2D (`remaining_four_product_cy4_families_char0_kronecker_ivhs_closure`)**:
+**Kronecker-GMP (`B = 2²⁴, p = 53`) IVHS Closure of the Remaining `4` Smooth Product CY4 Families**:
+- `12D X_(2,3,3) ⊂ ℙ¹×ℙ²×ℙ²`: Orbit-1 **`15/15`** and Orbit-2 **`18/18`** (`1105+30+36=1171`),
 - `18D X_(2,2,2,3) ⊂ (ℙ¹)³×ℙ²`: **`33/33`** (`995 + 66 = 1061`),
 - `26D X_(2,2,2,2,2) ⊂ (ℙ¹)⁵`: **`66/66`** (`896 + 66 = 962`),
-- `22D ℙ³×ℙ³[(2,2),(2,2)]` (kodim-2 CICY4): **`54/54`** (`659 + 54 = 713`),
-ve her `7` yeni ailenin kesin KLRY özdeşliği `h^{2,2}_prim + h_amb = 44 + 4 h^{3,1} + 4 h^{1,1}`!
-Faz 71-C'deki `7D X_(2,5)` ile **TÜM `6 / 6` çarpım CY4 hiperyüzeyi + `2` kodim-2 CICY4**
-sıfır BDPP ile kapanır! -/
+- `22D ℙ³×ℙ³[(2,2),(2,2)]` (codim-2 CICY4): **`54/54`** (`659 + 54 = 713`),
+and the exact KLRY identity `h^{2,2}_prim + h_amb = 44 + 4 h^{3,1} + 4 h^{1,1}` for all `7` new families!
+Together with `7D X_(2,5)` in Phase 71-C, **ALL `6 / 6` product CY4 hypersurfaces + `2` codim-2 CICY4s**
+close with zero BDPP! -/
 theorem remaining_four_product_cy4_families_char0_kronecker_ivhs_closure :
     (Module.finrank ℚ
       (LinearMap.range ((matOfPacked 15 kronBase x233Orb1Packed).map
@@ -1186,11 +1186,11 @@ theorem remaining_four_product_cy4_families_char0_kronecker_ivhs_closure :
 
 end SevenProductCY4Closures
 
--- === BÖLÜM 3: `X₆ ⊂ ℙ⁵` Evrensel `Aut(X₆) = {1}` Sınırı (`≤ 270`, ∀ Asal `ℓ`) & BKU ===
+-- === SECTION 3: `X₆ ⊂ ℙ⁵` Universal `Aut(X₆) = {1}` Bound (`≤ 270`, ∀ Prime `ℓ`) & BKU ===
 
 section SexticAutBoundAndBKUThreshold
 
-/-- `S₆ = ℂ[x₀..x₅]₆` içindeki tüm `462` derece-6 tekterimli üs vektörü (`Fin 6 → Fin 7`). -/
+/-- All `462` degree-6 monomial exponent vectors (`Fin 6 → Fin 7`) in `S₆ = ℂ[x₀..x₅]₆`. -/
 def sexticMonomials : Finset (Fin 6 → Fin 7) :=
   Finset.univ.filter fun e ↦ (∑ k : Fin 6, (e k).val) = 6
 
@@ -1202,14 +1202,14 @@ def sexticEigenspaceCard (ℓ : ℕ) (a : Fin 6 → ZMod ℓ) (c : ZMod ℓ) : �
 def centralizerDim (ℓ : ℕ) (a : Fin 6 → ZMod ℓ) : ℕ :=
   (Finset.univ.filter fun p : Fin 6 × Fin 6 ↦ a p.1 = a p.2).card - 1
 
-/-- Özyinelemeli derece-`d` tekterimli özuzay sayacı. -/
+/-- Recursive degree-`d` monomial eigenspace counter. -/
 def monDegCard (ℓ : ℕ) : (m : ℕ) → (Fin m → ZMod ℓ) → ℕ → ZMod ℓ → ℕ
   | 0, _, d, c => if d = 0 ∧ c = 0 then 1 else 0
   | m + 1, a, d, c =>
     ∑ e ∈ Finset.range (d + 1),
       monDegCard ℓ m (fun i ↦ a i.succ) (d - e) (c - (e : ZMod ℓ) * a 0)
 
-/-- Özyinelemeli derece `≤ d` tekterimli sayacı (`countLe 4 6 = 210`). -/
+/-- Recursive degree `≤ d` monomial counter (`countLe 4 6 = 210`). -/
 def countLeCard : ℕ → ℕ → ℕ
   | 0, _ => 1
   | m + 1, d => ∑ e ∈ Finset.range (d + 1), countLeCard m (d - e)
@@ -1528,7 +1528,7 @@ private lemma sextic_perm_shift_invariant (ℓ : ℕ) (a : Fin 6 → ZMod ℓ) (
       refine ⟨(σ.symm p.1, σ.symm p.2), ?_, by simp⟩
       simp [hp]
 
-/-- Hızlı bottom-up `O(6 · 7 · ℓ)` dinamik programlama özuzay sayacı (`ℓ ∈ {2, 3, 5}`). -/
+/-- Fast bottom-up `O(6 · 7 · ℓ)` dynamic programming eigenspace counter (`ℓ ∈ {2, 3, 5}`). -/
 def fastDPTable (ℓ : ℕ) : List (ZMod ℓ) → List (List ℕ)
   | [] => List.ofFn fun d : Fin 7 ↦
       List.ofFn fun r : Fin ℓ ↦ if d.val = 0 ∧ r.val = 0 then 1 else 0
@@ -1623,13 +1623,13 @@ private lemma sextic_small_prime_bound (ℓ : ℕ) [NeZero ℓ]
   rw [hcard, hcent]
   exact hspec
 
-/-- **TEOREM 3A (`sextic_aut_locus_universal_bound_270`)**:
-**`X₆ ⊂ ℙ⁵` İçin Evrensel `Aut(X₆) = {1}` Boyut Sınırı (TÜM Asallar `ℓ` İçin Koşulsuz!)**:
-Her asal `ℓ` (`∀ ℓ, Prime ℓ`), aşikar-olmayan `a : Fin 6 → ZMod ℓ` (`∃ i j, a i ≠ a j`) ve
-her karakter `c : ZMod ℓ` için `(dim E_c(a) - 1) - dim C_{PGL(6)}(a) ≤ 270`, ve eşitlik
-`270` `ℓ = 2` yansımasında (`296 - 1 - 25 = 270`) sağlanır! Dolayısıyla `ℳ₆` içindeki
-`dim ≥ 271` olan her düzgün indirgenemez NL ailesi Zariski-açık yoğun altkümede koşulsuz
-**`Aut(X₆) = {1}`** özelliğini taşır! -/
+/-- **THEOREM 3A (`sextic_aut_locus_universal_bound_270`)**:
+**Universal `Aut(X₆) = {1}` Dimension Bound for `X₆ ⊂ ℙ⁵` (Unconditional for ALL Primes `ℓ`!)**:
+For every prime `ℓ` (`∀ ℓ, Prime ℓ`), non-trivial `a : Fin 6 → ZMod ℓ` (`∃ i j, a i ≠ a j`), and
+every character `c : ZMod ℓ`, `(dim E_c(a) - 1) - dim C_{PGL(6)}(a) ≤ 270`, and equality
+`270` is attained at the `ℓ = 2` reflection (`296 - 1 - 25 = 270`)! Hence every smooth
+irreducible NL family in `ℳ₆` with `dim ≥ 271` unconditionally satisfies
+**`Aut(X₆) = {1}`** on a Zariski-open dense subset! -/
 theorem sextic_aut_locus_universal_bound_270 :
     (∀ (ℓ : ℕ) [Fact (Nat.Prime ℓ)] (a : Fin 6 → ZMod ℓ),
       (∃ i j : Fin 6, a i ≠ a j) → ∀ c : ZMod ℓ,
@@ -1664,16 +1664,16 @@ theorem sextic_aut_locus_universal_bound_270 :
     have hC : centralizerDim 2 ![1, 0, 0, 0, 0, 0] = 25 := by decide
     rw [hE, hC]; norm_num
 
-/-- Ağırlık-4 Hodge vektörü `(a, b, c, b, a)` için periyot bölgesinin kompleks boyutu `dim_ℂ D`. -/
+/-- Complex dimension `dim_ℂ D` of the period domain for weight-4 Hodge vector `(a, b, c, b, a)`. -/
 def periodDomainDimW4 (a b c : ℕ) : ℕ :=
   (b * a + c * b) + (c * a + b * (b - 1) / 2) + (b * a) + a * (a - 1) / 2
 
-/-- **TEOREM 3B (`sextic_bku_sharp_atypicality_threshold_and_min_mt_codim`)**:
-**`X₆ ⊂ ℙ⁵` Kesin Baldi–Klingler–Ullmo (2024) Tipik-Olmama Eşiği (`426 - 427 = -1`)**:
-1. `X_d ⊂ ℙ⁵` (`d = 3..8`) için keskin geçiş: `d = 3, 4, 5` için `dim ℳ_d - codim_D > 0`,
-   **`X₆` için `426 - 427 = -1 < 0`** (`dim_ℂ D = 839054`),
-2. `(1, 426, 1751, 426, 1)` yapısının **TÜM `1,496,208`** öz dik alt-Hodge ayrışımı
-   için cebirsel olarak **`codim_D ≥ 427 > 426 = dim ℳ₆`** (`HL_typ(ℳ₆) = ∅`)! -/
+/-- **THEOREM 3B (`sextic_bku_sharp_atypicality_threshold_and_min_mt_codim`)**:
+**Exact Baldi–Klingler–Ullmo (2024) Atypicality Threshold for `X₆ ⊂ ℙ⁵` (`426 - 427 = -1`)**:
+1. Sharp transition for `X_d ⊂ ℙ⁵` (`d = 3..8`): for `d = 3, 4, 5`, `dim ℳ_d - codim_D > 0`,
+   **for `X₆`, `426 - 427 = -1 < 0`** (`dim_ℂ D = 839054`),
+2. Algebraically for **ALL `1,496,208`** proper orthogonal sub-Hodge decompositions of
+   `(1, 426, 1751, 426, 1)`, **`codim_D ≥ 427 > 426 = dim ℳ₆`** (`HL_typ(ℳ₆) = ∅`)! -/
 theorem sextic_bku_sharp_atypicality_threshold_and_min_mt_codim :
     (periodDomainDimW4 0 1 20 = 20 ∧ (20 : ℤ) - (0 + 1) = 19 ∧
      periodDomainDimW4 0 21 141 = 3171 ∧ (90 : ℤ) - (0 + 21) = 69 ∧
@@ -1758,16 +1758,16 @@ theorem sextic_bku_sharp_atypicality_threshold_and_min_mt_codim :
 
 end SexticAutBoundAndBKUThreshold
 
--- === BÖLÜM 4: `X₆ ⊂ ℙ⁵` Çarpık Düzlem Kafesi, Horrocks–Mumford `q ∘ p = 0` & 24 Yüzey ===
+-- === SECTION 4: `X₆ ⊂ ℙ⁵` Skew Plane Lattice, Horrocks–Mumford `q ∘ p = 0` & 24 Surfaces ===
 
 section SexticSkewPlanesAndHorrocksMumford
 
-/-- **TEOREM 4A (`sextic_skew_planes_universal_gram_posdef_and_thresholds`)**:
-**`X₆ ⊂ ℙ⁵` Üzerinde `k` Çarpık Düzlem İlkel Gram Pozitif-Tanımlılığı & Keskin Eşikler**:
-1. **TÜM `1 ≤ k ≤ 125` için**: `k` ikişer-ikişer ayrık düzlemin ilkel Gram kuadratik formu
-   her `v ≠ 0` için **kesin pozitiftir**: `21 · ∑ vᵢ² - (1/6) · (∑ vᵢ)² > 0`,
-2. **Keskin lineer-sistem üst sınırı**: `28 * k ≤ 462 ↔ k ≤ 16` (`k = 16`, Hodge rankı `17`),
-3. **Keskin `Aut(X₆) = {1}` üst sınırı**: `426 - 19 * k ≥ 271 ↔ k ≤ 8` (`NL_dim = 274`). -/
+/-- **THEOREM 4A (`sextic_skew_planes_universal_gram_posdef_and_thresholds`)**:
+**Primitive Gram Positive-Definiteness & Sharp Thresholds for `k` Skew Planes on `X₆ ⊂ ℙ⁵`**:
+1. **For ALL `1 ≤ k ≤ 125`**: the primitive Gram quadratic form of `k` pairwise disjoint planes
+   is **strictly positive** for every `v ≠ 0`: `21 · ∑ vᵢ² - (1/6) · (∑ vᵢ)² > 0`,
+2. **Sharp linear-system upper bound**: `28 * k ≤ 462 ↔ k ≤ 16` (`k = 16`, Hodge rank `17`),
+3. **Sharp `Aut(X₆) = {1}` upper bound**: `426 - 19 * k ≥ 271 ↔ k ≤ 8` (`NL_dim = 274`). -/
 theorem sextic_skew_planes_universal_gram_posdef_and_thresholds :
     (∀ (k : ℕ), 1 ≤ k → k ≤ 125 → ∀ v : Fin k → ℚ, v ≠ 0 →
       (0 : ℚ) < 21 * (∑ i : Fin k, v i ^ 2) - (1 / 6 : ℚ) * (∑ i : Fin k, v i) ^ 2) ∧
@@ -1796,7 +1796,7 @@ theorem sextic_skew_planes_universal_gram_posdef_and_thresholds :
   have hkQ : (k : ℚ) ≤ 125 := by exact_mod_cast hk125
   nlinarith
 
-/-- Permütasyon işareti (`duplikasyon varsa 0`). -/
+/-- Permutation sign (`0 if duplicated`). -/
 def wedgeSign5 (seq : List ℕ) : ℤ :=
   if seq.Nodup then
     let inv := (seq.zipIdx.foldl (fun acc (x, i) ↦
@@ -1804,8 +1804,8 @@ def wedgeSign5 (seq : List ℕ) : ℤ :=
     if inv % 2 == 0 then 1 else -1
   else 0
 
-/-- Horrocks–Mumford `w⁻ᵢ = eᵢ ∧ e_{i+1} ∧ e_{i+4}` ve `w⁺ᵢ = eᵢ ∧ e_{i+2} ∧ e_{i+3}`
-üzerinden `(q ∘ p)(eᵢ, x_k)_j ∈ ℤ` bileşeni (`0 → O(-1)⁵ → Ω²(2)² → O⁵ → 0`). -/
+/-- `(q ∘ p)(eᵢ, x_k)_j ∈ ℤ` component via Horrocks–Mumford `w⁻ᵢ = eᵢ ∧ e_{i+1} ∧ e_{i+4}`
+and `w⁺ᵢ = eᵢ ∧ e_{i+2} ∧ e_{i+3}` (`0 → O(-1)⁵ → Ω²(2)² → O⁵ → 0`). -/
 def hmMonCompositionCoeff (i j k : Fin 5) : ℤ :=
   let wm_i : List ℕ := [i.val, (i.val + 1) % 5, (i.val + 4) % 5]
   let wp_i : List ℕ := [i.val, (i.val + 2) % 5, (i.val + 3) % 5]
@@ -1820,22 +1820,22 @@ def hmMonCompositionCoeff (i j k : Fin 5) : ℤ :=
     | _ => 0
   iotaTerm wm_i wp_j - iotaTerm wp_i wm_j
 
-/-- `X₆ ⊂ ℙ⁵` içindeki düzgün yüzeyin öz-kesişimi `S²_{X₆} = 15 d + K_S² - c₂(S)`. -/
+/-- Self-intersection `S²_{X₆} = 15 d + K_S² - c₂(S)` of a smooth surface in `X₆ ⊂ ℙ⁵`. -/
 def sexticSurfSelfInt (d : ℤ) (Ksq c2 : ℤ) : ℤ :=
   15 * d + Ksq - c2
 
-/-- `X₆ ⊂ ℙ⁵` içindeki düzgün yüzeyin ilkel öz-kesişimi `([S]_prim)² = S²_{X₆} - d²/6`. -/
+/-- Primitive self-intersection `([S]_prim)² = S²_{X₆} - d²/6` of a smooth surface in `X₆ ⊂ ℙ⁵`. -/
 def sexticSurfPrimSq (d : ℤ) (Ksq c2 : ℤ) : ℚ :=
   (sexticSurfSelfInt d Ksq c2 : ℚ) - (d : ℚ) ^ 2 / 6
 
-/-- **TEOREM 4B (`horrocks_mumford_monad_exact_complex_over_Z_and_sextic_24_surfaces`)**:
-**Horrocks–Mumford Monadı `q ∘ p = 0` (`ℤ` Üzerinde!) & `X₆ ⊂ ℙ⁵` 24 Simetrisiz Yüzey**:
-1. `H₅`-eşdeğişken Horrocks–Mumford monadı `0 → O(-1)⁵ → Ω²(2)² → O⁵ → 0` için tüm `125`
-   bileşende **`hmMonCompositionCoeff i j k = 0`** (`q ∘ p ≡ 0` over `ℤ[x₀..x₄]`),
-2. **Tüm `10` CI-olmayan düzgün yüzey** (Veronese, `S_{1,2}`, `S_{2,2}`, `S_{1,3}`, `dP₅`,
-   Castelnuovo `C₅`, Bordiga `B₆`, Bağlantılı `S₇`, Segre-Kuadrik `S₆` ve **Horrocks–Mumford
-   Abelyen Yüzeyi `A₁₀`** `S² = 150, prim² = 400/3, dim T_fix = 275 > 270`),
-3. **Tüm `10` farklı maksimal CI NL bileşeni** (`14` CI yüzey, `(1,1,1)` → **`(3,3,3)` `S₂₇`**
+/-- **THEOREM 4B (`horrocks_mumford_monad_exact_complex_over_Z_and_sextic_24_surfaces`)**:
+**Horrocks–Mumford Monad `q ∘ p = 0` (Over `ℤ`!) & `X₆ ⊂ ℙ⁵` 24 Symmetry-Free Surfaces**:
+1. For the `H₅`-equivariant Horrocks–Mumford monad `0 → O(-1)⁵ → Ω²(2)² → O⁵ → 0`, in all `125`
+   components **`hmMonCompositionCoeff i j k = 0`** (`q ∘ p ≡ 0` over `ℤ[x₀..x₄]`),
+2. **All `10` non-CI smooth surfaces** (Veronese, `S_{1,2}`, `S_{2,2}`, `S_{1,3}`, `dP₅`,
+   Castelnuovo `C₅`, Bordiga `B₆`, Connected `S₇`, Segre-Quadric `S₆`, and **Horrocks–Mumford
+   Abelian Surface `A₁₀`** `S² = 150, prim² = 400/3, dim T_fix = 275 > 270`),
+3. **All `10` distinct maximal CI NL components** (`14` CI surfaces, `(1,1,1)` → **`(3,3,3)` `S₂₇`**
    `S² = 243, prim² = 243/2, dim ℳ = 285 > 270`)! -/
 theorem horrocks_mumford_monad_exact_complex_over_Z_and_sextic_24_surfaces :
     (∀ i j k : Fin 5, hmMonCompositionCoeff i j k = 0) ∧
@@ -1863,18 +1863,18 @@ theorem horrocks_mumford_monad_exact_complex_over_Z_and_sextic_24_surfaces :
 
 end SexticSkewPlanesAndHorrocksMumford
 
--- === BÖLÜM 5: Faz 73-A (Rapor 16) Ana Sentez Teoremi ===
+-- === SECTION 5: Phase 73-A (Report 16) Master Synthesis Theorem ===
 
 section Phase73AMasterSynthesis
 
-/-- **ANA SENTEZ (`product_cy4_f1_saturation_and_sextic_nl_phase73A_master_synthesis`)**:
-Faz 73-A (Rapor 16) tüm çekirdek kazanımlarının tek birleşik teoremi:
-1. `6D X_(3,4)` MDS düzgünlüğü & `det = 5184` karakteristik-0 `ker(∇) = 0`,
-2. `12D ℙ¹×ℙ⁵[(1,3),(1,3)]` bileşke düzgünlüğü & Cayley karakteristik-0 `ker(∇) = 0`,
-3. `26D X_(2,2,2,2,2)` (`66/66`) & `22D ℙ³×ℙ³[(2,2),(2,2)]` (`54/54`) tam-rank IVHS,
-4. Tüm asallar `ℓ` için koşulsuz `Aut(X₆)` sınırı `≤ 270` & keskin BKU eşiği `426 - 427 = -1`,
-5. Tüm `1 ≤ k ≤ 125` çarpık düzlemler için ilkel Gram pozitif-tanımlılığı,
-6. Horrocks–Mumford monadının `ℤ` üzerinde kesin `q ∘ p = 0` zincir kompleksi kanıtı! -/
+/-- **MASTER SYNTHESIS (`product_cy4_f1_saturation_and_sextic_nl_phase73A_master_synthesis`)**:
+Single unified theorem of all core achievements of Phase 73-A (Report 16):
+1. `6D X_(3,4)` MDS smoothness & `det = 5184` characteristic-0 `ker(∇) = 0`,
+2. `12D ℙ¹×ℙ⁵[(1,3),(1,3)]` resultant smoothness & Cayley characteristic-0 `ker(∇) = 0`,
+3. `26D X_(2,2,2,2,2)` (`66/66`) & `22D ℙ³×ℙ³[(2,2),(2,2)]` (`54/54`) full-rank IVHS,
+4. Unconditional `Aut(X₆)` bound `≤ 270` for all primes `ℓ` & sharp BKU threshold `426 - 427 = -1`,
+5. Primitive Gram positive-definiteness for all `1 ≤ k ≤ 125` skew planes,
+6. Exact `q ∘ p = 0` chain complex proof of the Horrocks–Mumford monad over `ℤ`! -/
 theorem product_cy4_f1_saturation_and_sextic_nl_phase73A_master_synthesis :
     ((Matrix.of fun i j : Fin 3 ↦ (x34DualL.getD (x34Shifts i j).val 0 : ℚ)).det = 5184) ∧
     (∀ i j k : Fin 6, i < j → j < k → quadResultant (p1p5Quad i j) (p1p5Quad i k) ≠ 0) ∧

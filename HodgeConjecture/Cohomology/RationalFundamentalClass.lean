@@ -12,32 +12,31 @@ public import HodgeConjecture.Cohomology.FiniteCohomologyAndPoincare
 public import HodgeConjecture.Cohomology.CompactEllipticHodge
 
 /-!
-# Faz 23 (Modül 23C): Rasyonel Temel Sınıf `[X(ℂ)]`, Rasyonel `traceTop` & Rasyonel Poincaré İkiliği
+# Phase 23 (Module 23C): Rational Fundamental Class `[X(ℂ)]`, Rational `traceTop` & Rational Poincaré Duality
 
-Bu modül, **Faz 23 (Alt-Faz 4C)** aşamasını tamamlar ve sıfır-tuzak yol haritasında Madde 4 için
-aşağıdaki evrensel sonuçları **HER** pürüzsüz projektif $X / \mathrm{Spec}\,\mathbb{C}$ varyetesi
-üzerinde sıfır `sorry` ve sıfır özel `axiom` ile kanıtlar:
+This module completes **Phase 23 (Sub-Phase 4C)** and proves the following universal results
+for Item 4 in the zero-pitfall roadmap on **EVERY** smooth projective variety $X / \mathrm{Spec}\,\mathbb{C}$
+with zero `sorry` and zero custom `axiom`:
 
-1. **Dışbükey Grafik Açıklarında Kompakt Destekli Kohomoloji**:
-   - `puncturedRn (m + 2)` ve radyal deformasyon geriçekimi + bağıl eksizyon (`excisionEquiv`) ile
-     her dışbükey grafik açığı $W \subseteq M$ üzerinde $H^k_c(W, \mathbb{Q}) = 0$ ($k \ne 2d$) ve
+1. **Compactly Supported Cohomology on Chart-Convex Open Sets**:
+   - Via `puncturedRn (m + 2)` and radial deformation retraction + relative excision (`excisionEquiv`),
+     on every chart-convex open set $W \subseteq M$, $H^k_c(W, \mathbb{Q}) = 0$ ($k \ne 2d$) and
      $\dim_{\mathbb{C}} H^{2d}_{c, \mathrm{sm}}(W, \mathbb{C}) = 1$.
-2. **Tek Afin $2d$-Simpleks $\sigma_0$ ile Yerel Rasyonellik**:
-   - Her boş-olmayan dışbükey grafik açığı $W$ içinde tek bir pozitif yönlü afin $2d$-simpleks
-     $\sigma_0 \subset W$ ve iç kısmında destekli $\int_W \omega = 1$ tümsek formu $\omega$ ile her
-     $\alpha \in H^{2d}_c(W, \mathbb{Q})$ için `1 ⊗ α = (q : ℂ) • [ω]` ($q \in \mathbb{Q}$).
-3. **İyi Örtü Kompakt Mayer–Vietoris Tümevarımı & Evrensel Üst-Derece Sıfırlanması**:
-   - Her pürüzsüz projektif $X / \mathrm{Spec}\,\mathbb{C}$ için dışbükey-grafik iyi örtüsü
-     (`exists_chartConvexGoodCover_smoothProjective`), tüm $k > 2d$ için
-     `Subsingleton (H^k_{sing}(X(ℂ), ℚ))` ve top derece surjektivitesi.
-4. **Kanonik Rasyonel `traceTop`, Temel Sınıf `[X(ℂ)]` & Kalibrasyonlar**:
+2. **Local Rationality via a Single Affine $2d$-Simplex $\sigma_0$**:
+   - Inside every nonempty chart-convex open set $W$, using a single positively oriented affine $2d$-simplex
+     $\sigma_0 \subset W$ and a bump form $\omega$ supported in its interior with $\int_W \omega = 1$,
+     for every $\alpha \in H^{2d}_c(W, \mathbb{Q})$, `1 ⊗ α = (q : ℂ) • [ω]` ($q \in \mathbb{Q}$).
+3. **Good-Cover Compact Mayer–Vietoris Induction & Universal Top-Degree Vanishing**:
+   - A chart-convex good cover for every smooth projective $X / \mathrm{Spec}\,\mathbb{C}$
+     (`exists_chartConvexGoodCover_smoothProjective`), `Subsingleton (H^k_{sing}(X(ℂ), ℚ))`
+     for all $k > 2d$, and top-degree surjectivity.
+4. **Canonical Rational `traceTop`, Fundamental Class `[X(ℂ)]` & Calibrations**:
    - `smoothProjective_canonicalTraceTop : H^{2d}_{sing}(X(ℂ), ℚ) →ₗ[ℚ] ℚ` (`≠ 0`),
      `smoothProjective_canonicalTraceTop_cast`, `smoothProjective_singularHomology_finite`,
-     `smoothProjective_fundamentalClass`, $\mathrm{Spec}\,\mathbb{C}$ ve $\mathbb{P}^N_{\mathbb{C}}$
-     kalibrasyonları.
-5. **Tam Rasyonel Poincaré İkiliği & Evrensel Betti Simetrisi**:
+     `smoothProjective_fundamentalClass`, and calibrations for $\mathrm{Spec}\,\mathbb{C}$ and $\mathbb{P}^N_{\mathbb{C}}$.
+5. **Full Rational Poincaré Duality & Universal Betti Symmetry**:
    - `cinfDeRhamPoincarePairing_nondegenerate`, `smoothProjective_rationalPoincarePairing`,
-     `smoothProjective_rationalPoincareDuality` (`H^k_{sing} ≃ₗ[ℚ] H_{2d - k}`) ve
+     `smoothProjective_rationalPoincareDuality` (`H^k_{sing} ≃ₗ[ℚ] H_{2d - k}`), and
      `smoothProjective_betti_symmetry`.
 -/
 
@@ -53,7 +52,7 @@ open scoped Simplicial ContDiff Manifold Topology
 
 universe u
 
--- === BÖLÜM 1: Delinmiş Öklid Uzayları & Dışbükey Grafik Açıklarında Kompakt Kohomoloji ===
+-- === SECTION 1: Punctured Euclidean Spaces & Compact Cohomology on Chart-Convex Open Sets ===
 
 section PuncturedAndChartConvex
 
@@ -1955,7 +1954,7 @@ private theorem chartConvex_compactCohom_props {d : ℕ} {M : Type u} [Topologic
 
 end PuncturedAndChartConvex
 
--- === BÖLÜM 2: Tek Afin 2d-Simpleks σ₀ ve Birim Tümsek 2d-Formu ile Yerel Rasyonellik ===
+-- === SECTION 2: Local Rationality via a Single Affine 2d-Simplex σ₀ and a Unit Bump 2d-Form ===
 
 section LocalRationality
 
@@ -2021,7 +2020,7 @@ lemma compactCInfExtDeriv_top_eq_zero {d : ℕ} {M : Type*} [TopologicalSpace M]
   apply Subtype.ext; apply RealCInfForm.ext; intro e he w
   exact alt_eq_zero_of_gt_two_mul (by omega : 2 * d < 2 * d + 1) _
 
-/-- **BÖLÜM 2 ANA TEOREMİ (`chartConvex_exists_unitBump_and_ratScalar`)**:
+/-- **SECTION 2 MAIN THEOREM (`chartConvex_exists_unitBump_and_ratScalar`)**:
 For **EVERY** Hausdorff complex `d`-manifold `M`, **EVERY** nonempty chart-convex open `W ⊆ M`,
 and **EVERY** rational compactly supported top class `α ∈ H^{2d}_c(W, ℚ)`, there exists a compactly
 supported `C^∞` `2d`-form `η` on `W` with `∫_W η = 1` and a rational scalar `q : ℚ` such that
@@ -2810,7 +2809,7 @@ theorem chartConvex_exists_unitBump_and_ratScalar {d : ℕ} {M : Type u} [Topolo
 
 end LocalRationality
 
--- === BÖLÜM 3: Dışbükey-Grafik İyi Örtüsü & Kompakt Mayer–Vietoris Tümevarımı ===
+-- === SECTION 3: Chart-Convex Good Cover & Compact Mayer–Vietoris Induction ===
 
 section ChartConvexGoodCoverMV
 
@@ -3327,7 +3326,7 @@ theorem smoothProjective_rationalSingularCohomology_subsingleton_of_gt
 
 end ChartConvexGoodCoverMV
 
--- === BÖLÜM 4: Kanonik Rasyonel traceTop, Temel Sınıf [X(ℂ)] & Somut Kalibrasyonlar ===
+-- === SECTION 4: Canonical Rational traceTop, Fundamental Class [X(ℂ)] & Concrete Calibrations ===
 
 section RationalTraceAndFundamentalClass
 
@@ -4713,7 +4712,7 @@ theorem projSpaceOne_canonicalTraceTop_hyperplaneClass :
 
 end RationalTraceAndFundamentalClass
 
--- === BÖLÜM 5: Tam Rasyonel Poincaré İkiliği & Evrensel Betti Simetrisi ===
+-- === SECTION 5: Full Rational Poincaré Duality & Universal Betti Symmetry ===
 
 section RationalPoincareDuality
 

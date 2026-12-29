@@ -47,7 +47,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u
 
--- === BÖLÜM 1: Sıfır-Serbest-Alanlı Resmi Clay Milenyum Hodge Varsayımı İfadesi ===
+-- === SECTION 1: Zero-Free-Field Official Clay Millennium Hodge Conjecture Statement ===
 
 /-- **Official Zero-Free-Field Hodge Conjecture at Codimension `p`**
 (`SatisfiesClayHodgeConjectureAt`):
@@ -149,7 +149,7 @@ theorem satisfiesClayHodgeConjectureAt_of_gt_dim {X : Scheme.{u}} (d : ℕ)
       (by omega : 2 * d < 2 * p)
   exact ⟨0, Subsingleton.elim _ _⟩
 
--- === BÖLÜM 1B: Sıfır-Serbest-Alanlı Yapısal İndirgemeler, Lefschetz (1,1) ve Boyut ≤ 3 ===
+-- === SECTION 1B: Zero-Free-Field Structural Reductions, Lefschetz (1,1), and Dimension ≤ 3 ===
 
 /-- Zero-free-field vanishing criterion: if the canonical rational Hodge subspace `Hdg^p(X)` is
 `⊥`, then `SatisfiesClayHodgeConjectureAt d toSpecC p` holds immediately via the zero cycle. -/
@@ -369,7 +369,7 @@ theorem satisfiesClayHodgeConjecture_specComplex :
     SatisfiesClayHodgeConjecture (d := 0) (𝟙 SpecComplex.{u}) :=
   satisfiesClayHodgeConjectureAt_specComplex
 
--- === BÖLÜM 2: `ℙ^N_ℂ` Rasyonel Tekil Kohomoloji Boyutları (`finrank ℚ`) ===
+-- === SECTION 2: Rational Singular Cohomology Dimensions of `ℙ^N_ℂ` (`finrank ℚ`) ===
 
 /-- **Exact Rational Betti Numbers of Complex Projective Space `ℙ^N_ℂ`** (`∀ N k : ℕ`):
 `dim_ℚ H^k_sing(ℙ^N_ℂ(ℂ), ℚ) = 1` if `k` is even and `k ≤ 2N`, and `0` otherwise! -/
@@ -392,7 +392,7 @@ theorem projSpace_rationalSingularCohomology_finrank (N k : ℕ) :
   rw [← hC_eq_Q, e1.finrank_eq]
   exact projSpace_smoothSingularCohomology_finrank.{u} N k
 
--- === BÖLÜM 3: Doğrusal Altuzaylar `L_{N, p} ⊂ ℙ^N_ℂ` ve Kesin Eşyükseklik `p` ===
+-- === SECTION 3: Linear Subspaces `L_{N, p} ⊂ ℙ^N_ℂ` and Exact Codimension `p` ===
 
 /-- Standard coordinate prime ideal `(t_0, ..., t_{m-1}) ⊂ ℂ[t_0, ..., t_{N-1}]` defined as the
 kernel of setting the first `m` coordinates to `0`. -/
@@ -590,7 +590,7 @@ theorem projLinearSubspacePoint_coheight (N p : ℕ) (hp : p ≤ N) :
   have h0 := idealHeight_eq_coheight (CommRingCat.of (MvPolynomial (Fin N) (ULift.{u} ℂ))) q
   exact (h1.trans h0.symm).trans (projLinearIdeal_height.{u} N p hp)
 
--- === BÖLÜM 4: Tüm `ℙ^N_ℂ` İçin Koşulsuz Resmi Clay Hodge Varsayımı Kanıtı ===
+-- === SECTION 4: Unconditional Official Clay Hodge Conjecture Proof for All `ℙ^N_ℂ` ===
 
 /-- **Unconditional Proof of the Official Zero-Free-Field Hodge Conjecture at Codimension `p`
 for `ℙ^N_ℂ`** (`∀ N p : ℕ`). -/

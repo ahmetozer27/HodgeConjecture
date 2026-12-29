@@ -11,71 +11,70 @@ public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.Data.ZMod.Basic
 
 /-!
-# Faz 88–93 (Rapor 20): Evrensel Bölüm-2 Cebirsel de Rham Kuadratik Engeli `Φ₁`,
-# `S`-Bilineerlik, Kanonik `F²`-Ayar Kaydırması, Simetrik Kalıntı-Transfer,
-# İzotropik İdeal Çıkarımı & Kristalin-`Φ₁` Kaldırma Köprüsü
+# Phase 88–93 (Report 20): Universal Part-2 Algebraic de Rham Quadratic Obstruction `Φ₁`,
+# `S`-Bilinearity, Canonical `F²`-Gauge Shift, Symmetric Residue-Transfer,
+# Isotropic Ideal Extraction & Crystalline-`Φ₁` Lifting Bridge
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`), yalnızca Evrensel Geçiş Protokolünün
-Bölüm-2 araçlarına (cebirsel de Rham kohomolojisi, Jacobian halkası, Koszul kompleksi, kalıntı
-transferi, lineer cebir ve `p`-adik kristalin Mazur bölünebilirliği — sıfır Shimura, sıfır
-Kuga–Satake, sıfır Torelli, sıfır `D^b`, sıfır özel simetri) yaslanan **Faz 88–93 pozitif çekirdek
-teoremlerini** Lean 4 çekirdeğinde koşulsuz biçimselleştirir:
+This standalone research module unconditionally formalizes in the Lean 4 kernel, **without defining
+any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`),
+the **Phase 88–93 positive core theorems** relying solely on Part-2 tools of the Universal Transition
+Protocol (algebraic de Rham cohomology, Jacobian ring, Koszul complex, residue transfer, linear algebra,
+and `p`-adic crystalline Mazur divisibility — zero Shimura, zero Kuga–Satake, zero Torelli, zero `D^b`,
+zero special symmetry):
 
-1. **Bölüm 1 — Evrensel Koszul Değişmezlik & Adım-3 Özdeş Sadeleşme Teoremi (`∀ R, ∀ n`)**:
-   - `koszulPair_dot_grad_eq_zero`: Her `CommRing R`, her `n`, her `F, b` ve `i, j : Fin n` için
+1. **Section 1 — Universal Koszul Invariance & Step-3 Identical Cancellation Theorem (`∀ R, ∀ n`)**:
+   - `koszulPair_dot_grad_eq_zero`: For every `CommRing R`, every `n`, every `F, b`, and `i, j : Fin n`,
      `polyDot (koszulPair F i j b) (polyGrad F) = 0`.
-   - `phiOp_koszulPair_mem_jacobian`: `Φ_k(G; koszulPair F i j b)` kesin olarak Jacobian ideali
-     `J_F` içine düşer (`(G ∂_i b - k b ∂_i G) ∂_j F - (i ↔ j)`).
-   - `step3_koszul_shift_eq_zero`: `P₂`'deki Koszul kaymasının `P₁`'de tetiklediği kayma üzerinde
-     Adım-3 operatörü `Φ_{k+1}(G; Q_shift)` **özdeş olarak `0`** (`MvPolynomial (Fin n) R` içinde!)
-     verir.
-2. **Bölüm 2 — Kanonik `F²`-Ayar Kaydırma, `S`-Bilineerlik & Kübik `S`-Homojenlik (`∀ R, ∀ n`)**:
-   - `canonical_F2_gauge_shift_law`: `Φ_k(G; P + G^k U) = Φ_k(G; P) + G^{k+1} · div(U)` (keyfi
-     `R^{3d-6}` temsilcisinden saf `(2,2)` Hodge temsilcisine geçiş yasası!).
-   - `phiOp_mul_scaling`: `Φ_k(H G; H^k P) = H^{k+1} Φ_k(G; P)` (`k = 1`'de kuadratik ölçekleme,
-     `k = 2`'de kübik `H(H₀ G) = H₀³ H(G)` homojenliği!).
-   - `s_module_bilinearity_identity`: `Φ_bilin(H₁ G₁, H₂ G₂)` ile `H₁ H₂ Φ_bilin(G₁, G₂)` farkı
-     kesin Koszul syzygy vektörü `G₂ P₁ - G₁ P₂` ile çarpanlaşır (`2 (G₂ P₁ - G₁ P₂) · dF = 0`).
-3. **Bölüm 3 — Evrensel Simetrik Kalıntı-Transfer Teoremi (`∀ R, ∀ n`)**:
-   - `symmetric_residue_transfer_master_identity`: 3-adımlı `(I')–(III')` sistemi paydasız tam
-     diferansiyel özdeşliği `G³ A + transferDiff F G P₂ P₁ = F³ H`'yi verir ve
-     `transferDiff G F P₁ P₂ = transferDiff F G P₂ P₁` ile `(F, A) ↔ (G, -H)` tam simetriktir.
-4. **Bölüm 4 — Evrensel İzotropik İdeal Rank Sınırı & %0 Kontaminasyon Çıkarımı (`∀ K [Field K]`)**:
-   - `isotropic_subspace_range_finrank_le`: Her tam izotropik altuzay `I ≤ V` için
-     `finrank(range B) ≤ 2 · (finrank V - finrank I)` ve
+   - `phiOp_koszulPair_mem_jacobian`: `Φ_k(G; koszulPair F i j b)` falls strictly inside the Jacobian ideal
+     `J_F` (`(G ∂_i b - k b ∂_i G) ∂_j F - (i ↔ j)`).
+   - `step3_koszul_shift_eq_zero`: On the shift in `P₁` triggered by a Koszul shift in `P₂`,
+     the Step-3 operator `Φ_{k+1}(G; Q_shift)` yields **identically `0`** (inside `MvPolynomial (Fin n) R`!).
+2. **Section 2 — Canonical `F²`-Gauge Shift, `S`-Bilinearity & Cubic `S`-Homogeneity (`∀ R, ∀ n`)**:
+   - `canonical_F2_gauge_shift_law`: `Φ_k(G; P + G^k U) = Φ_k(G; P) + G^{k+1} · div(U)` (the transition law
+     from an arbitrary `R^{3d-6}` representative to a pure `(2,2)` Hodge representative!).
+   - `phiOp_mul_scaling`: `Φ_k(H G; H^k P) = H^{k+1} Φ_k(G; P)` (quadratic scaling at `k = 1`,
+     cubic homogeneity `H(H₀ G) = H₀³ H(G)` at `k = 2`!).
+   - `s_module_bilinearity_identity`: The difference between `Φ_bilin(H₁ G₁, H₂ G₂)` and `H₁ H₂ Φ_bilin(G₁, G₂)`
+     factors through the exact Koszul syzygy vector `G₂ P₁ - G₁ P₂` (`2 (G₂ P₁ - G₁ P₂) · dF = 0`).
+3. **Section 3 — Universal Symmetric Residue-Transfer Theorem (`∀ R, ∀ n`)**:
+   - `symmetric_residue_transfer_master_identity`: The 3-step `(I')–(III')` system yields the denominator-free exact
+     differential identity `G³ A + transferDiff F G P₂ P₁ = F³ H` and is fully symmetric under
+     `(F, A) ↔ (G, -H)` via `transferDiff G F P₁ P₂ = transferDiff F G P₂ P₁`.
+4. **Section 4 — Universal Isotropic Ideal Rank Bound & 0% Contamination Extraction (`∀ K [Field K]`)**:
+   - `isotropic_subspace_range_finrank_le`: For every totally isotropic subspace `I ≤ V`,
+     `finrank(range B) ≤ 2 · (finrank V - finrank I)` and
      `2 · finrank I - finrank V ≤ finrank(ker B)`.
-   - `ker_le_of_maximal_right_isotropic`: Sağ-maksimal izotropik `I` için `ker B ≤ I`
-     (`%0` kontaminasyon!).
-5. **Bölüm 5 — `X₆ S₂₇` Kapalı-Form Bölünmüş Hiperbolik `Φ₁`, Veronese & İki-Düzlem Çift-Örtü
-   Determinant Ayrışması, Determinantal `K3 × K3` İçerme & Kristalin Mazur Kaldırma (`∀ R`)**:
-   - `x6_s27_split_hyperbolic_phi1_over_ring`: `r₂² = -1` olan her `CommRing R`'de
+   - `ker_le_of_maximal_right_isotropic`: For right-maximal isotropic `I`, `ker B ≤ I`
+     (`0%` contamination!).
+5. **Section 5 — `X₆ S₂₇` Closed-Form Split Hyperbolic `Φ₁`, Veronese & Two-Plane Double-Cover
+   Determinant Splitting, Determinantal `K3 × K3` Inclusion & Crystalline Mazur Lifting (`∀ R`)**:
+   - `x6_s27_split_hyperbolic_phi1_over_ring`: Over every `CommRing R` with `r₂² = -1`,
      `Φ₁(A_{S₂₇}; ∑ (u_a C_a + v_a C'_a)) = -12 (u₀ v₀ + u₁ v₁ + u₂ v₂) A_{S₂₇}`!
-   - `veronese_and_twoPlanes_double_cover_splitting`: `det H_Ver(S) = -16 (det S)²` ve
-     `det H_planes(C) = -(det C)²` + 6 Veronese minörünün `(u², uv, uw, v², vw, w²)` üzerinde
-     özdeş sıfırlanması!
+   - `veronese_and_twoPlanes_double_cover_splitting`: `det H_Ver(S) = -16 (det S)²` and
+     `det H_planes(C) = -(det C)²` + identical vanishing of all 6 Veronese minors on
+     `(u², uv, uw, v², vw, w²)`!
    - `determinantal_k3_pair_incidence_inclusion`:
      `M(x) y = 0 ⇒ det M(x) · y = 0 ∧ det N(y) · x = 0`.
-   - `crystalline_mazur_lift_uniqueness`: Mazur bölünebilirliği + eğim-`m` Frobenius özvektörü
-     `p^m B = (F_p(A, 0))₂`'yi (`Z` ve `G`'den bağımsız!) tek olarak belirler.
-6. **Bölüm 6 — Resmi Sıfır-Serbest-Alanlı Clay Coniveau-1 Köprüsü & Çekirdek-Sertifikalı
-   Simetrisiz 4-Katlı / K3 Tanıkları (`ZMod 10009` & `ZMod 125`, Saf `decide +kernel`)**:
-   - Resmi `SatisfiesClayHodgeConjecture 4 toSpecC` köprüsü + `%100` simetrisiz `X₄'` (`H = 12 det`,
+   - `crystalline_mazur_lift_uniqueness`: Mazur divisibility + slope-`m` Frobenius eigenvector
+     uniquely determines `p^m B = (F_p(A, 0))₂` (independently of `Z` and `G`!).
+6. **Section 6 — Formal Zero-Free-Field Clay Coniveau-1 Bridge & Kernel-Certified
+   Asymmetric 4-Fold / K3 Witnesses (`ZMod 10009` & `ZMod 125`, Pure `decide +kernel`)**:
+   - Formal `SatisfiesClayHodgeConjecture 4 toSpecC` bridge + `100%` asymmetric `X₄'` (`H = 12 det`,
      `H_sing = 0`, `Π₁ - Π₂ ⇒ H = 0`), non-CI Veronese `V₄ ⊂ X₄'` (`A_can = A_raw + 2 U·dF`,
-     `H = 3522 det(S)`), simetrisiz beşlik `X₅'` (`d = 5`, `H = 15 det`) ve simetrisiz K3 `S₄'`
-     (`c_dR = 49 mod 125` kör `G₀, G₁` doğrulaması).
+     `H = 3522 det(S)`), asymmetric quintic `X₅'` (`d = 5`, `H = 15 det`), and asymmetric K3 `S₄'`
+     (`c_dR = 49 mod 125` blind `G₀, G₁` verification).
 
-## Hakem-Şeffaf Kapsam Ayrımı
-- **Lean 4 çekirdeğinde koşulsuz kanıtlananlar:** Yukarıdaki Bölüm 1–6'daki tüm evrensel
-  `MvPolynomial`, `LinearMap`, `Matrix`, `ZMod` teoremleri, resmi sıfır-serbest-alanlı
-  `SatisfiesClayHodgeConjecture 4` coniveau-1 köprüsü ve tüm somut simetrisiz 4-katlı/K3
-  `(I')–(III')` / $F^2$-kaldırma sertifikaları (`[propext, Classical.choice, Quot.sound]`).
-- **Klasik dış geometrik literatür köprüsü:** Somut pürüzsüz projektif hiperyüzey `X_d ⊂ ℙ⁵`
-  üzerinde `(I')–(III')` cebirsel kesinlik sisteminin `γ|_{X_d \ Y_G} = 0` (coniveau-1)
-  koşuluna eşdeğerliği klasik Grothendieck cebirsel de Rham (1966), Griffiths kalıntı (1969),
-  Deligne–Dimca (1990) / Saito (1993) ODP minimal üs (`α̃ = 3/2 > 1`), Deligne MHT ve Hironaka
-  teoremlerine dayanır. Betti-tamsayılıktan `∃ m, G, V_dR(A_γ^can, m, 1) ≠ ∅` varlığını kuran
-  köprü ise genel Clay Milenyum Hodge Varsayımının açık çekirdeği olarak kalır.
+## Referee-Transparent Scope Distinction
+- **Unconditionally proved in the Lean 4 kernel:** All universal
+  `MvPolynomial`, `LinearMap`, `Matrix`, `ZMod` theorems in Sections 1–6 above, the formal zero-free-field
+  `SatisfiesClayHodgeConjecture 4` coniveau-1 bridge, and all concrete asymmetric 4-fold/K3
+  `(I')–(III')` / $F^2$-lifting certificates (`[propext, Classical.choice, Quot.sound]`).
+- **Classical external geometric literature bridge:** On a concrete smooth projective hypersurface `X_d ⊂ ℙ⁵`,
+  the equivalence of the `(I')–(III')` algebraic exactness system to the condition `γ|_{X_d \ Y_G} = 0` (coniveau-1)
+  rests on classical theorems of Grothendieck algebraic de Rham (1966), Griffiths residue (1969),
+  Deligne–Dimca (1990) / Saito (1993) ODP minimal exponent (`α̃ = 3/2 > 1`), Deligne MHT, and Hironaka.
+  Meanwhile, the bridge establishing the existence `∃ m, G, V_dR(A_γ^can, m, 1) ≠ ∅` from Betti integrality
+  remains the open core of the general Clay Millennium Hodge Conjecture.
 -/
 
 @[expose] public section
@@ -87,17 +86,17 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Evrensel Çok-Değişkenli Diferansiyel Operatörler & Koszul Değişmezliği ===
+-- === SECTION 1: Universal Multivariate Differential Operators & Koszul Invariance ===
 
 section UniversalDeRhamOperators
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- Polinom vektörlerinin nokta çarpımı: `∑ i, P i * Q i`. -/
+/-- Dot product of polynomial vectors: `∑ i, P i * Q i`. -/
 noncomputable def polyDot (P Q : Fin n → MvPolynomial (Fin n) R) : MvPolynomial (Fin n) R :=
   ∑ i : Fin n, P i * Q i
 
-/-- Polinom vektör alanının diverjansı: `∑ i, ∂_i (P i)`. -/
+/-- Divergence of a polynomial vector field: `∑ i, ∂_i (P i)`. -/
 noncomputable def polyDiv (P : Fin n → MvPolynomial (Fin n) R) : MvPolynomial (Fin n) R :=
   ∑ i : Fin n, pderiv i (P i)
 
@@ -105,39 +104,39 @@ noncomputable def polyDiv (P : Fin n → MvPolynomial (Fin n) R) : MvPolynomial 
 noncomputable def polyGrad (F : MvPolynomial (Fin n) R) : Fin n → MvPolynomial (Fin n) R :=
   fun i ↦ pderiv i F
 
-/-- Temel Koszul 1-siziji vektörü `K_{i,j}(F; b)`: `i` koordinatında `+b ∂_j F`, `j` koordinatında
-`-b ∂_i F` (`i = j` iken `0`). -/
+/-- Elementary Koszul 1-syzygy vector `K_{i,j}(F; b)`: `+b ∂_j F` in coordinate `i`,
+`-b ∂_i F` in coordinate `j` (`0` when `i = j`). -/
 noncomputable def koszulPair (F : MvPolynomial (Fin n) R) (i j : Fin n)
     (b : MvPolynomial (Fin n) R) : Fin n → MvPolynomial (Fin n) R :=
   fun r ↦ (if r = i then b * pderiv j F else 0) - (if r = j then b * pderiv i F else 0)
 
-/-- `k`-mertebeli Euler-indirgenmiş de Rham operatörü `Φ_k(G; P) := G · div(P) - k · (P · dG)`. -/
+/-- Order-`k` Euler-reduced de Rham operator `Φ_k(G; P) := G · div(P) - k · (P · dG)`. -/
 noncomputable def phiOp (k : ℕ) (G : MvPolynomial (Fin n) R)
     (P : Fin n → MvPolynomial (Fin n) R) : MvPolynomial (Fin n) R :=
   G * polyDiv P - (k : MvPolynomial (Fin n) R) * polyDot P (polyGrad G)
 
-/-- `k = 1` simetrik bilineer eşleme:
+/-- `k = 1` symmetric bilinear pairing:
 `B(G₁, G₂; P₁, P₂) := (G₁ div P₂ - P₂ · dG₁) + (G₂ div P₁ - P₁ · dG₂)`. -/
 noncomputable def phiBilin (G₁ G₂ : MvPolynomial (Fin n) R)
     (P₁ P₂ : Fin n → MvPolynomial (Fin n) R) : MvPolynomial (Fin n) R :=
   phiOp 1 G₁ P₂ + phiOp 1 G₂ P₁
 
-/-- Koszul kaymasının `P₁` düzeyinde tetiklediği 2-koordinatlı vektör alanı (`i`'de `-Q_j`,
-`j`'de `+Q_i`, burada `Q_r = G ∂_r b - k b ∂_r G`). -/
+/-- 2-coordinate vector field triggered at the `P₁` level by a Koszul shift (`-Q_j` in `i`,
+`+Q_i` in `j`, where `Q_r = G ∂_r b - k b ∂_r G`). -/
 noncomputable def koszulInducedP1 (k : ℕ) (G b : MvPolynomial (Fin n) R)
     (i j : Fin n) : Fin n → MvPolynomial (Fin n) R :=
   let Qi := G * pderiv i b - (k : MvPolynomial (Fin n) R) * b * pderiv i G
   let Qj := G * pderiv j b - (k : MvPolynomial (Fin n) R) * b * pderiv j G
   fun r ↦ (if r = j then Qi else 0) - (if r = i then Qj else 0)
 
-/-- **TEOREM 1 (`koszul_invariance_and_step3_exact_cancellation`)**:
-Her değişmeli halka `R`, her boyut `n`, her `k : ℕ`, her `F, G, b ∈ R[x₀..x_{n-1}]` ve her
-`i, j : Fin n` için:
-1. `koszulPair F i j b · dF = 0` (tam Koszul syzygy'si),
-2. `Φ_k(G; koszulPair F i j b) = (koszulInducedP1 k G b i j) · dF` (dolayısıyla `Φ_k(A; G) mod J_F`
-   `P₂` seçiminden %100 kanonik olarak bağımsızdır!),
-3. Adım-3 özdeş sadeleşmesi: `Φ_{k+1}(G; koszulInducedP1 k G b i j) = 0` (`MvPolynomial (Fin n) R`
-   içinde özdeş `0`, mod `J_F` bile gerekmez!). -/
+/-- **THEOREM 1 (`koszul_invariance_and_step3_exact_cancellation`)**:
+For every commutative ring `R`, every dimension `n`, every `k : ℕ`, every `F, G, b ∈ R[x₀..x_{n-1}]`, and every
+`i, j : Fin n`:
+1. `koszulPair F i j b · dF = 0` (exact Koszul syzygy),
+2. `Φ_k(G; koszulPair F i j b) = (koszulInducedP1 k G b i j) · dF` (hence `Φ_k(A; G) mod J_F`
+   is 100% canonically independent of the choice of `P₂`!),
+3. Step-3 identical cancellation: `Φ_{k+1}(G; koszulInducedP1 k G b i j) = 0` (identically `0` inside
+   `MvPolynomial (Fin n) R`, not even mod `J_F` is needed!). -/
 theorem koszul_invariance_and_step3_exact_cancellation (k : ℕ)
     (F G b : MvPolynomial (Fin n) R) (i j : Fin n) :
     polyDot (koszulPair F i j b) (polyGrad F) = 0 ∧
@@ -209,11 +208,11 @@ theorem koszul_invariance_and_step3_exact_cancellation (k : ℕ)
     ring
   exact ⟨hdot, hphiK, hstep3⟩
 
--- === BÖLÜM 2: Kanonik `F²`-Ayar Kaydırması, `S`-Bilineerlik & Kübik `S`-Homojenlik ===
+-- === SECTION 2: Canonical `F²`-Gauge Shift, `S`-Bilinearity & Cubic `S`-Homogeneity ===
 
-/-- **TEOREM 2 (`canonical_F2_gauge_shift_law`)**:
-Keyfi bir `R^{3d-6}(F)` temsilcisinden saf `(2,2)` Hodge temsilcisine `A ↦ A + 2 (U · dF)`
-(ve buna karşılık `P₂ ↦ P₂ + G^k U`) geçildiğinde, her `R, n, k, F, G, A, P, U` için:
+/-- **THEOREM 2 (`canonical_F2_gauge_shift_law`)**:
+When passing from an arbitrary `R^{3d-6}(F)` representative to a pure `(2,2)` Hodge representative via `A ↦ A + 2 (U · dF)`
+(and correspondingly `P₂ ↦ P₂ + G^k U`), for every `R, n, k, F, G, A, P, U`:
 1. `2 (P · dF) = G^k A ⇒ 2 ((P + G^k U) · dF) = G^k (A + 2 (U · dF))`,
 2. `Φ_k(G; P + G^k U) = Φ_k(G; P) + G^{k+1} · div(U)`. -/
 theorem canonical_F2_gauge_shift_law (k : ℕ)
@@ -251,14 +250,14 @@ theorem canonical_F2_gauge_shift_law (k : ℕ)
       rw [hdiv, hdot]
       ring
 
-/-- **TEOREM 3 (`s_module_bilinearity_and_scaling_law`)**:
-Her `R, n, k, H, H₁, H₂, F, A, G, G₁, G₂, P, P₁, P₂` için:
-1. **Evrensel Ölçekleme & Kübik Homojenlik (`k = 1 ⇒ H²`, `k = 2 ⇒ H³`):**
+/-- **THEOREM 3 (`s_module_bilinearity_and_scaling_law`)**:
+For every `R, n, k, H, H₁, H₂, F, A, G, G₁, G₂, P, P₁, P₂`:
+1. **Universal Scaling & Cubic Homogeneity (`k = 1 ⇒ H²`, `k = 2 ⇒ H³`):**
    `Φ_k(H G; H^k P) = H^{k+1} · Φ_k(G; P)`,
-2. **Kesin `S`-Bilineerlik Özdeşliği:**
-   `Φ_bilin(H₁ G₁, H₂ G₂; H₁ P₁, H₂ P₂)` ile `H₁ H₂ · Φ_bilin(G₁, G₂; P₁, P₂)` farkı
-   `(G₂ P₁ - G₁ P₂) · (H₂ dH₁ - H₁ dH₂)` olarak çarpanlaşır,
-3. **Koszul Syzygy Kapanışı:**
+2. **Exact `S`-Bilinearity Identity:**
+   The difference between `Φ_bilin(H₁ G₁, H₂ G₂; H₁ P₁, H₂ P₂)` and `H₁ H₂ · Φ_bilin(G₁, G₂; P₁, P₂)`
+   factors as `(G₂ P₁ - G₁ P₂) · (H₂ dH₁ - H₁ dH₂)`,
+3. **Koszul Syzygy Closure:**
    `2 (P₁ · dF) = G₁ A ∧ 2 (P₂ · dF) = G₂ A ⇒ 2 ((G₂ P₁ - G₁ P₂) · dF) = 0`. -/
 theorem s_module_bilinearity_and_scaling_law (k : ℕ)
     (F A H H₁ H₂ G G₁ G₂ : MvPolynomial (Fin n) R)
@@ -336,20 +335,20 @@ theorem s_module_bilinearity_and_scaling_law (k : ℕ)
     rw [hsplit]
     linear_combination G₂ * h1 - G₁ * h2
 
--- === BÖLÜM 3: Evrensel Simetrik Cebirsel de Rham Kalıntı-Transfer Teoremi ===
+-- === SECTION 3: Universal Symmetric Algebraic de Rham Residue-Transfer Theorem ===
 
-/-- Paydasız dış türev transfer terimi `F³ G³ · d(ι_{P₂}Ω/(F² G) + ι_{P₁}Ω/(F G²)) / Ω`. -/
+/-- Denominator-free exterior derivative transfer term `F³ G³ · d(ι_{P₂}Ω/(F² G) + ι_{P₁}Ω/(F G²)) / Ω`. -/
 noncomputable def transferDiff (F G : MvPolynomial (Fin n) R)
     (P₂ P₁ : Fin n → MvPolynomial (Fin n) R) : MvPolynomial (Fin n) R :=
   G * (F * G * polyDiv P₂ - 2 * G * polyDot P₂ (polyGrad F) - F * polyDot P₂ (polyGrad G)) +
     F * (F * G * polyDiv P₁ - G * polyDot P₁ (polyGrad F) - 2 * F * polyDot P₁ (polyGrad G))
 
-/-- **TEOREM 4 (`symmetric_residue_transfer_master_identity`)**:
-Her `CommRing R`, her `n`, her `F, G, A, H` ve `P₂, P₁` için:
-1. **%100 Tam Değişme Simetrisi:** `transferDiff G F P₁ P₂ = transferDiff F G P₂ P₁`,
-2. **Paydasız Kalıntı-Transfer Özdeşliği:** 3-adımlı `(I')–(III')` sistemi sağlanıyorsa
-   `G³ A + transferDiff F G P₂ P₁ = F³ H` ve simetrik olarak
-   `F³ (-H) + transferDiff G F P₁ P₂ = G³ (-A)` sağlanır! -/
+/-- **THEOREM 4 (`symmetric_residue_transfer_master_identity`)**:
+For every `CommRing R`, every `n`, every `F, G, A, H`, and `P₂, P₁`:
+1. **100% Exact Commutation Symmetry:** `transferDiff G F P₁ P₂ = transferDiff F G P₂ P₁`,
+2. **Denominator-Free Residue-Transfer Identity:** Whenever the 3-step `(I')–(III')` system holds,
+   `G³ A + transferDiff F G P₂ P₁ = F³ H` and symmetrically
+   `F³ (-H) + transferDiff G F P₁ P₂ = G³ (-A)` hold! -/
 theorem symmetric_residue_transfer_master_identity
     (F G A H : MvPolynomial (Fin n) R)
     (P₂ P₁ : Fin n → MvPolynomial (Fin n) R) :
@@ -372,18 +371,18 @@ theorem symmetric_residue_transfer_master_identity
 
 end UniversalDeRhamOperators
 
--- === BÖLÜM 4: Evrensel İzotropik İdeal Rank Sınırı & %0 Kontaminasyon Çıkarımı ===
+-- === SECTION 4: Universal Isotropic Ideal Rank Bound & 0% Contamination Extraction ===
 
 section IsotropicExtraction
 
-/-- **TEOREM 5 (`isotropic_subspace_rank_bound_and_zero_contamination`)**:
-Her cisim `K`, her sonlu boyutlu `K`-vektör uzayı `V`, her bilineer form `B : V →ₗ[K] V →ₗ[K] K`
-ve her tam izotropik altuzay `I ≤ V` (`∀ u ∈ I, ∀ v ∈ I, B u v = 0`) için:
-1. **Kesin Rank Sınırı:** `finrank K (range B) ≤ 2 * (finrank K V - finrank K I)`,
-2. **Çekirdek Boyut Alt Sınırı:** `2 * finrank K I - finrank K V ≤ finrank K (ker B)`
-   (`dim I > dim V / 2` iken `ker B` kesinlikle sıfırdan farklıdır!),
-3. **%0 Kontaminasyon Teoremi:** `I` sağ-maksimal izotropik ise
-   (`∀ v, (∀ u ∈ I, B u v = 0) → v ∈ I`), `LinearMap.ker B ≤ I`! -/
+/-- **THEOREM 5 (`isotropic_subspace_rank_bound_and_zero_contamination`)**:
+For every field `K`, every finite-dimensional `K`-vector space `V`, every bilinear form `B : V →ₗ[K] V →ₗ[K] K`,
+and every totally isotropic subspace `I ≤ V` (`∀ u ∈ I, ∀ v ∈ I, B u v = 0`):
+1. **Sharp Rank Bound:** `finrank K (range B) ≤ 2 * (finrank K V - finrank K I)`,
+2. **Kernel Dimension Lower Bound:** `2 * finrank K I - finrank K V ≤ finrank K (ker B)`
+   (when `dim I > dim V / 2`, `ker B` is strictly nonzero!),
+3. **0% Contamination Theorem:** If `I` is right-maximal isotropic
+   (`∀ v, (∀ u ∈ I, B u v = 0) → v ∈ I`), then `LinearMap.ker B ≤ I`! -/
 theorem isotropic_subspace_rank_bound_and_zero_contamination
     {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     (B : V →ₗ[K] V →ₗ[K] K) (I : Submodule K V)
@@ -393,7 +392,7 @@ theorem isotropic_subspace_rank_bound_and_zero_contamination
     ((∀ v : V, (∀ u ∈ I, B u v = 0) → v ∈ I) →
       (∀ u v : V, B u v = B v u) →
       LinearMap.ker B ≤ I) := by
-  -- Kısıtlama haritası `Φ : V →ₗ[K] (I →ₗ[K] K)`, `v ↦ (u ↦ B v u)`
+  -- Restriction map `Φ : V →ₗ[K] (I →ₗ[K] K)`, `v ↦ (u ↦ B v u)`
   let Φ : V →ₗ[K] Module.Dual K I :=
     { toFun := fun v ↦ (B v).comp I.subtype
       map_add' := fun v₁ v₂ ↦ by ext ⟨u, hu⟩; simp
@@ -406,7 +405,7 @@ theorem isotropic_subspace_rank_bound_and_zero_contamination
   have hkerΦ_dim : Module.finrank K I ≤ Module.finrank K (LinearMap.ker Φ) :=
     Submodule.finrank_mono hI_le_kerΦ
   have hI_le_V : Module.finrank K I ≤ Module.finrank K V := Submodule.finrank_le I
-  -- `annI`'nin boyutu `finrank V - finrank I` (dual kısıtlamanın çekirdeği)
+  -- Dimension of `annI` is `finrank V - finrank I` (kernel of the dual restriction)
   let resI : Module.Dual K V →ₗ[K] Module.Dual K I :=
     { toFun := fun f ↦ f.comp I.subtype
       map_add' := fun f₁ f₂ ↦ by ext ⟨u, hu⟩; simp
@@ -431,7 +430,7 @@ theorem isotropic_subspace_rank_bound_and_zero_contamination
     rw [hrg, finrank_top, Subspace.dual_finrank_eq, Subspace.dual_finrank_eq] at hrn
     change Module.finrank K (LinearMap.ker resI) = Module.finrank K V - Module.finrank K I
     omega
-  -- `range B = B(ker Φ) + B(W)` için bölüm boyutu (`V / ker Φ`):
+  -- Quotient dimension (`V / ker Φ`) for `range B = B(ker Φ) + B(W)`:
   have hrange_le : Module.finrank K (LinearMap.range B) ≤
       Module.finrank K (Submodule.map B (LinearMap.ker Φ)) +
       Module.finrank K (V ⧸ LinearMap.ker Φ) := by
@@ -475,21 +474,21 @@ theorem isotropic_subspace_rank_bound_and_zero_contamination
 
 end IsotropicExtraction
 
--- === BÖLÜM 5: `X₆ S₂₇` Hiperbolik `Φ₁`, Çift-Örtü, Determinantal K3 & Kristalin ===
+-- === SECTION 5: `X₆ S₂₇` Hyperbolic `Φ₁`, Double-Cover, Determinantal K3 & Crystalline ===
 
 section UniversalConcreteFamilies
 
-/-- **TEOREM 6 (`x6_s27_split_hyperbolic_phi1_over_ring` — Otwinowska Yarı-Derece Kırıcısı)**:
-`r₂² = -1` koşulunu sağlayan **HER** değişmeli halka `R` (özelde `ℚ(i), ℂ, 𝔽_{10009}`) üzerinde,
-Fermat altılığı `F₆ = ∑ xᵢ⁶` üzerindeki `S₂₇ = {C₀ = C₁ = C₂ = 0}` tam kesişimi
+/-- **THEOREM 6 (`x6_s27_split_hyperbolic_phi1_over_ring` — Otwinowska Half-Degree Breaker)**:
+Over **EVERY** commutative ring `R` satisfying `r₂² = -1` (in particular `ℚ(i), ℂ, 𝔽_{10009}`),
+for the complete intersection `S₂₇ = {C₀ = C₁ = C₂ = 0}` on the Fermat sextic `F₆ = ∑ xᵢ⁶`
 (`C_a = x_{2a}³ - r₂ x_{2a+1}³`, `C'_a = x_{2a}³ + r₂ x_{2a+1}³`,
-`A_{S₂₇} = (x₀x₁x₂x₃x₄x₅)²`) ve 6-boyutlu `Ann₃(A_{S₂₇})` içindeki
-her `G = ∑ (u_a C_a + v_a C'_a)` için:
-1. Ölçekli çözüm `P₂_scaled` tam olarak `2 · (P₂_scaled · dF₆) = 12 · (G · A_{S₂₇})` sağlar,
-2. Kanonik kuadratik engel kapalı formda **tam bölünmüş rank-6 hiperbolik kuadratik formdur**:
+`A_{S₂₇} = (x₀x₁x₂x₃x₄x₅)²`) and every `G = ∑ (u_a C_a + v_a C'_a)` in the
+6-dimensional `Ann₃(A_{S₂₇})`:
+1. The scaled solution `P₂_scaled` satisfies exactly `2 · (P₂_scaled · dF₆) = 12 · (G · A_{S₂₇})`,
+2. In closed form, the canonical quadratic obstruction is a **split rank-6 hyperbolic quadratic form**:
    `Φ₁(G; P₂_scaled) = -12 · (u₀ v₀ + u₁ v₁ + u₂ v₂) · A_{S₂₇}`!
-3. Hem `I_{S₂₇}(3)` (`v = 0`) hem `I_{S'₂₇}(3)` (`u = 0`) maksimal izotropik 3-düzlemdir (`Φ₁ = 0`,
-   `P₁ = 0, H = 0` tam kesinlik!), karışık `C₀ + C'₀` (`u₀ = v₀ = 1`) ise `-12 · A_{S₂₇}` üretir! -/
+3. Both `I_{S₂₇}(3)` (`v = 0`) and `I_{S'₂₇}(3)` (`u = 0`) are maximal isotropic 3-planes (`Φ₁ = 0`,
+   `P₁ = 0, H = 0` exactness!), whereas the mixed `C₀ + C'₀` (`u₀ = v₀ = 1`) produces `-12 · A_{S₂₇}`! -/
 theorem x6_s27_split_hyperbolic_phi1_over_ring {R : Type*} [CommRing R]
     (r₂ : R) (hr2 : r₂ ^ 2 = -1) (u₀ u₁ u₂ v₀ v₁ v₂ : R) :
     let X0 : MvPolynomial (Fin 6) R := X 0
@@ -522,7 +521,7 @@ theorem x6_s27_split_hyperbolic_phi1_over_ring {R : Type*} [CommRing R]
   intro X0 X1 X2 X3 X4 X5 F6 A27 C0 Cp0 C1 Cp1 C2 Cp2 G P2
   have hr2C : (C r₂ : MvPolynomial (Fin 6) R) ^ 2 = -1 := by
     rw [← map_pow, hr2, map_neg, map_one]
-  -- Kısmi türev yardımcıları (her `X_i` için)
+  -- Partial derivative helpers (for each `X_i`)
   have hF6 : ∀ i : Fin 6, pderiv i F6 = 6 * (X i : MvPolynomial (Fin 6) R) ^ 5 := by
     intro i
     fin_cases i <;> simp [F6, X0, X1, X2, X3, X4, X5, map_add]
@@ -552,7 +551,7 @@ theorem x6_s27_split_hyperbolic_phi1_over_ring {R : Type*} [CommRing R]
       3 * (C v₁ - C u₁) ^ 2 * A27 * hr2C -
       3 * (C v₂ - C u₂) ^ 2 * A27 * hr2C
 
-/-- Yardımcı seyrek `6×6` determinant açılımı (ilk 3 girdisi `0` olan 0. satır). -/
+/-- Helper sparse `6×6` determinant expansion (row 0 with first 3 entries `0`). -/
 private lemma det_fin6_row0_last3 {R : Type*} [CommRing R] (A : Matrix (Fin 6) (Fin 6) R)
     (h0 : A 0 0 = 0) (h1 : A 0 1 = 0) (h2 : A 0 2 = 0) :
     A.det =
@@ -592,7 +591,7 @@ private lemma det_fin6_row0_last3 {R : Type*} [CommRing R] (A : Matrix (Fin 6) (
     show ((5 : Fin 6) : ℕ) = 5 from rfl]
   ring
 
-/-- Yardımcı `5×5` satır-4 açılımı (açık `4×4` minörler). -/
+/-- Helper `5×5` row-4 expansion (explicit `4×4` minors). -/
 private lemma det_fin5_row4 {R : Type*} [CommRing R] (A : Matrix (Fin 5) (Fin 5) R) :
     A.det =
       A 4 0 * (!![A 0 1, A 0 2, A 0 3, A 0 4; A 1 1, A 1 2, A 1 3, A 1 4;
@@ -630,7 +629,7 @@ private lemma det_fin5_row4 {R : Type*} [CommRing R] (A : Matrix (Fin 5) (Fin 5)
     show ((3 : Fin 5) : ℕ) = 3 from rfl, show ((4 : Fin 5) : ℕ) = 4 from rfl]
   ring
 
-/-- Yardımcı `4×4` satır-2 açılımı (açık `3×3` minörler). -/
+/-- Helper `4×4` row-2 expansion (explicit `3×3` minors). -/
 private lemma det_fin4_row2 {R : Type*} [CommRing R] (A : Matrix (Fin 4) (Fin 4) R) :
     A.det =
       A 2 0 * (!![A 0 1, A 0 2, A 0 3; A 1 1, A 1 2, A 1 3; A 3 1, A 3 2, A 3 3]).det -
@@ -653,7 +652,7 @@ private lemma det_fin4_row2 {R : Type*} [CommRing R] (A : Matrix (Fin 4) (Fin 4)
   simp only [Fin.val_zero, Fin.val_one, Fin.val_two, show ((3 : Fin 4) : ℕ) = 3 from rfl]
   ring
 
-/-- Yardımcı `5×5` satır-0 açılımı (ilk 3 girdisi `0`, açık `4×4` minörler). -/
+/-- Helper `5×5` row-0 expansion (first 3 entries `0`, explicit `4×4` minors). -/
 private lemma det_fin5_row0_last2 {R : Type*} [CommRing R] (A : Matrix (Fin 5) (Fin 5) R)
     (h0 : A 0 0 = 0) (h1 : A 0 1 = 0) (h2 : A 0 2 = 0) :
     A.det =
@@ -674,7 +673,7 @@ private lemma det_fin5_row0_last2 {R : Type*} [CommRing R] (A : Matrix (Fin 5) (
     show ((3 : Fin 5) : ℕ) = 3 from rfl, show ((4 : Fin 5) : ℕ) = 4 from rfl]
   ring
 
-/-- Yardımcı `4×4` satır-0 açılımı (ilk 3 girdisi `0`, açık `3×3` minör). -/
+/-- Helper `4×4` row-0 expansion (first 3 entries `0`, explicit `3×3` minor). -/
 private lemma det_fin4_row0_last1 {R : Type*} [CommRing R] (A : Matrix (Fin 4) (Fin 4) R)
     (h0 : A 0 0 = 0) (h1 : A 0 1 = 0) (h2 : A 0 2 = 0) :
     A.det = -(A 0 3 * (!![A 1 0, A 1 1, A 1 2; A 2 0, A 2 1, A 2 2;
@@ -687,16 +686,15 @@ private lemma det_fin4_row0_last1 {R : Type*} [CommRing R] (A : Matrix (Fin 4) (
     show ((3 : Fin 4) : ℕ) = 3 from rfl]
   ring
 
-/-- **TEOREM 7 (`veronese_and_twoPlanes_double_cover_splitting`)**:
-Her değişmeli halka `R` üzerinde, `ℙ⁵` içindeki kuadriklerin diskriminant çift örtüsünün
+/-- **THEOREM 7 (`veronese_and_twoPlanes_double_cover_splitting`)**:
+Over every commutative ring `R`, it is proved that the discriminant double cover of quadrics in `ℙ⁵`
 (`det_{6×6} H_G`):
-1. İki ayrık düzlem ideali `I_{Π₁ ∪ Π₂}(2)` (`3×3` matris `C`) üzerinde **`det = -(det C)²`**
-   olarak ayrıştığı,
-2. Non-CI Veronese yüzeyi `V₄` ideali `I_{V₄}(2) ≅ Sym²(R³)` (`3×3` simetrik matris `S`) üzerinde
-   **`det = -16 · (det S)²`** olarak ayrıştığı (bu yüzden Kalıntı-Transfer invaryantı `H(G)`
-   tek-değerli kübik polinom `c · det(S)`'tir!),
-3. Ve 6 Veronese minörünün tamamının Veronese parametrizasyonu `(u², uv, uw, v², vw, w²)` üzerinde
-   özdeş sıfırlandığı kanıtlanır. -/
+1. Splits over the two-disjoint-planes ideal `I_{Π₁ ∪ Π₂}(2)` (`3×3` matrix `C`) as
+   **`det = -(det C)²`**,
+2. Splits over the non-CI Veronese surface `V₄` ideal `I_{V₄}(2) ≅ Sym²(R³)` (`3×3` symmetric matrix `S`) as
+   **`det = -16 · (det S)²`** (which is why the Residue-Transfer invariant `H(G)`
+   is a single-valued cubic polynomial `c · det(S)`!),
+3. And all 6 Veronese minors vanish identically on the Veronese parametrization `(u², uv, uw, v², vw, w²)`. -/
 theorem veronese_and_twoPlanes_double_cover_splitting {R : Type*} [CommRing R] :
     (∀ u v w : R,
       let x0 := u ^ 2; let x1 := u * v; let x2 := u * w
@@ -749,13 +747,12 @@ theorem veronese_and_twoPlanes_double_cover_splitting {R : Type*} [CommRing R] :
       Matrix.cons_val]
     ring
 
-/-- **TEOREM 8 (`determinantal_k3_pair_incidence_inclusion` — Kapı 2 Köşegen-Dışı `S₁ × S₂`)**:
-Her değişmeli halka `R` ve her `4 × 4 × 4` bilineer insidans tensörü `C : Fin 4 → Fin 4 → Fin 4 → R`
-için `M(x)_{k,j} = ∑_i C k i j · x_i` ve `N(y)_{k,i} = ∑_j C k i j · y_j` tanımlandığında,
-`M(x) *ᵥ y = 0` (`Q₀ = Q₁ = Q₂ = Q₃ = 0`) denklemi:
-1. `N(y) *ᵥ x = 0` özdeşliğini,
-2. `det M(x) • y = 0` (`Z_inc ⊂ S₁ × ℙ³`) ve `det N(y) • x = 0` (`Z_inc ⊂ ℙ³ × S₂`)
-   içermelerini koşulsuz olarak zorunlu kılar! -/
+/-- **THEOREM 8 (`determinantal_k3_pair_incidence_inclusion` — Gate 2 Off-Diagonal `S₁ × S₂`)**:
+For every commutative ring `R` and every `4 × 4 × 4` bilinear incidence tensor `C : Fin 4 → Fin 4 → Fin 4 → R`,
+defined with `M(x)_{k,j} = ∑_i C k i j · x_i` and `N(y)_{k,i} = ∑_j C k i j · y_j`,
+the equation `M(x) *ᵥ y = 0` (`Q₀ = Q₁ = Q₂ = Q₃ = 0`) unconditionally forces:
+1. The identity `N(y) *ᵥ x = 0`,
+2. The inclusions `det M(x) • y = 0` (`Z_inc ⊂ S₁ × ℙ³`) and `det N(y) • x = 0` (`Z_inc ⊂ ℙ³ × S₂`)! -/
 theorem determinantal_k3_pair_incidence_inclusion {R : Type*} [CommRing R]
     (C : Fin 4 → Fin 4 → Fin 4 → R) (x y : Fin 4 → R) :
     let Mx : Matrix (Fin 4) (Fin 4) R := Matrix.of (fun k j ↦ ∑ i : Fin 4, C k i j * x i)
@@ -781,14 +778,14 @@ theorem determinantal_k3_pair_incidence_inclusion {R : Type*} [CommRing R]
       Matrix.smul_mulVec, Matrix.one_mulVec] at h2
     exact h2
 
-/-- **TEOREM 9 (`crystalline_mazur_lift_uniqueness` — Faz 92 Kristalin-`Φ₁` Köprüsü)**:
-Her asal `p`, her ağırlık `m ≥ 1` (`m = 1` K3, `m = 2` 4-katlı) ve `ZMod (p ^ (m + 1))` üzerindeki
-her doğrusal Frobenius operatörü `F_p = (F₁₁, F₁₂; F₂₁, F₂₂)` için:
-1. Mazur bölünebilirliği (`F₁₂(B) = 0 ∧ F₂₂(B) = 0` mod `p^{m+1}`) ve eğim-`m` özvektör koşulu
-   (`F_p(A, B) = p^m (A, B)` mod `p^{m+1}`) altında `F₂₁(A) = p^m · B` (yani `p^m B`, `Z` ve `G`'den
-   tamamen bağımsız olarak `F_p(A, 0)` tarafından tek olarak belirlenir!),
-2. İki aday `B₁, B₂ : ℤ` aynı `p^m · B₁ ≡ p^m · B₂ (mod p^{m+1})` denklemini sağlıyorsa
-   `B₁ ≡ B₂ (mod p)` (tekillik!). -/
+/-- **THEOREM 9 (`crystalline_mazur_lift_uniqueness` — Phase 92 Crystalline-`Φ₁` Bridge)**:
+For every prime `p`, every weight `m ≥ 1` (`m = 1` K3, `m = 2` 4-fold), and every linear
+Frobenius operator `F_p = (F₁₁, F₁₂; F₂₁, F₂₂)` over `ZMod (p ^ (m + 1))`:
+1. Under Mazur divisibility (`F₁₂(B) = 0 ∧ F₂₂(B) = 0` mod `p^{m+1}`) and the slope-`m` eigenvector condition
+   (`F_p(A, B) = p^m (A, B)` mod `p^{m+1}`), we have `F₂₁(A) = p^m · B` (i.e., `p^m B` is uniquely
+   determined by `F_p(A, 0)` completely independently of `Z` and `G`!),
+2. If two candidates `B₁, B₂ : ℤ` satisfy the same equation `p^m · B₁ ≡ p^m · B₂ (mod p^{m+1})`,
+   then `B₁ ≡ B₂ (mod p)` (uniqueness!). -/
 theorem crystalline_mazur_lift_uniqueness {p m : ℕ} (hp : p ≠ 0)
     {U V : Type*} [AddCommGroup U] [AddCommGroup V]
     [Module (ZMod (p ^ (m + 1))) U] [Module (ZMod (p ^ (m + 1))) V]
@@ -818,16 +815,15 @@ theorem crystalline_mazur_lift_uniqueness {p m : ℕ} (hp : p ≠ 0)
         _ = (p ^ m : ℤ) * ((p : ℤ) * k) := by rw [pow_succ]; ring
     exact mul_left_cancel₀ hpm hmul
 
--- === BÖLÜM 6: Resmi Sıfır-Serbest-Alanlı Clay Coniveau-1 Köprüsü ===
+-- === SECTION 6: Formal Zero-Free-Field Clay Coniveau-1 Bridge ===
 
 open HodgeConjecture.Statement HodgeConjecture.Cohomology HodgeConjecture.Cycles
   CategoryTheory AlgebraicGeometry in
-/-- **TEOREM 10 (`universal_derham_coniveau_one_clay_bridge`)**:
-Herhangi bir pürüzsüz projektif 4-katlı `X` (ör. simetrisiz `X_d ⊂ ℙ⁵` veya `K3 × K3`) üzerinde,
-her rasyonel `(2,2)` Hodge sınıfının cebirsel de Rham coniveau-1 eşdeğeri olan `N¹_sm H⁴(X, ℚ)`
-içinde yatması (`Hdg²(X) ≤ smoothConiveauSubspace 1 4 2 toSpecC`), resmi sıfır-serbest-alanlı
-`SatisfiesClayHodgeConjecture 4 toSpecC` (tüm eşboyutlar `p = 0..4` ve `p > 4`!) sonucunu
-doğrudan ve koşulsuz verir. -/
+/-- **THEOREM 10 (`universal_derham_coniveau_one_clay_bridge`)**:
+On any smooth projective 4-fold `X` (e.g., asymmetric `X_d ⊂ ℙ⁵` or `K3 × K3`),
+if every rational `(2,2)` Hodge class lies in the algebraic de Rham coniveau-1 equivalent `N¹_sm H⁴(X, ℚ)`
+(`Hdg²(X) ≤ smoothConiveauSubspace 1 4 2 toSpecC`), this directly and unconditionally yields the formal
+zero-free-field `SatisfiesClayHodgeConjecture 4 toSpecC` (all codimensions `p = 0..4` and `p > 4`!). -/
 theorem universal_derham_coniveau_one_clay_bridge {X : Scheme.{u}}
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension 4 toSpecC]
     [IsProjectiveOverSpecC toSpecC]
@@ -839,16 +835,16 @@ theorem universal_derham_coniveau_one_clay_bridge {X : Scheme.{u}}
 end UniversalConcreteFamilies
 
 
--- === BÖLÜM 7: Çekirdek-Sertifikalı Simetrisiz 4-Katlı & K3 Tanıkları (`decide +kernel`) ===
+-- === SECTION 7: Kernel-Certified Asymmetric 4-Fold & K3 Witnesses (`decide +kernel`) ===
 
 section KernelCheckedConcreteCertificates
 
-/-- 4-bit paketli seyrek çok-değişkenli polinom (`(paketli_üs, katsayı mod P)` artan sırada).
-Her değişken üssü `< 16` iken paketli anahtar toplamı `k₁ + k₂` elde-taşmasız tam üs toplamı
-verir ve sıralılığı korur; sıfır `structure`, sıfır `native_decide`! -/
+/-- 4-bit packed sparse multivariate polynomial (`(packed_exponent, coeff mod P)` in ascending order).
+When each variable exponent is `< 16`, the packed key sum `k₁ + k₂` gives the exact exponent sum without carry
+and preserves ordering; zero `structure`, zero `native_decide`! -/
 abbrev SPoly := List (ℕ × ℕ)
 
-/-- Yapısal özyinelemeli sıralı birleştirme adımı (`0 WellFounded.fix`). -/
+/-- Structurally recursive sorted merge step (`0 WellFounded.fix`). -/
 def spAddStep (P kp cp : ℕ) (ps : SPoly) (recPs : SPoly → SPoly) : SPoly → SPoly
   | [] => (kp, cp) :: ps
   | (kq, cq) :: qs =>
@@ -858,49 +854,49 @@ def spAddStep (P kp cp : ℕ) (ps : SPoly) (recPs : SPoly → SPoly) : SPoly →
       let c := (cp + cq) % P
       if c == 0 then recPs qs else (kp, c) :: recPs qs
 
-/-- İki artan-sıralı seyrek polinomu mod `P` birleştirir (`O(|p| + |q|)`, saf yapısal). -/
+/-- Merges two ascending-sorted sparse polynomials mod `P` (`O(|p| + |q|)`, purely structural). -/
 def spAdd (P : ℕ) : SPoly → SPoly → SPoly
   | [], q => q
   | (kp, cp) :: ps, q => spAddStep P kp cp ps (spAdd P ps) q
 
-/-- Yapısal skaler çarpım yardımcısı. -/
+/-- Structural scalar multiplication helper. -/
 def spScaleAux (P sm : ℕ) : SPoly → SPoly
   | [] => []
   | (k, c) :: ps =>
     let v := (c * sm) % P
     if v == 0 then spScaleAux P sm ps else (k, v) :: spScaleAux P sm ps
 
-/-- Seyrek polinomu skaler `s mod P` ile çarpar. -/
+/-- Multiplies a sparse polynomial by scalar `s mod P`. -/
 def spScale (P s : ℕ) (p : SPoly) : SPoly :=
   let sm := s % P
   if sm == 0 then [] else spScaleAux P sm p
 
-/-- Seyrek polinom farkı (`p - q mod P`). -/
+/-- Sparse polynomial difference (`p - q mod P`). -/
 def spSub (P : ℕ) (p q : SPoly) : SPoly :=
   spAdd P p (spScale P (P - 1) q)
 
-/-- Yapısal tek-terim çarpım yardımcısı (artan sırayı korur!). -/
+/-- Structural single-term multiplication helper (preserves ascending order!). -/
 def spMulTermAux (P k₀ cm : ℕ) : SPoly → SPoly
   | [] => []
   | (k, c) :: qs =>
     let v := (c * cm) % P
     if v == 0 then spMulTermAux P k₀ cm qs else (k + k₀, v) :: spMulTermAux P k₀ cm qs
 
-/-- Tek terim `(k₀, c₀)` ile sıralı polinom çarpımı (artan sırayı korur!). -/
+/-- Multiplication of a sorted polynomial by a single term `(k₀, c₀)` (preserves ascending order!). -/
 def spMulTerm (P k₀ c₀ : ℕ) (q : SPoly) : SPoly :=
   let cm := c₀ % P
   if cm == 0 then [] else spMulTermAux P k₀ cm q
 
-/-- Yapısal polinom çarpım biriktiricisi. -/
+/-- Structural polynomial multiplication accumulator. -/
 def spMulFold (P : ℕ) (q acc : SPoly) : SPoly → SPoly
   | [] => acc
   | (k, c) :: ps => spMulFold P q (spAdd P acc (spMulTerm P k c q)) ps
 
-/-- İki sıralı seyrek polinomun çarpımı (her zaman kısa polinom üzerinden yürür). -/
+/-- Product of two sorted sparse polynomials (always iterates over the shorter polynomial). -/
 def spMul (P : ℕ) (p q : SPoly) : SPoly :=
   if p.length ≤ q.length then spMulFold P q [] p else spMulFold P p [] q
 
-/-- Yapısal kısmi türev yardımcısı (`stride = 16^i`, artan sırayı korur!). -/
+/-- Structural partial derivative helper (`stride = 16^i`, preserves ascending order!). -/
 def spDiffAux (P stride : ℕ) : SPoly → SPoly
   | [] => []
   | (k, c) :: ps =>
@@ -910,43 +906,43 @@ def spDiffAux (P stride : ℕ) : SPoly → SPoly
       let v := (c * e) % P
       if v == 0 then spDiffAux P stride ps else (k - stride, v) :: spDiffAux P stride ps
 
-/-- `i`-inci değişkene göre kısmi türev (`stride = 16^i`, artan sırayı korur!). -/
+/-- Partial derivative with respect to the `i`-th variable (`stride = 16^i`, preserves ascending order!). -/
 def spDiff (P i : ℕ) (p : SPoly) : SPoly :=
   spDiffAux P (16 ^ i) p
 
-/-- Yapısal gradyan listesi oluşturucu (`stride` adımlı). -/
+/-- Structural gradient list builder (with step `stride`). -/
 def spGradAux (P : ℕ) (f : SPoly) : ℕ → ℕ → List SPoly
   | 0, _ => []
   | n + 1, stride => spDiffAux P stride f :: spGradAux P f n (stride * 16)
 
-/-- Polinomun `n` değişkenli gradyan listesi. -/
+/-- `n`-variable gradient list of a polynomial. -/
 def spGrad (P n : ℕ) (f : SPoly) : List SPoly :=
   spGradAux P f n 1
 
-/-- Yapısal diverjans toplayıcısı (`stride` adımlı). -/
+/-- Structural divergence accumulator (with step `stride`). -/
 def spDivAux (P : ℕ) (acc : SPoly) : ℕ → List SPoly → SPoly
   | _, [] => acc
   | stride, p :: ps => spDivAux P (spAdd P acc (spDiffAux P stride p)) (stride * 16) ps
 
-/-- Polinom vektör alanının diverjansı `∑ ∂_i (vec_i)`. -/
+/-- Divergence of a polynomial vector field `∑ ∂_i (vec_i)`. -/
 def spDiv (P : ℕ) (vec : List SPoly) : SPoly :=
   spDivAux P [] 1 vec
 
-/-- Yapısal nokta çarpım toplayıcısı. -/
+/-- Structural dot product accumulator. -/
 def spDotAux (P : ℕ) (acc : SPoly) : List SPoly → List SPoly → SPoly
   | [], _ => acc
   | _, [] => acc
   | p :: ps, q :: qs => spDotAux P (spAdd P acc (spMul P p q)) ps qs
 
-/-- İki polinom vektörünün nokta çarpımı `∑ p_i * q_i`. -/
+/-- Dot product of two polynomial vectors `∑ p_i * q_i`. -/
 def spDot (P : ℕ) (v₁ v₂ : List SPoly) : SPoly :=
   spDotAux P [] v₁ v₂
 
-/-- `k`-mertebeli Euler-indirgenmiş operatör `G · div(vec) - k · (vec · dG)`. -/
+/-- Order-`k` Euler-reduced operator `G · div(vec) - k · (vec · dG)`. -/
 def spPhiOp (P n k : ℕ) (g : SPoly) (vec : List SPoly) : SPoly :=
   spSub P (spMul P g (spDiv P vec)) (spScale P k (spDot P vec (spGrad P n g)))
 
-/-- Tam 3-adımlı `(I')–(III')` cebirsel de Rham kalıntı-transfer doğrulayıcısı (mod `P`). -/
+/-- Complete 3-step `(I')–(III')` algebraic de Rham residue-transfer verifier (mod `P`). -/
 def checkThreeStepDeRhamCert (P n : ℕ) (f g a : SPoly) (p₂ p₁ : List SPoly) (hConst : ℕ) : Bool :=
   let df := spGrad P n f
   let eq1 := spSub P (spScale P 2 (spDot P p₂ df)) (spMul P g a)
@@ -954,19 +950,19 @@ def checkThreeStepDeRhamCert (P n : ℕ) (f g a : SPoly) (p₂ p₁ : List SPoly
   let eq3 := spSub P (spPhiOp P n 2 g p₁) (spScale P hConst f)
   eq1.isEmpty && eq2.isEmpty && eq3.isEmpty
 
-/-- K3 `F²`-kaldırma doğrulayıcısı (mod `P`): `P₁ · dF = G A` ve `Φ₁(G; P₁) + c_dR G² = 0`. -/
+/-- K3 `F²`-lifting verifier (mod `P`): `P₁ · dF = G A` and `Φ₁(G; P₁) + c_dR G² = 0`. -/
 def checkK3DeRhamLiftCert (P : ℕ) (f g a : SPoly) (p₁ : List SPoly) (cDR : ℕ) : Bool :=
   let df := spGrad P 4 f
   let eq1 := spSub P (spDot P p₁ df) (spMul P g a)
   let eq2 := spAdd P (spPhiOp P 4 1 g p₁) (spScale P cDR (spMul P g g))
   eq1.isEmpty && eq2.isEmpty
 
--- --- Sertifika 1: %100 Simetrisiz Kuartik 4-Katlı `X₄' ⊂ ℙ⁵` (`𝔽_{10009}`) ---
-/-- Rapor 20 seyrek polinom verisi `certX4F`. -/
+-- --- Certificate 1: 100% Symmetry-Free Quartic 4-Fold `X₄' ⊂ ℙ⁵` (`𝔽_{10009}`) ---
+/-- Report 20 sparse polynomial data `certX4F`. -/
 def certX4F : SPoly :=
   [(4099, 1), (4609, 19), (12289, 5), (65554, 13), (65584, 2), (73729, 23), (196624, 7),
    (1048864, 17), (1049344, 3), (3145984, 11)]
-/-- Rapor 20 seyrek polinom verisi `certX4ASum`. -/
+/-- Report 20 sparse polynomial data `certX4ASum`. -/
 def certX4ASum : SPoly :=
   [(36, 3315), (66, 1530), (516, 1755), (546, 9609), (576, 9690), (1026, 1106), (1056, 5244),
    (8226, 5525), (8256, 2550), (8706, 2925), (8736, 1440), (69666, 5397), (69696, 1721),
@@ -975,7 +971,7 @@ def certX4ASum : SPoly :=
    (2097186, 1056), (2097666, 3576), (2097696, 7524), (2105346, 3575), (2105376, 2640),
    (2166786, 6436), (2166816, 617), (2228226, 1848), (2228736, 464), (2236416, 2311),
    (2297856, 697)]
-/-- Rapor 20 seyrek polinom verisi `certX4ADiff`. -/
+/-- Report 20 sparse polynomial data `certX4ADiff`. -/
 def certX4ADiff : SPoly :=
   [(36, 9346), (66, 9703), (516, 9658), (546, 2089), (576, 8071), (1026, 7786), (1056, 9097),
    (8226, 8904), (8256, 9499), (8706, 9424), (8736, 9829), (69666, 4926), (69696, 7663),
@@ -983,13 +979,13 @@ def certX4ADiff : SPoly :=
    (139776, 630), (200736, 7272), (201216, 1449), (2097156, 9580), (2097186, 9877),
    (2097666, 7292), (2105346, 9294), (2105376, 660), (2166786, 6720), (2166816, 1518),
    (2228226, 462), (2228736, 1695), (2236416, 1), (2297856, 80)]
-/-- Rapor 20 seyrek polinom verisi `certX4GSm`. -/
+/-- Report 20 sparse polynomial data `certX4GSm`. -/
 def certX4GSm : SPoly :=
   [(4097, 1), (65552, 2), (1048832, 3)]
-/-- Rapor 20 seyrek polinom verisi `certX4GSing`. -/
+/-- Report 20 sparse polynomial data `certX4GSing`. -/
 def certX4GSing : SPoly :=
   [(4097, 1), (4112, 2), (65537, 1), (65552, 2)]
-/-- Rapor 20 seyrek polinom vektör verisi `certX4SmP2`. -/
+/-- Report 20 sparse polynomial vector data `certX4SmP2`. -/
 def certX4SmP2 : List SPoly :=
   [
     [(35, 5557), (65, 255), (515, 1589), (530, 3942), (545, 9918), (560, 5226), (1025, 3775),
@@ -1017,7 +1013,7 @@ def certX4SmP2 : List SPoly :=
      (1056770, 8227), (1056785, 1927), (1056800, 45), (1057280, 7795), (1064960, 7846),
      (1118240, 8905), (1118720, 4179), (1179650, 5036), (1180160, 5603), (2101520, 2971)]
   ]
-/-- Rapor 20 seyrek polinom vektör verisi `certX4SmP1`. -/
+/-- Report 20 sparse polynomial vector data `certX4SmP1`. -/
 def certX4SmP1 : List SPoly :=
   [
     [(3, 5096), (33, 130), (513, 3190), (528, 5226), (8193, 6577), (69633, 7090),
@@ -1033,7 +1029,7 @@ def certX4SmP1 : List SPoly :=
     [(4353, 5376), (65808, 591), (1048578, 9140), (1048593, 9347), (1048608, 37),
      (1049088, 1848), (1056768, 3616), (1118208, 7319), (1179648, 5036), (3145728, 22)]
   ]
-/-- Rapor 20 seyrek polinom vektör verisi `certX4SingP2`. -/
+/-- Report 20 sparse polynomial vector data `certX4SingP2`. -/
 def certX4SingP2 : List SPoly :=
   [
     [(35, 5557), (50, 1105), (65, 255), (80, 510), (515, 5294), (530, 7835), (545, 6595),
@@ -1057,7 +1053,7 @@ def certX4SingP2 : List SPoly :=
      (2162705, 1641), (2163200, 627), (2232320, 1518)],
     []
   ]
-/-- Rapor 20 seyrek polinom vektör verisi `certX4SingP1`. -/
+/-- Report 20 sparse polynomial vector data `certX4SingP1`. -/
 def certX4SingP1 : List SPoly :=
   [
     [(513, 2616), (528, 5232), (2097153, 8758), (2097168, 7507)],
@@ -1068,7 +1064,7 @@ def certX4SingP1 : List SPoly :=
     [(4608, 7390), (66048, 7390), (2101248, 1218), (2162688, 1218)],
     []
   ]
-/-- Rapor 20 seyrek polinom vektör verisi `certX4DiffP2`. -/
+/-- Report 20 sparse polynomial vector data `certX4DiffP2`. -/
 def certX4DiffP2 : List SPoly :=
   [
     [(35, 4894), (65, 9958), (515, 5684), (530, 3942), (545, 4056), (560, 5226), (1025, 3775),
@@ -1096,7 +1092,7 @@ def certX4DiffP2 : List SPoly :=
      (1056770, 8227), (1056785, 1927), (1056800, 45), (1057280, 7795), (1064960, 7846),
      (1118240, 8905), (1118720, 4179), (1179650, 5036), (1180160, 5603), (2101520, 2971)]
   ]
-/-- Rapor 20 seyrek polinom vektör verisi `certX4DiffP1`. -/
+/-- Report 20 sparse polynomial vector data `certX4DiffP1`. -/
 def certX4DiffP1 : List SPoly :=
   [
     [(3, 4988), (33, 9983), (513, 3991), (528, 5226), (8193, 995), (69633, 5777),
@@ -1114,12 +1110,12 @@ def certX4DiffP1 : List SPoly :=
      (1049088, 1821), (1056768, 3616), (1118208, 7319), (1179648, 5036), (3145728, 9998)]
   ]
 
--- --- Sertifika 2: %100 Simetrisiz Beşlik 4-Katlı `X₅' ⊂ ℙ⁵` (`d = 5`, `𝔽_{10009}`) ---
-/-- Rapor 20 seyrek polinom verisi `certX5F`. -/
+-- --- Certificate 2: 100% Symmetry-Free Quintic 4-Fold `X₅' ⊂ ℙ⁵` (`d = 5`, `𝔽_{10009}`) ---
+/-- Report 20 sparse polynomial data `certX5F`. -/
 def certX5F : SPoly :=
   [(4100, 1), (4865, 19), (16385, 5), (65555, 13), (65600, 2), (77825, 23), (262160, 7),
    (1048880, 17), (1049600, 3), (1245200, 29), (4194560, 11)]
-/-- Rapor 20 seyrek polinom verisi `certX5ASum`. -/
+/-- Report 20 sparse polynomial data `certX5ASum`. -/
 def certX5ASum : SPoly :=
   [(54, 4420), (99, 2720), (774, 3120), (819, 9264), (864, 2911), (1539, 4811), (1584, 9234),
    (12339, 5525), (12384, 3400), (13059, 3900), (13104, 2520), (73779, 5397), (73824, 5631),
@@ -1130,7 +1126,7 @@ def certX5ASum : SPoly :=
    (3146544, 23), (3158019, 3575), (3158064, 3960), (3219459, 6436), (3219504, 6183),
    (3342339, 2772), (3343104, 696), (3354624, 6547), (3416064, 3782), (4325379, 199),
    (4326144, 2947), (4337664, 4463), (4399104, 547)]
-/-- Rapor 20 seyrek polinom vektör verisi `certX5SmP2`. -/
+/-- Report 20 sparse polynomial vector data `certX5SmP2`. -/
 def certX5SmP2 : List SPoly :=
   [
     [(7, 2079), (22, 7253), (37, 474), (52, 5545), (67, 172), (82, 9312), (97, 340),
@@ -1205,7 +1201,7 @@ def certX5SmP2 : List SPoly :=
      (1122592, 279), (2105347, 6456), (2105632, 9187), (2106112, 639), (2117632, 8070),
      (2166787, 4333), (2166802, 2892), (2167552, 3066), (2228227, 5135), (2228992, 7484)]
   ]
-/-- Rapor 20 seyrek polinom vektör verisi `certX5SmP1`. -/
+/-- Report 20 sparse polynomial vector data `certX5SmP1`. -/
 def certX5SmP1 : List SPoly :=
   [
     [(4, 7175), (19, 1831), (34, 9312), (49, 133), (64, 7854), (259, 9779), (274, 2390),
@@ -1239,14 +1235,14 @@ def certX5SmP1 : List SPoly :=
   ]
 
 -- --- Sertifika 3: %100 Simetrisiz Non-CI Veronese `V₄ ⊂ X₄'` (`𝔽_{10009}`) ---
-/-- Rapor 20 seyrek polinom verisi `certV4F`. -/
+/-- Report 20 sparse polynomial data `certV4F`. -/
 def certV4F : SPoly :=
   [(304, 7), (784, 9999), (4144, 9987), (8209, 22), (12544, 10001), (65569, 10002), (69904, 23),
    (73744, 8), (131104, 9999), (131344, 12), (131584, 9987), (135169, 9986), (196864, 3),
    (262144, 9989), (1048624, 9994), (1048849, 10), (1052689, 15), (1052704, 10),
    (1053184, 10007), (1114144, 9997), (1114384, 18), (1114624, 9998), (1179649, 6),
    (1179664, 10006), (1183744, 20), (2097184, 9997), (2097424, 3), (2101249, 12), (2162689, 8)]
-/-- Rapor 20 seyrek polinom verisi `certV4ARaw`. -/
+/-- Report 20 sparse polynomial data `certV4ARaw`. -/
 def certV4ARaw : SPoly :=
   [(9216, 6060), (13056, 7019), (16896, 9038), (20496, 6466), (20736, 4119), (24576, 3750),
    (66816, 5178), (70656, 8455), (74496, 9070), (78336, 9091), (81936, 3964), (82176, 6563),
@@ -1268,12 +1264,12 @@ def certV4ARaw : SPoly :=
    (3280896, 5147), (3342336, 6549), (4194576, 9395), (4194816, 8410), (4198416, 9232),
    (4198656, 8856), (4202496, 6384), (4259856, 6596), (4260096, 5898), (4263936, 1052),
    (4325376, 3669), (5242896, 5195), (5243136, 3015), (5246976, 5006), (5308416, 1)]
-/-- Rapor 20 seyrek polinom verisi `certV4U0`. -/
+/-- Report 20 sparse polynomial data `certV4U0`. -/
 def certV4U0 : SPoly :=
   [(33, 8430), (258, 9146), (273, 7534), (513, 1212), (4098, 9160), (4113, 965), (4353, 1824),
    (8193, 2213), (65553, 9143), (65793, 5315), (69633, 2440), (131073, 7509), (1048578, 2142),
    (1048593, 984), (1048833, 5085), (1052673, 7483), (1114113, 2997), (2097153, 2593)]
-/-- Rapor 20 seyrek polinom verisi `certV4ACan`. -/
+/-- Report 20 sparse polynomial data `certV4ACan`. -/
 def certV4ACan : SPoly :=
   [(8241, 587), (8466, 2064), (8481, 1199), (8721, 3283), (9216, 6060), (12306, 2680),
    (12321, 2424), (12561, 184), (13056, 7019), (16401, 7291), (16896, 9038), (20496, 6466),
@@ -1315,13 +1311,13 @@ def certV4ACan : SPoly :=
    (4198401, 2178), (4198416, 9232), (4198656, 8856), (4202496, 6384), (4259841, 1452),
    (4259856, 6596), (4260096, 5898), (4263936, 1052), (4325376, 3669), (5242896, 5195),
    (5243136, 3015), (5246976, 5006), (5308416, 1)]
-/-- Rapor 20 seyrek polinom verisi `certV4G0`. -/
+/-- Report 20 sparse polynomial data `certV4G0`. -/
 def certV4G0 : SPoly :=
   [(32, 10006), (512, 10007), (4097, 3), (131072, 10008), (1048577, 2), (1052672, 1)]
-/-- Rapor 20 seyrek polinom verisi `certV4M0`. -/
+/-- Report 20 sparse polynomial data `certV4M0`. -/
 def certV4M0 : SPoly :=
   [(131072, 10008), (1052672, 1)]
-/-- Rapor 20 seyrek polinom vektör verisi `certV4P2`. -/
+/-- Report 20 sparse polynomial vector data `certV4P2`. -/
 def certV4P2 : List SPoly :=
   [
     [(35, 2177), (50, 1838), (65, 374), (80, 7367), (275, 7884), (290, 5271), (305, 4817),
@@ -1534,7 +1530,7 @@ def certV4P2 : List SPoly :=
      (3145730, 8766), (3145745, 1041), (3145760, 3685), (3149825, 505), (3149840, 4672),
      (4194305, 8988), (4194320, 1375), (4198400, 1534), (5242880, 7646)]
   ]
-/-- Rapor 20 seyrek polinom vektör verisi `certV4P1`. -/
+/-- Report 20 sparse polynomial vector data `certV4P1`. -/
 def certV4P1 : List SPoly :=
   [
     [(3, 8122), (18, 8678), (33, 6297), (48, 6979), (258, 5348), (273, 1621), (288, 3815),
@@ -1598,7 +1594,7 @@ def certV4P1 : List SPoly :=
      (1114128, 1254), (1114368, 5451), (1118208, 6919), (1179648, 4189), (2097153, 1479),
      (2097168, 8828), (2097408, 7139), (2101248, 2900), (2162688, 2124), (3145728, 5730)]
   ]
-/-- Rapor 20 seyrek polinom vektör verisi `certV4M0P2`. -/
+/-- Report 20 sparse polynomial vector data `certV4M0P2`. -/
 def certV4M0P2 : List SPoly :=
   [
     [(35, 4537), (50, 4213), (65, 5553), (80, 1192), (275, 3876), (290, 1556), (305, 7005),
@@ -1811,7 +1807,7 @@ def certV4M0P2 : List SPoly :=
      (2101280, 9653), (3145730, 1837), (3145745, 3054), (3145760, 3634), (3149825, 4998),
      (3149840, 729), (4194305, 7868), (4194320, 1427), (4198400, 6952), (5242880, 7646)]
   ]
-/-- Rapor 20 seyrek polinom vektör verisi `certV4M0P1`. -/
+/-- Report 20 sparse polynomial vector data `certV4M0P1`. -/
 def certV4M0P1 : List SPoly :=
   [
     [(48, 4292), (288, 1964), (528, 8773), (768, 18), (4098, 6393), (4113, 1093), (4128, 9780),
@@ -1866,22 +1862,22 @@ def certV4M0P1 : List SPoly :=
   ]
 
 -- --- Sertifika 4: %100 Simetrisiz Kuartik K3 `S₄' ⊃ L` (`ZMod 125`, `p = 5`) ---
-/-- Rapor 20 seyrek polinom verisi `certK3F`. -/
+/-- Report 20 sparse polynomial data `certK3F`. -/
 def certK3F : SPoly :=
   [(4, 1), (64, 1), (274, 1), (769, 1), (784, 2), (4129, 3), (4369, 2), (4609, 4), (8464, 1),
    (12289, 1), (12304, 1)]
-/-- Rapor 20 seyrek polinom verisi `certK3ARaw`. -/
+/-- Report 20 sparse polynomial data `certK3ARaw`. -/
 def certK3ARaw : SPoly :=
   [(64, 98), (304, 64), (544, 107), (769, 91), (784, 58), (1024, 82), (4144, 1), (4384, 14),
    (4624, 12), (4864, 113), (8209, 63), (8224, 56), (8449, 58), (8464, 112), (8704, 19),
    (12289, 57), (12304, 109), (12544, 82), (16384, 90)]
-/-- Rapor 20 seyrek polinom verisi `certK3G0`. -/
+/-- Report 20 sparse polynomial data `certK3G0`. -/
 def certK3G0 : SPoly :=
   [(1, 1), (16, 2)]
-/-- Rapor 20 seyrek polinom verisi `certK3G1`. -/
+/-- Report 20 sparse polynomial data `certK3G1`. -/
 def certK3G1 : SPoly :=
   [(1, 3), (16, 7)]
-/-- Rapor 20 seyrek polinom vektör verisi `certK3P1_0`. -/
+/-- Report 20 sparse polynomial vector data `certK3P1_0`. -/
 def certK3P1_0 : List SPoly :=
   [
     [(17, 43), (32, 86), (257, 74), (272, 23)],
@@ -1891,7 +1887,7 @@ def certK3P1_0 : List SPoly :=
     [(17, 105), (32, 81), (257, 111), (272, 97), (4097, 76), (4112, 31), (4352, 16),
      (8192, 124)]
   ]
-/-- Rapor 20 seyrek polinom vektör verisi `certK3P1_1`. -/
+/-- Report 20 sparse polynomial vector data `certK3P1_1`. -/
 def certK3P1_1 : List SPoly :=
   [
     [(17, 4), (32, 51), (257, 97), (272, 18)],
@@ -1942,21 +1938,21 @@ private lemma cert_K3_g1_ok :
     checkK3DeRhamLiftCert 125 certK3F certK3G1 certK3ARaw certK3P1_1 49 = true :=
   by decide +kernel
 
-/-- **TEOREM 11 (`symfree_X4_X5_V4_and_K3_kernel_certificates`)**:
-Sıfır `native_decide`, saf Lean 4 çekirdek indirgemesi (`decide +kernel`) ile dört `%100`
-simetrisiz (sıfır Fermat/köşegen/grup simetrisi) 4-katlı ve K3 yüzeyi üzerinde tam 3-adımlı
-`(I')–(III')` cebirsel de Rham kalıntı-transferini ve kanonik `F²`-ayar kaldırmasını doğrular:
-1. **Simetrisiz Kuartik `X₄' ⊂ ℙ⁵` (`𝔽_{10009}`):** `Π₁ + 5 Π₂` pürüzsüz kuadrikte
-   `H = 72 = 12 · 6 ≠ 0`, tekil rank-2 kuadrikte `H = 0` ve topolojik sadeleşen `Π₁ - Π₂`
-   üzerinde pürüzsüz kuadrikte dahi `H = 0`!
-2. **Simetrisiz Beşlik `X₅' ⊂ ℙ⁵` (`d = 5`, Kapı 3):** `Π₁ + 5 Π₂` pürüzsüz kuadrikte
-   `H = 90 = 15 · 6 ≠ 0` (Kapı 3 kesin geçildi!).
-3. **Simetrisiz Non-CI Veronese `V₄ ⊂ X₄'` (`𝔽_{10009}`):** Kanonik `F²`-ayar kaydırması
-   `A_can = A_raw + 2 · U₀ · ∂₀ F` tam olarak sağlanır; pürüzsüz kuadrik `G₀` (`det S = 6`)
-   üzerinde `H = 1114 = 3522 · 6 (mod 10009) ≠ 0`, tekil rank-4 minör `M₀` üzerinde `H = 0`!
-4. **Simetrisiz Kuartik K3 `S₄' ⊃ L` (`ZMod 125`):** Hem `G₀ = x₀ + 2 x₁` hem de tamamen kör
-   `G₁ = 3 x₀ + 7 x₁` üzerinde tam `c_dR = 49 (mod 125)` (`49 % 25 = 24`, kristalindeki
-   `c_cris ≡ 24 (mod 25)` değeriyle `0/21` hata ile birebir örtüşür!). -/
+/-- **THEOREM 11 (`symfree_X4_X5_V4_and_K3_kernel_certificates`)**:
+Verifies, with zero `native_decide` and via pure Lean 4 kernel reduction (`decide +kernel`), the full 3-step
+`(I')–(III')` algebraic de Rham residue-transfer and canonical `F²`-gauge lifting on four `100%`
+symmetry-free (zero Fermat/diagonal/group symmetry) 4-folds and a K3 surface:
+1. **Symmetry-Free Quartic `X₄' ⊂ ℙ⁵` (`𝔽_{10009}`):** on the smooth quadric `Π₁ + 5 Π₂`,
+   `H = 72 = 12 · 6 ≠ 0`; on the singular rank-2 quadric `H = 0`; and on the topologically cancelling `Π₁ - Π₂`,
+   even on a smooth quadric `H = 0`!
+2. **Symmetry-Free Quintic `X₅' ⊂ ℙ⁵` (`d = 5`, Gate 3):** on the smooth quadric `Π₁ + 5 Π₂`,
+   `H = 90 = 15 · 6 ≠ 0` (Gate 3 decisively passed!).
+3. **Symmetry-Free Non-CI Veronese `V₄ ⊂ X₄'` (`𝔽_{10009}`):** the canonical `F²`-gauge shift
+   `A_can = A_raw + 2 · U₀ · ∂₀ F` holds exactly; on the smooth quadric `G₀` (`det S = 6`),
+   `H = 1114 = 3522 · 6 (mod 10009) ≠ 0`, and on the singular rank-4 minor `M₀`, `H = 0`!
+4. **Symmetry-Free Quartic K3 `S₄' ⊃ L` (`ZMod 125`):** on both `G₀ = x₀ + 2 x₁` and the completely blind
+   `G₁ = 3 x₀ + 7 x₁`, exact `c_dR = 49 (mod 125)` (`49 % 25 = 24`, matching the crystalline
+   value `c_cris ≡ 24 (mod 25)` identically with `0/21` errors!). -/
 theorem symfree_X4_X5_V4_and_K3_kernel_certificates :
     checkThreeStepDeRhamCert 10009 6 certX4F certX4GSm certX4ASum certX4SmP2 certX4SmP1 72 = true ∧
     checkThreeStepDeRhamCert 10009 6 certX4F certX4GSing certX4ASum
@@ -1977,9 +1973,9 @@ theorem symfree_X4_X5_V4_and_K3_kernel_certificates :
     cert_V4_sm_ok, cert_V4_m0_ok, by decide +kernel, cert_K3_g0_ok, cert_K3_g1_ok,
     by decide +kernel⟩
 
-/-- **TEOREM 12 (`universal_derham_quadratic_transfer_phase93_master_synthesis`)**:
-Faz 88–93 (Rapor 20) Evrensel Bölüm-2 pozitif çekirdek mimarisinin tüm 11 bileşenini tek bir
-koşulsuz ana sentez teoreminde birleştirir (`0 structure`, `0 sorry`, `0 native_decide`). -/
+/-- **THEOREM 12 (`universal_derham_quadratic_transfer_phase93_master_synthesis`)**:
+Unifies all 11 components of the Phase 88–93 (Report 20) Universal Part-2 positive kernel architecture
+into a single unconditional master synthesis theorem (`0 structure`, `0 sorry`, `0 native_decide`). -/
 theorem universal_derham_quadratic_transfer_phase93_master_synthesis :
     (∀ (k : ℕ) (F G b : MvPolynomial (Fin 6) ℚ) (i j : Fin 6),
       polyDot (koszulPair F i j b) (polyGrad F) = 0 ∧

@@ -1,0 +1,22 @@
+# Automated security & version updates for GitHub Actions and Docker only.
+# Note: Lean 4 / Mathlib4 versions (lean-toolchain, lake-manifest.json) are pinned
+# intentionally and managed manually via audited upgrades.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "security"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+      - "security"

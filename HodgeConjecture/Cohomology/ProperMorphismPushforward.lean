@@ -48,7 +48,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Uygun Morfizmalar, Baskın Kısıtlama f_Z ve Kalan Derecesi ===
+-- === SECTION 1: Proper Morphisms, Dominant Restriction f_Z, and Residue Degree ===
 
 section ProperDominantRestriction
 
@@ -399,7 +399,7 @@ theorem residueDegree_eq_finrank_fractionRing {Z_Y Z_X : Scheme.{u}}
 
 end ProperDominantRestriction
 
--- === BÖLÜM 2: Standart Pürüzsüz Aşkınlık Sınırı, Boyut Eşitsizliği ve Sonlu Uzantı ===
+-- === SECTION 2: Standard Smooth Transcendence Bound, Dimension Inequality, and Finite Extension ===
 
 section DimensionInequalityAndFiniteExtension
 
@@ -1435,7 +1435,7 @@ theorem finiteDimensional_fractionRing_of_eq_dim {Y X : Scheme.{u}} {d_Y d_X p p
 
 end DimensionInequalityAndFiniteExtension
 
--- === BÖLÜM 3: Boyut Düşüşü Durumu (d_X - p_X < d_Y - p ⇒ f_* cl_p([Z_Y]) = 0) ===
+-- === SECTION 3: Dimension Drop Case (d_X - p_X < d_Y - p ⇒ f_* cl_p([Z_Y]) = 0) ===
 
 section DimensionDropVanishing
 
@@ -2086,7 +2086,7 @@ theorem smoothProjective_gysinPushforward_irreducibleCycleClass_of_dim_drop
 
 end DimensionDropVanishing
 
--- === BÖLÜM 4: Eşit Boyutta Sonlu Etale Derece Formülü ve Çevrim İleri-İtmesi ===
+-- === SECTION 4: Finite Etale Degree Formula in Equal Dimension and Cycle Pushforward ===
 
 section GenericallyFiniteDegreeFormula
 
@@ -5535,7 +5535,7 @@ theorem smoothProjective_gysinPushforward_irreducibleCycleClass_of_morphism
 
 end GenericallyFiniteDegreeFormula
 
--- === BÖLÜM 5: `AlgebraicCycle.map` Uyumu ve Kanonik Cebirsel Sınıfların Korunumu ===
+-- === SECTION 5: Compatibility of `AlgebraicCycle.map` and Preservation of Canonical Algebraic Classes ===
 
 section ProperCyclePushforwardAndCorollaries
 

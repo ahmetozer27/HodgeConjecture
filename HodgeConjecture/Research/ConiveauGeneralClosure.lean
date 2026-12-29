@@ -10,42 +10,41 @@ public import HodgeConjecture.Cohomology.CorrespondenceCalculus
 public import HodgeConjecture.Research.PhantomPrimitivityAndSecantPinch
 
 /-!
-# Faz 43B: Lefschetz-B'siz Genel Koniveau Kapatması (`ConiveauGeneralClosure`)
+# Phase 43B: Lefschetz-B-Free General Coniveau Closure (`ConiveauGeneralClosure`)
 
-Bu modül, **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 axiom`,
-`0 opaque`), doğrudan resmi sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture` hedefi üzerinde
-genel çözüm indirgemesindeki Lefschetz Standart Varsayımı `B` bağımlılığını kapatır:
+This module, **without defining any new `structure`** (`0 structure`, `0 sorry`, `0 axiom`,
+`0 opaque`), directly over the formal zero-free-field `ClayMillenniumHodgeConjecture` target,
+closes the Lefschetz Standard Conjecture `B` dependency in the general solution reduction:
 
-1. **Genel Düzgün Koniveau Filtrasyonu `smoothConiveauSubspace c d p toSpecC` (`BÖLÜM 1`)**:
-   - Keyfi `c, d, p : ℕ` için `N^c_sm H^{2p}(X^d, ℚ)` (boyut düşüşü `d - d_Y ≥ c` olan tüm
-     pürüzsüz projektif `f : Y^{d_Y} ⟶ X^d` morfizmalarının Gysin itme gerimi) tanımlanır.
-   - `smoothConiveauSubspace_antitone` (`c₁ ≤ c₂ → N^{c₂}_sm ≤ N^{c₁}_sm`) ve
-     `smoothConiveauSubspace_one_middle_eq` (`N^1_sm H^{2m} = smoothConiveauOneMiddleSubspace`)
-     kanıtlanır.
-2. **Hodge Yarı-Basitliği ile Evrensel Koniveau Cebirsellik Motoru (`BÖLÜM 2`)**:
-   - `hodgeClasses_mem_algebraic_of_mem_smoothConiveau`: `α ∈ Hdg^p(X^d) ∩ N^c_sm H^{2p}(X^d)` ise
-     ve boyut düşüşü `≥ c` olan tüm `(Y^{d_Y}, q = p - (d - d_Y))` çiftlerinde Clay HC biliniyorsa
-     `α ∈ canonicalAlgebraicClasses d toSpecC p` (hiçbir `[IrreducibleSpace]` varsayımı olmadan!).
-   - **`satisfiesClayHodgeConjectureAt_of_hodge_le_coniveau_pred`**: HER `d` ve HER `1 ≤ p ≤ d`
-     için `Hdg^p(X^d) ≤ N^{p-1}_sm H^{2p}(X^d)` **koşulsuz olarak** (Lefschetz `B` olmadan!)
-     `SatisfiesClayHodgeConjectureAt d toSpecC p` verir.
-   - **`satisfiesClayHodgeConjectureAt_two_of_hodge_le_coniveauOne`**: HER boyut `d ≥ 2` (4-, 5-,
-     6-katlılar, tek ve çift tüm boyutlar!) için `Hdg²(X^d) ≤ N¹_sm H⁴(X^d)` **doğrudan ve
-     koşulsuz olarak** eşboyut-2 Clay Hodge Varsayımı'nı verir!
-   - **`satisfiesClayHodgeConjecture_fourfold_of_hodge_le_coniveauOne`**: `[IrreducibleSpace]`
-     varsayımı olmadan, HER pürüzsüz projektif 4-katlıda `Hdg²(X⁴) ≤ N¹_sm H⁴(X⁴)` tam
-     `SatisfiesClayHodgeConjecture 4 toSpecC` verir.
-3. **Lefschetz-B'siz Alt-Yarı Ana Kapatması & 5-Katlı Köprüsü (`BÖLÜM 3`)**:
-   - Alt-yarı kapalıdır: `2p ≤ d` ve `d_Y < d` iken `q = p - (d - d_Y)` zorunlu olarak
-     `2q < d_Y` ve `q < p` sağlar!
-   - **`clayMillennium_of_lowerHalf_coniveauOne`**: Yalnızca alt-yarı (`d ≥ 4, 2 ≤ p ≤ d / 2`)
-     için `Hdg^p(X^d) ≤ N¹_sm H^{2p}(X^d)` koşulu, **Lefschetz Standart Varsayımı `B` olmadan**
-     doğrudan tam `ClayMillenniumHodgeConjecture.{u}` verir!
-   - **`fivefold_clayHodge_of_fourfold_and_codimTwo_coniveauOne`**: Tüm 4-katlılarda
-     `Hdg² ≤ N¹_sm` ve bir 5-katlıda `Hdg²(X⁵) ≤ N¹_sm H⁴(X⁵)` sağlanıyorsa o 5-katlıda tüm
-     eşboyutlarda (`p = 0..5`) tam `SatisfiesClayHodgeConjecture 5` sağlanır.
-   - **`clayMillennium_iff_lowerHalf_coniveauOne_of_hironaka`**: Hironaka çözünürlüğü altında
-     tam `↔` denkliği kanıtlanır.
+1. **General Smooth Coniveau Filtration `smoothConiveauSubspace c d p toSpecC` (`SECTION 1`)**:
+   - For arbitrary `c, d, p : ℕ`, defines `N^c_sm H^{2p}(X^d, ℚ)` (the Gysin pushforward span of all
+     smooth projective morphisms `f : Y^{d_Y} ⟶ X^d` with dimension drop `d - d_Y ≥ c`).
+   - Proves `smoothConiveauSubspace_antitone` (`c₁ ≤ c₂ → N^{c₂}_sm ≤ N^{c₁}_sm`) and
+     `smoothConiveauSubspace_one_middle_eq` (`N^1_sm H^{2m} = smoothConiveauOneMiddleSubspace`).
+2. **Universal Coniveau Algebraicity Engine via Hodge Semi-Simplicity (`SECTION 2`)**:
+   - `hodgeClasses_mem_algebraic_of_mem_smoothConiveau`: if `α ∈ Hdg^p(X^d) ∩ N^c_sm H^{2p}(X^d)`
+     and Clay HC is known for all pairs `(Y^{d_Y}, q = p - (d - d_Y))` with dimension drop `≥ c`, then
+     `α ∈ canonicalAlgebraicClasses d toSpecC p` (without any `[IrreducibleSpace]` hypothesis!).
+   - **`satisfiesClayHodgeConjectureAt_of_hodge_le_coniveau_pred`**: For EVERY `d` and EVERY `1 ≤ p ≤ d`,
+     `Hdg^p(X^d) ≤ N^{p-1}_sm H^{2p}(X^d)` **unconditionally** (without Lefschetz `B`!)
+     yields `SatisfiesClayHodgeConjectureAt d toSpecC p`.
+   - **`satisfiesClayHodgeConjectureAt_two_of_hodge_le_coniveauOne`**: For EVERY dimension `d ≥ 2` (4-, 5-,
+     6-folds, all odd and even dimensions!), `Hdg²(X^d) ≤ N¹_sm H⁴(X^d)` **directly and
+     unconditionally** yields the codimension-2 Clay Hodge Conjecture!
+   - **`satisfiesClayHodgeConjecture_fourfold_of_hodge_le_coniveauOne`**: Without the `[IrreducibleSpace]`
+     hypothesis, on EVERY smooth projective 4-fold, `Hdg²(X⁴) ≤ N¹_sm H⁴(X⁴)` yields the full
+     `SatisfiesClayHodgeConjecture 4 toSpecC`.
+3. **Lefschetz-B-Free Lower-Half Main Closure & 5-Fold Bridge (`SECTION 3`)**:
+   - The lower half is closed: when `2p ≤ d` and `d_Y < d`, `q = p - (d - d_Y)` necessarily
+     satisfies `2q < d_Y` and `q < p`!
+   - **`clayMillennium_of_lowerHalf_coniveauOne`**: The condition `Hdg^p(X^d) ≤ N¹_sm H^{2p}(X^d)`
+     for the lower half (`d ≥ 4, 2 ≤ p ≤ d / 2`) alone directly yields the full
+     `ClayMillenniumHodgeConjecture.{u}` **without Lefschetz Standard Conjecture `B`**!
+   - **`fivefold_clayHodge_of_fourfold_and_codimTwo_coniveauOne`**: If `Hdg² ≤ N¹_sm` holds on
+     all 4-folds and `Hdg²(X⁵) ≤ N¹_sm H⁴(X⁵)` holds on a 5-fold, then the full
+     `SatisfiesClayHodgeConjecture 5` holds on that 5-fold in all codimensions (`p = 0..5`).
+   - **`clayMillennium_iff_lowerHalf_coniveauOne_of_hironaka`**: Proves the exact `↔` equivalence
+     under Hironaka resolution.
 -/
 
 @[expose] public section
@@ -60,12 +59,11 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Genel Düzgün Koniveau Filtrasyonu `N^c_sm H^{2p}(X^d, ℚ)` ===
+-- === SECTION 1: General Smooth Coniveau Filtration `N^c_sm H^{2p}(X^d, ℚ)` ===
 
-/-- **Genel Düzgün Koniveau-`c` Altuzayı (`smoothConiveauSubspace c d p toSpecC`)**:
-`N^c_sm H^{2p}(X^d, ℚ)`, boyut düşüşü en az `c` (`d_Y + c ≤ d`, `d - d_Y ≤ p`, `p ≤ d`) olan tüm
-pürüzsüz projektif `f : Y^{d_Y} ⟶ X^d` morfizmalarının Gysin itmeleri `f_* γ` tarafından gerilen
-`ℚ`-altuzayıdır. -/
+/-- **General Smooth Coniveau-`c` Subspace (`smoothConiveauSubspace c d p toSpecC`)**:
+`N^c_sm H^{2p}(X^d, ℚ)` is the `ℚ`-subspace spanned by the Gysin pushforwards `f_* γ` of all
+smooth projective morphisms `f : Y^{d_Y} ⟶ X^d` with dimension drop at least `c` (`d_Y + c ≤ d`, `d - d_Y ≤ p`, `p ≤ d`). -/
 def smoothConiveauSubspace {X : Scheme.{u}} (c d p : ℕ)
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
     [IsProjectiveOverSpecC toSpecC] :
@@ -92,8 +90,8 @@ theorem smoothConiveauSubspace_antitone {X : Scheme.{u}} {c₁ c₂ d p : ℕ} (
   rintro β ⟨Y, d_Y, toSpecY, _, _, f, hi, hdrop, hcod, hpd, γ, hγ⟩
   exact ⟨Y, d_Y, toSpecY, inferInstance, inferInstance, f, hi, by omega, hcod, hpd, γ, hγ⟩
 
-/-- Çift boyut `d = 2m`, orta eşboyut `p = m` ve `c = 1` durumunda `smoothConiveauSubspace 1 (2m) m`
-tam olarak Faz 28'in `smoothConiveauOneMiddleSubspace m` altuzayına eşittir! -/
+/-- In the even-dimensional `d = 2m`, middle-codimension `p = m`, and `c = 1` case, `smoothConiveauSubspace 1 (2m) m`
+equals Phase 28's `smoothConiveauOneMiddleSubspace m` subspace! -/
 theorem smoothConiveauSubspace_one_middle_eq {X : Scheme.{u}} (m : ℕ)
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension (2 * m) toSpecX]
     [IsProjectiveOverSpecC toSpecX] :
@@ -134,9 +132,9 @@ theorem smoothConiveauSubspace_one_middle_eq {X : Scheme.{u}} (m : ℕ)
     exact Submodule.subset_span ⟨Y, d_Y, toSpecY, inferInstance, inferInstance, f, hi,
       by omega, by omega, by omega, v, hv.trans hγ⟩
 
--- === BÖLÜM 2: Hodge Yarı-Basitliği ile Evrensel Koniveau Cebirsellik Motoru ===
+-- === SECTION 2: Universal Coniveau Algebraicity Engine via Hodge Semi-Simplicity ===
 
-/-- Yardımcı: `smoothProjective_canonicalPureHodgeStructureEven` polarizasyonunu kurar. -/
+/-- Helper: constructs the polarization of `smoothProjective_canonicalPureHodgeStructureEven`. -/
 private lemma exists_polarization_even {X : Scheme.{u}} {d p : ℕ}
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
     [hproj : IsProjectiveOverSpecC toSpecC] :
@@ -174,7 +172,7 @@ private lemma exists_polarization_even {X : Scheme.{u}} {d p : ℕ}
       rw [hweil]
       exact P_raw.hodgeRiemann_pos u hu }⟩
 
-/-- Yardımcı: İki `HodgeSubstructure` toplamı (`W₁ + W₂`) bir `HodgeSubstructure`dır. -/
+/-- Helper: the sum of two `HodgeSubstructure`s (`W₁ + W₂`) is a `HodgeSubstructure`. -/
 private def hodgeSubstructureSup {k : ℤ} {V : PureHodgeStructure.{u} k}
     (W₁ W₂ : HodgeSubstructure V) : HodgeSubstructure V :=
   let i₁ : W₁.toPureHodgeStructure.carrier →ₗ[ℚ] V.carrier := W₁.toSubmodule.subtype
@@ -192,14 +190,14 @@ private def hodgeSubstructureSup {k : ℤ} {V : PureHodgeStructure.{u} k}
       rw [h1, h2, add_zero]
       exact Submodule.add_mem _ hu hv)
 
-/-- Yardımcı: `⊥` bir `HodgeSubstructure`dır. -/
+/-- Helper: `⊥` is a `HodgeSubstructure`. -/
 private def hodgeSubstructureBot {k : ℤ} (V : PureHodgeStructure.{u} k) :
     HodgeSubstructure V :=
   hodgeSubstructure_range_of_shift (k₁ := k) (k₂ := k) (V₁ := V) (V₂ := V) 0 0 (fun r _ _ ↦ by
     rw [LinearMap.baseChange_zero, LinearMap.zero_apply]
     exact Submodule.zero_mem _)
 
-/-- Yardımcı: Sonlu sayıda `HodgeSubstructure`ın toplamı yine bir `HodgeSubstructure`dır. -/
+/-- Helper: the sum of finitely many `HodgeSubstructure`s is again a `HodgeSubstructure`. -/
 private lemma exists_hodgeSubstructure_finset_sum {k : ℤ} {V : PureHodgeStructure.{u} k}
     (s : Finset (HodgeSubstructure V)) :
     ∃ U : HodgeSubstructure V, U.toSubmodule = ∑ W ∈ s, W.toSubmodule := by
@@ -219,8 +217,8 @@ private lemma exists_hodgeSubstructure_finset_sum {k : ℤ} {V : PureHodgeStruct
     rw [LinearMap.range_coprod, Submodule.range_subtype, Submodule.range_subtype,
       Submodule.add_eq_sup]
 
-/-- Yardımcı: Polarize bir çift ağırlıklı saf Hodge yapısında sonlu sayıda Hodge alt-yapısının
-toplamında yatan her Hodge sınıfı, her alt-yapıdaki Hodge sınıflarının toplamı olarak ayrışır. -/
+/-- Helper: in a polarized even-weight pure Hodge structure, every Hodge class lying in the sum of finitely many
+Hodge substructures decomposes as a sum of Hodge classes in each substructure. -/
 private lemma hodgeClass_mem_sum_hodgeSubstructures {p : ℤ} {V : PureHodgeStructure.{u} (2 * p)}
     [Module.Finite ℚ V.carrier] (P_V : Polarization V) (s : Finset (HodgeSubstructure V))
     (x : V.carrier) (hx_hdg : x ∈ V.hodgeClasses) (hx_mem : x ∈ ∑ W ∈ s, W.toSubmodule) :
@@ -321,10 +319,10 @@ private lemma hodgeClass_mem_sum_hodgeSubstructures {p : ℤ} {V : PureHodgeStru
         simp [hne]
       rw [hsum_t, hg_t_sum]; exact hab_eq
 
-/-- **EVRENSEL KONİVEAU CEBİRSELLİK MOTORU (`hodgeClasses_mem_algebraic_of_mem_smoothConiveau`)**:
-`[IrreducibleSpace]` ve Lefschetz `B` olmadan: `α ∈ Hdg^p(X^d) ∩ N^c_sm H^{2p}(X^d)` ise ve boyut
-düşüşü `≥ c` olan tüm kaynak çiftlerinde `(Y^{d_Y}, q = p - (d - d_Y))` Clay Hodge Varsayımı
-sağlanıyorsa, `α ∈ canonicalAlgebraicClasses d toSpecC p`! -/
+/-- **UNIVERSAL CONIVEAU ALGEBRAICITY ENGINE (`hodgeClasses_mem_algebraic_of_mem_smoothConiveau`)**:
+Without `[IrreducibleSpace]` and Lefschetz `B`: if `α ∈ Hdg^p(X^d) ∩ N^c_sm H^{2p}(X^d)` and
+the Clay Hodge Conjecture holds on all source pairs `(Y^{d_Y}, q = p - (d - d_Y))` with dimension
+drop `≥ c`, then `α ∈ canonicalAlgebraicClasses d toSpecC p`! -/
 theorem hodgeClasses_mem_algebraic_of_mem_smoothConiveau {X : Scheme.{u}} {c d p : ℕ}
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
     [IsProjectiveOverSpecC toSpecC]
@@ -411,10 +409,10 @@ theorem hodgeClasses_mem_algebraic_of_mem_smoothConiveau {X : Scheme.{u}} {c d p
   obtain ⟨b, _, rfl⟩ := Finset.mem_image.mp hW
   exact hW_alg b (g (W_of b)) (hg_mem (W_of b) hW).1 (hg_mem (W_of b) hW).2
 
-/-- **LEFSCHETZ-B'SİZ `N^{p-1}` CEBİRSELLİK TEOREMİ
+/-- **LEFSCHETZ-B-FREE `N^{p-1}` ALGEBRAICITY THEOREM
 (`satisfiesClayHodgeConjectureAt_of_hodge_le_coniveau_pred`)**:
-HER boyut `d`, HER `1 ≤ p ≤ d` ve HER pürüzsüz projektif `X^d` için (`[IrreducibleSpace]` ve
-Lefschetz `B` olmadan!):
+For EVERY dimension `d`, EVERY `1 ≤ p ≤ d`, and EVERY smooth projective `X^d` (without
+`[IrreducibleSpace]` and Lefschetz `B`!):
 `Hdg^p(X^d) ≤ N^{p-1}_sm H^{2p}(X^d, ℚ) → SatisfiesClayHodgeConjectureAt d toSpecC p`! -/
 theorem satisfiesClayHodgeConjectureAt_of_hodge_le_coniveau_pred {X : Scheme.{u}} {d p : ℕ}
     (hp : 1 ≤ p) (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
@@ -432,11 +430,11 @@ theorem satisfiesClayHodgeConjectureAt_of_hodge_le_coniveau_pred {X : Scheme.{u}
   · rw [hq0]; exact satisfiesClayHodgeConjectureAt_zero_unconditional d_Y toSpecY
   · rw [hq1]; exact clay_lefschetz_one_one_unconditional d_Y toSpecY
 
-/-- **TÜM BOYUTLARDA (`d ≥ 2`) EŞBOYUT-2 (`p = 2`) LEFSCHETZ-B'SİZ KONİVEAU-1 TEOREMİ
+/-- **CODIMENSION-2 (`p = 2`) LEFSCHETZ-B-FREE CONIVEAU-1 THEOREM IN ALL DIMENSIONS (`d ≥ 2`)
 (`satisfiesClayHodgeConjectureAt_two_of_hodge_le_coniveauOne`)**:
-4-katlı, 5-katlı, 6-katlı, tek veya çift **HER** pürüzsüz projektif `X^d` için
-`Hdg²(X^d) ≤ N¹_sm H⁴(X^d, ℚ)` koşulu (Lefschetz `B` ve `[IrreducibleSpace]` olmadan!)
-doğrudan `SatisfiesClayHodgeConjectureAt d toSpecC 2` verir! -/
+For **EVERY** smooth projective `X^d` (4-fold, 5-fold, 6-fold, odd or even),
+the condition `Hdg²(X^d) ≤ N¹_sm H⁴(X^d, ℚ)` (without Lefschetz `B` and `[IrreducibleSpace]`!)
+directly yields `SatisfiesClayHodgeConjectureAt d toSpecC 2`! -/
 theorem satisfiesClayHodgeConjectureAt_two_of_hodge_le_coniveauOne {X : Scheme.{u}} {d : ℕ}
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecC]
     [IsProjectiveOverSpecC toSpecC]
@@ -446,11 +444,10 @@ theorem satisfiesClayHodgeConjectureAt_two_of_hodge_le_coniveauOne {X : Scheme.{
   satisfiesClayHodgeConjectureAt_of_hodge_le_coniveau_pred (d := d) (p := 2) (by omega)
     toSpecC hCon
 
-/-- **`[IrreducibleSpace]` ŞARTSIZ 4-KATLI KONİVEAU-1 TAM CLAY HODGE TEOREMİ
+/-- **UNCONDITIONAL (`[IrreducibleSpace]`-FREE) 4-FOLD CONIVEAU-1 FULL CLAY HODGE THEOREM
 (`satisfiesClayHodgeConjecture_fourfold_of_hodge_le_coniveauOne`)**:
-İndirgenebilir veya indirgenemez **HER** pürüzsüz projektif 4-katlıda `Hdg²(X⁴) ≤ N¹_sm H⁴(X⁴)`
-koşulu tüm eşboyutlarda (`p = 0..4` ve `p > 4`) tam `SatisfiesClayHodgeConjecture 4 toSpecC`
-verir! -/
+On **EVERY** smooth projective 4-fold, reducible or irreducible, the condition `Hdg²(X⁴) ≤ N¹_sm H⁴(X⁴)`
+yields the full `SatisfiesClayHodgeConjecture 4 toSpecC` in all codimensions (`p = 0..4` and `p > 4`)! -/
 theorem satisfiesClayHodgeConjecture_fourfold_of_hodge_le_coniveauOne {X : Scheme.{u}}
     (toSpecC : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension 4 toSpecC]
     [IsProjectiveOverSpecC toSpecC]
@@ -472,11 +469,11 @@ theorem satisfiesClayHodgeConjecture_fourfold_of_hodge_le_coniveauOne {X : Schem
           · subst hp4; exact satisfiesClayHodgeConjectureAt_dim 4 toSpecC
           · exact satisfiesClayHodgeConjectureAt_of_gt_dim 4 toSpecC (by omega)
 
--- === BÖLÜM 3: Lefschetz-B'siz Alt-Yarı Ana Kapatması & 5-Katlı Köprüsü ===
+-- === SECTION 3: Lefschetz-B-Free Lower-Half Main Closure & 5-Fold Bridge ===
 
-/-- **Alt-Yarı Düzgün Koniveau-1 İlkesi (`LowerHalfSmoothConiveauOne`)**:
-Yalnızca alt-yarıdaki (`d ≥ 4`, `2 ≤ p ≤ d / 2`) eşboyutlarda her rasyonel Hodge sınıfı
-`N¹_sm H^{2p}(X^d, ℚ)` içinde yatar. -/
+/-- **Lower-Half Smooth Coniveau-1 Principle (`LowerHalfSmoothConiveauOne`)**:
+Every rational Hodge class in the lower-half codimensions (`d ≥ 4`, `2 ≤ p ≤ d / 2`) alone
+lies in `N¹_sm H^{2p}(X^d, ℚ)`. -/
 def LowerHalfSmoothConiveauOne : Prop :=
   ∀ (d p : ℕ), 4 ≤ d → 2 ≤ p → 2 * p ≤ d →
     ∀ (X : Scheme.{u}) (toSpecC : X ⟶ SpecComplex.{u})
@@ -484,12 +481,12 @@ def LowerHalfSmoothConiveauOne : Prop :=
       (smoothProjective_canonicalPureHodgeStructureEven (d := d)
         (toSpecC := toSpecC) p).hodgeClasses ≤ smoothConiveauSubspace 1 d p toSpecC
 
-/-- **LEFSCHETZ-B'SİZ GENEL ÇÖZÜM KAPATMASI (`clayMillennium_of_lowerHalf_coniveauOne`)**:
-Alt-yarı (`2p ≤ d`) düzgün koniveau-1 ilkesi `LowerHalfSmoothConiveauOne`, **Lefschetz Standart
-Varsayımı `B` olmadan** doğrudan tam `ClayMillenniumHodgeConjecture.{u}` verir!
-(İspat: `2p ≤ d` ve `d_Y < d` iken `q = p - (d - d_Y)` zorunlu olarak `2q < d_Y` ve `q < p`
-sağlar; `p` üzerinde güçlü tümevarım `p = 0, 1`'de kapanır ve `EvenDimMiddleHodgeConjecture`
-üzerinden Faz 27B ana denkliğiyle tüm `(d, p)`'yi çözer.) -/
+/-- **LEFSCHETZ-B-FREE GENERAL SOLUTION CLOSURE (`clayMillennium_of_lowerHalf_coniveauOne`)**:
+The lower-half (`2p ≤ d`) smooth coniveau-1 principle `LowerHalfSmoothConiveauOne` directly yields
+the full `ClayMillenniumHodgeConjecture.{u}` **without Lefschetz Standard Conjecture `B`**!
+(Proof: when `2p ≤ d` and `d_Y < d`, `q = p - (d - d_Y)` necessarily satisfies `2q < d_Y` and `q < p`;
+strong induction on `p` closes at `p = 0, 1` and resolves all `(d, p)` via `EvenDimMiddleHodgeConjecture`
+through the Phase 27B main equivalence.) -/
 theorem clayMillennium_of_lowerHalf_coniveauOne
     (hLow : LowerHalfSmoothConiveauOne.{u}) :
     ClayMillenniumHodgeConjecture.{u} := by
@@ -518,10 +515,10 @@ theorem clayMillennium_of_lowerHalf_coniveauOne
   intro m _ X toSpecX _ _
   exact hLowerHalf m (2 * m) le_rfl X toSpecX
 
-/-- **5-KATLI TAM CLAY HODGE KÖPRÜSÜ (`fivefold_clayHodge_of_fourfold_and_codimTwo_coniveauOne`)**:
-Lefschetz `B` olmadan: tüm 4-katlılarda `Hdg² ≤ N¹_sm` sağlanıyorsa VE bir 5-katlı `X⁵`'te
-`Hdg²(X⁵) ≤ N¹_sm H⁴(X⁵)` sağlanıyorsa, `X⁵` üzerinde **tüm eşboyutlarda (`p = 0..5`)** tam
-`SatisfiesClayHodgeConjecture 5 toSpecC` koşulsuz sağlanır! -/
+/-- **5-FOLD FULL CLAY HODGE BRIDGE (`fivefold_clayHodge_of_fourfold_and_codimTwo_coniveauOne`)**:
+Without Lefschetz `B`: if `Hdg² ≤ N¹_sm` holds on all 4-folds AND `Hdg²(X⁵) ≤ N¹_sm H⁴(X⁵)`
+holds on a 5-fold `X⁵`, then the full `SatisfiesClayHodgeConjecture 5 toSpecC` holds unconditionally
+on `X⁵` **in all codimensions (`p = 0..5`)**! -/
 theorem fivefold_clayHodge_of_fourfold_and_codimTwo_coniveauOne
     (hFour : ∀ (W : Scheme.{u}) (toSpecW : W ⟶ SpecComplex.{u})
       [SmoothOfRelativeDimension 4 toSpecW] [IsProjectiveOverSpecC toSpecW],
@@ -554,10 +551,10 @@ theorem fivefold_clayHodge_of_fourfold_and_codimTwo_coniveauOne
             · subst hp5; exact satisfiesClayHodgeConjectureAt_dim 5 toSpecX
             · exact satisfiesClayHodgeConjectureAt_of_gt_dim 5 toSpecX (by omega)
 
-/-- **HİRONAKA ALTINDA TAM `↔` DENKLİĞİ (`clayMillennium_iff_lowerHalf_coniveauOne_of_hironaka`)**:
-Her eşboyut-`p` indirgenemez altvaryete için pürüzsüz çözünürlük mevcutsa,
-`ClayMillenniumHodgeConjecture` tam olarak `LowerHalfSmoothConiveauOne` ile denktir
-(Lefschetz `B` olmadan!). -/
+/-- **EXACT `↔` EQUIVALENCE UNDER HIRONAKA (`clayMillennium_iff_lowerHalf_coniveauOne_of_hironaka`)**:
+If a smooth resolution exists for every codimension-`p` irreducible subvariety,
+then `ClayMillenniumHodgeConjecture` is strictly equivalent to `LowerHalfSmoothConiveauOne`
+(without Lefschetz `B`!). -/
 theorem clayMillennium_iff_lowerHalf_coniveauOne_of_hironaka
     (hRes : ∀ (X : Scheme.{u}) (d p : ℕ) (toSpecX : X ⟶ SpecComplex.{u})
       [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]

@@ -37,7 +37,7 @@ open scoped TensorProduct
 
 namespace HodgeConjecture.ComplexGeometry
 
--- === BÖLÜM 1: Reel Kompleksleştirme (ℂ ⊗_ℝ V) ve V_ℂ = V^{1,0} ⊕ V^{0,1} Ayrışması ===
+-- === SECTION 1: Real Complexification (ℂ ⊗_ℝ V) and Decomposition V_ℂ = V^{1,0} ⊕ V^{0,1} ===
 
 /-- Complexification `ℂ ⊗[ℝ] V` of a real vector space `V`. -/
 abbrev RealComplexification (V : Type*) [AddCommGroup V] [Module ℝ V] : Type _ :=
@@ -199,7 +199,7 @@ theorem conj_mem_V01_iff {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 end AlmostComplexStructure
 
--- === BÖLÜM 2: Lineer Kähler Uzayı ve Kähler 2-Formu ω(u, v) = g(J u, v) ===
+-- === SECTION 2: Linear Kähler Space and Kähler 2-Form ω(u, v) = g(J u, v) ===
 
 /-- A **linear Kähler space** is a real vector space `V` equipped with an almost complex structure
 `J` and a `J`-invariant positive-definite symmetric bilinear form `g`. -/
@@ -261,7 +261,7 @@ theorem kahlerForm_nondegenerate {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 end LinearKahlerSpace
 
--- === BÖLÜM 3: Lefschetz Operatörleri (H, Λ, L), Mathlib `IsSl2Triple` ve Hard Lefschetz ===
+-- === SECTION 3: Lefschetz Operators (H, Λ, L), Mathlib `IsSl2Triple`, and Hard Lefschetz ===
 
 /-- A graded **Lefschetz `𝔰𝔩₂`-package** of complex dimension `n` on a finite-dimensional
 complex vector space `A = ⨁_{k : ℕ} A^k`, carrying:
@@ -395,7 +395,7 @@ theorem hardLefschetz_primitive_vanish (P : LefschetzSl2Package n A)
 
 end LefschetzSl2Package
 
--- === BÖLÜM 4: Boyut n = 1 İçin Somut Lefschetz 𝔰𝔩₂ Modeli (⋀⁰ ⊕ ⋀¹ ⊕ ⋀²) ===
+-- === SECTION 4: Concrete Lefschetz 𝔰𝔩₂ Model for Dimension n = 1 (⋀⁰ ⊕ ⋀¹ ⊕ ⋀²) ===
 
 /-- Concrete model of the exterior algebra `⋀^0(ℂ) ⊕ ⋀^1(ℂ) ⊕ ⋀^2(ℂ) ≅ ℂ × (ℂ × ℂ) × ℂ`
 in complex dimension `n = 1`. -/

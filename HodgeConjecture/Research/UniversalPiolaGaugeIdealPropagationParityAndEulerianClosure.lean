@@ -8,53 +8,55 @@ module
 public import HodgeConjecture.Research.UniversalDeRhamQuadraticObstructionAndResidueTransferClosure
 
 /-!
-# Faz 95–98 (Rapor 23): Evrensel Piola Kanonik Ayar Teoremi, `Λ³` & Euler–`pgl_n` Küresel Ayar
-# Syzygy Ayrışması, ODP-Dışı `(1, 2)` İdeal Yayılımı, Çift-Boyutlu Hiperyüzey Parite Yasası &
-# Evrensel `(2p)!/2` Eulerian Kritiklik Teoremi
+# Phase 95–98 (Report 23): Universal Piola Canonical Gauge Theorem, `Λ³` & Euler–`pgl_n` Global Gauge
+# Syzygy Decomposition, Non-ODP `(1, 2)` Ideal Propagation, Even-Dimensional Hypersurface Parity Law &
+# Universal `(2p)!/2` Eulerian Criticality Theorem
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`), Rapor 20'nin evrensel Bölüm-2
-cebirsel de Rham operatörleri (`polyDot`, `polyDiv`, `polyGrad`, `phiOp`) üzerine inşa edilen
-**Faz 95–98 pozitif evrensel yapısal teoremlerini** Lean 4 çekirdeğinde koşulsuz biçimselleştirir:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`,
+`0 opaque`, `0 native_decide`), this standalone research module unconditionally formalizes in the Lean 4
+kernel the **Phase 95–98 positive universal structural theorems** built upon the universal Section-2
+algebraic de Rham operators (`polyDot`, `polyDiv`, `polyGrad`, `phiOp`) of Report 20:
 
-1. **Bölüm 1 — Evrensel Kapalı-Form Piola Kanonik Ayar Teoremi (`∀ R [CommRing R]`):**
-   - `piola_canonical_gauge_fourfold_over_ring`: `Π = {x₀ = x₁ = x₂ = 0} ⊂ {F = x₀Q₀+x₁Q₁+x₂Q₂ = 0}`
-     içeren herhangi bir 4-katlı üzerinde `3 × 3` Jacobian determinantı `A_Π^{det}` ve eş-çarpan
-     vektör alanı `P` için `polyDiv P = 0`, `polyDot P (polyGrad F) = X 0 * A_Π^{det}` ve
-     `∀ k, phiOp k (X 0) P = 0` özdeşlikleri (sıfır `F·B` / `F²c` kuyruklu saf `(2,2)` ayar!).
-   - `piola_canonical_gauge_k3_over_ring`: K3 yüzeyi `L = {x₀ = x₁ = 0} ⊂ {F = x₀Q₀+x₁Q₁ = 0}`
-     için `2 × 2` Piola özdeşliği (`div P = 0`, `P·dF = X 0 * A_L^{det}`, `∀ k, Φ_k(X 0; P) = 0`).
-2. **Bölüm 2 — Evrensel `Λ³` 3-Tensör & Euler–`pgl_n` Küresel Ayar Syzygy Ayrışması (`∀ R, ∀ n`):**
-   - `lambda3_skew_triple_gauge_syzygy_over_ring`: Her `(i, j, k : Fin n)` üçlüsü için tamamen
-     ters-simetrik `Λ³` vektör alanı `K` (`20 = C(6, 3)` üreteç) `K · dF = 0`, `K · dG = 0`,
-     `div(K) = 0` ve `∀ m, Φ_m(G; K) = 0` sağlar.
-   - `euler_pgl_gauge_syzygy_over_ring`: Derece `d` homojen `F`, derece `m` homojen `G` ve
-     derece `1` homojen vektör alanı `V` (`n² - 1 = dim pgl_n` üreteç; `n=6` için `35`, `n=4` için
-     `15`) için `K_i = X_i (V · dF) - d F V_i` vektör alanı `K · dF = 0` ve
-     `Φ_k(G; K) = (n - k·m) G (V · dF) + F · (k·d (V · dG) - d G div(V))` özdeşliğini sağlar;
-     dolayısıyla **`k · m = n`** olduğunda (`X_4` `k=2, m=3` veya K3 `k=1, m=4`) `Φ_k(G; K)`
-     doğrudan `(F)` idealine düşer!
-3. **Bölüm 3 — Evrensel Yüksek-Kutup `G^r` İndirgemesi, ODP-Dışı İdeal Yayılımı & Çift-Kutuplu
-   Kapanış (`∀ R, ∀ n`):**
+1. **Section 1 — Universal Closed-Form Piola Canonical Gauge Theorem (`∀ R [CommRing R]`):**
+   - `piola_canonical_gauge_fourfold_over_ring`: On any 4-fold containing
+     `Π = {x₀ = x₁ = x₂ = 0} ⊂ {F = x₀Q₀+x₁Q₁+x₂Q₂ = 0}`, the `3 × 3` Jacobian determinant `A_Π^{det}`
+     and cofactor vector field `P` satisfy the identities `polyDiv P = 0`,
+     `polyDot P (polyGrad F) = X 0 * A_Π^{det}`, and `∀ k, phiOp k (X 0) P = 0` (pure `(2,2)` gauge
+     with zero `F·B` / `F²c` tail!).
+   - `piola_canonical_gauge_k3_over_ring`: The `2 × 2` Piola identity for a K3 surface
+     `L = {x₀ = x₁ = 0} ⊂ {F = x₀Q₀+x₁Q₁ = 0}` (`div P = 0`, `P·dF = X 0 * A_L^{det}`,
+     `∀ k, Φ_k(X 0; P) = 0`).
+2. **Section 2 — Universal `Λ³` 3-Tensor & Euler–`pgl_n` Global Gauge Syzygy Decomposition (`∀ R, ∀ n`):**
+   - `lambda3_skew_triple_gauge_syzygy_over_ring`: For every triple `(i, j, k : Fin n)`, the totally
+     skew-symmetric `Λ³` vector field `K` (`20 = C(6, 3)` generators) satisfies `K · dF = 0`,
+     `K · dG = 0`, `div(K) = 0`, and `∀ m, Φ_m(G; K) = 0`.
+   - `euler_pgl_gauge_syzygy_over_ring`: For degree-`d` homogeneous `F`, degree-`m` homogeneous `G`,
+     and degree-`1` homogeneous vector field `V` (`n² - 1 = dim pgl_n` generators; `35` for `n=6`,
+     `15` for `n=4`), the vector field `K_i = X_i (V · dF) - d F V_i` satisfies `K · dF = 0` and
+     `Φ_k(G; K) = (n - k·m) G (V · dF) + F · (k·d (V · dG) - d G div(V))`; hence whenever
+     **`k · m = n`** (`X_4` with `k=2, m=3`, or K3 with `k=1, m=4`), `Φ_k(G; K)` drops directly
+     into the ideal `(F)`!
+3. **Section 3 — Universal Higher-Pole `G^r` Reduction, Non-ODP Ideal Propagation & Bi-Pole
+   Closure (`∀ R, ∀ n`):**
    - `higher_pole_pow_reduction_over_ring`: `∀ r ≥ 1, Φ₁(G^r; P) = G^(r - 1) * Φ_r(G; P)`.
-   - `nonodp_multiplicative_ideal_propagation_over_ring`: `(G, P₂, P₁, H)` 3-adımlı `(1, 2)`
-     tanığıysa **herhangi bir** `U ∈ R[x]` çarpanı için (indirgenmemiş `G²`, `G³` ve `I_Z²` ağır
-     ODP-dışı tekil bölenler dahil!) `(U G, U P₂, U² P₁, U³ H)` yine kesin `(1, 2)` tanığıdır.
-   - `bipole_product_witness_closure_over_ring`: `(G₁, P₂₁, P₁₁, H₁)` (`A₁` için) ve
-     `(G₂, P₂₂, P₁₂, H₂)` (`A₂` için) tanıklarından çarpım böleni `G₁ G₂` üzerinde `A₁ + A₂` için
-     açık çift-kutuplu `(1, 2)` tanığı `(G₂ P₂₁ + G₁ P₂₂, G₂² P₁₁ + G₁² P₁₂, G₂³ H₁ + G₁³ H₂)`
-     doğrudan inşa edilir.
-4. **Bölüm 4 — Evrensel Çift-Boyutlu Hiperyüzey İlkel Betti Parite Teoremi (`∀ m, d`):**
-   - `even_dim_hypersurface_prim_betti_div_and_parity`: Tüm `m : ℕ` ve `d ≥ 1` için
-     `d ∣ (d - 1) * ((d - 1)^(2m + 1) + 1)` ve
-     `((d - 1) * ((d - 1)^(2m + 1) + 1) / d) % 2 = (d - 1) % 2` (her çift `d` derecesi için TEK:
+   - `nonodp_multiplicative_ideal_propagation_over_ring`: If `(G, P₂, P₁, H)` is a 3-step `(1, 2)`
+     witness, then for **any** multiplier `U ∈ R[x]` (including non-reduced `G²`, `G³`, and heavy
+     `I_Z²` non-ODP singular divisors!), `(U G, U P₂, U² P₁, U³ H)` is again an exact `(1, 2)` witness.
+   - `bipole_product_witness_closure_over_ring`: From witnesses `(G₁, P₂₁, P₁₁, H₁)` (for `A₁`) and
+     `(G₂, P₂₂, P₁₂, H₂)` (for `A₂`), an explicit bi-pole `(1, 2)` witness
+     `(G₂ P₂₁ + G₁ P₂₂, G₂² P₁₁ + G₁² P₁₂, G₂³ H₁ + G₁³ H₂)` for `A₁ + A₂` over the product
+     divisor `G₁ G₂` is directly constructed.
+4. **Section 4 — Universal Even-Dimensional Hypersurface Primitive Betti Parity Theorem (`∀ m, d`):**
+   - `even_dim_hypersurface_prim_betti_div_and_parity`: For all `m : ℕ` and `d ≥ 1`,
+     `d ∣ (d - 1) * ((d - 1)^(2m + 1) + 1)` and
+     `((d - 1) * ((d - 1)^(2m + 1) + 1) / d) % 2 = (d - 1) % 2` (ODD for every even degree `d`:
      `S₄ → 21`, `X₄ → 183`, `X₆ → 2605`, `X₈ → 14707`).
-5. **Bölüm 5 — Evrensel `(2p)!/2` Eulerian Kritiklik Teoremi (`∀ p ≥ 1`):**
+5. **Section 5 — Universal `(2p)!/2` Eulerian Criticality Theorem (`∀ p ≥ 1`):**
    - `eulerian_row_sum_eq_factorial`, `eulerian_palindromic_symm`, `eulerian_even_half_sum_eq`:
-     Tüm `n ≥ 1` için `∑_{k < n} A(n, k) = n!`, `A(n, n - 1 - k) = A(n, k)` ve tüm `p ≥ 1` için
-     `2 · ∑_{k < p} A(2p, k) = (2p)!`; ayrıca `p = 1` (`n = 2`) boyutunun `∑_{k < p} A(2p, k) = 1`
-     sağlayan **tek** pozitif çift boyut olduğu (`p ≥ 2 ⇒ ≥ 12`, `p = 2, 3, 4`: `12, 360, 20160`
-     ve `V_dR(k=1)` oranları `2, 23, 662, 35779`) kanıtlanır.
+     For all `n ≥ 1`, `∑_{k < n} A(n, k) = n!`, `A(n, n - 1 - k) = A(n, k)`, and for all `p ≥ 1`,
+     `2 · ∑_{k < p} A(2p, k) = (2p)!`; moreover, it is proved that `p = 1` (`n = 2`) is the **only**
+     positive even dimension satisfying `∑_{k < p} A(2p, k) = 1` (`p ≥ 2 ⇒ ≥ 12`, `p = 2, 3, 4`:
+     `12, 360, 20160`, and `V_dR(k=1)` ratios `2, 23, 662, 35779`).
 -/
 
 @[expose] public section
@@ -64,20 +66,20 @@ open MvPolynomial
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: Evrensel Kapalı-Form Piola Kanonik Ayar Teoremi (4-Katlı & K3, ∀ CommRing R) ===
+-- === SECTION 1: Universal Closed-Form Piola Canonical Gauge Theorem (4-Fold & K3, ∀ CommRing R) ===
 
 section PiolaCanonicalGauge
 
 variable {R : Type*} [CommRing R]
 
-/-- 4-katlı `F = x₀ Q₀ + x₁ Q₁ + x₂ Q₂` (`Π = {x₀ = x₁ = x₂ = 0}`) üzerinde `3 × 3` Piola
-Jacobian determinantı `A_Π^{det} = det(∂(Q₀, Q₁, Q₂) / ∂(x₃, x₄, x₅))`. -/
+/-- `3 × 3` Piola Jacobian determinant `A_Π^{det} = det(∂(Q₀, Q₁, Q₂) / ∂(x₃, x₄, x₅))` on the
+4-fold `F = x₀ Q₀ + x₁ Q₁ + x₂ Q₂` (`Π = {x₀ = x₁ = x₂ = 0}`). -/
 noncomputable def piolaFourfoldDet (Q₀ Q₁ Q₂ : MvPolynomial (Fin 6) R) : MvPolynomial (Fin 6) R :=
   pderiv 3 Q₀ * (pderiv 4 Q₁ * pderiv 5 Q₂ - pderiv 5 Q₁ * pderiv 4 Q₂) -
   pderiv 4 Q₀ * (pderiv 3 Q₁ * pderiv 5 Q₂ - pderiv 5 Q₁ * pderiv 3 Q₂) +
   pderiv 5 Q₀ * (pderiv 3 Q₁ * pderiv 4 Q₂ - pderiv 4 Q₁ * pderiv 3 Q₂)
 
-/-- 4-katlı Piola eş-çarpan vektör alanı `P = (0, 0, 0, C₀₃, C₀₄, C₀₅)` (diverjanssız!). -/
+/-- 4-fold Piola cofactor vector field `P = (0, 0, 0, C₀₃, C₀₄, C₀₅)` (divergence-free!). -/
 noncomputable def piolaFourfoldVec (Q₁ Q₂ : MvPolynomial (Fin 6) R) :
     Fin 6 → MvPolynomial (Fin 6) R :=
   ![0, 0, 0,
@@ -85,12 +87,12 @@ noncomputable def piolaFourfoldVec (Q₁ Q₂ : MvPolynomial (Fin 6) R) :
     -(pderiv 3 Q₁ * pderiv 5 Q₂ - pderiv 5 Q₁ * pderiv 3 Q₂),
     pderiv 3 Q₁ * pderiv 4 Q₂ - pderiv 4 Q₁ * pderiv 3 Q₂]
 
-/-- **TEOREM 1 (`piola_canonical_gauge_fourfold_over_ring`)**:
-Her değişmeli halka `R` ve keyfi `Q₀, Q₁, Q₂ ∈ R[x₀..x₅]` için `F = x₀ Q₀ + x₁ Q₁ + x₂ Q₂`
-üzerinde Piola determinantı `A_Π^{det}` ve vektör alanı `P = piolaFourfoldVec Q₁ Q₂`:
-1. Diverjanssızdır: `polyDiv P = 0`,
-2. Adım-1 özdeşliğini tam sağlar: `polyDot P (polyGrad F) = X 0 * piolaFourfoldDet Q₀ Q₁ Q₂`,
-3. Her `k : ℕ` için kanonik saf `(2,2)` ayar sıfırlanmasını sağlar: `phiOp k (X 0) P = 0`! -/
+/-- **THEOREM 1 (`piola_canonical_gauge_fourfold_over_ring`)**:
+For every commutative ring `R` and arbitrary `Q₀, Q₁, Q₂ ∈ R[x₀..x₅]`, on `F = x₀ Q₀ + x₁ Q₁ + x₂ Q₂`,
+the Piola determinant `A_Π^{det}` and vector field `P = piolaFourfoldVec Q₁ Q₂`:
+1. Are divergence-free: `polyDiv P = 0`,
+2. Satisfy the Step-1 identity exactly: `polyDot P (polyGrad F) = X 0 * piolaFourfoldDet Q₀ Q₁ Q₂`,
+3. Satisfy canonical pure `(2,2)` gauge vanishing for every `k : ℕ`: `phiOp k (X 0) P = 0`! -/
 theorem piola_canonical_gauge_fourfold_over_ring (Q₀ Q₁ Q₂ : MvPolynomial (Fin 6) R) :
     let F : MvPolynomial (Fin 6) R := X 0 * Q₀ + X 1 * Q₁ + X 2 * Q₂
     let P := piolaFourfoldVec Q₁ Q₂
@@ -130,20 +132,20 @@ theorem piola_canonical_gauge_fourfold_over_ring (Q₀ Q₁ Q₂ : MvPolynomial 
       hpX 5 (by decide), zero_mul, mul_zero, add_zero]
   simp only [phiOp, hdiv, hdotX0, mul_zero, sub_self]
 
-/-- K3 yüzeyi `F = x₀ Q₀ + x₁ Q₁` (`L = {x₀ = x₁ = 0}`) üzerinde `2 × 2` Piola determinantı
-`A_L^{det} = ∂₂ Q₀ · ∂₃ Q₁ - ∂₃ Q₀ · ∂₂ Q₁`. -/
+/-- `2 × 2` Piola determinant `A_L^{det} = ∂₂ Q₀ · ∂₃ Q₁ - ∂₃ Q₀ · ∂₂ Q₁` on the K3 surface
+`F = x₀ Q₀ + x₁ Q₁` (`L = {x₀ = x₁ = 0}`). -/
 noncomputable def piolaK3Det (Q₀ Q₁ : MvPolynomial (Fin 4) R) : MvPolynomial (Fin 4) R :=
   pderiv 2 Q₀ * pderiv 3 Q₁ - pderiv 3 Q₀ * pderiv 2 Q₁
 
-/-- K3 yüzeyi Piola eş-çarpan vektör alanı `P = (0, 0, ∂₃ Q₁, -∂₂ Q₁)`. -/
+/-- K3 surface Piola cofactor vector field `P = (0, 0, ∂₃ Q₁, -∂₂ Q₁)`. -/
 noncomputable def piolaK3Vec (Q₁ : MvPolynomial (Fin 4) R) : Fin 4 → MvPolynomial (Fin 4) R :=
   ![0, 0, pderiv 3 Q₁, -pderiv 2 Q₁]
 
-/-- **TEOREM 2 (`piola_canonical_gauge_k3_over_ring`)**:
-Her değişmeli halka `R` ve keyfi `Q₀, Q₁ ∈ R[x₀..x₃]` için `F = x₀ Q₀ + x₁ Q₁` üzerinde:
+/-- **THEOREM 2 (`piola_canonical_gauge_k3_over_ring`)**:
+For every commutative ring `R` and arbitrary `Q₀, Q₁ ∈ R[x₀..x₃]`, on `F = x₀ Q₀ + x₁ Q₁`:
 1. `polyDiv (piolaK3Vec Q₁) = 0`,
 2. `polyDot (piolaK3Vec Q₁) (polyGrad F) = X 0 * piolaK3Det Q₀ Q₁`,
-3. `∀ k : ℕ, phiOp k (X 0) (piolaK3Vec Q₁) = 0` (`c_dR = 0` kanonik ayar!). -/
+3. `∀ k : ℕ, phiOp k (X 0) (piolaK3Vec Q₁) = 0` (`c_dR = 0` canonical gauge!). -/
 theorem piola_canonical_gauge_k3_over_ring (Q₀ Q₁ : MvPolynomial (Fin 4) R) :
     let F : MvPolynomial (Fin 4) R := X 0 * Q₀ + X 1 * Q₁
     let P := piolaK3Vec Q₁
@@ -179,15 +181,15 @@ theorem piola_canonical_gauge_k3_over_ring (Q₀ Q₁ : MvPolynomial (Fin 4) R) 
 
 end PiolaCanonicalGauge
 
--- === BÖLÜM 2: Evrensel `Λ³` 3-Tensör & Euler–`pgl_n` Küresel Ayar Syzygy Ayrışması ===
+-- === SECTION 2: Universal `Λ³` 3-Tensor & Euler–`pgl_n` Global Gauge Syzygy Decomposition ===
 
 section GlobalGaugeSyzygies
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- Tamamen ters-simetrik `Λ³` 3-tensör küresel ayar syzygy vektörü (`C(n, 3)` üreteç; `n = 6`
-için `20` bağımsız üreteç!): `(i, j, k)` koordinatlarında `∂_j F ∂_k G - ∂_k F ∂_j G` ve
-döngüsel permütasyonları. -/
+/-- Totally skew-symmetric `Λ³` 3-tensor global gauge syzygy vector (`C(n, 3)` generators; `20` independent
+generators for `n = 6`!): in coordinates `(i, j, k)`, `∂_j F ∂_k G - ∂_k F ∂_j G` and its cyclic
+permutations. -/
 noncomputable def lambda3GaugeSyzygy (F G : MvPolynomial (Fin n) R) (i j k : Fin n) :
     Fin n → MvPolynomial (Fin n) R :=
   fun r ↦
@@ -195,13 +197,13 @@ noncomputable def lambda3GaugeSyzygy (F G : MvPolynomial (Fin n) R) (i j k : Fin
     (if r = j then pderiv k F * pderiv i G - pderiv i F * pderiv k G else 0) +
     (if r = k then pderiv i F * pderiv j G - pderiv j F * pderiv i G else 0)
 
-/-- **TEOREM 3 (`lambda3_skew_triple_gauge_syzygy_over_ring`)**:
-Her değişmeli halka `R`, her boyut `n`, her `F, G ∈ R[x₀..x_{n-1}]` ve her `(i, j, k : Fin n)`
-üçlüsü için `K = lambda3GaugeSyzygy F G i j k`:
-1. `polyDot K (polyGrad F) = 0` (`F` için tam Koszul 1-syzygy'si),
-2. `polyDot K (polyGrad G) = 0` (`G` için de tam Koszul 1-syzygy'si!),
-3. `polyDiv K = 0` (Schwarz kısmi türev değişmeliliğiyle özdeş diverjanssız!),
-4. Her `m : ℕ` için `phiOp m G K = 0` (`Φ₂`'nin `20 = C(6,3)` boyutlu `Λ³` ayar çekirdeği!). -/
+/-- **THEOREM 3 (`lambda3_skew_triple_gauge_syzygy_over_ring`)**:
+For every commutative ring `R`, every dimension `n`, all `F, G ∈ R[x₀..x_{n-1}]`, and every triple
+`(i, j, k : Fin n)`, `K = lambda3GaugeSyzygy F G i j k` satisfies:
+1. `polyDot K (polyGrad F) = 0` (exact Koszul 1-syzygy for `F`),
+2. `polyDot K (polyGrad G) = 0` (exact Koszul 1-syzygy for `G` as well!),
+3. `polyDiv K = 0` (identically divergence-free by Schwarz symmetry of partial derivatives!),
+4. `phiOp m G K = 0` for every `m : ℕ` (`20 = C(6,3)`-dimensional `Λ³` gauge kernel of `Φ₂`!). -/
 theorem lambda3_skew_triple_gauge_syzygy_over_ring (F G : MvPolynomial (Fin n) R)
     (i j k : Fin n) :
     let K := lambda3GaugeSyzygy F G i j k
@@ -234,23 +236,23 @@ theorem lambda3_skew_triple_gauge_syzygy_over_ring (F G : MvPolynomial (Fin n) R
   refine ⟨hdotF, hdotG, hdiv, fun m ↦ ?_⟩
   simp only [phiOp, hdiv, hdotG, mul_zero, sub_self]
 
-/-- Euler–`pgl_n` küresel ayar syzygy vektörü (`n² - 1` üreteç: `n = 6` için `35`, `n = 4` için
-`15`!): `K_i = X_i · (V · dF) - d · F · V_i`. -/
+/-- Euler–`pgl_n` global gauge syzygy vector (`n² - 1` generators: `35` for `n = 6`, `15` for
+`n = 4`!): `K_i = X_i · (V · dF) - d · F · V_i`. -/
 noncomputable def eulerPglGaugeSyzygy (d : ℕ) (F : MvPolynomial (Fin n) R)
     (V : Fin n → MvPolynomial (Fin n) R) : Fin n → MvPolynomial (Fin n) R :=
   fun i ↦ X i * polyDot V (polyGrad F) - (d : MvPolynomial (Fin n) R) * F * V i
 
-/-- **TEOREM 4 (`euler_pgl_gauge_syzygy_over_ring`)**:
-Her değişmeli halka `R`, her boyut `n`, her `d, m, k : ℕ` için Euler homojenlik özdeşliklerini
-sağlayan `F` (derece `d`), `G` (derece `m`) ve `V` (derece `1`) verildiğinde,
-`K = eulerPglGaugeSyzygy d F V`:
-1. `polyDot K (polyGrad F) = 0` (`F` için tam Koszul 1-syzygy'si),
+/-- **THEOREM 4 (`euler_pgl_gauge_syzygy_over_ring`)**:
+For every commutative ring `R`, every dimension `n`, and every `d, m, k : ℕ`, given `F` (degree `d`),
+`G` (degree `m`), and `V` (degree `1`) satisfying the Euler homogeneity identities,
+`K = eulerPglGaugeSyzygy d F V` satisfies:
+1. `polyDot K (polyGrad F) = 0` (exact Koszul 1-syzygy for `F`),
 2. `polyDiv K = (n : MvPolynomial (Fin n) R) * polyDot V (polyGrad F) - d * F * polyDiv V`,
-3. **Evrensel Kapalı-Form `Φ_k` Özdeşliği:**
+3. **Universal Closed-Form `Φ_k` Identity:**
    `phiOp k G K = (n - k * m) * G * (V · dF) + F * (k * d * (V · dG) - d * G * div V)`,
-4. **Kritik `k * m = n` Çöküşü (`X_4` `k=2, m=3` [35B `pgl_6`]; K3 `k=1, m=4` [15B `pgl_4`]):**
-   `k * m = n` olduğunda `phiOp k G K = F * (k * d * polyDot V (polyGrad G) - d * G * polyDiv V)`
-   doğrudan `(F)` idealine düşer! (Ayrıca radyal `V = X` için `K = 0` özdeştir.) -/
+4. **Critical `k * m = n` Collapse (`X_4` `k=2, m=3` [35B `pgl_6`]; K3 `k=1, m=4` [15B `pgl_4`]):**
+   when `k * m = n`, `phiOp k G K = F * (k * d * polyDot V (polyGrad G) - d * G * polyDiv V)`
+   drops directly into the ideal `(F)`! (Moreover, for radial `V = X`, `K = 0` identically.) -/
 theorem euler_pgl_gauge_syzygy_over_ring (d m k : ℕ) (F G : MvPolynomial (Fin n) R)
     (V : Fin n → MvPolynomial (Fin n) R)
     (hEulerF : ∑ j : Fin n, X j * pderiv j F = (d : MvPolynomial (Fin n) R) * F)
@@ -286,7 +288,7 @@ theorem euler_pgl_gauge_syzygy_over_ring (d m k : ℕ) (F G : MvPolynomial (Fin 
       _ = ((d : MvPolynomial (Fin n) R) * F) * W - (d : MvPolynomial (Fin n) R) * F * W := by
             rw [hEulerF]; rfl
       _ = 0 := by ring
-  -- Sabit doğal sayı katsayısının kısmi türevi sıfırdır
+  -- The partial derivative of a constant natural-number coefficient is zero
   have hpd : ∀ a : Fin n, pderiv a (d : MvPolynomial (Fin n) R) = 0 := by
     intro a
     rw [← map_natCast (C : R →+* MvPolynomial (Fin n) R)]
@@ -316,7 +318,7 @@ theorem euler_pgl_gauge_syzygy_over_ring (d m k : ℕ) (F G : MvPolynomial (Fin 
       (∑ i : Fin n, X i * pderiv i (pderiv j F)) + pderiv j F
           = pderiv j F + ∑ i : Fin n, X i * pderiv i (pderiv j F) := add_comm _ _
       _ = (d : MvPolynomial (Fin n) R) * pderiv j F := hdiff
-  -- `W = V · dF` için Euler özdeşliği: `∑ i, X i * ∂_i W = d * W`
+  -- Euler identity for `W = V · dF`: `∑ i, X i * ∂_i W = d * W`
   have hEulerW : ∑ i : Fin n, X i * pderiv i W = (d : MvPolynomial (Fin n) R) * W := by
     calc
       ∑ i : Fin n, X i * pderiv i W
@@ -394,16 +396,16 @@ theorem euler_pgl_gauge_syzygy_over_ring (d m k : ℕ) (F G : MvPolynomial (Fin 
 
 end GlobalGaugeSyzygies
 
--- === BÖLÜM 3: Evrensel Yüksek-Kutup `G^r`, ODP-Dışı İdeal Yayılımı & Çift-Kutuplu Kapanış ===
+-- === SECTION 3: Universal Higher-Pole `G^r`, Non-ODP Ideal Propagation & Bipole Closure ===
 
 section HigherPoleAndIdealPropagation
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- **TEOREM 5 (`higher_pole_pow_reduction_over_ring`)**:
-Her değişmeli halka `R`, her boyut `n`, her `r ≥ 1`, her `G ∈ R[x]` ve her `P` vektör alanı için
-`Φ₁(G^r; P) = G^(r - 1) · Φ_r(G; P)` özdeşliği geçerlidir (K3'te `V_dR(A, G, r) ≡ V_dR(A, G^r, 1)`
-özdeşliğinin evrensel cebirsel kanıtı!). -/
+/-- **THEOREM 5 (`higher_pole_pow_reduction_over_ring`)**:
+For every commutative ring `R`, every dimension `n`, every `r ≥ 1`, every `G ∈ R[x]`, and every vector field `P`,
+the identity `Φ₁(G^r; P) = G^(r - 1) · Φ_r(G; P)` holds (the universal algebraic proof of
+`V_dR(A, G, r) ≡ V_dR(A, G^r, 1)` on K3!). -/
 theorem higher_pole_pow_reduction_over_ring (r : ℕ) (hr : 1 ≤ r) (G : MvPolynomial (Fin n) R)
     (P : Fin n → MvPolynomial (Fin n) R) :
     phiOp 1 (G ^ r) P = G ^ (r - 1) * phiOp r G P := by
@@ -421,11 +423,11 @@ theorem higher_pole_pow_reduction_over_ring (r : ℕ) (hr : 1 ≤ r) (G : MvPoly
   rw [pow_succ']
   ring
 
-/-- **TEOREM 6 (`nonodp_multiplicative_ideal_propagation_over_ring`)**:
-Her değişmeli halka `R`, her boyut `n` ve herhangi bir `U ∈ R[x₀..x_{n-1}]` çarpanı için:
-`(G, P₂, P₁, H)` 4-katlı `(1, 2)` 3-adımlı de Rham sistemini sağlıyorsa, çarpım böleni `U · G`
-(keyfi dereceli, indirgenmemiş `G²`, `G³` veya `I_Z²` ağır ODP-dışı tekil bölenler dahil!)
-`(U P₂, U² P₁, U³ H)` tanığıyla aynı `(1, 2)` sistemini **koşulsuz** sağlar! -/
+/-- **THEOREM 6 (`nonodp_multiplicative_ideal_propagation_over_ring`)**:
+For every commutative ring `R`, every dimension `n`, and any multiplier `U ∈ R[x₀..x_{n-1}]`:
+if `(G, P₂, P₁, H)` satisfies the 4-fold `(1, 2)` 3-step de Rham system, then the product divisor `U · G`
+(including arbitrary-degree, non-reduced `G²`, `G³`, or heavy non-ODP singular divisors `I_Z²`!)
+**unconditionally** satisfies the same `(1, 2)` system with witness `(U P₂, U² P₁, U³ H)`! -/
 theorem nonodp_multiplicative_ideal_propagation_over_ring
     (F G A H U : MvPolynomial (Fin n) R)
     (P₂ P₁ : Fin n → MvPolynomial (Fin n) R)
@@ -457,11 +459,11 @@ theorem nonodp_multiplicative_ideal_propagation_over_ring
   · rw [hscale2, h3]
     ring
 
-/-- **TEOREM 7 (`bipole_product_witness_closure_over_ring`)**:
-Her değişmeli halka `R` ve her boyut `n` için, `(G₁, P₂₁, P₁₁, H₁)` sınıf `A₁`'in ve
-`(G₂, P₂₂, P₁₂, H₂)` sınıf `A₂`'nin `(1, 2)` 3-adımlı de Rham tanıklarıysa, çarpım böleni `G₁ * G₂`
-üzerinde açık çift-kutuplu vektör alanları `(G₂ P₂₁ + G₁ P₂₂, G₂² P₁₁ + G₁² P₁₂, G₂³ H₁ + G₁³ H₂)`
-sınıf `A₁ + A₂` için `(1, 2)` 3-adımlı sistemi özdeş sağlar! -/
+/-- **THEOREM 7 (`bipole_product_witness_closure_over_ring`)**:
+For every commutative ring `R` and every dimension `n`, if `(G₁, P₂₁, P₁₁, H₁)` is a `(1, 2)` 3-step de Rham witness for class `A₁` and
+`(G₂, P₂₂, P₁₂, H₂)` is one for class `A₂`, then over the product divisor `G₁ * G₂`,
+the explicit bipole vector fields `(G₂ P₂₁ + G₁ P₂₂, G₂² P₁₁ + G₁² P₁₂, G₂³ H₁ + G₁³ H₂)`
+identically satisfy the `(1, 2)` 3-step system for class `A₁ + A₂`! -/
 theorem bipole_product_witness_closure_over_ring
     (F G₁ G₂ A₁ A₂ H₁ H₂ : MvPolynomial (Fin n) R)
     (P₂₁ P₁₁ P₂₂ P₁₂ : Fin n → MvPolynomial (Fin n) R)
@@ -501,16 +503,16 @@ theorem bipole_product_witness_closure_over_ring
 
 end HigherPoleAndIdealPropagation
 
--- === BÖLÜM 4: Evrensel Çift-Boyutlu Hiperyüzey İlkel Betti Parite Teoremi (∀ m, ∀ d) ===
+-- === SECTION 4: Universal Even-Dimensional Hypersurface Primitive Betti Parity Theorem (∀ m, ∀ d) ===
 
 section EvenDimHypersurfaceParity
 
-/-- Düzgün `2m`-boyutlu derece-`d` hiperyüzey `X_d ⊂ ℙ^{2m+1}`'in ilkel orta Betti sayısı:
+/-- Primitive middle Betti number of a smooth `2m`-dimensional degree-`d` hypersurface `X_d ⊂ ℙ^{2m+1}`:
 `b_{2m}^{prim}(X_d) = (d - 1) * ((d - 1)^{2m + 1} + 1) / d`. -/
 def primMiddleBettiHypersurface (m d : ℕ) : ℕ :=
   (d - 1) * ((d - 1) ^ (2 * m + 1) + 1) / d
 
-/-- Yardımcı tam sayı çarpanlama özdeşliği: `(x + 1) · ∑_{j=0}^{2m} (-1)^j x^j = x^{2m+1} + 1`. -/
+/-- Helper integer factorization identity: `(x + 1) · ∑_{j=0}^{2m} (-1)^j x^j = x^{2m+1} + 1`. -/
 private lemma int_odd_pow_add_one_factor (x : ℤ) (m : ℕ) :
     (x + 1) * (∑ j ∈ Finset.range (2 * m + 1), (-1 : ℤ) ^ j * x ^ j) =
       x ^ (2 * m + 1) + 1 := by
@@ -528,12 +530,12 @@ private lemma int_odd_pow_add_one_factor (x : ℤ) (m : ℕ) :
     rw [h1, h2]
     ring
 
-/-- **TEOREM 8 (`even_dim_hypersurface_prim_betti_div_and_parity`)**:
-Her `m : ℕ` ve her `d ≥ 1` için:
-1. Kesin bölünebilirlik: `d ∣ (d - 1) * ((d - 1) ^ (2 * m + 1) + 1)`,
-2. Kesin parite yasası: `primMiddleBettiHypersurface m d % 2 = (d - 1) % 2`!
-   (Özellikle her çift `d` için `b_{2m}^{prim}(X_d)` **TEKTİR** — `S₄: 21`, `X₄: 183`, `X₆: 2605`,
-   `X₈: 14707` — ve her iyi asalda `ρ_Tate(X_{d, F̄_p}) ≥ 2` zorlar!) -/
+/-- **THEOREM 8 (`even_dim_hypersurface_prim_betti_div_and_parity`)**:
+For every `m : ℕ` and every `d ≥ 1`:
+1. Exact divisibility: `d ∣ (d - 1) * ((d - 1) ^ (2 * m + 1) + 1)`,
+2. Exact parity law: `primMiddleBettiHypersurface m d % 2 = (d - 1) % 2`!
+   (In particular, for every even `d`, `b_{2m}^{prim}(X_d)` is **ODD** — `S₄: 21`, `X₄: 183`, `X₆: 2605`,
+   `X₈: 14707` — forcing `ρ_Tate(X_{d, F̄_p}) ≥ 2` at every good prime!) -/
 theorem even_dim_hypersurface_prim_betti_div_and_parity (m d : ℕ) (hd : 1 ≤ d) :
     d ∣ (d - 1) * ((d - 1) ^ (2 * m + 1) + 1) ∧
     primMiddleBettiHypersurface m d % 2 = (d - 1) % 2 := by
@@ -563,7 +565,7 @@ theorem even_dim_hypersurface_prim_betti_div_and_parity (m d : ℕ) (hd : 1 ≤ 
       exact_mod_cast hmul
     rw [hmulZ, ← hfac]
     ring
-  -- `x % 2 = 0` ise `x * S` çifttir; `x % 2 = 1` ise `S`'deki `2m + 1` terimin tamamı tektir!
+  -- If `x % 2 = 0`, then `x * S` is even; if `x % 2 = 1`, all `2m + 1` terms in `S` are odd!
   have hmod2 : (x * S) % 2 = x % 2 := by
     by_cases hx2 : x % 2 = 0
     · have h1 : (x * S) % 2 = ((x % 2) * (S % 2)) % 2 := Int.mul_emod x S 2
@@ -606,8 +608,8 @@ theorem even_dim_hypersurface_prim_betti_div_and_parity (m d : ℕ) (hd : 1 ≤ 
       _ = (((d - 1) % 2 : ℕ) : ℤ) := by simp only [x]; omega
   exact_mod_cast hfin
 
-/-- Somut hiperyüzey orta Betti sayıları: K3 `S₄` (`21`), `X₃` (`22`), `X₄` (`183`),
-`X₅` (`820`), `X₆` (`2605`), `X₇` (`6666`) ve `X₈` (`14707`). -/
+/-- Concrete hypersurface middle Betti numbers: K3 `S₄` (`21`), `X₃` (`22`), `X₄` (`183`),
+`X₅` (`820`), `X₆` (`2605`), `X₇` (`6666`), and `X₈` (`14707`). -/
 theorem concrete_prim_betti_hypersurfaces_values :
     primMiddleBettiHypersurface 1 4 = 21 ∧
     primMiddleBettiHypersurface 2 3 = 22 ∧
@@ -620,19 +622,19 @@ theorem concrete_prim_betti_hypersurfaces_values :
 
 end EvenDimHypersurfaceParity
 
--- === BÖLÜM 5: Evrensel `(2p)!/2` Eulerian Kritiklik Teoremi (∀ p ≥ 1) ===
+-- === SECTION 5: Universal `(2p)!/2` Eulerian Criticality Theorem (∀ p ≥ 1) ===
 
 section UniversalEulerianCriticality
 
-/-- Klasik Eulerian sayıları `A(n, k)` (`n ≥ 1` için `n` elemanlı permütasyonlarda tam `k` yükseliş
-sayısı): `A(n+1, k+1) = (k + 2) A(n, k+1) + (n - k) A(n, k)`. -/
+/-- Classical Eulerian numbers `A(n, k)` (number of permutations on `n` elements with exactly `k` ascents
+for `n ≥ 1`): `A(n+1, k+1) = (k + 2) A(n, k+1) + (n - k) A(n, k)`. -/
 def eulerian : ℕ → ℕ → ℕ
   | 0, 0 => 1
   | 0, _ + 1 => 0
   | _ + 1, 0 => 1
   | n + 1, k + 1 => (k + 2) * eulerian n (k + 1) + (n - k) * eulerian n k
 
-/-- `n ≥ 1` için `k ≥ n` olduğunda `A(n, k) = 0`. -/
+/-- For `n ≥ 1`, when `k ≥ n`, `A(n, k) = 0`. -/
 theorem eulerian_eq_zero_of_ge {n k : ℕ} (hn : 1 ≤ n) (hk : n ≤ k) :
     eulerian n k = 0 := by
   induction n generalizing k with
@@ -651,8 +653,8 @@ theorem eulerian_eq_zero_of_ge {n k : ℕ} (hn : 1 ≤ n) (hk : n ≤ k) :
         rw [h1, h2]
         simp
 
-/-- **TEOREM 9 (`eulerian_row_sum_eq_factorial`)**:
-Tüm `n ≥ 1` için Eulerian satır toplamı `∑_{k=0}^{n-1} A(n, k) = n!`. -/
+/-- **THEOREM 9 (`eulerian_row_sum_eq_factorial`)**:
+For all `n ≥ 1`, the Eulerian row sum is `∑_{k=0}^{n-1} A(n, k) = n!`. -/
 theorem eulerian_row_sum_eq_factorial (n : ℕ) (hn : 1 ≤ n) :
     ∑ k ∈ Finset.range n, eulerian n k = Nat.factorial n := by
   induction n with
@@ -674,7 +676,7 @@ theorem eulerian_row_sum_eq_factorial (n : ℕ) (hn : 1 ≤ n) :
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun k _ ↦ rfl
       rw [hterm]
-      -- İlk toplamı `j = k + 1` kaydırmasıyla `∑_{j < n+1} (j + 1) A(n+1, j)`'ye dönüştür!
+      -- Transform the first sum into `∑_{j < n+1} (j + 1) A(n+1, j)` via the index shift `j = k + 1`!
       have hshift :
           (∑ k ∈ Finset.range (n + 1), (k + 2) * eulerian (n + 1) (k + 1)) + 1 =
             ∑ j ∈ Finset.range (n + 1), (j + 1) * eulerian (n + 1) j := by
@@ -707,8 +709,8 @@ theorem eulerian_row_sum_eq_factorial (n : ℕ) (hn : 1 ≤ n) :
         _ = (n + 2) * Nat.factorial (n + 1) := by rw [ih']
         _ = Nat.factorial (n + 2) := rfl
 
-/-- **TEOREM 10 (`eulerian_palindromic_symm`)**:
-Tüm `n ≥ 1` ve `k < n` için palindromik simetri: `A(n, n - 1 - k) = A(n, k)`. -/
+/-- **THEOREM 10 (`eulerian_palindromic_symm`)**:
+Palindromic symmetry for all `n ≥ 1` and `k < n`: `A(n, n - 1 - k) = A(n, k)`. -/
 theorem eulerian_palindromic_symm (n : ℕ) (hn : 1 ≤ n) :
     ∀ k < n, eulerian n (n - 1 - k) = eulerian n k := by
   induction n with
@@ -743,7 +745,7 @@ theorem eulerian_palindromic_symm (n : ℕ) (hn : 1 ≤ n) :
             have hsym := ih' 0 (by omega)
             simpa [eulerian] using hsym
           simpa [eulerian] using hlast.symm
-        · -- İç indeks: `1 ≤ k ≤ n`
+        · -- Inner index: `1 ≤ k ≤ n`
           obtain ⟨k', rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk0
           have hk'lt : k' < n := by omega
           set j := n - 1 - k'
@@ -766,12 +768,12 @@ theorem eulerian_palindromic_symm (n : ℕ) (hn : 1 ≤ n) :
           rw [hL, hR, hsym1, hsym2, hc1, hc2]
           ring
 
-/-- **TEOREM 11 (`universal_eulerian_criticality_laws`)**:
-Tüm çift boyutlar `n = 2p` (`p ≥ 1`) için:
-1. Yarı toplam yasası: `2 * ∑_{k < p} A(2p, k) = (2p)!` (yani `dim J^p(Y_m) / dim B_m → (2p)!/2`),
-2. **Benzersiz Kritiklik Teoremi:** `∑_{k < p} A(2p, k) = 1 ↔ p = 1` (yüzeyler `n = 2` kritik `1:1`
-   oranını veren TEK çift boyuttur; her `p ≥ 2` için `∑_{k < p} A(2p, k) ≥ 12`!),
-3. Kesin boyutsal değerler: `p = 1 → 1 (V_dR: 2)`, `p = 2 → 12 (horiz: 11, V_dR: 23, b₃: 24)`,
+/-- **THEOREM 11 (`universal_eulerian_criticality_laws`)**:
+For all even dimensions `n = 2p` (`p ≥ 1`):
+1. Half-sum law: `2 * ∑_{k < p} A(2p, k) = (2p)!` (i.e., `dim J^p(Y_m) / dim B_m → (2p)!/2`),
+2. **Unique Criticality Theorem:** `∑_{k < p} A(2p, k) = 1 ↔ p = 1` (surfaces `n = 2` are the ONLY
+   even dimension yielding the critical `1:1` ratio; for every `p ≥ 2`, `∑_{k < p} A(2p, k) ≥ 12`!),
+3. Exact dimensional values: `p = 1 → 1 (V_dR: 2)`, `p = 2 → 12 (horiz: 11, V_dR: 23, b₃: 24)`,
    `p = 3 → 360 (horiz: 302, V_dR: 662, b₅: 720)`,
    `p = 4 → 20160 (horiz: 15619, V_dR: 35779, b₇: 40320)`. -/
 theorem universal_eulerian_criticality_laws :
@@ -817,17 +819,17 @@ theorem universal_eulerian_criticality_laws :
   have h12 := hge12 p (by omega)
   omega
 
--- === BÖLÜM 6: Rapor 23 Ana Sentez Teoremi ===
+-- === SECTION 6: Report 23 Master Synthesis Theorem ===
 
-/-- **TEOREM 12**: Faz 95–98 (Rapor 23) pozitif evrensel Bölüm-2 teoremlerinin tek çatı sentezi
+/-- **THEOREM 12**: Unified synthesis of the positive universal Part-2 theorems of Phase 95–98 (Report 23)
 (`universal_piola_gauge_ideal_propagation_parity_eulerian_phase98_master_synthesis`, `0 structure`,
-`0 sorry`, `0 native_decide`, yalnızca `[propext, Classical.choice, Quot.sound]`):
-1. Kapalı-form Piola kanonik ayar (4-katlı `3 × 3` & K3 `2 × 2`, `∀ CommRing R`),
-2. Evrensel `Λ³` 3-tensör (`20`B) & Euler–`pgl_n` (`35`B / `15`B) küresel ayar syzygy ayrışması,
-3. Yüksek-kutup `G^r` indirgemesi, ODP-dışı `(1, 2)` çarpımsal ideal yayılımı & çift-kutuplu
-   kapanış,
-4. Evrensel çift-boyutlu hiperyüzey ilkel Betti parite yasası (`∀ m, d ≥ 1`),
-5. Evrensel `(2p)!/2` Eulerian kritiklik yasası (`∀ p ≥ 1`, benzersiz `p = 1` kritikliği). -/
+`0 sorry`, `0 native_decide`, only `[propext, Classical.choice, Quot.sound]`):
+1. Closed-form Piola canonical gauge (4-fold `3 × 3` & K3 `2 × 2`, `∀ CommRing R`),
+2. Universal `Λ³` 3-tensor (`20`B) & Euler–`pgl_n` (`35`B / `15`B) global gauge syzygy decomposition,
+3. Higher-pole `G^r` reduction, non-ODP `(1, 2)` multiplicative ideal propagation & bipole
+   closure,
+4. Universal even-dimensional hypersurface primitive Betti parity law (`∀ m, d ≥ 1`),
+5. Universal `(2p)!/2` Eulerian criticality law (`∀ p ≥ 1`, unique `p = 1` criticality). -/
 theorem universal_piola_gauge_ideal_propagation_parity_eulerian_phase98_master_synthesis :
     (∀ (Q₀ Q₁ Q₂ : MvPolynomial (Fin 6) ℚ),
       let F := X 0 * Q₀ + X 1 * Q₁ + X 2 * Q₂

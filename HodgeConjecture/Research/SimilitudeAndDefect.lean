@@ -49,7 +49,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Polarize Saf Hodge Yapılarının Direkt Toplamı (V ⊕ W ve V^{⊕4}) ===
+-- === SECTION 1: Direct Sum of Polarized Pure Hodge Structures (V ⊕ W and V^{⊕4}) ===
 
 /-- Direct sum of two bilinear forms on `V × W`:
 `(Q₁ ⊕ Q₂)((v₁, w₁), (v₂, w₂)) = Q₁ v₁ v₂ + Q₂ w₁ w₂`. -/
@@ -272,7 +272,7 @@ def directSum4Inl1 {k : ℤ} (V : PolarizedHodgeStructure k) :
       (V.toPureHodgeStructure.carrier × V.toPureHodgeStructure.carrier)).comp
     (LinearMap.inl ℚ V.toPureHodgeStructure.carrier V.toPureHodgeStructure.carrier)
 
--- === BÖLÜM 2: Lagrange Dört-Kare Kuaterniyon Benzerlikten İzometriye Kaldırma Teoremi ===
+-- === SECTION 2: Lagrange Four-Square Quaternion Similarity-to-Isometry Lifting Theorem ===
 
 /-- **Rational Lagrange Four-Square Representation**: Every strictly positive rational number
 `μ > 0` is a sum of four rational squares `μ = r₁² + r₂² + r₃² + r₄²`. -/
@@ -518,7 +518,7 @@ theorem positive_similitude_embeds_in_fourfold_isometry {k : ℤ}
         change f4 ((v, 0), (0, 0)) = (-r₄ / μ) • φ.toLinearMap v
         simp [f4, p1, p2, p3, p4]
 
--- === BÖLÜM 3: Bölüm Cebiri Kusur Kuantizasyonu ve Yarı-Uzay Sıçrama Teoremi ===
+-- === SECTION 3: Division Algebra Defect Quantization and Half-Space Jumping Theorem ===
 
 /-- Auxiliary `DivisionRing` structure on any `ℚ`-subalgebra `A ≤ End_HS(V)` of a nontrivial
 finite-dimensional simple pure Hodge structure `V`, extending the canonical `Ring A` instance. -/

@@ -10,27 +10,27 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
-# Faz 26B (Modül 26B-1): Singülaritesiz Kutup Cauchy–Pompeiu, Polidisk `∂∂̄`-Lemması,
-# Çek–de Rham–Tekil Payda Temizleme ve Hermit Holomorf Doğru Demetleri
+# Phase 26B (Module 26B-1): Singularity-Free Polar Cauchy–Pompeiu, Polydisc `∂∂̄`-Lemma,
+# Čech–de Rham–Singular Denominator Clearing and Hermitian Holomorphic Line Bundles
 
-Bu modül, koşulsuz sıfır-serbest-alanlı Lefschetz `(1, 1)` teoreminin birinci temel taşını kurar:
+This module establishes the first cornerstone of the unconditional zero-free-field Lefschetz `(1, 1)` theorem:
 
-1. **Singülaritesiz Kutup Cauchy–Pompeiu Operatörü & Polidisk `∂̄`-Poincaré Lemması**:
-   - Kompakt `[0, R] × [0, 2π]` kutusu üzerindeki `C^∞` integralle `∂_z̄ (T_R g) = g` kanıtlanır
-     (hiçbir `1/w` tekilliği olmadan).
-   - `d` değişkenli `∂̄`-kapalı `(0, 1)`-formlar için tümevarımlı `exists_dbar_sol_polydisc`.
-2. **Polidisk Üzerinde Yerel Gerçel `∂∂̄`-Lemması (`exists_ddbar_potential_polydisc`)**:
-   - Kapalı gerçel `(1, 1)`-form `η` için `a_φ = (i/4)(∂̄ φ - ∂ φ)` ve `d a_φ = η` sağlayan
-     pürüzsüz gerçel `φ` potansiyeli.
-3. **Polidisk-Çevrili Dışbükey-Grafik İyi Örtü (`exists_polydiscChartConvexGoodCover`)**:
-   - Her düzgün projektif varyete üzerinde her `U_i`'nin `B(a_i, R_i) ⊂ B(a_i, 2 R_i) ⊆ c_i.target`
-     içinde kaldığı sonlu dışbükey-grafik iyi örtü.
-4. **3 Adımlı Çek–de Rham–Tekil Zig-Zag & Payda Temizleme**:
-   - Her rasyonel `(1, 1)` Hodge sınıfı `α ∈ Hdg¹(X)` için `m > 0` tam sayısı ve
-     `[Θ(L)] = π · (1 ⊗ (m • α))` sağlayan Hermit holomorf doğru demeti `L`.
-5. **Doğru Demeti İşlemleri (`HermHolLineBundle`)**:
+1. **Singularity-Free Polar Cauchy–Pompeiu Operator & Polydisc `∂̄`-Poincaré Lemma**:
+   - Proves `∂_z̄ (T_R g) = g` via a `C^∞` integral over the compact rectangle `[0, R] × [0, 2π]`
+     (with no `1/w` singularity).
+   - Inductive `exists_dbar_sol_polydisc` for `∂̄`-closed `(0, 1)`-forms in `d` variables.
+2. **Local Real `∂∂̄`-Lemma on a Polydisc (`exists_ddbar_potential_polydisc`)**:
+   - For a closed real `(1, 1)`-form `η`, a smooth real potential `φ` satisfying
+     `a_φ = (i/4)(∂̄ φ - ∂ φ)` and `d a_φ = η`.
+3. **Polydisc-Enclosed Chart-Convex Good Cover (`exists_polydiscChartConvexGoodCover`)**:
+   - Finite chart-convex good cover on any smooth projective variety such that every `U_i` stays
+     within `B(a_i, R_i) ⊂ B(a_i, 2 R_i) ⊆ c_i.target`.
+4. **3-Step Čech–de Rham–Singular Zig-Zag & Denominator Clearing**:
+   - For every rational `(1, 1)` Hodge class `α ∈ Hdg¹(X)`, an integer `m > 0` and a Hermitian
+     holomorphic line bundle `L` satisfying `[Θ(L)] = π · (1 ⊗ (m • α))`.
+5. **Line Bundle Operations (`HermHolLineBundle`)**:
    - `trivial`, `tensor`, `dual`, `pow`, `pullback`, `projHyperplane` (`𝒪(1)`), `hyperplane`,
-     ve `anticanonical` (`K_X⁻¹`).
+     and `anticanonical` (`K_X⁻¹`).
 -/
 
 @[expose] public section
@@ -45,7 +45,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Parametrik İntegral Pürüzsüzlüğü, Kutup Cauchy–Pompeiu ve ∂̄-Poincaré ===
+-- === SECTION 1: Parametric Integral Smoothness, Polar Cauchy–Pompeiu, and ∂̄-Poincaré ===
 
 section PolarCauchyPompeiu
 
@@ -1172,7 +1172,7 @@ theorem exists_dbar_sol_polydisc {d : ℕ} {a : Fin d → ℂ} {r R : ℝ} (hr :
 
 end PolarCauchyPompeiu
 
--- === BÖLÜM 2: Polidisk Üzerinde Yerel Gerçel ∂∂̄-Lemması ve Chern Bağlantı 1-Formu ===
+-- === SECTION 2: Local Real ∂∂̄-Lemma on a Polydisc and the Chern Connection 1-Form ===
 
 section LocalDdbarLemma
 
@@ -2075,7 +2075,7 @@ theorem exists_ddbar_potential_polydisc {d : ℕ} {a : Fin d → ℂ} {r R : ℝ
 
 end LocalDdbarLemma
 
--- === BÖLÜM 3: Polidisk-Çevrili Dışbükey-Grafik İyi Örtü ===
+-- === SECTION 3: Polydisc-Enclosed Chart-Convex Good Cover ===
 
 section PolydiscGoodCover
 
@@ -2303,7 +2303,7 @@ theorem exists_polydiscChartConvexGoodCover {X : Scheme.{u}} {d : ℕ}
 
 end PolydiscGoodCover
 
--- === BÖLÜM 4: Hermit Holomorf Doğru Demetleri, Eğrilik Formu ve Temel İşlemler ===
+-- === SECTION 4: Hermitian Holomorphic Line Bundles, Curvature Form, and Basic Operations ===
 
 section HermHolLineBundleSection
 
@@ -3495,7 +3495,7 @@ end HermHolLineBundle
 
 end HermHolLineBundleSection
 
--- === BÖLÜM 5: 3 Adımlı Çek–de Rham–Tekil Zig-Zag, Payda Temizleme ve Doğru Demeti İnşası ===
+-- === SECTION 5: 3-Step Čech–de Rham–Singular Zig-Zag, Denominator Clearing, and Line Bundle Construction ===
 
 section CechDeRhamSingularZigZag
 

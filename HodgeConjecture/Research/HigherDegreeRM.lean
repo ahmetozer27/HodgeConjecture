@@ -43,7 +43,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Weil Operatörü ve Eşlenik ile Değişme + Rosati Pozitifliği ===
+-- === SECTION 1: Weil Operator and Commutation with Conjugation + Rosati Positivity ===
 
 /-- Every Hodge endomorphism `φ ∈ End_HS(V)` commutes with the Weil operator `C` on `V_ℂ`. -/
 lemma complexifyEnd_comm_weilOperator {k : ℤ} {V : PureHodgeStructure k}
@@ -236,7 +236,7 @@ theorem general_cayleyTransform_isometry {k : ℤ} (V : PolarizedHodgeStructure 
     _ = (1 + S) + (1 - S) := by rw [hclean]
     _ = (2 : ℚ) • 1 := by rw [two_smul]; abel
 
--- === BÖLÜM 2: Evrensel Çarpık-İkileme (V ⊕ V) ve Tüm RM Dereceleri İçin İzometri Kaldırması ===
+-- === SECTION 2: Universal Skew-Doubling (V ⊕ V) and Isometry Lifting for All RM Degrees ===
 
 /-- The **skew-adjoint doubling operator** `S(φ) := [[0, φ], [-φ†, 0]]` on `V ⊕ V` associated to
 ANY Hodge endomorphism `φ ∈ End_HS(V)` (no similitude, simplicity, or commutativity needed!). -/

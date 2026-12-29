@@ -9,47 +9,47 @@ public import HodgeConjecture.Research.FermatTwoPairExhaustiveCompleteness
 public import HodgeConjecture.DefectAlgebra.TwistedDeformationAndConiveauOneDefect
 
 /-!
-# Faz 55D: `d = 70 #3*` Evrensel Tüm-`k` İzolasyonu, `X_{210}⁴ → X_{70}³ × C_{210}` `5 + 3`
-# Coniveau-1 Kaçışı & 6 Yeni `m > 100` Evrensel (`∀ α`) Fermat 4-Katlı Kapanışı
+# Phase 55D: `d = 70 #3*` Universal All-`k` Isolation, `X_{210}⁴ → X_{70}³ × C_{210}` `5 + 3`
+# Coniveau-1 Escape & 6 New `m > 100` Universal (`∀ α`) Fermat 4-Fold Closures
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, saf çekirdek `decide +kernel` + yapısal ispat, Python'a
-sıfır bağımlılık!), Fermat 4-katlıları cephesinde üç ana sonuç kanıtlar:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`,
+`0 opaque`, pure kernel `decide +kernel` + structural proof, zero Python dependency!), this
+self-contained research module proves three main results on the Fermat 4-folds front:
 
-1. **Bölüm 1 — `d = 70 #3*` (`![1, 20, 24, 42, 61, 62]`) Evrensel Tüm-`k` İzolasyon Duvarı**:
-   - `fermat_d70_all_surface11_even_mod14_count`: `d = 70`'te **TÜM** saf `(1,1)` Fermat yüzeyi
-     karakterlerinin (`∀ v : Fin 4 → ℕ`, `700/700`) çift sayıda `14 ∣ v i` bileşeni taşıdığı
-     (`0/700` tek) saf çekirdekte kanıtlanır.
-   - `fermat_d70_twoPairStep_preserves_mod14_parity`: Herhangi bir `IsShiodaTwoPairStep 70` adımı
-     `14 ∣ x` paritesini korur.
+1. **Section 1 — `d = 70 #3*` (`![1, 20, 24, 42, 61, 62]`) Universal All-`k` Isolation Wall**:
+   - `fermat_d70_all_surface11_even_mod14_count`: It is proved in the pure kernel that at `d = 70`,
+     **ALL** pure `(1,1)` Fermat surface characters (`∀ v : Fin 4 → ℕ`, `700/700`) carry an even
+     number of components with `14 ∣ v i` (`0/700` odd).
+   - `fermat_d70_twoPairStep_preserves_mod14_parity`: Any `IsShiodaTwoPairStep 70` step preserves
+     the `14 ∣ x` parity.
    - `fermat_d70_thirdStar_step_forces_perm` & **`fermat_d70_thirdStar_never_closes_in_X70`**:
-     `d = 70 #3*` üzerinde **HER** iki-çiftli adım `β`'yı `![1, 20, 24, 42, 61, 62]`'nin önemsiz bir
-     permütasyonuna zorlar; dolayısıyla **TÜM `k : ℕ`** için
+     On `d = 70 #3*`, **EVERY** two-pair step forces `β` to be a trivial permutation of
+     `![1, 20, 24, 42, 61, 62]`; hence for **ALL `k : ℕ`**,
      **`¬ ClosesToPure33ByTwoPairSteps k 70 ![1, 20, 24, 42, 61, 62]`**!
-2. **Bölüm 2 — ÖZGÜN Kırılım: `d = 70 #3* → X_{210}⁴ → X_{70}³ × C_{210}` `5 + 3` Kaçışı &
-   Faz 55B Resmi Clay Köprüsü**:
+2. **Section 2 — NOVEL Breakthrough: `d = 70 #3* → X_{210}⁴ → X_{70}³ × C_{210}` `5 + 3` Escape &
+   Phase 55B Official Clay Bridge**:
    - `fermat_d70_thirdStar_x210_escape_to_threefold_curve_join`:
-     `3 · ![1, 20, 24, 42, 61, 62] = ![3, 60, 72, 126, 183, 186]` karakteri `X_{210}⁴`'te **tek bir
-     saf `(1,1)` iki-çiftli adımla** (`v = ![72, 186, 46, 116]`)
-     `b₂₁₀ = ![3, 60, 94, 126, 164, 183]`'e geçer ve `48 + 162 = 210` ile kesin `5 + 3`
-     3-katlı × eğri birleşimine (`3 · β₅ ⋆ γ₃`, `β₅ = ![1, 20, 42, 61, 16]` on `X_{70}³`,
-     `γ₃ = ![94, 164, 162]` on `C_{210}`) ayrılır; üstelik **`IsShiodaThreefoldLevelOne 70 β₅`**
-     (`h^{3,0} = h^{0,3} = 0`, saf düzey-1)!
-   - `fermat_d70_thirdStar_clay_threefold_coniveauOne_bridge`: Faz 55B'nin
-     `fourfold_finite_pushforward_and_coniveauOne_threefold_algebraicity` ve
-     `fourfold_coniveauOne_threefold_kills_mukai_phantom_slice` teoremlerine doğrudan bağlanır.
-3. **Bölüm 3 — Eylül 2026 (`m ≤ 100`) Eşiği Üstünde 6 Yeni Tüm-Bölenli `∀ α` Kapanış Sertifikası
+     The character `3 · ![1, 20, 24, 42, 61, 62] = ![3, 60, 72, 126, 183, 186]` passes in `X_{210}⁴`
+     via **a single pure `(1,1)` two-pair step** (`v = ![72, 186, 46, 116]`) to
+     `b₂₁₀ = ![3, 60, 94, 126, 164, 183]` and splits with `48 + 162 = 210` into an exact `5 + 3`
+     3-fold × curve join (`3 · β₅ ⋆ γ₃`, `β₅ = ![1, 20, 42, 61, 16]` on `X_{70}³`,
+     `γ₃ = ![94, 164, 162]` on `C_{210}`); moreover, **`IsShiodaThreefoldLevelOne 70 β₅`**
+     (`h^{3,0} = h^{0,3} = 0`, pure level-1)!
+   - `fermat_d70_thirdStar_clay_threefold_coniveauOne_bridge`: Connects directly to Phase 55B's
+     `fourfold_finite_pushforward_and_coniveauOne_threefold_algebraicity` and
+     `fourfold_coniveauOne_threefold_kills_mukai_phantom_slice` theorems.
+3. **Section 3 — 6 New All-Divisor `∀ α` Closure Certificates Above the September 2026 (`m ≤ 100`) Threshold
    (`X₁₀₆⁴`, `X₁₁₆⁴`, `X₁₁₈⁴`, `X₁₂₂⁴`, `X₁₂₄⁴`, `X₁₂₈⁴`)**:
-   - Tüm-bölenli evrensel `∀ α` bileşik `m > 100` Fermat 4-katlı sertifika sayısı `3`'ten
-     **`9`**'a çıkar (`X₁₀₂⁴, X₁₀₄⁴, X₁₀₆⁴, X₁₁₂⁴, X₁₁₆⁴, X₁₁₈⁴, X₁₂₂⁴, X₁₂₄⁴, X₁₂₈⁴`)!
+   - The count of all-divisor universal `∀ α` composite `m > 100` Fermat 4-fold certificates increases
+     from `3` to **`9`** (`X₁₀₂⁴, X₁₀₄⁴, X₁₀₆⁴, X₁₁₂⁴, X₁₁₆⁴, X₁₁₈⁴, X₁₂₂⁴, X₁₂₄⁴, X₁₂₈⁴`)!
 
-## Hakem-Şeffaf Kapsam Ayrımı
-- **Lean 4 çekirdeğinde koşulsuz kanıtlananlar**: Bölüm 1'in tüm-`k` izolasyonu, Bölüm 2'nin
-  `X_{210}⁴` iki-çiftli adımı + saf düzey-1 `5 + 3` ayrışımı + soyut `T³ ⟶ Z⁴ ⟶ X⁴` Clay/Mukai
-  inişi ve Bölüm 3'ün 6 yeni tüm-bölenli evrensel `∀ α` kapanışları.
-- **Literatür / açık geometrik köprüler**: `ClosesToPure33ByTwoPairSteps → Alg²(X_d⁴)` aktarımı
-  Shioda (1979) iptal köprüsüne, `β₅ = (1, 20, 42, 61, 16) ∈ N¹H³(X_{70}³)` somut 3-katlı
-  gerçeklemesi ise Genelleştirilmiş Hodge Varsayımı'na (düzey-1 Fermat 3-katlısı) dayanır.
+## Referee-Transparent Scope Separation
+- **Unconditionally proved in the Lean 4 kernel**: The all-`k` isolation of Section 1, the
+  `X_{210}⁴` two-pair step + pure level-1 `5 + 3` decomposition + abstract `T³ ⟶ Z⁴ ⟶ X⁴` Clay/Mukai
+  descent of Section 2, and the 6 new all-divisor universal `∀ α` closures of Section 3.
+- **Literature / open geometric bridges**: The transfer `ClosesToPure33ByTwoPairSteps → Alg²(X_d⁴)`
+  relies on Shioda's (1979) cancellation bridge, while the concrete 3-fold realization
+  `β₅ = (1, 20, 42, 61, 16) ∈ N¹H³(X_{70}³)` rests on the Generalized Hodge Conjecture (for a level-1 Fermat 3-fold).
 -/
 
 @[expose] public section
@@ -62,11 +62,11 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: d = 70 #3* Evrensel Mod-2 (14 ∣ x) Parite & Tüm-k İki-Çiftli İzolasyon Duvarı ===
+-- === SECTION 1: d = 70 #3* Universal Mod-2 (14 ∣ x) Parity & All-k Two-Pair Isolation Wall ===
 
 section FermatD70UniversalIsolation
 
-/-- `4`-lü doğal sayı demeti (`Prod` kısaltması). -/
+/-- `4`-tuple of natural numbers (`Prod` abbreviation). -/
 abbrev Tuple4 := ℕ × ℕ × ℕ × ℕ
 
 /-- Kuyruk-özyinelemeli `Nat` döngüsü (`Tuple4` biriktiricili). -/
@@ -104,7 +104,7 @@ def isPure11Bool70 (a b c e : Nat) : List Nat → Bool
       (Nat.add (Nat.mod (Nat.mul t c) 70) (Nat.mod (Nat.mul t e) 70))
     bif Nat.beq s 140 then isPure11Bool70 a b c e ts else false
 
-/-- `d = 70` üzerindeki TÜM sıralı saf `(1,1)` Fermat yüzeyi 4-lülerinin tam üreticisi (`700`). -/
+/-- Exhaustive generator of ALL ordered pure `(1,1)` Fermat surface 4-tuples at degree `d = 70` (`700`). -/
 def pure11Gen70 : List Tuple4 :=
   let stepA : Nat → List Tuple4 → List Tuple4 := fun a accA ↦
     let hiB := Nat.div (Nat.sub 140 a) 3
@@ -250,10 +250,10 @@ private lemma chk_pure11Gen70_props :
         true := by
   decide +kernel
 
-/-- **`d = 70` TÜM SAF `(1,1)` YÜZEY KARAKTERLERİNDE ÇİFT `14 ∣ x` PARİTESİ (`0/700` TEK!)
+/-- **EVEN `14 ∣ x` PARITY ACROSS ALL PURE `(1,1)` SURFACE CHARACTERS AT `d = 70` (`0/700` ODD!)
 (`fermat_d70_all_surface11_even_mod14_count`)**:
-`d = 70` derecesindeki **HER** saf `(1,1)` Fermat yüzeyi 4-lüsü (`∀ v : Fin 4 → ℕ`, Python'a sıfır
-bağımlılıkla!) çift sayıda `14 ∣ v i` bileşeni içerir! -/
+**EVERY** pure `(1,1)` Fermat surface 4-tuple of degree `d = 70` (`∀ v : Fin 4 → ℕ`, with zero
+Python dependency!) contains an even number of components satisfying `14 ∣ v i`! -/
 theorem fermat_d70_all_surface11_even_mod14_count :
     ∀ v : Fin 4 → ℕ, IsPure11FermatSurface 70 v →
       (∑ i : Fin 4, if 14 ∣ v i then 1 else 0) % 2 = 0 := by
@@ -281,10 +281,10 @@ theorem fermat_d70_all_surface11_even_mod14_count :
   rw [beq_iff_eq] at hev
   simpa only [hif] using hev
 
-/-- **`d = 70` İKİ-ÇİFTLİ KONİ-BİRLEŞİMİ ADIMI `14 ∣ x` PARİTESİNİ KORUR
+/-- **THE `d = 70` TWO-PAIR CONE-JOIN STEP PRESERVES `14 ∣ x` PARITY
 (`fermat_d70_twoPairStep_preserves_mod14_parity`)**:
-`d = 70`'te herhangi bir `IsShiodaTwoPairStep 70 α β v c₁ c₂` adımı `∑ i, [14 ∣ α i] (mod 2)`
-paritesini kesin olarak korur! -/
+At `d = 70`, any step `IsShiodaTwoPairStep 70 α β v c₁ c₂` strictly preserves the parity
+`∑ i, [14 ∣ α i] (mod 2)`! -/
 theorem fermat_d70_twoPairStep_preserves_mod14_parity {α β : Fin 6 → ℕ} {v : Fin 4 → ℕ}
     {c₁ c₂ : ℕ} (hStep : IsShiodaTwoPairStep 70 α β v c₁ c₂) :
     (∑ i : Fin 6, if 14 ∣ α i then 1 else 0) % 2 =
@@ -380,10 +380,10 @@ private lemma perm_cancel_last_opp_pair {d b c : ℕ} {L M : List ℕ}
     · rw [show c = b by omega]
   exact (List.perm_append_right_iff [b, d - b]).mp ((List.Perm.append_left L hp.symm).trans hperm)
 
-/-- **`d = 70 #3*` TEK ADIM İZOLASYONU (`fermat_d70_thirdStar_step_forces_perm`)**:
-Rinaldi (Eylül 2026) açık `d = 70 #3* = ![1, 20, 24, 42, 61, 62]` yörüngesi üzerinde **HER**
-iki-çiftli koni-birleşimi adımı (`IsShiodaTwoPairStep 70`) yalnızca önemsiz bir permütasyon
-(`List.Perm (toList6 β) [1, 20, 24, 42, 61, 62]`) verebilir — `X₇₀⁴` içinde **0** gerçek komşu! -/
+/-- **`d = 70 #3*` SINGLE-STEP ISOLATION (`fermat_d70_thirdStar_step_forces_perm`)**:
+On the Rinaldi (September 2026) open orbit `d = 70 #3* = ![1, 20, 24, 42, 61, 62]`, **EVERY**
+two-pair cone-join step (`IsShiodaTwoPairStep 70`) can yield only a trivial permutation
+(`List.Perm (toList6 β) [1, 20, 24, 42, 61, 62]`) — **0** genuine neighbors inside `X₇₀⁴`! -/
 theorem fermat_d70_thirdStar_step_forces_perm {β : Fin 6 → ℕ} {v : Fin 4 → ℕ} {c₁ c₂ : ℕ}
     (hStep : IsShiodaTwoPairStep 70 ![1, 20, 24, 42, 61, 62] β v c₁ c₂) :
     List.Perm (toList6 β) [1, 20, 24, 42, 61, 62] := by
@@ -471,10 +471,10 @@ theorem fermat_d70_thirdStar_step_forces_perm {β : Fin 6 → ℕ} {v : Fin 4 �
     · exact hcontra (v' 0) (v' 2) (v' 3) h
     · exact hcontra (v' 1) (v' 2) (v' 3) h
 
-/-- **`d = 70 #3*` TÜM-`k` İKİ-ÇİFTLİ İMKÂNSIZLIK DUVARI**
+/-- **`d = 70 #3*` ALL-`k` TWO-PAIR IMPOSSIBILITY WALL**
 (`fermat_d70_thirdStar_never_closes_in_X70`):
-**HİÇBİR `k : ℕ`** adım sayısında saf `(1,1)` Fermat yüzeyleri üzerinden Shioda iki-çiftli
-koni-birleşimi `d = 70 #3* = ![1, 20, 24, 42, 61, 62]` yörüngesini `X₇₀⁴` içinde kapatamaz! -/
+For **NO step count `k : ℕ`** can Shioda two-pair cone-joins via pure `(1,1)` Fermat surfaces
+close the orbit `d = 70 #3* = ![1, 20, 24, 42, 61, 62]` inside `X₇₀⁴`! -/
 theorem fermat_d70_thirdStar_never_closes_in_X70 :
     ∀ k : ℕ, ¬ ClosesToPure33ByTwoPairSteps k 70 ![1, 20, 24, 42, 61, 62] := by
   intro k
@@ -528,12 +528,12 @@ theorem fermat_d70_thirdStar_never_closes_in_X70 :
 
 end FermatD70UniversalIsolation
 
--- === BÖLÜM 2: ÖZGÜN Kırılım — d = 70 #3* → X_{210}⁴ → X_{70}³ × C_{210} (5 + 3) & 55B Clay ===
+-- === SECTION 2: NOVEL Breakthrough — d = 70 #3* → X_{210}⁴ → X_{70}³ × C_{210} (5 + 3) & 55B Clay ===
 
 section FermatD70ThreefoldCurveEscape
 
-/-- Fermat 3-katlısı `X_d³` karakterinin saf düzey-1 (`h^{3,0} = h^{0,3} = 0`, tüm birimler için
-ağırlık `∈ {2, 3}`, yani yalnızca `H^{2,1} ⊕ H^{1,2}`) olması. -/
+/-- Property that a Fermat 3-fold `X_d³` character has pure level-1 (`h^{3,0} = h^{0,3} = 0`, weight
+`∈ {2, 3}` for all units, i.e., exclusively in `H^{2,1} ⊕ H^{1,2}`). -/
 def IsShiodaThreefoldLevelOne (d : ℕ) (β : Fin 5 → ℕ) : Prop :=
   (∀ i : Fin 5, 1 ≤ β i ∧ β i ≤ d - 1) ∧
   (∀ t ∈ Finset.Ioo 0 d, Nat.Coprime t d →
@@ -542,8 +542,8 @@ def IsShiodaThreefoldLevelOne (d : ℕ) (β : Fin 5 → ℕ) : Prop :=
 instance (d : ℕ) (β : Fin 5 → ℕ) : Decidable (IsShiodaThreefoldLevelOne d β) := by
   unfold IsShiodaThreefoldLevelOne; infer_instance
 
-/-- Fermat 4-katlı karakterinin `5 + 3` Fermat 3-katlısı (`X_d³`, düzey-1!) × Fermat eğrisi (`C_d`)
-koni-birleşimine ayrışması (`α ∪ {u, d - u} = β₅ ∪ γ₃`, `w(β₅) + w(γ₃) = 4`). -/
+/-- Decomposition of a Fermat 4-fold character into a `5 + 3` cone-join of a Fermat 3-fold (`X_d³`, level-1!)
+× Fermat curve (`C_d`) (`α ∪ {u, d - u} = β₅ ∪ γ₃`, `w(β₅) + w(γ₃) = 4`). -/
 def HasShioda53ThreefoldCurveJoin (d : ℕ) (α : Fin 6 → ℕ) : Prop :=
   ∃ (β : Fin 5 → ℕ) (γ : Fin 3 → ℕ) (u : ℕ),
     1 ≤ u ∧ u < d ∧
@@ -569,16 +569,16 @@ private lemma forall_Ioo_coprime_of_range {d : ℕ} {P : ℕ → Bool}
     exact absurd hcop hnc
   · exact hp
 
-/-- **ÖZGÜN KEŞİF — `d = 70 #3*` İÇİN `X_{210}⁴ → X_{70}³ × C_{210}` `5 + 3` KAÇIŞ TEOREMİ
+/-- **NOVEL DISCOVERY — `X_{210}⁴ → X_{70}³ × C_{210}` `5 + 3` ESCAPE THEOREM FOR `d = 70 #3*`
 (`fermat_d70_thirdStar_x210_escape_to_threefold_curve_join`)**:
-`X₇₀⁴` içinde tüm `k : ℕ` adımlarında kesin olarak izole olan Rinaldi (Eylül 2026) açık yörüngesi
-`α₇₀ = ![1, 20, 24, 42, 61, 62]`, `3`-katlı `X_{210}⁴ → X_{70}⁴` geri-çekimi altında duvarı aşar:
-1. `3 · α₇₀ = ![3, 60, 72, 126, 183, 186]` karakteri `X_{210}⁴`'te **tek bir saf `(1,1)`
-   iki-çiftli adımla** (`v = ![72, 186, 46, 116]`) `b₂₁₀ = ![3, 60, 94, 126, 164, 183]`'e geçer,
-2. `b₂₁₀` kesin `5 + 3` birleşimiyle (`48 + 162 = 210`) `3 · β₅ = ![3, 60, 126, 183, 48]` ve
-   `γ₃ = ![94, 164, 162]` (eğri `C_{210}`) olarak ayrılır (`HasShioda53ThreefoldCurveJoin`),
-3. **`β₅ = ![1, 20, 42, 61, 16]`** karakteri `X_{70}³` Fermat 3-katlısı üzerinde **saf düzey-1**
-   (`IsShiodaThreefoldLevelOne 70`, yani **`h^{3,0} = h^{0,3} = 0`**!) sağlar! -/
+The Rinaldi (September 2026) open orbit `α₇₀ = ![1, 20, 24, 42, 61, 62]`, which is strictly isolated
+for all `k : ℕ` steps inside `X₇₀⁴`, breaks through the wall under the `3`-fold pullback `X_{210}⁴ → X_{70}⁴`:
+1. The character `3 · α₇₀ = ![3, 60, 72, 126, 183, 186]` moves in `X_{210}⁴` via **a single pure `(1,1)`
+   two-pair step** (`v = ![72, 186, 46, 116]`) to `b₂₁₀ = ![3, 60, 94, 126, 164, 183]`,
+2. `b₂₁₀` splits via an exact `5 + 3` join (`48 + 162 = 210`) into `3 · β₅ = ![3, 60, 126, 183, 48]` and
+   `γ₃ = ![94, 164, 162]` (curve `C_{210}`) (`HasShioda53ThreefoldCurveJoin`),
+3. The character **`β₅ = ![1, 20, 42, 61, 16]`** has **pure level-1** on the Fermat 3-fold `X_{70}³`
+   (`IsShiodaThreefoldLevelOne 70`, i.e., **`h^{3,0} = h^{0,3} = 0`**!)! -/
 theorem fermat_d70_thirdStar_x210_escape_to_threefold_curve_join :
     (∀ i : Fin 6, (![3, 60, 72, 126, 183, 186] : Fin 6 → ℕ) i =
       3 * (![1, 20, 24, 42, 61, 62] : Fin 6 → ℕ) i) ∧
@@ -638,12 +638,12 @@ theorem fermat_d70_thirdStar_x210_escape_to_threefold_curve_join :
       fun j ↦ by fin_cases j <;> decide, hsum53, by decide +kernel⟩,
     hL1_70, fun i ↦ by fin_cases i <;> decide⟩
 
-/-- `5 + 3` Fermat 3-katlı × eğri koni-birleşimi afin denklem özdeşliği
-(`X_d³ × X_d¹ × ℙ¹ → X_d⁶`) ve Faz 55B resmi Clay `T³ ⟶ Z⁴ ⟶ X⁴` coniveau-1 iniş köprüsü
+/-- Affine equation identity for the `5 + 3` Fermat 3-fold × curve cone-join
+(`X_d³ × X_d¹ × ℙ¹ → X_d⁶`) and Phase 55B official Clay `T³ ⟶ Z⁴ ⟶ X⁴` coniveau-1 descent bridge
 (`fermat_d70_thirdStar_clay_threefold_coniveauOne_bridge`).
-Not: Somut `X_{70}³` 3-katlısında `β₅ = (1, 20, 42, 61, 16) ∈ N¹H³(X_{70}³)` geometrik
-gerçeklemesi açık Genelleştirilmiş Hodge Varsayımı adımıdır; soyut `T³ ⟶ Z⁴ ⟶ X⁴` inişi ise
-resmi Clay hedefinde koşulsuzdur. -/
+Note: The geometric realization `β₅ = (1, 20, 42, 61, 16) ∈ N¹H³(X_{70}³)` on the concrete 3-fold `X_{70}³`
+is an open Generalized Hodge Conjecture step; the abstract `T³ ⟶ Z⁴ ⟶ X⁴` descent is
+unconditional in the official Clay target. -/
 theorem fermat_d70_thirdStar_clay_threefold_coniveauOne_bridge
     {K : Type u} [Field K] (x : Fin 5 → K) (y : Fin 3 → K) (u v : K)
     (hY3 : ∑ i : Fin 5, x i ^ 210 = 0) (hC1 : ∑ j : Fin 3, y j ^ 210 = 0)
@@ -687,7 +687,7 @@ theorem fermat_d70_thirdStar_clay_threefold_coniveauOne_bridge
 
 end FermatD70ThreefoldCurveEscape
 
--- === BÖLÜM 3: 6 Yeni m > 100 Tüm-Bölenli (∀ α) Evrensel Kapanış Sertifikası ===
+-- === SECTION 3: 6 New m > 100 All-Divisor (∀ α) Universal Closure Certificates ===
 
 section HighDegreeUniversalCompleteness
 
@@ -3422,8 +3422,8 @@ private lemma prim_closed_d128 :
         (fun _ h ↦ by cases h) hU.1 hUrest chk_d128_g1_p2
         hmono hα hopp hprim hmem_g hgcd' hlex1 (by omega) hb.2
 
-/-- **`X₁₀₆⁴` (`106 = 2 · 53`) TÜM BÖLENLER (`{53, 106}`) EVRENSEL `∀ α` SERTİFİKASI (`27/27`,
-`0` ADIM SAF `3+3`!) (`fermat_X106_exhaustive_universal_closure`)**. -/
+/-- **`X₁₀₆⁴` (`106 = 2 · 53`) ALL-DIVISORS (`{53, 106}`) UNIVERSAL `∀ α` CERTIFICATE (`27/27`,
+`0`-STEP PURE `3+3`!) (`fermat_X106_exhaustive_universal_closure`)**. -/
 theorem fermat_X106_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 106 α → (∀ i j : Fin 6, α i + α j ≠ 106) →
       ∃ k ≤ 0, ClosesToPure33ByTwoPairSteps k 106 α := by
@@ -3435,8 +3435,8 @@ theorem fermat_X106_exhaustive_universal_closure :
   · exact prim_closed_d53 α' hsh' hopp' hprim'
   · exact prim_closed_d106 α' hsh' hopp' hprim'
 
-/-- **`X₁₁₆⁴` (`116 = 2² · 29`) TÜM BÖLENLER (`{4, 29, 58, 116}`) EVRENSEL `∀ α` SERTİFİKASI
-(`62/62`, `≤ 1` ADIM!) (`fermat_X116_exhaustive_universal_closure`)**. -/
+/-- **`X₁₁₆⁴` (`116 = 2² · 29`) ALL-DIVISORS (`{4, 29, 58, 116}`) UNIVERSAL `∀ α` CERTIFICATE
+(`62/62`, `≤ 1` STEP!) (`fermat_X116_exhaustive_universal_closure`)**. -/
 theorem fermat_X116_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 116 α → (∀ i j : Fin 6, α i + α j ≠ 116) →
       ∃ k ≤ 1, ClosesToPure33ByTwoPairSteps k 116 α := by
@@ -3450,8 +3450,8 @@ theorem fermat_X116_exhaustive_universal_closure :
   · obtain ⟨k, hk, h⟩ := prim_closed_d58 α' hsh' hopp' hprim'; exact ⟨k, by omega, h⟩
   · exact prim_closed_d116 α' hsh' hopp' hprim'
 
-/-- **`X₁₁₈⁴` (`118 = 2 · 59`) TÜM BÖLENLER (`{59, 118}`) EVRENSEL `∀ α` SERTİFİKASI (`30/30`,
-`0` ADIM SAF `3+3`!) (`fermat_X118_exhaustive_universal_closure`)**. -/
+/-- **`X₁₁₈⁴` (`118 = 2 · 59`) ALL-DIVISORS (`{59, 118}`) UNIVERSAL `∀ α` CERTIFICATE (`30/30`,
+`0`-STEP PURE `3+3`!) (`fermat_X118_exhaustive_universal_closure`)**. -/
 theorem fermat_X118_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 118 α → (∀ i j : Fin 6, α i + α j ≠ 118) →
       ∃ k ≤ 0, ClosesToPure33ByTwoPairSteps k 118 α := by
@@ -3463,8 +3463,8 @@ theorem fermat_X118_exhaustive_universal_closure :
   · exact prim_closed_d59 α' hsh' hopp' hprim'
   · exact prim_closed_d118 α' hsh' hopp' hprim'
 
-/-- **`X₁₂₂⁴` (`122 = 2 · 61`) TÜM BÖLENLER (`{61, 122}`) EVRENSEL `∀ α` SERTİFİKASI (`31/31`,
-`0` ADIM SAF `3+3`!) (`fermat_X122_exhaustive_universal_closure`)**. -/
+/-- **`X₁₂₂⁴` (`122 = 2 · 61`) ALL-DIVISORS (`{61, 122}`) UNIVERSAL `∀ α` CERTIFICATE (`31/31`,
+`0`-STEP PURE `3+3`!) (`fermat_X122_exhaustive_universal_closure`)**. -/
 theorem fermat_X122_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 122 α → (∀ i j : Fin 6, α i + α j ≠ 122) →
       ∃ k ≤ 0, ClosesToPure33ByTwoPairSteps k 122 α := by
@@ -3476,8 +3476,8 @@ theorem fermat_X122_exhaustive_universal_closure :
   · exact prim_closed_d61 α' hsh' hopp' hprim'
   · exact prim_closed_d122 α' hsh' hopp' hprim'
 
-/-- **`X₁₂₄⁴` (`124 = 2² · 31`) TÜM BÖLENLER (`{4, 31, 62, 124}`) EVRENSEL `∀ α` SERTİFİKASI
-(`68/68`, `≤ 1` ADIM!) (`fermat_X124_exhaustive_universal_closure`)**. -/
+/-- **`X₁₂₄⁴` (`124 = 2² · 31`) ALL-DIVISORS (`{4, 31, 62, 124}`) UNIVERSAL `∀ α` CERTIFICATE
+(`68/68`, `≤ 1` STEP!) (`fermat_X124_exhaustive_universal_closure`)**. -/
 theorem fermat_X124_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 124 α → (∀ i j : Fin 6, α i + α j ≠ 124) →
       ∃ k ≤ 1, ClosesToPure33ByTwoPairSteps k 124 α := by
@@ -3491,8 +3491,8 @@ theorem fermat_X124_exhaustive_universal_closure :
   · exact prim_closed_d62 α' hsh' hopp' hprim'
   · exact prim_closed_d124 α' hsh' hopp' hprim'
 
-/-- **`X₁₂₈⁴` (`128 = 2⁷`) TÜM BÖLENLER (`{4, 8, 16, 32, 64, 128}`) EVRENSEL `∀ α` SERTİFİKASI
-(`125/125`, `≤ 1` ADIM!) (`fermat_X128_exhaustive_universal_closure`)**. -/
+/-- **`X₁₂₈⁴` (`128 = 2⁷`) ALL-DIVISORS (`{4, 8, 16, 32, 64, 128}`) UNIVERSAL `∀ α` CERTIFICATE
+(`125/125`, `≤ 1` STEP!) (`fermat_X128_exhaustive_universal_closure`)**. -/
 theorem fermat_X128_exhaustive_universal_closure :
     ∀ α : Fin 6 → ℕ, IsShiodaHodgeGeneral 2 128 α → (∀ i j : Fin 6, α i + α j ≠ 128) →
       ∃ k ≤ 1, ClosesToPure33ByTwoPairSteps k 128 α := by
@@ -3508,14 +3508,14 @@ theorem fermat_X128_exhaustive_universal_closure :
   · exact prim_closed_d64 α' hsh' hopp' hprim'
   · exact prim_closed_d128 α' hsh' hopp' hprim'
 
-/-- **FAZ 55D ANA SENTEZİ: `d = 70 #3*` TÜM-`k` İZOLASYONU + `X_{210}⁴ → X_{70}³ × C_{210}` KAÇIŞI
-+ 6 YENİ (`9` TOPLAM!) `m > 100` EVRENSEL (`∀ α`) FERMAT 4-KATLI SERTİFİKASI
+/-- **PHASE 55D MASTER SYNTHESIS: `d = 70 #3*` ALL-`k` ISOLATION + `X_{210}⁴ → X_{70}³ × C_{210}` ESCAPE
++ 6 NEW (`9` TOTAL!) `m > 100` UNIVERSAL (`∀ α`) FERMAT 4-FOLD CERTIFICATES
 (`fermat_phase55_d70_threefold_and_six_highDegree_master_synthesis`)**:
-1. `d = 70 #3* = ![1, 20, 24, 42, 61, 62]` için `X₇₀⁴`'te tüm `k : ℕ` adımlarında kesin imkânsızlık,
-2. `3 · α₇₀` için `X_{210}⁴`'te 1 adımlı saf `(1,1)` geçiş + `X_{70}³` saf düzey-1 (`h^{3,0} = 0`)
-   `5 + 3` birleşimi (`HasShioda53ThreefoldCurveJoin 210`),
-3. Eylül 2026 (`m ≤ 100`) eşiği üstündeki **6 yeni** (`9` toplam!) bileşik Fermat 4-katlısının
-   (`X₁₀₆⁴, X₁₁₆⁴, X₁₁₈⁴, X₁₂₂⁴, X₁₂₄⁴, X₁₂₈⁴`) tamamında tüm-bölenli evrensel `∀ α` kapanış! -/
+1. Strict impossibility for `d = 70 #3* = ![1, 20, 24, 42, 61, 62]` in `X₇₀⁴` across all `k : ℕ` steps,
+2. 1-step pure `(1,1)` transition in `X_{210}⁴` for `3 · α₇₀` + `X_{70}³` pure level-1 (`h^{3,0} = 0`)
+   `5 + 3` join (`HasShioda53ThreefoldCurveJoin 210`),
+3. All-divisor universal `∀ α` closure across **6 new** (`9` total!) composite Fermat 4-folds
+   above the September 2026 (`m ≤ 100`) threshold (`X₁₀₆⁴, X₁₁₆⁴, X₁₁₈⁴, X₁₂₂⁴, X₁₂₄⁴, X₁₂₈⁴`)! -/
 theorem fermat_phase55_d70_threefold_and_six_highDegree_master_synthesis :
     (∀ k : ℕ, ¬ ClosesToPure33ByTwoPairSteps k 70 ![1, 20, 24, 42, 61, 62]) ∧
     (IsShiodaTwoPairStep 210 ![3, 60, 72, 126, 183, 186] ![3, 60, 94, 126, 164, 183]

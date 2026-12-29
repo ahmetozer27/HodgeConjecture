@@ -9,39 +9,37 @@ public import HodgeConjecture.Research.ConiveauGeneralClosure
 public import HodgeConjecture.Research.NormalFunctionSingularityBridge
 
 /-!
-# Faz 44C: Pozitif Boyutlu Tekillik Kusuru (Weil 4-Katlı) ve 5-Katlı Çekirdek Bariyeri
+# Phase 44C: Positive-Dimensional Singularity Defect (Weil 4-Fold) and 5-Fold Core Barrier
 
-Bu modül, **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 axiom`,
-`0 opaque`), Faz 42B'nin izole nokta kusur engelini 1-boyutlu tekil eğri lokuslarına genişletir
-ve 4-katlıların ötesindeki ilk açık boyut olan **5-katlı (`d = 5, p = 2`)** çekirdek bariyerini
-Faz 43B'nin resmi Clay köprüsüyle birleştirir:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`, `0 axiom`, `0 opaque`),
+this module extends the isolated-point defect obstruction of Phase 42B to 1-dimensional singular curve loci
+and combines the **5-fold (`d = 5, p = 2`)** core barrier — the first open dimension beyond 4-folds —
+with the formal Clay bridge of Phase 43B:
 
-1. **Bölüm 1 — Asal Polarize Abelian 4-Katlıda Tam-Kesişim Çift Eğri (`I_C²`) Aritmetiği**:
-   - `abelianFourfold_ciCurve_degree_and_genus`: `(A⁴, L)` (`L⁴ = 24, K_A = 0`) üzerinde
-     `C = H₁ ∩ H₂ ∩ H₃` (`H_i ∈ |a_i L|`) için `deg_L(C) = 24 a₁ a₂ a₃` ve
+1. **Section 1 — Complete-Intersection Double Curve (`I_C²`) Arithmetic on a Principally Polarized Abelian 4-Fold**:
+   - `abelianFourfold_ciCurve_degree_and_genus`: On `(A⁴, L)` (`L⁴ = 24, K_A = 0`), for
+     `C = H₁ ∩ H₂ ∩ H₃` (`H_i ∈ |a_i L|`), `deg_L(C) = 24 a₁ a₂ a₃` and
      `g(C) = 12 a₁ a₂ a₃ (a₁ + a₂ + a₃) + 1`.
-   - `abelianFourfold_simple_no_lowGenus_ciDoubleCurve`: Tüm `a₁, a₂, a₃ ≥ 1` için
-     **`g(C) ≥ 37`** (minimum `(1, 1, 1)` noktasında `deg = 24, g = 37`; hiçbir rasyonel veya
-     eliptik tam-kesişim çift eğrisi yoktur!).
-   - `abelianFourfold_doubleCurve_koszul_chi_eq`: Simetrik kare Koszul çözünürlüğünden
-     `6(m - 2a)⁴ - 8(m - 3a)⁴ + 3(m - 4a)⁴ = m⁴ - 24 a³(4m - 9a)` tam özdeşliği ve
-     `a = 1` için kesin `χ(I_C²(mL))` değerleri (`m = 2 → 40`, `m = 5 → 361`, `m = 6 → 936`,
-     `m = 7 → 1945`).
-2. **Bölüm 2 — `Bl_C(A)` Konik Demeti Kıstırma Sayısı, Prym Boyutu ve Patlatma Duvarı**:
-   - `doubleCurve_blowup_conicBundle_pinch_and_prym`: `Q_C → C` konik demetinin kesin
-     kıstırma sayısı `N_pinch = 24 a₁ a₂ a₃ (3m - 2(a₁ + a₂ + a₃))` (her zaman çift!) ve
-     Prym boyutu `dim Prym = (g(C) - 1) + N_pinch / 2` (`(1, 1, 1)` için `m = 2 → (0, 36)`,
+   - `abelianFourfold_simple_no_lowGenus_ciDoubleCurve`: For all `a₁, a₂, a₃ ≥ 1`,
+     **`g(C) ≥ 37`** (at the minimal point `(1, 1, 1)`, `deg = 24, g = 37`; there are no rational or
+     elliptic complete-intersection double curves!).
+   - `abelianFourfold_doubleCurve_koszul_chi_eq`: Exact identity from the symmetric-square Koszul resolution
+     `6(m - 2a)⁴ - 8(m - 3a)⁴ + 3(m - 4a)⁴ = m⁴ - 24 a³(4m - 9a)`, and exact `χ(I_C²(mL))` values for
+     `a = 1` (`m = 2 → 40`, `m = 5 → 361`, `m = 6 → 936`, `m = 7 → 1945`).
+2. **Section 2 — `Bl_C(A)` Conic Bundle Pinch Number, Prym Dimension, and Blow-Up Wall**:
+   - `doubleCurve_blowup_conicBundle_pinch_and_prym`: Exact pinch number of the conic bundle `Q_C → C`,
+     `N_pinch = 24 a₁ a₂ a₃ (3m - 2(a₁ + a₂ + a₃))` (always even!), and
+     Prym dimension `dim Prym = (g(C) - 1) + N_pinch / 2` (for `(1, 1, 1)`: `m = 2 → (0, 36)`,
      `m = 5 → (216, 144)`, `m = 6 → (288, 180)`).
-   - `doubleCurve_blowup_h4_algebraic_rank_wall`: `Bl_C(A⁴)` patlatması `H⁴`'e yalnızca
-     `2` cebirsel sınıf eklerken `b₃`'ü en az `2 g(C) ≥ 74` artırır.
-3. **Bölüm 3 — 5-Katlı Griffiths Calabi–Yau `D = 7` Duvarı ve Resmi Clay Köprüsü**:
-   - `fivefold_hypersurface_griffiths_calabiYau_wall`: Düzgün 5-katlı hiperyüzeyler
-     `X_D⁵ ⊂ ℙ⁶` (`D = 3..7`) için Griffiths Jacobian halka boyutları; Calabi–Yau eşiği
-     **`D = 7`**: `(h^{5,0}, h^{4,1}, h^{3,2}) = (1, 1667, 18327)` ve `h^{4,1} = dim ℳ_7 = 1667`!
-   - `abelianFivefold_hodge_diamond_and_core_barrier`: Abelian 5-katlı (`b₄ = 210, h^{2,2} = 100`,
-     `b₅ = 252, h^{3,2} = 100`) ve çarpım 5-katlı (`E × A⁴ → 52`, `K3 × K3 × E → 442`)
-     Hodge sayıları + Faz 43B'nin `fivefold_clayHodge_of_fourfold_and_codimTwo_coniveauOne`
-     resmi Clay köprüsü.
+   - `doubleCurve_blowup_h4_algebraic_rank_wall`: The blow-up `Bl_C(A⁴)` adds only `2` algebraic
+     classes to `H⁴` while increasing `b₃` by at least `2 g(C) ≥ 74`.
+3. **Section 3 — 5-Fold Griffiths Calabi–Yau `D = 7` Wall and Formal Clay Bridge**:
+   - `fivefold_hypersurface_griffiths_calabiYau_wall`: Griffiths Jacobian ring dimensions for smooth
+     5-fold hypersurfaces `X_D⁵ ⊂ ℙ⁶` (`D = 3..7`); Calabi–Yau threshold **`D = 7`**:
+     `(h^{5,0}, h^{4,1}, h^{3,2}) = (1, 1667, 18327)` and `h^{4,1} = dim ℳ_7 = 1667`!
+   - `abelianFivefold_hodge_diamond_and_core_barrier`: Hodge numbers of an abelian 5-fold (`b₄ = 210, h^{2,2} = 100`,
+     `b₅ = 252, h^{3,2} = 100`) and product 5-folds (`E × A⁴ → 52`, `K3 × K3 × E → 442`)
+     + the formal Clay bridge `fivefold_clayHodge_of_fourfold_and_codimTwo_coniveauOne` of Phase 43B.
 -/
 
 @[expose] public section
@@ -53,38 +51,38 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
--- === BÖLÜM 1: Asal Polarize Abelian 4-Katlıda Tam-Kesişim Çift Eğri (`I_C²`) Aritmetiği ===
+-- === SECTION 1: Complete-Intersection Double Curve (`I_C²`) Arithmetic on a Principally Polarized Abelian 4-Fold ===
 
 section AbelianFourfoldDoubleCurveDefect
 
-/-- Asal polarize abelian 4-katlı `(A, L)` (`L⁴ = 24`) üzerinde tam-kesişim eğrisi
-`C = H₁ ∩ H₂ ∩ H₃` (`H_i ∈ |a_i L|`) derecesi: `deg_L(C) = 24 a₁ a₂ a₃`. -/
+/-- Degree of a complete-intersection curve `C = H₁ ∩ H₂ ∩ H₃` (`H_i ∈ |a_i L|`) on a
+principally polarized abelian 4-fold `(A, L)` (`L⁴ = 24`): `deg_L(C) = 24 a₁ a₂ a₃`. -/
 def abelianFourfoldCICurveDeg (a₁ a₂ a₃ : ℕ) : ℕ :=
   24 * a₁ * a₂ * a₃
 
-/-- Asal polarize abelian 4-katlı (`K_A = 0`) üzerinde `C = H₁ ∩ H₂ ∩ H₃` eğrisinin
-adjunction cinsi: `2g(C) - 2 = (a₁ + a₂ + a₃) deg_L(C)` olduğundan
+/-- Adjunction genus of the curve `C = H₁ ∩ H₂ ∩ H₃` on a principally polarized abelian 4-fold (`K_A = 0`):
+since `2g(C) - 2 = (a₁ + a₂ + a₃) deg_L(C)`, we have
 `g(C) = 12 a₁ a₂ a₃ (a₁ + a₂ + a₃) + 1`. -/
 def abelianFourfoldCICurveGenus (a₁ a₂ a₃ : ℕ) : ℕ :=
   12 * a₁ * a₂ * a₃ * (a₁ + a₂ + a₃) + 1
 
-/-- Çift eğri bölümü `(𝒪_A / I_C²)(mL)` için kesin Riemann–Roch Euler karakteristiği:
+/-- Exact Riemann–Roch Euler characteristic of the double curve quotient `(𝒪_A / I_C²)(mL)`:
 `χ((𝒪_A / I_C²)(mL)) = 24 a₁ a₂ a₃ (4m - 3(a₁ + a₂ + a₃))`. -/
 def doubleCurveQuotientChi (a₁ a₂ a₃ m : ℤ) : ℤ :=
   24 * a₁ * a₂ * a₃ * (4 * m - 3 * (a₁ + a₂ + a₃))
 
-/-- Eşit dereceli (`a₁ = a₂ = a₃ = a`) simetrik kare Koszul çözünürlüğü
-`0 → 𝒪(-4a)³ → 𝒪(-3a)⁸ → 𝒪(-2a)⁶ → I_C² → 0` üzerinden `χ(I_C²(mL))`:
+/-- `χ(I_C²(mL))` via the equal-degree (`a₁ = a₂ = a₃ = a`) symmetric-square Koszul resolution
+`0 → 𝒪(-4a)³ → 𝒪(-3a)⁸ → 𝒪(-2a)⁶ → I_C² → 0`:
 `6(m - 2a)⁴ - 8(m - 3a)⁴ + 3(m - 4a)⁴`. -/
 def doubleCurveIdealSqKoszulChi (a m : ℤ) : ℤ :=
   6 * (m - 2 * a) ^ 4 - 8 * (m - 3 * a) ^ 4 + 3 * (m - 4 * a) ^ 4
 
-/-- **ABELİAN 4-KATLI TAM-KESİŞİM EĞRİSİ DERECE VE ADJUNCTİON CİNS TEOREMİ
+/-- **ABELIAN 4-FOLD COMPLETE-INTERSECTION CURVE DEGREE AND ADJUNCTION GENUS THEOREM
 (`abelianFourfold_ciCurve_degree_and_genus`)**:
-Her `a₁, a₂, a₃ ≥ 1` için:
+For all `a₁, a₂, a₃ ≥ 1`:
 1. `deg_L(C) = 24 a₁ a₂ a₃ ≥ 24`,
-2. Adjunction özdeşliği: `2 * (g(C) - 1) = (a₁ + a₂ + a₃) * deg_L(C)`,
-3. Minimal `(1, 1, 1)` eğrisi için `deg = 24` ve `g = 37`. -/
+2. Adjunction identity: `2 * (g(C) - 1) = (a₁ + a₂ + a₃) * deg_L(C)`,
+3. For the minimal `(1, 1, 1)` curve, `deg = 24` and `g = 37`. -/
 theorem abelianFourfold_ciCurve_degree_and_genus {a₁ a₂ a₃ : ℕ}
     (h1 : 1 ≤ a₁) (h2 : 1 ≤ a₂) (h3 : 1 ≤ a₃) :
     24 ≤ abelianFourfoldCICurveDeg a₁ a₂ a₃ ∧
@@ -103,11 +101,11 @@ theorem abelianFourfold_ciCurve_degree_and_genus {a₁ a₂ a₃ : ℕ}
     rw [Nat.add_sub_cancel]
     ring
 
-/-- **DÜŞÜK CİNSLİ TAM-KESİŞİM ÇİFT EĞRİSİ YOKLUĞU TEOREMİ
+/-- **NONEXISTENCE OF LOW-GENUS COMPLETE-INTERSECTION DOUBLE CURVES THEOREM
 (`abelianFourfold_simple_no_lowGenus_ciDoubleCurve`)**:
-Asal polarize abelian 4-katlı `(A, L)` üzerindeki her tam-kesişim eğrisi `C = H₁ ∩ H₂ ∩ H₃`
-(`a₁, a₂, a₃ ≥ 1`) kesin olarak **`g(C) ≥ 37`** sağlar (rasyonel `g = 0`, eliptik `g = 1`
-veya `g < 37` hiçbir tam-kesişim çift eğrisi yoktur!). -/
+Every complete-intersection curve `C = H₁ ∩ H₂ ∩ H₃` (`a₁, a₂, a₃ ≥ 1`) on a principally polarized
+abelian 4-fold `(A, L)` strictly satisfies **`g(C) ≥ 37`** (there exist no rational `g = 0`, elliptic `g = 1`,
+or `g < 37` complete-intersection double curves!). -/
 theorem abelianFourfold_simple_no_lowGenus_ciDoubleCurve {a₁ a₂ a₃ : ℕ}
     (h1 : 1 ≤ a₁) (h2 : 1 ≤ a₂) (h3 : 1 ≤ a₃) :
     37 ≤ abelianFourfoldCICurveGenus a₁ a₂ a₃ := by
@@ -121,11 +119,11 @@ theorem abelianFourfold_simple_no_lowGenus_ciDoubleCurve {a₁ a₂ a₃ : ℕ}
       12 * ((a₁ * a₂ * a₃) * (a₁ + a₂ + a₃)) := by ring
   omega
 
-/-- **ÇİFT EĞRİ SİMETRİK KARE KOSZUL EULER KARAKTERİSTİĞİ ÖZDEŞLİĞİ
+/-- **DOUBLE CURVE SYMMETRIC-SQUARE KOSZUL EULER CHARACTERISTIC IDENTITY
 (`abelianFourfold_doubleCurve_koszul_chi_eq`)**:
-Her `a, m ∈ ℤ` için simetrik kare Koszul çözünürlüğünden hesaplanan `χ(I_C²(mL))`, tam olarak
-`χ(𝒪_A(mL)) - χ((𝒪_A / I_C²)(mL)) = m⁴ - 24 a³ (4m - 9a)` değerine eşittir!
-Kodaira sönümü aralığındaki (`a = 1`, `m > 4`) kesin kesit sayıları:
+For all `a, m ∈ ℤ`, `χ(I_C²(mL))` computed from the symmetric-square Koszul resolution equals
+`χ(𝒪_A(mL)) - χ((𝒪_A / I_C²)(mL)) = m⁴ - 24 a³ (4m - 9a)` identically!
+Exact section counts in the Kodaira vanishing range (`a = 1`, `m > 4`):
 `χ(2) = 40`, `h⁰(5) = 361`, `h⁰(6) = 936`, `h⁰(7) = 1945`. -/
 theorem abelianFourfold_doubleCurve_koszul_chi_eq :
     (∀ a m : ℤ,
@@ -144,27 +142,27 @@ theorem abelianFourfold_doubleCurve_koszul_chi_eq :
 
 end AbelianFourfoldDoubleCurveDefect
 
--- === BÖLÜM 2: `Bl_C(A)` Konik Demeti Kıstırma Sayısı, Prym Boyutu ve Patlatma Duvarı ===
+-- === SECTION 2: `Bl_C(A)` Conic Bundle Pinch Number, Prym Dimension, and Blow-Up Wall ===
 
 section DoubleCurveBlowupConicBundleAndPrym
 
-/-- `Bl_C(A)` patlatmasında çift eğri boyunca oluşan `Q_C → C` konik demetinin normal Hessian
-determinant demeti `𝒪_C((3m - 2(a₁ + a₂ + a₃))L)` derecesinden gelen kıstırma (pinch) sayısı:
+/-- Pinch number arising from the degree of the normal Hessian determinant bundle
+`𝒪_C((3m - 2(a₁ + a₂ + a₃))L)` of the conic bundle `Q_C → C` along the double curve in `Bl_C(A)`:
 `N_pinch = 24 a₁ a₂ a₃ (3m - 2(a₁ + a₂ + a₃))`. -/
 def conicBundlePinchCount (a₁ a₂ a₃ m : ℕ) : ℕ :=
   24 * a₁ * a₂ * a₃ * (3 * m - 2 * (a₁ + a₂ + a₃))
 
-/-- Konik demeti `Q_C → C` çift örtüsü için Prym varyetesi boyutu:
+/-- Dimension of the Prym variety for the double cover associated with the conic bundle `Q_C → C`:
 `dim Prym(Q_C / C) = (g(C) - 1) + N_pinch / 2`. -/
 def conicBundlePrymDim (a₁ a₂ a₃ m : ℕ) : ℕ :=
   (abelianFourfoldCICurveGenus a₁ a₂ a₃ - 1) + conicBundlePinchCount a₁ a₂ a₃ m / 2
 
-/-- **KONİK DEMETİ KISTIRMA SAYISI VE PRYM BOYUT TEOREMİ
+/-- **CONIC BUNDLE PINCH NUMBER AND PRYM DIMENSION THEOREM
 (`doubleCurve_blowup_conicBundle_pinch_and_prym`)**:
-1. Kıstırma sayısı `N_pinch` her zaman çifttir (`2 ∣ N_pinch`),
-2. `2(a₁ + a₂ + a₃) ≤ 3m` iken kesin kapalı formül:
+1. The pinch number `N_pinch` is always even (`2 ∣ N_pinch`),
+2. When `2(a₁ + a₂ + a₃) ≤ 3m`, the exact closed-form formula is:
    `dim Prym(Q_C / C) = 12 a₁ a₂ a₃ (3m - (a₁ + a₂ + a₃))`,
-3. Minimal `(1, 1, 1)` eğrisinde kesin kıstırma/Prym değerleri:
+3. Exact pinch/Prym values for the minimal `(1, 1, 1)` curve:
    `m = 2 → (0, 36)`, `m = 5 → (216, 144)`, `m = 6 → (288, 180)`. -/
 theorem doubleCurve_blowup_conicBundle_pinch_and_prym :
     (∀ a₁ a₂ a₃ m : ℕ, 2 ∣ conicBundlePinchCount a₁ a₂ a₃ m) ∧
@@ -195,13 +193,13 @@ theorem doubleCurve_blowup_conicBundle_pinch_and_prym :
       P * s + P * (3 * m - 2 * s) = P * (s + (3 * m - 2 * s)) := (Nat.mul_add P _ _).symm
       _ = P * (3 * m - s) := by rw [hsum]
 
-/-- **ÇİFT EĞRİ PATLATMASI TOPOLOJİK KUSUR DUVARI
+/-- **DOUBLE CURVE BLOW-UP TOPOLOGICAL DEFECT WALL
 (`doubleCurve_blowup_h4_algebraic_rank_wall`)**:
-Manin patlatma formülüne göre düzgün bir `C ⊂ A⁴` eğrisi boyunca `Bl_C(A)` patlatması:
-- `b₄(Bl_C(A)) = b₄(A) + b₂(C) + b₀(C) = b₄(A) + 2` (`H⁴` rütbesine yalnızca `2` cebirsel
-  sınıf ekler: `b₄(A) = 70 → 72`),
-- Buna karşılık `b₃(Bl_C(A)) = b₃(A) + b₁(C) = b₃(A) + 2 g(C)` olup her tam-kesişim eğrisi için
-  `b₃` artışı en az `74`tür (`b₃(A) = 56 → b₃(Bl_C(A)) ≥ 130`)! -/
+By Manin's blow-up formula, the blow-up `Bl_C(A)` along a smooth curve `C ⊂ A⁴`:
+- satisfies `b₄(Bl_C(A)) = b₄(A) + b₂(C) + b₀(C) = b₄(A) + 2` (adds only `2` algebraic
+  classes to the rank of `H⁴`: `b₄(A) = 70 → 72`),
+- whereas `b₃(Bl_C(A)) = b₃(A) + b₁(C) = b₃(A) + 2 g(C)`, so for every complete-intersection curve
+  the increase in `b₃` is at least `74` (`b₃(A) = 56 → b₃(Bl_C(A)) ≥ 130`)! -/
 theorem doubleCurve_blowup_h4_algebraic_rank_wall {a₁ a₂ a₃ : ℕ}
     (h1 : 1 ≤ a₁) (h2 : 1 ≤ a₂) (h3 : 1 ≤ a₃) :
     let b4A := Nat.choose 8 4
@@ -219,38 +217,38 @@ theorem doubleCurve_blowup_h4_algebraic_rank_wall {a₁ a₂ a₃ : ℕ}
 
 end DoubleCurveBlowupConicBundleAndPrym
 
--- === BÖLÜM 3: 5-Katlı Griffiths Calabi–Yau `D = 7` Duvarı ve Abelian 5-Katlı Çekirdeği ===
+-- === SECTION 3: 5-Fold Griffiths Calabi–Yau `D = 7` Wall and Abelian 5-Fold Core ===
 
 section FivefoldGriffithsCalabiYauAndCoreBarrier
 
-/-- Düzgün 5-katlı hiperyüzey `X_D⁵ ⊂ ℙ⁶` için `h^{5, 0}(X_D) = dim R_{D - 7}`. -/
+/-- For a smooth 5-fold hypersurface `X_D⁵ ⊂ ℙ⁶`, `h^{5, 0}(X_D) = dim R_{D - 7}`. -/
 def fivefoldH50 (D : ℕ) : ℕ :=
   if 7 ≤ D then jacRingDim 7 (D - 1) (D - 7) else 0
 
-/-- Düzgün 5-katlı hiperyüzey `X_D⁵ ⊂ ℙ⁶` için `h^{4, 1}(X_D) = dim R_{2D - 7}`. -/
+/-- For a smooth 5-fold hypersurface `X_D⁵ ⊂ ℙ⁶`, `h^{4, 1}(X_D) = dim R_{2D - 7}`. -/
 def fivefoldH41 (D : ℕ) : ℕ :=
   if 7 ≤ 2 * D then jacRingDim 7 (D - 1) (2 * D - 7) else 0
 
-/-- Düzgün 5-katlı hiperyüzey `X_D⁵ ⊂ ℙ⁶` için `h^{3, 2}(X_D) = dim R_{3D - 7}`. -/
+/-- For a smooth 5-fold hypersurface `X_D⁵ ⊂ ℙ⁶`, `h^{3, 2}(X_D) = dim R_{3D - 7}`. -/
 def fivefoldH32 (D : ℕ) : ℕ :=
   if 7 ≤ 3 * D then jacRingDim 7 (D - 1) (3 * D - 7) else 0
 
-/-- Düzgün 5-katlı hiperyüzey `X_D⁵ ⊂ ℙ⁶` (`D ≥ 3`) modüli teğet boyutu
+/-- Moduli tangent dimension of a smooth 5-fold hypersurface `X_D⁵ ⊂ ℙ⁶` (`D ≥ 3`):
 `dim ℳ_D = dim R_D = dim H¹(X_D, T_{X_D})`. -/
 def fivefoldModuliDim (D : ℕ) : ℕ :=
   jacRingDim 7 (D - 1) D
 
-/-- **5-KATLI HİPERYÜZEY GRİFFİTHS CALABİ–YAU `D = 7` DUVARI TEOREMİ
+/-- **5-FOLD HYPERSURFACE GRIFFITHS CALABI–YAU `D = 7` WALL THEOREM
 (`fivefold_hypersurface_griffiths_calabiYau_wall`)**:
-Griffiths Jacobian halka serisi `(1 + t + ... + t^(D - 2))⁷` üzerinden düzgün 5-katlı
-hiperyüzeyler `X_D⁵ ⊂ ℙ⁶` (`D = 3..7`) için kesin Hodge sayıları:
-- `D = 3` (Kübik): `(h^{5,0}, h^{4,1}, h^{3,2}) = (0, 0, 21)`,
-- `D = 4` (Kuartik): `(0, 7, 266)`,
-- `D = 5` (Kuintik): `(0, 84, 1554)`,
-- `D = 6` (Sekstik): `(0, 455, 6055)`,
-- **`D = 7` (Calabi–Yau Septik 5-Katlı)**: **`(1, 1667, 18327)`** olup ilk `h^{5,0} > 0`
-  derecesidir ve **`h^{4,1}(X_7⁵) = dim ℳ_7 = 1667`** (4-katlı `D = 6` ve 6-katlı `D = 8`
-  Calabi–Yau eşiklerinin tam tek-boyutlu karşılığı)! -/
+Exact Hodge numbers for smooth 5-fold hypersurfaces `X_D⁵ ⊂ ℙ⁶` (`D = 3..7`) from the
+Griffiths Jacobian ring series `(1 + t + ... + t^(D - 2))⁷`:
+- `D = 3` (Cubic): `(h^{5,0}, h^{4,1}, h^{3,2}) = (0, 0, 21)`,
+- `D = 4` (Quartic): `(0, 7, 266)`,
+- `D = 5` (Quintic): `(0, 84, 1554)`,
+- `D = 6` (Sextic): `(0, 455, 6055)`,
+- **`D = 7` (Calabi–Yau Septic 5-Fold)**: **`(1, 1667, 18327)`**, the first degree with `h^{5,0} > 0`,
+  and **`h^{4,1}(X_7⁵) = dim ℳ_7 = 1667`** (the exact odd-dimensional counterpart of the 4-fold `D = 6`
+  and 6-fold `D = 8` Calabi–Yau thresholds)! -/
 theorem fivefold_hypersurface_griffiths_calabiYau_wall :
     (fivefoldH50 3 = 0 ∧ fivefoldH41 3 = 0 ∧ fivefoldH32 3 = 21) ∧
     (fivefoldH50 4 = 0 ∧ fivefoldH41 4 = 7 ∧ fivefoldH32 4 = 266) ∧
@@ -260,15 +258,15 @@ theorem fivefold_hypersurface_griffiths_calabiYau_wall :
       fivefoldModuliDim 7 = 1667 ∧ fivefoldH41 7 = fivefoldModuliDim 7) := by
   decide
 
-/-- **ABELİAN 5-KATLI HODGE ELMASI VE RESMİ CLAY 5-KATLI ÇEKİRDEK BARİYERİ
+/-- **ABELIAN 5-FOLD HODGE DIAMOND AND FORMAL CLAY 5-FOLD CORE BARRIER
 (`abelianFivefold_hodge_diamond_and_core_barrier`)**:
-1. Abelian 5-katlı `A⁵` için kesin Hodge elması:
+1. Exact Hodge diamond for an abelian 5-fold `A⁵`:
    - `b₄(A⁵) = C(10, 4) = 210`, `(h^{4,0}, h^{3,1}, h^{2,2}) = (5, 50, 100)`,
    - `b₅(A⁵) = C(10, 5) = 252`, `(h^{5,0}, h^{4,1}, h^{3,2}) = (1, 25, 100)` (`2(1+25+100) = 252`),
-   - Çarpım 5-katlılarında `h^{2,2}(E × A⁴) = 52` ve `h^{2,2}(K3 × K3 × E) = 442`.
-2. **Resmi Clay 5-Katlı Köprüsü** (Faz 43B'nin Lefschetz-B'siz kapamasından):
-   Tüm 4-katlılarda `Hdg² ≤ N¹_sm` ve bir 5-katlı `X⁵`'te `Hdg²(X⁵) ≤ N¹_sm H⁴(X⁵)` sağlanıyorsa,
-   `X⁵` üzerinde tüm eşboyutlarda (`p = 0..5`) tam `SatisfiesClayHodgeConjecture 5` sağlanır! -/
+   - On product 5-folds, `h^{2,2}(E × A⁴) = 52` and `h^{2,2}(K3 × K3 × E) = 442`.
+2. **Formal Clay 5-Fold Bridge** (from the Lefschetz-B-free closure of Phase 43B):
+   If `Hdg² ≤ N¹_sm` holds for all 4-folds and `Hdg²(X⁵) ≤ N¹_sm H⁴(X⁵)` holds on a 5-fold `X⁵`,
+   then the full `SatisfiesClayHodgeConjecture 5` holds across all codimensions (`p = 0..5`) on `X⁵`! -/
 theorem abelianFivefold_hodge_diamond_and_core_barrier
     (hFour : ∀ (W : Scheme.{u}) (toSpecW : W ⟶ SpecComplex.{u})
       [SmoothOfRelativeDimension 4 toSpecW] [IsProjectiveOverSpecC toSpecW],

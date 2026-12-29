@@ -73,7 +73,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Noktasal Kähler Metriği, Gram Matrisi ve Üniter Köşegenleştirme ===
+-- === SECTION 1: Pointwise Kähler Metric, Gram Matrix, and Unitary Diagonalization ===
 
 /-- Pointwise real symmetric Gram matrix `G_{ij} = (ω₀(e_i, i • e_j)).re` of a `2`-form `ω₀`
 on `Fin n → ℂ` in the standard complex-oriented real basis `stdRealBasis n`. -/
@@ -619,7 +619,7 @@ lemma det_gramMatrix_pos {n : ℕ} (ω₀ : (Fin n → ℂ) [⋀^Fin 2]→L[ℝ]
     0 < (gramMatrix ω₀).det :=
   (det_gramMatrix_eq_volVal_sq_and_pos ω₀ hreal hJ hpos).2
 
--- === BÖLÜM 2: Noktasal İç Çarpım (altInner) ve Noktasal Hodge Yıldızı (altHodgeStar) ===
+-- === SECTION 2: Pointwise Inner Product (altInner) and Pointwise Hodge Star (altHodgeStar) ===
 
 private lemma fin_add_split {a b : ℕ} (x : Fin (a + b)) :
     (∃ r : Fin a, x = Fin.castAdd b r) ∨ (∃ s : Fin b, x = Fin.natAdd a s) :=
@@ -2677,7 +2677,7 @@ theorem altHodgeStar_kahlerPower {n m : ℕ} (hm : m ≤ n)
   have hcomp_id2 : (T : (Fin n → ℂ) → (Fin n → ℂ)) ∘ (TRinv ∘ v) = v := hcomp_id
   simpa [ContinuousAlternatingMap.compContinuousLinearMap_apply, hcomp_id, hcomp_id2] using hcancel
 
--- === BÖLÜM 3: Mathlib `exteriorPower.hodgeStar` ile Kesin Köprü Teoremi ===
+-- === SECTION 3: Exact Bridge Theorem with Mathlib `exteriorPower.hodgeStar` ===
 
 /-- Dual real bilinear form on `Fin (2 * n) → ℝ` given by `(gramMatrix ω₀)⁻¹`, representing the
 inner product on real `1`-forms `⋀¹(ℝ^{2n})*`. -/
@@ -3818,7 +3818,7 @@ theorem altHodgeStar_eq_mathlib_exteriorPower_hodgeStar {n k : ℕ} (hk : k ≤ 
     exact lt_irrefl 0 hpos_δ
   exact sub_eq_zero.mp hδ0
 
--- === BÖLÜM 4: Global Kähler Metriği, Global ⋆ ve Hermit L² İç Çarpımı ===
+-- === SECTION 4: Global Kähler Metric, Global ⋆, and Hermitian L² Inner Product ===
 
 /-- **Global Kähler Manifold Metric** on a complex `n`-manifold `M`:
 a closed, real, `(1, 1)`-type, strictly Kähler-positive global `2`-form `ω ∈ Ω^{1,1}(M)`. -/
@@ -4406,7 +4406,7 @@ theorem formL2Inner_bidegree_eq_zero {n k p₁ p₂ : ℕ} (hp₁ : p₁ ≤ k) 
         rw [hbot, Submodule.mem_bot] at hβ; rw [hβ, formL2Inner_zero_right]
   · simp [formL2Inner, hk]
 
--- === BÖLÜM 5: Global Formal Eşlenikler (d*, ∂*, ∂̄*) & Stokes ile Parçalı İntegrasyon ===
+-- === SECTION 5: Global Formal Adjoints (d*, ∂*, ∂̄*) & Integration by Parts via Stokes ===
 
 /-- **Global Formal Adjoint `d* : Ω^{k+1}(M) →ₗ[ℂ] Ω^k(M)`** (`d* = -⋆ ∘ d ∘ ⋆`) on any Kähler
 manifold `(M, g)`! -/
@@ -4818,7 +4818,7 @@ theorem formL2Inner_dbar_left {n k : ℕ} {M : Type*}
     globalDStar_eq_delStar_add_dbarStar, formL2Inner_add_right] at htot
   linear_combination htot - hdel
 
--- === BÖLÜM 6: Global Hodge & Dolbeault Laplasyenleri, Harmoniklik & Çift Dereceli Kohomoloji ===
+-- === SECTION 6: Global Hodge & Dolbeault Laplacians, Harmonicity & Bigraded Cohomology ===
 
 /-- **Global Hodge–de Rham Laplacian `Δ_d = d d* + d* d`** on smooth differential `k`-forms. -/
 def globalLaplacianDeRham {n : ℕ} {M : Type*}

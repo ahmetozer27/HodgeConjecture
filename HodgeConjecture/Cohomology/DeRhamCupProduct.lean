@@ -52,7 +52,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Pürüzsüz Tekil Alexander–Whitney Kupa Çarpımı ===
+-- === SECTION 1: Smooth Singular Alexander–Whitney Cup Product ===
 
 /-- **Alexander–Whitney Smooth Singular Cochain Cup Product**:
 `(φ ⌣ ψ)(σ) = φ(σ|_{front p}) · ψ(σ|_{back q})`. -/
@@ -599,7 +599,7 @@ theorem singularToSmoothSingular_complexCup {n p q : ℕ} {M : Type u}
       rw [h1, h2, h3, map_smul, map_smul, map_smul, map_smul, LinearMap.smul_apply, map_smul,
         singularToSmoothSingular_cup, mul_smul]
 
--- === BÖLÜM 2: Yalın Çift Cartan Homotopisi ile de Rham–Tekil Halka İzomorfizması ===
+-- === SECTION 2: de Rham–Singular Ring Isomorphism via Plain Double Cartan Homotopy ===
 
 section BarePairAcyclicModels
 
@@ -3166,7 +3166,7 @@ theorem smoothProjective_deRhamIso_wedge_eq_cup
   rw [hiso (p + q), hiso p, hiso q]
   exact cinfDeRhamToSmoothSingular_wedge_eq_cup x y
 
--- === BÖLÜM 3: Küresel [ω_FS] = π · c₁(𝒪(1)), Metrik Bağımsızlığı & Lefschetz ===
+-- === SECTION 3: Global [ω_FS] = π · c₁(𝒪(1)), Metric Independence & Lefschetz ===
 
 /-- **GLOBAL FUBINI–STUDY / CHERN PROPORTIONALITY ON `ℙ^N_ℂ(ℂ)` FOR EVERY `N ≥ 1`**:
 `[ω_FS] = π · (1 ⊗ c₁(𝒪_{ℙ^N}(1)))` in `H²_{sm}(ℙ^N_ℂ(ℂ), ℂ)`! -/

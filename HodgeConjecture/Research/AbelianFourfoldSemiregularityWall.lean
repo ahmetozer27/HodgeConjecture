@@ -10,43 +10,43 @@ public import HodgeConjecture.DefectAlgebra.DeformationDefectAlgebra
 public import HodgeConjecture.DefectAlgebra.GeometricBridgeAndKunnethMixing
 
 /-!
-# Faz 49A: Abelyen 4-Katlı Tüm-Rank Yarı-Düzenlilik Duvarı & `SU(2,2)` Yatay Penceresi
+# Phase 49A: Abelian 4-Fold All-Rank Semiregularity Wall & `SU(2,2)` Horizontal Window
 
-Bu bağımsız modül **tek bir yeni `structure` dahi tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0 axiom`, `0 opaque`), Faz 48A (`DeformationDefectAlgebra`) ve Faz 41B–42A
-(Atiyah–Buchweitz–Flenner yarı-düzenlilik) motorlarını Abelyen 4-katlılar `A_t` ve 6-katlı
-kaldırması `B_t = A_t × E²` üzerine uygulayarak iki özgün yapısal sonucu kanıtlar:
+This standalone module proves two original structural results **without even defining a single new
+`structure`** (`0 structure`, `0 sorry`, `0 admit`, `0 axiom`, `0 opaque`), by applying the Phase 48A
+(`DeformationDefectAlgebra`) and Phase 41B–42A (Atiyah–Buchweitz–Flenner semiregularity) engines
+to Abelian 4-folds `A_t` and their 6-fold lift `B_t = A_t × E²`:
 
-1. **Bölüm 1 — Evrensel `sl₂` Çift-Derece Körlüğü & Abelyen 4-Katlı Tüm-Rank Duvarı**:
-   - `sl2_sq_eq_half_trace_smul_one` & `sl2_even_semireg_eq_zero`: Her değişmeli `ℚ`-cebiri `R`
-     üzerinde izsiz `Δ, η ∈ sl₂(R)` için `Δ² = (1/2) tr(Δ²) · I₂` ve tüm `k : ℕ` için
-     **`tr(η · Δ^{2k}) = 0`** (özelde 4-katlıda `σ₂ ≡ 0`!).
+1. **Section 1 — Universal `sl₂` Even-Degree Blindness & Abelian 4-Fold All-Rank Wall**:
+   - `sl2_sq_eq_half_trace_smul_one` & `sl2_even_semireg_eq_zero`: Over any commutative `ℚ`-algebra
+     `R`, for traceless `Δ, η ∈ sl₂(R)`, `Δ² = (1/2) tr(Δ²) · I₂` and for all `k : ℕ`,
+     **`tr(η · Δ^{2k}) = 0`** (in particular `σ₂ ≡ 0` on a 4-fold!).
    - `abelianFourfold_allRank_semireg_not_injective` &
-     `abelianFourfold_fullEnd_semireg_not_injective`: Herhangi bir Abelyen 4-katlıda
-     (`h^{0,2} = 6, h^{1,3} = 16, h^{2,4} = 6`), **TÜM ranklar `r ≥ 2`** için Buchweitz–Flenner
-     yarı-düzenlilik haritası `σ_total` enjektif olamaz (`dim ker σ ≥ 2`, `r ≥ 3` için `≥ 26`)!
-   - `k3Prod_semireg_open_window_vs_abelianFourfold_wall`: Keskin karşıtlık — `K3 × K3` üzerinde
-     (`h^{0,2} = 2, h^{1,3} = 40, h^{2,4} = 2`) `r ∈ {2, 3, 4}` tamamen açıktır (`2(r²-1) ≤ 42`).
-   - `sixfold_semireg_exact_window_three_to_five`: 6-katlı `B_t = A_t × E²` üzerinde `r = 2`
-     (`sl₂` kübik körlüğü) ve `r ≥ 6` (güvercin-yuvası `525 > 480`) elenince **tek açık vektör
-     demeti yarı-düzenlilik penceresi tam olarak `r ∈ {3, 4, 5}`**'tir (`120, 225, 360 ≤ 480`)!
-   - `deformationDefect_abelianFourfold_semireg_obstruction_wall`: Faz 48A
-     `DeformationDefectAlgebra` bağlamında Abelyen 4-katlı için `ker D.sigma ≠ ⊥` zorunluluğu.
+     `abelianFourfold_fullEnd_semireg_not_injective`: On any Abelian 4-fold
+     (`h^{0,2} = 6, h^{1,3} = 16, h^{2,4} = 6`), for **ALL ranks `r ≥ 2`**, the Buchweitz–Flenner
+     semiregularity map `σ_total` cannot be injective (`dim ker σ ≥ 2`, and `≥ 26` for `r ≥ 3`)!
+   - `k3Prod_semireg_open_window_vs_abelianFourfold_wall`: Sharp contrast — on `K3 × K3`
+     (`h^{0,2} = 2, h^{1,3} = 40, h^{2,4} = 2`), `r ∈ {2, 3, 4}` is completely open (`2(r²-1) ≤ 42`).
+   - `sixfold_semireg_exact_window_three_to_five`: On the 6-fold `B_t = A_t × E²`, once `r = 2`
+     (`sl₂` cubic blindness) and `r ≥ 6` (pigeonhole `525 > 480`) are eliminated, the **sole open
+     vector bundle semiregularity window is precisely `r ∈ {3, 4, 5}`** (`120, 225, 360 ≤ 480`)!
+   - `deformationDefect_abelianFourfold_semireg_obstruction_wall`: In the Phase 48A
+     `DeformationDefectAlgebra` setting, necessity of `ker D.sigma ≠ ⊥` for an Abelian 4-fold.
 
-2. **Bölüm 2 — `B_t = A_t × E²` Yatay `(1,1)`-Eğrilik Körlüğü & 42D `SU(2,2)`-Yatay Altcebiri**:
-   - `su22HorH11Subspace δ` & `su22HorH11Algebra δ`: 4-katlı Weil ailesinde `A_t` hareket edip
-     `E²` sabit kalırken yatay kalan 5-boyutlu `(1,1)`-uzayı `ℚ · Ω_A ⊕ H^{1,1}(E²)`.
+2. **Section 2 — `B_t = A_t × E²` Horizontal `(1,1)`-Curvature Blindness & 42D `SU(2,2)`-Horizontal Subalgebra**:
+   - `su22HorH11Subspace δ` & `su22HorH11Algebra δ`: The 5-dimensional `(1,1)`-space `ℚ · Ω_A ⊕ H^{1,1}(E²)`
+     that remains horizontal as `A_t` varies in the 4-fold Weil family while `E²` stays fixed.
    - `horizontal_curvature_trace_mem_su22HorH11Algebra` & `horizontal_curvature_blind_to_weil`:
-     Girdileri yatay `(1,1)`-uzayında olan **HERHANGİ** `r × r` eğrilik matrisi `Δ` için tüm
-     `tr(Δ^k)` izleri `E²`-büzmesinde saf Lefschetz (`lefschetzAlgA δ`) içinde kalır, hiçbir
-     sıfırsız Weil sınıfına erişemez ve `weilFormB.1, weilFormB.2` ile `intB` eşleşmesi **0**'dır!
-   - `su22_weilFourfold_exact_identities`: `A_t` üzerinde `Ω_A ∧ w_A = 0`, `w_re · w_im = 0`,
-     `w_re² = w_im² = (1/3) Ω_A⁴`, `(1,1)`-çift açılımı `a_im b_im - a_re b_re = w_re` ve 6-kare
-     özdeşliği `∑ x_i² = -Ω_A²`.
+     For **ANY** `r × r` curvature matrix `Δ` with entries in the horizontal `(1,1)`-space, all traces
+     `tr(Δ^k)` remain in pure Lefschetz (`lefschetzAlgA δ`) under `E²`-contraction, cannot reach any
+     nonzero Weil class, and have `intB` pairing **0** with `weilFormB.1, weilFormB.2`!
+   - `su22_weilFourfold_exact_identities`: On `A_t`, `Ω_A ∧ w_A = 0`, `w_re · w_im = 0`,
+     `w_re² = w_im² = (1/3) Ω_A⁴`, `(1,1)`-pair expansion `a_im b_im - a_re b_re = w_re`, and the
+     6-square identity `∑ x_i² = -Ω_A²`.
    - `su22_horizontal_strictly_larger_than_su33` &
-     `su22_horizontal_weil_class_recovers_full_weilSpace`: 4-katlı Weil ailesinin gerçek yatay
-     altcebiri `SU(2,2)` Markman'ın `SU(3,3)` altcebirini kesin kapsar (`pullA weilReA ∈ SU(2,2)
-     \ SU(3,3)`) ve `SU(2,2)`-yatay herhangi bir Weil sınıfı `W_K(A_t)`'nin tamamını geri kazanır.
+     `su22_horizontal_weil_class_recovers_full_weilSpace`: The true horizontal subalgebra `SU(2,2)` of
+     the 4-fold Weil family strictly contains Markman's `SU(3,3)` subalgebra (`pullA weilReA ∈ SU(2,2)
+     \ SU(3,3)`), and any `SU(2,2)`-horizontal Weil class recovers all of `W_K(A_t)`.
 -/
 
 @[expose] public section
@@ -58,13 +58,13 @@ namespace HodgeConjecture.Research
 open HodgeConjecture.DefectAlgebra
 open scoped BigOperators Matrix
 
--- === BÖLÜM 1: Evrensel sl₂ Çift-Derece Körlüğü & Abelyen 4-Katlı Tüm-Rank Duvarı ===
+-- === SECTION 1: Universal sl₂ Even-Degree Blindness & Abelian 4-Fold All-Rank Wall ===
 
 section AbelianFourfoldSemiregularityWall
 
-/-- **EVRENSEL `sl₂` KARE ÖZDEŞLİĞİ (`sl2_sq_eq_half_trace_smul_one`)**:
-Her değişmeli `ℚ`-cebiri `R` ve izsiz `Δ ∈ sl₂(R)` (`tr Δ = 0`) için
-`Δ² = ((1 / 2 : ℚ) • tr(Δ²)) • I₂` sağlanır. -/
+/-- **UNIVERSAL `sl₂` SQUARE IDENTITY (`sl2_sq_eq_half_trace_smul_one`)**:
+For every commutative `ℚ`-algebra `R` and traceless `Δ ∈ sl₂(R)` (`tr Δ = 0`),
+`Δ² = ((1 / 2 : ℚ) • tr(Δ²)) • I₂` holds. -/
 theorem sl2_sq_eq_half_trace_smul_one {R : Type*} [CommRing R] [Algebra ℚ R]
     (Δ : Matrix (Fin 2) (Fin 2) R) (htr : Matrix.trace Δ = 0) :
     Δ ^ 2 = (((1 / 2 : ℚ) • Matrix.trace (Δ ^ 2)) • (1 : Matrix (Fin 2) (Fin 2) R)) := by
@@ -84,9 +84,9 @@ theorem sl2_sq_eq_half_trace_smul_one {R : Type*} [CommRing R] [Algebra ℚ R]
       ↓reduceIte, Fin.zero_eta, Fin.mk_one, Fin.reduceEq, smul_eq_mul, mul_one, mul_zero, h11] <;>
     ring
 
-/-- **EVRENSEL `sl₂` ÇİFT-DERECE YARI-DÜZENLİLİK KÖRLÜĞÜ (`sl2_even_semireg_eq_zero`)**:
-Her değişmeli `ℚ`-cebiri `R`, her izsiz `Δ, η ∈ sl₂(R)` ve **HER `k : ℕ`** için
-`tr(η · Δ^{2k}) = 0` özdeş olarak sıfırdır! Özelde 4-katlılarda `k = 1` için `σ₂(η) = 0`. -/
+/-- **UNIVERSAL `sl₂` EVEN-DEGREE SEMIREGULARITY BLINDNESS (`sl2_even_semireg_eq_zero`)**:
+For every commutative `ℚ`-algebra `R`, every traceless `Δ, η ∈ sl₂(R)`, and **EVERY `k : ℕ`**,
+`tr(η · Δ^{2k}) = 0` vanishes identically! In particular, `σ₂(η) = 0` for `k = 1` on 4-folds. -/
 theorem sl2_even_semireg_eq_zero {R : Type*} [CommRing R] [Algebra ℚ R]
     (Δ η : Matrix (Fin 2) (Fin 2) R) (hΔ : Matrix.trace Δ = 0) (hη : Matrix.trace η = 0)
     (k : ℕ) :
@@ -102,13 +102,13 @@ theorem sl2_even_semireg_eq_zero {R : Type*} [CommRing R] [Algebra ℚ R]
       rw [pow_succ c m, smul_mul_assoc, mul_smul_comm, one_mul, smul_smul]
   rw [hpow k, mul_smul_comm, mul_one, Matrix.trace_smul, hη, smul_zero]
 
-/-- **ABELYEN 4-KATLI TÜM-RANK YARI-DÜZENLİLİK DUVARI
+/-- **ABELIAN 4-FOLD ALL-RANK SEMIREGULARITY WALL
 (`abelianFourfold_allRank_semireg_not_injective`)**:
-Herhangi bir Abelyen 4-katlıda (`h^{0,2} = 6, h^{1,3} = 16, h^{2,4} = 6`), **HER rank `r ≥ 2`**
-ve `r = 2` durumunda `sl₂` çift-derece körlüğüyle `σ₂ = 0` sağlayan her yarı-düzenlilik haritası
-`σ = (σ₁, σ₂) : sl_r ⊗ H^{0,2}(A) → H^{1,3}(A) × H^{2,4}(A)` için:
-1. `2 ≤ dim_ℚ(ker σ)` (yani `σ` **ASLA enjektif olamaz**!),
-2. `r ≥ 3` için `6(r² - 1) - 22 ≤ dim_ℚ(ker σ)` (özelde `r = 3` için `≥ 26`)! -/
+On any Abelian 4-fold (`h^{0,2} = 6, h^{1,3} = 16, h^{2,4} = 6`), for **EVERY rank `r ≥ 2`**
+and every semiregularity map `σ = (σ₁, σ₂) : sl_r ⊗ H^{0,2}(A) → H^{1,3}(A) × H^{2,4}(A)`
+satisfying `σ₂ = 0` via `sl₂` even-degree blindness when `r = 2`:
+1. `2 ≤ dim_ℚ(ker σ)` (i.e. `σ` can **NEVER be injective**!),
+2. For `r ≥ 3`, `6(r² - 1) - 22 ≤ dim_ℚ(ker σ)` (in particular `≥ 26` for `r = 3`)! -/
 theorem abelianFourfold_allRank_semireg_not_injective
     (r : ℕ) (hr : 2 ≤ r) {V W₁ W₂ : Type*}
     [AddCommGroup V] [Module ℚ V] [Module.Finite ℚ V]
@@ -148,10 +148,10 @@ theorem abelianFourfold_allRank_semireg_not_injective
     have hsq : 9 ≤ r ^ 2 := by nlinarith
     omega
 
-/-- **TAM `End(E) = ℚ·I_r ⊕ sl_r` ÜZERİNDE DE TÜM-RANK DUVARI
+/-- **ALL-RANK WALL EVEN ON THE FULL `End(E) = ℚ·I_r ⊕ sl_r`
 (`abelianFourfold_fullEnd_semireg_not_injective`)**:
-İz parçası (`σ₀ : T ⊕ V → W₀`, `V` üzerinde `0`) dâhil edilse bile, `V = sl_r ⊗ H^{0,2}(A)`
-üzerine kısıtlama her `r ≥ 2` için `2 ≤ dim_ℚ(ker σ_total)` zorlar! -/
+Even when the trace piece (`σ₀ : T ⊕ V → W₀`, vanishing on `V`) is included, restricting to
+`V = sl_r ⊗ H^{0,2}(A)` forces `2 ≤ dim_ℚ(ker σ_total)` for every `r ≥ 2`! -/
 theorem abelianFourfold_fullEnd_semireg_not_injective
     (r : ℕ) (hr : 2 ≤ r) {T V W₀ W₁ W₂ : Type*}
     [AddCommGroup T] [Module ℚ T] [Module.Finite ℚ T]
@@ -187,13 +187,13 @@ theorem abelianFourfold_fullEnd_semireg_not_injective
     exact congrArg (fun z : LinearMap.ker (σ₀.prod (σ₁.prod σ₂)) ↦ z.val.2) hab
   exact le_trans hbase (LinearMap.finrank_le_finrank_of_injective hinj)
 
-/-- **`K3 × K3` AÇIK PENCERESİ vs ABELYEN 4-KATLI DUVARI
+/-- **`K3 × K3` OPEN WINDOW vs. ABELIAN 4-FOLD WALL
 (`k3Prod_semireg_open_window_vs_abelianFourfold_wall`)**:
-1. `K3 × K3` üzerinde (`h^{0,2} = 2, h^{1,3} = 40, h^{2,4} = 2`), `r ∈ {2, 3, 4}` ranklarının
-   tamamı güvercin-yuvası engelini aşar (`6 ≤ 40`, `16 ≤ 42`, `30 ≤ 42`) — Buskin–Huybrechts
-   Mukai demetlerinin neden `K3 × K3`'te çalışabildiğinin nicel açıklaması!
-2. Buna karşılık Abelyen 4-katlılarda (`h^{0,2} = 6, h^{1,3} = 16, h^{2,4} = 6`) hiçbir `r ≥ 2`
-   açık kalmaz (`r = 2`: `18 > 16`; `r ≥ 3`: `6(r² - 1) ≥ 48 > 22`)! -/
+1. On `K3 × K3` (`h^{0,2} = 2, h^{1,3} = 40, h^{2,4} = 2`), all ranks `r ∈ {2, 3, 4}` bypass the
+   pigeonhole obstruction (`6 ≤ 40`, `16 ≤ 42`, `30 ≤ 42`) — a quantitative explanation of why
+   Buskin–Huybrechts Mukai bundles can work on `K3 × K3`!
+2. In contrast, on Abelian 4-folds (`h^{0,2} = 6, h^{1,3} = 16, h^{2,4} = 6`), no `r ≥ 2` remains
+   open (`r = 2`: `18 > 16`; `r ≥ 3`: `6(r² - 1) ≥ 48 > 22`)! -/
 theorem k3Prod_semireg_open_window_vs_abelianFourfold_wall :
     (2 * (2 ^ 2 - 1) ≤ 40 ∧ 2 * (3 ^ 2 - 1) ≤ 40 + 2 ∧ 2 * (4 ^ 2 - 1) ≤ 40 + 2) ∧
     (40 + 2 < 2 * (5 ^ 2 - 1)) ∧
@@ -202,12 +202,12 @@ theorem k3Prod_semireg_open_window_vs_abelianFourfold_wall :
   have hsq : 9 ≤ r ^ 2 := by nlinarith
   omega
 
-/-- **6-KATLI `B_t = A_t × E²` TEK AÇIK RANK PENCERESİ `r ∈ {3, 4, 5}`
+/-- **6-FOLD `B_t = A_t × E²` SOLE OPEN RANK WINDOW `r ∈ {3, 4, 5}`
 (`sixfold_semireg_exact_window_three_to_five`)**:
-Abelyen 6-katlı `B_t = A_t × E²` üzerinde (`h^{0,2} = 15`, hedef toplamı `120+225+120+15 = 480`):
-1. `r = 2`: Her değişmeli halkada `sl₂` kübik izi sıfırdır (`tr(Δ³) = 0`), Weil `(3,3)` körüdür!
-2. `r ∈ {3, 4, 5}`: Güvercin-yuvası engeli yoktur (`120, 225, 360 ≤ 480`)!
-3. `r ≥ 6`: `15(r² - 1) ≥ 525 > 480` güvercin-yuvası duvarı zorunlu çekirdek doğurur (`≥ 45`)! -/
+On the Abelian 6-fold `B_t = A_t × E²` (`h^{0,2} = 15`, target total `120+225+120+15 = 480`):
+1. `r = 2`: Over any commutative ring, the `sl₂` cubic trace vanishes (`tr(Δ³) = 0`), blind to Weil `(3,3)`!
+2. `r ∈ {3, 4, 5}`: No pigeonhole obstruction (`120, 225, 360 ≤ 480`)!
+3. `r ≥ 6`: `15(r² - 1) ≥ 525 > 480` pigeonhole wall forces a nontrivial kernel (`≥ 45`)! -/
 theorem sixfold_semireg_exact_window_three_to_five :
     (∀ (Δ : Matrix (Fin 2) (Fin 2) EvenCohB), Matrix.trace Δ = 0 →
       Matrix.trace (Δ ^ 3) = 0) ∧
@@ -222,12 +222,12 @@ theorem sixfold_semireg_exact_window_three_to_five :
   · have hsq : 36 ≤ r ^ 2 := by nlinarith
     omega
 
-/-- **FAZ 48A `DeformationDefectAlgebra` BAĞLANTISI
+/-- **PHASE 48A `DeformationDefectAlgebra` CONNECTION
 (`deformationDefect_abelianFourfold_semireg_obstruction_wall`)**:
-Engel uzayı bir Abelyen 4-katlının rank `r ≥ 2` demetinin izsiz engel uzayını (`dim = 6(r²-1)`)
-taşıyan ve yarı-düzenliliği `H^{1,3} × H^{2,4}` (`16 + 6`, `r = 2` için `σ₂ = 0`) olan hiçbir
-`DeformationDefectAlgebra`'da `D.sigma` enjektif olamaz (`LinearMap.ker D.sigma ≠ ⊥`,
-`2 ≤ dim_ℚ(ker D.sigma)`). -/
+In any `DeformationDefectAlgebra` whose obstruction space carries the traceless obstruction space
+(`dim = 6(r²-1)`) of a rank `r ≥ 2` bundle on an Abelian 4-fold and whose semiregularity maps to
+`H^{1,3} × H^{2,4}` (`16 + 6`, with `σ₂ = 0` for `r = 2`), `D.sigma` cannot be injective
+(`LinearMap.ker D.sigma ≠ ⊥`, `2 ≤ dim_ℚ(ker D.sigma)`). -/
 theorem deformationDefect_abelianFourfold_semireg_obstruction_wall
     (D : DeformationDefectAlgebra.{0}) (r : ℕ) (hr : 2 ≤ r)
     {W₁ W₂ : Type}
@@ -259,7 +259,7 @@ theorem deformationDefect_abelianFourfold_semireg_obstruction_wall
 
 end AbelianFourfoldSemiregularityWall
 
--- === BÖLÜM 2: B_t = A_t × E² Yatay (1,1)-Eğrilik Körlüğü & 42D SU(2,2)-Yatay Altcebiri ===
+-- === SECTION 2: B_t = A_t × E² Horizontal (1,1)-Curvature Blindness & 42D SU(2,2)-Horizontal Subalgebra ===
 
 section SU22HorizontalCurvatureBlindness
 
@@ -314,8 +314,8 @@ lemma pullA_weilFormA_mem_even :
   rw [heq]
   exact hpm _ _ (hpair 0 1 2 3 1 1) (hpair 4 5 6 7 (-1) (-1))
 
-/-- `B_t = A_t × E²` üzerinde 4-katlı Weil (`SU(2,2)`) ailesi boyunca yatay kalan 5-boyutlu
-`(1,1)`-Hodge altuzayı `ℚ · Ω_A(δ) ⊕ H^{1,1}(E²) ≤ EvenCohB`. -/
+/-- The 5-dimensional `(1,1)`-Hodge subspace `ℚ · Ω_A(δ) ⊕ H^{1,1}(E²) ≤ EvenCohB` on `B_t = A_t × E²`
+that remains horizontal along the 4-fold Weil (`SU(2,2)`) family. -/
 def su22HorH11Subspace (δ : ℚ) : Submodule ℚ EvenCohB :=
   Submodule.span ℚ
     { (⟨pullA (kahlerA δ), pullA_kahlerA_mem_even δ⟩ : EvenCohB),
@@ -324,18 +324,18 @@ def su22HorH11Subspace (δ : ℚ) : Submodule ℚ EvenCohB :=
       ⟨pullE reG25E, pullE_reG25E_mem_even⟩,
       ⟨pullE imG25E, pullE_imG25E_mem_even⟩ }
 
-/-- Yatay `(1,1)`-uzayının `EvenCohB` içinde ürettiği altcebir (`Algebra.adjoin ℚ`). -/
+/-- The subalgebra generated in `EvenCohB` by the horizontal `(1,1)`-space (`Algebra.adjoin ℚ`). -/
 def su22HorH11Algebra (δ : ℚ) : Subalgebra ℚ EvenCohB :=
   Algebra.adjoin ℚ (su22HorH11Subspace δ : Set EvenCohB)
 
-/-- `A_t` üzerinde `Ω_A(δ)` tarafından üretilen saf Lefschetz altcebiri `K_A(δ) ≤ CohA`. -/
+/-- The pure Lefschetz subalgebra `K_A(δ) ≤ CohA` generated by `Ω_A(δ)` on `A_t`. -/
 def lefschetzAlgA (δ : ℚ) : Subalgebra ℚ CohA :=
   Algebra.adjoin ℚ {kahlerA δ}
 
-/-- **YATAY EĞRİLİK İZ KAPALILIĞI (`horizontal_curvature_trace_mem_su22HorH11Algebra`)**:
-Girdileri 5-boyutlu `SU(2,2)`-yatay `(1,1)`-uzayı `su22HorH11Subspace δ` içinde olan **HERHANGİ**
-rank `r` eğrilik matrisi `Δ : Matrix (Fin r) (Fin r) EvenCohB` için her `k : ℕ` kuvvetinin izi
-`tr(Δ^k)` daima `su22HorH11Algebra δ` altcebirinde kalır! -/
+/-- **HORIZONTAL CURVATURE TRACE CLOSURE (`horizontal_curvature_trace_mem_su22HorH11Algebra`)**:
+For **ANY** rank `r` curvature matrix `Δ : Matrix (Fin r) (Fin r) EvenCohB` with entries in the
+5-dimensional `SU(2,2)`-horizontal `(1,1)`-space `su22HorH11Subspace δ`, the trace `tr(Δ^k)` of every
+power `k : ℕ` always remains inside the subalgebra `su22HorH11Algebra δ`! -/
 theorem horizontal_curvature_trace_mem_su22HorH11Algebra (δ : ℚ) {r : ℕ}
     (Δ : Matrix (Fin r) (Fin r) EvenCohB) (hΔ : ∀ i j, Δ i j ∈ su22HorH11Subspace δ) (k : ℕ) :
     Matrix.trace (Δ ^ k) ∈ su22HorH11Algebra δ := by
@@ -366,7 +366,7 @@ private lemma lefschetzAlgA_pullA_mem_even (δ : ℚ) {a : CohA} (ha : a ∈ lef
   · intro x y _ _ hx hy; rw [map_add]; exact add_mem hx hy
   · intro x y _ _ hx hy; rw [map_mul]; exact mul_mem hx hy
 
-/-- Yardımcı Künneth altmodülü ve altcebiri:
+/-- Helper Künneth submodule and subalgebra:
 `Span { pullA a * pullE b | a ∈ lefschetzAlgA δ, b : CohE }`. -/
 private def lefschetzAKunnethMod (δ : ℚ) : Submodule ℚ CohB :=
   Submodule.span ℚ { z : CohB | ∃ a ∈ lefschetzAlgA δ, ∃ b : CohE, z = pullA a * pullE b }
@@ -434,7 +434,7 @@ private lemma contractE2_mem_lefschetzAlgA_of_mem_kunneth (δ : ℚ) {z : CohB}
   rw [contractE2_pullA_mul_pullE]
   exact Subalgebra.smul_mem _ ha _
 
-/-- `Finset (Fin 12)` altkümesinin `A_t` (`0..7`) ve `E²` (`8..11`) iz düşümleri. -/
+/-- Projections of a `Finset (Fin 12)` subset onto `A_t` (`0..7`) and `E²` (`8..11`). -/
 private def restrictFin8 (S : Finset (Fin 12)) : Finset (Fin 8) :=
   S.preimage (Fin.castAdd 4) (fun _ _ _ _ h ↦ Fin.castAdd_injective 8 4 h)
 
@@ -815,7 +815,7 @@ private lemma intB_kunneth_mul_weilFormB (δ : ℚ) {z : CohB} (hz : z ∈ lefsc
       · rw [map_add, add_mul, add_mul, map_add, (hx b).1, (hy b).1, add_zero]
       · rw [map_add, add_mul, add_mul, map_add, (hx b).2, (hy b).2, add_zero]
     · intro x y hx hy ihx _ b
-      -- Eğer `y ∈ Algebra.adjoin ℚ {kahlerA δ}` ise `y = q·1 + kahlerA δ * w` şeklinde yazılır!
+      -- If `y ∈ Algebra.adjoin ℚ {kahlerA δ}`, then `y` can be written in the form `y = q·1 + kahlerA δ * w`!
       have hy_split : ∀ u ∈ lefschetzAlgA δ, ∃ q : ℚ, ∃ w : CohA,
           u = q • (1 : CohA) + kahlerA δ * w := by
         intro u hu
@@ -953,8 +953,7 @@ private lemma kahlerA_pow_five (δ : ℚ) : (kahlerA δ) ^ 5 = 0 := by
     obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le hv3
     rw [hm, pow_add, h2cd, zero_mul, mul_zero, zero_mul]
 
-/-- Yardımcı: `lefschetzAlgA δ` içindeki her eleman `c₀·1 + c₁·Ω + c₂·Ω² + c₃·Ω³ + c₄·Ω⁴`
-şeklindedir. -/
+/-- Helper: Every element in `lefschetzAlgA δ` has the form `c₀·1 + c₁·Ω + c₂·Ω² + c₃·Ω³ + c₄·Ω⁴`. -/
 private lemma mem_lefschetzAlgA_iff (δ : ℚ) {x : CohA} (hx : x ∈ lefschetzAlgA δ) :
     ∃ c₀ c₁ c₂ c₃ c₄ : ℚ,
       x = c₀ • (1 : CohA) + c₁ • kahlerA δ + c₂ • (kahlerA δ) ^ 2 +
@@ -1018,8 +1017,8 @@ private lemma mem_lefschetzAlgA_iff (δ : ℚ) {x : CohA} (hx : x ∈ lefschetzA
   rcases hr₄ with ⟨c₄, rfl⟩
   exact ⟨c₀, c₁, c₂, c₃, c₄, by abel⟩
 
-/-- Derece-`2k` homojenlik için yardımcı: `eA`'ların `m`-katlı çarpımı `m` boyutlu kümeler dışında
-sıfır koordinat verir. -/
+/-- Helper for degree-`2k` homogeneity: an `m`-fold product of `eA`'s gives zero coordinates outside
+sets of size `m`. -/
 private lemma extCoord8_eq_zero_of_card_ne {m : ℕ} (L : List (Fin 8)) (hL : L.length = m)
     (S : Finset (Fin 8)) (hS : S.card ≠ m) :
     extCoord 8 (L.map eA).prod S = 0 := by
@@ -1078,8 +1077,8 @@ private lemma extCoord8_fourProd_eq_zero_of_notMem (a b c d : Fin 8) (S : Finset
     · simp
   · rfl
 
-/-- **WEİL UZAYI SAF LEFSCHETZ ALTCEBİRİNDEN AYRILIKTIR (`weilSpaceA_disjoint_lefschetzAlgA`)**:
-Her `δ ∈ ℚ` ve `(c, d) ∈ ℚ²` için `c • weilReA + d • weilImA ∈ lefschetzAlgA δ → c = 0 ∧ d = 0`! -/
+/-- **THE WEIL SPACE IS DISJOINT FROM THE PURE LEFSCHETZ SUBALGEBRA (`weilSpaceA_disjoint_lefschetzAlgA`)**:
+For every `δ ∈ ℚ` and `(c, d) ∈ ℚ²`, `c • weilReA + d • weilImA ∈ lefschetzAlgA δ → c = 0 ∧ d = 0`! -/
 theorem weilSpaceA_disjoint_lefschetzAlgA (δ : ℚ) (c d : ℚ)
     (hmem : c • weilReA + d • weilImA ∈ lefschetzAlgA δ) :
     c = 0 ∧ d = 0 := by
@@ -1124,7 +1123,7 @@ theorem weilSpaceA_disjoint_lefschetzAlgA (δ : ℚ) (c d : ℚ)
       exact hdeg_mul ih hK1
   have hK3 : (kahlerA δ) ^ 3 ∈ degSub 6 := hKpow 3
   have hK4 : (kahlerA δ) ^ 4 ∈ degSub 8 := hKpow 4
-  -- 1) Derece-4 Finset s1 = {0, 2, 4, 6} ve s2 = {0, 2, 4, 7} üzerinde koordinat değerlendirmesi:
+  -- 1) Coordinate evaluation on degree-4 Finsets s1 = {0, 2, 4, 6} and s2 = {0, 2, 4, 7}:
   let s1 : Finset (Fin 8) := {0, 2, 4, 6}
   let s2 : Finset (Fin 8) := {0, 2, 4, 7}
   have hwA_prod_s : ∀ (i j : Fin 4),
@@ -1245,14 +1244,14 @@ theorem weilSpaceA_disjoint_lefschetzAlgA (δ : ℚ) (c d : ℚ)
     linarith
   exact ⟨hc0, hd0⟩
 
-/-- **YATAY EĞRİLİK KÖRLÜĞÜ TEOREMİ (`horizontal_curvature_blind_to_weil`)**:
-`B_t = A_t × E²` üzerinde girdileri 5-boyutlu `SU(2,2)`-yatay `(1,1)`-uzayı
-`su22HorH11Subspace δ` içinde olan **HERHANGİ** rank `r` eğrilik matrisi `Δ` ve her `k : ℕ` için:
-1. Her `ν : CohE` için `contractE2 (tr(Δ^k)) ν ∈ lefschetzAlgA δ` (saf Lefschetz — hiçbir
-   sıfırsız Weil sınıfı `c • weilReA + d • weilImA` ile çakışamaz!),
-2. `intB (tr(Δ^k) * weilFormB.1) = 0` ve `intB (tr(Δ^k) * weilFormB.2) = 0`!
-Dolayısıyla Weil sınıfını yakalayan bir demetin Atiyah/eğrilik matrisi `Δ`, özel lif `B₀` üzerinde
-**yatay-olmayan `(1,1)`-sınıfları** kullanmak zorundadır! -/
+/-- **HORIZONTAL CURVATURE BLINDNESS THEOREM (`horizontal_curvature_blind_to_weil`)**:
+On `B_t = A_t × E²`, for **ANY** rank `r` curvature matrix `Δ` with entries in the 5-dimensional
+`SU(2,2)`-horizontal `(1,1)`-space `su22HorH11Subspace δ` and every `k : ℕ`:
+1. For every `ν : CohE`, `contractE2 (tr(Δ^k)) ν ∈ lefschetzAlgA δ` (pure Lefschetz — cannot
+   coincide with any nonzero Weil class `c • weilReA + d • weilImA`!),
+2. `intB (tr(Δ^k) * weilFormB.1) = 0` and `intB (tr(Δ^k) * weilFormB.2) = 0`!
+Consequently, the Atiyah/curvature matrix `Δ` of a bundle capturing a Weil class must use
+**non-horizontal `(1,1)`-classes** over the special fiber `B₀`! -/
 theorem horizontal_curvature_blind_to_weil (δ : ℚ) {r : ℕ}
     (Δ : Matrix (Fin r) (Fin r) EvenCohB) (hΔ : ∀ i j, Δ i j ∈ su22HorH11Subspace δ) (k : ℕ) :
     (∀ ν : CohE, contractE2 (Matrix.trace (Δ ^ k)).val ν ∈ lefschetzAlgA δ) ∧
@@ -1269,14 +1268,14 @@ theorem horizontal_curvature_blind_to_weil (δ : ℚ) {r : ℕ}
   refine ⟨hcont, fun ν c d heq ↦ ?_, hint.1, hint.2⟩
   exact weilSpaceA_disjoint_lefschetzAlgA δ c d (heq ▸ hcont ν)
 
-/-- **4-KATLI WEİL KUADRATİK & 6-KARE ÖZDEŞLİKLERİ (`su22_weilFourfold_exact_identities`)**:
-`A_t` üzerinde `w_K = (weilReA, weilImA)` ve özel lif `A₀` `(1,1)`-çiftleri
-`a = g₀∧g₃, b = g₁∧g₄, c = Re(g₀∧g₄), d = Re(g₁∧g₃), e = Re(g₀∧ḡ₁), f = Re(g₃∧ḡ₄)` için:
-1. Kähler ilkelliği: her `δ ∈ ℚ` için `kahlerA δ * weilReA = 0 ∧ kahlerA δ * weilImA = 0`,
-2. Karesel özdeşlikler: `weilReA * weilImA = 0`, `weilReA² = weilImA² = (1/3) • (kahlerA 1)⁴`,
-3. Özel-lif `(1,1)`-açılımı: `a_im * b_im - a_re * b_re = weilReA` ve
+/-- **4-FOLD WEIL QUADRATIC & 6-SQUARE IDENTITIES (`su22_weilFourfold_exact_identities`)**:
+On `A_t`, for `w_K = (weilReA, weilImA)` and special-fiber `A₀` `(1,1)`-pairs
+`a = g₀∧g₃, b = g₁∧g₄, c = Re(g₀∧g₄), d = Re(g₁∧g₃), e = Re(g₀∧ḡ₁), f = Re(g₃∧ḡ₄)`:
+1. Kähler primitivity: for every `δ ∈ ℚ`, `kahlerA δ * weilReA = 0 ∧ kahlerA δ * weilImA = 0`,
+2. Quadratic identities: `weilReA * weilImA = 0`, `weilReA² = weilImA² = (1/3) • (kahlerA 1)⁴`,
+3. Special-fiber `(1,1)`-expansion: `a_im * b_im - a_re * b_re = weilReA` and
    `-(a_re * b_im + a_im * b_re) = weilImA`,
-4. Altı-kare özdeşliği: `a_re² + b_re² + c_re² + d_re² + e_re² + f_re² = -((kahlerA 1)²)`. -/
+4. Six-square identity: `a_re² + b_re² + c_re² + d_re² + e_re² + f_re² = -((kahlerA 1)²)`. -/
 theorem su22_weilFourfold_exact_identities :
     let a := cmulA (eA 0, eA 1) (eA 4, -eA 5)
     let b := cmulA (eA 2, eA 3) (eA 6, -eA 7)
@@ -1312,7 +1311,7 @@ theorem su22_weilFourfold_exact_identities :
       rw [hc, h3]
     rw [sq, add_mul, mul_add, mul_add, h1, h2, h3, h4, zero_add, add_zero, neg_smul, two_smul]
     abel
-  -- 4) Altı-kare özdeşliği:
+  -- 4) Six-square identity:
   have hsix : a.1 ^ 2 + b.1 ^ 2 + c_re ^ 2 + d_re ^ 2 + e_re ^ 2 + f_re ^ 2 =
       -((kahlerA 1) ^ 2) := by
     have ha1 : a.1 = eA 0 * eA 4 + eA 1 * eA 5 := by dsimp only [a, cmulA]; noncomm_ring
@@ -1329,7 +1328,7 @@ theorem su22_weilFourfold_exact_identities :
     simp only [add_mul, mul_add, wA_sq_zero, zero_add, add_zero]
     rw [wA_comm 1 0, wA_comm 2 0, wA_comm 3 0, wA_comm 2 1, wA_comm 3 1, wA_comm 3 2]
     simp only [neg_smul, two_smul]; abel
-  -- 3) (1,1)-çift açılımı: cmulA a b = -weilFormA!
+  -- 3) (1,1)-pair expansion: cmulA a b = -weilFormA!
   have hab_weil : cmulA a b = -weilFormA := by
     have hcmA_assoc : ∀ x y z : CohA × CohA, cmulA (cmulA x y) z = cmulA x (cmulA y z) := by
       intro x y z; ext <;> dsimp only [cmulA] <;> noncomm_ring
@@ -1366,7 +1365,7 @@ theorem su22_weilFourfold_exact_identities :
     dsimp only [cmulA, Prod.snd_neg] at h
     change -(a.1 * b.2 + a.2 * b.1) = weilFormA.2
     rw [h, neg_neg]
-  -- 1) Kähler ilkelliği: `kahlerA δ * weilReA = 0 ∧ kahlerA δ * weilImA = 0`
+  -- 1) Kähler primitivity: `kahlerA δ * weilReA = 0 ∧ kahlerA δ * weilImA = 0`
   have hprim : ∀ δ : ℚ, kahlerA δ * weilReA = 0 ∧ kahlerA δ * weilImA = 0 := by
     intro δ
     have hwA_comm_all : ∀ k : Fin 4, ∀ y : CohA, wA k * y = y * wA k := fun k y ↦
@@ -1415,7 +1414,7 @@ theorem su22_weilFourfold_exact_identities :
     constructor
     · simp only [add_mul, smul_mul_assoc, hk0.1, hk1.1, hk2.1, hk3.1, smul_zero, add_zero]
     · simp only [add_mul, smul_mul_assoc, hk0.2, hk1.2, hk2.2, hk3.2, smul_zero, add_zero]
-  -- 2) Karesel özdeşlikler: `cmulA weilFormA weilFormA = 0` ve eşlenik çarpımı `16 • volA`!
+  -- 2) Quadratic identities: `cmulA weilFormA weilFormA = 0` and conjugate product `16 • volA`!
   have hquad : weilReA * weilImA = 0 ∧ weilReA * weilReA = weilImA * weilImA ∧
       weilReA * weilReA = (1 / 3 : ℚ) • (kahlerA 1) ^ 4 := by
     have hcmA_assoc : ∀ x y z : CohA × CohA, cmulA (cmulA x y) z = cmulA x (cmulA y z) := by
@@ -1464,7 +1463,7 @@ theorem su22_weilFourfold_exact_identities :
       dsimp only [cmulA, Prod.snd_zero] at h2
       have hcommA : weilImA * weilReA = weilReA * weilImA := by
         have hmem : weilImA ∈ evenSubalgebra 8 := by
-          -- `pullA` yerine doğrudan `a.1, a.2, b.1, b.2 ∈ evenSubalgebra 8` kullan!
+          -- Use `a.1, a.2, b.1, b.2 ∈ evenSubalgebra 8` directly instead of `pullA`!
           have he2 : ∀ i j : Fin 8, eA i * eA j ∈ evenSubalgebra 8 := fun i j ↦
             Algebra.subset_adjoin ⟨i, j, rfl⟩
           rw [← h3_im]
@@ -1486,7 +1485,7 @@ theorem su22_weilFourfold_exact_identities :
       rw [hcommA] at h2
       have h2' : (2 : ℚ) • (weilReA * weilImA) = 0 := by rw [two_smul]; exact h2
       exact (smul_eq_zero.mp h2').resolve_left (by norm_num)
-    -- Eşlenik çarpımı: `weilReA² + weilImA² = 16 • (wA 0 * wA 1 * wA 2 * wA 3)`!
+    -- Conjugate product: `weilReA² + weilImA² = 16 • (wA 0 * wA 1 * wA 2 * wA 3)`!
     have hconj : weilReA * weilReA + weilImA * weilImA =
         (16 : ℚ) • (wA 0 * wA 1 * wA 2 * wA 3) := by
       set g0 : CohA × CohA := (eA 0, eA 1)
@@ -1582,26 +1581,26 @@ theorem su22_weilFourfold_exact_identities :
     exact hdiv
   exact ⟨hprim, hquad, ⟨h3_re, h3_im⟩, hsix⟩
 
-/-- Markman 6-katlı `SU(3,3)`-yatay çift-derece altcebiri (`Ω_B(δ), weilFormB.1, weilFormB.2`). -/
+/-- Markman 6-fold `SU(3,3)`-horizontal even-degree subalgebra (`Ω_B(δ), weilFormB.1, weilFormB.2`). -/
 def su33HorizontalAlgebra (δ : ℚ) : Subalgebra ℚ EvenCohB :=
   Algebra.adjoin ℚ
     { (⟨kahlerB δ, kahlerB_mem_even δ⟩ : EvenCohB),
       ⟨weilFormB.1, weilFormB_mem_even.1⟩,
       ⟨weilFormB.2, weilFormB_mem_even.2⟩ }
 
-/-- 4-katlı Weil ailesi için gerçek `SU(2,2)`-yatay çift-derece altcebiri (`su22HorH11Subspace δ`
-artı `pullA weilReA, pullA weilImA`). -/
+/-- Real `SU(2,2)`-horizontal even-degree subalgebra for the 4-fold Weil family (`su22HorH11Subspace δ`
+plus `pullA weilReA, pullA weilImA`). -/
 def su22FullHorizontalAlgebra (δ : ℚ) : Subalgebra ℚ EvenCohB :=
   Algebra.adjoin ℚ
     ((su22HorH11Subspace δ : Set EvenCohB) ∪
       { (⟨pullA weilReA, pullA_weilFormA_mem_even.1⟩ : EvenCohB),
         ⟨pullA weilImA, pullA_weilFormA_mem_even.2⟩ })
 
-/-- **`SU(2,2)`-YATAY ALTCEBİRİ `SU(3,3)`-YATAY ALTCEBİRİNİ KESİN KAPSAR
+/-- **THE `SU(2,2)`-HORIZONTAL SUBALGEBRA STRICTLY CONTAINS THE `SU(3,3)`-HORIZONTAL SUBALGEBRA
 (`su22_horizontal_strictly_larger_than_su33`)**:
-Her `δ ∈ ℚ` için `su33HorizontalAlgebra δ < su22FullHorizontalAlgebra δ`!
-Özelde 4-katlı Weil sınıfı `pullA weilReA` doğrudan `SU(2,2)`-yatay altcebirinin derece-2
-elemanıdır, oysa Markman'ın `SU(3,3)` altcebirinde yer almaz! -/
+For every `δ ∈ ℚ`, `su33HorizontalAlgebra δ < su22FullHorizontalAlgebra δ`!
+In particular, the 4-fold Weil class `pullA weilReA` is directly a degree-2 element of the
+`SU(2,2)`-horizontal subalgebra, whereas it does not lie in Markman's `SU(3,3)` subalgebra! -/
 theorem su22_horizontal_strictly_larger_than_su33 (δ : ℚ) :
     su33HorizontalAlgebra δ ≤ su22FullHorizontalAlgebra δ ∧
     (⟨pullA weilReA, pullA_weilFormA_mem_even.1⟩ : EvenCohB) ∈ su22FullHorizontalAlgebra δ ∧
@@ -1647,7 +1646,7 @@ theorem su22_horizontal_strictly_larger_than_su33 (δ : ℚ) :
       rw [h2]
       exact add_mem (mul_mem hwRe_mem (hmem_h11 _ (Submodule.subset_span (by simp))))
         (mul_mem hwIm_mem (hmem_h11 _ (Submodule.subset_span (by simp))))
-  -- Kesin dışlanma: `volE := eE 0 * eE 1 * eE 2 * eE 3` büzmesi `su33`'ü `lefschetzAlgA`'ya yollar!
+  -- Strict exclusion: the contraction `volE := eE 0 * eE 1 * eE 2 * eE 3` sends `su33` into `lefschetzAlgA`!
   let volE : CohE := eE 0 * eE 1 * eE 2 * eE 3
   have hE_vol : ∀ a : Fin 4, eE a * volE = 0 := by
     intro a
@@ -1756,14 +1755,14 @@ theorem su22_horizontal_strictly_larger_than_su33 (δ : ℚ) :
     exact one_ne_zero h0.1
   exact ⟨hle, hwRe_mem, hnot, lt_of_le_of_ne hle fun h ↦ hnot (h ▸ hwRe_mem)⟩
 
-/-- **`SU(2,2)`-YATAY WEİL SINIFININ TAM `W_K(A_t)` GERİ KAZANIMI
+/-- **FULL `W_K(A_t)` RECOVERY FROM THE `SU(2,2)`-HORIZONTAL WEIL CLASS
 (`su22_horizontal_weil_class_recovers_full_weilSpace`)**:
-`B_t = A_t × E²` üzerinde herhangi bir cebirsel altuzay `AlgB ≤ CohB` (`E²`-büzmeleri `AlgA`
-içine düşen):
-1. `SU(2,2)`-yatay `pullA weilReA` ve `pullA weilImA` sınıflarını içeriyorsa (`volE` büzmesiyle),
-   VEYA
-2. `weilFormB.2` sınıfını içeriyorsa (`imG25E, reG25E` büzmeleriyle),
-her iki durumda da `weilSpaceA ≤ AlgA` (tüm 2-boyutlu Weil uzayı cebirseldir)! -/
+For any algebraic subspace `AlgB ≤ CohB` on `B_t = A_t × E²` (whose `E²`-contractions fall into
+`AlgA`):
+1. if it contains the `SU(2,2)`-horizontal classes `pullA weilReA` and `pullA weilImA` (via the `volE` contraction),
+   OR
+2. if it contains the class `weilFormB.2` (via the `imG25E, reG25E` contractions),
+in either case `weilSpaceA ≤ AlgA` (the entire 2-dimensional Weil space is algebraic)! -/
 theorem su22_horizontal_weil_class_recovers_full_weilSpace
     (AlgB : Submodule ℚ CohB) (AlgA : Submodule ℚ CohA)
     (hCont : ∀ γ ∈ AlgB, ∀ ν : CohE, contractE2 γ ν ∈ AlgA)

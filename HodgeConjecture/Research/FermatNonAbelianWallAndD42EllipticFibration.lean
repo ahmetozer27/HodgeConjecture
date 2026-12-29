@@ -9,47 +9,45 @@ public import HodgeConjecture.Research.FermatSuperHardAbelianQuotientWall
 public import Mathlib.GroupTheory.Perm.Sign
 
 /-!
-# Faz 50D: Fermat Tam Abelyen-Olmayan `μ_d⁶ ⋉ S₆` `H^{4,0}` Duvarı (`d = 60, 78`) &
-# `d = 42` #2 CRT Derece-7 İndirgemesi + `j = 1728` Weierstrass Eliptik Liflenmesi
+# Phase 50D: Fermat Full Non-Abelian `μ_d⁶ ⋉ S₆` `H^{4,0}` Wall (`d = 60, 78`) &
+# `d = 42` #2 CRT Degree-7 Reduction + `j = 1728` Weierstrass Elliptic Fibration
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0 axiom`, `0 opaque`), Faz 49D'nin Abelyen bölüm `H^{4,0}` duvarını Fermat 4-katlısının
-**tüm monomiyal otomorfizma grubu `Aut_mon(X_d^4) = μ_d⁶ ⋉ S₆`** (koordinat permütasyonları dâhil!)
-üzerine genişletir ve `d = 42` #2 (`(2, 3, 16, 33, 36, 36)`) için Çin Kalanlar Teoremi ile açık
-`j = 1728` (`ℤ[i]`-CM) Weierstrass eliptik liflenmesini kanıtlar:
+Without defining **any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0 axiom`, `0 opaque`), this standalone research module extends Phase 49D's Abelian quotient `H^{4,0}` wall
+to the **full monomial automorphism group `Aut_mon(X_d^4) = μ_d⁶ ⋉ S₆`** of the Fermat 4-fold (including coordinate permutations!)
+and proves an explicit `j = 1728` (`ℤ[i]`-CM) Weierstrass elliptic fibration via the Chinese Remainder Theorem
+for `d = 42` #2 (`(2, 3, 16, 33, 36, 36)`):
 
-1. **Bölüm 1 — Monomiyal Otomorfizma Grubu `μ_D⁶ ⋉ S₆` İşaretli `H^{4,0}` Özdeğer Yasası**:
-   - `IsLineStabMonomialAut D α σ c`: `σ ∈ S₆`, `c : Fin 6 → ℕ` çiftinin `ℂ • Ω_α` doğrusunu
-     sabitleme koşulu (`α (σ i) % D = α i % D` ve `sgn(σ) · ζ^{c·α} = 1`, `c·α ≡ 0` veya `D/2`).
+1. **Section 1 — Monomial Automorphism Group `μ_D⁶ ⋉ S₆` Signed `H^{4,0}` Eigenvalue Law**:
+   - `IsLineStabMonomialAut D α σ c`: condition for a pair `σ ∈ S₆`, `c : Fin 6 → ℕ` to fix
+     the line `ℂ • Ω_α` (`α (σ i) % D = α i % D` and `sgn(σ) · ζ^{c·α} = 1`, `c·α ≡ 0` or `D/2`).
    - `monomialAut_eigenvalue_on_multiple` &
      **`fermat_nonAbelian_oddMultiple_survives_all_lineStab`**:
-     Her çift `D` ve her **tek** `k` (`k % 2 = 1`) için, `ℂ • Ω_α`'yı sabitleyen Abelyen VEYA
-     Abelyen-olmayan **HİÇBİR** `(σ, c) ∈ μ_D⁶ ⋉ S₆` elemanı `k • α` katını öldüremez!
-   - `fermat_nonAbelian_trivialS6Stab_survives_all_orbitStab`: Galois-yörünge `S₆`-sabitleyicisi
-     triviyal (`{id}`) olduğunda her `Y_max` `H^{4,0}` tanığı tüm `μ_D⁶ ⋉ S₆` altında sağ kalır.
+     For every even `D` and every **odd** `k` (`k % 2 = 1`), **NO** Abelian OR
+     non-Abelian element `(σ, c) ∈ μ_D⁶ ⋉ S₆` fixing `ℂ • Ω_α` can kill the multiple `k • α`!
+   - `fermat_nonAbelian_trivialS6Stab_survives_all_orbitStab`: when the Galois-orbit `S₆`-stabilizer
+     is trivial (`{id}`), every `Y_max` `H^{4,0}` witness survives under all of `μ_D⁶ ⋉ S₆`.
 
-2. **Bölüm 2 — Gerçek Ultra-Sert `d = 60` ve `d = 78` Tam Abelyen-Olmayan `H^{4,0}` Duvarı**:
-   - **`fermat_d60_ultraHard_fullNonAbelian_topForm_wall`**: `d = 60: (1, 1, 41, 42, 46, 49)` için
-     tam `S₆` Galois-yörünge sabitleyicisi `{id, swap 0 1}` (`t = 1`) olup `k = 3` tanığı
-     `(3, 3, 3, 6, 18, 27)` **tek** olduğundan HİÇBİR `G ≤ μ₆₀⁶ ⋉ S₆` altgrubu `H^{4,0}`'ı
-     öldüremez!
-   - **`fermat_d78_ultraHard_fullNonAbelian_topForm_wall`**: `d = 78: (1, 12, 43, 55, 60, 63)` için
-     tam `S₆` Galois-yörünge sabitleyicisi triviyal (boyut 1) olup `k = 20` tanığı
-     `(20, 6, 2, 8, 30, 12)` HİÇBİR `G ≤ μ₇₈⁶ ⋉ S₆` altgrubu tarafından öldürülemez!
-   - **`fermat_d42_nonAbelian_h31_drop`**: `d = 42` #1 ve #2 için tek-yerdeğiştirme bölümü
-     `h^{4,0} = 0`'ı koruyup `h^{3,1}`'i `9 → 3` ve `5 → 2` düzeyine düşürür (`k = 1` sağ kalır!).
+2. **Section 2 — Genuine Ultra-Hard `d = 60` and `d = 78` Full Non-Abelian `H^{4,0}` Wall**:
+   - **`fermat_d60_ultraHard_fullNonAbelian_topForm_wall`**: for `d = 60: (1, 1, 41, 42, 46, 49)`,
+     the full `S₆` Galois-orbit stabilizer is `{id, swap 0 1}` (`t = 1`), and since the `k = 3` witness
+     `(3, 3, 3, 6, 18, 27)` is **odd**, NO subgroup `G ≤ μ₆₀⁶ ⋉ S₆` can kill `H^{4,0}`!
+   - **`fermat_d78_ultraHard_fullNonAbelian_topForm_wall`**: for `d = 78: (1, 12, 43, 55, 60, 63)`,
+     the full `S₆` Galois-orbit stabilizer is trivial (size 1), and the `k = 20` witness
+     `(20, 6, 2, 8, 30, 12)` cannot be killed by ANY subgroup `G ≤ μ₇₈⁶ ⋉ S₆`!
+   - **`fermat_d42_nonAbelian_h31_drop`**: for `d = 42` #1 and #2, the single-transposition quotient
+     preserves `h^{4,0} = 0` and drops `h^{3,1}` from `9 → 3` and `5 → 2` (`k = 1` survives!).
 
-3. **Bölüm 3 — `d = 42` #2 CRT Derece-7 İndirgemesi & `j = 1728` Weierstrass Eliptik Liflenmesi**:
-   - **`fermat_d42_second_crt_bezout_degree7_reduction`**: Bézout özdeşliği `-21 - 14 + 36 = 1`
-     ile `Y_max(α₂) : z⁴² = u₀² u₁³ u₂¹⁶ u₃³³ u₄³⁶ u₅³⁶` (`∑ u_i = 0`) bölümünün rasyonel `p = 2, 3`
-     örtüleri üzerinden açık derece-7 denklemine `u₄ u₅ (1 + r³ + u₄ + u₅) + r s (1 + s²) v⁷ = 0`
-     tam cebirsel indirgemesi!
-   - **`fermat_d42_second_weierstrass_j1728_elliptic_fibration`**: Kare tamamlama ile açık
-     **`j = 1728` (`ℤ[i]`-CM) Weierstrass eliptik liflenmesi**
-     `Y² = -4 u₄ r v⁷ (s³ + s) + u₄² (1 + r³ + u₄)²`, `j = 1728` formülü ve açık `ℚ`-noktası!
-   - **`fermat_d42_second_cubic_y_inversion_model`**: `u₄ = v² a, u₅ = v² b, y = 1/v` dönüşümüyle
-     `v⁷` derecesinin `(1 + r³) a b y³ + (a + b) a b y + r s (1 + s²) = 0` kübiğine çöküşü!
-   - **`fermat_phase50_nonAbelian_and_d42_master_synthesis`**: Faz 50D genel sentezi.
+3. **Section 3 — `d = 42` #2 CRT Degree-7 Reduction & `j = 1728` Weierstrass Elliptic Fibration**:
+   - **`fermat_d42_second_crt_bezout_degree7_reduction`**: via the Bézout identity `-21 - 14 + 36 = 1`,
+     complete algebraic reduction of the quotient of `Y_max(α₂) : z⁴² = u₀² u₁³ u₂¹⁶ u₃³³ u₄³⁶ u₅³⁶` (`∑ u_i = 0`)
+     over rational `p = 2, 3` covers to the explicit degree-7 equation `u₄ u₅ (1 + r³ + u₄ + u₅) + r s (1 + s²) v⁷ = 0`!
+   - **`fermat_d42_second_weierstrass_j1728_elliptic_fibration`**: completing the square yields an explicit
+     **`j = 1728` (`ℤ[i]`-CM) Weierstrass elliptic fibration**
+     `Y² = -4 u₄ r v⁷ (s³ + s) + u₄² (1 + r³ + u₄)²`, the `j = 1728` formula, and an explicit `ℚ`-point!
+   - **`fermat_d42_second_cubic_y_inversion_model`**: under the change of variables `u₄ = v² a, u₅ = v² b, y = 1/v`,
+     the degree `v⁷` collapses to the cubic `(1 + r³) a b y³ + (a + b) a b y + r s (1 + s²) = 0`!
+   - **`fermat_phase50_nonAbelian_and_d42_master_synthesis`**: Phase 50D master synthesis.
 -/
 
 @[expose] public section
@@ -62,40 +60,40 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Tam Monomiyal Otomorfizma Grubu μ_D⁶ ⋉ S₆ İşaretli H^{4,0} Yasası ===
+-- === SECTION 1: Full Monomial Automorphism Group μ_D⁶ ⋉ S₆ Signed H^{4,0} Law ===
 
 section MonomialAutomorphismTopFormTheory
 
-/-- Permütasyon `σ ∈ S₆`'nın çift/tek parite biti: çiftse `0`, tekse `1`. -/
+/-- Even/odd parity bit of permutation `σ ∈ S₆`: `0` if even, `1` if odd. -/
 def permSignBit (σ : Equiv.Perm (Fin 6)) : ℕ :=
   if Equiv.Perm.sign σ = 1 then 0 else 1
 
-/-- `(σ, c) ∈ S₆ ⋉ (ℤ/Dℤ)⁶` monomiyal otomorfizmasının `X_D^4` üzerindeki `k • α` (mod `D`)
-karakterine (kalıntı 4-formu işaret çarpanı `sgn(σ)` dâhil!) uyguladığı faz kalanı (`mod D`):
+/-- Phase residue (`mod D`) applied by the monomial automorphism `(σ, c) ∈ S₆ ⋉ (ℤ/Dℤ)⁶` to the
+character `k • α` (mod `D`) on `X_D^4` (including the residue 4-form sign factor `sgn(σ)`!):
 `((permSignBit σ) * (D / 2) + ∑ i, c i * ((k * α i) % D)) % D`.
-Bu değer `0` ise `(σ, c)` ilgili `H^4` formunu `+1` özdeğeriyle sabitler! -/
+When this value is `0`, `(σ, c)` fixes the corresponding `H^4` form with eigenvalue `+1`! -/
 def monomialAutPhaseMod (D : ℕ) (σ : Equiv.Perm (Fin 6)) (c : Fin 6 → ℕ)
     (a : Fin 6 → ℕ) : ℕ :=
   (permSignBit σ * (D / 2) + ∑ i : Fin 6, c i * a i) % D
 
-/-- `(σ, c) ∈ S₆ ⋉ (ℤ/Dℤ)⁶` elemanının `ℂ • Ω_α` doğrusunu sabitlemesi:
-1. `σ`, `α`'yı korur (`∀ i, α (σ i) % D = α i % D`),
-2. `monomialAutPhaseMod D σ c α = 0` (yani `sgn(σ) · ζ^{c·α} = 1`). -/
+/-- Condition for `(σ, c) ∈ S₆ ⋉ (ℤ/Dℤ)⁶` to fix the line `ℂ • Ω_α`:
+1. `σ` preserves `α` (`∀ i, α (σ i) % D = α i % D`),
+2. `monomialAutPhaseMod D σ c α = 0` (i.e., `sgn(σ) · ζ^{c·α} = 1`). -/
 def IsLineStabMonomialAut (D : ℕ) (α : Fin 6 → ℕ)
     (σ : Equiv.Perm (Fin 6)) (c : Fin 6 → ℕ) : Prop :=
   (∀ i : Fin 6, α (σ i) % D = α i % D) ∧
   monomialAutPhaseMod D σ c α = 0
 
-/-- `(σ, t)` çiftinin `α`'nın `ℚ`-Galois yörüngesini `S₆` içinde sabitlemesi:
-`1 ≤ t < D`, `Nat.Coprime t D` ve `∀ i, (t * α i) % D = α (σ i) % D`. -/
+/-- Condition for the pair `(σ, t)` to stabilize the `ℚ`-Galois orbit of `α` within `S₆`:
+`1 ≤ t < D`, `Nat.Coprime t D`, and `∀ i, (t * α i) % D = α (σ i) % D`. -/
 def IsGaloisOrbitPermStab (D : ℕ) (α : Fin 6 → ℕ)
     (t : ℕ) (σ : Equiv.Perm (Fin 6)) : Prop :=
   1 ≤ t ∧ t < D ∧ Nat.Coprime t D ∧ ∀ i : Fin 6, (t * α i) % D = α (σ i) % D
 
-/-- **İŞARETLİ ÖZDEĞER YASASI (`monomialAut_eigenvalue_on_multiple`)**:
-Çift `D` (`2 ∣ D`) için `ℂ • Ω_α`'yı sabitleyen HER `(σ, c) ∈ S₆ ⋉ (ℤ/Dℤ)⁶` elemanı için
-`k • α (mod D)` katı üzerindeki faz kalanı tam olarak
-`((k + 1) * permSignBit σ * (D / 2)) % D`'dir! -/
+/-- **SIGNED EIGENVALUE LAW (`monomialAut_eigenvalue_on_multiple`)**:
+For even `D` (`2 ∣ D`) and EVERY element `(σ, c) ∈ S₆ ⋉ (ℤ/Dℤ)⁶` fixing `ℂ • Ω_α`,
+the phase residue on the multiple `k • α (mod D)` is exact and equal to
+`((k + 1) * permSignBit σ * (D / 2)) % D`! -/
 theorem monomialAut_eigenvalue_on_multiple {D : ℕ} (hEven : 2 ∣ D) {α : Fin 6 → ℕ}
     {σ : Equiv.Perm (Fin 6)} {c : Fin 6 → ℕ}
     (hStab : IsLineStabMonomialAut D α σ c) (k : ℕ) :
@@ -162,11 +160,11 @@ theorem monomialAut_eigenvalue_on_multiple {D : ℕ} (hEven : 2 ∣ D) {α : Fin
   congr 1
   ring
 
-/-- **TEK KATLI `H^{4,0}` TANIĞI TÜM ABELYEN-OLMAYAN ÇİZGİ-SABİTLEYİCİLERDE SAĞ KALIR
+/-- **ODD-MULTIPLE `H^{4,0}` WITNESS SURVIVES ALL NON-ABELIAN LINE-STABILIZERS
 (`fermat_nonAbelian_oddMultiple_survives_all_lineStab`)**:
-Çift `D` için `k` tek (`k % 2 = 1`) ise, `ℂ • Ω_α`'yı sabitleyen Abelyen veya Abelyen-olmayan
-**HER** `(σ, c) ∈ S₆ ⋉ (ℤ/Dℤ)⁶` elemanı `k • α (mod D)` üzerinde faz `0` (yani `+1` özdeğeri)
-verir! Dolayısıyla `k • α` bir `H^{4,0}` tanığıysa `H^{4,0}(X_D^4 / G) ≠ 0` her `G` için sürer! -/
+For even `D`, if `k` is odd (`k % 2 = 1`), then **EVERY** Abelian or non-Abelian element
+`(σ, c) ∈ S₆ ⋉ (ℤ/Dℤ)⁶` fixing `ℂ • Ω_α` yields phase `0` (i.e., eigenvalue `+1`) on `k • α (mod D)`!
+Hence if `k • α` is an `H^{4,0}` witness, `H^{4,0}(X_D^4 / G) ≠ 0` persists for every `G`! -/
 theorem fermat_nonAbelian_oddMultiple_survives_all_lineStab {D : ℕ} (hEven : 2 ∣ D)
     {α : Fin 6 → ℕ} {k : ℕ} (hkOdd : k % 2 = 1)
     {σ : Equiv.Perm (Fin 6)} {c : Fin 6 → ℕ} (hStab : IsLineStabMonomialAut D α σ c) :
@@ -181,11 +179,11 @@ theorem fermat_nonAbelian_oddMultiple_survives_all_lineStab {D : ℕ} (hEven : 2
     rw [hr]; ring
   rw [heq, Nat.mul_mod_right]
 
-/-- **TRİVİYAL `S₆` YÖRÜNGE-SABİTLEYİCİSİ DUVARI
+/-- **TRIVIAL `S₆` ORBIT-STABILIZER WALL
 (`fermat_nonAbelian_trivialS6Stab_survives_all_orbitStab`)**:
-`α`'nın tam `S₆` Galois-yörünge sabitleyicisinde yalnızca `σ = 1` (`id`) varsa,
-`k • α (mod D)` üzerindeki her `H^{4,0}` tanığı tüm yörünge-sabitleyici `(σ, c) ∈ μ_D⁶ ⋉ S₆`
-altgruplarında `+1` özdeğeriyle sağ kalır! -/
+If the full `S₆` Galois-orbit stabilizer of `α` contains only `σ = 1` (`id`),
+then every `H^{4,0}` witness on `k • α (mod D)` survives with eigenvalue `+1` under all
+orbit-stabilizer subgroups `(σ, c) ∈ μ_D⁶ ⋉ S₆`! -/
 theorem fermat_nonAbelian_trivialS6Stab_survives_all_orbitStab {D : ℕ}
     {α : Fin 6 → ℕ}
     (hTriv : ∀ t σ, IsGaloisOrbitPermStab D α t σ → σ = 1)
@@ -211,12 +209,12 @@ theorem fermat_nonAbelian_trivialS6Stab_survives_all_orbitStab {D : ℕ}
 
 end MonomialAutomorphismTopFormTheory
 
--- === BÖLÜM 2: d = 60, 78 Tam Abelyen-Olmayan H^{4,0} Duvarı & d = 42 h^{3,1} Çöküşü ===
+-- === SECTION 2: d = 60, 78 Full Non-Abelian H^{4,0} Wall & d = 42 h^{3,1} Drop ===
 
 section FullNonAbelianWallsAndD42Drop
 
-/-- Hızlı `t`-çarpan kontrolü: `1 ≤ t < D`, `Coprime t D` ve her `i` için `∃ j, (t*α i)%D = α j%D`
-sağlanıyorsa `t = 1` olmak zorundadır (yalnızca `D × 36` kontrol!). -/
+/-- Fast `t`-multiplier check: if `1 ≤ t < D`, `Coprime t D`, and for every `i`, `∃ j, (t*α i)%D = α j%D`,
+then `t = 1` must hold (only `D × 36` checks!). -/
 private def onlyUnitMultiplierIsOne (D : ℕ) (α : Fin 6 → ℕ) : Bool :=
   (List.range' 2 (D - 2)).all fun t ↦
     if Nat.Coprime t D then
@@ -246,14 +244,14 @@ private lemma onlyUnitMultiplierIsOne_spec {D : ℕ} {α : Fin 6 → ℕ}
   rw [hall] at h1
   exact Bool.noConfusion h1
 
-/-- **GERÇEK ULTRA-SERT `d = 60` TAM ABELYEN-OLMAYAN `μ₆₀⁶ ⋉ S₆` `H^{4,0}` DUVARI
+/-- **GENUINE ULTRA-HARD `d = 60` FULL NON-ABELIAN `μ₆₀⁶ ⋉ S₆` `H^{4,0}` WALL
 (`fermat_d60_ultraHard_fullNonAbelian_topForm_wall`)**:
-Faz 44A'nın gerçek ultra-sert tanığı `α = (1, 1, 41, 42, 46, 49)` (`d = 60`) üzerinde:
-1. Tam `S₆` Galois-yörünge sabitleyicisinde **tüm** `(t, σ)` çiftleri `t = 1` ve
-   `σ ∈ {1, Equiv.swap 0 1}` sağlar (`t ≠ 1` hiçbir permütasyon yoktur!),
-2. `k = 3` katı `a = (3, 3, 3, 6, 18, 27)` geçerli bir `H^{4,0}` tanığıdır (`∑ a_i = 60`),
-3. `k = 3` **TEK** olduğundan, `ℂ • Ω_α`'yı sabitleyen **Abelyen VEYA Abelyen-olmayan HİÇBİR**
-   `(σ, c) ∈ S₆ ⋉ (ℤ/60ℤ)⁶` elemanı `a`'yı öldüremez (`monomialAutPhaseMod = 0`)! -/
+On Phase 44A's genuine ultra-hard witness `α = (1, 1, 41, 42, 46, 49)` (`d = 60`):
+1. In the full `S₆` Galois-orbit stabilizer, **all** pairs `(t, σ)` satisfy `t = 1` and
+   `σ ∈ {1, Equiv.swap 0 1}` (there is no permutation with `t ≠ 1`!),
+2. The `k = 3` multiple `a = (3, 3, 3, 6, 18, 27)` is a valid `H^{4,0}` witness (`∑ a_i = 60`),
+3. Since `k = 3` is **ODD**, **NO Abelian OR non-Abelian** element `(σ, c) ∈ S₆ ⋉ (ℤ/60ℤ)⁶`
+   fixing `ℂ • Ω_α` can kill `a` (`monomialAutPhaseMod = 0`)! -/
 theorem fermat_d60_ultraHard_fullNonAbelian_topForm_wall :
     (∀ t σ, IsGaloisOrbitPermStab 60 fermatD60UltraHardTuple t σ →
       t = 1 ∧ (σ = 1 ∨ σ = Equiv.swap 0 1)) ∧
@@ -311,14 +309,14 @@ theorem fermat_d60_ultraHard_fullNonAbelian_topForm_wall :
   exact fermat_nonAbelian_oddMultiple_survives_all_lineStab (D := 60) (by decide)
     (k := 3) (by decide) hStab
 
-/-- **GERÇEK ULTRA-SERT `d = 78` TAM ABELYEN-OLMAYAN `μ₇₈⁶ ⋉ S₆` `H^{4,0}` DUVARI
+/-- **GENUINE ULTRA-HARD `d = 78` FULL NON-ABELIAN `μ₇₈⁶ ⋉ S₆` `H^{4,0}` WALL
 (`fermat_d78_ultraHard_fullNonAbelian_topForm_wall`)**:
-Faz 44A'nın gerçek ultra-sert tanığı `α = (1, 12, 43, 55, 60, 63)` (`d = 78`) üzerinde:
-1. Tam `S₆` Galois-yörünge sabitleyicisi **TRİVİYALDIR** (`∀ t σ, IsGaloisOrbitPermStab → t = 1 ∧
-   σ = 1` — altı koordinat tamamen ayrık ve hiçbir Galois katı onları permüte edemez!),
-2. `k = 20` katı `(20, 6, 2, 8, 30, 12)` geçerli bir `H^{4,0}` tanığıdır (`∑ = 78`),
-3. Dolayısıyla `α`'nın Galois yörüngesini sabitleyen **HİÇBİR** `G ≤ μ₇₈⁶ ⋉ S₆` altgrubu
-   `H^{4,0}`'ı öldüremez! -/
+On Phase 44A's genuine ultra-hard witness `α = (1, 12, 43, 55, 60, 63)` (`d = 78`):
+1. The full `S₆` Galois-orbit stabilizer is **TRIVIAL** (`∀ t σ, IsGaloisOrbitPermStab → t = 1 ∧
+   σ = 1` — the six coordinates are completely distinct and no Galois multiple can permute them!),
+2. The `k = 20` multiple `(20, 6, 2, 8, 30, 12)` is a valid `H^{4,0}` witness (`∑ = 78`),
+3. Consequently, **NO** subgroup `G ≤ μ₇₈⁶ ⋉ S₆` stabilizing the Galois orbit of `α`
+   can kill `H^{4,0}`! -/
 theorem fermat_d78_ultraHard_fullNonAbelian_topForm_wall :
     (∀ t σ, IsGaloisOrbitPermStab 78 fermatD78UltraHardTuple t σ → t = 1 ∧ σ = 1) ∧
     (∀ i : Fin 6, 0 < (20 * fermatD78UltraHardTuple i) % 78 ∧
@@ -343,19 +341,19 @@ theorem fermat_d78_ultraHard_fullNonAbelian_topForm_wall :
   exact fermat_nonAbelian_trivialS6Stab_survives_all_orbitStab (D := 78)
     (fun t' σ' h' ↦ (htriv t' σ' h').2) hOrb hKer 20
 
-/-- Tek-yerdeğiştirme (`g_τ`) altında sağ kalan (tek `k`) ağırlık-`w` katlarının sayısı. -/
+/-- Number of weight-`w` multiples surviving (odd `k`) under the single-transposition (`g_τ`). -/
 def nonAbelianOddWeightCount (D : ℕ) (α : Fin 6 → ℕ) (w : ℕ) : ℕ :=
   ((Finset.Ioo 0 D).filter fun k ↦
     k % 2 = 1 ∧
     (∀ i : Fin 6, (k * α i) % D ≠ 0) ∧
     (∑ i : Fin 6, (k * α i) % D) = w * D).card
 
-/-- **`d = 42` #1 VE #2 ABELYEN-OLMAYAN `h^{3,1}` ÇÖKÜŞÜ (`fermat_d42_nonAbelian_h31_drop`)**:
-1. `d = 42` #1 (`(1, 1, 15, 32, 38, 39)`): `g_{(0,1)}` tek-yerdeğiştirme bölümü altında
-   `h^{4,0} = 0` korunur, **`h^{3,1}`: `9 → 3`** (`h^{2,2}`: `20 → 14`, `k = 1` sağ kalır!),
-2. `d = 42` #2 (`(2, 3, 16, 33, 36, 36)`): `g_{(4,5)}` tek-yerdeğiştirme bölümü altında
-   `h^{4,0} = 0` korunur, **`h^{3,1}`: `5 → 2`** (`h^{2,2}`: `26 → 14`, `k = 1` sağ kalır!)
-   ve tam `S₆` Galois-yörünge sabitleyicisi boyut-4'tür (`t ∈ {1, 29}`)! -/
+/-- **`d = 42` #1 AND #2 NON-ABELIAN `h^{3,1}` DROP (`fermat_d42_nonAbelian_h31_drop`)**:
+1. `d = 42` #1 (`(1, 1, 15, 32, 38, 39)`): under the single-transposition quotient `g_{(0,1)}`,
+   `h^{4,0} = 0` is preserved and **`h^{3,1}` drops `9 → 3`** (`h^{2,2}`: `20 → 14`, `k = 1` survives!),
+2. `d = 42` #2 (`(2, 3, 16, 33, 36, 36)`): under the single-transposition quotient `g_{(4,5)}`,
+   `h^{4,0} = 0` is preserved and **`h^{3,1}` drops `5 → 2`** (`h^{2,2}`: `26 → 14`, `k = 1` survives!),
+   and the full `S₆` Galois-orbit stabilizer has size 4 (`t ∈ {1, 29}`)! -/
 theorem fermat_d42_nonAbelian_h31_drop :
     let α1 : Fin 6 → ℕ := ![1, 1, 15, 32, 38, 39]
     let α2 : Fin 6 → ℕ := ![2, 3, 16, 33, 36, 36]
@@ -376,25 +374,25 @@ theorem fermat_d42_nonAbelian_h31_drop :
 
 end FullNonAbelianWallsAndD42Drop
 
--- === BÖLÜM 3: d = 42 #2 CRT Derece-7 İndirgemesi & j = 1728 Weierstrass Eliptik Liflenmesi ===
+-- === SECTION 3: d = 42 #2 CRT Degree-7 Reduction & j = 1728 Weierstrass Elliptic Fibration ===
 
 section FermatD42CRTEllipticFibration
 
-/-- `d = 42` #2 (`α₂ = (2, 3, 16, 33, 36, 36)`) için CRT derece-7 dört-katlı polinomu:
+/-- CRT degree-7 fourfold polynomial for `d = 42` #2 (`α₂ = (2, 3, 16, 33, 36, 36)`):
 `F(r, s, v, u₄, u₅) := u₄ u₅ (1 + r³ + u₄ + u₅) + r s (1 + s²) v⁷`. -/
 def d42SecondCRTFourfoldPoly {K : Type*} [CommRing K] (r s v u₄ u₅ : K) : K :=
   u₄ * u₅ * (1 + r ^ 3 + u₄ + u₅) + r * s * (1 + s ^ 2) * v ^ 7
 
-/-- **`d = 42` #2 AÇIK ÇİN KALANLAR TEOREMİ (CRT) DERECE-7 İNDİRGEMESİ
+/-- **`d = 42` #2 EXPLICIT CHINESE REMAINDER THEOREM (CRT) DEGREE-7 REDUCTION
 (`fermat_d42_second_crt_bezout_degree7_reduction`)**:
-Herhangi bir `K` cisminde `1 + s² ≠ 0` ve `d42SecondCRTFourfoldPoly r s v u₄ u₅ = 0` iken,
-`u₀ = 1`, `u₃ = -(1 + r³ + u₄ + u₅)/(1 + s²)`, `u₁ = s² u₃`, `u₂ = r³`, `z₂ = s u₃`, `z₃ = r`,
-`z₇ = r s u₃ v` tanımlandığında:
-1. Bézout kimliği: `(-21 : ℤ) - 14 + 36 = 1`,
-2. Hiperdüzlem denklemi: `u₀ + u₁ + u₂ + u₃ + u₄ + u₅ = 0`,
-3. Rasyonel `p = 2` örtüsü: `z₂² = u₁ u₃`,
-4. Rasyonel `p = 3` örtüsü: `z₃³ = u₀² u₂`,
-5. İndirgenmiş `p = 7` örtüsü: `z₇⁷ = u₀² u₁³ u₂² u₃⁵ u₄ u₅`! -/
+Over any field `K` with `1 + s² ≠ 0` and `d42SecondCRTFourfoldPoly r s v u₄ u₅ = 0`,
+when `u₀ = 1`, `u₃ = -(1 + r³ + u₄ + u₅)/(1 + s²)`, `u₁ = s² u₃`, `u₂ = r³`, `z₂ = s u₃`, `z₃ = r`,
+and `z₇ = r s u₃ v` are defined:
+1. Bézout identity: `(-21 : ℤ) - 14 + 36 = 1`,
+2. Hyperplane equation: `u₀ + u₁ + u₂ + u₃ + u₄ + u₅ = 0`,
+3. Rational `p = 2` cover: `z₂² = u₁ u₃`,
+4. Rational `p = 3` cover: `z₃³ = u₀² u₂`,
+5. Reduced `p = 7` cover: `z₇⁷ = u₀² u₁³ u₂² u₃⁵ u₄ u₅`! -/
 theorem fermat_d42_second_crt_bezout_degree7_reduction {K : Type*} [Field K]
     (r s v u₄ u₅ : K) (hs2 : 1 + s ^ 2 ≠ 0)
     (hEq : d42SecondCRTFourfoldPoly r s v u₄ u₅ = 0) :
@@ -432,9 +430,9 @@ theorem fermat_d42_second_crt_bezout_degree7_reduction {K : Type*} [Field K]
       _ = 1 ^ 2 * (s ^ 2 * u₃) ^ 3 * (r ^ 3) ^ 2 * u₃ ^ 5 * u₄ * u₅ := by ring
   exact ⟨by decide, hsum, hz2, hz3, hz7⟩
 
-/-- **`d = 42` #2 TAM BÉZOUT DERECE-42 ÖRTÜ EŞİTLİĞİ (`fermat_d42_second_full_deg42_cover_eq`)**:
-Aynı CRT parametreleri üzerinde kesirsiz tam polinomsal 42. kök `z := r² * s * v⁶` doğrudan
-`Y_max(α₂)` döngüsel örtüsünün kesin derece-42 denklemini sağlar:
+/-- **`d = 42` #2 FULL BÉZOUT DEGREE-42 COVER IDENTITY (`fermat_d42_second_full_deg42_cover_eq`)**:
+Over the same CRT parameters, the denominator-free integral polynomial 42nd root `z := r² * s * v⁶` directly
+satisfies the exact degree-42 equation of the cyclic cover `Y_max(α₂)`:
 `z⁴² = u₀² u₁³ u₂¹⁶ u₃³³ u₄³⁶ u₅³⁶`! -/
 theorem fermat_d42_second_full_deg42_cover_eq {K : Type*} [Field K]
     (r s v u₄ u₅ : K) (hs2 : 1 + s ^ 2 ≠ 0)
@@ -468,14 +466,14 @@ theorem fermat_d42_second_full_deg42_cover_eq {K : Type*} [Field K]
         simp only [one_pow, one_mul, mul_pow, ← pow_mul]
   rw [h1, hrsv, h2]
 
-/-- **`d = 42` #2 AÇIK `j = 1728` (`ℤ[i]`-CM!) WEIERSTRASS ELİPTİK LİFLENMESİ
+/-- **`d = 42` #2 EXPLICIT `j = 1728` (`ℤ[i]`-CM!) WEIERSTRASS ELLIPTIC FIBRATION
 (`fermat_d42_second_weierstrass_j1728_elliptic_fibration`)**:
-1. Kare tamamlama (`Y = 2 u₄ u₅ + u₄(1 + r³ + u₄)`): `u₄ ≠ 0` için
+1. Completing the square (`Y = 2 u₄ u₅ + u₄(1 + r³ + u₄)`): for `u₄ ≠ 0`,
    `d42SecondCRTFourfoldPoly r s v u₄ u₅ = 0 ↔ Y² = -4 u₄ r v⁷ (s³ + s) + u₄² (1 + r³ + u₄)²`,
-2. Sabit `(r, u₄, v)` lifi, `s³ + s` kübiğinin `j`-değişmezi `1728 · 4a³ / (4a³ + 27b²) = 1728`
-   (`a = 1, b = 0`) olan **açık bir `j = 1728` (`ℤ[i]`-CM) Weierstrass eliptik eğrisidir**,
-3. Açık sıfırsız `ℚ`-noktası tanığı (`r = 1, s = 1, v = 1, u₄ = -2, u₅ = 1` ⇒ `1 + s² = 2 ≠ 0`,
-   `d42SecondCRTFourfoldPoly = 0` ve `Y = -4`)! -/
+2. The fiber over fixed `(r, u₄, v)` is an **explicit `j = 1728` (`ℤ[i]`-CM) Weierstrass elliptic curve**
+   whose cubic `s³ + s` has `j`-invariant `1728 · 4a³ / (4a³ + 27b²) = 1728` (`a = 1, b = 0`),
+3. Explicit nonzero `ℚ`-point witness (`r = 1, s = 1, v = 1, u₄ = -2, u₅ = 1` ⇒ `1 + s² = 2 ≠ 0`,
+   `d42SecondCRTFourfoldPoly = 0` and `Y = -4`)! -/
 theorem fermat_d42_second_weierstrass_j1728_elliptic_fibration :
     (∀ {K : Type u} [Field K] (_hchar2 : (2 : K) ≠ 0) (r s v u₄ u₅ : K), u₄ ≠ 0 →
       (d42SecondCRTFourfoldPoly r s v u₄ u₅ = 0 ↔
@@ -507,10 +505,10 @@ theorem fermat_d42_second_weierstrass_j1728_elliptic_fibration :
       rw [← hid, hsq, sub_self]
     exact (mul_eq_zero.mp hzero).resolve_left h4u4
 
-/-- **`d = 42` #2 KÜBİK-`y` BİRASYONEL İNDİRGEME MODELİ
+/-- **`d = 42` #2 CUBIC-`y` BIRATIONAL REDUCTION MODEL
 (`fermat_d42_second_cubic_y_inversion_model`)**:
-`v ≠ 0` üzerinde `u₄ = v² a`, `u₅ = v² b`, `y = v⁻¹` birasyonel dönüşümü altında
-`d42SecondCRTFourfoldPoly` içindeki `v⁷` derecesi tam olarak kübik-`y` denklemine çöker:
+Under the birational change of variables `u₄ = v² a`, `u₅ = v² b`, `y = v⁻¹` on `v ≠ 0`,
+the degree `v⁷` in `d42SecondCRTFourfoldPoly` collapses exactly to the cubic-`y` equation:
 `(1 + r³) a b y³ + (a + b) a b y + r s (1 + s²) = 0`! -/
 theorem fermat_d42_second_cubic_y_inversion_model {K : Type*} [Field K]
     (r s v a b : K) (hv : v ≠ 0) :
@@ -526,14 +524,14 @@ theorem fermat_d42_second_cubic_y_inversion_model {K : Type*} [Field K]
   rw [hid, mul_eq_zero]
   exact ⟨fun h ↦ h.resolve_left hv7, fun h ↦ Or.inr h⟩
 
-/-- **FAZ 50D FERMAT TAM ABELYEN-OLMAYAN DUVAR & `d = 42` ELİPTİK LİFLENME SENTEZİ
+/-- **PHASE 50D FERMAT FULL NON-ABELIAN WALL & `d = 42` ELLIPTIC FIBRATION SYNTHESIS
 (`fermat_phase50_nonAbelian_and_d42_master_synthesis`)**:
-1. `d = 60` (`(1,1,41,42,46,49)`) ve `d = 78` (`(1,12,43,55,60,63)`) ultra-sert yörüngeleri için
-   **Abelyen VEYA Abelyen-olmayan HİÇBİR** `G ≤ μ_d⁶ ⋉ S₆` otomorfizma bölümü `H^{4,0}`'ı öldüremez,
-2. `d = 42` #1 ve #2 için tek-yerdeğiştirme bölümü `h^{4,0} = 0` ile `h^{3,1}`'i `9 → 3` ve `5 → 2`
-   düzeyine indirir; `d = 42` #2 kesin polinom 42. kök `z = r² s v⁶` ile açık bir `j = 1728`
-   Weierstrass eliptik liflenmesine (ve kübik-`y` modeline) indirgenir,
-3. Resmi Clay hedefinde `H^{4,0}(Y) ≠ ⊥` taşıyan her 4-katlı köşegen ayrışımından mahrumdur! -/
+1. For the ultra-hard orbits `d = 60` (`(1,1,41,42,46,49)`) and `d = 78` (`(1,12,43,55,60,63)`),
+   **NO Abelian OR non-Abelian** automorphism quotient `G ≤ μ_d⁶ ⋉ S₆` can kill `H^{4,0}`,
+2. For `d = 42` #1 and #2, the single-transposition quotient preserves `h^{4,0} = 0` and drops `h^{3,1}`
+   to `9 → 3` and `5 → 2`; `d = 42` #2 reduces via the exact polynomial 42nd root `z = r² s v⁶`
+   to an explicit `j = 1728` Weierstrass elliptic fibration (and cubic-`y` model),
+3. In the formal Clay target, any 4-fold carrying `H^{4,0}(Y) ≠ ⊥` is devoid of a diagonal decomposition! -/
 theorem fermat_phase50_nonAbelian_and_d42_master_synthesis
     {Y : Scheme.{u}} (toSpecY : Y ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 4 toSpecY] [IsProjectiveOverSpecC toSpecY] [IrreducibleSpace Y]

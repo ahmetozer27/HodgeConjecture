@@ -1,0 +1,37 @@
+name: Mathematical / Formalization Audit Finding
+description: Report a potential mathematical error, vacuity, hidden hypothesis, or Lean 4 soundness issue.
+title: "[Audit] "
+labels: ["audit", "math"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Thank you for auditing **HodgeConjecture**. Please provide exact file paths,
+        line numbers, and a reproducible mathematical or Lean 4 counterexample / trace.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Official Clay Statement (HodgeConjecture/Statement/ClayHodgeConjecture.lean)
+        - Core Formalization Pipeline (Foundations / Cycles / Cohomology)
+        - DefectAlgebra / Research Modules
+        - Tests / AxiomCheck / SolutionHarness
+        - Technical Report (reports/)
+        - Verification Suite (scripts/verification/)
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: File Path & Line Numbers / Theorem Name
+      placeholder: "e.g., HodgeConjecture/Statement/ClayHodgeConjecture.lean#L120-L145"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Detailed Finding & Reproducer
+      description: Explain the mathematical flaw, vacuity, or discrepancy and provide a minimal reproducer.
+    validations:
+      required: true

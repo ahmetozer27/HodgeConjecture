@@ -15,7 +15,7 @@ This module establishes the complex-analytic and cohomological product calculus 
 projective fiber products `X ×_{Spec ℂ} Y` over `Spec ℂ`, with ZERO free fields and ZERO custom
 axioms:
 
-1. **Complex Product Manifold Atlas & Biholomorphism `(X × Y)(ℂ) ≃ X(ℂ) × Y(ℂ)` (`BÖLÜM 1`)**:
+1. **Complex Product Manifold Atlas & Biholomorphism `(X × Y)(ℂ) ≃ X(ℂ) × Y(ℂ)` (`SECTION 1`)**:
    - Constructs the canonical `ℂ`-linear equivalence
      `finAppendCLE d₁ d₂ : (Fin d₁ → ℂ) × (Fin d₂ → ℂ) ≃L[ℂ] (Fin (d₁ + d₂) → ℂ)` and proves it
      is measure-preserving (`measurePreserving_finAppendCLE`).
@@ -24,14 +24,14 @@ axioms:
    - Proves that `complexPointsFiberProdEquiv : (X ×_{Spec ℂ} Y)(ℂ) ≃ X(ℂ) × Y(ℂ)` is a genuine
      **biholomorphism** using constant scheme slices `fiberProdSliceRight` / `fiberProdSliceLeft`
      and the holomorphic inverse function theorem (`ContDiffAt.to_localInverse`).
-2. **Product Wedge Basis Formula & Manifold Fubini Theorem (`BÖLÜM 2`)**:
+2. **Product Wedge Basis Formula & Manifold Fubini Theorem (`SECTION 2`)**:
    - Proves `altWedge_prod_stdRealBasis`:
      `(a ∘ proj₁ ∧ b ∘ proj₂)(stdRealBasis (d₁ + d₂)) = a(stdRealBasis d₁) * b(stdRealBasis d₂)`
      with exact sign `+1` via `altWedge_eq_perm_sum`.
    - Proves `manifoldIntegral_prod_wedge`:
      `∫_{M₁ × M₂} π₁^* ω₁ ∧ π₂^* ω₂ = (∫_{M₁} ω₁) * (∫_{M₂} ω₂)` via product partitions of unity
      and `MeasureTheory.setIntegral_prod_mul`.
-3. **Universal Product Fubini Trace & Projection Gysin Pushforward (`BÖLÜM 3`)**:
+3. **Universal Product Fubini Trace & Projection Gysin Pushforward (`SECTION 3`)**:
    - Proves **`smoothProjective_traceTop_prod_cup`**:
      `Tr_{X × Y}(π₁^* α ⌣ π₂^* β) = Tr_X(α) * Tr_Y(β)` for ALL smooth projective `X, Y`.
    - Derives **`smoothProjective_prodFst_gysinPushforward_snd`** (`(π₁)_*(π₂^* τ) = Tr_Y(τ) • 1_X`),
@@ -54,7 +54,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Çarpım Kompleks Manifold Atlası ve (X × Y)(ℂ) ≃ X(ℂ) × Y(ℂ) Biholomorfizması ===
+-- === SECTION 1: Product Complex Manifold Atlas and Biholomorphism (X × Y)(ℂ) ≃ X(ℂ) × Y(ℂ) ===
 
 section ProductComplexManifoldAndBiholomorphism
 
@@ -553,7 +553,7 @@ theorem complexPointsFiberProdHomeo_symm_contDiffOn {X Y : Scheme.{u}} {d₁ d�
 
 end ProductComplexManifoldAndBiholomorphism
 
--- === BÖLÜM 2: Standart Bazda Dış Çarpım ve Çarpım Manifoldu Fubini Teoremi ===
+-- === SECTION 2: Exterior Product on the Standard Basis and Product Manifold Fubini's Theorem ===
 
 section ProductManifoldFubini
 
@@ -1184,7 +1184,7 @@ theorem manifoldIntegral_prod_wedge {d₁ d₂ : ℕ} {M₁ M₂ : Type*}
 
 end ProductManifoldFubini
 
--- === BÖLÜM 3: Evrensel Çarpım Fubini İzi ve İzdüşüm Gysin İtişi ===
+-- === SECTION 3: Universal Product Fubini Trace and Projection Gysin Pushforward ===
 
 section UniversalProductFubiniTrace
 

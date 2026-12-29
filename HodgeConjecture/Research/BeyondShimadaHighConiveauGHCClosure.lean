@@ -9,47 +9,47 @@ public import HodgeConjecture.Research.CICY4AllSevenTypesFanoAndSaturationClosur
 public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
-# Faz 69-B: Shimada (2004) Ötesi (`n = 21, 22`) Tüm `9 / 9` Yeni Yüksek-Konivolu
-# Genelleştirilmiş Hodge Varsayımı (GHC) Kapanışı — Evrensel `112 × 112` Blok-Üçgensel Kule
+# Phase 69-B: Beyond Shimada (2004) (`n = 21, 22`) All `9 / 9` New High-Coniveau
+# Generalized Hodge Conjecture (GHC) Closure — Universal `112 × 112` Block-Triangular Tower
 
-Bu bağımsız araştırma modülü **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`,
-`0 admit`, `0` özel `axiom`, `0 opaque`, `0 native_decide`), Shimada (2004, *Math. Ann.* /
-`arXiv:math/0311180`, Tablo 8.1 & Tablo 8.2 `n ≤ 20`) kapsamının kesin olarak dışında kalan
-**TÜM `9 / 9` yeni yüksek-konivolu Fano tam kesişim** için (`n = 21`: `(2,2,3^q)`, `q = 1..4`;
-`n = 22`: `(2,3^q)`, `q = 1..5`) Shimada Prop. 4.10(iv) syzygy-silindir kriterinin karakteristik-0
-(`ℚ`) kesin tam-rank kapanışını biçimselleştirir:
+This standalone research module, **without defining any new `structure`** (`0 structure`, `0 sorry`,
+`0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`), formalizes the exact characteristic-0
+(`ℚ`) full-rank closure of Shimada Prop. 4.10(iv)'s syzygy-cylinder criterion for
+**ALL `9 / 9` new high-coniveau Fano complete intersections** lying strictly outside the scope of
+Shimada (2004, *Math. Ann.* / `arXiv:math/0311180`, Table 8.1 & Table 8.2 `n ≤ 20`)
+(`n = 21`: `(2,2,3^q)`, `q = 1..4`; `n = 22`: `(2,3^q)`, `q = 1..5`):
 
-1. **Bölüm 1 — Kombinatorik Değişmezler, Non-ELV, Sıfır-`k`-Düzlem & Koszul `expdim = 0`**:
-   - `beyondShimada_all_nine_invariants_nonELV_and_zero_pointed_planes`: Tüm `9 / 9` tam kesişim
-     için `n > 20`, kesin `(m, k, lvl, s = n - k, n + r - s = 8)`, `ELV(a, k) > n` (9/9 non-ELV),
-     noktalı doğrusal `k`-düzlem uzayı `dim F_k(X, x) < 0` (9/9), `dim F_k(X) < 0` (6/9 — genel
-     `X` üzerinde SIFIR `k`-düzlem!) ve kesin Koszul beklenen boyut `expdim F_b(X_u, o) = 0 ≥ 0`.
-   - `shimada_cubic_tower_balance_resonance_d7`: `d = 7` kritik rezonans kimliği
-     `(d + 1) * (d + 5) / 6 = 16`, `C(8,2) + C(9,3) = 28 + 84 = 112 = 16 · 7` ve tüm
-     `(p₁ + p₂ = 16, 1 ≤ q, p₂ + q ≤ 8)` kulelerinde `totalCols - rank = 8`.
+1. **Section 1 — Combinatorial Invariants, Non-ELV, Zero-`k`-Planes & Koszul `expdim = 0`**:
+   - `beyondShimada_all_nine_invariants_nonELV_and_zero_pointed_planes`: For all `9 / 9` complete
+     intersections, `n > 20`, exact `(m, k, lvl, s = n - k, n + r - s = 8)`, `ELV(a, k) > n` (9/9 non-ELV),
+     space of pointed linear `k`-planes `dim F_k(X, x) < 0` (9/9), `dim F_k(X) < 0` (6/9 — ZERO
+     `k`-planes on a general `X`!), and exact Koszul expected dimension `expdim F_b(X_u, o) = 0 ≥ 0`.
+   - `shimada_cubic_tower_balance_resonance_d7`: The critical resonance identity at `d = 7`,
+     `(d + 1) * (d + 5) / 6 = 16`, `C(8,2) + C(9,3) = 28 + 84 = 112 = 16 · 7`, and
+     `totalCols - rank = 8` across all towers `(p₁ + p₂ = 16, 1 ≤ q, p₂ + q ≤ 8)`.
 
-2. **Bölüm 2 — 54-Terimli Evrensel `112 × 112` Polinom-Çarpım Matrisi `universalM112` ve
-   Kesin `ZMod 2` → Karakteristik-0 Determinant / Rank Kaldırması**:
-   - `F_0, ..., F_15 ∈ ℤ[x₀, x₁, ..., x₇]_2` (`deg_{x₀} ≤ 1`, toplam sadece `54` sıfır-olmayan
-     terim, `L₁₄ = x₁`, `L₁₅ = x₂`) açıkça tanımlanır; `x₁..x₇` ile gerçek polinom çarpımı
-     `universalM112 : Matrix (Fin 112) (Fin 112) ℤ` matrisini üretir (`det = -727`).
-   - `sum_indicator_mul_eq_bit_foldl_xor`: Seyrek `0/1` satır çarpımını `112`-bit `Nat.xor`
-     katlamasına indirgeyen saf cebirsel lemma (sıfır `native_decide`).
+2. **Section 2 — 54-Term Universal `112 × 112` Polynomial-Multiplication Matrix `universalM112` and
+   Exact `ZMod 2` → Characteristic-0 Determinant / Rank Lifting**:
+   - `F_0, ..., F_15 ∈ ℤ[x₀, x₁, ..., x₇]_2` (`deg_{x₀} ≤ 1`, only `54` nonzero terms in total,
+     `L₁₄ = x₁`, `L₁₅ = x₂`) are explicitly defined; actual polynomial multiplication by `x₁..x₇`
+     produces the matrix `universalM112 : Matrix (Fin 112) (Fin 112) ℤ` (`det = -727`).
+   - `sum_indicator_mul_eq_bit_foldl_xor`: Pure algebraic lemma reducing sparse `0/1` row
+     multiplication to a `112`-bit `Nat.xor` fold (zero `native_decide`).
    - `universalM112_zmod2_right_inv` & `universalM112_char0_det_ne_zero_and_rank_112`:
-     `universalM112 (mod 2) * universalR112 = 1`, dolayısıyla `universalM112.det ≠ 0`,
-     `universalM112_ℚ.det ≠ 0`, `Function.Bijective` ve **`finrank ℚ (range ...) = 112`**!
+     `universalM112 (mod 2) * universalR112 = 1`, hence `universalM112.det ≠ 0`,
+     `universalM112_ℚ.det ≠ 0`, `Function.Bijective`, and **`finrank ℚ (range ...) = 112`**!
 
-3. **Bölüm 3 — Tam Blok-Üçgensel Shimada Prop. 4.10(iv) Syzygy Kule Teoremi (`9 / 9` Kapanış)**:
-   - `shimada_universal_tower_submatrix_det_ne_zero_and_codim_eight`: Her `(p₂, q)`
-     (`1 ≤ q`, `p₂ + q ≤ 8`, `p₁ = 16 - p₂`) için tam `(36 p₂ + 120 q)`-sütunlu Shimada
-     Prop. 4.10(iv) syzygy operatörünün `(36 p₂ + 120 q - 8) × (36 p₂ + 120 q - 8)`
-     blok-üçgensel alt-matrisi (`I_{35 p₂} ⊕ I_{119(q-1)} ⊕ [M₁₁₂, 0; B, I_{p₂+q-1}]`)
-     determinantı **`universalM112.det ≠ 0`** olup rasyonel görüntü rankı tam
-     `36 p₂ + 120 q - 8` (**`codim_ℚ = 8 = n + r - s`**)!
-   - `beyondShimada_all_nine_exact_Q_syzygy_rank_and_codim_closure`: Bu teoremin `n = 21, 22`
-     içindeki **TÜM `9 / 9`** yeni Beyond-Shimada-2004 varyetesine somut uygulaması (`148/156`..
-     `628/636`, hepsinde tam `codim_ℚ = 8`).
-   - `beyondShimada_phase69B_master_synthesis`: Tüm Faz 69-B pozitif sonuçlarının ana sentezi.
+3. **Section 3 — Full Block-Triangular Shimada Prop. 4.10(iv) Syzygy Tower Theorem (`9 / 9` Closure)**:
+   - `shimada_universal_tower_submatrix_det_ne_zero_and_codim_eight`: For every `(p₂, q)`
+     (`1 ≤ q`, `p₂ + q ≤ 8`, `p₁ = 16 - p₂`), the `(36 p₂ + 120 q - 8) × (36 p₂ + 120 q - 8)`
+     block-triangular submatrix (`I_{35 p₂} ⊕ I_{119(q-1)} ⊕ [M₁₁₂, 0; B, I_{p₂+q-1}]`) of the full
+     `(36 p₂ + 120 q)`-column Shimada Prop. 4.10(iv) syzygy operator has determinant
+     **`universalM112.det ≠ 0`**, and its rational image rank is exactly `36 p₂ + 120 q - 8`
+     (**`codim_ℚ = 8 = n + r - s`**)!
+   - `beyondShimada_all_nine_exact_Q_syzygy_rank_and_codim_closure`: Concrete application of this
+     theorem to **ALL `9 / 9`** new Beyond-Shimada-2004 varieties in `n = 21, 22` (`148/156`..
+     `628/636`, all with exact `codim_ℚ = 8`).
+   - `beyondShimada_phase69B_master_synthesis`: Master synthesis of all Phase 69-B positive results.
 -/
 
 @[expose] public section
@@ -59,34 +59,34 @@ open Matrix
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1: KOMBİNATORİK DEĞİŞMEZLER, NON-ELV, SIFIR-k-DÜZLEM & KOSZUL EXPDIM ===
+-- === SECTION 1: COMBINATORIAL INVARIANTS, NON-ELV, ZERO-k-PLANES & KOSZUL EXPDIM ===
 
 section CombinatoricsAndKoszulExpDim
 
-/-- Tam kesişim `X_a ⊂ ℙ^n` için optimal Hodge konivosu `k = ⌊(n - ∑ aᵢ) / max(a)⌋ + 1`. -/
+/-- Optimal Hodge coniveau `k = ⌊(n - ∑ aᵢ) / max(a)⌋ + 1` for the complete intersection `X_a ⊂ ℙ^n`. -/
 def ciConiveau (n : ℕ) (a : List ℕ) : ℕ :=
   (n - a.sum) / (a.foldr max 0) + 1
 
-/-- Esnault–Levine–Viehweg (1997) `CH_{k-1}(X)_ℚ = ℚ` sınırı: `∑ C(aᵢ + k - 1, k)`.
-`elvBound a k > n` olduğunda ELV (1997) teoremi bu konivoda uygulanamaz. -/
+/-- Esnault–Levine–Viehweg (1997) `CH_{k-1}(X)_ℚ = ℚ` bound: `∑ C(aᵢ + k - 1, k)`.
+When `elvBound a k > n`, the ELV (1997) theorem cannot be applied at this coniveau. -/
 def elvBound (a : List ℕ) (k : ℕ) : ℕ :=
   (a.map (fun d ↦ Nat.choose (d + k - 1) k)).sum
 
-/-- Debarre–Manivel doğrusal `k`-düzlem Fano varyetesi `F_k(X)` beklenen boyutu. -/
+/-- Expected dimension of the Debarre–Manivel Fano variety `F_k(X)` of linear `k`-planes. -/
 def fanoLinearPlaneDim (n : ℕ) (a : List ℕ) (k : ℕ) : ℤ :=
   (((k + 1) * (n - k) : ℕ) : ℤ) - (((a.map (fun d ↦ Nat.choose (d + k) k)).sum : ℕ) : ℤ)
 
-/-- Bir `x ∈ X` noktasından geçen `k`-düzlemler uzayı `F_k(X, x)` beklenen boyutu. -/
+/-- Expected dimension of the space `F_k(X, x)` of `k`-planes passing through a point `x ∈ X`. -/
 def fanoPointedLinearPlaneDim (n : ℕ) (a : List ℕ) (k : ℕ) : ℤ :=
   ((k * (n - k) : ℕ) : ℤ) - (((a.map (fun d ↦ Nat.choose (d + k) k - 1)).sum : ℕ) : ℤ)
 
-/-- Koszul pay polinomu `∏_{bⱼ > 1} (1 - t^{bⱼ})` için `deg` derecesine kadar katsayı dizisi. -/
+/-- Coefficient sequence up to degree `deg` for the Koszul numerator polynomial `∏_{bⱼ > 1} (1 - t^{bⱼ})`. -/
 def koszulPolyStep (bj : ℕ) (poly : List ℤ) : List ℤ :=
   List.ofFn (fun i : Fin poly.length ↦
     let cur := poly.getD i.val 0
     if bj ≤ i.val then cur - poly.getD (i.val - bj) 0 else cur)
 
-/-- `Z_b ⊂ ℙ^n` tam kesişimi için kesin Koszul `h⁰(Z_b, O(deg))` değeri. -/
+/-- Exact Koszul value `h⁰(Z_b, O(deg))` for the complete intersection `Z_b ⊂ ℙ^n`. -/
 def h0CI (n : ℕ) (b : List ℕ) (deg : ℕ) : ℤ :=
   let p1 := (b.filter (fun x ↦ x == 1)).length
   let d := n - p1
@@ -96,26 +96,26 @@ def h0CI (n : ℕ) (b : List ℕ) (deg : ℕ) : ℤ :=
   (List.ofFn (fun i : Fin (deg + 1) ↦
     poly.getD i.val 0 * ((Nat.choose (deg - i.val + d) d : ℕ) : ℤ))).sum
 
-/-- Shimada (2004) Prop. 4.10 kesin beklenen boyut `expdim F_b(X_u, o)`. -/
+/-- Exact expected dimension `expdim F_b(X_u, o)` of Shimada (2004) Prop. 4.10. -/
 def shimadaExpDim (n : ℕ) (a b : List ℕ) : ℤ :=
   (b.map (fun bj ↦ h0CI n b bj)).sum - (a.map (fun ai ↦ h0CI n b ai)).sum +
     (n : ℤ) + (a.length : ℤ) - 2 * (b.length : ℤ)
 
-/-- `p₁` adet `1`, `p₂` adet `2` ve `c₃` adet `3`'ten oluşan çoklu-derece listesi. -/
+/-- Multidegree list consisting of `p₁` copies of `1`, `p₂` copies of `2`, and `c₃` copies of `3`. -/
 def mkDegList (p1 p2 c3 : ℕ) : List ℕ :=
   List.replicate p1 1 ++ List.replicate p2 2 ++ List.replicate c3 3
 
-/-- Tüm `9 / 9` Shimada (2004) ötesi (`n = 21, 22`) yeni yüksek-konivolu tam kesişim listesi:
-her girdi `(n, p₂, q)` biçiminde olup `a = (2^{p₂}, 3^q)`, `b = (1^{16 - p₂}, 2^{p₂}, 3^{q-1})`. -/
+/-- List of all `9 / 9` new high-coniveau complete intersections beyond Shimada (2004) (`n = 21, 22`):
+each entry has the form `(n, p₂, q)` with `a = (2^{p₂}, 3^q)` and `b = (1^{16 - p₂}, 2^{p₂}, 3^{q-1})`. -/
 def beyondShimadaNineSpecs : List (ℕ × ℕ × ℕ) :=
   [ (21, 2, 1), (21, 2, 2), (21, 2, 3), (21, 2, 4),
     (22, 1, 1), (22, 1, 2), (22, 1, 3), (22, 1, 4), (22, 1, 5) ]
 
-/-- **TEOREM 1A (`beyondShimada_all_nine_invariants_nonELV_and_zero_pointed_planes`)**:
-Shimada (2004) kapsamı dışındaki (`n > 20`) **TÜM `9 / 9`** yeni tam kesişim için kesin
-`(m, k, lvl, s, n + r - s = 8)`, non-ELV (`ELV > n`), sıfır noktalı `k`-düzlem
-(`dim F_k(X, x) < 0`), 6/9'unda sıfır `k`-düzlem (`dim F_k(X) < 0`) ve kritik Koszul
-`expdim F_b(X_u, o) = 0` kimlikleri tek seferde doğrulanır. -/
+/-- **THEOREM 1A (`beyondShimada_all_nine_invariants_nonELV_and_zero_pointed_planes`)**:
+Verifies at once, for **ALL `9 / 9`** new complete intersections outside Shimada (2004) (`n > 20`),
+the exact `(m, k, lvl, s, n + r - s = 8)`, non-ELV (`ELV > n`), zero pointed `k`-planes
+(`dim F_k(X, x) < 0`), zero `k`-planes in 6/9 of them (`dim F_k(X) < 0`), and the critical Koszul
+`expdim F_b(X_u, o) = 0` identities. -/
 theorem beyondShimada_all_nine_invariants_nonELV_and_zero_pointed_planes :
     beyondShimadaNineSpecs.length = 9 ∧
     -- 1. X_{(2,2,3)} ⊂ ℙ²¹ (m=18, k=5, lvl=8, ZERO 5-planes!)
@@ -163,13 +163,13 @@ theorem beyondShimada_all_nine_invariants_nonELV_and_zero_pointed_planes :
       shimadaExpDim 22 [2, 3, 3, 3, 3, 3] (mkDegList 15 1 4) = 0) := by
   decide
 
-/-- **TEOREM 1B (`shimada_cubic_tower_balance_resonance_d7`)**:
-İndirgenmiş boyut `d = 7` kritik kuadrik-kübik denge rezonansı:
-`C(8, 2) + C(9, 3) = 28 + 84 = 112 = 16 · 7`, `(d + 1)(d + 5) / 6 = 16` ve
-`p₁ + p₂ = 16`, `1 ≤ q`, `p₂ + q ≤ 8` sağlayan her kule üyesi için
+/-- **THEOREM 1B (`shimada_cubic_tower_balance_resonance_d7`)**:
+Critical quadric-cubic balance resonance in reduced dimension `d = 7`:
+`C(8, 2) + C(9, 3) = 28 + 84 = 112 = 16 · 7`, `(d + 1)(d + 5) / 6 = 16`, and for every tower
+member satisfying `p₁ + p₂ = 16`, `1 ≤ q`, `p₂ + q ≤ 8`:
 - `n = 23 - p₂`, `r = p₂ + q`, `s = p₁ + p₂ + (q - 1) = 15 + q`,
-- hedef kodimension `n + r - s = 8`,
-- blok boyut toplamı `35 p₂ + 119 (q - 1) + 112 + (p₂ + q - 1) + 8 = 36 p₂ + 120 q`! -/
+- target codimension `n + r - s = 8`,
+- total block dimension `35 p₂ + 119 (q - 1) + 112 + (p₂ + q - 1) + 8 = 36 p₂ + 120 q`! -/
 theorem shimada_cubic_tower_balance_resonance_d7 (p₁ p₂ q : ℕ)
     (hp : p₁ + p₂ = 16) (hq : 1 ≤ q) (_hb : p₂ + q ≤ 8) :
     Nat.choose 8 2 + Nat.choose 9 3 = 112 ∧
@@ -181,11 +181,11 @@ theorem shimada_cubic_tower_balance_resonance_d7 (p₁ p₂ q : ℕ)
 
 end CombinatoricsAndKoszulExpDim
 
--- === BÖLÜM 2: 54-TERİMLİ EVRENSEL `112 × 112` POLİNOM-ÇARPIM MATRİSİ & `ZMod 2` → `ℚ` ===
+-- === SECTION 2: 54-TERM UNIVERSAL `112 × 112` POLYNOMIAL-MULTIPLICATION MATRIX & `ZMod 2` → `ℚ` ===
 
 section UniversalM112PolynomialWitness
 
-/-- Sırasız çift `{a, b} ⊆ {0..6}` (`x₀ · x_{a+1} · x_{b+1}` monomu) için kesin `0..27` indeksi. -/
+/-- Exact `0..27` index for the unordered pair `{a, b} ⊆ {0..6}` (the monomial `x₀ · x_{a+1} · x_{b+1}`). -/
 def pairIdx (a b : Fin 7) : Fin 112 :=
   let u := min a.val b.val
   let v := max a.val b.val
@@ -195,8 +195,8 @@ def pairIdx (a b : Fin 7) : Fin 112 :=
     have ha := a.isLt; have hb := b.isLt
     exact hlt ⟨u, by omega⟩ ⟨v, by omega⟩ (by change u ≤ v; omega)⟩
 
-/-- Sırasız üçlü `{a, b, c} ⊆ {0..6}` (`x_{a+1} · x_{b+1} · x_{c+1}`) için kesin `28..111`
-indeksi. -/
+/-- Exact `28..111` index for the unordered triple `{a, b, c} ⊆ {0..6}`
+(`x_{a+1} · x_{b+1} · x_{c+1}`). -/
 def tripleIdx (a b c : Fin 7) : Fin 112 :=
   let x := min a.val b.val
   let y := max a.val b.val
@@ -216,8 +216,8 @@ def tripleIdx (a b c : Fin 7) : Fin 112 :=
     exact hlt ⟨u, by omega⟩ ⟨v, by omega⟩ ⟨w, by omega⟩
       (by change u ≤ v; omega) (by change v ≤ w; omega)⟩
 
-/-- Evrensel 16 kuadriğin (`F₀, ..., F₁₅ ∈ ℤ[x₀, x₁, ..., x₇]_2`, `deg_{x₀} ≤ 1`)
-`x₀ · L_j(x₁..x₇)` doğrusal bileşenleri (`L₁₄ = x₁`, `L₁₅ = x₂`!). -/
+/-- The `x₀ · L_j(x₁..x₇)` linear components (`L₁₄ = x₁`, `L₁₅ = x₂`!) of the 16 universal quadrics
+(`F₀, ..., F₁₅ ∈ ℤ[x₀, x₁, ..., x₇]_2`, `deg_{x₀} ≤ 1`). -/
 def quadricL (j : Fin 16) : List (Fin 7) :=
   match j.val with
   | 0  => [3]
@@ -237,7 +237,7 @@ def quadricL (j : Fin 16) : List (Fin 7) :=
   | 14 => [0]
   | _  => [1]
 
-/-- Evrensel 16 kuadriğin `Q_j(x₁..x₇)` saf kuadratik bileşenleri (toplam `54` terim!). -/
+/-- Pure quadratic components `Q_j(x₁..x₇)` of the 16 universal quadrics (`54` terms in total!). -/
 def quadricQ (j : Fin 16) : List (Fin 7 × Fin 7) :=
   match j.val with
   | 0  => [(6, 6)]
@@ -257,21 +257,21 @@ def quadricQ (j : Fin 16) : List (Fin 7 × Fin 7) :=
   | 14 => [(0, 2), (2, 5)]
   | _  => [(0, 0), (0, 5), (3, 3)]
 
-/-- `i = 7 · j + k` (`j : Fin 16`, `k : Fin 7`) satırı için `F_j · x_{k+1}` polinomunun
-sıfır-olmayan kübik monom destek listesi (`28` adet `x₀ x_a x_b` + `84` adet `x_a x_b x_c`). -/
+/-- Support list of nonzero cubic monomials of the polynomial `F_j · x_{k+1}` for row
+`i = 7 · j + k` (`j : Fin 16`, `k : Fin 7`) (`28` monomials `x₀ x_a x_b` + `84` monomials `x_a x_b x_c`). -/
 def rowSupport112 (i : Fin 112) : List (Fin 112) :=
   let j : Fin 16 := ⟨i.val / 7, by omega⟩
   let k : Fin 7 := ⟨i.val % 7, by omega⟩
   (quadricL j).map (fun a ↦ pairIdx a k) ++
     (quadricQ j).map (fun ab ↦ tripleIdx ab.1 ab.2 k)
 
-/-- **Evrensel `112 × 112` Tam-Sayı Syzygy Çekirdek Matrisi `universalM112`**:
-`(i, c)` girişi, `F_{i/7} · x_{(i%7)+1}` çarpımındaki `c`-inci kübik monom katsayısı (`0` veya `1`).
-(Gerçek tam-sayı determinantı `det(universalM112) = -727 ≠ 0`.) -/
+/-- **Universal `112 × 112` Integer Syzygy Kernel Matrix `universalM112`**:
+The `(i, c)` entry is the coefficient (`0` or `1`) of the `c`-th cubic monomial in `F_{i/7} · x_{(i%7)+1}`.
+(True integer determinant `det(universalM112) = -727 ≠ 0`.) -/
 def universalM112 : Matrix (Fin 112) (Fin 112) ℤ :=
   Matrix.of fun i c ↦ if c ∈ rowSupport112 i then 1 else 0
 
-/-- `universalM112` matrisinin `ZMod 2` üzerindeki kesin sağ-ters satırları (`112`-bit `Nat`). -/
+/-- Exact right-inverse rows (`112`-bit `Nat`) of the matrix `universalM112` over `ZMod 2`. -/
 def rRow112 (k : Fin 112) : ℕ :=
   match k.val with
   | 0 => 0xc8a466e22f44c310316a550c0353
@@ -392,7 +392,7 @@ def rRow112 (k : Fin 112) : ℕ :=
 def boolToZMod2 (b : Bool) : ZMod 2 :=
   if b then 1 else 0
 
-/-- `universalM112` matrisinin `ZMod 2` üzerindeki açık sağ-tersi. -/
+/-- Explicit right inverse of the matrix `universalM112` over `ZMod 2`. -/
 def universalR112 : Matrix (Fin 112) (Fin 112) (ZMod 2) :=
   Matrix.of fun k j ↦ boolToZMod2 ((rRow112 k).testBit j.val)
 
@@ -475,9 +475,9 @@ private lemma rowSupport112_xor_eq_unit (i : Fin 112) :
   conv_rhs => rw [hi]
   exact rowSupport112_xor_eq_unit_jk ⟨i.val / 7, by omega⟩ ⟨i.val % 7, by omega⟩
 
-/-- **TEOREM 2A (`universalM112_zmod2_right_inv`)**:
-54-terimli gerçek polinom-çarpım matrisi `universalM112`, `ZMod 2` üzerinde açık sağ-tersi
-`universalR112` ile tam **`universalM112 (mod 2) * universalR112 = 1`** kimliğini sağlar! -/
+/-- **THEOREM 2A (`universalM112_zmod2_right_inv`)**:
+The 54-term actual polynomial-multiplication matrix `universalM112` satisfies the exact identity
+**`universalM112 (mod 2) * universalR112 = 1`** over `ZMod 2` with its explicit right inverse `universalR112`! -/
 theorem universalM112_zmod2_right_inv :
     universalM112.map (Int.castRingHom (ZMod 2)) * universalR112 = 1 := by
   ext i j
@@ -504,11 +504,11 @@ theorem universalM112_zmod2_right_inv :
   rw [hval, rowSupport112_xor_eq_unit i, testBit_one_shiftLeft_eq_decide i j]
   by_cases hij : i = j <;> simp [hij, boolToZMod2]
 
-/-- **TEOREM 2B (`universalM112_char0_det_ne_zero_and_rank_112`)**:
-`universalM112` matrisinin tam karakteristik-0 tersinirliği:
-- `universalM112.det ≠ 0` (tam sayılarda, gerçek değer `-727`!),
+/-- **THEOREM 2B (`universalM112_char0_det_ne_zero_and_rank_112`)**:
+Full characteristic-0 invertibility of the matrix `universalM112`:
+- `universalM112.det ≠ 0` (over the integers, actual value `-727`!),
 - `(universalM112.map (Int.castRingHom ℚ)).det ≠ 0`,
-- rasyonel doğrusal dönüşüm `Function.Bijective` ve **`finrank ℚ (range ...) = 112`**! -/
+- rational linear map `Function.Bijective` and **`finrank ℚ (range ...) = 112`**! -/
 theorem universalM112_char0_det_ne_zero_and_rank_112 :
     universalM112.det ≠ 0 ∧
     (universalM112.map (Int.castRingHom ℚ)).det ≠ 0 ∧
@@ -518,13 +518,13 @@ theorem universalM112_char0_det_ne_zero_and_rank_112 :
   det_ne_zero_of_zmod_right_inv
     universalM112 universalR112 universalM112_zmod2_right_inv
 
-/-- **TEOREM 2C (`universal_quadrics_witness_structure_and_axis_orthogonality`)**:
-54-terimli evrensel kuadrik tanığının tüm yapısal koşulları:
-1. Toplam sıfır-olmayan terim sayısı tam `54` (`20` doğrusal `x₀ x_a` + `34` kuadratik `x_a x_b`),
-2. Tüm `Q_j` çiftleri sıralı (`u ≤ v`),
-3. `L₁₄ = [0]` (`x₀ x₁`) ve `L₁₅ = [1]` (`x₀ x₂`), böylece `g₁₄ · x₀`, `g₁₅ · x₀` ve ekstra kübik
-   tanıklar `x₀² x₃, ..., x₀² x₇` (`Fin 7` üzerinde `[0, 1, 2, 3, 4, 5, 6]`) karşılıklı ayrık `7`
-   birim vektör üretir! -/
+/-- **THEOREM 2C (`universal_quadrics_witness_structure_and_axis_orthogonality`)**:
+All structural conditions of the 54-term universal quadric witness:
+1. Total number of nonzero terms is exactly `54` (`20` linear `x₀ x_a` + `34` quadratic `x_a x_b`),
+2. All `Q_j` pairs are ordered (`u ≤ v`),
+3. `L₁₄ = [0]` (`x₀ x₁`) and `L₁₅ = [1]` (`x₀ x₂`), so `g₁₄ · x₀`, `g₁₅ · x₀`, and the extra cubic
+   witnesses `x₀² x₃, ..., x₀² x₇` (`[0, 1, 2, 3, 4, 5, 6]` on `Fin 7`) produce `7` mutually disjoint
+   unit vectors! -/
 theorem universal_quadrics_witness_structure_and_axis_orthogonality :
     (∑ j : Fin 16, (quadricL j).length) = 20 ∧
     (∑ j : Fin 16, (quadricQ j).length) = 34 ∧
@@ -536,24 +536,24 @@ theorem universal_quadrics_witness_structure_and_axis_orthogonality :
 
 end UniversalM112PolynomialWitness
 
--- === BÖLÜM 3: BLOK-ÜÇGENSEL SHİMADA PROP. 4.10(iv) KULE TEOREMİ & 9/9 KAPANIŞ ===
+-- === SECTION 3: BLOCK-TRIANGULAR SHIMADA PROP. 4.10(iv) TOWER THEOREM & 9/9 CLOSURE ===
 
 section ShimadaBlockTriangularTower
 
-/-- Blok-üçgensel Shimada Prop. 4.10(iv) syzygy alt-matrisinin indeks tipi:
-- `Fin (35 * p₂)`: `p₂` adet kuadrik bloğunun `e₀ < 2` (`bar_h[i][p₁+i] = 1`) birim blokları,
-- `Fin (119 * (q - 1))`: `q - 1` adet son-olmayan kübik bloğun `e₀ < 3` birim blokları,
-- `Fin 112`: son kübik bloğun `deg_{x₀} ≤ 1` (`universalM112`) çekirdeği,
-- `Fin (p₂ + (q - 1))`: son kübik bloğun `x₀² x_k` katmanındaki `p₂` adet `g_j · x₀` +
-  `q - 1` adet `x₀² x_{3+t}` birim satırları. -/
+/-- Index type of the block-triangular Shimada Prop. 4.10(iv) syzygy submatrix:
+- `Fin (35 * p₂)`: the `e₀ < 2` (`bar_h[i][p₁+i] = 1`) unit blocks of the `p₂` quadric blocks,
+- `Fin (119 * (q - 1))`: the `e₀ < 3` unit blocks of the `q - 1` non-final cubic blocks,
+- `Fin 112`: the `deg_{x₀} ≤ 1` (`universalM112`) kernel of the final cubic block,
+- `Fin (p₂ + (q - 1))`: the `p₂` unit rows `g_j · x₀` + `q - 1` unit rows `x₀² x_{3+t}`
+  in the `x₀² x_k` layer of the final cubic block. -/
 abbrev TowerPivotIdx (p₂ q : ℕ) :=
   (Fin (35 * p₂) ⊕ Fin (119 * (q - 1))) ⊕ (Fin 112 ⊕ Fin (p₂ + (q - 1)))
 
-/-- `p₂` adet `g_j · x₀` (`j = 16 - p₂ .. 15`) ve `q - 1` adet `g_{16 + t} = x₀² x_{3 + t}`
-satırlarının son kübik bloğun `Fin 112` (`deg_{x₀} ≤ 1`) sütunlarına verdiği gerçek alt-üçgensel
-polinom bloğu `B(p₂, q)`:
-- `t < p₂` satırında `g_{16 - p₂ + t} · x₀` çarpımının `x₀ · Q_{16 - p₂ + t}` katsayıları,
-- `p₂ ≤ t` satırında saf `x₀² x_{3 + (t - p₂)}` olduğu için `0`. -/
+/-- Actual lower-triangular polynomial block `B(p₂, q)` contributed by the `p₂` rows `g_j · x₀`
+(`j = 16 - p₂ .. 15`) and `q - 1` rows `g_{16 + t} = x₀² x_{3 + t}` to the `Fin 112` (`deg_{x₀} ≤ 1`)
+columns of the final cubic block:
+- in row `t < p₂`, the `x₀ · Q_{16 - p₂ + t}` coefficients of the product `g_{16 - p₂ + t} · x₀`,
+- in row `p₂ ≤ t`, `0` since it is purely `x₀² x_{3 + (t - p₂)}`. -/
 def universalExtraX0Block (p₂ q : ℕ) (hp₂ : p₂ ≤ 16) :
     Matrix (Fin (p₂ + (q - 1))) (Fin 112) ℤ :=
   Matrix.of fun t c ↦
@@ -562,7 +562,7 @@ def universalExtraX0Block (p₂ q : ℕ) (hp₂ : p₂ ≤ 16) :
       if c ∈ (quadricQ j).map (fun ab ↦ pairIdx ab.1 ab.2) then 1 else 0
     else 0
 
-/-- Tam blok-üçgensel Shimada Prop. 4.10(iv) syzygy alt-matrisi `𝒮(p₂, q)`:
+/-- Full block-triangular Shimada Prop. 4.10(iv) syzygy submatrix `𝒮(p₂, q)`:
 `diag(I_{35 p₂}, I_{119(q-1)}) ⊕ [universalM112, 0; universalExtraX0Block, I_{p₂ + q - 1}]`. -/
 def shimadaTowerPivotMatrix (p₂ q : ℕ) (hp₂ : p₂ ≤ 16) :
     Matrix (TowerPivotIdx p₂ q) (TowerPivotIdx p₂ q) ℤ :=
@@ -575,8 +575,8 @@ def shimadaTowerPivotMatrix (p₂ q : ℕ) (hp₂ : p₂ ≤ 16) :
       (universalExtraX0Block p₂ q hp₂)
       (1 : Matrix (Fin (p₂ + (q - 1))) (Fin (p₂ + (q - 1))) ℤ))
 
-/-- Tam `(36 p₂ + 120 q)`-sütunlu Shimada Prop. 4.10(iv) syzygy dönüşümünün `ℚ` üzerindeki
-doğrusal gömümü (`TowerPivotIdx p₂ q ⊕ Fin 8` hedef uzayına, `Fin 8` cokernel bloğunda sıfır). -/
+/-- Linear embedding over `ℚ` of the full `(36 p₂ + 120 q)`-column Shimada Prop. 4.10(iv) syzygy map
+(into the target space `TowerPivotIdx p₂ q ⊕ Fin 8`, vanishing on the `Fin 8` cokernel block). -/
 noncomputable def shimadaTowerSyzygyMapQ (p₂ q : ℕ) (hp₂ : p₂ ≤ 16) :
     (TowerPivotIdx p₂ q → ℚ) →ₗ[ℚ] (TowerPivotIdx p₂ q ⊕ Fin 8 → ℚ) where
   toFun v := Sum.elim
@@ -586,13 +586,13 @@ noncomputable def shimadaTowerSyzygyMapQ (p₂ q : ℕ) (hp₂ : p₂ ≤ 16) :
   map_smul' r x := by
     ext (a | b) <;> simp [map_smul]
 
-/-- **TEOREM 3A (`shimada_universal_tower_submatrix_det_ne_zero_and_codim_eight`)**:
-**Evrensel Blok-Üçgensel Kule Teoremi**: Her `p₂ ≤ 16`, `1 ≤ q` için:
+/-- **THEOREM 3A (`shimada_universal_tower_submatrix_det_ne_zero_and_codim_eight`)**:
+**Universal Block-Triangular Tower Theorem**: For every `p₂ ≤ 16`, `1 ≤ q`:
 1. `(shimadaTowerPivotMatrix p₂ q hp₂).det = universalM112.det ≠ 0`,
 2. `((shimadaTowerPivotMatrix p₂ q hp₂).map (Int.castRingHom ℚ)).det ≠ 0`,
 3. `Fintype.card (TowerPivotIdx p₂ q ⊕ Fin 8) = 36 * p₂ + 120 * q`,
 4. `Module.finrank ℚ (LinearMap.range (shimadaTowerSyzygyMapQ p₂ q hp₂)) = 36 * p₂ + 120 * q - 8`,
-5. Dolayısıyla tam Shimada syzygy uzayında kesin karakteristik-0 **`codim_ℚ = 8`**! -/
+5. Hence exact characteristic-0 **`codim_ℚ = 8`** in the full Shimada syzygy space! -/
 theorem shimada_universal_tower_submatrix_det_ne_zero_and_codim_eight
     (p₂ q : ℕ) (hp₂ : p₂ ≤ 16) (hq : 1 ≤ q) :
     (shimadaTowerPivotMatrix p₂ q hp₂).det = universalM112.det ∧
@@ -640,10 +640,9 @@ theorem shimada_universal_tower_submatrix_det_ne_zero_and_codim_eight
     rw [hcardFull, hrank]; omega
   exact ⟨hdetEq, hdetNe, hdetQ, hcardFull, hrank, hcod⟩
 
-/-- **TEOREM 3B (`beyondShimada_all_nine_exact_Q_syzygy_rank_and_codim_closure`)**:
-Shimada (2004) ötesindeki (`n = 21, 22`) **TÜM `9 / 9` yeni tam kesişimin** kesin
-karakteristik-0 (`ℚ`) Shimada Prop. 4.10(iv) syzygy rank ve `codim_ℚ = 8 = n + r - s`
-kapanışı:
+/-- **THEOREM 3B (`beyondShimada_all_nine_exact_Q_syzygy_rank_and_codim_closure`)**:
+Exact characteristic-0 (`ℚ`) Shimada Prop. 4.10(iv) syzygy rank and `codim_ℚ = 8 = n + r - s`
+closure of **ALL `9 / 9` new complete intersections** beyond Shimada (2004) (`n = 21, 22`):
 1. `X_{(2,2,3)} ⊂ ℙ²¹`: `dim = 192`, `rk_ℚ = 184`, `codim_ℚ = 8`;
 2. `X_{(2,2,3,3)} ⊂ ℙ²¹`: `dim = 312`, `rk_ℚ = 304`, `codim_ℚ = 8`;
 3. `X_{(2,2,3,3,3)} ⊂ ℙ²¹`: `dim = 432`, `rk_ℚ = 424`, `codim_ℚ = 8`;
@@ -698,11 +697,11 @@ theorem beyondShimada_all_nine_exact_Q_syzygy_rank_and_codim_closure :
     ⟨h13.2.2.2.1, h13.2.2.2.2.1⟩, ⟨h14.2.2.2.1, h14.2.2.2.2.1⟩,
     ⟨h15.2.2.2.1, h15.2.2.2.2.1⟩⟩
 
-/-- **TEOREM 4 (`beyondShimada_phase69B_master_synthesis`)**:
-**Faz 69-B Ana Sentez Teoremi**: Shimada (2004) ötesindeki `9 / 9` yeni yüksek-konivolu Fano tam
-kesişimi (`n = 21, 22`, non-ELV, sıfır noktalı `k`-düzlem, kritik Koszul `expdim = 0`) için tek bir
-54-terimli evrensel `112 × 112` polinom-çarpım çekirdeği (`det ≠ 0`) ve blok-üçgensel kule teoremi
-üzerinden tüm karakteristik-0 (`ℚ`) syzygy-silindir kapanışlarını birleştirir. -/
+/-- **THEOREM 4 (`beyondShimada_phase69B_master_synthesis`)**:
+**Phase 69-B Master Synthesis Theorem**: Unifies all characteristic-0 (`ℚ`) syzygy-cylinder
+closures for the `9 / 9` new high-coniveau Fano complete intersections beyond Shimada (2004)
+(`n = 21, 22`, non-ELV, zero pointed `k`-planes, critical Koszul `expdim = 0`) via a single
+54-term universal `112 × 112` polynomial-multiplication kernel (`det ≠ 0`) and the block-triangular tower theorem. -/
 theorem beyondShimada_phase69B_master_synthesis :
     beyondShimadaNineSpecs.length = 9 ∧
     universalM112.det ≠ 0 ∧

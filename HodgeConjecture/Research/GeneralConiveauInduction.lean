@@ -8,51 +8,52 @@ module
 public import HodgeConjecture.Research.HigherDimDefectAndLefschetzPencilFrontier
 
 /-!
-# Faz 28: Genel Çift Boyutlarda Eşdüzey-1 İndüksiyonu ve Hayalet İzdüşümcüsü Engeli
+# Phase 28: Coniveau-1 Induction in General Even Dimensions and the Phantom Projector Obstruction
 # (`GeneralConiveauInduction`)
 
-Bu bağımsız araştırma modülü, Faz 27'nin mevcut hiçbir dosyasına dokunmadan yalnızca önceden
-derlenmiş Faz 27 API'sini kullanarak 4-katlı mekanizmasını **tüm çift boyutlara (`d = 2m ≥ 4`)**
-yükseltir ve açık Clay Milenyum çekirdek engelini doğrudan ayrıştırır:
+Without touching any existing file of Phase 27, this standalone research module lifts the 4-fold
+mechanism to **all even dimensions (`d = 2m ≥ 4`)** using only the precompiled Phase 27 API and
+directly isolates the open Clay Millennium core obstruction:
 
-1. **Tüm Çift Boyutlarda (`d = 2m ≥ 4`) Sağ-Destekli Eşdüzey-1 İzdüşümcüsü Denkliği (`BÖLÜM 1`)**:
-   - `smoothConiveauOneMiddleSubspace m toSpecX` ($N^1_{\mathrm{sm}} H^{2m}(X, \mathbb{Q})$)
-     tanımlanır ve her indirgenemez $2m$-katlıda ($m \ge 2$)
-     **`hasRightConiveauOneHodgeProjector_iff_noEvenDimPrimitivePhantom`** kanıtlanır:
+1. **Right-Supported Coniveau-1 Projector Equivalence in All Even Dimensions (`d = 2m ≥ 4`) (`SECTION 1`)**:
+   - `smoothConiveauOneMiddleSubspace m toSpecX` ($N^1_{\mathrm{sm}} H^{2m}(X, \mathbb{Q})$) is
+     defined, and on every irreducible $2m$-fold ($m \ge 2$)
+     **`hasRightConiveauOneHodgeProjector_iff_noEvenDimPrimitivePhantom`** is proved:
      $$\mathrm{HasRightConiveauOneHodgeProjector}(m, e)
        \iff \mathrm{NoEvenDimPrimitivePhantom}(m, X).$$
-   - Bu özelliğin projektif gömme $e$'den bağımsız olduğu
-     (`hasRightConiveauOneHodgeProjector_iff_of_embedding`) gösterilir.
-2. **`2m → 2m - 2` Tümevarımlı Eşdüzey-1 İnişi (`d ≤ 3` Tabanlı) ve Milenyum Köprüsü (`BÖLÜM 2`)**:
-   - **$m = 2$ taban adımı** (`fourfold_and_allDim_surfaceClasses_of_rightConiveauOneProjector`):
-     Lefschetz Standart Varsayımı $B$'ye gerek olmaksızın, tüm indirgenemez 4-katlılarda
-     `HasRightConiveauOneHodgeProjector (m := 2)` koşulu tüm (indirgenebilir dahil) 4-katlılarda
-     ve tüm boyutlardaki (`d ≥ 4`) yüzey sınıflarında (`p = d - 2`) resmi Clay Hodge Varsayımı'nı
-     verir.
-   - **Genel `2m → 2m - 2` tümevarımı**
+   - This property is shown to be independent of the projective embedding $e$
+     (`hasRightConiveauOneHodgeProjector_iff_of_embedding`).
+2. **`2m → 2m - 2` Inductive Coniveau-1 Descent (Based on `d ≤ 3`) and the Millennium Bridge (`SECTION 2`)**:
+   - **$m = 2$ base step** (`fourfold_and_allDim_surfaceClasses_of_rightConiveauOneProjector`):
+     Without requiring the Lefschetz Standard Conjecture $B$, the condition
+     `HasRightConiveauOneHodgeProjector (m := 2)` on all irreducible 4-folds yields the official Clay
+     Hodge Conjecture on all (including reducible) 4-folds and for surface classes (`p = d - 2`) in
+     all dimensions (`d ≥ 4`).
+   - **General `2m → 2m - 2` induction**
      (`clayMillennium_of_evenDim_rightConiveauOneProjector_and_lefschetzB`):
-     $m \ge 3$ için $(2m - 1)$-katlı Gysin itmesi alt yarıda kalan $(Y^{d_Y}, q = d_Y - m)$
-     çiftlerini (`2q < d_Y`) doğurur; Bertini üst-yarı çöküşü $L_Y^{d_Y - 2q}(\alpha)$ sınıfını
-     kesinlikle `2q ≤ 2m - 2` çift boyutuna indirir ve son geçiş tam olarak Grothendieck'in
-     **Lefschetz Standart Varsayımı $B$** (`HardLefschetzReflectsAlgebraicity`) ile kapanır
-     (bunun `ClayMillenniumHodgeConjecture`'ın doğrudan bir sonucu olduğu da
-     `hardLefschetzReflectsAlgebraicity_of_clayMillennium` ile kanıtlanır).
-3. **Açık Çekirdek Engelinin Kanonik Dik Ayrışımı: $\Pi_{\mathrm{Hdg}^m_{\mathrm{prim}}} =
-   \Pi_{N^1} + \Pi_{\mathrm{Phantom}}$ (`BÖLÜM 3`)**:
-   - Polarize Hodge yarı-basitliği (`PolarizedHodgeStructure.orthogonalHodgeSubstructure`) ve
-     Bertini $\mathrm{im}(L) \le N^1_{\mathrm{sm}}$ içerimiyle her indirgenemez $2m$-katlıda
-     ($m \ge 2$) kesin dik doğrudan toplam ayrışımı (`isCompl_coniveauOnePrimitiveHodge_phantom`):
+     For $m \ge 3$, the $(2m - 1)$-fold Gysin pushforward produces pairs $(Y^{d_Y}, q = d_Y - m)$
+     lying in the lower half (`2q < d_Y`); Bertini upper-half collapse lowers the class
+     $L_Y^{d_Y - 2q}(\alpha)$ strictly into the even dimension `2q ≤ 2m - 2`, and the final step
+     closes precisely via Grothendieck's **Lefschetz Standard Conjecture $B$**
+     (`HardLefschetzReflectsAlgebraicity`) (which is also proved to be a direct consequence of
+     `ClayMillenniumHodgeConjecture` via `hardLefschetzReflectsAlgebraicity_of_clayMillennium`).
+3. **Canonical Orthogonal Decomposition of the Open Core Obstruction: $\Pi_{\mathrm{Hdg}^m_{\mathrm{prim}}} =
+   \Pi_{N^1} + \Pi_{\mathrm{Phantom}}$ (`SECTION 3`)**:
+   - By polarized Hodge semisimplicity (`PolarizedHodgeStructure.orthogonalHodgeSubstructure`) and
+     the Bertini inclusion $\mathrm{im}(L) \le N^1_{\mathrm{sm}}$, on every irreducible $2m$-fold
+     ($m \ge 2$) we have the exact orthogonal direct sum decomposition
+     (`isCompl_coniveauOnePrimitiveHodge_phantom`):
      $$P^{2m}(X, \mathbb{Q}) \cap \mathrm{Hdg}^m(X)
        \;=\; \bigl(N^1_{\mathrm{sm}} \cap P^{2m}(X) \cap \mathrm{Hdg}^m(X)\bigr)
        \;\oplus_\perp\; \mathrm{Phantom}_{2m}(X, e).$$
-   - İzdüşümcü ayrışımı (`canonicalPrimitiveHodgeProjector_action_eq_add`):
+   - Projector decomposition (`canonicalPrimitiveHodgeProjector_action_eq_add`):
      $(\Pi_{\mathrm{Hdg}^m_{\mathrm{prim}}})_* = (\Pi_{N^1})_* + (\Pi_{\mathrm{Phantom}})_*$.
-   - $\Pi_{N^1}$ her zaman açık bir sağ-destekli eşdüzey-1 yazışmasıyla gerçekleşir
-     (`coniveauOnePrimitiveProjector_realizable`), buna karşılık açık engel tam olarak
-     $(\Pi_{\mathrm{Phantom}})_* = 0$
-     (`hasRightConiveauOneHodgeProjector_iff_phantomProjector_zero`) koşuludur;
-     $\Pi_{\mathrm{Phantom}}$ tüm sağ-destekli alt-boyut yazışmalarına diktir ve $H^{2m, 0}(X)$
-     üzerinde sıfırlanır (`primitivePhantomProjector_baseChange_kills_topHolomorphic`).
+   - $\Pi_{N^1}$ is always realized by an explicit right-supported coniveau-1 correspondence
+     (`coniveauOnePrimitiveProjector_realizable`), whereas the open obstruction is precisely the
+     condition $(\Pi_{\mathrm{Phantom}})_* = 0$
+     (`hasRightConiveauOneHodgeProjector_iff_phantomProjector_zero`);
+     $\Pi_{\mathrm{Phantom}}$ is orthogonal to all right-supported lower-dimensional correspondences
+     and vanishes on $H^{2m, 0}(X)$ (`primitivePhantomProjector_baseChange_kills_topHolomorphic`).
 -/
 
 @[expose] public section
@@ -67,7 +68,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Tüm Çift Boyutlarda (d = 2m ≥ 4) Sağ-Destekli Eşdüzey-1 İzdüşümcüsü Denkliği ===
+-- === SECTION 1: Right-Supported Coniveau-1 Projector Equivalence in All Even Dimensions (d = 2m ≥ 4) ===
 
 section GeneralEvenDimRightConiveauProjector
 
@@ -542,7 +543,7 @@ theorem hasRightConiveauOneHodgeProjector_iff_of_embedding {X : Scheme.{u}} {m :
 
 end GeneralEvenDimRightConiveauProjector
 
--- === BÖLÜM 2: 2m → 2m - 2 Tümevarımlı Eşdüzey-1 İnişi (d ≤ 3 Tabanlı) ve Milenyum Köprüsü ===
+-- === SECTION 2: 2m → 2m - 2 Inductive Coniveau-1 Descent (Based on d ≤ 3) and Millennium Bridge ===
 
 section InductiveConiveauDescent
 
@@ -767,7 +768,7 @@ theorem clayMillennium_of_evenDim_rightConiveauOneProjector_and_lefschetzB
 
 end InductiveConiveauDescent
 
--- === BÖLÜM 3: Açık Çekirdek Engelinin Ayrışımı (Π_{Hdg^m_prim} = Π_{N^1} + Π_{Phantom}) ===
+-- === SECTION 3: Decomposition of the Open Core Obstruction (Π_{Hdg^m_prim} = Π_{N^1} + Π_{Phantom}) ===
 
 section CoreObstructionDecomposition
 

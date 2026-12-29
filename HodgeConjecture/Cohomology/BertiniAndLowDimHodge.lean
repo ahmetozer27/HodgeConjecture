@@ -8,24 +8,24 @@ module
 public import HodgeConjecture.Cohomology.ChowHypersurfaceLefschetzOneOne
 
 /-!
-# Faz 26B (Modül 26B-4): Bertini Düzgün Hiperdüzlem Kesiti ve Koşulsuz `p = d - 1`, `d ≤ 3`,
-# `d ≥ 4` Karşıt Örnek Alt Sınırı & Koşulsuz Hayalet İndirgemesi
+# Phase 26B (Module 26B-4): Bertini Smooth Hyperplane Section and Unconditional `p = d - 1`, `d ≤ 3`,
+# `d ≥ 4` Counterexample Lower Bound & Unconditional Phantom Reduction
 
-Bu modül, `ChowHypersurfaceLefschetzOneOne.lean` içinde kanıtlanan koşulsuz Lefschetz `(1, 1)`
-teoremi (`clay_lefschetz_one_one_unconditional`) ile global Poincaré–Lelong formülü
-(`poincare_lelong_global_section`) üzerine inşa edilerek Faz 26B'yi tamamlar:
+This module completes Phase 26B by building upon the unconditional Lefschetz `(1, 1)`
+theorem (`clay_lefschetz_one_one_unconditional`) proved in `ChowHypersurfaceLefschetzOneOne.lean` and
+the global Poincaré–Lelong formula (`poincare_lelong_global_section`):
 
-1. **Tekil Kohomoloji Birimi `1_X` ve Eşboyut-0 Ayrışımı**:
+1. **Singular Cohomology Unit `1_X` and Codimension-0 Decomposition**:
    - `singularCohomologyPullback_cupUnit`,
    - `rationalSingularCupUnit_eq_sum_codimZero`: `1_X = ∑_{η ∈ S₀(X)} cl_0([η])`.
-2. **Bertini Enine Kesişme Teoremi (`exists_smooth_hyperplane_coeffs`)**:
-   - Kompakt `X(ℂ)` üzerinde tekil hiperdüzlem katsayılarının `ℂ^{N+1}` içinde Lebesgue ölçüsü
-     sıfır olduğunu (`MeasureTheory.addHaar_image_le_lintegral_abs_det_fderiv`) kanıtlar.
-3. **Düzgün Projektif Bertini Hiperdüzlem Kesiti (`exists_smooth_hyperplane_section_bertini`)**:
-   - Her indirgenemez düzgün projektif `(d'+1)`-boyutlu `X / Spec ℂ` ve gömme `e : X ↪ ℙ^N_ℂ`
-     için düzgün projektif kapalı altşema `i : Y ↪ X` (`SmoothOfRelativeDimension d'`,
-     `IsProjectiveOverSpecC`) ile `i_*(1_Y) = e.hyperplaneClass` kimliğini kurar.
-4. **Koşulsuz Resmi Clay Milenyum Sonuçları (Sıfır Serbest Alan)**:
+2. **Bertini Transversality Theorem (`exists_smooth_hyperplane_coeffs`)**:
+   - Proves that singular hyperplane coefficients on compact `X(ℂ)` have Lebesgue measure
+     zero in `ℂ^{N+1}` (`MeasureTheory.addHaar_image_le_lintegral_abs_det_fderiv`).
+3. **Smooth Projective Bertini Hyperplane Section (`exists_smooth_hyperplane_section_bertini`)**:
+   - For every irreducible smooth projective `(d'+1)`-dimensional `X / Spec ℂ` and embedding `e : X ↪ ℙ^N_ℂ`,
+     constructs a smooth projective closed subscheme `i : Y ↪ X` (`SmoothOfRelativeDimension d'`,
+     `IsProjectiveOverSpecC`) satisfying `i_*(1_Y) = e.hyperplaneClass`.
+4. **Unconditional Official Clay Millennium Results (Zero Free Fields)**:
    - `satisfiesClayHodgeConjectureAt_pred_dim_unconditional` (`∀ d ≥ 1, p = d - 1`),
    - `clayHodgeConjecture_of_dim_le_three_unconditional` (`∀ d ≤ 3, ∀ p`),
    - `clay_counterexample_must_have_dim_ge_four_unconditional` (`d ≥ 4 ∧ 2 ≤ p ≤ d - 2`),
@@ -47,7 +47,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Tekil Kohomoloji Birimi `1_X` ve Eşboyut-0 Döngü Ayrışımı ===
+-- === SECTION 1: Singular Cohomology Unit `1_X` and Codimension-0 Cycle Decomposition ===
 
 section CohomologyUnitAndCodimZero
 
@@ -309,7 +309,7 @@ theorem rationalSingularCupUnit_eq_sum_codimZero {X : Scheme.{u}} {d : ℕ}
 
 end CohomologyUnitAndCodimZero
 
--- === BÖLÜM 2: Bertini Enine Kesişme Teoremi (Ölçü-Sıfır Argümanı) ===
+-- === SECTION 2: Bertini Transversality Theorem (Measure-Zero Argument) ===
 
 section BertiniTransversality
 
@@ -786,7 +786,7 @@ private theorem exists_smooth_hyperplane_coeffs {X : Scheme.{u}} {d' : ℕ}
 
 end BertiniTransversality
 
--- === BÖLÜM 3: Düzgün Projektif Bertini Hiperdüzlem Kesiti ve `i_*(1_Y) = e.hyperplaneClass` ===
+-- === SECTION 3: Smooth Projective Bertini Hyperplane Section and `i_*(1_Y) = e.hyperplaneClass` ===
 
 section BertiniSmoothHyperplaneSection
 
@@ -1814,7 +1814,7 @@ theorem exists_smooth_hyperplane_section_bertini
 
 end BertiniSmoothHyperplaneSection
 
--- === BÖLÜM 4: Koşulsuz `p = d - 1`, `d ≤ 3`, `d ≥ 4` Sınırı & Hayalet İndirgemesi ===
+-- === SECTION 4: Unconditional `p = d - 1`, `d ≤ 3`, `d ≥ 4` Bound & Phantom Reduction ===
 
 section UnconditionalPredDimAndLowDimHodge
 

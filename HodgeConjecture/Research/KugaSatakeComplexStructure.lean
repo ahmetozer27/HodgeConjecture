@@ -41,7 +41,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture HodgeConjecture.ComplexGeometry
 
--- === BÖLÜM 1: Çift Clifford Alt-Cebiri (Cl⁺) Üzerinde Hodge İzometrisi Fonktöryelliği ===
+-- === SECTION 1: Hodge Isometry Functoriality on the Even Clifford Subalgebra (Cl⁺) ===
 
 /-- Every Hodge isometry `f : V → W` maps the even Clifford subalgebra `Cl⁺(V)` into `Cl⁺(W)`. -/
 theorem cliffordMap_mem_even {k : ℤ} {V W : PolarizedHodgeStructure k}
@@ -155,7 +155,7 @@ theorem hodgeEnd_lifts_to_evenClifford_aut {k : ℤ} (V : PolarizedHodgeStructur
   rw [map_mul, cliffordMapOfHodgeIsometry_ι, cliffordMapOfHodgeIsometry_ι]
   rfl
 
--- === BÖLÜM 2: Kuga–Satake Karmaşık Yapısı (J_KS² = -1) ve Ağırlık-1 Ayrışması ===
+-- === SECTION 2: Kuga–Satake Complex Structure (J_KS² = -1) and Weight-1 Decomposition ===
 
 /-- An oriented **Kuga–Satake orthogonal 2-plane** `(e₁, e₂)` inside a symmetric polarized pure
 Hodge structure `(V, Q)` (modeling the `2`-plane `H^{2,0} ⊕ H^{0,2}` of a K3 surface):
@@ -270,7 +270,7 @@ def kugaSatakeAlmostComplex {k : ℤ} {V : PolarizedHodgeStructure k}
       simp only [map_add, LinearMap.neg_apply, LinearMap.id_apply] at hu hv ⊢
       rw [hu, hv]
 
--- === BÖLÜM 3: Satake–Deligne Sağ Çarpma Değişmesi ve İzometri Uyumluluğu ===
+-- === SECTION 3: Satake–Deligne Right Multiplication Commutation and Isometry Compatibility ===
 
 /-- **Satake–Deligne Commutation Lemma**: Right multiplication `x ↦ x * a` by ANY element
 `a ∈ Cl⁺(V)` commutes with the Kuga–Satake complex structure `L_{J_KS}`, giving the canonical

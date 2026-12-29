@@ -7,64 +7,63 @@ module
 public import HodgeConjecture.Research.MonodromyDeformationAttack
 
 /-!
-# Faz 33: Köşegen Hiperyüzey Dejenerasyonu, Zorunlu Tekillik ve Patlatma Köprüsü (Dal A Saldırısı)
+# Phase 33: Diagonal Hypersurface Degeneration, Forced Singularity, and Blow-Up Bridge (Branch A Attack)
 
-Bu bağımsız araştırma modülü, Faz 31 (`ProductDiagonalAttack.lean`) ve Faz 32'nin
-(`MonodromyDeformationAttack.lean`) devamında **Dal A** cephesine — yani `X × X` üzerinde
-köşegeni (`Δ_X`) içeren hiperyüzeylere, bunların zorunlu tekilliklerine, `Bl_{Δ_X}(X × X)`
-patlatmasındaki kesin dönüşüm (`Z̃`) kusuruna ve kalıntı bağlantı (residual linkage) / geometrik
-cins (`p_g = 0`) engellerine — doğrudan saldırır.
+This standalone research module, continuing Phase 31 (`ProductDiagonalAttack.lean`) and Phase 32
+(`MonodromyDeformationAttack.lean`), directly attacks the **Branch A** front — namely hypersurfaces
+on `X × X` containing the diagonal (`Δ_X`), their forced singularities, the strict transform (`Z̃`)
+defect in the blow-up `Bl_{Δ_X}(X × X)`, and residual linkage / geometric genus (`p_g = 0`) obstructions.
 
-## Bu Modülün Dört Temel Bilimsel Kazanımı (`0 sorry`, `0 axiom`, `0 opaque`)
+## Four Core Scientific Contributions of This Module (`0 sorry`, `0 axiom`, `0 opaque`)
 
-1. **Bölüm 1 — Evrensel Hodge–Riemann İşaret Çelişkisi ve Zorunlu Tekillik Teoremi**:
-   - `oddDim_primitiveHodge_lefschetzPairing_pos`: Her pürüzsüz projektif `(2n - 1)`-katlı `Y`
-     üzerinde, sıfırdan farklı her ilkel Hodge sınıfı `η ∈ P^{2n - 2}(Y) ∩ Hdg^{n - 1}(Y)` için
-     `(-1)^{n - 1} · ∫_Y (η ⌣ L_Y η) > 0` eşitsizliğini kanıtlar.
-   - `smoothHypersurface_kills_primitiveHodge_of_ampleClass`: Herhangi bir `2n`-katlı `M`
-     üzerinde, sınıfı `[Y] = k · H_M` (`k > 0`) olan, kısıtlı kutuplaşmalı ve bölen öz-kesişim
-     özdeşliğini (`i_Y^* (i_Y)_* η = η ⌣ i_Y^*[Y]`) sağlayan her pürüzsüz hiperyüzey `Y ↪ M`,
-     **her** ilkel orta Hodge sınıfını (`γ ∈ P^{2n}(M) ∩ Hdg^n(M)`) sıfırlar: `i_Y^* γ = 0`!
-     (Kanıt yalnızca 6 satırlık Hodge–Riemann işaret çelişkisi `(-1)^n = -(-1)^{n-1}` kullanır.)
-   - `no_smooth_ample_hypersurface_contains_diagonal_of_primitiveHodge`: `M = X × X` ve
-     `γ = α ⊠ α` için uygulandığında: `P^{2m}(X) ∩ Hdg^m(X) ≠ 0` (özellikle `Phantom_{2m}(X) ≠ 0`)
-     iken, `X × X` üzerinde sınıfı `k · H_{prod}` (`k > 0`) olan **hiçbir pürüzsüz hiperyüzey
-     `Δ_X`'i içeremez!** Her `Z ∈ |k H_{prod} ⊗ ℐ_{Δ_X}|` mecburen **tekil** olmak zorundadır;
-     tersine `Δ_X`'i içeren pürüzsüz bir bölen (ör. Abelian dört-katlılardaki `μ^{-1}(Θ)` gibi)
-     mecburen çarpım-dışı (non-product) bir bölen sınıfına sahip olmalıdır.
+1. **Section 1 — Universal Hodge–Riemann Sign Contradiction and Forced Singularity Theorem**:
+   - `oddDim_primitiveHodge_lefschetzPairing_pos`: Proves that on every smooth projective `(2n - 1)`-fold `Y`,
+     for every nonzero primitive Hodge class `η ∈ P^{2n - 2}(Y) ∩ Hdg^{n - 1}(Y)`,
+     `(-1)^{n - 1} · ∫_Y (η ⌣ L_Y η) > 0`.
+   - `smoothHypersurface_kills_primitiveHodge_of_ampleClass`: On any `2n`-fold `M`, every smooth
+     hypersurface `Y ↪ M` of class `[Y] = k · H_M` (`k > 0`) with restricted polarization and
+     satisfying the divisor self-intersection identity (`i_Y^* (i_Y)_* η = η ⌣ i_Y^*[Y]`)
+     annihilates **every** primitive middle Hodge class (`γ ∈ P^{2n}(M) ∩ Hdg^n(M)`): `i_Y^* γ = 0`!
+     (The proof uses only the 6-line Hodge–Riemann sign contradiction `(-1)^n = -(-1)^{n-1}`.)
+   - `no_smooth_ample_hypersurface_contains_diagonal_of_primitiveHodge`: Applied to `M = X × X` and
+     `γ = α ⊠ α`: when `P^{2m}(X) ∩ Hdg^m(X) ≠ 0` (in particular, `Phantom_{2m}(X) ≠ 0`),
+     **no smooth hypersurface on `X × X` of class `k · H_{prod}` (`k > 0`) can contain `Δ_X`!**
+     Every `Z ∈ |k H_{prod} ⊗ ℐ_{Δ_X}|` must necessarily be **singular**;
+     conversely, a smooth divisor containing `Δ_X` (such as `μ^{-1}(Θ)` on Abelian fourfolds)
+     must necessarily have a non-product divisor class.
 
-2. **Bölüm 2 — `Bl_{Δ_X}(X × X)` Patlatması, Kesin Dönüşüm ve Düğüm Kaybolan Sınıfı**:
-   - `DiagonalBlowupStrictTransformData`: `σ : M̃ → X × X` patlatmasını, istisnai bölen
-     `E_Δ = ℙ(T_X)`'yi, bir düğüm üzerindeki lif `F ≅ ℙ^{2m - 1}`'yi ve sınıfı
-     `[Z̃] = k · σ^* H_{prod} - [E_Δ]` olan pürüzsüz kesin dönüşümü (`Z̃`) aksiyomsuz modeller.
-   - `blowup_exceptional_selfLift_pushforward_eq_fiber` ve
-     `strictTransform_pushforward_pullback_selfLift_eq_neg_fiber`:
-     `[E_Δ] ⌣ σ^*(α ⊠ α) = ⟨α, α⟩_X · [F]_{M̃}` ve
-     `(i_{Z̃})_*(i_{Z̃}^*(σ^*(α ⊠ α))) = -⟨α, α⟩_X · [F]_{M̃}` tam özdeşliklerini kanıtlar.
-   - `strictTransform_vanishingClass_mem_hodge_and_ker_pushforward`: Düzeltilmiş Hodge sınıfı
-     `θ_{Z̃}(α) := i_{Z̃}^*(σ^*(α ⊠ α)) + ⟨α, α⟩_X · [F]_{Z̃} ∈ Hdg^{2m}(Z̃)` için
-     `(i_{Z̃})_*(θ_{Z̃}(α)) = 0` olduğunu (tam kaybolan çekirdek) ve `[F]_{M̃} ≠ 0` iken
-     `i_{Z̃}^*(σ^*(α ⊠ α)) ≠ 0` olduğunu kanıtlar — `-[E_Δ]` eksi işaretinin Bölüm 1 engelini
-     tam olarak nasıl aştığını gösterir.
+2. **Section 2 — `Bl_{Δ_X}(X × X)` Blow-Up, Strict Transform, and Nodal Vanishing Class**:
+   - `DiagonalBlowupStrictTransformData`: Models without axioms the blow-up `σ : M̃ → X × X`, the
+     exceptional divisor `E_Δ = ℙ(T_X)`, the fiber `F ≅ ℙ^{2m - 1}` over a node, and the smooth
+     strict transform (`Z̃`) of class `[Z̃] = k · σ^* H_{prod} - [E_Δ]`.
+   - `blowup_exceptional_selfLift_pushforward_eq_fiber` and
+     `strictTransform_pushforward_pullback_selfLift_eq_neg_fiber`: Proves the exact identities
+     `[E_Δ] ⌣ σ^*(α ⊠ α) = ⟨α, α⟩_X · [F]_{M̃}` and
+     `(i_{Z̃})_*(i_{Z̃}^*(σ^*(α ⊠ α))) = -⟨α, α⟩_X · [F]_{M̃}`.
+   - `strictTransform_vanishingClass_mem_hodge_and_ker_pushforward`: Proves for the corrected Hodge class
+     `θ_{Z̃}(α) := i_{Z̃}^*(σ^*(α ⊠ α)) + ⟨α, α⟩_X · [F]_{Z̃} ∈ Hdg^{2m}(Z̃)` that
+     `(i_{Z̃})_*(θ_{Z̃}(α)) = 0` (exact vanishing kernel) and, when `[F]_{M̃} ≠ 0`, that
+     `i_{Z̃}^*(σ^*(α ⊠ α)) ≠ 0` — showing precisely how the minus sign `-[E_Δ]` bypasses the
+     Section 1 obstruction.
 
-3. **Bölüm 3 — Geometrik Cins (`p_g = 0`) Körlüğü ve Kalıntı Bağlantı (Residual Linkage) Ayrışımı**:
-   - `dominant_pullback_injective_on_hodgePiece`: Baskın (`deg f ≠ 0`) her `f : W^{2m} → X^{2m}`
-     morfizması için `f^*_ℂ : H^{r, k - r}(X) ↪ H^{r, k - r}(W)` birebirdir.
-   - `correspondence_blind_to_phantom_of_topHolomorphic_eq_bot`: `H^{2m, 0}(X) ≠ 0` iken,
-     `H^{2m, 0}(W) = 0` olan (Fano, rasyonel bağlantılı, uniruled, `p_g(W) = 0`) hiçbir
-     `g : W^{2m} → X × X` karşılığı `X`'i örtemez ve tüm hayalet sınıflar için
-     `⟨g_*(1_W), α ⊠ α⟩_{X × X} = 0` olur.
-   - `residualLinkage_sum_detects_phantom_and_forces_highGenus_component`: `[Δ_X] + ∑ c_i [W_i]`
-     biçimindeki herhangi bir kalıntı bağlantıda (`∈ im(L_{prod}) + split`), toplam mutlaka
-     `-⟨α, α⟩_X ≠ 0` eşleşmesini taşır ve mutlaka **çift-baskın + `H^{2m, 0}(W_i) ≠ 0`** bir
-     bileşen `W_i` bulunmak zorundadır.
+3. **Section 3 — Geometric Genus (`p_g = 0`) Blindness and Residual Linkage Decomposition**:
+   - `dominant_pullback_injective_on_hodgePiece`: For every dominant (`deg f ≠ 0`) morphism
+     `f : W^{2m} → X^{2m}`, `f^*_ℂ : H^{r, k - r}(X) ↪ H^{r, k - r}(W)` is injective.
+   - `correspondence_blind_to_phantom_of_topHolomorphic_eq_bot`: When `H^{2m, 0}(X) ≠ 0`, no
+     correspondence `g : W^{2m} → X × X` with `H^{2m, 0}(W) = 0` (Fano, rationally connected,
+     uniruled, `p_g(W) = 0`) can cover `X`, and for all phantom classes
+     `⟨g_*(1_W), α ⊠ α⟩_{X × X} = 0`.
+   - `residualLinkage_sum_detects_phantom_and_forces_highGenus_component`: In any residual linkage
+     of the form `[Δ_X] + ∑ c_i [W_i]` (`∈ im(L_{prod}) + split`), the sum necessarily carries
+     the pairing `-⟨α, α⟩_X ≠ 0`, and there must exist a **bi-dominant + `H^{2m, 0}(W_i) ≠ 0`**
+     component `W_i`.
 
-4. **Bölüm 4 — Kusur Sınıfından Karşılık Çıkarımı ve Birleşik `X × X` Kapanış Köprüsü**:
-   - `hypersurface_defect_yields_detecting_correspondence`: `Z̃ → X × X` üzerinde `α ⊠ α`'yı
-     tespit eden herhangi bir `D ∈ Hdg^{2m - 1}(Z̃)` sınıfının Gysin ileri-itimi
-     `Γ_D := (i_{Z̃})_*(D) ∈ Hdg^{2m}(X × X)`, doğrudan `⟨(Γ_D)_*(α), α⟩_X ≠ 0` sağlar.
-   - `phantom_eq_zero_of_defect_spanned_by_lowGenus_and_nonDominant`: Tespit eden kusur sınıfı
-     `p_g = 0` veya tek-taraflı baskın olmayan çevrimlerle geriliyorsa, `α = 0` zorlanır.
+4. **Section 4 — Correspondence Extraction from Defect Class and Unified `X × X` Closing Bridge**:
+   - `hypersurface_defect_yields_detecting_correspondence`: The Gysin pushforward
+     `Γ_D := (i_{Z̃})_*(D) ∈ Hdg^{2m}(X × X)` of any class `D ∈ Hdg^{2m - 1}(Z̃)` detecting `α ⊠ α`
+     on `Z̃ → X × X` directly yields `⟨(Γ_D)_*(α), α⟩_X ≠ 0`.
+   - `phantom_eq_zero_of_defect_spanned_by_lowGenus_and_nonDominant`: If the detecting defect class
+     is spanned by `p_g = 0` or one-sided non-dominant cycles, then `α = 0` is forced.
 -/
 
 @[expose] public section
@@ -79,7 +78,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Evrensel Hodge–Riemann İşaret Çelişkisi ve Zorunlu Tekillik Teoremi ===
+-- === SECTION 1: Universal Hodge–Riemann Sign Contradiction and Forced Singularity Theorem ===
 
 section ForcedSingularityOfDiagonalHypersurface
 
@@ -612,7 +611,7 @@ theorem no_smooth_ample_hypersurface_contains_diagonal_of_primitiveHodge {X Z : 
 
 end ForcedSingularityOfDiagonalHypersurface
 
--- === BÖLÜM 2: Bl_{Δ_X}(X × X) Patlatması, Kesin Dönüşüm (Z̃) ve Düğüm Kaybolan Sınıfı ===
+-- === SECTION 2: Bl_{Δ_X}(X × X) Blow-Up, Strict Transform (Z̃), and Nodal Vanishing Class ===
 
 section BlowupStrictTransformAndVanishingClass
 
@@ -813,7 +812,7 @@ equals **EXACTLY** minus `⟨α, α⟩_X` times the nodal fiber class `[F]_{M̃}
 $$(i_{\widetilde{Z}})_*\bigl(i_{\widetilde{Z}}^*(\sigma^*(\alpha \boxtimes \alpha))\bigr)
   \;=\; -\langle \alpha, \alpha \rangle_X \cdot [F]_{\widetilde{M}}
   \quad \text{in } H^{4m + 2}(\widetilde{M}, \mathbb{Q})!$$
-This pinpoints the EXACT role of the `-[E_Δ]` blow-up subtraction in bypassing Bölüm 1! -/
+This pinpoints the EXACT role of the `-[E_Δ]` blow-up subtraction in bypassing Section 1! -/
 theorem strictTransform_pushforward_pullback_selfLift_eq_neg_fiber {X : Scheme.{u}} {m : ℕ}
     (hm : 1 ≤ m) {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (2 * m) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -989,7 +988,7 @@ theorem strictTransform_vanishingClass_mem_hodge_and_ker_pushforward {X : Scheme
 
 end BlowupStrictTransformAndVanishingClass
 
--- === BÖLÜM 3: Geometrik Cins (p_g = 0) Körlüğü ve Kalıntı Bağlantı (Residual Linkage) ===
+-- === SECTION 3: Geometric Genus (p_g = 0) Blindness and Residual Linkage ===
 
 section ResidualLinkageAndGeometricGenusBarrier
 
@@ -1281,7 +1280,7 @@ theorem residualLinkage_sum_detects_phantom_and_forces_highGenus_component
 
 end ResidualLinkageAndGeometricGenusBarrier
 
--- === BÖLÜM 4: Kusur Sınıfından Karşılık Çıkarımı ve Birleşik X × X Kapanış Köprüsü ===
+-- === SECTION 4: Correspondence Extraction from Defect Class and Unified X × X Closing Bridge ===
 
 section DefectToCorrespondenceBridge
 

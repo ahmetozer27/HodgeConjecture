@@ -10,41 +10,41 @@ public import HodgeConjecture.Cohomology.FermatQuarticNonCollapse
 public import HodgeConjecture.DefectAlgebra.DoubleCommutantAndMoritaDefect
 
 /-!
-# Faz 46B: Tüm Yüzey Çarpımlarında `b₁ = 0` Kısıtının Kaldırılması, Aşkın `H²_tr ⊗ H²_tr`
-# Grafik Cebirselliği (`K3 × K3`) ve Somut `X₄² × X₄²` Tanıkları
+# Phase 46B: Removal of the `b₁ = 0` Restriction on All Surface Products, Transcendental `H²_tr ⊗ H²_tr`
+# Graph Algebraicity (`K3 × K3`), and Concrete `X₄² × X₄²` Witnesses
 
-Bu modül, Faz 45B–45C'deki genel Künneth izomorfizması ve dış çevrim çarpımı üzerine resmi
-sıfır-serbest-alanlı `ClayMillenniumHodgeConjecture` hedefinde üç temel kırılım kurar
-(`0` yeni `structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`):
+This module establishes three foundational breakthroughs toward the formal zero-free-field
+`ClayMillenniumHodgeConjecture` goal built atop the general Künneth isomorphism and external cup
+product of Phases 45B–45C (`0` new `structure`s, `0 sorry`, `0 admit`, `0` custom `axiom`s, `0 opaque`):
 
-1. **Bölüm 1 — `b₁ = 0` Kısıtının Tam Kaldırılması & Aşkın Yüzey Altuzayı `T(S)`**:
-   - `surfaceTranscendentalSubspace`: Her pürüzsüz projektif yüzey `S²` için gömülmeden bağımsız
-     Poincaré-dik aşkın altuzay `T(S) = Hdg¹(S)^⊥`, `surface_H2_isCompl_ns_transcendental`
-     (`H²(S) = Hdg¹(S) ⊕ T(S)`).
-   - `hyperplaneClass_mem_smoothGysinSpan`: `[IrreducibleSpace]` varsayımı OLMADAN her
-     `X^{d'+1}` için `e.hyperplaneClass`'ın pürüzsüz `d'`-katlı Gysin itmelerinin toplamı olması.
+1. **Section 1 — Complete Removal of the `b₁ = 0` Restriction & Transcendental Surface Subspace `T(S)`**:
+   - `surfaceTranscendentalSubspace`: Embedding-independent Poincaré-orthogonal transcendental
+     subspace `T(S) = Hdg¹(S)^⊥` for every smooth projective surface `S²`,
+     `surface_H2_isCompl_ns_transcendental` (`H²(S) = Hdg¹(S) ⊕ T(S)`).
+   - `hyperplaneClass_mem_smoothGysinSpan`: For every `X^{d'+1}` WITHOUT the `[IrreducibleSpace]`
+     assumption, `e.hyperplaneClass` is a sum of smooth `d'`-fold Gysin pushforwards.
    - `gysinPushforward_prodMapRight_externalProd`: `(𝟙 X × g)_*(γ ⊠ δ) = γ ⊠ (g_* δ)`.
-   - `surface_prod_H1_H3_hodge_mem_algebraic_and_coniveauOne` ve `..._H3_H1_...`: **HER** iki
-     pürüzsüz projektif yüzey `S₁, S₂` için (**`b₁ = 0` OLMADAN!**) `(H¹ ⊗ H³) ∩ Hdg²` ve
-     `(H³ ⊗ H¹) ∩ Hdg²` sınıfları Bertini kesiti + Hard Lefschetz + 3-katlı Lefschetz (1,1) ile
-     **koşulsuz olarak `Alg²(S₁ × S₂) ∩ N¹_sm H⁴(S₁ × S₂)` içindedir!**
-   - `surface_prod_clayHodge_iff_transcendental_algebraic`: Keyfî `b₁`'li tüm `S₁ × S₂` için
+   - `surface_prod_H1_H3_hodge_mem_algebraic_and_coniveauOne` and `..._H3_H1_...`: For **ANY** two
+     smooth projective surfaces `S₁, S₂` (**WITHOUT `b₁ = 0`!**), the classes `(H¹ ⊗ H³) ∩ Hdg²`
+     and `(H³ ⊗ H¹) ∩ Hdg²` lie **unconditionally in `Alg²(S₁ × S₂) ∩ N¹_sm H⁴(S₁ × S₂)`** via
+     Bertini section + Hard Lefschetz + 3-fold Lefschetz (1,1)!
+   - `surface_prod_clayHodge_iff_transcendental_algebraic`: For all `S₁ × S₂` with arbitrary `b₁`,
      `HC(4, S₁ × S₂) ↔ (T(S₁) ⊗ T(S₂)) ∩ Hdg²(S₁ × S₂) ≤ Alg²(S₁ × S₂)`.
-   - `surface_prod_clayHodge_of_pg_zero_arbitrary_b1`: `H^{2,0}(S₁) = ⊥` (`p_g(S₁) = 0`, keyfî
-     `b₁(S₁)`!) × keyfî yüzey `S₂` için koşulsuz tam 4-katlı Clay Hodge!
-2. **Bölüm 2 — Morfizma Grafik Sınıfları `[Γ_f]`, Aşkın Bileşen Cebirselliği & `K3 × K3`**:
-   - `morphismGraphClass f` & `morphismTransposeGraphClass f`: `Alg²(S₁ × S₂) ∩ N¹_sm H⁴(S₁ × S₂)`
-     üyeliği ve yazışma eylemleri (`[Γ_f^t]_* = f^*`).
-   - `transcendental_part_mem_algebraic_and_coniveauOne`: `Alg² ∩ N¹_sm` içindeki her sınıfın
-     (özelde `[Δ_S]`, `[Γ_f]`, `[Γ_f^t]`) saf aşkın `(T₁ ⊗ T₂)` bileşeni de `Alg² ∩ N¹_sm`
-     içindedir!
-   - `surface_selfProd_clayHodge_of_endT_dim_le_one`: **İlk aşkın Hodge sınıflı (`h^{4,0} > 0`,
-     `[Δ_S]_tr ≠ 0`) 4-katlı Clay Hodge teoremi** — `dim_ℚ ((T(S) ⊗ T(S)) ∩ Hdg²) ≤ 1` sağlayan her
-     yüzey (`genel K3 × K3`, genel derece `d ≥ 4` hiperyüzey) için koşulsuz tam `HC(4, S × S)` ve
-     Picard-1 / `Hdg¹ ≤ N¹_sm` altında `DefectAlgebra = 0`!
-   - `surface_selfProd_clayHodge_of_dimT_two_and_nonscalar_aut`: `dim_ℚ T(S) = 2, h^{2,0} = 1`
-     (tekil / CM K3) ve `T(S)` üzerinde skaler-olmayan `σ : S ⟶ S` varlığında tam `HC(4, S × S)`!
-3. **Bölüm 3 — Somut Sıfır-Varsayımlı `X₄² × X₄²` (`h^{4,0} > 0`) & Aşkın Köşegen Tanıkları**:
+   - `surface_prod_clayHodge_of_pg_zero_arbitrary_b1`: Unconditional full 4-fold Clay Hodge for
+     `H^{2,0}(S₁) = ⊥` (`p_g(S₁) = 0`, arbitrary `b₁(S₁)`!) × arbitrary surface `S₂`!
+2. **Section 2 — Morphism Graph Classes `[Γ_f]`, Transcendental Component Algebraicity & `K3 × K3`**:
+   - `morphismGraphClass f` & `morphismTransposeGraphClass f`: Membership in
+     `Alg²(S₁ × S₂) ∩ N¹_sm H⁴(S₁ × S₂)` and correspondence actions (`[Γ_f^t]_* = f^*`).
+   - `transcendental_part_mem_algebraic_and_coniveauOne`: For every class in `Alg² ∩ N¹_sm`
+     (in particular `[Δ_S]`, `[Γ_f]`, `[Γ_f^t]`), its pure transcendental `(T₁ ⊗ T₂)` component
+     also lies in `Alg² ∩ N¹_sm`!
+   - `surface_selfProd_clayHodge_of_endT_dim_le_one`: **First 4-fold Clay Hodge theorem with
+     transcendental Hodge classes (`h^{4,0} > 0`, `[Δ_S]_tr ≠ 0`)** — unconditional full
+     `HC(4, S × S)` for every surface satisfying `dim_ℚ ((T(S) ⊗ T(S)) ∩ Hdg²) ≤ 1` (`general K3 × K3`,
+     general degree `d ≥ 4` hypersurface), and `DefectAlgebra = 0` under Picard-1 / `Hdg¹ ≤ N¹_sm`!
+   - `surface_selfProd_clayHodge_of_dimT_two_and_nonscalar_aut`: Full `HC(4, S × S)` in the presence
+     of `dim_ℚ T(S) = 2, h^{2,0} = 1` (singular / CM K3) and a non-scalar `σ : S ⟶ S` on `T(S)`!
+3. **Section 3 — Concrete Zero-Assumption `X₄² × X₄²` (`h^{4,0} > 0`) & Transcendental Diagonal Witnesses**:
    - `fermatQuartic_selfProd_hodgePiece_4_0_ne_bot`,
    - `fermatQuartic_selfProd_not_cohomologicalDiagonalDecomposition`,
    - `fermatQuartic_selfProd_transcendental_diagonal_algebraic_ne_zero`.
@@ -65,13 +65,13 @@ namespace HodgeConjecture.Research
 
 universe u
 
--- === BÖLÜM 1: Yüzey Aşkın Altuzayı T(S), Hiperdüzlem İtmesi & b₁ = 0 Kısıtının Kaldırılması ===
+-- === SECTION 1: Surface Transcendental Subspace T(S), Hyperplane Pushforward & Removal of b₁ = 0 ===
 
 section SurfaceTranscendentalAndArbitraryB1
 
-/-- **YÜZEY AŞKIN ALTUZAYI (`surfaceTranscendentalSubspace`)**:
-Her pürüzsüz projektif yüzey `S² / Spec ℂ` için gömülmeden bağımsız kanonik Poincaré-dik
-aşkın kohomoloji altuzayı `T(S) := Hdg¹(S)^{⊥_Poincaré} ≤ H²(S, ℚ)`. -/
+/-- **SURFACE TRANSCENDENTAL SUBSPACE (`surfaceTranscendentalSubspace`)**:
+For every smooth projective surface `S² / Spec ℂ`, the embedding-independent canonical
+Poincaré-orthogonal transcendental cohomology subspace `T(S) := Hdg¹(S)^{⊥_Poincaré} ≤ H²(S, ℚ)`. -/
 def surfaceTranscendentalSubspace {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS] :
     Submodule ℚ (RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2) where
@@ -94,7 +94,7 @@ def surfaceTranscendentalSubspace {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.
       (by omega) (q • x) y = 0
     rw [map_smul, LinearMap.smul_apply, smul_eq_mul, hx y hy, mul_zero]
 
-/-- Yardımcı: Her `Z^d` için `Hdg⁰(Z) = ⊤` (açık olmayan yardımcı yeniden kurulumu). -/
+/-- Helper: `Hdg⁰(Z) = ⊤` for every `Z^d` (non-opaque helper reconstruction). -/
 private lemma sp_hodgeClasses_zero_top {Z : Scheme.{u}} {d : ℕ}
     (toSpecZ : Z ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecZ]
     [IsProjectiveOverSpecC toSpecZ] :
@@ -130,7 +130,7 @@ private lemma sp_hodgeClasses_zero_top {Z : Scheme.{u}} {d : ℕ}
   change complexificationMap _ v ∈ V.hodgePiece 0
   rw [hpiece0]; trivial
 
-/-- Yardımcı: Her `Z^d` için `Hdg^d(Z) = ⊤` koşulsuzdur. -/
+/-- Helper: `Hdg^d(Z) = ⊤` is unconditional for every `Z^d`. -/
 private lemma sp_hodgeClasses_dim_top {Z : Scheme.{u}} {d : ℕ}
     (toSpecZ : Z ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecZ]
     [IsProjectiveOverSpecC toSpecZ] :
@@ -171,7 +171,7 @@ private lemma sp_hodgeClasses_dim_top {Z : Scheme.{u}} {d : ℕ}
   change complexificationMap _ v ∈ V.hodgePiece (d : ℤ)
   rw [hpiece]; trivial
 
-/-- Yardımcı: `smoothProjective_pullback` derece `0`'da birim sınıfı `1` korur. -/
+/-- Helper: `smoothProjective_pullback` preserves the unit class `1` in degree `0`. -/
 private lemma smoothProjective_pullback_unit {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -182,7 +182,7 @@ private lemma smoothProjective_pullback_unit {X Y : Scheme.{u}} {d₁ d₂ : ℕ
       rationalSingularCupUnit (TopCat.of (ComplexPoints toSpecX)) :=
   singularCohomologyPullback_cupUnit _
 
-/-- Yardımcı: `complexificationConj` karmaşık skaler çarpımını eşlenik-doğrusal olarak taşır. -/
+/-- Helper: `complexificationConj` carries complex scalar multiplication conjugate-linearly. -/
 private lemma complexificationConj_smul {V : Type*} [AddCommGroup V] [Module ℚ V]
     (c : ℂ) (x : Complexification V) :
     complexificationConj V (c • x) = (starRingEnd ℂ c) • complexificationConj V x := by
@@ -192,7 +192,7 @@ private lemma complexificationConj_smul {V : Type*} [AddCommGroup V] [Module ℚ
     rw [TensorProduct.smul_tmul', smul_eq_mul, complexificationConj_tmul, map_mul,
       complexificationConj_tmul, TensorProduct.smul_tmul', smul_eq_mul]
 
-/-- Yardımcı: `a = b` boyut eşitliği boyunca `SatisfiesClayHodgeConjecture` taşımak. -/
+/-- Helper: transport `SatisfiesClayHodgeConjecture` across a dimension equality `a = b`. -/
 private lemma satisfiesClayHodgeConjecture_cast_dim {X : Scheme.{u}} {a b : ℕ} (hab : a = b)
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension a toSpecX] [SmoothOfRelativeDimension b toSpecX]
@@ -201,7 +201,7 @@ private lemma satisfiesClayHodgeConjecture_cast_dim {X : Scheme.{u}} {a b : ℕ}
     SatisfiesClayHodgeConjecture b toSpecX := by
   subst hab; exact h
 
-/-- Yardımcı: `a = b` boyut eşitliği boyunca `Hdg^p ≤ N^c_sm` taşımak. -/
+/-- Helper: transport `Hdg^p ≤ N^c_sm` across a dimension equality `a = b`. -/
 private lemma sp_hodge_le_coniveau_cast_dim {X : Scheme.{u}} {a b c p : ℕ} (hab : a = b)
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension a toSpecX] [SmoothOfRelativeDimension b toSpecX]
@@ -212,7 +212,7 @@ private lemma sp_hodge_le_coniveau_cast_dim {X : Scheme.{u}} {a b c p : ℕ} (ha
       (toSpecC := toSpecX) p).hodgeClasses ≤ smoothConiveauSubspace c b p toSpecX := by
   subst hab; exact h
 
-/-- Yardımcı: Soyut `toSpecX` üzerinde `4` ve `2 * 2` derece köprüsü (çekirdek açılımını önler). -/
+/-- Helper: degree bridge between `4` and `2 * 2` over abstract `toSpecX` (avoids kernel unfolding). -/
 private lemma sp_clayHodgeAt_two_apply {X : Scheme.{u}} {d : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -223,7 +223,7 @@ private lemma sp_clayHodgeAt_two_apply {X : Scheme.{u}} {d : ℕ}
     α ∈ canonicalAlgebraicClasses d toSpecX 2 :=
   hHC 2 α hα
 
-/-- Yardımcı: Soyut `toSpecX` üzerinde `4`-dereceli kanıttan `SatisfiesClayHodgeConjectureAt 2`. -/
+/-- Helper: `SatisfiesClayHodgeConjectureAt 2` from a degree-`4` proof over abstract `toSpecX`. -/
 private lemma sp_clayHodgeAt_two_of {X : Scheme.{u}} {d : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -234,7 +234,7 @@ private lemma sp_clayHodgeAt_two_of {X : Scheme.{u}} {d : ℕ}
     SatisfiesClayHodgeConjectureAt d toSpecX 2 :=
   fun α hα ↦ h α hα
 
-/-- Yardımcı: Soyut `toSpecX` üzerinde `4`-dereceli kanıttan `Hdg² ≤ N¹_sm`. -/
+/-- Helper: `Hdg² ≤ N¹_sm` from a degree-`4` proof over abstract `toSpecX`. -/
 private lemma sp_hodge2_le_coniveau_of {X : Scheme.{u}} {d : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -246,8 +246,7 @@ private lemma sp_hodge2_le_coniveau_of {X : Scheme.{u}} {d : ℕ}
       (toSpecC := toSpecX) 2).hodgeClasses ≤ smoothConiveauSubspace 1 d 2 toSpecX :=
   fun α hα ↦ h α hα
 
-/-- Yardımcı: Soyut `toSpecX` üzerinde `2 * 2` ile `4` arasında
-`canonicalAlgebraicClasses` köprüsü. -/
+/-- Helper: `canonicalAlgebraicClasses` bridge between `2 * 2` and `4` over abstract `toSpecX`. -/
 private lemma sp_alg2_cast_4 {X : Scheme.{u}} {d : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -256,7 +255,7 @@ private lemma sp_alg2_cast_4 {X : Scheme.{u}} {d : ℕ}
     (cohomCast (rfl : 2 * 2 = 4) α) ∈ canonicalAlgebraicClasses d toSpecX 2 :=
   h
 
-/-- Yardımcı: Soyut `toSpecX` üzerinde `W = ⊥ → W ≤ canonicalAlgebraicClasses d toSpecX 2`. -/
+/-- Helper: `W = ⊥ → W ≤ canonicalAlgebraicClasses d toSpecX 2` over abstract `toSpecX`. -/
 private lemma sp_le_alg2_of_eq_bot {X : Scheme.{u}} {d : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -265,7 +264,7 @@ private lemma sp_le_alg2_of_eq_bot {X : Scheme.{u}} {d : ℕ}
     W ≤ canonicalAlgebraicClasses d toSpecX 2 := by
   subst hW; exact bot_le
 
-/-- Yardımcı: Soyut `Y → Z → X` üzerinde `(0, 2, 2)` Gysin bileşkesi (derin açılımı önler). -/
+/-- Helper: `(0, 2, 2)` Gysin composition over abstract `Y → Z → X` (avoids deep unfolding). -/
 private lemma sp_gysin_comp_022 {Y Z X : Scheme.{u}} {d' : ℕ}
     {toSpecY : Y ⟶ SpecComplex.{u}} {toSpecZ : Z ⟶ SpecComplex.{u}}
     {toSpecX : X ⟶ SpecComplex.{u}}
@@ -289,7 +288,7 @@ private lemma sp_gysin_comp_022 {Y Z X : Scheme.{u}} {d' : ℕ}
     (by omega : 2 ≤ 2 * (d' + 1)) (by omega : 2 ≤ 2 * (d' + 1)) (by omega) rfl
     (rationalSingularCupUnit (TopCat.of (ComplexPoints toSpecY)))).symm
 
-/-- Yardımcı: Yüzey (`d = 2`) için ilkel Hodge öz-kesişiminin işaretli pozitifliği (`2 = 2 * 1`). -/
+/-- Helper: signed positivity of the primitive Hodge self-intersection for a surface (`d = 2`, `2 = 2 * 1`). -/
 private lemma surface_prim_hodge_selfPairing_pos {S : Scheme.{u}} {d k : ℕ}
     (hd : d = 2 * 1) (hk : k = 2 * 1)
     {toSpecS : S ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension d toSpecS]
@@ -303,10 +302,10 @@ private lemma surface_prim_hodge_selfPairing_pos {S : Scheme.{u}} {d k : ℕ}
   subst hd; subst hk
   exact primitive_hodgeClasses_poincareSelfPairing_pos (m := 1) e hprim hhdg hx0
 
-/-- **YÜZEYDE `H²(S) = Hdg¹(S) ⊕ T(S)` KOŞULSUZ TÜMLEYEN AYRİŞIMI
+/-- **UNCONDITIONAL COMPLEMENTARY DECOMPOSITION `H²(S) = Hdg¹(S) ⊕ T(S)` ON A SURFACE
 (`surface_H2_isCompl_ns_transcendental`)**:
-Her pürüzsüz projektif yüzey `S² / Spec ℂ` için (`[IrreducibleSpace]` olmadan!)
-`Hdg¹(S)` ve `surfaceTranscendentalSubspace toSpecS` tam tümleyendir! -/
+For every smooth projective surface `S² / Spec ℂ` (without `[IrreducibleSpace]`!),
+`Hdg¹(S)` and `surfaceTranscendentalSubspace toSpecS` are complementary! -/
 theorem surface_H2_isCompl_ns_transcendental {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [hprojS : IsProjectiveOverSpecC toSpecS] :
@@ -419,7 +418,7 @@ theorem surface_H2_isCompl_ns_transcendental {S : Scheme.{u}}
     exact Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le _) hge)
   exact ⟨hdisj, hcodisj⟩
 
-/-- Yardımcı: Yüzeyde `H²(S) = Hdg¹(S) ⊕ T(S)` ayrışımının `Hdg¹(S)` üzerine doğrusal izdüşümü. -/
+/-- Helper: linear projection onto `Hdg¹(S)` of the surface decomposition `H²(S) = Hdg¹(S) ⊕ T(S)`. -/
 def surfaceNSProj {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS] :
     RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2 →ₗ[ℚ]
@@ -427,7 +426,7 @@ def surfaceNSProj {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
   Submodule.subtype _ |>.comp
     (Submodule.projectionOnto _ _ (surface_H2_isCompl_ns_transcendental toSpecS))
 
-/-- Yardımcı: Yüzeyde `H²(S) = Hdg¹(S) ⊕ T(S)` ayrışımının `T(S)` üzerine doğrusal izdüşümü. -/
+/-- Helper: linear projection onto `T(S)` of the surface decomposition `H²(S) = Hdg¹(S) ⊕ T(S)`. -/
 def surfaceTranscendentalProj {S : Scheme.{u}} (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS] :
     RationalSingularCohomology (TopCat.of (ComplexPoints toSpecS)) 2 →ₗ[ℚ]
@@ -504,7 +503,7 @@ private lemma surfaceNSProj_add_transcendentalProj {S : Scheme.{u}} (toSpecS : S
     exact sup_le hNS_le hT_le
   exact htop (Submodule.mem_top (x := x))
 
-/-- Yardımcı: Yüzeyde `H^{2,0}(S) = ⊥` ise `Hdg¹(S) = ⊤` ve `T(S) = ⊥`! -/
+/-- Helper: on a surface, if `H^{2,0}(S) = ⊥`, then `Hdg¹(S) = ⊤` and `T(S) = ⊥`! -/
 theorem surface_transcendental_eq_bot_of_hodgePiece_2_0_eq_bot {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -556,7 +555,7 @@ theorem surface_transcendental_eq_bot_of_hodgePiece_2_0_eq_bot {S : Scheme.{u}}
     exact disjoint_top.mp hc.disjoint.symm
   exact ⟨hNS_top, hT_bot⟩
 
-/-- Yardımcı: Yüzeyde `H^{2,0}(S) ≠ ⊥` ise `T(S) ≠ ⊥`! -/
+/-- Helper: on a surface, if `H^{2,0}(S) ≠ ⊥`, then `T(S) ≠ ⊥`! -/
 theorem surface_transcendental_ne_bot_of_hodgePiece_2_0_ne_bot {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -590,7 +589,7 @@ theorem surface_transcendental_ne_bot_of_hodgePiece_2_0_ne_bot {S : Scheme.{u}}
   rw [h1top, disjoint_top] at hdisj
   exact h20 hdisj
 
-/-- Yardımcı: Tek bir indirgenemez bileşen üzerindeki hiperdüzlem parçası `GSpan` içindedir. -/
+/-- Helper: the hyperplane piece on a single irreducible component lies in `GSpan`. -/
 private lemma hyperplanePiece_mem_smoothGysinSpan {X : Scheme.{u}} {d' : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (d' + 1) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -642,8 +641,8 @@ private lemma hyperplanePiece_mem_smoothGysinSpan {X : Scheme.{u}} {d' : ℕ}
   exact Submodule.subset_span ⟨Y, i ≫ subvarietyToSpecC toSpecX η, hsmY, hprojY,
     i ≫ subvarietyIncl η, by rw [Category.assoc]; rfl, rfl⟩
 
-/-- Yardımcı: `e.hyperplaneClass` sınıfı (`[IrreducibleSpace]` varsayımı OLMADAN!) pürüzsüz
-`d'`-katlılardan `1_Y`'nin Gysin itmelerinin `ℚ`-gerimindedir. -/
+/-- Helper: the class `e.hyperplaneClass` (WITHOUT `[IrreducibleSpace]` assumption!) lies in the `ℚ`-span
+of Gysin pushforwards of `1_Y` from smooth `d'`-folds. -/
 theorem hyperplaneClass_mem_smoothGysinSpan {X : Scheme.{u}} {d' : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (d' + 1) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -775,7 +774,7 @@ theorem hyperplaneClass_mem_smoothGysinSpan {X : Scheme.{u}} {d' : ℕ}
   rw [← hsum_eq]
   exact Submodule.sum_mem GSpan fun η _ ↦ hpiece_mem η
 
-/-- Yardımcı: `e.hyperplaneClass` sınıfı (`[IrreducibleSpace]` olmadan!) `N¹_sm H²(X)` içindedir. -/
+/-- Helper: the class `e.hyperplaneClass` (without `[IrreducibleSpace]`!) lies in `N¹_sm H²(X)`. -/
 theorem hyperplaneClass_mem_smoothConiveauOne {X : Scheme.{u}} {d' : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension (d' + 1) toSpecX] [IsProjectiveOverSpecC toSpecX]
@@ -802,7 +801,7 @@ theorem hyperplaneClass_mem_smoothConiveauOne {X : Scheme.{u}} {d' : ℕ}
   exact Submodule.subset_span ⟨Y, d', toSpecY, hsmY, hprojY, g, hg, by omega, by omega,
     by omega, u, hu⟩
 
-/-- Yardımcı: Sağ çarpım `𝟙 X × g` için geri-çekme dış çarpımı korur. -/
+/-- Helper: pullback along the right product `𝟙 X × g` preserves the external product. -/
 private lemma pullback_fiberProdMapRight_externalProd {X W Y : Scheme.{u}} {d₁ d_W d₂ a b : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecW : W ⟶ SpecComplex.{u}}
     {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -842,7 +841,7 @@ private lemma pullback_fiberProdMapRight_externalProd {X W Y : Scheme.{u}} {d₁
       (by rw [Category.assoc, hg, fiberProdSnd_comm]),
       smoothProjective_pullback_congr hcomm2 _ _ b]
 
-/-- Yardımcı: Dış çarpımların kupa çarpımı
+/-- Helper: cup product of external products
 `(u₁ ⊠ v₁) ⌣ (u₂ ⊠ v₂) = (-1)^{b₁ a₂} (u₁ ⌣ u₂) ⊠ (v₁ ⌣ v₂)`. -/
 private lemma smoothProjective_externalProd_cup_externalProd {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -944,8 +943,8 @@ private lemma smoothProjective_externalProd_cup_externalProd {X Y : Scheme.{u}} 
   rw [hstep2, map_smul, ← h5, cohomCast_comp]
   rfl
 
-/-- **SAĞ ÇARPIM GYSİN İTME KİMLİĞİ (`gysinPushforward_prodMapRight_externalProd`)**:
-Her `g : W^{d_W} ⟶ Y^{d₂}` ve her `γ ∈ H^{2p}(X)`, `δ ∈ H^{2(q - (d₂ - d_W))}(W)` için:
+/-- **RIGHT-PRODUCT GYSIN PUSHFORWARD IDENTITY (`gysinPushforward_prodMapRight_externalProd`)**:
+For every `g : W^{d_W} ⟶ Y^{d₂}` and all `γ ∈ H^{2p}(X)`, `δ ∈ H^{2(q - (d₂ - d_W))}(W)`:
 `(𝟙 X × g)_*(γ ⊠ δ) = γ ⊠ (g_* δ)`! -/
 theorem gysinPushforward_prodMapRight_externalProd {X W Y : Scheme.{u}} {d₁ d_W d₂ p q : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecW : W ⟶ SpecComplex.{u}}
@@ -1382,7 +1381,7 @@ theorem gysinPushforward_prodMapRight_externalProd {X W Y : Scheme.{u}} {d₁ d_
             map_zero, smul_zero, map_zero, map_zero]
       rw [hL0, hR0]
 
-/-- Yardımcı: Genel Künneth `a`-bileşeninin gömülmesi
+/-- Helper: embedding of the general Künneth `a`-component
 `kunnethSummandMap a : H^a(X) ⊗ H^{k - a}(Y) →ₗ[ℚ] H^k(X × Y)`. -/
 def kunnethSummandMap {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})
@@ -1397,7 +1396,7 @@ def kunnethSummandMap {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     (TensorProduct.lift (smoothProjective_externalProd (d₁ := d₁) (d₂ := d₂)
       (toSpecX := toSpecX) (toSpecY := toSpecY) a.val (k - a.val)))
 
-/-- Yardımcı: `ℚ`-doğrusal enjektif bir haritanın `ℂ`-taban değişimi enjektiftir. -/
+/-- Helper: the `ℂ`-base change of an injective `ℚ`-linear map is injective. -/
 private lemma baseChange_injective_of_injective {M N : Type*}
     [AddCommGroup M] [Module ℚ M] [AddCommGroup N] [Module ℚ N]
     {f : M →ₗ[ℚ] N} (hf : Function.Injective f) :
@@ -1410,7 +1409,7 @@ private lemma baseChange_injective_of_injective {M N : Type*}
     LinearMap.baseChange_id, LinearMap.id_apply] at h1
   exact h1
 
-/-- Yardımcı: Karmaşıklaştırma altuzayının `ℂ`-boyutu rasyonel boyuta eşittir. -/
+/-- Helper: the `ℂ`-dimension of the complexified subspace equals the rational dimension. -/
 private lemma finrank_complexifySubmodule {V : Type*} [AddCommGroup V] [Module ℚ V]
     [Module.Finite ℚ V] (W : Submodule ℚ V) :
     Module.finrank ℂ (complexifySubmodule W) = Module.finrank ℚ W := by
@@ -1434,12 +1433,12 @@ private lemma finrank_complexifySubmodule {V : Type*} [AddCommGroup V] [Module �
     Module.finrank_eq_card_basis (b.baseChange ℂ)
   rw [hfinC, Fintype.card_fin]
 
-/-- Yardımcı: Sonlu boyutlu `ℚ`-uzayının karmaşıklaştırması `ℂ` üzerinde sonlu boyutludur. -/
+/-- Helper: the complexification of a finite-dimensional `ℚ`-space is finite-dimensional over `ℂ`. -/
 private lemma finite_complexification {V : Type*} [AddCommGroup V] [Module ℚ V]
     [Module.Finite ℚ V] : Module.Finite ℂ (Complexification V) :=
   Module.Finite.of_basis ((Module.finBasis ℚ V).baseChange ℂ)
 
-/-- Yardımcı: Karmaşıklaştırılmış altuzay `ℂ` üzerinde sonlu boyutludur. -/
+/-- Helper: the complexified subspace is finite-dimensional over `ℂ`. -/
 private lemma finite_complexifySubmodule {V : Type*} [AddCommGroup V] [Module ℚ V]
     [Module.Finite ℚ V] (W : Submodule ℚ V) :
     Module.Finite ℂ (complexifySubmodule W) := by
@@ -1459,7 +1458,7 @@ private lemma finite_complexifySubmodule {V : Type*} [AddCommGroup V] [Module �
       (LinearEquiv.ofEq _ _ hrange.symm)
   exact Module.Finite.of_basis (((Module.finBasis ℚ W).baseChange ℂ).map e)
 
-/-- Yardımcı: Sonlu altmodül üst-sınırında eleman sonlu toplam olarak yazılır. -/
+/-- Helper: an element in a supremum of finite submodules is written as a finite sum. -/
 private lemma mem_finset_sup_exists_sum {R M ι : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] {s : Finset ι} {f : ι → Submodule R M} {x : M}
     (hx : x ∈ s.sup f) :
@@ -1486,7 +1485,7 @@ private lemma mem_finset_sup_exists_sum {R M ι : Type*} [Semiring R] [AddCommMo
       have hne : i ≠ a := fun h ↦ ha (h ▸ hi)
       simp [hne]
 
-/-- Yardımcı: `kunnethSummandMap` ile `smoothProjective_kunneth_equiv` bileşen ayrışımı. -/
+/-- Helper: component decomposition of `smoothProjective_kunneth_equiv` via `kunnethSummandMap`. -/
 lemma kunneth_decomp_sum {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -1507,9 +1506,9 @@ lemma kunneth_decomp_sum {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
   dsimp only [kunnethSummandMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [cohomCastEquiv_apply]
 
-/-- **KÜNNETH BİLEŞENLERİNİN HODGE SINIFI KORUNUMU (`kunneth_component_mem_hodgeClasses`)**:
-Her `X^{d₁}, Y^{d₂}` ve her `α ∈ Hdg^p(X × Y)` için, `α`'nın `a : Fin (2 * p + 1)` Künneth
-bileşeni tek başına `Hdg^p(X × Y)` içindedir! -/
+/-- **HODGE CLASS PRESERVATION OF KÜNNETH COMPONENTS (`kunneth_component_mem_hodgeClasses`)**:
+For all `X^{d₁}, Y^{d₂}` and every `α ∈ Hdg^p(X × Y)`, the `a : Fin (2 * p + 1)` Künneth
+component of `α` alone lies in `Hdg^p(X × Y)`! -/
 theorem kunneth_component_mem_hodgeClasses {X Y : Scheme.{u}} {d₁ d₂ p : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -1660,8 +1659,8 @@ theorem kunneth_component_mem_hodgeClasses {X Y : Scheme.{u}} {d₁ d₂ p : ℕ
     (toSpecX := toSpecX) (toSpecY := toSpecY) k (p : ℤ)]
   exact le_iSup pieceC a (hz_mem a)
 
-/-- Yardımcı: Tek bir Künneth toplananındaki Hodge sınıfının karmaşıklaşması o toplananın
-Hodge parçası `pieceC a` içinde kalır! -/
+/-- Helper: the complexification of a Hodge class in a single Künneth summand stays within
+that summand's Hodge piece `pieceC a`! -/
 private lemma kunneth_single_mem_pieceC {X Y : Scheme.{u}} {d₁ d₂ p : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -1794,7 +1793,7 @@ private lemma kunneth_single_mem_pieceC {X Y : Scheme.{u}} {d₁ d₂ p : ℕ}
   rw [ha_eq]
   exact hz_mem a (Finset.mem_univ a)
 
-/-- Yardımcı: `(κ2 s') ⌣ π₂^* c = κ4 ((id ⊗ (· ⌣ c)) s')` formülü. -/
+/-- Helper: the formula `(κ2 s') ⌣ π₂^* c = κ4 ((id ⊗ (· ⌣ c)) s')`. -/
 private lemma surface_prod_kunneth_H1_H1_cup_snd {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -1866,7 +1865,7 @@ private lemma surface_prod_kunneth_H1_H1_cup_snd {S₁ S₂ : Scheme.{u}}
       (fiberProdSnd toSpecS₁ toSpecS₂) (fiberProdSnd_comm toSpecS₁ toSpecS₂) 1 2 v c]
     rfl
 
-/-- Yardımcı: `H¹(S₁) ⊠ H¹(S₂)` sınıfının her Hodge bileşeni yine `range (κ2)_ℂ` içindedir. -/
+/-- Helper: every Hodge component of a class in `H¹(S₁) ⊠ H¹(S₂)` again lies in `range (κ2)_ℂ`. -/
 private lemma surface_prod_H1_H1_kunneth_hodgePiece_range {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2172,7 +2171,7 @@ private lemma surface_prod_H1_H1_kunneth_hodgePiece_range {S₁ S₂ : Scheme.{u
     · subst h2; rw [DirectSum.of_eq_same]; exact (hg 2).2
     · rw [DirectSum.of_eq_of_ne 2 r _ (Ne.symm h2)]; exact Submodule.zero_mem _
 
-/-- Yardımcı: `L₂⁻¹` geri çekilmesi `H¹(S₁) ⊗ H³(S₂)` Hodge sınıfını `Hdg¹(S₁ × S₂)`ye taşır. -/
+/-- Helper: pullback by `L₂⁻¹` maps a Hodge class in `H¹(S₁) ⊗ H³(S₂)` to `Hdg¹(S₁ × S₂)`. -/
 private lemma surface_prod_H1_H3_preimage_hodge {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2442,8 +2441,8 @@ private lemma surface_prod_H1_H3_preimage_hodge {S₁ S₂ : Scheme.{u}}
   · subst h1; exact (dβ 1).prop
   · rw [hdβ_zero_of_ne r hr h1]; exact Submodule.zero_mem _
 
-/-- Yardımcı: Tek bir eğri Gysin itmesi `g_*(1_Y)` ile `β ∈ Hdg¹(S₁ × S₂)` kupa çarpımı
-`Alg²(S₁ × S₂) ∩ N¹_sm H⁴(S₁ × S₂)` içindedir. -/
+/-- Helper: the cup product of a single curve Gysin pushforward `g_*(1_Y)` with `β ∈ Hdg¹(S₁ × S₂)`
+lies in `Alg²(S₁ × S₂) ∩ N¹_sm H⁴(S₁ × S₂)`. -/
 private lemma surface_prod_H1_H3_cup_gysin_mem {S₁ S₂ Y : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     (toSpecY : Y ⟶ SpecComplex.{u})
@@ -2550,11 +2549,11 @@ private lemma surface_prod_H1_H3_cup_gysin_mem {S₁ S₂ Y : Scheme.{u}}
         (toSpecX := fiberProdToSpecC toSpecS₁ toSpecY)
         (toSpecY := fiberProdToSpecC toSpecS₁ toSpecS₂) F hF 2 β, rfl⟩
 
-/-- **TÜM YÜZEY ÇARPIMLARINDA `H¹(S₁) ⊗ H³(S₂)` HODGE SINIFLARININ KOŞULSUZ CEBİRSELLİĞİ
+/-- **UNCONDITIONAL ALGEBRAICITY OF `H¹(S₁) ⊗ H³(S₂)` HODGE CLASSES ON ALL SURFACE PRODUCTS
 (`surface_prod_H1_H3_hodge_mem_algebraic_and_coniveauOne`)**:
-**`b₁ = 0` ve `[IrreducibleSpace]` VARSAYIMI OLMADAN**:
-Herhangi iki pürüzsüz projektif yüzey `S₁², S₂² / Spec ℂ` için `H¹(S₁) ⊗ H³(S₂)` Künneth
-toplananındaki her Hodge sınıfı hem `Alg²(S₁ × S₂)` hem `N¹_sm H⁴(S₁ × S₂)` içindedir! -/
+**WITHOUT `b₁ = 0` AND `[IrreducibleSpace]` ASSUMPTIONS**:
+For any two smooth projective surfaces `S₁², S₂² / Spec ℂ`, every Hodge class in the `H¹(S₁) ⊗ H³(S₂)`
+Künneth summand lies in both `Alg²(S₁ × S₂)` and `N¹_sm H⁴(S₁ × S₂)`! -/
 theorem surface_prod_H1_H3_hodge_mem_algebraic_and_coniveauOne {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2661,7 +2660,7 @@ theorem surface_prod_H1_H3_hodge_mem_algebraic_and_coniveauOne {S₁ S₂ : Sche
   rw [hα_eq_cup]
   exact hle hH2_span
 
-/-- Yardımcı: Yüzey çarpım takası `sw12 : S₂ × S₁ ⟶ S₁ × S₂` için `sw12_*(1) = 1`. -/
+/-- Helper: `sw12_*(1) = 1` for the surface product swap `sw12 : S₂ × S₁ ⟶ S₁ × S₂`. -/
 private lemma surface_swap_gysinPushforward_unit {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2775,8 +2774,8 @@ private lemma surface_swap_gysinPushforward_unit {S₁ S₂ : Scheme.{u}}
           (toSpecC := toSpecS₁) (m := a.val) hgt
         simp only [hsub.elim x₁ 0, map_zero, LinearMap.zero_apply]
 
-/-- Yardımcı: Yüzey çarpım takası `sw12` altında `H³(S₁) ⊗ H¹(S₂)` geri çekilmesi
-`-H¹(S₂) ⊗ H³(S₁)` verir. -/
+/-- Helper: pullback of `H³(S₁) ⊗ H¹(S₂)` under the surface product swap `sw12`
+yields `-H¹(S₂) ⊗ H³(S₁)`. -/
 private lemma surface_swap_pullback_H3_H1 {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2843,10 +2842,10 @@ private lemma surface_swap_pullback_H3_H1 {S₁ S₂ : Scheme.{u}}
     rw [cohomCast_comp, map_neg] at h1
     exact neg_eq_iff_eq_neg.mp h1.symm
 
-/-- **TÜM YÜZEY ÇARPIMLARINDA `H³(S₁) ⊗ H¹(S₂)` HODGE SINIFLARININ KOŞULSUZ CEBİRSELLİĞİ
+/-- **UNCONDITIONAL ALGEBRAICITY OF `H³(S₁) ⊗ H¹(S₂)` HODGE CLASSES ON ALL SURFACE PRODUCTS
 (`surface_prod_H3_H1_hodge_mem_algebraic_and_coniveauOne`)**:
-Simetrik olarak `C₁ × S₂ ⟶ S₁ × S₂` üzerinden `H³(S₁) ⊗ H¹(S₂)` içindeki tüm Hodge sınıfları
-**`b₁ = 0` olmadan** `Alg²(S₁ × S₂) ∩ N¹_sm H⁴(S₁ × S₂)` içindedir! -/
+Symmetrically, via `C₁ × S₂ ⟶ S₁ × S₂`, all Hodge classes in `H³(S₁) ⊗ H¹(S₂)`
+lie in `Alg²(S₁ × S₂) ∩ N¹_sm H⁴(S₁ × S₂)` **without `b₁ = 0`**! -/
 theorem surface_prod_H3_H1_hodge_mem_algebraic_and_coniveauOne {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2904,7 +2903,7 @@ theorem surface_prod_H3_H1_hodge_mem_algebraic_and_coniveauOne {S₁ S₂ : Sche
     sw12 hsw12 hres.2
   exact ⟨halg_raw, hcon_raw⟩
 
-/-- **YÜZEY ÇARPIMININ AŞKIN KÜNNETH ALTUZAYI (`surfaceProdTranscendentalSubspace`)**:
+/-- **TRANSCENDENTAL KÜNNETH SUBSPACE OF A SURFACE PRODUCT (`surfaceProdTranscendentalSubspace`)**:
 `T(S₁) ⊠ T(S₂) ≤ H⁴(S₁ × S₂, ℚ)`. -/
 def surfaceProdTranscendentalSubspace {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -2918,7 +2917,7 @@ def surfaceProdTranscendentalSubspace {S₁ S₂ : Scheme.{u}}
       z = smoothProjective_externalProd (d₁ := 2) (d₂ := 2)
         (toSpecX := toSpecS₁) (toSpecY := toSpecS₂) 2 2 x y}
 
-/-- Yardımcı: Yüzey çarpımının `a = 2` Künneth toplananındaki `(2, 2)`-Hodge karmaşık parçası. -/
+/-- Helper: the `(2, 2)`-Hodge complex piece in the `a = 2` Künneth summand of a surface product. -/
 def surfaceProdKunneth2HodgePieceC {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2934,7 +2933,7 @@ def surfaceProdKunneth2HodgePieceC {S₁ S₂ : Scheme.{u}}
         (smoothProjective_complexExternalProd (d₁ := 2) (d₂ := 2)
           (toSpecX := toSpecS₁) (toSpecY := toSpecS₂) 2 2 x y)}
 
-/-- **YÜZEY ÇARPIMININ AŞKIN HODGE SINIFLARI (`surfaceProdTranscendentalHodge`)**:
+/-- **TRANSCENDENTAL HODGE CLASSES OF A SURFACE PRODUCT (`surfaceProdTranscendentalHodge`)**:
 `(T(S₁) ⊠ T(S₂)) ∩ Hdg²(S₁ × S₂)`. -/
 def surfaceProdTranscendentalHodge {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -2947,7 +2946,7 @@ def surfaceProdTranscendentalHodge {S₁ S₂ : Scheme.{u}}
       (complexificationMap (RationalSingularCohomology
         (TopCat.of (ComplexPoints (fiberProdToSpecC toSpecS₁ toSpecS₂))) 4))
 
-/-- Yardımcı: `surfaceProdTranscendentalHodge` içindeki her sınıf `Hdg²(S₁ × S₂)` içindedir! -/
+/-- Helper: every class in `surfaceProdTranscendentalHodge` lies in `Hdg²(S₁ × S₂)`! -/
 theorem surfaceProdTranscendentalHodge_mem_hodgeClasses {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -2964,7 +2963,7 @@ theorem surfaceProdTranscendentalHodge_mem_hodgeClasses {S₁ S₂ : Scheme.{u}}
     (toSpecX := toSpecS₁) (toSpecY := toSpecS₂) 4 2]
   exact Submodule.mem_iSup_of_mem (2 : Fin 5) h1
 
-/-- Yardımcı: `[IrreducibleSpace]` OLMADAN her `X^d` (`d ≥ 1`) için
+/-- Helper: WITHOUT `[IrreducibleSpace]`, for every `X^d` (`d ≥ 1`),
 `H^{2d}(X) = N¹_sm H^{2d}(X)`! -/
 theorem topCohom_eq_smoothConiveauOne_unconditional {X : Scheme.{u}} {d : ℕ} (hd : 1 ≤ d)
     (toSpecX : X ⟶ SpecComplex.{u})
@@ -3046,8 +3045,8 @@ theorem topCohom_eq_smoothConiveauOne_unconditional {X : Scheme.{u}} {d : ℕ} (
   rw [hα_cup]
   exact hmem _ hH_span
 
-/-- Yardımcı: Yüzeyde `T(S)` bir `HodgeSubstructure`'dır: `z ∈ T(S)_ℂ` ise her Hodge parçası
-`(dz r).val ∈ T(S)_ℂ` olur. -/
+/-- Helper: on a surface, `T(S)` is a `HodgeSubstructure`: if `z ∈ T(S)_ℂ`, then every Hodge piece
+satisfies `(dz r).val ∈ T(S)_ℂ`. -/
 private lemma surfaceTranscendental_hodge_stable {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -3205,7 +3204,7 @@ private lemma surfaceTranscendental_hodge_stable {S : Scheme.{u}}
       rw [hd0, map_zero, LinearMap.zero_apply]
   · exact hpairC_ortho r _ _ (DirectSum.decompose V.hodgePiece z r).prop hy hr1
 
-/-- Yardımcı: Yüzeyde `pNS` ve `pT` izdüşümleri her Hodge parçasını korur (`Hodge` morfizması). -/
+/-- Helper: on a surface, the projections `pNS` and `pT` preserve every Hodge piece (morphism of `Hodge` structures). -/
 private lemma surface_proj_preserves_hodgePiece {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS] (r : ℤ)
@@ -3323,7 +3322,7 @@ private lemma surface_proj_preserves_hodgePiece {S : Scheme.{u}}
     change zN ∈ V.hodgePiece r ∧ zT ∈ V.hodgePiece r
     exact ⟨by rw [hzN_zero]; exact Submodule.zero_mem _, by rw [hzT_eq]; exact hz⟩
 
-/-- **YÜZEY ÇARPIMI AŞKIN PROJEKSİYON HARİTASI (`surfaceProdTranscendentalProj`)**:
+/-- **SURFACE PRODUCT TRANSCENDENTAL PROJECTION MAP (`surfaceProdTranscendentalProj`)**:
 `α ↦ κ₂((pT₁ ⊗ pT₂)(kunneth⁻¹(α) 2)) : H⁴(S₁ × S₂) →ₗ[ℚ] H⁴(S₁ × S₂)`. -/
 def surfaceProdTranscendentalProj {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -3340,7 +3339,7 @@ def surfaceProdTranscendentalProj {S₁ S₂ : Scheme.{u}}
         (smoothProjective_kunneth_equiv (d₁ := 2) (d₂ := 2)
           (toSpecX := toSpecS₁) (toSpecY := toSpecS₂) 4).symm.toLinearMap))
 
-/-- Yardımcı: `surfaceProdTranscendentalProj` görüntüsü her zaman `T(S₁) ⊠ T(S₂)` içindedir. -/
+/-- Helper: the image of `surfaceProdTranscendentalProj` always lies in `T(S₁) ⊠ T(S₂)`. -/
 lemma surfaceProdTranscendentalProj_mem_subspace {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -3359,7 +3358,7 @@ lemma surfaceProdTranscendentalProj_mem_subspace {S₁ S₂ : Scheme.{u}}
     exact Submodule.subset_span ⟨_, surfaceTranscendentalProj_mem toSpecS₁ x,
       _, surfaceTranscendentalProj_mem toSpecS₂ y, rfl⟩
 
-/-- Yardımcı: `surfaceProdTranscendentalProj` `T(S₁) ⊠ T(S₂)` üzerinde özdeştir. -/
+/-- Helper: `surfaceProdTranscendentalProj` is the identity on `T(S₁) ⊠ T(S₂)`. -/
 lemma surfaceProdTranscendentalProj_of_mem_subspace {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -3395,7 +3394,7 @@ lemma surfaceProdTranscendentalProj_of_mem_subspace {S₁ S₂ : Scheme.{u}}
     surfaceTranscendentalProj_of_mem toSpecS₂ hy]
   rfl
 
-/-- Yardımcı: Soyut `ℚ`-vektör uzayları için `ℂ`-dış tensör çarpımı `V₁_ℂ × V₂_ℂ → (V₁ ⊗ V₂)_ℂ`. -/
+/-- Helper: `ℂ`-external tensor product `V₁_ℂ × V₂_ℂ → (V₁ ⊗ V₂)_ℂ` for abstract `ℚ`-vector spaces. -/
 private def complexificationExternalTensor {V₁ V₂ : Type*}
     [AddCommGroup V₁] [Module ℚ V₁] [AddCommGroup V₂] [Module ℚ V₂] :
     Complexification V₁ →ₗ[ℚ] Complexification V₂ →ₗ[ℚ] Complexification (V₁ ⊗[ℚ] V₂) :=
@@ -3489,8 +3488,8 @@ private lemma baseChange_map_complexificationExternalTensor {V₁ V₂ : Type*}
         LinearMap.baseChange_tmul, LinearMap.baseChange_tmul, TensorProduct.map_tmul,
         complexificationExternalTensor_tmul]
 
-/-- Yardımcı: Hodge parçalarını koruyan `(f₁, f₂)` çifti `κ2(u) ∈ Hdg²` özelliğini ve
-`surfaceProdKunneth2HodgePieceC` üyeliğini korur. -/
+/-- Helper: a pair `(f₁, f₂)` preserving Hodge pieces preserves the property `κ2(u) ∈ Hdg²` and
+membership in `surfaceProdKunneth2HodgePieceC`. -/
 private lemma surface_prod_kunneth2_map_preserves_hodge {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -3618,7 +3617,7 @@ private lemma surface_prod_kunneth2_map_preserves_hodge {S₁ S₂ : Scheme.{u}}
     rw [hκ2'_eq]
   rwa [h3] at hFw'
 
-/-- Yardımcı: `surfaceProdKunneth2HodgePieceC` üyeliği `Hdg²(S₁ × S₂)` üyeliğini verir. -/
+/-- Helper: membership in `surfaceProdKunneth2HodgePieceC` implies membership in `Hdg²(S₁ × S₂)`. -/
 private lemma surfaceProdKunneth2HodgePieceC_mem_hodgeClasses {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -3634,7 +3633,7 @@ private lemma surfaceProdKunneth2HodgePieceC_mem_hodgeClasses {S₁ S₂ : Schem
     (toSpecX := toSpecS₁) (toSpecY := toSpecS₂) 4 2]
   exact Submodule.mem_iSup_of_mem (2 : Fin 5) hz
 
-/-- Yardımcı: `NS(A) ⊗ T(B)` içindeki bir Hodge sınıfının `x ∈ NS(A)` ile büzülmesi `0`dır. -/
+/-- Helper: the contraction of a Hodge class in `NS(A) ⊗ T(B)` with `x ∈ NS(A)` is `0`. -/
 private lemma surface_prod_kunneth2_kill_NS_T_push {A B : Scheme.{u}}
     (toSpecA : A ⟶ SpecComplex.{u}) (toSpecB : B ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecA] [SmoothOfRelativeDimension 2 toSpecB]
@@ -3795,7 +3794,7 @@ private lemma surface_prod_kunneth2_kill_NS_T_push {A B : Scheme.{u}}
   exact (Submodule.disjoint_def.mp
     (surface_H2_isCompl_ns_transcendental toSpecB).disjoint) w hw_NS hw_T
 
-/-- Yardımcı: `NS(A) ⊗ T(B)` içindeki her Hodge sınıfı sıfırdır! -/
+/-- Helper: every Hodge class in `NS(A) ⊗ T(B)` is zero! -/
 private lemma surface_prod_kunneth2_kill_NS_T {A B : Scheme.{u}}
     (toSpecA : A ⟶ SpecComplex.{u}) (toSpecB : B ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecA] [SmoothOfRelativeDimension 2 toSpecB]
@@ -3892,8 +3891,8 @@ private lemma surface_prod_kunneth2_kill_NS_T {A B : Scheme.{u}}
     exact Finset.sum_eq_zero fun i _ ↦ by rw [hall_dual (bA.coord i), TensorProduct.tmul_zero]
   rw [hv_zero, map_zero]
 
-/-- Yardımcı: `NS(S₁) ⊠ T(S₂)` ve `T(S₁) ⊠ NS(S₂)` bileşenlerinin `(2, 2)` Hodge parçaları
-`0`dır. -/
+/-- Helper: the `(2, 2)` Hodge pieces of the `NS(S₁) ⊠ T(S₂)` and `T(S₁) ⊠ NS(S₂)` components
+are `0`. -/
 private lemma surface_prod_kunneth2_mixed_zero {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -4049,7 +4048,7 @@ private lemma surface_prod_kunneth2_mixed_zero {S₁ S₂ : Scheme.{u}}
     exact h0
   exact ⟨hu12_zero, hu21_zero⟩
 
-/-- Yardımcı: `pT₁ ⊗ pT₂` görüntüsü `surfaceProdTranscendentalHodge` içindedir. -/
+/-- Helper: the image of `pT₁ ⊗ pT₂` lies in `surfaceProdTranscendentalHodge`. -/
 private lemma surface_prod_kunneth2_pT_mem_transcendentalHodge {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -4089,7 +4088,7 @@ private lemma surface_prod_kunneth2_pT_mem_transcendentalHodge {S₁ S₂ : Sche
     exact hall u
   exact ⟨hu22_T, h22_hdg⟩
 
-/-- Yardımcı: `pNS₁ ⊗ pNS₂` görüntüsü `NS(S₁) ⊠ NS(S₂)` gerimindedir. -/
+/-- Helper: the image of `pNS₁ ⊗ pNS₂` lies in the span of `NS(S₁) ⊠ NS(S₂)`. -/
 private lemma surface_prod_kunneth2_pNS_mem_nsSpan {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -4115,7 +4114,7 @@ private lemma surface_prod_kunneth2_pNS_mem_nsSpan {S₁ S₂ : Scheme.{u}}
       LinearEquiv.coe_toLinearMap]
     rw [cohomCastEquiv_apply]; rfl
 
-/-- Yardımcı: `surfaceProdTranscendentalProj` açık açılımı. -/
+/-- Helper: explicit expansion of `surfaceProdTranscendentalProj`. -/
 private lemma surfaceProdTranscendentalProj_apply {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -4129,7 +4128,7 @@ private lemma surfaceProdTranscendentalProj_apply {S₁ S₂ : Scheme.{u}}
           ((smoothProjective_kunneth_equiv (d₁ := 2) (d₂ := 2)
             (toSpecX := toSpecS₁) (toSpecY := toSpecS₂) 4).symm α (2 : Fin 5))) := rfl
 
-/-- Yardımcı: `a = 2` Künneth Hodge bileşeninin `NS⊗NS + T⊗T` ayrışımı. -/
+/-- Helper: `NS⊗NS + T⊗T` decomposition of the `a = 2` Künneth Hodge component. -/
 private lemma surface_prod_kunneth2_split_transcendental {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -4170,8 +4169,8 @@ private lemma surface_prod_kunneth2_split_transcendental {S₁ S₂ : Scheme.{u}
   conv_lhs => rw [hall_split u]
   rw [map_add, map_add, map_add, hmix.1, hmix.2, add_zero, add_zero]
 
-/-- Yardımcı: `H⁰(S₁) ⊗ H⁴(S₂)` ve `H⁴(S₁) ⊗ H⁰(S₂)` Künneth bileşenleri koşulsuz olarak
-`Alg²(S₁ × S₂) ∩ N¹_sm H⁴(S₁ × S₂)` içindedir. -/
+/-- Helper: the `H⁰(S₁) ⊗ H⁴(S₂)` and `H⁴(S₁) ⊗ H⁰(S₂)` Künneth components lie unconditionally
+in `Alg²(S₁ × S₂) ∩ N¹_sm H⁴(S₁ × S₂)`. -/
 private lemma surface_prod_H0_H4_and_H4_H0_mem {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -4228,7 +4227,7 @@ private lemma surface_prod_H0_H4_and_H4_H0_mem {S₁ S₂ : Scheme.{u}}
         (p := 2) (q := 0) (by omega) hx_con y
       exact ⟨by simpa using halg, by simpa using hcon⟩
 
-/-- Yardımcı: `k = 4` ile `2 * 2` açılımını ayıran `Hdg²(S₁ × S₂)` Künneth bileşen üyeliği. -/
+/-- Helper: `Hdg²(S₁ × S₂)` Künneth component membership separating `k = 4` from the `2 * 2` expansion. -/
 private lemma surface_prod_kunneth_component_mem_hodgeClasses {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -4259,14 +4258,14 @@ private lemma surface_prod_kunneth_component_mem_hodgeClasses {S₁ S₂ : Schem
       toSpecS₁ toSpecS₂ hα' a'
   exact h 4 rfl α hα a
 
-/-- **YÜZEY ÇARPIMINDA `Hdg²(S₁ × S₂)` TAM AŞKIN AYRİŞIMI**
+/-- **FULL TRANSCENDENTAL DECOMPOSITION OF `Hdg²(S₁ × S₂)` ON A SURFACE PRODUCT**
 (`surface_prod_hodge_decomp_transcendental`):
-**`b₁ = 0` ve `[IrreducibleSpace]` VARSAYIMI OLMADAN**:
-Herhangi iki pürüzsüz projektif yüzey `S₁, S₂` ve her `α ∈ Hdg²(S₁ × S₂)` için:
+**WITHOUT THE `b₁ = 0` AND `[IrreducibleSpace]` ASSUMPTIONS**:
+For any two smooth projective surfaces `S₁, S₂` and every `α ∈ Hdg²(S₁ × S₂)`:
 1. `α_tr := surfaceProdTranscendentalProj α ∈ surfaceProdTranscendentalHodge S₁ S₂`,
-2. `α - α_tr ∈ canonicalAlgebraicClasses 4 (S₁ × S₂) 2` (beş aşkın-olmayan Künneth parçası
-   `(0,4), (1,3), NS⊗NS, (3,1), (4,0)` koşulsuz cebirseldir!),
-3. Ek olarak `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` sağlanıyorsa `α - α_tr ∈ N¹_sm H⁴(S₁ × S₂)`! -/
+2. `α - α_tr ∈ canonicalAlgebraicClasses 4 (S₁ × S₂) 2` (the five non-transcendental Künneth pieces
+   `(0,4), (1,3), NS⊗NS, (3,1), (4,0)` are unconditionally algebraic!),
+3. Moreover, if `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` holds, then `α - α_tr ∈ N¹_sm H⁴(S₁ × S₂)`! -/
 theorem surface_prod_hodge_decomp_transcendental {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -4352,10 +4351,10 @@ theorem surface_prod_hodge_decomp_transcendental {S₁ S₂ : Scheme.{u}}
     exact Submodule.add_mem _ (Submodule.add_mem _ (Submodule.add_mem _
       (Submodule.add_mem _ hc0.2 hc1.2) (hNS_con hCon1)) hc3.2) hc4.2
 
-/-- **KEYFÎ `b₁`'Lİ TÜM YÜZEY ÇARPIMLARINDA CLAY HODGE ⇔ AŞKIN HODGE CEBİRSELLİĞİ
+/-- **CLAY HODGE ⇔ TRANSCENDENTAL HODGE ALGEBRAICITY ON ALL SURFACE PRODUCTS WITH ARBITRARY `b₁`
 (`surface_prod_clayHodge_iff_transcendental_algebraic`)**:
-**`b₁ = 0` ve `[IrreducibleSpace]` VARSAYIMI OLMADAN**:
-Herhangi iki pürüzsüz projektif yüzey `S₁², S₂² / Spec ℂ` için:
+**WITHOUT THE `b₁ = 0` AND `[IrreducibleSpace]` ASSUMPTIONS**:
+For any two smooth projective surfaces `S₁², S₂² / Spec ℂ`:
 $$\mathrm{HC}(4, S_1 \times S_2) \iff
   \bigl(T(S_1) \boxtimes T(S_2)\bigr) \cap \mathrm{Hdg}^2(S_1 \times S_2)
   \subseteq \mathrm{Alg}^2(S_1 \times S_2)!!$$ -/
@@ -4410,13 +4409,13 @@ theorem surface_prod_clayHodge_iff_transcendental_algebraic {S₁ S₂ : Scheme.
   · intro hTr
     exact satisfiesClayHodgeConjecture_cast_dim (by omega : 2 + 2 = 4) (h22_iff.mpr hTr)
 
-/-- **`p_g(S₁) = 0`, KEYFÎ `b₁(S₁)` YÜZEY × HERHANGİ YÜZEY (K3/ABELYEN DAHİL!) TAM CLAY HODGE
+/-- **FULL CLAY HODGE FOR `p_g(S₁) = 0`, ARBITRARY `b₁(S₁)` SURFACE × ANY SURFACE (INCLUDING K3/ABELIAN!)
 (`surface_prod_clayHodge_of_pg_zero_arbitrary_b1`)**:
-`b₁(S₁) = 0` varsayımı tamamen kaldırılarak: `H^{2,0}(S₁) = ⊥` sağlayan **HER** yüzey `S₁`
-(bielliptik yüzeyler, `C_g × ℙ¹` ve tüm regle yüzeyler, Enriques, Del Pezzo, Godeaux, rasyonel
-yüzeyler!) ile **HER** pürüzsüz projektif yüzey `S₂` (K3, Abelyen, genel tip!) çarpımı `S₁ × S₂`
-**koşulsuz tam 4-katlı Clay Hodge Varsayımını sağlar!**
-Üstelik `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` sağlanıyorsa `DefectAlgebra(S₁ × S₂) = 0` olur! -/
+With the `b₁(S₁) = 0` assumption completely removed: for **EVERY** surface `S₁` satisfying `H^{2,0}(S₁) = ⊥`
+(bielliptic surfaces, `C_g × ℙ¹` and all ruled surfaces, Enriques, Del Pezzo, Godeaux, rational
+surfaces!) and **EVERY** smooth projective surface `S₂` (K3, Abelian, general type!), the product `S₁ × S₂`
+**unconditionally satisfies the full 4-fold Clay Hodge Conjecture!**
+Moreover, if `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` holds, then `DefectAlgebra(S₁ × S₂) = 0`! -/
 theorem surface_prod_clayHodge_of_pg_zero_arbitrary_b1 {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -4461,12 +4460,12 @@ theorem surface_prod_clayHodge_of_pg_zero_arbitrary_b1 {S₁ S₂ : Scheme.{u}}
 
 end SurfaceTranscendentalAndArbitraryB1
 
--- === BÖLÜM 2: Morfizma Grafik Sınıfları [Γ_f], Aşkın Bileşen Cebirselliği & K3 × K3 ===
+-- === SECTION 2: Morphism Graph Classes [Γ_f], Transcendental Component Algebraicity & K3 × K3 ===
 
 section MorphismGraphsAndTranscendentalK3Products
 
-/-- **MORFİZMA GRAFİĞİ (`morphismGraph`)**:
-Her `f : S₁ ⟶ S₂` için `(𝟙 S₁, f) : S₁ ⟶ S₁ × S₂`. -/
+/-- **MORPHISM GRAPH (`morphismGraph`)**:
+For every `f : S₁ ⟶ S₂`, `(𝟙 S₁, f) : S₁ ⟶ S₁ × S₂`. -/
 def morphismGraph {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     (f : S₁ ⟶ S₂) (hf : f ≫ toSpecS₂ = toSpecS₁) :
@@ -4480,8 +4479,8 @@ lemma morphismGraph_comm {S₁ S₂ : Scheme.{u}}
   dsimp only [morphismGraph, fiberProdToSpecC]
   rw [pullback.lift_fst_assoc, Category.id_comp]
 
-/-- **DEVRİK MORFİZMA GRAFİĞİ (`morphismTransposeGraph`)**:
-Her `f : S₁ ⟶ S₂` için `(f, 𝟙 S₁) : S₁ ⟶ S₂ × S₁`. -/
+/-- **TRANSPOSE MORPHISM GRAPH (`morphismTransposeGraph`)**:
+For every `f : S₁ ⟶ S₂`, `(f, 𝟙 S₁) : S₁ ⟶ S₂ × S₁`. -/
 def morphismTransposeGraph {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     (f : S₁ ⟶ S₂) (hf : f ≫ toSpecS₂ = toSpecS₁) :
@@ -4496,7 +4495,7 @@ lemma morphismTransposeGraph_comm {S₁ S₂ : Scheme.{u}}
   dsimp only [morphismTransposeGraph, fiberProdToSpecC]
   rw [pullback.lift_fst_assoc, hf]
 
-/-- **MORFİZMA GRAFİK SINIFI (`morphismGraphClass`)**:
+/-- **MORPHISM GRAPH CLASS (`morphismGraphClass`)**:
 `[Γ_f] := (morphismGraph f)_*(1_{S₁}) ∈ H^{2 d₂}(S₁ × S₂, ℚ)`. -/
 def morphismGraphClass {S₁ S₂ : Scheme.{u}} {d : ℕ}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -4510,7 +4509,7 @@ def morphismGraphClass {S₁ S₂ : Scheme.{u}} {d : ℕ}
     (Nat.zero_le (2 * d)) (by omega : 2 * d ≤ 2 * (d + d)) (by omega)
     (rationalSingularCupUnit (TopCat.of (ComplexPoints toSpecS₁)))
 
-/-- **DEVRİK MORFİZMA GRAFİK SINIFI (`morphismTransposeGraphClass`)**:
+/-- **TRANSPOSE MORPHISM GRAPH CLASS (`morphismTransposeGraphClass`)**:
 `[Γ_f^t] := (morphismTransposeGraph f)_*(1_{S₁}) ∈ H^{2 d}(S₂ × S₁, ℚ)`. -/
 def morphismTransposeGraphClass {S₁ S₂ : Scheme.{u}} {d : ℕ}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -4525,9 +4524,9 @@ def morphismTransposeGraphClass {S₁ S₂ : Scheme.{u}} {d : ℕ}
     (Nat.zero_le (2 * d)) (by omega : 2 * d ≤ 2 * (d + d)) (by omega)
     (rationalSingularCupUnit (TopCat.of (ComplexPoints toSpecS₁)))
 
-/-- **GRAFİK SINIFININ CEBİRSELLİĞİ VE KONİVEAU-1 ÜYELİĞİ
+/-- **ALGEBRAICITY AND CONIVEAU-1 MEMBERSHIP OF THE GRAPH CLASS
 (`morphismGraphClass_mem_algebraic_and_coniveauOne`)**:
-Her `d ≥ 1` ve her `f : S₁^d ⟶ S₂^d` için `[Γ_f] ∈ Alg^d(S₁ × S₂) ∩ N¹_sm H^{2d}(S₁ × S₂)`! -/
+For every `d ≥ 1` and every `f : S₁^d ⟶ S₂^d`, `[Γ_f] ∈ Alg^d(S₁ × S₂) ∩ N¹_sm H^{2d}(S₁ × S₂)`! -/
 theorem morphismGraphClass_mem_algebraic_and_coniveauOne {S₁ S₂ : Scheme.{u}} {d : ℕ} (hd : 1 ≤ d)
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension d toSpecS₁] [SmoothOfRelativeDimension d toSpecS₂]
@@ -4576,9 +4575,9 @@ theorem morphismGraphClass_mem_algebraic_and_coniveauOne {S₁ S₂ : Scheme.{u}
       morphismGraph toSpecS₁ toSpecS₂ f hf, morphismGraph_comm toSpecS₁ toSpecS₂ f hf,
       by omega, by omega, by omega, _, rfl⟩
 
-/-- **DEVRİK GRAFİK SINIFININ CEBİRSELLİĞİ VE KONİVEAU-1 ÜYELİĞİ
+/-- **ALGEBRAICITY AND CONIVEAU-1 MEMBERSHIP OF THE TRANSPOSE GRAPH CLASS
 (`morphismTransposeGraphClass_mem_algebraic_and_coniveauOne`)**:
-Her `d ≥ 1` ve her `f : S₁^d ⟶ S₂^d` için `[Γ_f^t] ∈ Alg^d(S₂ × S₁) ∩ N¹_sm H^{2d}(S₂ × S₁)`! -/
+For every `d ≥ 1` and every `f : S₁^d ⟶ S₂^d`, `[Γ_f^t] ∈ Alg^d(S₂ × S₁) ∩ N¹_sm H^{2d}(S₂ × S₁)`! -/
 theorem morphismTransposeGraphClass_mem_algebraic_and_coniveauOne {S₁ S₂ : Scheme.{u}} {d : ℕ}
     (hd : 1 ≤ d)
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -4634,9 +4633,9 @@ theorem morphismTransposeGraphClass_mem_algebraic_and_coniveauOne {S₁ S₂ : S
       morphismTransposeGraph_comm toSpecS₁ toSpecS₂ f hf,
       by omega, by omega, by omega, _, rfl⟩
 
-/-- **DEVRİK GRAFİK YAZIŞMA EYLEMİ = GERİ-ÇEKME**
+/-- **TRANSPOSE GRAPH CORRESPONDENCE ACTION = PULLBACK**
 (`morphismTransposeGraphClass_correspondenceAction_eq_pullback`):
-Her `f : X^d ⟶ X^d` için `([Γ_f^t])_*(α) = f^*(α)`! -/
+For every `f : X^d ⟶ X^d`, `([Γ_f^t])_*(α) = f^*(α)`! -/
 theorem morphismTransposeGraphClass_correspondenceAction_eq_pullback {X : Scheme.{u}} {d k : ℕ}
     (toSpecX : X ⟶ SpecComplex.{u}) [SmoothOfRelativeDimension d toSpecX]
     [IsProjectiveOverSpecC toSpecX] (hk : k ≤ 2 * d)
@@ -4673,13 +4672,13 @@ theorem morphismTransposeGraphClass_correspondenceAction_eq_pullback {X : Scheme
       (Category.id_comp toSpecX) hk hk rfl,
     smoothProjective_gysinPushforward_id]
 
-/-- **CEBİRSEL SINIFLARIN SAF AŞKIN BİLEŞENİNİN CEBİRSELLİĞİ VE KONİVEAU-1 ÜYELİĞİ
+/-- **ALGEBRAICITY AND CONIVEAU-1 MEMBERSHIP OF THE PURE TRANSCENDENTAL COMPONENT OF ALGEBRAIC CLASSES
 (`transcendental_part_mem_algebraic_and_coniveauOne`)**:
-Her `α ∈ Alg²(S₁ × S₂)` için (özelde `[Δ_S]`, `[Γ_f]`, `[Γ_f^t]`!) saf aşkın bileşeni
+For every `α ∈ Alg²(S₁ × S₂)` (in particular `[Δ_S]`, `[Γ_f]`, `[Γ_f^t]`!), its pure transcendental component
 `α_tr := surfaceProdTranscendentalProj α`:
-1. `(T(S₁) ⊠ T(S₂)) ∩ Hdg²(S₁ × S₂)` içindedir,
-2. Koşulsuz olarak `Alg²(S₁ × S₂)` içindedir,
-3. `α ∈ N¹_sm H⁴(S₁ × S₂)` ve `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` ise `α_tr ∈ N¹_sm H⁴(S₁ × S₂)` olur! -/
+1. Lies in `(T(S₁) ⊠ T(S₂)) ∩ Hdg²(S₁ × S₂)`,
+2. Lies unconditionally in `Alg²(S₁ × S₂)`,
+3. If `α ∈ N¹_sm H⁴(S₁ × S₂)` and `Hdg¹(S₁) ≤ N¹_sm H²(S₁)`, then `α_tr ∈ N¹_sm H⁴(S₁ × S₂)`! -/
 theorem transcendental_part_mem_algebraic_and_coniveauOne {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS₁] [SmoothOfRelativeDimension 2 toSpecS₂]
@@ -4704,7 +4703,7 @@ theorem transcendental_part_mem_algebraic_and_coniveauOne {S₁ S₂ : Scheme.{u
   · rw [heq]; exact Submodule.sub_mem _ hAlg hd.2.1
   · rw [heq]; exact Submodule.sub_mem _ hConα (hd.2.2 hCon1)
 
-/-- Yardımcı: `a ≠ 2` Künneth bileşenleri `H²(S)` üzerinde sıfır yazışma eylemine sahiptir. -/
+/-- Helper: `a ≠ 2` Künneth components have zero correspondence action on `H²(S)`. -/
 private lemma surface_selfProd_kunneth_ne2_correspondenceAction_zero {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -4842,8 +4841,7 @@ private lemma surface_selfProd_kunneth_ne2_correspondenceAction_zero {S : Scheme
           map_zero, LinearMap.zero_apply, smul_zero, map_zero, smul_zero]
     rw [hcup0, map_zero]
 
-/-- Yardımcı: `NS(S) ⊠ NS(S)` içindeki her sınıf `v ∈ T(S)` üzerinde sıfır yazışma eylemine
-sahiptir. -/
+/-- Helper: every class in `NS(S) ⊠ NS(S)` has zero correspondence action on `v ∈ T(S)`. -/
 private lemma surface_selfProd_NS_NS_correspondenceAction_zero {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -4964,8 +4962,8 @@ private lemma surface_selfProd_NS_NS_correspondenceAction_zero {S : Scheme.{u}}
     exact h1'.trans rfl
   rw [htr, hv x hx, zero_mul]
 
-/-- Yardımcı: Öz-çarpım `S × S`'de `Γ ∈ Hdg²(S × S)` için `Γ_tr` ve `Γ` aşkın altuzay `T(S)`
-üzerinde BİREBİR AYNI yazışma eylemine sahiptir! -/
+/-- Helper: in the self-product `S × S`, for `Γ ∈ Hdg²(S × S)`, `Γ_tr` and `Γ` have the EXACT SAME
+correspondence action on the transcendental subspace `T(S)`! -/
 theorem surface_selfProd_transcendentalProj_correspondenceAction {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -5011,9 +5009,9 @@ theorem surface_selfProd_transcendentalProj_correspondenceAction {S : Scheme.{u}
   simp only [hadd, hkill_ne2 0 (by decide), hkill_ne2 1 (by decide), hkill_ne2 3 (by decide),
     hkill_ne2 4 (by decide), hkill_NS, zero_add, add_zero]
 
-/-- **AŞKIN KÖŞEGENİN SIFIRSIZLIĞI (`transcendental_diagonal_ne_zero_of_transcendental_ne_bot`)**:
-`T(S) ≠ ⊥` sağlayan her yüzey `S` için `[Δ_S]_tr ∈ (T(S) ⊠ T(S)) ∩ Alg²(S × S)`
-**SIFIRDAN FARKLIDIR!** -/
+/-- **NON-VANISHING OF THE TRANSCENDENTAL DIAGONAL (`transcendental_diagonal_ne_zero_of_transcendental_ne_bot`)**:
+For every surface `S` satisfying `T(S) ≠ ⊥`, `[Δ_S]_tr ∈ (T(S) ⊠ T(S)) ∩ Alg²(S × S)`
+**IS NON-ZERO!** -/
 theorem transcendental_diagonal_ne_zero_of_transcendental_ne_bot {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -5032,12 +5030,12 @@ theorem transcendental_diagonal_ne_zero_of_transcendental_ne_bot {S : Scheme.{u}
     at hact
   exact hv0 hact.symm
 
-/-- **MORFİZMA GRAFİKLERİYLE GERİLEN AŞKIN HODGE SINIFLARI → TAM CLAY HODGE & `DefectAlgebra = 0`
+/-- **TRANSCENDENTAL HODGE CLASSES SPANNED BY MORPHISM GRAPHS → FULL CLAY HODGE & `DefectAlgebra = 0`
 (`surface_prod_clayHodge_of_transcendental_morphism_span`)**:
-Herhangi iki yüzey `S₁, S₂` için `(T(S₁) ⊠ T(S₂)) ∩ Hdg²(S₁ × S₂)` altuzayı morfizma grafiklerinin
-`[Γ_f]_tr` ve devrik grafiklerin `[Γ_g^t]_tr` aşkın bileşenleri tarafından geriliyorsa:
-1. Koşulsuz tam 4-katlı `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`,
-2. `Hdg¹(S₁) ≤ N¹_sm H²(S₁)` altında `Hdg²(S₁ × S₂) ≤ N¹_sm H⁴(S₁ × S₂)` ve **HER gömülme `e` için
+For any two surfaces `S₁, S₂`, if the subspace `(T(S₁) ⊠ T(S₂)) ∩ Hdg²(S₁ × S₂)` is spanned by the
+transcendental components `[Γ_f]_tr` of morphism graphs and `[Γ_g^t]_tr` of transpose graphs:
+1. Unconditional full 4-fold `SatisfiesClayHodgeConjecture 4 (S₁ × S₂)`,
+2. Under `Hdg¹(S₁) ≤ N¹_sm H²(S₁)`, `Hdg²(S₁ × S₂) ≤ N¹_sm H⁴(S₁ × S₂)` and **for EVERY embedding `e`
    `DefectAlgebra(S₁ × S₂, e) = 0` (`e_Ph = z_Ph = e_br = e_ind = 0, e_alg = 1`)!** -/
 theorem surface_prod_clayHodge_of_transcendental_morphism_span {S₁ S₂ : Scheme.{u}}
     (toSpecS₁ : S₁ ⟶ SpecComplex.{u}) (toSpecS₂ : S₂ ⟶ SpecComplex.{u})
@@ -5119,14 +5117,14 @@ theorem surface_prod_clayHodge_of_transcendental_morphism_span {S₁ S₂ : Sche
     rwa [h0.1, add_zero] at hsum
   exact ⟨h0.1, h0.2.1, h0.2.2.1, h0.2.2.2.1, h0.2.2.2.2.1, h0.2.2.2.2.2, h2.2.1, heAlg1⟩
 
-/-- **GENEL `K3 × K3` VE GENEL DERECE `d ≥ 4` YÜZEY ÖZ-ÇARPIMI CLAY HODGE & `DefectAlgebra = 0`
+/-- **GENERIC `K3 × K3` AND GENERIC DEGREE `d ≥ 4` SURFACE SELF-PRODUCT CLAY HODGE & `DefectAlgebra = 0`
 (`surface_selfProd_clayHodge_of_endT_dim_le_one`)**:
-**İLK SIFIR-OLMAYAN AŞKIN HODGE SINIFLI (`h^{4,0} > 0`, `[Δ_S]_tr ≠ 0`) 4-KATLI CLAY HODGE**:
-`dim_ℚ ((T(S) ⊠ T(S)) ∩ Hdg²(S × S)) ≤ 1` sağlayan **HER** pürüzsüz projektif yüzey `S²` için
-(genel K3 yüzeyleri, genel kuartik ve tüm derece `d ≥ 4` genel hiperyüzeyler!):
-`[Δ_S]_tr` tüm aşkın Hodge altuzayını gerer ⇒ **koşulsuz tam**
+**FIRST 4-FOLD CLAY HODGE WITH NON-ZERO TRANSCENDENTAL HODGE CLASS (`h^{4,0} > 0`, `[Δ_S]_tr ≠ 0`)**:
+For **EVERY** smooth projective surface `S²` satisfying `dim_ℚ ((T(S) ⊠ T(S)) ∩ Hdg²(S × S)) ≤ 1`
+(generic K3 surfaces, generic quartics, and all generic hypersurfaces of degree `d ≥ 4`!):
+`[Δ_S]_tr` spans the entire transcendental Hodge subspace ⇒ **unconditional full**
 **`SatisfiesClayHodgeConjecture 4 (S × S)`**
-ve Picard-1 / `Hdg¹(S) ≤ N¹_sm H²(S)` altında **HER gömülmede `DefectAlgebra(S × S) = 0`!** -/
+and under Picard-1 / `Hdg¹(S) ≤ N¹_sm H²(S)`, **`DefectAlgebra(S × S) = 0` in EVERY embedding!** -/
 theorem surface_selfProd_clayHodge_of_endT_dim_le_one {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -5190,13 +5188,13 @@ theorem surface_selfProd_clayHodge_of_endT_dim_le_one {S : Scheme.{u}}
     exact Submodule.span_mono (Set.singleton_subset_iff.mpr
       (Or.inl ⟨𝟙 S, Category.id_comp toSpecS, rfl⟩))
 
-/-- **TEKİL / CM `K3 × K3` (`dim_ℚ T(S) = 2, h^{2,0} = 1` + SKALER-OLMAYAN ENDOMORFİZMA `σ`)
-TAM CLAY HODGE & `DefectAlgebra = 0` (`surface_selfProd_clayHodge_of_dimT_two_and_nonscalar_aut`)**:
-`dim_ℚ T(S) = 2`, `dim_ℂ H^{2,0}(S) = 1` (tüm tekil / Picard-sayısı-20 CM K3 yüzeyleri ve
-Shioda–Inose yüzeyleri!) ve `T(S)` üzerinde skaler-olmayan herhangi bir `σ : S ⟶ S`
-morfizması (`¬ ∃ q : ℚ, ∀ v ∈ T(S), σ^* v = q • v`) varsa, `{[Δ_S]_tr, [Γ_σ^t]_tr}` 2-boyutlu
-tüm aşkın Hodge altuzayını gerer ⇒ **koşulsuz tam `SatisfiesClayHodgeConjecture 4 (S × S)`**
-ve `Hdg¹(S) ≤ N¹_sm H²(S)` altında **`DefectAlgebra(S × S) = 0`!** -/
+/-- **SINGULAR / CM `K3 × K3` (`dim_ℚ T(S) = 2, h^{2,0} = 1` + NON-SCALAR ENDOMORPHISM `σ`)
+FULL CLAY HODGE & `DefectAlgebra = 0` (`surface_selfProd_clayHodge_of_dimT_two_and_nonscalar_aut`)**:
+If `dim_ℚ T(S) = 2`, `dim_ℂ H^{2,0}(S) = 1` (all singular / Picard-number-20 CM K3 surfaces and
+Shioda–Inose surfaces!) and there exists any morphism `σ : S ⟶ S` that is non-scalar on `T(S)`
+(`¬ ∃ q : ℚ, ∀ v ∈ T(S), σ^* v = q • v`), then `{[Δ_S]_tr, [Γ_σ^t]_tr}` spans the entire 2-dimensional
+transcendental Hodge subspace ⇒ **unconditional full `SatisfiesClayHodgeConjecture 4 (S × S)`**
+and under `Hdg¹(S) ≤ N¹_sm H²(S)`, **`DefectAlgebra(S × S) = 0`!** -/
 theorem surface_selfProd_clayHodge_of_dimT_two_and_nonscalar_aut {S : Scheme.{u}}
     (toSpecS : S ⟶ SpecComplex.{u})
     [SmoothOfRelativeDimension 2 toSpecS] [IsProjectiveOverSpecC toSpecS]
@@ -5622,14 +5620,14 @@ theorem surface_selfProd_clayHodge_of_dimT_two_and_nonscalar_aut {S : Scheme.{u}
 
 end MorphismGraphsAndTranscendentalK3Products
 
--- === BÖLÜM 3: Somut Sıfır-Varsayımlı X₄² × X₄² (h^{4,0} > 0) & Aşkın Köşegen Tanıkları ===
+-- === SECTION 3: Concrete Zero-Assumption X₄² × X₄² (h^{4,0} > 0) & Transcendental Diagonal Witnesses ===
 
 section ConcreteFermatQuarticSelfProductWitnesses
 
-/-- **SOMUT SIFIR-VARSAYIMLI `h^{4,0} > 0` 4-KATLI TANIĞI
+/-- **CONCRETE ZERO-ASSUMPTION `h^{4,0} > 0` 4-FOLD WITNESS
 (`fermatQuartic_selfProd_hodgePiece_4_0_ne_bot`)**:
-Fermat kuartik K3 yüzeyinin öz-çarpımı `X₄² × X₄²` üzerinde
-`H^{4, 0}(X₄² × X₄²) ≠ ⊥` koşulsuzdur! -/
+On the self-product `X₄² × X₄²` of the Fermat quartic K3 surface,
+`H^{4, 0}(X₄² × X₄²) ≠ ⊥` unconditionally! -/
 theorem fermatQuartic_selfProd_hodgePiece_4_0_ne_bot :
     (smoothProjective_canonicalPureHodgeStructure (d := 2 + 2)
       (toSpecC := fiberProdToSpecC fermatQuarticToSpecC.{u} fermatQuarticToSpecC.{u})
@@ -5762,7 +5760,7 @@ theorem fermatQuartic_selfProd_hodgePiece_4_0_ne_bot :
         4).carrier)) := hbot ▸ hz_mem
   exact hz_ne ((Submodule.mem_bot ℂ).mp hmem_bot)
 
-/-- Yardımcı: `a = b` boyut eşitliği boyunca `¬ HasCohomologicalDiagonalDecomposition` taşımak. -/
+/-- Helper: transport `¬ HasCohomologicalDiagonalDecomposition` along dimension equality `a = b`. -/
 private lemma not_diagDecomp_cast_dim {X : Scheme.{u}} {a b : ℕ} (hab : a = b)
     {toSpecX : X ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension a toSpecX] [SmoothOfRelativeDimension b toSpecX]
@@ -5771,9 +5769,9 @@ private lemma not_diagDecomp_cast_dim {X : Scheme.{u}} {a b : ℕ} (hab : a = b)
     ¬ HasCohomologicalDiagonalDecomposition (d := b) toSpecX := by
   subst hab; exact h
 
-/-- **SOMUT SIFIR-VARSAYIMLI 4-KATLI KÖŞEGEN AYRIŞIMI ÇÜRÜTMESİ
+/-- **CONCRETE ZERO-ASSUMPTION 4-FOLD REFUTATION OF DIAGONAL DECOMPOSITION
 (`fermatQuartic_selfProd_not_cohomologicalDiagonalDecomposition`)**:
-`X₄² × X₄²` üzerinde `HasCohomologicalDiagonalDecomposition` **KANITLI OLARAK YANLIŞTIR!** -/
+On `X₄² × X₄²`, `HasCohomologicalDiagonalDecomposition` is **PROVABLY FALSE!** -/
 theorem fermatQuartic_selfProd_not_cohomologicalDiagonalDecomposition :
     letI : SmoothOfRelativeDimension 4
         (fiberProdToSpecC fermatQuarticToSpecC.{u} fermatQuarticToSpecC.{u}) :=
@@ -5787,10 +5785,10 @@ theorem fermatQuartic_selfProd_not_cohomologicalDiagonalDecomposition :
       (fiberProdToSpecC fermatQuarticToSpecC.{u} fermatQuarticToSpecC.{u})
       fermatQuartic_selfProd_hodgePiece_4_0_ne_bot.{u})
 
-/-- **SOMUT SIFIR-VARSAYIMLI SIFIRDAN FARKLI CEBİRSEL AŞKIN HODGE SINIFI TANIĞI
+/-- **CONCRETE ZERO-ASSUMPTION NON-ZERO ALGEBRAIC TRANSCENDENTAL HODGE CLASS WITNESS
 (`fermatQuartic_selfProd_transcendental_diagonal_algebraic_ne_zero`)**:
-Fermat kuartik K3 yüzeyinin öz-çarpımı `X₄² × X₄²` üzerinde:
-1. `T(X₄²) ≠ ⊥` (sıfırdan farklı aşkın K3 kohomolojisi),
+On the self-product `X₄² × X₄²` of the Fermat quartic K3 surface:
+1. `T(X₄²) ≠ ⊥` (non-zero transcendental K3 cohomology),
 2. `[Δ_{X₄²}]_tr ≠ 0`,
 3. `[Δ_{X₄²}]_tr ∈ (T(X₄²) ⊠ T(X₄²)) ∩ Hdg²(X₄² × X₄²)`,
 4. `[Δ_{X₄²}]_tr ∈ Alg²(X₄² × X₄²)`! -/

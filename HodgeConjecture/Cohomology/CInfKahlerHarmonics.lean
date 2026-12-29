@@ -56,7 +56,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: C^∞ Eşlenik, (p, q)-Bidegree Ayrışımı, ∂/∂̄, ⋆, L² ve Formal Eşlenikler ===
+-- === SECTION 1: C^∞ Conjugation, (p, q)-Bidegree Decomposition, ∂/∂̄, ⋆, L², and Formal Adjoints ===
 
 section CInfBasic
 
@@ -1531,7 +1531,7 @@ theorem cinfFormL2Inner_dbar_left {n k : ℕ} {M : Type*}
     cinfDStar_eq_delStar_add_dbarStar, cinfFormL2Inner_add_right] at htot
   linear_combination htot - hdel
 
--- === BÖLÜM 2: C^∞ Kähler Özdeşlikleri, Δ_d = 2 Δ_{∂̄} ve C^∞ Harmonik Hodge Ayrışımı ===
+-- === SECTION 2: C^∞ Kähler Identities, Δ_d = 2 Δ_{∂̄}, and C^∞ Harmonic Hodge Decomposition ===
 
 private lemma kahlerForm_toCInf_mem_bidegree {n : ℕ} {M : Type*}
     [TopologicalSpace M] [ChartedSpace (Fin n → ℂ) M] [IsManifold (𝓘(ℂ, Fin n → ℂ)) ω M]
@@ -2800,7 +2800,7 @@ theorem cinfDualLefschetz_mem_cinfHarmonicDeRham {n k : ℕ} {M : Type*}
   rw [CInfHarmonicForms, LinearMap.mem_ker, ← cinfLaplacianDeRham_comm_dualLefschetz g α,
     show cinfLaplacianDeRham g (k + 2) α = 0 from hα, map_zero]
 
--- === BÖLÜM 3: Yerel Öklid Koordinat Temsili ve Skaler-Baş-Sembol Weitzenböck Formülü ===
+-- === SECTION 3: Local Euclidean Coordinate Representation and Scalar-Principal-Symbol Weitzenböck Formula ===
 
 /-- Canonical `ℝ`-linear homeomorphism `EuclideanSpace ℝ (Fin (2 * n)) ≃L[ℝ] (Fin n → ℂ)`
 identifying `(x_0, y_0, …, x_{n-1}, y_{n-1})` with `(x_0 + i y_0, …, x_{n-1} + i y_{n-1})`. -/
@@ -4499,7 +4499,7 @@ theorem cinfFormL2Inner_self_eq_eucIntegral_of_support_subset {n k : ℕ} {M : T
       dsimp only [cinfFormInEucChart]; rw [α.zero_outside e he _ hx, map_zero]
     rw [hα0, map_zero, inner_zero_right]
 
--- === BÖLÜM 4: C^∞ Harmonik Örtenlik → Kanonik Saf ℚ-Hodge Yapısı Köprüsü ===
+-- === SECTION 4: C^∞ Harmonic Surjectivity → Canonical Pure ℚ-Hodge Structure Bridge ===
 
 open scoped Simplicial in
 private lemma realCInfSimplexIntegral_conj {n k : ℕ} {M : Type u}

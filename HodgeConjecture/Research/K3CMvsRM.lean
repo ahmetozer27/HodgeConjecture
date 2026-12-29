@@ -47,7 +47,7 @@ namespace HodgeConjecture.Research
 
 open HodgeConjecture
 
--- === BÖLÜM 1: Polarizasyon Formunun Dejenere Olmayışı ve Rosati Eşleniği (φ†) ===
+-- === SECTION 1: Non-Degeneracy of the Polarization Form and Rosati Adjoint (φ†) ===
 
 /-- Complexified parity symmetry: `Q_ℂ(x, y) = (-1)^k * Q_ℂ(y, x)` for all `x, y ∈ V_ℂ`. -/
 lemma complexifyBilinForm_parity_symm {k : ℤ} (V : PolarizedHodgeStructure k)
@@ -223,7 +223,7 @@ def rosatiAdjoint {k : ℤ} (V : PolarizedHodgeStructure k)
     HodgeEndSubalgebra V.toPureHodgeStructure :=
   ⟨rosatiAdjointLinear V φ.val, rosatiAdjoint_mem_hodgeEnd V φ⟩
 
--- === BÖLÜM 2: Rosati İnvolüsyon Kuralları ve İzometri Karakterizasyonu ===
+-- === SECTION 2: Rosati Involution Rules and Isometry Characterization ===
 
 @[simp]
 lemma rosatiAdjoint_val_spec {k : ℤ} (V : PolarizedHodgeStructure k)
@@ -323,7 +323,7 @@ theorem isHodgeIsometry_iff_rosati_mul_self_eq_one {k : ℤ} (V : PolarizedHodge
       simpa using congrArg (V.polarization.form u) h1
     rwa [rosatiAdjoint_val_spec] at h2
 
--- === BÖLÜM 3: Sonlu Boyutlu Bölüm Cebirinde Alt-Cebirlerin Ters Kapalılığı ===
+-- === SECTION 3: Inverse Closure of Subalgebras in a Finite-Dimensional Division Algebra ===
 
 /-- In a finite-dimensional `ℚ`-subalgebra `A ≤ End_HS(V)` of a simple pure Hodge structure `V`,
 every nonzero element `a ∈ A` has its two-sided inverse INSIDE `A`! -/
@@ -356,7 +356,7 @@ theorem subalgebra_exists_inv_mem {k : ℤ} {V : PureHodgeStructure k}
       _ = aInv := by rw [hab, mul_one]
   exact ⟨b, hbA, hab, hb_eq_inv ▸ haL⟩
 
--- === BÖLÜM 4: Cayley Dönüşümü ve CM K3 Tam Cebirsellik vs. RM K3 Katılık Dikotomisi ===
+-- === SECTION 4: Cayley Transform and CM K3 Full Algebraicity vs. RM K3 Rigidity Dichotomy ===
 
 /-- **Cayley Transform Isometry Theorem**: On any nontrivial simple finite-dimensional polarized
 Hodge structure `V`, for EVERY skew-adjoint Hodge endomorphism `α` (`α† = -α`):

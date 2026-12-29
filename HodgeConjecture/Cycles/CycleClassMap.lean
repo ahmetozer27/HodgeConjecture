@@ -41,7 +41,7 @@ open CategoryTheory Limits AlgebraicGeometry AlgebraicTopology
 
 universe u
 
--- === BÖLÜM 1: AlgebraicCycle.degree Doğrusal Dönüşümleri ===
+-- === SECTION 1: AlgebraicCycle.degree Linear Maps ===
 
 /-- Mathlib's `AlgebraicCycle.degree f` promoted to a `ℚ`-linear map on rational algebraic cycles
 for any morphism `f : X ⟶ Y` from a compact scheme `X`. -/
@@ -67,7 +67,7 @@ lemma codimDegreeLinearMap_apply {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace 
     codimDegreeLinearMap f p z = AlgebraicCycle.degree f z.val :=
   rfl
 
--- === BÖLÜM 2: Eşboyut Dönüştürme ve Yinelemeli Hiperdüzlem Kesişimi ===
+-- === SECTION 2: Codimension Conversion and Iterated Hyperplane Intersection ===
 
 /-- Codimension-equality cast for `RationalCodimCycle` (equals `LinearMap.id` at `rfl`). -/
 def cycleCast {S : Scheme.{u}} {m n : ℕ} (h : m = n) :
@@ -123,7 +123,7 @@ theorem hyperplaneIntersectToTopOf_step {S : Scheme.{u}}
     rfl
   exact haux (d - p) rfl
 
--- === BÖLÜM 3: Spec ℂ (dim = 0) İçin ℂ-Noktaları, singularHomologyFunctor & degree ===
+-- === SECTION 3: ℂ-Points, singularHomologyFunctor & degree for Spec ℂ (dim = 0) ===
 
 /-- The canonical `ℂ`-point `𝟙 SpecComplex : Spec ℂ ⟶ Spec ℂ` of `Spec ℂ` over itself. -/
 def specComplexBasePoint : ComplexPoints (𝟙 SpecComplex.{u}) :=

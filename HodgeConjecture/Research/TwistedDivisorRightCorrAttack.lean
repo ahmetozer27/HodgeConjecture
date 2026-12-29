@@ -7,55 +7,56 @@ module
 public import HodgeConjecture.Research.AbelianNonProductDivisorAttack
 
 /-!
-# Faz 35: Endomorfizmle Bükülmüş Bölenler (`Z_{f^k} ≅ A × Θ`) ve `P(f) ∈ rightCorr` Somut Testi
+# Phase 35: Endomorphism-Twisted Divisors (`Z_{f^k} ≅ A × Θ`) and Concrete Test of `P(f) ∈ rightCorr`
 
-Bu bağımsız araştırma modülü, Faz 34'te (`AbelianNonProductDivisorAttack.lean`) elde edilen
-`subspace_le_smoothConiveauOne_iff_projector_in_rightCorr` köprüsü üzerine yeni bir soyut
-eşdeğerlik kurmak yerine **somut bir geometrik inşa testi** yürütür:
+This independent research module conducts a **concrete geometric construction test** rather than
+establishing a new abstract equivalence on top of the `subspace_le_smoothConiveauOne_iff_projector_in_rightCorr`
+bridge obtained in Phase 34 (`AbelianNonProductDivisorAttack.lean`):
 
-Abelian `2m`-katlılar (özellikle Weil tipi Abelian 4-katlılar, `f ∈ End(A)`, `Θ^{2m - 1} ⊂ A`
-pürüzsüz bir 3-katlı teta böleni) üzerinde endomorfizmle bükülmüş bölenleri:
+On abelian `2m`-folds (in particular Weil-type abelian 4-folds, `f ∈ End(A)`, `Θ^{2m - 1} ⊂ A`
+a smooth 3-fold theta divisor), it defines the endomorphism-twisted divisors:
 $$Z_{f^k} := \{(x, y) \in A \times A \mid f^k(x) - y \in \Theta\} \;\cong\; A \times \Theta$$
-(ve devrik bükümlüleri `Z̃_{f^k} = \{(x, y) \mid x - f^k(y) \in \Theta\}`) ile bunların
-kesişimlerini ve lineer bileşimlerini tanımlayıp iki soruyu doğrudan hesaplar:
-1. `Z_{f^k}` üzerinden gelen karşılıklar `rightLowerDimCorrSubmodule` (`rightCorr`) içine
-   düşüyor mu?
-2. `P(f)` endomorfizm projektörünün `H^{2m}_{prim}(A)` (ve Weil sınıfları) üzerindeki etkisini
-   yakalayabiliyorlar mı?
+(and transposed twists `Z̃_{f^k} = \{(x, y) \mid x - f^k(y) \in \Theta\}`) together with their
+intersections and linear combinations, and directly computes two questions:
+1. Do correspondences coming from `Z_{f^k}` fall into `rightLowerDimCorrSubmodule` (`rightCorr`)?
+2. Can they capture the action of the endomorphism projector `P(f)` on `H^{2m}_{prim}(A)` (and
+   Weil classes)?
 
-## Somut Testin Kesin ve Dürüst Sonucu (`0 sorry`, `0 axiom`, `0 opaque`)
+## Definite and Honest Result of the Concrete Test (`0 sorry`, `0 axiom`, `0 opaque`)
 
-1. **Bölüm 1 — Bükülmüş Bölen Öz-Kesişimi `P(f)`'i Yakalar (`[Z̃_{f^k}]^{2m} = c_Θ [Γ_{f^k}^t]`)**:
-   - `forwardGraphClass` ve `twistedDivisor_pow_eq_deg_smul_forwardGraph` /
-     `swappedTwistedDivisor_pow_eq_deg_smul_transposeGraph`: `[Θ]^{2m} = c_Θ · [pt_A]` olduğu
-     için, `2m`-inci kuvvet `[Z_{f^k}]^{2m} = c_Θ · [Γ_{f^k}]` ve
+1. **Section 1 — Twisted Divisor Self-Intersection Captures `P(f)` (`[Z̃_{f^k}]^{2m} = c_Θ [Γ_{f^k}^t]`)**:
+   - `forwardGraphClass` and `twistedDivisor_pow_eq_deg_smul_forwardGraph` /
+     `swappedTwistedDivisor_pow_eq_deg_smul_transposeGraph`: Since `[Θ]^{2m} = c_Θ · [pt_A]`,
+     the `2m`-th power gives `[Z_{f^k}]^{2m} = c_Θ · [Γ_{f^k}]` and
      `[Z̃_{f^k}]^{2m} = c_Θ · [Γ_{f^k}^t]`
-     olarak tam grafik karşılığını verir. Dolayısıyla `∑ c_k [Z̃_{f^k}]^{2m}` lineer bileşimi
-     `H^{2m}_{prim}(A)` ve Weil sınıfları üzerindeki `c_Θ · P(f^*)` etkisini **birebir yakalar**.
+     as the exact graph correspondence. Therefore, the linear combination `∑ c_k [Z̃_{f^k}]^{2m}`
+     **captures verbatim** the action of `c_Θ · P(f^*)` on `H^{2m}_{prim}(A)` and Weil classes.
 
-2. **Bölüm 2 — Sağ-Destekli (`rightCorr`) Kısım Hayalet/Weil Sınıflarına Kesinlikle Kördür**:
-   - `rightDivisorCup_blind_to_phantom`: `Z_0 = A × (-Θ)` gibi sağda 3-katlı `Θ` üzerine oturan
-     (veya herhangi bir alt-boyutlu `j_*(ξ)` bölenine sahip) `Γ ⌣ π₂^*(D)` biçimindeki **her**
-     kesişim, her `β ∈ Phantom_{2m}(A)` için sıfır verir: `⟨Γ ⌣ π₂^*(D), α ⊠ β⟩ = 0`!
-   - `twistedDivisor_kunneth_blind_to_lowerDim_firstFactor`: `Z_{f^k} ≅ A × Θ` üzerinde birinci
-     bileşeni bölen/Lefschetz/alt-boyutlu olan her `(Φ_{f^k})_*(u ⊠ v)` karşılığı kördür.
-   - `twistedDivisor_rightSupported_cycle_blind_to_phantom`: `Z_{f^k} ≅ A × Θ` içinde sağ
-     izdüşümü `W^{2m} → A` herhangi bir alt-boyutlu `Y^{d_Y} → A` (`d_Y < 2m`, ör. 3-katlı `Θ`)
-     üzerinden çarpanlarına ayrılan her çevrim `rightCorr` içine girer **VE** hayalet sınıflara
-     tamamen kör kalır.
+2. **Section 2 — The Right-Supported (`rightCorr`) Part is Strictly Blind to Phantom/Weil Classes**:
+   - `rightDivisorCup_blind_to_phantom`: **Every** intersection of the form `Γ ⌣ π₂^*(D)` sitting
+     on the 3-fold `Θ` on the right such as `Z_0 = A × (-Θ)` (or having any lower-dimensional
+     divisor `j_*(ξ)`) yields zero for every `β ∈ Phantom_{2m}(A)`: `⟨Γ ⌣ π₂^*(D), α ⊠ β⟩ = 0`!
+   - `twistedDivisor_kunneth_blind_to_lowerDim_firstFactor`: Every `(Φ_{f^k})_*(u ⊠ v)`
+     correspondence on `Z_{f^k} ≅ A × Θ` whose first component is divisor/Lefschetz/lower-dimensional
+     is blind.
+   - `twistedDivisor_rightSupported_cycle_blind_to_phantom`: Every cycle in `Z_{f^k} ≅ A × Θ` whose
+     right projection `W^{2m} → A` factors through any lower-dimensional `Y^{d_Y} → A` (`d_Y < 2m`,
+     e.g. the 3-fold `Θ`) lies in `rightCorr` **AND** remains completely blind to phantom classes.
 
-3. **Bölüm 3 — Tahterevalli (See-Saw) Kesişim Çöküşü (`[Z_{g_1}] ⌣ … ⌣ [Z_{g_{2m}}]`)**:
-   - `twistedDivisor_seeSaw_cup_collapses_to_poincare`: `[Z_{g_j}] = π₁^*(D_{1,j}) + π₂^*(D_{2,j})
-     + P_j` ayrışımında, `2m` bükülmüş bölenin kesişimi `α ⊠ β` (`α, β ∈ Phantom_{2m}(A)`) ile
-     eşlendiğinde **tüm** bölen/Lefschetz terimleri (`π₁^*(D_{1,j})` ve `π₂^*(D_{2,j})`) özdeş
-     olarak yok olur; yalnızca saf Poincaré `(1, 1)` çarpımı `∏ P_j` hayatta kalır!
+3. **Section 3 — See-Saw Intersection Collapse (`[Z_{g_1}] ⌣ … ⌣ [Z_{g_{2m}}]`)**:
+   - `twistedDivisor_seeSaw_cup_collapses_to_poincare`: In the decomposition
+     `[Z_{g_j}] = π₁^*(D_{1,j}) + π₂^*(D_{2,j}) + P_j`, when the intersection of `2m` twisted
+     divisors is paired with `α ⊠ β` (`α, β ∈ Phantom_{2m}(A)`), **all** divisor/Lefschetz terms
+     (`π₁^*(D_{1,j})` and `π₂^*(D_{2,j})`) vanish identically; only the pure Poincaré `(1, 1)`
+     product `∏ P_j` survives!
 
-4. **Bölüm 4 — Kesin Engel Teoremi (`twistedDivisor_polyCorr_not_in_rightCorr_of_phantom`)**:
-   - `Θ` bir 3-katlı olsa bile `Φ_{f^k}(x, t) = (x, f^k(x) - t)` haritasının ikinci izdüşümü
-     `f^k(x) - t` tüm `A` üzerine **baskındır**; bu yüzden `P(f^*)`'ı Weil/hayalet sınıfı
-     üzerinde sıfırdan farklı yakalayan `∑ c_k [Z̃_{f^k}]^{2m}` karşılığı **asla `rightCorr` içine
-     düşemez** (hiçbir `Γ_R ∈ rightLowerDimCorrSubmodule` ile aynı etkiyi veremez) ve her tespit
-     edici bileşen `W^{2m} → Z_{f^k}` sağ izdüşümde tüm `A`'yı örtmek zorundadır.
+4. **Section 4 — Definite Obstruction Theorem (`twistedDivisor_polyCorr_not_in_rightCorr_of_phantom`)**:
+   - Even though `Θ` is a 3-fold, the second projection `f^k(x) - t` of the map
+     `Φ_{f^k}(x, t) = (x, f^k(x) - t)` is **dominant** onto all of `A`; hence the correspondence
+     `∑ c_k [Z̃_{f^k}]^{2m}` that captures `P(f^*)` non-trivially on a Weil/phantom class **can
+     never fall into `rightCorr`** (cannot yield the same action as any
+     `Γ_R ∈ rightLowerDimCorrSubmodule`), and every detecting component `W^{2m} → Z_{f^k}` must
+     cover all of `A` under the right projection.
 -/
 
 @[expose] public section
@@ -70,7 +71,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Endomorfizmle Bükülmüş Bölenler (Z_{f^k} ≅ A × Θ) ve Öz-Kesişim ===
+-- === SECTION 1: Endomorphism-Twisted Divisors (Z_{f^k} ≅ A × Θ) and Self-Intersection ===
 
 section TwistedDivisorsAndGraphRecovery
 
@@ -354,7 +355,7 @@ theorem swappedTwistedDivisor_polySum_eq_deg_smul_polyEndoCorr {A : Scheme.{u}} 
 
 end TwistedDivisorsAndGraphRecovery
 
--- === BÖLÜM 2: Sağ-Destekli Parça (Z_0 = A × (-Θ) ve Alt-Boyutlu Çevrimler) Kördür ===
+-- === SECTION 2: The Right-Supported Piece (Z_0 = A × (-Θ) and Lower-Dimensional Cycles) is Blind ===
 
 section RightSupportedAndLowerDimBlindness
 
@@ -725,7 +726,7 @@ theorem twistedDivisor_rightSupported_cycle_blind_to_phantom {A W Y : Scheme.{u}
 
 end RightSupportedAndLowerDimBlindness
 
--- === BÖLÜM 3: Tahterevalli (See-Saw) Kesişim Çöküşü ve Poincaré İzolasyonu ===
+-- === SECTION 3: See-Saw Intersection Collapse and Poincaré Isolation ===
 
 section SeeSawIntersectionCollapse
 
@@ -901,7 +902,7 @@ theorem twistedDivisor_seeSaw_cup_collapses_to_poincare {A : Scheme.{u}} {m : �
 
 end SeeSawIntersectionCollapse
 
--- === BÖLÜM 4: Kesin Durma Teoremi — P(f) Yakalanırsa rightCorr Dışına Çıkmak Zorundadır ===
+-- === SECTION 4: Definite Stopping Theorem — If P(f) is Captured, It Must Exit rightCorr ===
 
 section TwistedDivisorRightCorrObstruction
 

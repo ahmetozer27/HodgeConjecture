@@ -5,8 +5,8 @@ Authors: HodgeConjecture Project
 -/
 module
 
--- === TEST KÜTÜPHANESİ GİRİŞ NOKTASI ===
--- Tüm doğrulama testleri (`lake build Tests` veya `.\scripts\test.ps1`) buradan yüklenir.
+-- === TEST LIBRARY ENTRY POINT ===
+-- All verification tests (`lake build Tests` or `.\scripts\test.ps1`) are imported from here.
 public import Tests.SanityTests
 public import Tests.AxiomCheck
 public import Tests.SolutionHarness

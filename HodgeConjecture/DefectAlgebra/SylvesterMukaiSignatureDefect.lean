@@ -9,38 +9,38 @@ public import HodgeConjecture.DefectAlgebra.FourierMukaiDegreeMixingDefect
 public import HodgeConjecture.Cohomology.PrimitiveIndexAndBertiniReduction
 
 /-!
-# Faz 51B: `SylvesterMukaiSignatureDefect` — Saf Sınır İzotropikliği, Evrensel İlkel Mukai
-# Pozitifliği & Sylvester–Witt `LefBoundary` Picard-Rank Darboğazı
+# Phase 51B: `SylvesterMukaiSignatureDefect` — Pure Boundary Isotropy, Universal Primitive Mukai
+# Positivity & Sylvester–Witt `LefBoundary` Picard-Rank Bottleneck
 
-Bu bağımsız modül **hiçbir yeni `structure` tanımlamadan** (`0 structure`, `0 sorry`, `0 admit`,
-`0 axiom`, `0 opaque`), Faz 50B'nin derece-karıştıran Fourier–Mukai `LefBoundary` kaçış
-mekanizması üzerindeki **keskin nicel imza darboğazlarını** kanıtlar:
+Without defining any new `structure` (`0 structure`, `0 sorry`, `0 admit`, `0 axiom`, `0 opaque`),
+this standalone module proves the **sharp quantitative signature bottlenecks** on Phase 50B's
+degree-mixing Fourier–Mukai `LefBoundary` escape mechanism:
 
-1. **Bölüm 1 — Saf Sınır Derecesi İzotropiklik Duvarı (`d ≥ 3`)**:
-   - `mukaiPairing_pure_grade_eq`: Saf `p, q` derecelerinde `p + q ≠ d ⇒ ⟨x, y⟩_Mukai = 0`,
+1. **Section 1 — Pure Boundary Degree Isotropy Wall (`d ≥ 3`)**:
+   - `mukaiPairing_pure_grade_eq`: In pure degrees `p, q`, `p + q ≠ d ⇒ ⟨x, y⟩_Mukai = 0`,
      `p + q = d ⇒ ⟨x, y⟩_Mukai = (-1)^p · topTrace(x ⌣ y)`.
-   - `mukai_pure_boundary_degree_isotropic_of_dim_ge_three`: `M.dim ≥ 3` iken her saf sınır
-     derecesi `p ∈ {0, 1, d - 1, d}` tam izotropiktir (`⟨y, y⟩_Mukai = 0`)!
-   - `mukai_isometry_definite_cannot_land_in_pure_boundary`: Dolayısıyla `⟨x, x⟩ ≠ 0` olan hiçbir
-     ilkel orta hayalet bir Mukai izometrisiyle tek bir saf sınır derecesine gönderilemez —
-     `(0, d)` veya `(1, d - 1)` derece-karıştırması zorunludur!
-2. **Bölüm 2 — Sylvester–Witt Boyut Darboğazı (`d ≥ 3`, Yüzey `d = 2`, Eğri `d = 1`)**:
-   - `sylvester_posDef_disjoint_negSemidef_finrank_le`: Kesin-pozitif `W` ve negatif yarı-kesin
-     `N` altuzayları için `W ∩ N = ⊥` ve `dim_ℚ W + dim_ℚ N ≤ dim_ℚ L`!
-   - `mukai_lowerBoundary_totally_isotropic_of_dim_ge_three`: `d ≥ 3` için alt-sınır
-     `N_low = hdgDegree 0 ⊔ hdgDegree 1` tam izotropiktir.
-   - `fourierMukai_boundary_escape_dim_le_upperBoundary`: `d₂ ≥ 3` için `LefBoundary(M₂)` içine
-     düşen her kesin-pozitif `W` için `dim_ℚ W ≤ dim_ℚ(hdgDegree(d₂-1)) + dim_ℚ(hdgDegree d₂)`
+   - `mukai_pure_boundary_degree_isotropic_of_dim_ge_three`: When `M.dim ≥ 3`, every pure boundary
+     degree `p ∈ {0, 1, d - 1, d}` is totally isotropic (`⟨y, y⟩_Mukai = 0`)!
+   - `mukai_isometry_definite_cannot_land_in_pure_boundary`: Hence no primitive middle phantom
+     with `⟨x, x⟩ ≠ 0` can be sent into a single pure boundary degree by a Mukai isometry —
+     `(0, d)` or `(1, d - 1)` degree-mixing is forced!
+2. **Section 2 — Sylvester–Witt Dimension Bottleneck (`d ≥ 3`, Surface `d = 2`, Curve `d = 1`)**:
+   - `sylvester_posDef_disjoint_negSemidef_finrank_le`: For positive-definite `W` and negative
+     semidefinite `N` subspaces, `W ∩ N = ⊥` and `dim_ℚ W + dim_ℚ N ≤ dim_ℚ L`!
+   - `mukai_lowerBoundary_totally_isotropic_of_dim_ge_three`: For `d ≥ 3`, the lower boundary
+     `N_low = hdgDegree 0 ⊔ hdgDegree 1` is totally isotropic.
+   - `fourierMukai_boundary_escape_dim_le_upperBoundary`: For `d₂ ≥ 3`, every positive-definite `W`
+     landing in `LefBoundary(M₂)` satisfies `dim_ℚ W ≤ dim_ℚ(hdgDegree(d₂-1)) + dim_ℚ(hdgDegree d₂)`
      (`= 1 + ρ(Y)`)!
-   - `fourierMukai_surface_target_dim_le_picard`: Yüzey hedefinde (`d₂ = 2`, örn. K3!)
-     `N₂ = Span{1 - pt, H}` üzerinden `dim_ℚ W ≤ dim_ℚ(hdgDegree 1)` (`= ρ(S)`)!
-   - `fourierMukai_curve_target_dim_le_one`: Eğri hedefinde (`d₂ = 1`) `dim_ℚ W ≤ 1`!
-3. **Bölüm 3 — Resmi Clay İlkel Pozitiflik, Keskinlik Tanığı (`dim W = 1 + ρ`) & Sentez**:
-   - `geometricMukai_primitiveMiddle_pos_definite`: Her çift boyutta `d = 2m` resmi
-     `geometricMukaiChernDefectAlgebra` üzerinde `PrimHdg^m(X)` kesin pozitiftir (`⟨x, x⟩ > 0`)!
-   - `sylvester_mukai_picard_bound_sharp_witness`: `ρ(Y) = 1` 4-katlı modelinde `dim W = 2 = 1 + 1`
-     eşitliğini (`1 + pt`, `H + H³`) tam gerçekleştiren açık keskinlik tanığı!
-   - `geometric_sylvester_mukai_bottleneck_synthesis`: Resmi Clay + `DefectAlgebra` sentezi!
+   - `fourierMukai_surface_target_dim_le_picard`: On a surface target (`d₂ = 2`, e.g. K3!),
+     via `N₂ = Span{1 - pt, H}`, `dim_ℚ W ≤ dim_ℚ(hdgDegree 1)` (`= ρ(S)`)!
+   - `fourierMukai_curve_target_dim_le_one`: On a curve target (`d₂ = 1`), `dim_ℚ W ≤ 1`!
+3. **Section 3 — Official Clay Primitive Positivity, Sharpness Witness (`dim W = 1 + ρ`) & Synthesis**:
+   - `geometricMukai_primitiveMiddle_pos_definite`: In every even dimension `d = 2m`, on the official
+     `geometricMukaiChernDefectAlgebra`, `PrimHdg^m(X)` is positive-definite (`⟨x, x⟩ > 0`)!
+   - `sylvester_mukai_picard_bound_sharp_witness`: Explicit sharpness witness realizing equality
+     `dim W = 2 = 1 + 1` (`1 + pt`, `H + H³`) in the `ρ(Y) = 1` 4-fold model!
+   - `geometric_sylvester_mukai_bottleneck_synthesis`: Official Clay + `DefectAlgebra` synthesis!
 -/
 
 @[expose] public section
@@ -55,14 +55,14 @@ open scoped BigOperators
 
 universe u
 
--- === BÖLÜM 1: Saf Derece Eşleşmesi & Saf Sınır Derecesi İzotropiklik Duvarı ===
+-- === SECTION 1: Pure Degree Pairing & Pure Boundary Degree Isotropy Wall ===
 
 section PureBoundaryIsotropicity
 
-/-- **SAF DERECE MUKAİ EŞLEŞMESİ (`mukaiPairing_pure_grade_eq`)**:
-`x ∈ M.hdgDegree p` ve `y ∈ M.hdgDegree q` için:
-1. `p.val + q.val ≠ M.dim` ise `M.mukaiPairing x y = 0`,
-2. `p.val + q.val = M.dim` ise `M.mukaiPairing x y = (-1 : ℚ) ^ p.val * M.topTrace (M.cup x y)`. -/
+/-- **PURE DEGREE MUKAI PAIRING (`mukaiPairing_pure_grade_eq`)**:
+For `x ∈ M.hdgDegree p` and `y ∈ M.hdgDegree q`:
+1. If `p.val + q.val ≠ M.dim`, then `M.mukaiPairing x y = 0`,
+2. If `p.val + q.val = M.dim`, then `M.mukaiPairing x y = (-1 : ℚ) ^ p.val * M.topTrace (M.cup x y)`. -/
 theorem mukaiPairing_pure_grade_eq (M : MukaiChernDefectAlgebra.{u})
     (p q : Fin (M.dim + 1)) {x y : M.carrier}
     (hx : M.gradeProj p x = x) (hy : M.gradeProj q y = y) :
@@ -89,10 +89,10 @@ theorem mukaiPairing_pure_grade_eq (M : MukaiChernDefectAlgebra.{u})
     simp [hpair, hcup, hne]
   · intro _; exact hpair
 
-/-- **SAF SINIR DERECESİ İZOTROPİKLİK DUVARI**
+/-- **PURE BOUNDARY DEGREE ISOTROPY WALL**
 (`mukai_pure_boundary_degree_isotropic_of_dim_ge_three`):
-`M.dim ≥ 3` olan her `M : MukaiChernDefectAlgebra` için `p ∈ {0, 1, d - 1, d}` sınır derecelerinin
-her birindeki **HER** `y ∈ M.hdgDegree p` tam izotropiktir: **`M.mukaiPairing y y = 0`**! -/
+For every `M : MukaiChernDefectAlgebra` with `M.dim ≥ 3`, **EVERY** `y ∈ M.hdgDegree p` in each of
+the boundary degrees `p ∈ {0, 1, d - 1, d}` is totally isotropic: **`M.mukaiPairing y y = 0`**! -/
 theorem mukai_pure_boundary_degree_isotropic_of_dim_ge_three
     (M : MukaiChernDefectAlgebra.{u}) (hd : 3 ≤ M.dim)
     (p : Fin (M.dim + 1)) (hp : isLefschetzBoundaryDeg M.dim p)
@@ -102,13 +102,12 @@ theorem mukai_pure_boundary_degree_isotropic_of_dim_ge_three
     rcases hp with h0 | h1 | hpred | htop <;> omega
   exact (mukaiPairing_pure_grade_eq M p p hy.2 hy.2).1 hne
 
-/-- **KESİN İŞARETLİ HAYALET SAF SINIR DERECESİNE DÜŞEMEZ
+/-- **DEFINITE-SIGN PHANTOM CANNOT LAND IN A PURE BOUNDARY DEGREE
 (`mukai_isometry_definite_cannot_land_in_pure_boundary`)**:
-`M₂.dim ≥ 3` iken Mukai eşleşmesini koruyan herhangi bir doğrusal aktarım `Φ : M₁ → M₂`,
-`M₁.mukaiPairing x x ≠ 0` olan (örneğin herhangi bir sıfırsız ilkel orta Hodge sınıfı!) hiçbir
-`x`'i tek bir saf sınır derecesi `M₂.hdgDegree p` (`p ∈ {0, 1, d₂ - 1, d₂}`) içine gönderemez!
-Yani `LefBoundary` kaçışı zorunlu olarak `(0, d₂)` veya `(1, d₂ - 1)` **derece-karıştırması**
-yapmalıdır! -/
+When `M₂.dim ≥ 3`, any linear transfer `Φ : M₁ → M₂` preserving the Mukai pairing cannot send
+any `x` with `M₁.mukaiPairing x x ≠ 0` (for example, any nonzero primitive middle Hodge class!) into
+a single pure boundary degree `M₂.hdgDegree p` (`p ∈ {0, 1, d₂ - 1, d₂}`)!
+Thus, a `LefBoundary` escape must necessarily perform `(0, d₂)` or `(1, d₂ - 1)` **degree-mixing**! -/
 theorem mukai_isometry_definite_cannot_land_in_pure_boundary
     (M₁ M₂ : MukaiChernDefectAlgebra.{u}) (hd₂ : 3 ≤ M₂.dim)
     (Φ : M₁.carrier →ₗ[ℚ] M₂.carrier)
@@ -124,17 +123,17 @@ theorem mukai_isometry_definite_cannot_land_in_pure_boundary
 
 end PureBoundaryIsotropicity
 
--- === BÖLÜM 2: Sylvester–Witt Boyut Darboğazı (d ≥ 3, Yüzey d = 2, Eğri d = 1) ===
+-- === SECTION 2: Sylvester–Witt Dimension Bottleneck (d ≥ 3, Surface d = 2, Curve d = 1) ===
 
 section SylvesterWittBottleneck
 
-/-- **SYLVESTER–WİTT İZOTROPİK / NEGATİF YARI-KESİN BOYUT SINIRI
+/-- **SYLVESTER–WITT ISOTROPIC / NEGATIVE SEMIDEFINITE DIMENSION BOUND
 (`sylvester_posDef_disjoint_negSemidef_finrank_le`)**:
-Sonlu boyutlu `ℚ`-vektör uzayı `V` ve bir `B : V → V → ℚ` fonksiyonu üzerinde `L : Submodule ℚ V`
-altuzayı içinde:
-- `W ≤ L` üzerinde `B` kesin pozitif (`∀ w ∈ W, w ≠ 0 → 0 < B w w`),
-- `N ≤ L` üzerinde `B` negatif yarı-kesin (`∀ n ∈ N, B n n ≤ 0`) ise
-**`Disjoint W N`** ve **`Module.finrank ℚ W + Module.finrank ℚ N ≤ Module.finrank ℚ L`**! -/
+On a finite-dimensional `ℚ`-vector space `V` and a function `B : V → V → ℚ`, inside a subspace
+`L : Submodule ℚ V`:
+- if `B` is positive-definite on `W ≤ L` (`∀ w ∈ W, w ≠ 0 → 0 < B w w`),
+- and `B` is negative semidefinite on `N ≤ L` (`∀ n ∈ N, B n n ≤ 0`), then
+**`Disjoint W N`** and **`Module.finrank ℚ W + Module.finrank ℚ N ≤ Module.finrank ℚ L`**! -/
 theorem sylvester_posDef_disjoint_negSemidef_finrank_le
     {V : Type u} [AddCommGroup V] [Module ℚ V] [Module.Finite ℚ V]
     (B : V → V → ℚ) (L W N : Submodule ℚ V) (hWL : W ≤ L) (hNL : N ≤ L)
@@ -155,8 +154,8 @@ theorem sylvester_posDef_disjoint_negSemidef_finrank_le
     Submodule.finrank_mono (sup_le hWL hNL)
   exact ⟨hdisj, hsum ▸ hle⟩
 
-/-- `M.dim ≥ 3` için alt-sınır `N_low := hdgDegree 0 ⊔ hdgDegree 1` ve üst-sınır
-`N_high := hdgDegree (d - 1) ⊔ hdgDegree d` altuzayları. -/
+/-- For `M.dim ≥ 3`, the lower-boundary `N_low := hdgDegree 0 ⊔ hdgDegree 1` and upper-boundary
+`N_high := hdgDegree (d - 1) ⊔ hdgDegree d` subspaces. -/
 def mukaiLowerBoundarySub (M : MukaiChernDefectAlgebra.{u}) (hd : 1 ≤ M.dim) :
     Submodule ℚ M.carrier :=
   M.hdgDegree ⟨0, Nat.zero_lt_succ M.dim⟩ ⊔ M.hdgDegree ⟨1, Nat.lt_succ_of_le hd⟩
@@ -165,13 +164,13 @@ def mukaiUpperBoundarySub (M : MukaiChernDefectAlgebra.{u}) (hd : 1 ≤ M.dim) :
     Submodule ℚ M.carrier :=
   M.hdgDegree ⟨M.dim - 1, by omega⟩ ⊔ M.hdgDegree ⟨M.dim, Nat.lt_succ_self M.dim⟩
 
-/-- **ALT-SINIR TAM İZOTROPİKLİĞİ VE SINIR AYRIŞIMI (`d ≥ 3`)
+/-- **LOWER-BOUNDARY TOTAL ISOTROPY AND BOUNDARY DECOMPOSITION (`d ≥ 3`)
 (`mukai_lowerBoundary_totally_isotropic_of_dim_ge_three`)**:
-`M.dim ≥ 3` olan her `M : MukaiChernDefectAlgebra` için:
-1. `mukaiLowerBoundarySub M` tam izotropiktir (`∀ u v ∈ N_low, M.mukaiPairing u v = 0`),
+For every `M : MukaiChernDefectAlgebra` with `M.dim ≥ 3`:
+1. `mukaiLowerBoundarySub M` is totally isotropic (`∀ u v ∈ N_low, M.mukaiPairing u v = 0`),
 2. `lefschetzBoundarySub M = mukaiLowerBoundarySub M ⊔ mukaiUpperBoundarySub M`,
 3. `Disjoint (mukaiLowerBoundarySub M) (mukaiUpperBoundarySub M)`,
-4. `dim_ℚ(lefschetzBoundarySub M) = dim_ℚ(N_low) + dim_ℚ(N_high)` ve
+4. `dim_ℚ(lefschetzBoundarySub M) = dim_ℚ(N_low) + dim_ℚ(N_high)` and
    `dim_ℚ(N_high) = dim_ℚ(hdgDegree (d - 1)) + dim_ℚ(hdgDegree d)`! -/
 theorem mukai_lowerBoundary_totally_isotropic_of_dim_ge_three
     (M : MukaiChernDefectAlgebra.{u}) (hd : 3 ≤ M.dim) :
@@ -265,14 +264,14 @@ theorem mukai_lowerBoundary_totally_isotropic_of_dim_ge_three
     exact h
   exact ⟨hiso, hsup, hdisj_lh, hfin_tot, hfin_high⟩
 
-/-- **FOURİER–MUKAİ `LefBoundary` PİCARD-RANK DARBOĞAZI (`d₂ ≥ 3`)
+/-- **FOURIER–MUKAI `LefBoundary` PICARD-RANK BOTTLENECK (`d₂ ≥ 3`)
 (`fourierMukai_boundary_escape_dim_le_upperBoundary`)**:
-`M₂.dim ≥ 3` iken Mukai eşleşmesini koruyan bir `Φ : M₁ → M₂` aktarımı, kesin-pozitif bir
-`W ≤ M₁.hdgSub` (`∀ w ∈ W, w ≠ 0 → 0 < ⟨w, w⟩_Mukai`, örneğin ilkel orta hayalet altuzayı!)
-uzayını `lefschetzBoundarySub M₂` içine taşıyorsa:
-1. `Φ` `W` üzerinde enjektiftir (`W ∩ ker Φ = ⊥`),
+When `M₂.dim ≥ 3`, if a Mukai-pairing-preserving transfer `Φ : M₁ → M₂` maps a positive-definite
+subspace `W ≤ M₁.hdgSub` (`∀ w ∈ W, w ≠ 0 → 0 < ⟨w, w⟩_Mukai`, e.g. a primitive middle phantom
+subspace!) into `lefschetzBoundarySub M₂`:
+1. `Φ` is injective on `W` (`W ∩ ker Φ = ⊥`),
 2. **`Module.finrank ℚ W ≤ dim_ℚ(M₂.hdgDegree (d₂ - 1)) + dim_ℚ(M₂.hdgDegree d₂)`**
-   (geometrik olarak **`dim_ℚ W ≤ 1 + ρ(Y)`**!)! -/
+   (geometrically **`dim_ℚ W ≤ 1 + ρ(Y)`**!)! -/
 theorem fourierMukai_boundary_escape_dim_le_upperBoundary
     (M₁ M₂ : MukaiChernDefectAlgebra.{u}) (hd₂ : 3 ≤ M₂.dim)
     (Φ : M₁.carrier →ₗ[ℚ] M₂.carrier)
@@ -323,14 +322,13 @@ theorem fourierMukai_boundary_escape_dim_le_upperBoundary
     exact h1'
   exact ⟨hinj, by omega⟩
 
-/-- **YÜZEY HEDEFİ (`d₂ = 2`, ÖRN. K3!) PİCARD-RANK DARBOĞAZI
+/-- **SURFACE TARGET (`d₂ = 2`, E.G. K3!) PICARD-RANK BOTTLENECK
 (`fourierMukai_surface_target_dim_le_picard`)**:
-`M₂.dim = 2` (yüzey hedefi `S`, `lefschetzBoundarySub M₂ = hdgSub`), `dim hdgDegree 0 = 1`,
-`dim hdgDegree 2 = 1`, `⟨1, pt⟩ = 1` ve `H ∈ hdgDegree 1` (`topTrace(H²) > 0`) koşulları altında
-`N₂ = Span{1 - pt, H}` 2-boyutlu negatif-kesin altuzayı sayesinde `M₁`'den `M₂`'ye Mukai
-izometrisiyle gömülebilen her kesin-pozitif hayalet altuzayı `W`:
-**`Module.finrank ℚ W ≤ Module.finrank ℚ (M₂.hdgDegree ⟨1, ...⟩)`** (`= ρ(S)`, K3'te `≤ 20`)
-sınırına tabidir! -/
+Under `M₂.dim = 2` (surface target `S`, `lefschetzBoundarySub M₂ = hdgSub`), `dim hdgDegree 0 = 1`,
+`dim hdgDegree 2 = 1`, `⟨1, pt⟩ = 1`, and `H ∈ hdgDegree 1` (`topTrace(H²) > 0`), via the
+2-dimensional negative-definite subspace `N₂ = Span{1 - pt, H}`, every positive-definite phantom
+subspace `W` embeddable from `M₁` into `M₂` by a Mukai isometry is subject to the bound:
+**`Module.finrank ℚ W ≤ Module.finrank ℚ (M₂.hdgDegree ⟨1, ...⟩)`** (`= ρ(S)`, `≤ 20` for K3)! -/
 theorem fourierMukai_surface_target_dim_le_picard
     (M₁ M₂ : MukaiChernDefectAlgebra.{u}) (hd₂ : M₂.dim = 2)
     (Φ : M₁.carrier →ₗ[ℚ] M₂.carrier)
@@ -506,9 +504,9 @@ theorem fourierMukai_surface_target_dim_le_picard
   dsimp only [p1] at hle
   omega
 
-/-- **EĞRİ HEDEFİ (`d₂ = 1`) BOYUT-1 DARBOĞAZI (`fourierMukai_curve_target_dim_le_one`)**:
-`M₂.dim = 1` olan bir eğri hedefinde `hdgDegree 0` tam izotropik olduğundan, `M₁`'den `M₂`'ye
-Mukai izometrisiyle gömülebilen her kesin-pozitif hayalet altuzayı `W` için
+/-- **CURVE TARGET (`d₂ = 1`) DIMENSION-1 BOTTLENECK (`fourierMukai_curve_target_dim_le_one`)**:
+On a curve target with `M₂.dim = 1`, since `hdgDegree 0` is totally isotropic, for every
+positive-definite phantom subspace `W` embeddable from `M₁` into `M₂` by a Mukai isometry,
 **`Module.finrank ℚ W ≤ Module.finrank ℚ (M₂.hdgDegree ⟨1, ...⟩)`** (`= 1`!)! -/
 theorem fourierMukai_curve_target_dim_le_one
     (M₁ M₂ : MukaiChernDefectAlgebra.{u}) (hd₂ : M₂.dim = 1)
@@ -576,19 +574,19 @@ theorem fourierMukai_curve_target_dim_le_one
 
 end SylvesterWittBottleneck
 
--- === BÖLÜM 3: Resmi Clay İlkel Pozitifliği, Keskinlik Tanığı & Birleşik Sentez ===
+-- === SECTION 3: Official Clay Primitive Positivity, Sharpness Witness & Unified Synthesis ===
 
 section GeometricPositivityAndSharpness
 
-/-- **RESMİ CLAY EVRENSEL ÇİFT-BOYUTLU İLKEL MUKAİ POZİTİFLİĞİ
+/-- **OFFICIAL CLAY UNIVERSAL EVEN-DIMENSIONAL PRIMITIVE MUKAI POSITIVITY
 (`geometricMukai_primitiveMiddle_pos_definite`)**:
-Her çift boyutlu düzgün kompleks projektif `2m`-katlı `X / Spec ℂ` ve her gömülme `e` için
-resmi `M := geometricMukaiChernDefectAlgebra (d := 2 * m) toSpecX e` üzerinde,
-**HER** sıfırsız ilkel orta Hodge sınıfı `γ ∈ P^{2m}(X, ℚ) ∩ Hdg^m(X)` için tek-derece gömülmesi
-`v = totalCohomSingle (2 * m) toSpecX ⟨m, ...⟩ γ`:
+For every even-dimensional smooth complex projective `2m`-fold `X / Spec ℂ` and every embedding `e`,
+on the official `M := geometricMukaiChernDefectAlgebra (d := 2 * m) toSpecX e`, for **EVERY** nonzero
+primitive middle Hodge class `γ ∈ P^{2m}(X, ℚ) ∩ Hdg^m(X)`, its single-degree embedding
+`v = totalCohomSingle (2 * m) toSpecX ⟨m, ...⟩ γ` satisfies:
 1. `v ∈ M.hdgDegree ⟨m, ...⟩`,
-2. **`0 < M.mukaiPairing v v`** (evrensel kesin pozitiflik — Faz 27A
-   `primitive_hodgeClasses_poincareSelfPairing_pos`'un doğrudan Mukai bağlaşımı!)! -/
+2. **`0 < M.mukaiPairing v v`** (universal positive-definiteness — direct Mukai coupling of
+   Phase 27A's `primitive_hodgeClasses_poincareSelfPairing_pos`!)! -/
 theorem geometricMukai_primitiveMiddle_pos_definite {X : Scheme.{u}} {m : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} [SmoothOfRelativeDimension (2 * m) toSpecX]
     [IsProjectiveOverSpecC toSpecX] (e : ProjectiveEmbedding toSpecX)
@@ -652,14 +650,14 @@ theorem geometricMukai_primitiveMiddle_pos_definite {X : Scheme.{u}} {m : ℕ}
   have hpos := primitive_hodgeClasses_poincareSelfPairing_pos (m := m) e hprim hhdg hne
   exact ⟨⟨hv_hdg, hv_proj⟩, hpair_eq ▸ hpos⟩
 
-/-- **SYLVESTER–MUKAİ `dim W ≤ 1 + ρ(Y)` SINIRININ `%100` KESKİNLİK TANIĞI
+/-- **100% SHARPNESS WITNESS OF THE SYLVESTER–MUKAI `dim W ≤ 1 + ρ(Y)` BOUND
 (`sylvester_mukai_picard_bound_sharp_witness`)**:
-`d = 4`, `ρ(Y) = 1` olan hiperbolik sınır modeli `L = H⁰ ⊕ H^{1,1} ⊕ H^{3,3} ⊕ H⁸ ≅ ℚ⁴`
-(`⟨(a₀, a₁, a₃, a₄), (b₀, b₁, b₃, b₄)⟩ = a₀ b₄ + a₄ b₀ - a₁ b₃ - a₃ b₁`) üzerinde:
-1. Alt-sınır `N_low = {(a₀, a₁, 0, 0)}` tam izotropik ve 2-boyutludur (`dim N_low = 2`),
-2. `W = Span{(1, 0, 0, 1), (0, 1, -1, 0)}` 2-boyutludur (`dim W = 2 = 1 + ρ(Y)` — Weil 4-katlı
-   `dim W_A = 2` kritik boyutu!) ve her sıfırsız `w ∈ W` için `⟨w, w⟩_Mukai > 0` kesin pozitiftir,
-3. Ve bu sınır aşılabilen en üst sınırdır: `dim_ℚ W' ≤ 2` her kesin-pozitif `W' ≤ ℚ⁴` için! -/
+On the `d = 4`, `ρ(Y) = 1` hyperbolic boundary model `L = H⁰ ⊕ H^{1,1} ⊕ H^{3,3} ⊕ H⁸ ≅ ℚ⁴`
+(`⟨(a₀, a₁, a₃, a₄), (b₀, b₁, b₃, b₄)⟩ = a₀ b₄ + a₄ b₀ - a₁ b₃ - a₃ b₁`):
+1. The lower boundary `N_low = {(a₀, a₁, 0, 0)}` is totally isotropic and 2-dimensional (`dim N_low = 2`),
+2. `W = Span{(1, 0, 0, 1), (0, 1, -1, 0)}` is 2-dimensional (`dim W = 2 = 1 + ρ(Y)` — the critical
+   dimension `dim W_A = 2` of a Weil 4-fold!) and positive-definite (`⟨w, w⟩_Mukai > 0` for all nonzero `w ∈ W`),
+3. And this bound is unimprovable: `dim_ℚ W' ≤ 2` for every positive-definite `W' ≤ ℚ⁴`! -/
 theorem sylvester_mukai_picard_bound_sharp_witness :
     let B : (Fin 4 → ℚ) → (Fin 4 → ℚ) → ℚ := fun u v ↦
       u 0 * v 3 + u 3 * v 0 - u 1 * v 2 - u 2 * v 1
@@ -735,17 +733,16 @@ theorem sylvester_mukai_picard_bound_sharp_witness :
     omega
   exact ⟨hN0, hWpos, hNdim, hWdim, hmax⟩
 
-/-- **RESMİ CLAY SYLVESTER–MUKAİ DARBOĞAZI ANA SENTEZİ
+/-- **OFFICIAL CLAY SYLVESTER–MUKAI BOTTLENECK MASTER SYNTHESIS
 (`geometric_sylvester_mukai_bottleneck_synthesis`)**:
-Her çift boyutlu düzgün kompleks projektif `2m`-katlı `X / Spec ℂ` (`m ≥ 1`), her `d₂ ≥ 3`
-düzgün kompleks projektif hedef `Y / Spec ℂ` ve Mukai eşleşmesini koruyan her doğrusal aktarım
-`Φ : TotalEven(X) → TotalEven(Y)` için:
-1. `X`'in her sıfırsız ilkel orta Hodge sınıfı `γ ∈ PrimHdg^m(X)` kesin pozitif Mukai normuna
-   sahiptir (`0 < ⟨v_γ, v_γ⟩_Mukai`),
-2. `Φ(v_γ)` asla `Y`'nin tek bir saf sınır derecesine (`p ∈ {0, 1, d₂ - 1, d₂}`) düşemez,
-3. `Φ` tarafından `Y`'nin `lefschetzBoundarySub`'ına düşürülen herhangi bir kesin-pozitif
-   ilkel altuzay `W`'nin boyutu `dim_ℚ H^{d₂-1,d₂-1}(Y) + dim_ℚ H^{2d₂}(Y)` (`= 1 + ρ(Y)`)
-   ile sınırlıdır! -/
+For every even-dimensional smooth complex projective `2m`-fold `X / Spec ℂ` (`m ≥ 1`), every `d₂ ≥ 3`
+smooth complex projective target `Y / Spec ℂ`, and every Mukai-pairing-preserving linear transfer
+`Φ : TotalEven(X) → TotalEven(Y)`:
+1. Every nonzero primitive middle Hodge class `γ ∈ PrimHdg^m(X)` of `X` has positive-definite
+   Mukai norm (`0 < ⟨v_γ, v_γ⟩_Mukai`),
+2. `Φ(v_γ)` can never land in a single pure boundary degree of `Y` (`p ∈ {0, 1, d₂ - 1, d₂}`),
+3. The dimension of any positive-definite primitive subspace `W` mapped by `Φ` into
+   `lefschetzBoundarySub` of `Y` is bounded by `dim_ℚ H^{d₂-1,d₂-1}(Y) + dim_ℚ H^{2d₂}(Y)` (`= 1 + ρ(Y)`)! -/
 theorem geometric_sylvester_mukai_bottleneck_synthesis
     {X Y : Scheme.{u}} {m d₂ : ℕ} (hd₂ : 3 ≤ d₂)
     (toSpecX : X ⟶ SpecComplex.{u}) (toSpecY : Y ⟶ SpecComplex.{u})

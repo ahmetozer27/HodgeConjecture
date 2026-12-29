@@ -32,7 +32,7 @@ open scoped TensorProduct
 
 namespace HodgeConjecture
 
--- === BÖLÜM 1: Saf ℚ-Hodge Yapılarının Direkt Toplamı (V ⊕ W) ===
+-- === SECTION 1: Direct Sum of Pure ℚ-Hodge Structures (V ⊕ W) ===
 
 /-- Canonical `ℂ`-linear first projection `ℂ ⊗[ℚ] (V × W) →ₗ[ℂ] ℂ ⊗[ℚ] V`. -/
 def complexifyFst {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W] :
@@ -195,7 +195,7 @@ theorem mem_hodgeClasses_directSum_iff {p : ℤ} (V W : PureHodgeStructure (2 * 
       v ∈ V.hodgeClasses ∧ w ∈ W.hodgeClasses :=
   Iff.rfl
 
--- === BÖLÜM 2: İç Hom (V →ₗ[ℚ] W) ve Bidegree (0, 0) ↔ HodgeMorphism Denkliği ===
+-- === SECTION 2: Internal Hom (V →ₗ[ℚ] W) and Bidegree (0, 0) ↔ HodgeMorphism Equivalence ===
 
 /-- Natural `ℂ`-linear evaluation map from `ℂ ⊗[ℚ] (V →ₗ[ℚ] W)` into
 `(ℂ ⊗[ℚ] V) →ₗ[ℂ] (ℂ ⊗[ℚ] W)`, sending `z ⊗ f ↦ z • f_ℂ`. -/
@@ -289,7 +289,7 @@ theorem mem_hodgeHomPiece_zero_iff_exists_hodgeMorphism {k : ℤ}
     rw [heval x, add_zero]
     exact φ.map_hodgePiece p x hx
 
--- === BÖLÜM 3: Birebir Örten Hodge Morfizmasının Tersi Otomatik Hodge Morfizmasıdır ===
+-- === SECTION 3: The Inverse of a Bijective Hodge Morphism Is Automatically a Hodge Morphism ===
 
 /-- **Inverse Closure of Bijective Hodge Morphisms**: If `f : HodgeMorphism V W` is bijective on
 underlying `ℚ`-vector spaces, then its inverse `f⁻¹ : W_ℚ →ₗ[ℚ] V_ℚ` is automatically a

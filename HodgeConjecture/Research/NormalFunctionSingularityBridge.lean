@@ -8,44 +8,43 @@ module
 public import HodgeConjecture.Research.QFactorialDefectAndHypersurfaceBlindness
 
 /-!
-# Faz 26C: Bertini İlkellik İndirgemesi, Normal Fonksiyon Tekillik Köprüsü ve
-# Calabi–Yau `D = 6` Katılık Eşiği (`NormalFunctionSingularityBridge`)
+# Phase 26C: Bertini Primitivity Reduction, Normal Function Singularity Bridge, and
+# Calabi–Yau `D = 6` Rigidity Threshold (`NormalFunctionSingularityBridge`)
 
-Bu modül, Faz 26A, 26B ve `QFactorialDefectAndHypersurfaceBlindness` sonuçlarını açık Clay
-Milenyum çekirdeği (`d ≥ 4, 2 ≤ p ≤ d - 2`) üzerinde birleştirir:
+This module combines the results of Phases 26A, 26B, and `QFactorialDefectAndHypersurfaceBlindness`
+on the open Clay Millennium core (`d ≥ 4, 2 ≤ p ≤ d - 2`):
 
-1. **Bertini İlkellik Lemması ve 4-Katlılarda İlkel Hayalet / Yüzey İndirgemesi**:
-   - **Bertini İlkellik Lemması (`bertini_pullback_zero_implies_primitive`)**: Her `2m`-katlıda
-     (`m ≥ 1`), `i_*(1_Y) = e.hyperplaneClass` sağlayan bir düzgün hiperdüzlem kesiti üzerinde
-     geri-çekimi sıfır olan (`i^* γ = 0`) her orta kohomoloji sınıfı `γ ∈ H^{2m}(X, ℚ)` otomatik
-     olarak **ilkeldir** (`γ ∈ P^{2m}(X, ℚ)`).
-   - **4-Katlı İlkel Hayalet-Yokluğu İndirgemesi
-     (`satisfiesClayHodgeConjecture_fourfold_of_no_primitive_phantom`)**: Her indirgenemez pürüzsüz
-     projektif 4-katlı `X` için yalnızca **ilkel** sınıfları (`γ ∈ P⁴(X) ∩ Hdg²(X)`) düzgün yüzey
-     veya 3-katlı morfizmalarıyla (`d_Y ∈ {2, 3}`) tespit etmek tam `SatisfiesClayHodgeConjecture`
-     sonucunu koşulsuz olarak verir.
-   - **`b_2(X) = 1` 4-Katlılarda Kusurlu 3-Katlı / Yüzey İkili Karakterizasyonu
+1. **Bertini Primitivity Lemma and Primitive Phantom / Surface Reduction on 4-Folds**:
+   - **Bertini Primitivity Lemma (`bertini_pullback_zero_implies_primitive`)**: On every `2m`-fold
+     (`m ≥ 1`), any middle cohomology class `γ ∈ H^{2m}(X, ℚ)` whose pullback vanishes (`i^* γ = 0`)
+     on a smooth hyperplane section satisfying `i_*(1_Y) = e.hyperplaneClass` is automatically
+     **primitive** (`γ ∈ P^{2m}(X, ℚ)`).
+   - **4-Fold Primitive Phantom-Vanishing Reduction
+     (`satisfiesClayHodgeConjecture_fourfold_of_no_primitive_phantom`)**: For any irreducible smooth
+     projective 4-fold `X`, detecting only **primitive** classes (`γ ∈ P⁴(X) ∩ Hdg²(X)`) via smooth
+     surface or 3-fold morphisms (`d_Y ∈ {2, 3}`) unconditionally yields the full
+     `SatisfiesClayHodgeConjecture` result.
+   - **Defective 3-Fold / Surface Dichotomy Characterization on `b_2(X) = 1` 4-Folds
      (`noFourfoldPrimitivePhantom_iff_surface_or_defectiveThreefold_of_finrank_H2_eq_one`)**:
-     `b_2(X) = 1` sağlayan her pürüzsüz projektif 4-katlıda (tüm `X_D ⊂ ℙ⁵` hiperyüzeyleri dahil),
-     `NoFourfoldPrimitivePhantomHodgeClasses` tam olarak her sıfırdan farklı ilkel `(2, 2)` Hodge
-     sınıfının ya bir düzgün yüzeyle (`d_Y = 2`) ya da **kesinlikle önemsiz-olmayan global
-     `ℚ`-faktöriyellik kusuruna sahip** (`Nontrivial (GlobalQFactorialDefect f hi)`) bir 3-katlıyla
-     (`d_Y = 3`) tespit edilmesiyle denktir.
-   - **4-Katlı İlkel Yüzey-Dikliği Tam Denkliği
-     (`satisfiesClayHodgeConjecture_fourfold_iff_no_surface_ortho_primitive`)**: İndirgenemez bir
-     4-katlıda tam Clay Hodge Varsayımı **ancak ve ancak** tüm indirgenemez cebirsel yüzeylere
-     (`Order.coheight η = 2`) dik olan tek ilkel Hodge sınıfının `0` olmasıyla denktir.
-2. **Açık Milenyum Çekirdeğinde Normal Fonksiyon Tekillik Tespiti (`S4`)**:
-   - Yalnızca açık Milenyum sınırına (`4 ≤ d`, `2 ≤ p ≤ d - 2`) kısıtlanmış
-     `NormalFunctionSingularityDetection` tanımı ve koşulsuz
-     `clayMillennium_of_normalFunctionSingularityDetection` indirgemesi.
-3. **Calabi–Yau `D = 6` Katılık Eşiği ve Fermat `X_6` Sporadik Shioda Tanığı**:
-   - Düzgün 4-katlı hiperyüzeyler `X_D ⊂ ℙ⁵` için kesin Griffiths Jacobian halkası boyutları:
-     `D ∈ {3, 4, 5}` için `h^{3,1}(X_D) < dim ℳ_D` (`min dim T_γ ≥ 19, 69, 96 > 0`), buna karşılık
-     `D = 6` (Calabi–Yau 6. derece) tam olarak `h^{3,1}(X_6) = dim ℳ_6 = 426` katılık eşiğidir.
-   - Fermat `X_6` üzerinde `α = ![1, 1, 3, 4, 4, 5]` için Shioda Hodge koşulunu sağlayan ancak
-     3-çift ayrışımı olmayan **sporadik** orta Hodge sınıfı tanığı
-     (`fermatSextic_sporadic_shioda_witness`).
+     On any smooth projective 4-fold with `b_2(X) = 1` (including all hypersurfaces `X_D ⊂ ℙ⁵`),
+     `NoFourfoldPrimitivePhantomHodgeClasses` is equivalent to every nonzero primitive `(2, 2)` Hodge
+     class being detected either by a smooth surface (`d_Y = 2`) or by a 3-fold (`d_Y = 3`) with
+     **strictly nontrivial global `ℚ`-factoriality defect** (`Nontrivial (GlobalQFactorialDefect f hi)`).
+   - **Full Equivalence for 4-Fold Primitive Surface-Orthogonality
+     (`satisfiesClayHodgeConjecture_fourfold_iff_no_surface_ortho_primitive`)**: On an irreducible
+     4-fold, the full Clay Hodge Conjecture holds **if and only if** the only primitive Hodge class
+     orthogonal to all irreducible algebraic surfaces (`Order.coheight η = 2`) is `0`.
+2. **Normal Function Singularity Detection in the Open Millennium Core (`S4`)**:
+   - Definition of `NormalFunctionSingularityDetection` restricted strictly to the open Millennium
+     regime (`4 ≤ d`, `2 ≤ p ≤ d - 2`), and the unconditional
+     `clayMillennium_of_normalFunctionSingularityDetection` reduction.
+3. **Calabi–Yau `D = 6` Rigidity Threshold and Fermat `X_6` Sporadic Shioda Witness**:
+   - Exact Griffiths Jacobian ring dimensions for smooth 4-fold hypersurfaces `X_D ⊂ ℙ⁵`:
+     for `D ∈ {3, 4, 5}`, `h^{3,1}(X_D) < dim ℳ_D` (`min dim T_γ ≥ 19, 69, 96 > 0`), whereas
+     `D = 6` (Calabi–Yau degree 6) is the exact rigidity threshold `h^{3,1}(X_6) = dim ℳ_6 = 426`.
+   - Witness of a **sporadic** middle Hodge class on the Fermat sextic `X_6` for
+     `α = ![1, 1, 3, 4, 4, 5]` satisfying the Shioda Hodge condition but admitting no 3-pair
+     decomposition (`fermatSextic_sporadic_shioda_witness`).
 -/
 
 @[expose] public section
@@ -60,7 +59,7 @@ open scoped BigOperators TensorProduct
 
 universe u
 
--- === BÖLÜM 1: Yardımcı Polarizasyon ve Sonlu-Toplam Hodge Ayrışımı ===
+-- === SECTION 1: Auxiliary Polarization and Finite-Sum Hodge Decomposition ===
 
 section AuxiliaryHodgeHelpers
 
@@ -345,7 +344,7 @@ private lemma nf_hodge_decomp_in_finset_sum {p : ℕ}
 
 end AuxiliaryHodgeHelpers
 
--- === BÖLÜM 2: Bertini İlkellik Lemması ve 4-Katlılarda İlkel Hayalet / Yüzey Denkliği ===
+-- === SECTION 2: Bertini Primitivity Lemma and Primitive Phantom / Surface Equivalence on 4-Folds ===
 
 section BertiniPrimitivityAndFourfoldReduction
 
@@ -911,7 +910,7 @@ theorem satisfiesClayHodgeConjecture_fourfold_iff_no_surface_ortho_primitive {X 
 
 end BertiniPrimitivityAndFourfoldReduction
 
--- === BÖLÜM 3: Açık Milenyum Sınırında Normal Fonksiyon Tekillik Tespiti (`S4`) ===
+-- === SECTION 3: Normal Function Singularity Detection in the Open Millennium Regime (`S4`) ===
 
 section NormalFunctionSingularityReduction
 
@@ -1157,7 +1156,7 @@ theorem clayMillennium_of_normalFunctionSingularityDetection
 
 end NormalFunctionSingularityReduction
 
--- === BÖLÜM 4: Calabi–Yau `D = 6` Katılık Eşiği ve Fermat `X_6` Sporadik Shioda Tanığı ===
+-- === SECTION 4: Calabi–Yau `D = 6` Rigidity Threshold and Fermat `X_6` Sporadic Shioda Witness ===
 
 section CalabiYauSexticThresholdAndShiodaWitness
 

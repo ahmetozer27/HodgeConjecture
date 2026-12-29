@@ -1,8 +1,8 @@
 # AUDIT_REPORT.md
 
-## 1. Tek Resmi Sıfır-Serbest-Alanlı İfade (`ClayMillenniumHodgeConjecture`)
+## 1. Sole Official Zero-Free-Field Statement (`ClayMillenniumHodgeConjecture`)
 
-### `HodgeConjecture/Statement/ClayHodgeConjecture.lean` (L57-L78)
+### `HodgeConjecture/Statement/ClayHodgeConjecture.lean` (L56–L78)
 
 ```lean
 def SatisfiesClayHodgeConjectureAt {X : Scheme.{u}} (d : ℕ) (toSpecC : X ⟶ SpecComplex.{u})
@@ -29,14 +29,15 @@ def ClayMillenniumHodgeConjecture : Prop :=
     SatisfiesClayHodgeConjecture d toSpecC
 ```
 
-> **Sıfır Serbest Alan & Sıfır Paketli Sarmalayıcı Garantisi:** Proje içinde herhangi bir serbest
-> alanlı paket yapısı veya eski sarmalayıcı modül bulunmamaktadır; tüm kütüphane (`103` dosya,
-> `199.073` satır) doğrudan `SmoothOfRelativeDimension d toSpecC` ve
-> `IsProjectiveOverSpecC toSpecC` üzerinde tanımlı kanonik nesnelerle çalışır.
+> **Zero-Free-Field & Zero-Packaged-Wrapper Guarantee:** There are no free-field wrapper structures
+> or legacy packaged axioms anywhere in the repository; the entire Lean 4 library (`233` files,
+> `451,910` LOC, `7,643` proved theorems & lemmas, `2,454` kernel `#print axioms` checks) operates
+> directly on canonical objects constructed unconditionally from `SmoothOfRelativeDimension d toSpecC`
+> and `IsProjectiveOverSpecC toSpecC`.
 
-## 2. Kanonik `def` Gövdeleri (`hodgePiece`, `cycleClassMap`, `traceTop`, `lefschetzStep`, Hard Lefschetz & Gysin)
+## 2. Canonical `def` Bodies (`hodgePiece`, `cycleClassMap`, `traceTop`, `lefschetzStep`, Hard Lefschetz & Gysin)
 
-### 2.1 `hodgePiece` ve Saf / Polarize $\mathbb{Q}$-Hodge Yapısı
+### 2.1 `hodgePiece` and Pure / Polarized $\mathbb{Q}$-Hodge Structure
 
 #### `HodgeConjecture/Cohomology/CInfKahlerHarmonics.lean`
 
@@ -104,7 +105,7 @@ def smoothProjective_canonicalPureHodgeStructureEven
       rwa [hEq] at hs }
 ```
 
-### 2.2 Kanonik Rasyonel Döngü Sınıfı Haritası (`smoothProjective_canonicalCycleClassMap`)
+### 2.2 Canonical Rational Cycle Class Map (`smoothProjective_canonicalCycleClassMap`)
 
 #### `HodgeConjecture/Cohomology/LocalCohomologyThomClass.lean`
 
@@ -142,7 +143,7 @@ def smoothProjective_canonicalCycleClassMap
       else 0
 ```
 
-### 2.3 Kanonik Rasyonel Yönelim İzi (`smoothProjective_canonicalTraceTop`)
+### 2.3 Canonical Rational Orientation Trace (`smoothProjective_canonicalTraceTop`)
 
 #### `HodgeConjecture/Cohomology/RationalFundamentalClass.lean`
 
@@ -154,99 +155,109 @@ def smoothProjective_canonicalTraceTop
   toFun α := (smoothProjective_canonicalTraceTopC_mem_rat (d := d) (toSpecC := toSpecC) α).choose
 ```
 
-### 2.4 Kanonik Lefschetz, Hard Lefschetz, Polarizasyon & Konivo / Hayalet-Sınıf İkiliği
+### 2.4 Canonical Lefschetz, Hard Lefschetz, Polarization & Coniveau / Phantom-Class Duality
 
 - `HodgeConjecture/Cohomology/SingularCupProduct.lean`: `canonicalLefschetzOp`
 - `HodgeConjecture/Cohomology/ProjectiveHyperplaneClass.lean`: `ProjectiveEmbedding.canonicalLefschetzStep`, `canonicalLefschetzPow`, `lefschetzToTopCanonical`
-- `HodgeConjecture/Cohomology/CanonicalHardLefschetz.lean` (7.491 satır):
+- `HodgeConjecture/Cohomology/CanonicalHardLefschetz.lean` (7,491 LOC):
   - `smoothProjective_hardLefschetz_bijective`
   - `smoothProjective_hardLefschetz_hodgeClasses_bijective`
-  - `cinfHodgeStar_primitive` (Weil ilkel Hodge-yıldızı formülü)
+  - `cinfHodgeStar_primitive` (Weil primitive Hodge-star formula)
   - `smoothProjective_canonicalPolarizedHodgeStructure` & `smoothProjective_hodgeStructure_semisimple`
-- `HodgeConjecture/Cohomology/ConiveauReductionEquiv.lean` (4.122 satır):
+- `HodgeConjecture/Cohomology/ConiveauReductionEquiv.lean` (4,122 LOC):
   - `smoothProjective_gysinPushforward_irreducibleCycleClass`
   - `satisfiesClayHodgeConjectureAt_dim` & `satisfiesClayHodgeConjectureAt_zero_of_connected`
   - `clayMillennium_implies_zariskiConiveauOne` & `clayMillennium_iff_zariskiConiveauOne_and_base`
-- `HodgeConjecture/Research/ConiveauVanishingDuality.lean` (1.362 satır):
+- `HodgeConjecture/Research/ConiveauVanishingDuality.lean` (1,362 LOC):
   - `hodgeClasses_poincarePairing_nondegenerate`
   - `mem_finset_sum_gysin_iff_ortho_inter_ker_hodgeClasses`
   - `smoothGysinConiveauOne_iff_no_phantom_hodgeClasses` & `clayMillennium_of_no_phantom_hodgeClasses`
 
-### 2.5 Faz 26A & Faz 26B — Koşulsuz `p = 0`, Uygun Morfizma İtme, Lefschetz `(1, 1)`, Bertini & `d ≤ 3`
+### 2.5 Unconditional `p = 0`, Proper Morphism Pushforward, Lefschetz `(1, 1)`, Bertini & `d ≤ 3`
 
-- **Faz 26A (3 modül · 9.800 satır)**:
-  - `HodgeConjecture/Cohomology/UnconditionalCodimZero.lean` (3.242 satır):
+- **Codimension `0` & Proper Morphism Pushforward (`3` modules · `9,800` LOC):**
+  - `HodgeConjecture/Cohomology/UnconditionalCodimZero.lean` (3,242 LOC):
     `irreducible_smoothProjective_connectedSpace`, `satisfiesClayHodgeConjectureAt_zero_unconditional`
-  - `HodgeConjecture/Cohomology/ProperMorphismPushforward.lean` (5.852 satır):
+  - `HodgeConjecture/Cohomology/ProperMorphismPushforward.lean` (5,852 LOC):
     `smoothProjective_dominant_dim_le`, `smoothProjective_gysinPushforward_irreducibleCycleClass_of_dim_drop`, `smoothProjective_gysinPushforward_irreducibleCycleClass_of_morphism`, `smoothProjective_gysinPushforward_cycleClassMap`, `smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses_of_morphism`, `smoothProjective_gysinPushforward_mem_canonicalAlgebraicClasses_of_le`, `smoothProjective_blowup_preserves_canonicalAlgebraicClasses`, `smoothProjective_projection_pushforward_mem_canonicalAlgebraicClasses`
-  - `HodgeConjecture/Research/SmoothMorphismPhantomDuality.lean` (706 satır):
+  - `HodgeConjecture/Research/SmoothMorphismPhantomDuality.lean` (706 LOC):
     `smoothMorphismConiveauOne_iff_no_smoothMorphism_phantom`, `clayMillennium_of_smoothMorphismConiveauOne`, `clayMillennium_of_no_smoothMorphism_phantom`
-- **Faz 26B (5 modül · 28.797 satır)**:
-  - `HodgeConjecture/Cohomology/IntegralCechDolbeaultLineBundle.lean` (5.542 satır):
+- **Unconditional Lefschetz `(1, 1)`, Bertini & `d ≤ 3` (`5` modules · `28,797` LOC):**
+  - `HodgeConjecture/Cohomology/IntegralCechDolbeaultLineBundle.lean` (5,542 LOC):
     `exists_dbar_sol_polydisc`, `exists_ddbar_potential_polydisc`, `exists_hermHolLineBundle_of_hodgeClass_one`
-  - `HodgeConjecture/Cohomology/TwistedBochnerKodairaNakano.lean` (6.483 satır):
+  - `HodgeConjecture/Cohomology/TwistedBochnerKodairaNakano.lean` (6,483 LOC):
     `lbLaplacianDbar_sub_del_d1`, `pointwise_nakano_d1_le`, `bochner_kodaira_nakano_ineq`
-  - `HodgeConjecture/Cohomology/KodairaHormanderGlobalSection.lean` (6.505 satır):
+  - `HodgeConjecture/Cohomology/KodairaHormanderGlobalSection.lean` (6,505 LOC):
     `lbGlobalEllipticRegularity`, `exists_smooth_dbar_sol_of_pos_curv`, `exists_nonzero_holomorphic_section_twist`
-  - `HodgeConjecture/Cohomology/ChowHypersurfaceLefschetzOneOne.lean` (8.209 satır):
+  - `HodgeConjecture/Cohomology/ChowHypersurfaceLefschetzOneOne.lean` (8,209 LOC):
     `satisfiesClayHodgeConjectureAt_of_irreducible`, `exists_properZariskiClosed_superset_zeroLocus`, `poincare_lelong_global_section`, `clay_lefschetz_one_one_unconditional`
-  - `HodgeConjecture/Cohomology/BertiniAndLowDimHodge.lean` (2.058 satır):
+  - `HodgeConjecture/Cohomology/BertiniAndLowDimHodge.lean` (2,058 LOC):
     `rationalSingularCupUnit_eq_sum_codimZero`, `exists_smooth_hyperplane_section_bertini`, `satisfiesClayHodgeConjectureAt_pred_dim_unconditional`, `clayHodgeConjecture_of_dim_le_three_unconditional`, `clay_counterexample_must_have_dim_ge_four_unconditional`, `clayMillennium_of_no_smoothMorphism_phantom_unconditional`
 
-### 2.6 Faz 26C (Milestone 2) — Cebirsel Chern Karakteri, Global $\mathbb{Q}$-Faktöriyellik Kusuru, Düğümlü Teğet-Koni Engeli & Normal Fonksiyon Köprüsü
+### 2.6 Algebraic Chern Character, Global $\mathbb{Q}$-Factoriality Defect, Nodal Tangent-Cone Wall & Normal-Function Bridge
 
-- **Faz 26C (3 modül · 3.901 satır · 94 teorem/lemma)**:
-  - `HodgeConjecture/Research/AlgebraicChernCharacterEquiv.lean` (1.698 satır · 61 teorem):
+- **Chern / Defect / Normal-Function Modules (`3` modules · `3,901` LOC · `94` theorems & lemmas):**
+  - `HodgeConjecture/Research/AlgebraicChernCharacterEquiv.lean` (1,698 LOC · 61 theorems):
     `adamsVandermonde_det_ne_zero`, `adams_eigenvalue_projection`, `satisfiesClayHodgeConjecture_iff_chernCharacter_covers_hodge`, `satisfiesClayHodgeConjectureAt_iff_adamsEigenspace_surjective`, `satisfiesClayHodgeConjecture_iff_topologicalHodgeK_lifts_to_algebraic`, `counterexample_via_kTheory_lifting_obstruction`, `chernCharacter_factorial_denominator_phenomenon`, `clayMillennium_iff_forall_kTheory_bridge_hodgeLifting`, `dimLeThree_topologicalHodgeK_lifts_to_algebraic`, `kTheory_lifting_obstruction_forces_dim_ge_four`, `fourfold_bogomolovDiscriminant_primitive_eq_zero`
-  - `HodgeConjecture/Research/QFactorialDefectAndHypersurfaceBlindness.lean` (922 satır · 17 teorem):
+  - `HodgeConjecture/Research/QFactorialDefectAndHypersurfaceBlindness.lean` (922 LOC · 17 theorems):
     `primitive_pullback_mem_ker_gysinPushforward`, `primitive_mem_ker_scaledAmpleHypersurface_pullback`, `primitive_pullback_pairing_pullback_eq_zero`, `primitive_pullback_mem_ker_gysinPushforward_of_finrank_H2_eq_one`, `residueDegree_pos_of_eq_dim`, `contractedDivisor_gysinPushforward_eq_zero`, `primitive_pullback_ortho_qFactorialTrivialDivisors`, `primitive_pullback_eq_zero_of_subsingleton_qFactorialDefect`, `primitive_detected_by_threefold_iff_nonContracted_surface_witness`, `fourfold_threefold_detection_forces_qFactorialDefect_and_surface`, `nodalSurfaceMap_doublePoint_and_injective`, `nodalSurfaceMap_unramified_bezout`, `nodalSurfaceMap_transverse_tangentPlanes_det`, `nodalSurfaceMap_vanishingPoly_grad_zero`
-  - `HodgeConjecture/Research/NormalFunctionSingularityBridge.lean` (1.281 satır · 16 teorem):
+  - `HodgeConjecture/Research/NormalFunctionSingularityBridge.lean` (1,281 LOC · 16 theorems):
     `bertini_pullback_zero_implies_primitive`, `satisfiesClayHodgeConjecture_fourfold_of_no_primitive_phantom`, `noFourfoldPrimitivePhantom_iff_surface_or_defectiveThreefold_of_finrank_H2_eq_one`, `satisfiesClayHodgeConjecture_fourfold_iff_no_surface_ortho_primitive`, `clayMillennium_of_normalFunctionSingularityDetection`, `calabiYau_sextic_isolation_threshold`, `fermatSextic_sporadic_shioda_witness`
 
-### 2.7 Faz 27A–27D (Milestone 3A + 3B) — Genel Çözüm Otoyolu: Çift-Boyutlu Orta-Eşboyut Ana Denkliği, Segre/Fubini Yazışma Hesabı, Köşegen/İzdüşüm Teoremi, $H^{d,0}$ Duvarı & 6-Katlı Calabi–Yau Eşiği
+### 2.7 Even-Dimensional Middle-Codimension Equivalence, Segre/Fubini Correspondences, Diagonal/Projector Theorem, $H^{d,0}$ Wall & Higher-Dimensional Research Expansion
 
-- **Faz 27A (1 modül · 1.276 satır · 21 teorem/lemma)**:
+- **Primitive Index & Bertini Reduction (`1` module · `1,276` LOC · `21` theorems & lemmas):**
   - `HodgeConjecture/Cohomology/PrimitiveIndexAndBertiniReduction.lean`:
     `primitive_hodgeClasses_poincareSelfPairing_pos`, `fourfold_primitive_selfIntersection_pos`, `primitive_hodgeClasses_eq_zero_iff_selfPairing`, `primitiveMiddleHodge_isCompl_ortho`, `bertini_pullback_injective_of_lt_dim`, `bertini_lefschetzStep_mem_algebraicClasses`, `satisfiesClayHodgeConjectureAt_upperHalf_of_evenMiddle`, `satisfiesClayHodgeConjectureAt_of_gt_half_dim_of_evenMiddle`, `surfaceClasses_allDims_of_fourfold_hodge`, `fivefold_codimThree_of_fourfold_hodge`, `sixfold_codimFour_of_fourfold_hodge`, `clayMillennium_of_lowerHalf_normalFunctionSingularityDetection`
-- **Faz 27B (3 modül · 4.552 satır · 88 teorem/lemma)**:
-  - `HodgeConjecture/Cohomology/ProjectiveProductSegre.lean` (1.398 satır · 35 teorem):
+- **Projective Products & Correspondence Calculus (`3` modules · `4,552` LOC · `88` theorems & lemmas):**
+  - `HodgeConjecture/Cohomology/ProjectiveProductSegre.lean` (1,398 LOC · 35 theorems):
     `instSmoothOfRelativeDimension_fiberProd`, `instIsClosedImmersion_fiberProdDiag`, `instIsClosedImmersion_segreHom`, `instIsProjectiveOverSpecC_fiberProd`
-  - `HodgeConjecture/Cohomology/ProductFubiniTrace.lean` (1.938 satır · 27 teorem):
+  - `HodgeConjecture/Cohomology/ProductFubiniTrace.lean` (1,938 LOC · 27 theorems):
     `complexPointsFiberProdHomeo_contDiffOn`, `altWedge_prod_stdRealBasis`, `manifoldIntegral_prod_wedge`, `smoothProjective_traceTop_prod_cup`, `smoothProjective_prodFst_gysinPushforward_cup_snd`, `smoothProjective_prodSnd_gysinPushforward_fst_cup`, `rationalSingularCupUnit_mem_canonicalAlgebraicClasses`, `projSpace_exists_unitTrace_algebraicPointClass`
-  - `HodgeConjecture/Cohomology/CorrespondenceCalculus.lean` (1.216 satır · 26 teorem):
+  - `HodgeConjecture/Cohomology/CorrespondenceCalculus.lean` (1,216 LOC · 26 theorems):
     `satisfiesClayHodgeConjectureAt_of_le_half_dim_of_evenMiddle`, **`clayMillennium_iff_evenDim_middleCodim`** (`ClayMillenniumHodgeConjecture ↔ EvenDimMiddleHodgeConjecture`), `codimTwo_allDims_of_evenMiddle`, `smoothProjective_pullback_comp`, `smoothProjective_gysinPushforward_comp`, `diagonalClass_mem_canonicalAlgebraicClasses`, **`diagonalClass_correspondenceAction_eq_id`**, `correspondenceAction_mem_hodgeClasses`, **`externalProdClass_correspondenceAction`**, `leftGysinCorr_action_eq_zero_of_pullback_eq_zero`, `rightGysinCorr_action_ortho_of_pullback_eq_zero`, `leftGysinCorr_baseChange_action_eq_zero`, `rightGysinCorr_baseChange_pairing_eq_zero`
-- **Faz 27C (1 modül · 1.428 satır · 30 teorem/lemma)**:
-  - `HodgeConjecture/Research/CohomologicalDiagonalHodgeTheorem.lean`:
-    `no_primitive_phantom_of_cohomologicalDiagonalDecomposition`, **`satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposition`**, `primitiveMiddleHodgeOrthoBasisData`, `canonicalPrimitiveHodgeProjector_mem_hodgeClasses`, `canonicalPrimitiveHodgeProjector_action_of_mem`, `canonicalPrimitiveHodgeProjector_action_of_ortho`, `canonicalPrimitiveHodgeProjector_idempotent`, `rightGysinCorr_externalProd_action_eq`, **`hasRightConiveauOneHodgeProjector_iff_no_fourfold_primitive_phantom`**, **`satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector`**, `smoothProjective_hodgePiece_eq_bot_of_gt_dim`, `topHolomorphic_middlePairing_conj_ne_zero`, **`not_cohomologicalDiagonalDecomposition_of_topHolomorphicForm_ne_bot`**, **`fermatQuartic_not_cohomologicalDiagonalDecomposition`**, **`canonicalPrimitiveHodgeProjector_baseChange_kills_topHolomorphic`**
-- **Faz 27D (1 modül · 1.303 satır · 16 teorem/lemma + Wave-3 Python Rüzgar Tüneli `scripts/wind_tunnel_wave3.py`)**:
-  - `HodgeConjecture/Research/HigherDimDefectAndLefschetzPencilFrontier.lean`:
-    `contractedMiddleCycle_gysinPushforward_eq_zero`, `evenDim_primitive_pullback_ortho_qFactorialTrivial`, **`evenDim_primitive_blind_of_subsingleton_defect`**, **`evenDim_primitive_detection_forces_nontrivial_defect`**, `evenDim_defect_capture_dichotomy`, `noEvenDimPrimitivePhantom_iff_lower_or_defective_of_finrank_H2_eq_one`, `evenDim_middle_of_no_primitive_phantom_of_lower_codim`, `evenDim_middle_of_cohomologicalDiagonalDecomposition_of_lower_codim`, **`calabiYau_sixfold_octic_isolation_threshold`**, **`fermatSextic_shiodaAoki_threePlusThree_splitting`**
+- **Cohomological Diagonal & Higher-Dimensional Defect (`2` modules · `2,731` LOC · `46` theorems & lemmas):**
+  - `HodgeConjecture/Research/CohomologicalDiagonalHodgeTheorem.lean` (1,428 LOC):
+    `no_primitive_phantom_of_cohomologicalDiagonalDecomposition`, **`satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposition`**, `primitiveMiddleHodgeOrthoBasisData`, `canonicalPrimitiveHodgeProjector_mem_hodgeClasses`, `canonicalPrimitiveHodgeProjector_idempotent`, **`hasRightConiveauOneHodgeProjector_iff_no_fourfold_primitive_phantom`**, **`satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector`**, **`not_cohomologicalDiagonalDecomposition_of_topHolomorphicForm_ne_bot`**, **`fermatQuartic_not_cohomologicalDiagonalDecomposition`**, **`canonicalPrimitiveHodgeProjector_baseChange_kills_topHolomorphic`**
+  - `HodgeConjecture/Research/HigherDimDefectAndLefschetzPencilFrontier.lean` (1,303 LOC):
+    `contractedMiddleCycle_gysinPushforward_eq_zero`, `evenDim_primitive_pullback_ortho_qFactorialTrivial`, **`evenDim_primitive_blind_of_subsingleton_defect`**, **`evenDim_primitive_detection_forces_nontrivial_defect`**, `evenDim_defect_capture_dichotomy`, `noEvenDimPrimitivePhantom_iff_lower_or_defective_of_finrank_H2_eq_one`, **`calabiYau_sixfold_octic_isolation_threshold`**, **`fermatSextic_shiodaAoki_threePlusThree_splitting`**
+- **Extended Frontier Modules (`DefectAlgebra/` 19 modules · 15,373 LOC; `Research/` 155 modules · 250,002 LOC):**
+  Full index of all 233 Lean 4 modules, formal research closures (Weil 4/6/8-folds, K3×K3 / hyperkähler, Fermat / BDPP, CICY4 / Enriques CY4, symmetry-free $d \ge 6$ sextic core, monodromy-irreducible obstruction no-go lifted onto `Tests/SolutionHarness.lean`), and 59 technical reports is maintained in [`reports/README.md`](reports/README.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-## 3. Aksiyom ve Yasaklı Kelime Denetimi
+## 3. Axiom, Forbidden-Escape & Supply-Chain Security Audit
 
-### 3.1 `scripts/audit_sorries.ps1` (103 Kayıtlı Lean Dosyası · 199.073 Satır · 3.479 Teorem/Lemma)
+### 3.1 Cross-Platform Audit (`python3 scripts/verify_all.py --mode audit --strict-no-sorry`)
 
-```text
-$ .\scripts\audit_sorries.ps1
-=== Auditing Lean files for sorry / admit / custom axiom / opaque ===
-Total Lean source files scanned: 103
-Custom axioms found: 0
-Opaque declarations found: 0
-Sorries/admits found: 0
-```
-
-### 3.2 `.\scripts\check.ps1` ve `#print axioms` Çekirdek Doğrulaması (937 Bildirim: 933 Aksiyom Raporu + 4 Sıfır-Aksiyom `decide`)
+Verified across all **233 Lean 4 source files (`451,910` LOC · `7,643` proved theorems & lemmas · `13,063` total declarations)**:
 
 ```text
-$ .\scripts\check.ps1
-Build completed successfully (8737 jobs library / 8746 jobs with Tests).
-Verified theorem axiom reports: 933
-(931 standard [propext, Classical.choice, Quot.sound] + 2 [propext, Classical.choice] + 4 pure zero-axiom `decide` = 937 total `#print axioms` in Tests/AxiomCheck.lean; 0 warnings)
-=== ALL TESTS & KERNEL CHECKS PASSED ===
-Log saved to: D:\Milenyum Projeleri\HodgeConjecture\logs\runs\test_20261130_094627.log
+$ python3 scripts/verify_all.py --mode audit --strict-no-sorry
+==============================================================================
+=== [AUDIT] Lean 4 Source (sorry/axiom/opaque) & Repository Hygiene Audit ===
+==============================================================================
+  Lean files scanned:       233
+  Custom axioms found:      0
+  Opaque declarations:      0
+  Lean escapes/FFI found:   0
+  Sorries / admits found:   0
+  Security files scanned:   353
+  Trojan-Source BiDi hits:  0
+  Banned binary hits:       0
+  Markdown docs checked:    67
+  Local-path leaks:         0
+  Relative links valid:     452/452
+
+>>> [AUDIT] SOURCE & REPOSITORY HYGIENE AUDIT PASSED 100%! <<<
 ```
 
-Ana sıfır-serbest-alanlı, Faz 25 ve Faz 26A/26B/26C çekirdek `#print axioms` çıktılarından örnekler:
+### 3.2 Kernel `#print axioms` Verification (`Tests/AxiomCheck.lean` — `2,454` Entries)
+
+All **2,454** `#print axioms` checks in `Tests/AxiomCheck.lean` verify exclusively against Lean 4's
+three standard axioms `[propext, Classical.choice, Quot.sound]` (with zero `sorryAx`, zero custom
+axioms, and zero `Lean.ofReduceBool` / `native_decide`).
+
+Representative kernel `#print axioms` traces from the zero-free-field core, anti-vacuity, and
+symmetry-free `Tests/SolutionHarness.lean` gates:
 
 ```text
 'HodgeConjecture.Statement.SatisfiesClayHodgeConjectureAt' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -289,40 +300,12 @@ Ana sıfır-serbest-alanlı, Faz 25 ve Faz 26A/26B/26C çekirdek `#print axioms`
 'HodgeConjecture.Cohomology.fermatQuartic_hodgePiece_1_1_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Cohomology.fermatQuartic_hodgePiece_0_2_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Cohomology.canonicalHodgePieceEven_not_collapsed_to_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.dimLeThree_topologicalHodgeK_lifts_to_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.fourfold_bogomolovDiscriminant_primitive_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.primitive_pullback_eq_zero_of_subsingleton_qFactorialDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.fourfold_threefold_detection_forces_qFactorialDefect_and_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.nodalSurfaceMap_vanishingPoly_grad_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.bertini_pullback_zero_implies_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.satisfiesClayHodgeConjecture_fourfold_of_no_primitive_phantom' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.noFourfoldPrimitivePhantom_iff_surface_or_defectiveThreefold_of_finrank_H2_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.satisfiesClayHodgeConjecture_fourfold_iff_no_surface_ortho_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.clayMillennium_of_normalFunctionSingularityDetection' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.calabiYau_sextic_isolation_threshold' depends on axioms: [propext, Classical.choice]
-'HodgeConjecture.Research.fermatSextic_sporadic_shioda_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Cohomology.primitive_hodgeClasses_poincareSelfPairing_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Cohomology.surfaceClasses_allDims_of_fourfold_hodge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Cohomology.instIsProjectiveOverSpecC_fiberProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Cohomology.smoothProjective_traceTop_prod_cup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeConjecture.Cohomology.clayMillennium_iff_evenDim_middleCodim' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Cohomology.diagonalClass_correspondenceAction_eq_id' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Cohomology.externalProdClass_correspondenceAction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.hasRightConiveauOneHodgeProjector_iff_no_fourfold_primitive_phantom' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.not_cohomologicalDiagonalDecomposition_of_topHolomorphicForm_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.fermatQuartic_not_cohomologicalDiagonalDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.canonicalPrimitiveHodgeProjector_baseChange_kills_topHolomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.evenDim_primitive_blind_of_subsingleton_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.evenDim_primitive_detection_forces_nontrivial_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.noEvenDimPrimitivePhantom_iff_lower_or_defective_of_finrank_H2_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.evenDim_middle_of_no_primitive_phantom_of_lower_codim' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeConjecture.Research.calabiYau_sixfold_octic_isolation_threshold' depends on axioms: [propext, Classical.choice]
-'HodgeConjecture.Research.fermatSextic_shiodaAoki_threePlusThree_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Tests.SolutionHarness.monodromy_invariant_clayObstruction_vanishes_on_irreducible_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeConjecture.Tests.SolutionHarness.flat_family_algebraic_specialization_clayObstruction_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-### 3.3 `.lake/packages/mathlib/` Git Hash & Status
+### 3.3 `.lake/packages/mathlib/` Upstream Integrity
 
 ```text
 $ git -C .lake/packages/mathlib rev-parse HEAD ; git -C .lake/packages/mathlib status --short
@@ -330,7 +313,7 @@ $ git -C .lake/packages/mathlib rev-parse HEAD ; git -C .lake/packages/mathlib s
 (clean — zero local modifications)
 ```
 
-## 4. Somut Örnek (Boşluktan Doğruluk / Vacuity) Testi ($\mathbb{P}^1_{\mathbb{C}}$ ve $\mathbb{P}^2_{\mathbb{C}}$)
+## 4. Concrete Anti-Vacuity Calibrations ($\mathbb{P}^1_{\mathbb{C}}$ and $\mathbb{P}^2_{\mathbb{C}}$)
 
 ### `HodgeConjecture/Cohomology/CanonicalExamples.lean`
 
@@ -368,7 +351,7 @@ theorem projSpace2_cycleClassMap_ne_zero (p : ℕ) (hp : p ≤ 2) :
     smoothProjective_canonicalCycleClassMap (d := 2) (toSpecC := projSpaceToSpecC.{u} 2) p ≠ 0
 ```
 
-## 5. Kırmızı Takım (Red-Team) Kontrolü — Fermat Kuartik K3 Yüzeyi
+## 5. Red-Team Non-Collapse Verification — Fermat Quartic K3 Surface
 
 ### `HodgeConjecture/Cohomology/FermatQuarticNonCollapse.lean`
 

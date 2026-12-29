@@ -8,74 +8,75 @@ module
 public import HodgeConjecture.Research.Thin1RichelotIsogenyInoseK3AndSchubertWallClosure
 
 /-!
-# Faz 128 (Rapor 38): Çekirdek Saldırı 1–3 — 15B `𝒜₅` Vandermonde/Lagrange/Clifford
-# Bochner–Weitzenböck Çöküşü (`n ≥ 4`), RM-Bükümlü Projektif-Olmayan Kalibre `T⁴`
-# Engeli ve Hipergeometrik CY4 Euler İmzası `(3, 2)`
+# Phase 128 (Report 38): Core Attacks 1–3 — 15D `𝒜₅` Vandermonde/Lagrange/Clifford
+# Bochner–Weitzenböck Collapse (`n ≥ 4`), RM-Twisted Non-Projective Calibrated `T⁴`
+# Obstruction, and Hypergeometric CY4 Euler Signature `(3, 2)`
 
-Bu bağımsız araştırma modülü (`0 structure`, `0 sorry`, `0 admit`, `0` özel `axiom`, `0 opaque`,
-`0 native_decide`), Clay Milenyum Çekirdeği üzerine ardışık yürütülen **Çekirdek Saldırı 1, 2 ve 3**
-teoremlerini Lean 4 çekirdeğinde tam cebirsel ve analitik kesinlikle biçimselleştirir:
+This standalone research module (`0 structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`,
+`0 native_decide`) formalizes in the Lean 4 kernel, with full algebraic and analytic rigor, the
+theorems of **Core Attacks 1, 2, and 3** executed sequentially on the Clay Millennium Core:
 
-## Ana Teoremler
+## Main Theorems
 
-1. `phase128_three_four_term_vandermonde_rank_obstruction` (`128-THM-1`, Saldırı 1A):
-   - Her `CommRing R` üzerinde 3-terimli `3 × 3` katalektikant determinantının
-     `c₁ c₂ c₃ ((a₂ - a₁)(a₃ - a₁)(a₃ - a₂))²` kesin çarpanlaşması,
-   - Her dört ayrık reel eğim `a₁, a₂, a₃, a₄` ve `D = u² - 4v < 0` için
-     `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0..3`) reküransının `c₁ = c₂ = c₃ = c₄ = 0`
-     zorlaması (tüm `m ≤ 4` yarı-homojen birleşimler `Sec₂(𝕊₅⁺)` dışındadır!).
-2. `phase128_five_term_lagrange_monad_nogo` (`128-THM-2`, Saldırı 1B):
-   - Her `a₁ < a₂ < a₃ < a₄ < a₅` ve `D = u² - 4v < 0` için kesin `M = 5` Lagrange ağırlıklarının
-     `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0..3`) reküransını sağlaması,
-   - Evrensel 5-terimli monad imkânsızlık eşitsizliği: `ρ_L < 1 ∨ ρ_R < 1` (yani
-     `-u / 2 ≥ a₃ → ρ_L < 1` ve `-u / 2 ≤ a₃ → ρ_R < 1`; hiçbir 5-terimli yarı-homojen monad
-     her iki uçta aynı anda pozitif `Hom` Euler karakteristiğine sahip olamaz!).
+1. `phase128_three_four_term_vandermonde_rank_obstruction` (`128-THM-1`, Attack 1A):
+   - Over every `CommRing R`, the exact factorization of the 3-term `3 × 3` catalecticant
+     determinant as `c₁ c₂ c₃ ((a₂ - a₁)(a₃ - a₁)(a₃ - a₂))²`,
+   - For any four distinct real slopes `a₁, a₂, a₃, a₄` and `D = u² - 4v < 0`, the recurrence
+     `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0..3`) forces `c₁ = c₂ = c₃ = c₄ = 0`
+     (all `m ≤ 4` semi-homogeneous combinations lie outside `Sec₂(𝕊₅⁺)`!).
+2. `phase128_five_term_lagrange_monad_nogo` (`128-THM-2`, Attack 1B):
+   - For any `a₁ < a₂ < a₃ < a₄ < a₅` and `D = u² - 4v < 0`, the exact `M = 5` Lagrange weights
+     satisfy the recurrence `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0..3`),
+   - Universal 5-term monad impossibility inequality: `ρ_L < 1 ∨ ρ_R < 1` (i.e.,
+     `-u / 2 ≥ a₃ → ρ_L < 1` and `-u / 2 ≤ a₃ → ρ_R < 1`; no 5-term semi-homogeneous monad
+     can simultaneously have positive `Hom` Euler characteristic at both ends!).
 3. `phase128_markman_non_theta_bfield_positivity_and_hodge_riemann_threshold`
-   (`128-THM-3`, Saldırı 1C & 1D-HR):
-   - `D = u² - 4v < 0` için `0 < v` ve her `γ ≠ 0` non-`Θ` Markman yönünde `B = v • γ ≠ 0`,
-   - `v(E) = r cos(ω)` için topolojik `∫ tr((F² + ω² I)²) ∧ ω^{n-4} = 0` iptali ve
-     Hodge–Riemann eşik teoremi (`b₂ + c₀ b₀ = c₁ b₁`, `b₁ = 0 → b₂ = 0 ∧ b₀ = 0`).
-4. `phase128_clifford_exterior_square_commutator_bound` (`128-THM-4`, Saldırı 1D — Ana Teorem):
-   - **TÜM `n, d : ℕ`** için Hermityen izsiz `A : Fin d → Matrix (Fin n) (Fin n) ℂ` matrisleri
-     `∑_a Λ²(A_a) = -I` denklemini sağlıyorsa:
+   (`128-THM-3`, Attack 1C & 1D-HR):
+   - For `D = u² - 4v < 0`, we have `0 < v` and `B = v • γ ≠ 0` along every non-`Θ` Markman
+     direction `γ ≠ 0`,
+   - For `v(E) = r cos(ω)`, the topological cancellation `∫ tr((F² + ω² I)²) ∧ ω^{n-4} = 0` and
+     the Hodge–Riemann threshold theorem (`b₂ + c₀ b₀ = c₁ b₁`, `b₁ = 0 → b₂ = 0 ∧ b₀ = 0`).
+4. `phase128_clifford_exterior_square_commutator_bound` (`128-THM-4`, Attack 1D — Main Theorem):
+   - For **ALL `n, d : ℕ`**, if traceless Hermitian matrices `A : Fin d → Matrix (Fin n) (Fin n) ℂ`
+     satisfy `∑_a Λ²(A_a) = -I`, then:
      (i) `∑_a A_a² = (n - 1) I_n`,
-     (ii) Kesin Ana Özdeşlik:
+     (ii) Exact Master Identity:
           `∑_{a,b} (tr(A_a A_b))² + (1/2) ∑_{a,b} ‖[A_a, A_b]‖_F² = n²(n - 1)`,
-     (iii) Evrensel Komütatör Üst Sınırı (Cauchy–Schwarz):
+     (iii) Universal Commutator Upper Bound (Cauchy–Schwarz):
           `d · ((1/2) ∑_{a,b} ‖[A_a, A_b]‖_F²) ≤ n²(n - 1)(d + 1 - n)`,
-     (iv) Sonuçlar: `n ≥ 2 → n - 1 ≤ d` (dolayısıyla `n ≥ 5, d = 3` [`124-W1`] ve `n ≥ 3, d = 1`
-          [paralel eğrilik `∇F = 0`] imkânsızdır!) ve sınırda `d + 1 = n → [A_a, A_b] = 0`!
-5. `phase128_clifford_bochner_cubic_trace_collapse` (`128-THM-5`, Saldırı 1D Bochner Çöküşü):
-   - Her `d ≥ 4` Clifford temsili `{Γ_a, Γ_b} = 2 δ_{ab} I_r` için `∀ a b c, tr(Γ_a Γ_b Γ_c) = 0`,
-   - **TÜM `n ≥ 4`, `d, r : ℕ`** için Clifford-tipi `F₀ ∧ F₀ = -ω² I_r` eğriliklerinde
-     Bochner–Weitzenböck kübik izi `T₁ - T₂ = ∑_{i,j,k} tr(M_{ij}[M_{jk}, M_{ki}]) = 0`!
-6. `phase128_rm_nonproj_fourtorus_calibration_obstruction` (`128-THM-6`, Saldırı 2 Ana Teoremi):
-   - `T⁴ = (V_+ ⊕ V_-) / 𝒪_{ℚ(√2)}⁴` üzerinde 8-terimli tam-sayısal kalibre 4-form `γ₁ ∈ Λ⁴(ℤ⁸)`
-     (`γ₁ ∧ γ₁ = 32`, `s² = 2` özdeşliği),
-   - Noktasal yaprak-kilitleme teoremi: `λ₁, λ₂ ∈ [0, 1]` için `λ₁(1 - λ₂) + λ₂(1 - λ₁) ≥ 0`
-     ve eşitlik `⇔ (λ₁, λ₂) ∈ {(0, 0), (1, 1)}`,
-   - `V_+ ∩ 𝒪_{ℚ(√2)}⁴ = {0}` ve `V_- ∩ 𝒪_{ℚ(√2)}⁴ = {0}` (her iki yaprak tıkız değildir!),
-   - `T⁴` üzerinde HYM çapraz-eğrilik çöküşü (`∫ c₂(E) ∧ ω_+ ∧ ω_- = 0 ⇒ F_{+-} = 0`).
+     (iv) Consequences: `n ≥ 2 → n - 1 ≤ d` (hence `n ≥ 5, d = 3` [`124-W1`] and `n ≥ 3, d = 1`
+          [parallel curvature `∇F = 0`] are impossible!) and at the boundary `d + 1 = n → [A_a, A_b] = 0`!
+5. `phase128_clifford_bochner_cubic_trace_collapse` (`128-THM-5`, Attack 1D Bochner Collapse):
+   - For every `d ≥ 4` Clifford representation `{Γ_a, Γ_b} = 2 δ_{ab} I_r`, `∀ a b c, tr(Γ_a Γ_b Γ_c) = 0`,
+   - For **ALL `n ≥ 4`, `d, r : ℕ`**, for Clifford-type curvatures `F₀ ∧ F₀ = -ω² I_r`,
+     the Bochner–Weitzenböck cubic trace vanishes: `T₁ - T₂ = ∑_{i,j,k} tr(M_{ij}[M_{jk}, M_{ki}]) = 0`!
+6. `phase128_rm_nonproj_fourtorus_calibration_obstruction` (`128-THM-6`, Attack 2 Main Theorem):
+   - An 8-term integer calibrated 4-form `γ₁ ∈ Λ⁴(ℤ⁸)` on `T⁴ = (V_+ ⊕ V_-) / 𝒪_{ℚ(√2)}⁴`
+     (`γ₁ ∧ γ₁ = 32`, identity `s² = 2`),
+   - Pointwise leaf-locking theorem: for `λ₁, λ₂ ∈ [0, 1]`, `λ₁(1 - λ₂) + λ₂(1 - λ₁) ≥ 0`
+     with equality `⇔ (λ₁, λ₂) ∈ {(0, 0), (1, 1)}`,
+   - `V_+ ∩ 𝒪_{ℚ(√2)}⁴ = {0}` and `V_- ∩ 𝒪_{ℚ(√2)}⁴ = {0}` (neither leaf is compact!),
+   - HYM cross-curvature collapse on `T⁴` (`∫ c₂(E) ∧ ω_+ ∧ ω_- = 0 ⇒ F_{+-} = 0`).
 7. `phase128_cy4_hypergeometric_euler_signature_and_absolute_hodge_criterion`
-   (`128-THM-7`, Saldırı 3):
-   - 7 hipergeometrik CY4 ailesinin (`X₆`, `THIN-A..F`) kesin tam-sayısal `5 × 5` Toeplitz Euler
-     eşleşmeleri, Sylvester baş minörleri (`Δ₅ ∈ {6⁵, 2⁵, 8⁵, 18⁵, 4⁵, 2⁵, 2⁵}`) ve tam `(3, 2)`
-     imzası,
-   - Deligne–Voisin izole Hodge-yeri rasyonel (`ℚ`) aşkınlık ve Galois-asimetri engeli kriteri.
+   (`128-THM-7`, Attack 3):
+   - Exact integer `5 × 5` Toeplitz Euler pairings of the 7 hypergeometric CY4 families
+     (`X₆`, `THIN-A..F`), Sylvester leading principal minors (`Δ₅ ∈ {6⁵, 2⁵, 8⁵, 18⁵, 4⁵, 2⁵, 2⁵}`),
+     and exact `(3, 2)` signature,
+   - Deligne–Voisin isolated Hodge-locus rational (`ℚ`) transcendence and Galois-asymmetry obstruction criterion.
 -/
 
 namespace HodgeConjecture.Research
 
 open scoped Matrix ComplexOrder
 
--- === BÖLÜM 1 (SALDIRI 1A): 3-TERİMLİ & 4-TERİMLİ VANDERMONDE RANK ENGELİ ===
+-- === SECTION 1 (ATTACK 1A): 3-TERM & 4-TERM VANDERMONDE RANK OBSTRUCTION ===
 
-/-- 3-terimli katalektikant determinantı ve 4-terimli `D < 0` Vandermonde çöküşü (`128-THM-1`):
-(1) Her değişmeli halkada `w_k = c₁ a₁^k + c₂ a₂^k + c₃ a₃^k` için `3 × 3` katalektikant
-    determinantı tam olarak `c₁ c₂ c₃ ((a₂ - a₁)(a₃ - a₁)(a₃ - a₂))²` değerine eşittir;
-(2) Her dört ayrık reel eğim `a₁..a₄` ve `D = u² - 4v < 0` için 4-terimli
-    `w_k = ∑_{j=1}^4 c_j a_j^k` dizisinin `w_{k+2} + u w_{k+1} + v w_k = 0` (`k = 0..3`)
-    reküransını sağlaması yalnızca `c₁ = c₂ = c₃ = c₄ = 0` ile mümkündür. -/
+/-- 3-term catalecticant determinant and 4-term `D < 0` Vandermonde collapse (`128-THM-1`):
+(1) Over any commutative ring, for `w_k = c₁ a₁^k + c₂ a₂^k + c₃ a₃^k`, the `3 × 3` catalecticant
+    determinant equals `c₁ c₂ c₃ ((a₂ - a₁)(a₃ - a₁)(a₃ - a₂))²` identically;
+(2) For any four distinct real slopes `a₁..a₄` and `D = u² - 4v < 0`, a 4-term sequence
+    `w_k = ∑_{j=1}^4 c_j a_j^k` satisfying the recurrence `w_{k+2} + u w_{k+1} + v w_k = 0` (`k = 0..3`)
+    is possible only when `c₁ = c₂ = c₃ = c₄ = 0`. -/
 public theorem phase128_three_four_term_vandermonde_rank_obstruction :
     (∀ {R : Type*} [CommRing R] (a1 a2 a3 c1 c2 c3 : R),
       let w := fun k : ℕ => c1 * a1 ^ k + c2 * a2 ^ k + c3 * a3 ^ k
@@ -144,9 +145,9 @@ public theorem phase128_three_four_term_vandermonde_rank_obstruction :
       exact (mul_eq_zero.mp hmul).resolve_right hne
     exact ⟨hc1, hc2, hc3, hc4⟩
 
--- === BÖLÜM 2 (SALDIRI 1B): EVRENSEL 5-TERİMLİ LAGRANGE MONAD İMKÂNSIZLIĞI ===
+-- === SECTION 2 (ATTACK 1B): UNIVERSAL 5-TERM LAGRANGE MONAD IMPOSSIBILITY ===
 
-/-- 4-noktalı Lagrange bölünmüş-fark sıfırlanması (`k = 0, 1, 2`). -/
+/-- 4-point Lagrange divided-difference vanishing (`k = 0, 1, 2`). -/
 private lemma lagrange4_zero {a1 a2 a3 a4 : ℝ}
     (h12 : a1 ≠ a2) (h13 : a1 ≠ a3) (h14 : a1 ≠ a4)
     (h23 : a2 ≠ a3) (h24 : a2 ≠ a4) (h34 : a3 ≠ a4) :
@@ -203,7 +204,7 @@ private lemma lagrange4_zero {a1 a2 a3 a4 : ℝ}
     interval_cases k <;> ring
   rw [hnum, zero_div]
 
-/-- 5-noktalı Lagrange bölünmüş-fark sıfırlanması (`k = 0, 1, 2, 3`), indirgeme yoluyla hızlı. -/
+/-- 5-point Lagrange divided-difference vanishing (`k = 0, 1, 2, 3`), fast via reduction. -/
 private lemma lagrange5_zero {a1 a2 a3 a4 a5 : ℝ}
     (h12 : a1 ≠ a2) (h13 : a1 ≠ a3) (h14 : a1 ≠ a4) (h15 : a1 ≠ a5)
     (h23 : a2 ≠ a3) (h24 : a2 ≠ a4) (h25 : a2 ≠ a5)
@@ -234,7 +235,7 @@ private lemma lagrange5_zero {a1 a2 a3 a4 a5 : ℝ}
   have d43 : a4 - a3 ≠ 0 := sub_ne_zero.mpr h34.symm
   have d53 : a5 - a3 ≠ 0 := sub_ne_zero.mpr h35.symm
   have d54 : a5 - a4 ≠ 0 := sub_ne_zero.mpr h45.symm
-  -- Adım A: k = 0 durumu, ortak 10-çarpanlı payda D üzerinde
+  -- Step A: k = 0 case, over the common 10-factor denominator D
   have hk0 :
       1 / ((a1 - a2) * (a1 - a3) * (a1 - a4) * (a1 - a5)) +
       1 / ((a2 - a1) * (a2 - a3) * (a2 - a4) * (a2 - a5)) +
@@ -350,7 +351,7 @@ private lemma lagrange5_zero {a1 a2 a3 a4 a5 : ℝ}
           (a1 * a2 + a1 * a3 + a1 * a4 + a2 * a3 + a2 * a4 + a3 * a4) * a5 -
           (a1 * a2 * a3 + a1 * a2 * a4 + a1 * a3 * a4 + a2 * a3 * a4)) * hL4_0
     exact (mul_eq_zero.mp hmul).resolve_left hP5
-  -- Adım B: k = 1, 2, 3 için a_j^k = (a_j^k - a5^k) + a5^k ile hk0 + lagrange4_zero'ya indirge!
+  -- Step B: For k = 1, 2, 3, reduce to hk0 + lagrange4_zero via a_j^k = (a_j^k - a5^k) + a5^k!
   have hL4_0 := lagrange4_zero h12 h13 h14 h23 h24 h34 0 (by omega)
   have hL4_1 := lagrange4_zero h12 h13 h14 h23 h24 h34 1 (by omega)
   have hL4_2 := lagrange4_zero h12 h13 h14 h23 h24 h34 2 (by omega)
@@ -373,14 +374,14 @@ private lemma lagrange5_zero {a1 a2 a3 a4 a5 : ℝ}
     rw [r a1 _ h15, r a2 _ h25, r a3 _ h35, r a4 _ h45]
     linear_combination hL4_2 + a5 * hL4_1 + a5 ^ 2 * hL4_0 + a5 ^ 3 * hk0
 
-/-- Evrensel 5-terimli Lagrange ağırlık yasası ve 5-terimli monad imkânsızlık teoremi (`128-THM-2`):
-Her `a₁ < a₂ < a₃ < a₄ < a₅` ve `D = u² - 4v < 0` için `Q(x) = x² + u x + v > 0` olup
-(1) benzersiz (ölçeklemeler hariç) 5-terimli Lagrange ağırlıkları `c₁..c₅` dört rekürans
-    denklemini `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0, 1, 2, 3`) özdeş olarak sağlar;
-(2) sol/sağ monad Euler-karakteristiği oranları
-    `ρ_L = (Q(a₁)/Q(a₂)) · ((a₄-a₁)/(a₄-a₂)) · ((a₅-a₁)/(a₅-a₂)) · ((a₃-a₂)/(a₃-a₁))⁴` ve
+/-- Universal 5-term Lagrange weight law and 5-term monad impossibility theorem (`128-THM-2`):
+For any `a₁ < a₂ < a₃ < a₄ < a₅` and `D = u² - 4v < 0`, we have `Q(x) = x² + u x + v > 0`, and
+(1) the unique (up to scaling) 5-term Lagrange weights `c₁..c₅` identically satisfy the four
+    recurrence equations `w(k + 2) + u w(k + 1) + v w(k) = 0` (`k = 0, 1, 2, 3`);
+(2) the left/right monad Euler-characteristic ratios
+    `ρ_L = (Q(a₁)/Q(a₂)) · ((a₄-a₁)/(a₄-a₂)) · ((a₅-a₁)/(a₅-a₂)) · ((a₃-a₂)/(a₃-a₁))⁴` and
     `ρ_R = (Q(a₅)/Q(a₄)) · ((a₅-a₁)/(a₄-a₁)) · ((a₅-a₂)/(a₄-a₂)) · ((a₄-a₃)/(a₅-a₃))⁴`
-    her zaman `ρ_L < 1 ∨ ρ_R < 1` sağlar (`-u / 2 ≥ a₃ → ρ_L < 1` ve `-u / 2 ≤ a₃ → ρ_R < 1`). -/
+    always satisfy `ρ_L < 1 ∨ ρ_R < 1` (`-u / 2 ≥ a₃ → ρ_L < 1` and `-u / 2 ≤ a₃ → ρ_R < 1`). -/
 public theorem phase128_five_term_lagrange_monad_nogo
     (a1 a2 a3 a4 a5 u v : ℝ)
     (h12 : a1 < a2) (h23 : a2 < a3) (h34 : a3 < a4) (h45 : a4 < a5)
@@ -535,14 +536,14 @@ public theorem phase128_five_term_lagrange_monad_nogo
       field_simp
     linarith
 
--- === BÖLÜM 3 (SALDIRI 1C & 1D-HR): 10B NON-Θ B-ALANI POZİTİFLİĞİ & HODGE–RIEMANN EŞİĞİ ===
+-- === SECTION 3 (ATTACK 1C & 1D-HR): 10D NON-Θ B-FIELD POSITIVITY & HODGE–RIEMANN THRESHOLD ===
 
-/-- 10B non-`Θ` Markman B-alanı pozitifliği ve Hodge–Riemann noktasal eşiği (`128-THM-3`):
-(1) Her `D = u² - 4v < 0` için `0 < v` olduğundan her `γ ≠ 0` non-`Θ` yönünde `B = v • γ ≠ 0`;
-(2) `v(E) = r cos(ω)` için topolojik Chern integrali `r W + 2(-r) W + r W = 0` özdeş olarak
-    sıfırlanır;
-(3) Hodge–Riemann primitif ayrışması `b₂ + c₀ b₀ = c₁ b₁` (`b₂, b₀, b₁ ≥ 0`, `c₀, c₁ > 0`)
-    altında `b₁ = 0` olması `b₂ = 0 ∧ b₀ = 0` (tam noktasal `F² + ω² I = 0`) zorlar. -/
+/-- 10D non-`Θ` Markman B-field positivity and Hodge–Riemann pointwise threshold (`128-THM-3`):
+(1) Since `0 < v` whenever `D = u² - 4v < 0`, we have `B = v • γ ≠ 0` along every non-`Θ` direction `γ ≠ 0`;
+(2) For `v(E) = r cos(ω)`, the topological Chern integral `r W + 2(-r) W + r W = 0` vanishes
+    identically;
+(3) Under the Hodge–Riemann primitive decomposition `b₂ + c₀ b₀ = c₁ b₁` (`b₂, b₀, b₁ ≥ 0`, `c₀, c₁ > 0`),
+    `b₁ = 0` forces `b₂ = 0 ∧ b₀ = 0` (exact pointwise `F² + ω² I = 0`). -/
 public theorem phase128_markman_non_theta_bfield_positivity_and_hodge_riemann_threshold :
     (∀ (u v : ℝ), u ^ 2 - 4 * v < 0 → 0 < v) ∧
     (∀ {V : Type*} [AddCommGroup V] [Module ℝ V] (u v : ℝ) (γ : V),
@@ -566,9 +567,9 @@ public theorem phase128_markman_non_theta_bfield_positivity_and_hodge_riemann_th
     have hb00 : b0 = 0 := by nlinarith
     exact ⟨hb20, hb00⟩
 
--- === BÖLÜM 4 (SALDIRI 1D ANA TEOREMİ): CLIFFORD DIŞ-KARE KOMÜTATÖR SINIRI ===
+-- === SECTION 4 (ATTACK 1D MAIN THEOREM): CLIFFORD EXTERIOR-SQUARE COMMUTATOR BOUND ===
 
-/-- Hermityen iki matrisin çarpımının izi reeldir. -/
+/-- The trace of the product of two Hermitian matrices is real. -/
 private lemma trace_mul_im_eq_zero_of_hermitian {n : ℕ}
     {A B : Matrix (Fin n) (Fin n) ℂ} (hA : Aᴴ = A) (hB : Bᴴ = B) :
     (Matrix.trace (A * B)).im = 0 := by
@@ -577,7 +578,7 @@ private lemma trace_mul_im_eq_zero_of_hermitian {n : ℕ}
   rw [Matrix.conjTranspose_mul, hB, hA, Matrix.trace_mul_comm B A] at h1
   exact Complex.conj_eq_iff_im.mp h1
 
-/-- Hermityen iki matrisin komütatörü `K = A B - B A` için Frobenius karesi `-(tr(K²)).re` olur. -/
+/-- For the commutator `K = A B - B A` of two Hermitian matrices, the Frobenius norm squared is `-(tr(K²)).re`. -/
 private lemma frob_comm_eq_neg_trace_sq {n : ℕ}
     {A B : Matrix (Fin n) (Fin n) ℂ} (hA : Aᴴ = A) (hB : Bᴴ = B) :
     (∑ i : Fin n, ∑ j : Fin n, Complex.normSq ((A * B - B * A) i j)) =
@@ -603,7 +604,7 @@ private lemma frob_comm_eq_neg_trace_sq {n : ℕ}
   have hre := congr_arg Complex.re hsumC
   simpa [Complex.neg_re] using hre
 
-/-- Dış-kare denkleminin sağ tarafının 4-indisli kare toplamı: `2 n (n - 1)`. -/
+/-- 4-index sum of squares of the right-hand side of the exterior-square equation: `2 n (n - 1)`. -/
 private lemma clifford_indicator_quad_sum (n : ℕ) :
     ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, ∑ l : Fin n,
       (-((if i = j then (1 : ℂ) else 0) * (if k = l then 1 else 0) -
@@ -711,7 +712,7 @@ private lemma clifford_indicator_quad_sum (n : ℕ) :
     simp [Finset.sum_const, Finset.card_univ]
   rw [hpull2, s1, s2, s3]; ring
 
-/-- Dış-kare denkleminin sol tarafının 4-indisli kare toplamı:
+/-- 4-index sum of squares of the left-hand side of the exterior-square equation:
 `2 ∑_{a,b} (tr(A_a A_b)² - tr(A_a A_b A_a A_b))`. -/
 private lemma clifford_exterior_quad_sum (n d : ℕ) (A : Fin d → Matrix (Fin n) (Fin n) ℂ) :
     ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, ∑ l : Fin n,
@@ -803,18 +804,17 @@ private lemma clifford_exterior_quad_sum (n d : ℕ) (A : Fin d → Matrix (Fin 
     simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Finset.sum_mul]
   rw [t1, t2, t3, t4]; ring
 
-/-- Evrensel Clifford Dış-Kare Komütatör Sınırı ve `124-W1` / Paralel Eğrilik Çöküşü (`128-THM-4`):
-**TÜM `n, d : ℕ`** için izsiz Hermityen matrisler `A : Fin d → Matrix (Fin n) (Fin n) ℂ`
-`∑_a (A_a i j · A_a k l - A_a i l · A_a k j) = -(δ_{ij} δ_{kl} - δ_{il} δ_{kj})` denklemini
-sağlıyorsa:
+/-- Universal Clifford Exterior-Square Commutator Bound and `124-W1` / Parallel Curvature Collapse (`128-THM-4`):
+For **ALL `n, d : ℕ`**, if traceless Hermitian matrices `A : Fin d → Matrix (Fin n) (Fin n) ℂ`
+satisfy `∑_a (A_a i j · A_a k l - A_a i l · A_a k j) = -(δ_{ij} δ_{kl} - δ_{il} δ_{kj})`, then:
 (1) `∑_a (A_a * A_a) i j = ((n : ℂ) - 1) * (if i = j then 1 else 0)`;
 (2) `∑_a (tr(A_a²)).re = n (n - 1)`;
-(3) Kesin Ana Özdeşlik:
+(3) Exact Master Identity:
     `∑_{a,b} (tr(A_a A_b).re)² + (1/2) ∑_{a,b} ‖[A_a, A_b]‖_F² = n² (n - 1)`;
-(4) Evrensel Cauchy–Schwarz Sınırı:
+(4) Universal Cauchy–Schwarz Bound:
     `d · ((1/2) ∑_{a,b} ‖[A_a, A_b]‖_F²) ≤ n² (n - 1) (d + 1 - n)`;
-(5) Sonuçlar: `2 ≤ n → n - 1 ≤ d` (dolayısıyla `5 ≤ n, d = 3` ve `3 ≤ n, d = 1` imkânsızdır!)
-    ve `2 ≤ n → d + 1 = n → ∀ a b, A a * A b = A b * A a` (sınırda tam değişmelilik!). -/
+(5) Consequences: `2 ≤ n → n - 1 ≤ d` (hence `5 ≤ n, d = 3` and `3 ≤ n, d = 1` are impossible!)
+    and `2 ≤ n → d + 1 = n → ∀ a b, A a * A b = A b * A a` (full commutativity at the boundary!). -/
 public theorem phase128_clifford_exterior_square_commutator_bound
     (n d : ℕ) (A : Fin d → Matrix (Fin n) (Fin n) ℂ)
     (hHerm : ∀ a : Fin d, (A a)ᴴ = A a)
@@ -836,7 +836,7 @@ public theorem phase128_clifford_exterior_square_commutator_bound
       (n : ℝ) ^ 2 * ((n : ℝ) - 1) * ((d : ℝ) + 1 - (n : ℝ))) ∧
     ((2 ≤ n → n - 1 ≤ d) ∧
      (2 ≤ n → d + 1 = n → ∀ a b : Fin d, A a * A b = A b * A a)) := by
-  -- Adım 1: l = k büzülmesiyle ∑_a A_a² = (n - 1) I_n
+  -- Step 1: By l = k contraction, ∑_a A_a² = (n - 1) I_n
   have hSq : ∀ i j : Fin n,
       ∑ a : Fin d, (A a * A a) i j = ((n : ℂ) - 1) * (if i = j then 1 else 0) := by
     intro i j
@@ -879,7 +879,7 @@ public theorem phase128_clifford_exterior_square_commutator_bound
       rw [h1, h2]; ring
     rw [hLHS, hRHS] at hsumk
     exact neg_inj.mp hsumk
-  -- Adım 2: İz toplamı ∑_a tr(A_a²) = n (n - 1)
+  -- Step 2: Trace sum ∑_a tr(A_a²) = n (n - 1)
   have hTrSqC : ∑ a : Fin d, Matrix.trace (A a * A a) = (n : ℂ) * ((n : ℂ) - 1) := by
     simp only [Matrix.trace, Matrix.diag]
     rw [Finset.sum_comm]
@@ -891,7 +891,7 @@ public theorem phase128_clifford_exterior_square_commutator_bound
     rw [Complex.re_sum, Complex.mul_re, Complex.sub_re, Complex.sub_im,
       Complex.natCast_re, Complex.natCast_im, Complex.one_re, Complex.one_im] at hre
     linarith
-  -- Adım 3: Dış-kare karesi -> ∑_{a,b} (tr(A_a A_b)² - tr(A_a A_b A_a A_b)) = n(n-1)
+  -- Step 3: Exterior-square squared -> ∑_{a,b} (tr(A_a A_b)² - tr(A_a A_b A_a A_b)) = n(n-1)
   have hQuadC : ∑ a : Fin d, ∑ b : Fin d,
       ((Matrix.trace (A a * A b)) ^ 2 - Matrix.trace (A a * A b * A a * A b)) =
         (n : ℂ) * ((n : ℂ) - 1) := by
@@ -909,7 +909,7 @@ public theorem phase128_clifford_exterior_square_commutator_bound
     rw [clifford_exterior_quad_sum n d A, clifford_indicator_quad_sum n] at hBig
     have h2ne : (2 : ℂ) ≠ 0 := two_ne_zero
     exact mul_left_cancel₀ h2ne (by simpa [mul_assoc] using hBig)
-  -- Adım 4: ∑_{a,b} tr(A_a² A_b²) = n (n - 1)²
+  -- Step 4: ∑_{a,b} tr(A_a² A_b²) = n (n - 1)²
   have hAABB : ∑ a : Fin d, ∑ b : Fin d, Matrix.trace (A a * A a * (A b * A b)) =
       (n : ℂ) * ((n : ℂ) - 1) ^ 2 := by
     have hmat : ∑ a : Fin d, A a * A a = ((n : ℂ) - 1) • (1 : Matrix (Fin n) (Fin n) ℂ) := by
@@ -926,7 +926,7 @@ public theorem phase128_clifford_exterior_square_commutator_bound
           simp only [Matrix.smul_mul, Matrix.mul_smul, one_mul, Matrix.trace_smul,
             Matrix.trace_one, Fintype.card_fin, smul_eq_mul]
           ring
-  -- Adım 5: Kesin Ana Özdeşlik
+  -- Step 5: Exact Master Identity
   have hMaster : ∑ a : Fin d, ∑ b : Fin d,
       ((Matrix.trace (A a * A b)).re ^ 2 +
         (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n,
@@ -983,7 +983,7 @@ public theorem phase128_clifford_exterior_square_commutator_bound
     rw [sq, Complex.mul_re, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
       Complex.natCast_re, Complex.natCast_im, Complex.one_re, Complex.one_im] at hBre
     linarith
-  -- Adım 6: Cauchy–Schwarz komütatör üst sınırı
+  -- Step 6: Cauchy–Schwarz commutator upper bound
   have hCS : (d : ℝ) * ((1 / 2 : ℝ) * ∑ a : Fin d, ∑ b : Fin d, ∑ i : Fin n, ∑ j : Fin n,
       Complex.normSq ((A a * A b - A b * A a) i j)) ≤
       (n : ℝ) ^ 2 * ((n : ℝ) - 1) * ((d : ℝ) + 1 - (n : ℝ)) := by
@@ -1022,7 +1022,7 @@ public theorem phase128_clifford_exterior_square_commutator_bound
         (d : ℝ) * (∑ a : Fin d, ∑ b : Fin d, (Matrix.trace (A a * A b)).re ^ 2) :=
       mul_le_mul_of_nonneg_left hdiag_le hd_nonneg
     nlinarith
-  -- Adım 7: Sonuçlar (d ≥ n - 1 ve sınırda değişmelilik)
+  -- Step 7: Consequences (d ≥ n - 1 and commutativity at the boundary)
   have hCor1 : 2 ≤ n → n - 1 ≤ d := by
     intro hn2
     have hcomm_nonneg : 0 ≤ (1 / 2 : ℝ) * ∑ a : Fin d, ∑ b : Fin d, ∑ i : Fin n, ∑ j : Fin n,
@@ -1073,14 +1073,14 @@ public theorem phase128_clifford_exterior_square_commutator_bound
     exact sub_eq_zero.mp hsub0
   exact ⟨hSq, hTrSq, hMaster, hCS, ⟨hCor1, hCor2⟩⟩
 
--- === BÖLÜM 5 (SALDIRI 1D BOCHNER ÇÖKÜŞÜ): EVRENSEL n ≥ 4 CLIFFORD KÜBİK İZ SIFIRLIĞI ===
+-- === SECTION 5 (ATTACK 1D BOCHNER COLLAPSE): UNIVERSAL n ≥ 4 CLIFFORD CUBIC TRACE VANISHING ===
 
-/-- Evrensel `d ≥ 4` Clifford kübik iz sıfırlığı & `n ≥ 4` Bochner–Weitzenböck çöküşü (`128-THM-5`):
-(1) Her `d ≥ 4` ve `{Γ_a, Γ_b} = 2 δ_{ab} I_r` Clifford temsili için `∀ a b c, tr(Γ_a Γ_b Γ_c) = 0`;
-(2) **TÜM `n ≥ 4`, `d, r : ℕ`** için Clifford dış-kare denklemini çözen her Hermityen izsiz
-    `A : Fin d → Matrix (Fin n) (Fin n) ℂ` ve Clifford `Γ : Fin d → Matrix (Fin r) (Fin r) ℂ`
-    üzerinde `M i j = ∑_a (A a i j) • Γ a` tanımlandığında Bochner–Weitzenböck kübik izi
-    `T₁ - T₂ = ∑_{i,j,k} tr(M_{ij} (M_{jk} M_{ki} - M_{ki} M_{jk})) = 0` özdeş olarak sıfırlanır! -/
+/-- Universal `d ≥ 4` Clifford cubic trace vanishing & `n ≥ 4` Bochner–Weitzenböck collapse (`128-THM-5`):
+(1) For every `d ≥ 4` and Clifford representation `{Γ_a, Γ_b} = 2 δ_{ab} I_r`, `∀ a b c, tr(Γ_a Γ_b Γ_c) = 0`;
+(2) For **ALL `n ≥ 4`, `d, r : ℕ`**, on any traceless Hermitian `A : Fin d → Matrix (Fin n) (Fin n) ℂ`
+    solving the Clifford exterior-square equation and Clifford `Γ : Fin d → Matrix (Fin r) (Fin r) ℂ`,
+    setting `M i j = ∑_a (A a i j) • Γ a`, the Bochner–Weitzenböck cubic trace
+    `T₁ - T₂ = ∑_{i,j,k} tr(M_{ij} (M_{jk} M_{ki} - M_{ki} M_{jk})) = 0` vanishes identically! -/
 public theorem phase128_clifford_bochner_cubic_trace_collapse :
     (∀ (d r : ℕ), 4 ≤ d → ∀ (Γ : Fin d → Matrix (Fin r) (Fin r) ℂ),
       (∀ a b : Fin d, Γ a * Γ b + Γ b * Γ a = (if a = b then (2 : ℂ) else 0) • 1) →
@@ -1254,19 +1254,19 @@ public theorem phase128_clifford_bochner_cubic_trace_collapse :
       Finset.sum_eq_zero fun c _ => by
         rw [Matrix.mul_assoc (A a) (A b) (A c), hcomm b c, ← Matrix.mul_assoc, sub_self, zero_mul]
 
--- === BÖLÜM 6 (SALDIRI 2 ANA TEOREMİ): RM-BÜKÜMLÜ PROJEKTİF-OLMAYAN KALİBRE T⁴ ENGELİ ===
+-- === SECTION 6 (ATTACK 2 MAIN THEOREM): RM-TWISTED NON-PROJECTIVE CALIBRATED T⁴ OBSTRUCTION ===
 
-/-- RM-bükümlü projektif-olmayan kalibre 4-torus `T⁴ = (V_+ ⊕ V_-) / 𝒪_{ℚ(√2)}⁴` engeli
+/-- RM-twisted non-projective calibrated 4-torus `T⁴ = (V_+ ⊕ V_-) / 𝒪_{ℚ(√2)}⁴` obstruction
 (`128-THM-6`):
-(1) `s² = 2` olmak üzere `((u₀ + s v₀)(u₁ + s v₁)(u₂ + s v₂)(u₃ + s v₃) +
-    (u₀ - s v₀)(u₁ - s v₁)(u₂ - s v₂)(u₃ - s v₃))` ifadesi 8 açık tam-sayılı terimin 2 katıdır ve
-    kendisiyle kesişimi `γ₁ ∧ γ₁ = 32`;
-(2) Noktasal yaprak-kilitleme teoremi: `λ₁, λ₂ ∈ [0, 1]` için `λ₁(1 - λ₂) + λ₂(1 - λ₁) ≥ 0` ve
-    eşitlik yalnızca `(λ₁, λ₂) = (0, 0)` veya `(λ₁, λ₂) = (1, 1)` iken sağlanır;
-(3) `V_+ ∩ 𝒪_{ℚ(√2)}⁴ = {0}` ve `V_- ∩ 𝒪_{ℚ(√2)}⁴ = {0}` (her iki yaprak tıkız değildir!);
-(4) HYM çapraz-eğrilik çöküşü: `M₀₀ + M₁₁ + M₂₂ + M₃₃ = 0` sağlayan her Hermityen eğrilik için
-    `tr((M₀₀ + M₁₁)(M₂₂ + M₃₃)).re - ∑_{i∈{0,1}, k∈{2,3}} ‖M_{ik}‖_F² ≤ 0` ve eşitlik
-    ancak `M₀₀ + M₁₁ = 0 ∧ M₂₂ + M₃₃ = 0 ∧ M_{+-} = 0` iken sağlanır! -/
+(1) With `s² = 2`, the expression `((u₀ + s v₀)(u₁ + s v₁)(u₂ + s v₂)(u₃ + s v₃) +
+    (u₀ - s v₀)(u₁ - s v₁)(u₂ - s v₂)(u₃ - s v₃))` equals twice the sum of 8 explicit integer terms,
+    and its self-intersection is `γ₁ ∧ γ₁ = 32`;
+(2) Pointwise leaf-locking theorem: for `λ₁, λ₂ ∈ [0, 1]`, `λ₁(1 - λ₂) + λ₂(1 - λ₁) ≥ 0` with
+    equality if and only if `(λ₁, λ₂) = (0, 0)` or `(λ₁, λ₂) = (1, 1)`;
+(3) `V_+ ∩ 𝒪_{ℚ(√2)}⁴ = {0}` and `V_- ∩ 𝒪_{ℚ(√2)}⁴ = {0}` (neither leaf is compact!);
+(4) HYM cross-curvature collapse: for any Hermitian curvature satisfying `M₀₀ + M₁₁ + M₂₂ + M₃₃ = 0`,
+    `tr((M₀₀ + M₁₁)(M₂₂ + M₃₃)).re - ∑_{i∈{0,1}, k∈{2,3}} ‖M_{ik}‖_F² ≤ 0`, with equality
+    only when `M₀₀ + M₁₁ = 0 ∧ M₂₂ + M₃₃ = 0 ∧ M_{+-} = 0`! -/
 public theorem phase128_rm_nonproj_fourtorus_calibration_obstruction :
     (∀ {R : Type*} [CommRing R] (s u0 u1 u2 u3 v0 v1 v2 v3 : R), s ^ 2 = 2 →
       (u0 + s * v0) * (u1 + s * v1) * (u2 + s * v2) * (u3 + s * v3) +
@@ -1456,10 +1456,10 @@ public theorem phase128_rm_nonproj_fourtorus_calibration_obstruction :
         rw [hcross i k]; simp
       rw [h1, h2]; norm_num
 
--- === BÖLÜM 7 (SALDIRI 3): CY4 HİPERGEOMETRİK EULER İMZASI (3, 2) & DELİGNE–VOİSİN KRİTERİ ===
+-- === SECTION 7 (ATTACK 3): CY4 HYPERGEOMETRIC EULER SIGNATURE (3, 2) & DELIGNE–VOISIN CRITERION ===
 
-/-- Simetrik `5 × 5` Toeplitz Euler eşleşmesinin baş minörlerini `(Δ₁, Δ₂, Δ₃, Δ₄, Δ₅)` olarak
-tam tam-sayısal determinanta indirgeyen yardımcı fonksiyon. -/
+/-- Helper function reducing the leading principal minors `(Δ₁, Δ₂, Δ₃, Δ₄, Δ₅)` of a symmetric
+`5 × 5` Toeplitz Euler pairing to exact integer determinants. -/
 @[expose] public def p128ToeplitzMinors5 (q0 q1 q2 q3 q4 : ℤ) : ℤ × ℤ × ℤ × ℤ × ℤ :=
   let entry := fun (i j : ℕ) =>
     let k := if i ≤ j then j - i else i - j
@@ -1482,8 +1482,8 @@ tam tam-sayısal determinanta indirgeyen yardımcı fonksiyon. -/
       entry 0 3 * det4 (sub 3) + entry 0 4 * det4 (sub 4)
   (d1, d2, d3, d4, d5)
 
-/-- 7 hipergeometrik CY4 ailesinin (`X₆`, `THIN-A..F`) kesin Sylvester `(3, 2)` Euler eşleşmesi
-imzası ve Deligne–Voisin izole Hodge-yeri rasyonel (`ℚ`) engeli kriteri (`128-THM-7`). -/
+/-- Exact Sylvester `(3, 2)` Euler pairing signature of the 7 hypergeometric CY4 families (`X₆`, `THIN-A..F`)
+and the Deligne–Voisin isolated Hodge-locus rational (`ℚ`) obstruction criterion (`128-THM-7`). -/
 public theorem phase128_cy4_hypergeometric_euler_signature_and_absolute_hodge_criterion :
     (p128ToeplitzMinors5 2 6 21 56 126 = (2, -32, 494, 2385, 6 ^ 5) ∧
      p128ToeplitzMinors5 2 4 11 26 54 = (2, -12, 54, 57, 2 ^ 5) ∧
@@ -1507,13 +1507,13 @@ public theorem phase128_cy4_hypergeometric_euler_signature_and_absolute_hodge_cr
     rintro ⟨g, hnot⟩ hA
     exact hnot (hAH (act g t0) (hGal g t0 hA))
 
--- === BÖLÜM 8: FAZ 128 ANA SENTEZ TEOREMİ ===
+-- === SECTION 8: PHASE 128 MAIN SYNTHESIS THEOREM ===
 
-/-- Faz 128 (Rapor 38) Ana Sentez Teoremi: Çekirdek Saldırı 1 (15B `𝒜₅` Vandermonde + Lagrange
-monad + non-`Θ` B-alanı + evrensel Clifford dış-kare komütatör sınırı & `n ≥ 4` Bochner–Weitzenböck
-çöküşü), Çekirdek Saldırı 2 (`T⁴` kalibre 4-form, yaprak-kilitleme, `√2` tıkızsızlık & HYM çapraz
-çöküş) ve Çekirdek Saldırı 3 (`7/7` hipergeometrik CY4 Euler `(3, 2)` imzası & Deligne–Voisin
-rasyonel engel kriteri) tek çatı altında sıfır `sorry` ile birleşir. -/
+/-- Phase 128 (Report 38) Main Synthesis Theorem: Core Attack 1 (15D `𝒜₅` Vandermonde + Lagrange
+monad + non-`Θ` B-field + universal Clifford exterior-square commutator bound & `n ≥ 4` Bochner–Weitzenböck
+collapse), Core Attack 2 (`T⁴` calibrated 4-form, leaf-locking, `√2` non-compactness & HYM cross
+collapse), and Core Attack 3 (`7/7` hypergeometric CY4 Euler `(3, 2)` signature & Deligne–Voisin
+rational obstruction criterion) unified under one roof with zero `sorry`. -/
 public theorem phase128_core_attacks_bochner_clifford_and_calibration_master_synthesis :
     (∀ (a1 a2 a3 a4 c1 c2 c3 c4 u v : ℝ),
       a1 ≠ a2 → a1 ≠ a3 → a1 ≠ a4 → a2 ≠ a3 → a2 ≠ a4 → a3 ≠ a4 →

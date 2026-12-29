@@ -60,7 +60,7 @@ open MeasureTheory Set Filter
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 0: Temel Öklid Uzayı ve Kısmi Türev Konvansiyonu ===
+-- === SECTION 0: Base Euclidean Space and Partial Derivative Convention ===
 
 /-- Standard `m`-dimensional Euclidean space `ℝ^m`. -/
 abbrev EucSpace (m : ℕ) := EuclideanSpace ℝ (Fin m)
@@ -102,7 +102,7 @@ private lemma integral_finset_sum_aux {α E ι : Type*} [MeasurableSpace α] {μ
       (integrable_finset_sum_aux s fun j hj ↦ hf j (Finset.mem_insert_of_mem hj)),
       ih fun j hj ↦ hf j (Finset.mem_insert_of_mem hj)]
 
--- === BÖLÜM 1: λ-Ağırlıklı Fourier–Sobolev Hilbert Uzayları ===
+-- === SECTION 1: λ-Weighted Fourier–Sobolev Hilbert Spaces ===
 
 /-- Base frequency polynomial `max lam 1 + (2π)^2 ‖ξ‖^2 ≥ 1`. -/
 def sobolevBase (m : ℕ) (lam : ℝ) (ξ : EucSpace m) : ℝ :=
@@ -901,7 +901,7 @@ theorem sobolevH_norm_sq_succ (s : ℤ) (lam : ℝ) (u : SobolevH m V (s + 1) la
     rw [sobolevWeight_add, sobolevWeight_eq_base, sobolevWeight_eq_base, zpow_one]; rfl
   rw [hwt]; ring
 
--- === BÖLÜM 1.5: Sabit Katsayılı Eliptik Operatör ve λ-Bağımsız Terslenebilirlik ===
+-- === SECTION 1.5: Constant-Coefficient Elliptic Operator and λ-Independent Invertibility ===
 
 /-- Helper: finite sums in `SobolevH` evaluate pointwise a.e. -/
 private lemma sobolevH_coeFn_sum {ι : Type} (t : Finset ι) {s : ℤ} {lam : ℝ}
@@ -1138,7 +1138,7 @@ theorem opNorm_constEllipticEquiv_symm_le (G₀ : Matrix (Fin m) (Fin m) ℝ) {c
   ContinuousLinearMap.opNorm_le_bound _ (le_trans zero_le_one (le_max_left 1 c₀⁻¹))
     (norm_constEllipticEquiv_symm_le G₀ hc₀ hG₀ s lam)
 
--- === BÖLÜM 1.6: Schwartz ve C_c^∞ Fonksiyonlarının SobolevH İçine Yoğun Gömülmesi ===
+-- === SECTION 1.6: Dense Embedding of Schwartz and C_c^∞ Functions into SobolevH ===
 
 lemma integrable_one_add_norm_sq_neg_m_succ (m : ℕ) :
     Integrable (fun ξ : EucSpace m ↦ (1 + ‖ξ‖ ^ 2) ^ (-(m + 1 : ℝ))) volume := by
@@ -1615,7 +1615,7 @@ theorem ccInfToSobolevH_dense (s : ℤ) (lam : ℝ) :
   rintro _ ⟨f, hf_supp, rfl⟩
   exact ⟨(f : EucSpace m → V), f.smooth ⊤, hf_supp, rfl⟩
 
--- === BÖLÜM 2: C_c^∞ Çarpma Operatörü ve λ^{-1/2} Komütatör Sınırı ===
+-- === SECTION 2: C_c^∞ Multiplication Operator and λ^{-1/2} Commutator Bound ===
 
 /-- Supremum operator norm `sup_x ‖A x‖` of an operator-valued field `A : ℝ^m → (V →L[ℂ] V)`. -/
 def supNormOp (A : EucSpace m → (V →L[ℂ] V)) : ℝ :=
@@ -2380,7 +2380,7 @@ lemma sobolevToL2_sobolevMul_zero_ae (A : EucSpace m → (V →L[ℂ] V))
   rw [heq]
   exact MemLp.coeFn_toLp (hmem (sobolevToL2 m V lam u))
 
--- === BÖLÜM 3: Sobolev Gömme Teoremi (H^s ↪ C^k ve ⋂_s H^s ↪ C^∞) ===
+-- === SECTION 3: Sobolev Embedding Theorem (H^s ↪ C^k and ⋂_s H^s ↪ C^∞) ===
 
 /-- Unit-modulus bound `‖exp (2π i r)‖ = 1` for real `r`. -/
 private lemma norm_cexp_two_pi_I_mul_ofReal (r : ℝ) :
@@ -2885,7 +2885,7 @@ theorem contDiff_infty_of_forall_sobolevH (u₀ : Lp V 2 (volume : Measure (EucS
     have hgt : (m : ℝ) < 2 * ((((m + 1 : ℕ) : ℤ) : ℝ)) := by push_cast; linarith
     exact sobolevToL2_eq_ae_fourierInvIntegral hgt (us (m + 1))
 
--- === BÖLÜM 4: Rellich–Kondrachov Kompaktlık Teoremi ===
+-- === SECTION 4: Rellich–Kondrachov Compactness Theorem ===
 
 /-- Lipschitz bound `‖exp(i a) - exp(i b)‖ ≤ |a - b|` for real `a, b`. -/
 private lemma norm_cexp_I_mul_sub_le (a b : ℝ) :
@@ -3485,8 +3485,8 @@ theorem rellich_kondrachov_compact (χ : EucSpace m → ℂ)
     nlinarith [sq_pos_of_pos hε]
   nlinarith [norm_nonneg (T u - T v), hε]
 
--- === BÖLÜM 5: Değişken Katsayılı Skaler-Ana-Sembollü Eliptik Operatörler, ===
--- === Yerel Gårding Eşitsizliği ve Tüm Mertebelerden İç Eliptik Düzenlilik ===
+-- === SECTION 5: Variable-Coefficient Elliptic Operators with Scalar Principal Symbol, ===
+-- === Local Gårding Inequality and Interior Elliptic Regularity of All Orders ===
 
 /-- Variable-coefficient second-order strongly elliptic operator with scalar real symmetric
 principal symbol `-∑_{a,b} Ginv(x)_{ab} ∂_a ∂_b + ∑_a B_a(x) ∂_a + C(x)` on `U ⊆ ℝ^m`. -/
@@ -4202,7 +4202,7 @@ theorem local_garding_inequality {U : Set (EucSpace m)} (hU : IsOpen U)
   dsimp only [c, C₀]
   linarith [hprinc_ge, hlow_C, hneg2, hnegC, hgrad_err]
 
--- === BÖLÜM 5.2: Globalleştirilmiş Pertürbasyon Operatörü ve λ-Neumann Terslenebilirliği ===
+-- === SECTION 5.2: Globalized Perturbation Operator and λ-Neumann Invertibility ===
 
 /-- Globalized perturbation operator `L_glob(s, lam) : H^{s+2}_λ →L H^s_λ`, frozen at `x₀ ∈ U`
 using a smooth compactly supported cutoff `χ` supported inside `U`. On functions supported in
@@ -4627,7 +4627,7 @@ theorem exists_globalizedEllipticOp_equiv {U : Set (EucSpace m)} (hU : IsOpen U)
       constEllipticOp (L.Ginv x₀) s lam u) = _
   abel
 
--- === BÖLÜM 5.3: Komütatör, İç Eliptik Düzenlilik Adımı ve C^∞ Düzenlilik ===
+-- === SECTION 5.3: Commutator, Interior Elliptic Regularity Step, and C^∞ Regularity ===
 
 lemma sobolevChangeLam_sobolevEmbed {s t : ℤ} (hst : t ≤ s) (lam₁ lam₂ : ℝ)
     (u : SobolevH m V s lam₁) :

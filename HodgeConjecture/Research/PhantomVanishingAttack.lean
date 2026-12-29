@@ -8,56 +8,54 @@ module
 public import HodgeConjecture.Research.GeneralConiveauInduction
 
 /-!
-# Faz 29: Çekirdek Engel I'e Doğrudan Saldırı — `Π_{Phantom} = 0` ve `H^{2m, 0} ≠ 0` Duvarı
+# Phase 29: Direct Attack on Core Obstruction I — `Π_{Phantom} = 0` and the `H^{2m, 0} ≠ 0` Wall
 # (`PhantomVanishingAttack`)
 
-Bu bağımsız araştırma modülü, Faz 27 ve Faz 28'in hiçbir dosyasına dokunmadan yalnızca
-`GeneralConiveauInduction` API'si üzerinden **Çekirdek Engel I**'e (`(Π_{Phantom})_* = 0`,
-yani `Phantom_{2m}(X, e) = 0`) doğrudan saldırır ve özellikle **`H^{2m, 0}(X) ≠ 0` bariyeri**
-ile yüzleşir:
+Without touching any files of Phase 27 or Phase 28, this standalone research module directly attacks
+**Core Obstruction I** (`(Π_{Phantom})_* = 0`, i.e., `Phantom_{2m}(X, e) = 0`) solely via the
+`GeneralConiveauInduction` API, and specifically confronts the **`H^{2m, 0}(X) ≠ 0` barrier**:
 
-1. **Pullback Çekirdeği `K(X)`, Saf Aşkın Kafes `T_{tr}(X)` ve `H^{2m, 0}` Bariyerinin Aşılması
-   (`BÖLÜM 1`)**:
-   - `pullbackKernelSubspace e` (`K(X) ⊆ P^{2m}(X, ℚ)`), tüm `d_Y < 2m` pürüzsüz morfizmalarının
-     geri-çekme çekirdeği olarak tanımlanır ve bunun bir `HodgeSubstructure` olduğu kanıtlanır.
-   - `pureTranscendentalKernelSubspace e` (`T_{tr}(X) := Phantom_{2m}(X)^⊥ ⊆ K(X)`) kurulur:
-     - `T_{tr}(X)` **sıfır** rasyonel Hodge sınıfı içerir (`T_{tr}(X) ∩ Hdg^m(X) = ⊥`),
-     - **`H^{2m, 0}(X)`'in tamamı `(T_{tr}(X))_ℂ` içinde yatar**
+1. **Pullback Kernel `K(X)`, Pure Transcendental Lattice `T_{tr}(X)`, and Overcoming the `H^{2m, 0}` Barrier
+   (`SECTION 1`)**:
+   - `pullbackKernelSubspace e` (`K(X) ⊆ P^{2m}(X, ℚ)`) is defined as the pullback kernel over all
+     smooth morphisms with `d_Y < 2m` and is proved to be a `HodgeSubstructure`.
+   - `pureTranscendentalKernelSubspace e` (`T_{tr}(X) := Phantom_{2m}(X)^⊥ ⊆ K(X)`) is constructed:
+     - `T_{tr}(X)` contains **zero** rational Hodge classes (`T_{tr}(X) ∩ Hdg^m(X) = ⊥`),
+     - **All of `H^{2m, 0}(X)` lies inside `(T_{tr}(X))_ℂ`**
        (`topHolomorphic_mem_complexify_pureTranscendentalKernel`),
-     - Kesin 3-yollu dik ayrışım (`diagonal_action_eq_coniveauOne_add_transcendental_add_phantom`):
+     - Exact 3-way orthogonal decomposition (`diagonal_action_eq_coniveauOne_add_transcendental_add_phantom`):
        $$[\Delta_X]_* \;=\; (\Pi_{N^1_{\mathrm{tot}}})_* \;+\; (\Pi_{T_{\mathrm{tr}}})_*
          \;+\; (\Pi_{\mathrm{Phantom}})_*,$$
-       burada `Π_{N^1_{tot}}` koşulsuz olarak `rightLowerDimCorrSubmodule` içindedir!
-   - **Aşkın-Çıkarılmış Köşegen Teoremi**
+       where `Π_{N^1_{tot}}` lies unconditionally inside `rightLowerDimCorrSubmodule`!
+   - **Transcendental-Subtracted Diagonal Theorem**
      (`transcendentalSubtractedDiagonal_split_iff_phantom_zero`):
-     `[Δ_X] - Π_{T_{tr}}` **her zaman `H^{2m, 0}(X)`'i öldürür** (`H^{2m, 0}` duvarını aşar!) ve
-     `Left_{< 2m} ⊔ Right_{< 2m}` içine ayrışması **ancak ve ancak** `(Π_{Phantom})_* = 0` iken
-     mümkündür!
-2. **`X × X` Öz-Yükseltmesi (`α ⊠ α`), Yazışma Eşleşmesi ve Baskın-Destek Katılığı (`BÖLÜM 2`)**:
-   - Her `Γ ∈ H^{4m}(X × X, ℚ)` ve `u, v ∈ H^{2m}(X, ℚ)` için
+     `[Δ_X] - Π_{T_{tr}}` **always kills `H^{2m, 0}(X)`** (overcoming the `H^{2m, 0}` wall!) and
+     decomposes into `Left_{< 2m} ⊔ Right_{< 2m}` **if and only if** `(Π_{Phantom})_* = 0`!
+2. **`X × X` Self-Lift (`α ⊠ α`), Correspondence Pairing, and Dominant-Support Rigidity (`SECTION 2`)**:
+   - For every `Γ ∈ H^{4m}(X × X, ℚ)` and `u, v ∈ H^{2m}(X, ℚ)`,
      `⟨Γ, u ⊠ v⟩_{X × X} = ⟨Γ_* u, v⟩_X` (`correspondence_pairing_externalProd_eq`).
-   - Sıfırdan farklı bir `α ∈ Phantom_{2m}(X, e)` için `α ⊠ α ∈ Hdg^{2m}(X × X)`:
-     - `Left ⊔ Right` içindeki **TÜM** yazışmalara kesinlikle diktir,
-     - Buna karşın köşegen `Δ_X : X ↪ X × X` geri-çekmesi `Δ_X^*(α ⊠ α) = α ⌣ α ≠ 0`
-       (`⟨[Δ_X], α ⊠ α⟩_{X × X} = ⟨α, α⟩_X ≠ 0`) ve öz-kesişimi `⟨α, α⟩_X^2 > 0`'dır — yani
-       **`α ⊠ α` asla `X × X` üzerinde bir hayalet sınıfı değildir**!
-3. **Baskın Morfizma ve Patlatma (Blow-Up) Katılığı (`BÖLÜM 3`)**:
-   - Her `h : W^{2m} ⟶ X^{2m}` morfizması `Phantom_{2m}(X)`'i `Phantom_{2m}(W)` içine taşır;
-     `h_*(1_W) = d • 1_X` (`d ≠ 0`) sağlayan her baskın morfizma (her patlatma / Lefschetz demeti
-     toplam uzayı `σ : X̃ → X` / sonlu örtü) için `h^*` **kesin enjektiftir**
+   - For a nonzero `α ∈ Phantom_{2m}(X, e)`, `α ⊠ α ∈ Hdg^{2m}(X × X)`:
+     - is strictly orthogonal to **ALL** correspondences in `Left ⊔ Right`,
+     - whereas its pullback along the diagonal `Δ_X : X ↪ X × X` is `Δ_X^*(α ⊠ α) = α ⌣ α ≠ 0`
+       (`⟨[Δ_X], α ⊠ α⟩_{X × X} = ⟨α, α⟩_X ≠ 0`) and its self-intersection is `⟨α, α⟩_X^2 > 0` — i.e.,
+       **`α ⊠ α` is never a phantom class on `X × X`**!
+3. **Dominant Morphism and Blow-Up Rigidity (`SECTION 3`)**:
+   - Every morphism `h : W^{2m} ⟶ X^{2m}` sends `Phantom_{2m}(X)` into `Phantom_{2m}(W)`;
+     for any dominant morphism satisfying `h_*(1_W) = d • 1_X` (`d ≠ 0`) (any blow-up / Lefschetz
+     pencil total space `σ : X̃ → X` / finite cover), `h^*` is **strictly injective**
      (`phantom_pullback_injective_of_dominant`).
-   - Köşegen ayrışımına sahip (veya hayaletsiz) herhangi bir `W^{2m}` tarafından baskılanan her
-     `X^{2m}` için `(Π_{Phantom})_* = 0` koşulsuz olarak kanıtlanır
+   - For any `X^{2m}` dominated by some `W^{2m}` having a diagonal decomposition (or no phantoms),
+     `(Π_{Phantom})_* = 0` is proved unconditionally
      (`phantomProjector_zero_of_dominated_by_diagonalDecomp`).
-4. **Minimal Eksik Geometrik/Analitik Sınır (`BÖLÜM 4`)**:
-   - Hironaka tekillik giderimi (`HasSmoothResolutionOfMiddleCycles`) altında her hayalet sınıfı
-     tüm cebirsel döngülere diktir (`Alg^m(X) ⊥ Phantom_{2m}(X)`), dolayısıyla sıfırdan farklı
-     her `α ∈ Phantom_{2m}(X, e)` doğrudan resmi Clay Hodge Varsayımı'na **gerçek bir karşıt
-     örnek** üretir (`not_clayHodge_of_nontrivial_phantom_of_hironaka`).
-   - Son olarak `phantom_eq_zero_iff_no_pure_mm_substructure_in_pullbackKernel` ile
-     `Phantom_{2m}(X) = 0`'ın tam olarak `K(X)` içinde saf `(m, m)` Hodge alt-yapısı bulunmaması
-     (yani salt lineer/Hodge aksiyomlarının tek başına çelişki üretemeyeceği, gerçek bir geometrik
-     döngü/kusur inşası gerektiği) biçimsel olarak izole edilir.
+4. **Minimal Missing Geometric/Analytic Frontier (`SECTION 4`)**:
+   - Under Hironaka resolution of singularities (`HasSmoothResolutionOfMiddleCycles`), every phantom
+     class is orthogonal to all algebraic cycles (`Alg^m(X) ⊥ Phantom_{2m}(X)`), so any nonzero
+     `α ∈ Phantom_{2m}(X, e)` directly yields a **genuine counterexample** to the formal Clay Hodge
+     Conjecture (`not_clayHodge_of_nontrivial_phantom_of_hironaka`).
+   - Finally, `phantom_eq_zero_iff_no_pure_mm_substructure_in_pullbackKernel` formally isolates that
+     `Phantom_{2m}(X) = 0` is equivalent to the absence of any pure `(m, m)` Hodge substructure inside
+     `K(X)` (meaning pure linear/Hodge axioms alone cannot yield a contradiction, and a genuine
+     geometric cycle/defect construction is required).
 -/
 
 @[expose] public section
@@ -832,7 +830,7 @@ private theorem pva_exists_orthogonal_basis_of_nondegenerate_symm {V : Type*} [A
 
 end LocalHelpers
 
--- === BÖLÜM 1: Pullback Çekirdeği K(X), Saf Aşkın Kafes T_{tr}(X) ve H^{2m,0} Duvarı ===
+-- === SECTION 1: Pullback Kernel K(X), Pure Transcendental Lattice T_{tr}(X), and H^{2m,0} Wall ===
 
 section PullbackKernelAndTranscendentalDiagonal
 
@@ -1888,7 +1886,7 @@ theorem transcendentalSubtractedDiagonal_split_iff_phantom_zero {X : Scheme.{u}}
 
 end PullbackKernelAndTranscendentalDiagonal
 
--- === BÖLÜM 2: X × X Öz-Yükseltmesi (α ⊠ α), Yazışma Eşleşmesi ve Baskın-Destek Katılığı ===
+-- === SECTION 2: X × X Self-Lift (α ⊠ α), Correspondence Pairing, and Dominant-Support Rigidity ===
 
 section ProductSelfLiftAndSupportRigidity
 
@@ -2122,7 +2120,7 @@ theorem phantom_selfExternalProd_detected_by_diagonal_and_pos {X : Scheme.{u}} {
 
 end ProductSelfLiftAndSupportRigidity
 
--- === BÖLÜM 3: Baskın Morfizma ve Patlatma (Blow-Up) Katılığı ===
+-- === SECTION 3: Dominant Morphism and Blow-Up Rigidity ===
 
 section DominantMorphismAndBlowUpRigidity
 
@@ -2331,7 +2329,7 @@ theorem phantomProjector_zero_of_dominated_by_diagonalDecomp {W X : Scheme.{u}} 
 
 end DominantMorphismAndBlowUpRigidity
 
--- === BÖLÜM 4: Minimal Eksik Geometrik/Analitik Sınır (Hironaka & Hayalet-Cebirsellik Ayrımı) ===
+-- === SECTION 4: Minimal Missing Geometric/Analytic Frontier (Hironaka & Phantom-Algebraicity Separation) ===
 
 section MinimalMissingGeometricFrontier
 

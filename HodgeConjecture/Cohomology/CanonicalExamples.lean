@@ -37,7 +37,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u
 
--- === BÖLÜM 1: `ℙ^N_ℂ` Hiperdüzlem Kesişim Operatörü ===
+-- === SECTION 1: `ℙ^N_ℂ` Hyperplane Intersection Operator ===
 
 /-- `ℚ`-linear embedding `q ↦ q • [η]` into `RationalCodimCycle X p` for a fixed codimension-`p`
 point `η : X`. -/
@@ -131,7 +131,7 @@ theorem projSpace_cycleClassMap_hyperplaneIntersectStep (N p : ℕ)
         (toSpecC := projSpaceToSpecC.{u} N) (by omega : 2 * N < 2 * (p + 1))
     exact Subsingleton.elim _ _
 
--- === BÖLÜM 2: Somut `ℙ¹_ℂ` ve `ℙ²_ℂ` Örnekleri (Sıfır-Serbest-Alan Boşluksuzluk Denetimi) ===
+-- === SECTION 2: Concrete `ℙ¹_ℂ` and `ℙ²_ℂ` Examples (Zero-Free-Field Gaplessness Audit) ===
 
 /-- **Vacuity Exclusion Check 1 (`dim_ℚ H²_sing(ℂℙ¹, ℚ) = 1`)**:
 the second rational singular cohomology of `ℙ¹_ℂ(ℂ)` has exact dimension `1`. -/

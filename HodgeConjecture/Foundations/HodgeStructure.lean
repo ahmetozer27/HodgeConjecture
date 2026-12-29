@@ -48,7 +48,7 @@ open scoped TensorProduct
 
 namespace HodgeConjecture
 
--- === BÖLÜM 1: Kompleksleştirme (ℂ ⊗_ℚ V) ve Kompleks Eşlenik ===
+-- === SECTION 1: Complexification (ℂ ⊗_ℚ V) and Complex Conjugation ===
 
 /-- The complexification `ℂ ⊗[ℚ] V` of a `ℚ`-vector space `V`. -/
 abbrev Complexification (V : Type*) [AddCommGroup V] [Module ℚ V] : Type _ :=
@@ -99,7 +99,7 @@ lemma complexificationConj_complexificationMap {V : Type*} [AddCommGroup V] [Mod
     complexificationConj V (complexificationMap V v) = complexificationMap V v := by
   simp
 
--- === BÖLÜM 2: Saf ℚ-Hodge Yapısı, Hodge Filtrasyonu ve Hodge Sınıfları ===
+-- === SECTION 2: Pure ℚ-Hodge Structure, Hodge Filtration, and Hodge Classes ===
 
 /-- A pure `ℚ`-Hodge structure of integer weight `k`.
 
@@ -171,7 +171,7 @@ lemma complexificationMap_mem_hodgeFiltration_of_mem_hodgeClasses {p : ℤ}
 
 end PureHodgeStructure
 
--- === BÖLÜM 3: Hodge Morfizmaları (Hodge Sınıflarını Koruyan Dönüşümler) ===
+-- === SECTION 3: Hodge Morphisms (Maps Preserving Hodge Classes) ===
 
 /-- A morphism of pure `ℚ`-Hodge structures of the same weight `k`. -/
 structure HodgeMorphism {k : ℤ} (V W : PureHodgeStructure k) where
@@ -219,7 +219,7 @@ def restrictHodgeClasses {p : ℤ} {V W : PureHodgeStructure (2 * p)}
 
 end HodgeMorphism
 
--- === BÖLÜM 4: Tate Hodge Yapısı ℚ(-p) ve Hodge Sınıflarının Karakterizasyonu ===
+-- === SECTION 4: Tate Hodge Structure ℚ(-p) and Characterization of Hodge Classes ===
 
 /-- The 1-dimensional Tate Hodge structure `ℚ(-p)` of weight `2p`, concentrated in
 bidegree `(p, p)`. -/

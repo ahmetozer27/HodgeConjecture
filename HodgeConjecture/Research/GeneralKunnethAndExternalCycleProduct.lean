@@ -10,24 +10,24 @@ public import Mathlib.RingTheory.Jacobson.Ring
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 /-!
-# Faz 45B: Evrensel Pürüzsüz-Projektif Künneth İzomorfizması ve Dış Cebirsel Döngü Çarpımı
+# Phase 45B: Universal Smooth-Projective Künneth Isomorphism and External Algebraic Cycle Product
 
-Bu modül, **sıfır yeni `structure`**, **sıfır özel `axiom`** ve **sıfır `sorry`** ile her
-pürüzsüz kompleks projektif varyete çifti `(X^{d₁}, Y^{d₂})` için iki temel evrensel teoremi
-kanıtlar:
+With **zero new `structure`s**, **zero custom `axiom`s**, and **zero `sorry`s**, this module proves
+two fundamental universal theorems for every pair of smooth complex projective varieties
+`(X^{d₁}, Y^{d₂})`:
 
-1. **Evrensel Rasyonel Künneth İzomorfizması ve Hodge Bidegree Uyumluluğu (`BÖLÜM 1`)**:
-   - `smoothProjective_prod_finrank_eq`: İyi-örtü `C^∞` de Rham Mayer–Vietoris Beş Lemması ile
+1. **Universal Rational Künneth Isomorphism and Hodge Bidegree Compatibility (`SECTION 1`)**:
+   - `smoothProjective_prod_finrank_eq`: Via the good-cover `C^∞` de Rham Mayer–Vietoris Five Lemma,
      `b_k(X × Y) = ∑_{a + b = k} b_a(X) · b_b(Y)`.
-   - `smoothProjective_kunnethMap_injective`: Fubini izi (`smoothProjective_traceTop_prod_cup`) ve
-     Poincaré ikiliği dejenere-olmazlığı ile `Φ_k^ℚ` enjektifliği.
+   - `smoothProjective_kunnethMap_injective`: Injectivity of `Φ_k^ℚ` via Fubini trace
+     (`smoothProjective_traceTop_prod_cup`) and non-degeneracy of Poincaré duality.
    - `smoothProjective_kunneth_bijective` & `smoothProjective_kunneth_equiv`:
      `H^k(X × Y, ℚ) ≃ₗ[ℚ] ⨁_{a + b = k} H^a(X, ℚ) ⊗_ℚ H^b(Y, ℚ)`.
-   - `smoothProjective_kunneth_hodgePiece_eq`: Künneth altında tam `(r, s)`-Hodge bidegree
-     ayrışımı `H^{r, k - r}(X × Y) = ⨁_{a, r₁} H^{r₁, a - r₁}(X) boxtimes H^{r - r₁, …}(Y)`.
-2. **Nullstellensatz İntegrallik ve Koşulsuz Dış Cebirsel Döngü Çarpımı (`BÖLÜM 2`)**:
-   - `tensorProduct_isDomain_of_finiteType_isAlgClosed`: Mathlib `IsJacobsonRing` + Zariski Lemması
-     ile sonlu-üretilmiş `ULift ℂ`-tamlık bölgelerinin tensör çarpımının tamlık bölgesi olması.
+   - `smoothProjective_kunneth_hodgePiece_eq`: Full `(r, s)`-Hodge bidegree decomposition under
+     Künneth `H^{r, k - r}(X × Y) = ⨁_{a, r₁} H^{r₁, a - r₁}(X) boxtimes H^{r - r₁, …}(Y)`.
+2. **Nullstellensatz Integrality and Unconditional External Algebraic Cycle Product (`SECTION 2`)**:
+   - `tensorProduct_isDomain_of_finiteType_isAlgClosed`: The tensor product of finitely generated
+     `ULift ℂ`-integral domains is an integral domain via Mathlib `IsJacobsonRing` + Zariski's Lemma.
    - `irreducibleCycleClass_prod_eq_externalProd`:
      `cl_{p + q}([Z₁ × Z₂]) = pr₁^*(cl_p([Z₁])) ⌣ pr₂^*(cl_q([Z₂]))`.
    - `externalProd_mem_canonicalAlgebraicClasses`, `prodFst_pullback_mem_canonicalAlgebraicClasses`,
@@ -47,7 +47,7 @@ universe u
 
 namespace HodgeConjecture.Research
 
--- === BÖLÜM 1A: Kaydırılmış / Çarpım Kozincir Kompleksleri ve Reel C^∞ Dış Çarpım ===
+-- === SECTION 1A: Shifted / Product Cochain Complexes and Real C^∞ External Product ===
 
 section ShiftedAndPiCochainComplexes
 
@@ -506,7 +506,7 @@ private def realPullbackCochainHom {E₁ E₂ : Type}
 
 end ShiftedAndPiCochainComplexes
 
--- === BÖLÜM 1B: İyi-Örtü C^∞ de Rham Künneth İzomorfizması ve Betti Çarpım Formülü ===
+-- === SECTION 1B: Good-Cover C^∞ de Rham Künneth Isomorphism and Betti Product Formula ===
 
 section GoodCoverDeRhamKunneth
 
@@ -2609,7 +2609,7 @@ theorem smoothProjective_prod_finrank_eq {X Y : Scheme.{u}} {d₁ d₂ : ℕ}
 
 end GoodCoverDeRhamKunneth
 
--- === BÖLÜM 1C: Evrensel Rasyonel Künneth İzomorfizması ve Hodge Bidegree Uyumluluğu ===
+-- === SECTION 1C: Universal Rational Künneth Isomorphism and Hodge Bidegree Compatibility ===
 
 section UniversalRationalKunneth
 
@@ -4040,14 +4040,14 @@ theorem smoothProjective_kunneth_hodgePiece_eq {X Y : Scheme.{u}} {d₁ d₂ : �
 
 end UniversalRationalKunneth
 
--- === BÖLÜM 2A: Nullstellensatz İntegrallik ve Z₁ ×_ℂ Z₂ Eşboyut / Pürüzsüz Konum Teorisi ===
+-- === SECTION 2A: Nullstellensatz Integrality and Z₁ ×_ℂ Z₂ Codimension / Smooth Locus Theory ===
 
 section SubvarietyProductGeometry
 
-/-- **NULLSTELLENSATZ TENSÖR ÇARPIMI TAMLIK BÖLGESİ TEOREMİ
+/-- **NULLSTELLENSATZ TENSOR PRODUCT INTEGRAL DOMAIN THEOREM
 (`tensorProduct_isDomain_of_finiteType_isAlgClosed`)**:
-Cebirsel kapalı bir `K` cismi üzerinde sonlu-üretilmiş herhangi iki `K`-tamlık bölgesi `A, B` için
-tensör çarpımı `A ⊗[K] B` bir tamlık bölgesidir (`IsDomain`)! -/
+For any two finitely generated `K`-integral domains `A, B` over an algebraically closed field `K`,
+the tensor product `A ⊗[K] B` is an integral domain (`IsDomain`)! -/
 theorem tensorProduct_isDomain_of_finiteType_isAlgClosed
     {K : Type u} [Field K] [IsAlgClosed K]
     {A B : Type u} [CommRing A] [IsDomain A] [Algebra K A] [Algebra.FiniteType K A]
@@ -4264,9 +4264,9 @@ private lemma affineOpenProd_isIntegral {Z₁ Z₂ : Scheme.{u}}
     (pullbackSpecIso (ULift.{u} ℂ) Γ(Z₁, U₁) Γ(Z₂, U₂))
   exact IsIntegral.of_isIso eIso.inv
 
-/-- **İNTİGRAL `ℂ`-VARYETELERİN ÇARPIMI İNTİGRALDİR (`fiberProd_isIntegral_of_isIntegral`)**:
-`Spec ℂ` üzerinde yerel sonlu tipte herhangi iki integral şema `Z₁, Z₂` için lif çarpımı
-`Z₁ ×_{Spec ℂ} Z₂` indirgenemez, indirgenmiş ve integraldir (`IsIntegral`)! -/
+/-- **PRODUCT OF INTEGRAL `ℂ`-VARIETIES IS INTEGRAL (`fiberProd_isIntegral_of_isIntegral`)**:
+For any two integral schemes `Z₁, Z₂` locally of finite type over `Spec ℂ`, the fiber product
+`Z₁ ×_{Spec ℂ} Z₂` is irreducible, reduced, and integral (`IsIntegral`)! -/
 theorem fiberProd_isIntegral_of_isIntegral {Z₁ Z₂ : Scheme.{u}}
     (f₁ : Z₁ ⟶ SpecComplex.{u}) (f₂ : Z₂ ⟶ SpecComplex.{u})
     [IsIntegral Z₁] [IsIntegral Z₂]
@@ -4855,7 +4855,7 @@ theorem subvarietyProd_coheight_and_smoothLocus {X Y : Scheme.{u}} {d₁ d₂ p 
 
 end SubvarietyProductGeometry
 
--- === BÖLÜM 2B: Kompakt-Destekli Fubini, `[Z₁ × Z₂] = [Z₁] ⊠ [Z₂]` ve Dış Döngü Çarpımı ===
+-- === SECTION 2B: Compactly Supported Fubini, `[Z₁ × Z₂] = [Z₁] ⊠ [Z₂]`, and External Cycle Product ===
 
 section ExternalCycleProduct
 
@@ -4878,9 +4878,9 @@ private lemma cinfFormEquivReal_castDeg {n k₁ k₂ : ℕ} (hk : k₁ = k₂) {
       realFormCastDeg hk (cinfFormEquivReal n M k₁ α) := by
   subst hk; rfl
 
-/-- **KOMPAKT-DESTEKLİ ÇARPIM MANİFOLDU FUBİNİ TEOREMİ (`compactManifoldIntegral_prod_wedge`)**:
-Kompakt olması gerekmeyen herhangi iki Hausdorff kompleks manifold `M₁` (`m₁`), `M₂` (`m₂`) ve
-kompakt-destekli üst formlar `α₁, α₂` için:
+/-- **COMPACTLY SUPPORTED PRODUCT MANIFOLD FUBINI THEOREM (`compactManifoldIntegral_prod_wedge`)**:
+For any two (not necessarily compact) Hausdorff complex manifolds `M₁` (`m₁`), `M₂` (`m₂`) and
+compactly supported top forms `α₁, α₂`:
 `∫_{M₁ × M₂} π₁^* α₁ ∧ π₂^* α₂ = (∫_{M₁} α₁) * (∫_{M₂} α₂)`. -/
 theorem compactManifoldIntegral_prod_wedge {m₁ m₂ : ℕ} {M₁ M₂ : Type*}
     [TopologicalSpace M₁] [ChartedSpace (Fin m₁ → ℂ) M₁] [IsManifold (𝓘(ℂ, Fin m₁ → ℂ)) ω M₁]
@@ -6130,9 +6130,9 @@ private lemma subvarietySmoothIntegral_prod_wedge_eq_mul {X Y : Scheme.{u}} {d�
 
 set_option maxHeartbeats 600000 in
 -- Three-case Künneth pairing proof combining de Rham comparison and off-singular compact lifting.
-/-- **KOŞULSUZ DIŞ DÖNGÜ ÇARPIMI KİMLİĞİ (`irreducibleCycleClass_prod_eq_externalProd`)**:
-**HER** pürüzsüz kompleks projektif `X^{d₁}`, `Y^{d₂}` ve **HER** indirgenemez kapalı altvaryete
-`Z₁ = closure {η₁}` (eşboyut `p`), `Z₂ = closure {η₂}` (eşboyut `q`) için:
+/-- **UNCONDITIONAL EXTERNAL CYCLE PRODUCT IDENTITY (`irreducibleCycleClass_prod_eq_externalProd`)**:
+For **EVERY** smooth complex projective `X^{d₁}`, `Y^{d₂}` and **EVERY** irreducible closed subvariety
+`Z₁ = closure {η₁}` (codimension `p`), `Z₂ = closure {η₂}` (codimension `q`):
 $$\mathrm{cl}_{p + q}([Z_1 \times_{\mathbb{C}} Z_2])
   = \mathrm{pr}_1^*(\mathrm{cl}_p([Z_1])) \smile \mathrm{pr}_2^*(\mathrm{cl}_q([Z_2]))!$$ -/
 theorem irreducibleCycleClass_prod_eq_externalProd {X Y : Scheme.{u}} {d₁ d₂ p q : ℕ}
@@ -7110,8 +7110,8 @@ theorem irreducibleCycleClass_prod_eq_externalProd {X Y : Scheme.{u}} {d₁ d₂
         rw [hpb0]
         exact subvarietySmoothIntegral_zero η₁₂ hη₁₂
 
-/-- **DIŞ CEBİRSEL DÖNGÜ ÇARPIMI KAPALILIĞI (`externalProd_mem_canonicalAlgebraicClasses`)**:
-Her `X^{d₁}, Y^{d₂}` ve her `α ∈ Alg^p(X)`, `β ∈ Alg^q(Y)` için:
+/-- **CLOSURE UNDER EXTERNAL ALGEBRAIC CYCLE PRODUCT (`externalProd_mem_canonicalAlgebraicClasses`)**:
+For every `X^{d₁}, Y^{d₂}` and every `α ∈ Alg^p(X)`, `β ∈ Alg^q(Y)`:
 `cohomCast _ (pr₁^* α ⌣ pr₂^* β) ∈ Alg^{p + q}(X × Y)`! -/
 theorem externalProd_mem_canonicalAlgebraicClasses {X Y : Scheme.{u}} {d₁ d₂ p q : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
@@ -7179,9 +7179,9 @@ theorem externalProd_mem_canonicalAlgebraicClasses {X Y : Scheme.{u}} {d₁ d₂
   · rw [dite_eq_right_of_eq_false (eq_false hη₁), map_zero, LinearMap.zero_apply, map_zero]
     exact Submodule.zero_mem _
 
-/-- **BİRİNCİ İZDÜŞÜM GERİ-ÇEKMESİ CEBİRSELLİĞİ**
+/-- **ALGEBRAICITY OF THE FIRST PROJECTION PULLBACK**
 (`prodFst_pullback_mem_canonicalAlgebraicClasses`):
-Her `X^{d₁}, Y^{d₂}`, her `p : ℕ` ve her `α ∈ Alg^p(X)` için `pr₁^* α ∈ Alg^p(X × Y)`! -/
+For every `X^{d₁}, Y^{d₂}`, every `p : ℕ`, and every `α ∈ Alg^p(X)`, `pr₁^* α ∈ Alg^p(X × Y)`! -/
 theorem prodFst_pullback_mem_canonicalAlgebraicClasses {X Y : Scheme.{u}} {d₁ d₂ p : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]
@@ -7210,8 +7210,8 @@ theorem prodFst_pullback_mem_canonicalAlgebraicClasses {X Y : Scheme.{u}} {d₁ 
     exact rationalSingularCupProduct_one_right _ (2 * p) _
   rwa [heq] at hmem
 
-/-- **İKİNCİ İZDÜŞÜM GERİ-ÇEKMESİ CEBİRSELLİĞİ (`prodSnd_pullback_mem_canonicalAlgebraicClasses`)**:
-Her `X^{d₁}, Y^{d₂}`, her `q : ℕ` ve her `β ∈ Alg^q(Y)` için `pr₂^* β ∈ Alg^q(X × Y)`! -/
+/-- **ALGEBRAICITY OF THE SECOND PROJECTION PULLBACK (`prodSnd_pullback_mem_canonicalAlgebraicClasses`)**:
+For every `X^{d₁}, Y^{d₂}`, every `q : ℕ`, and every `β ∈ Alg^q(Y)`, `pr₂^* β ∈ Alg^q(X × Y)`! -/
 theorem prodSnd_pullback_mem_canonicalAlgebraicClasses {X Y : Scheme.{u}} {d₁ d₂ q : ℕ}
     {toSpecX : X ⟶ SpecComplex.{u}} {toSpecY : Y ⟶ SpecComplex.{u}}
     [SmoothOfRelativeDimension d₁ toSpecX] [SmoothOfRelativeDimension d₂ toSpecY]

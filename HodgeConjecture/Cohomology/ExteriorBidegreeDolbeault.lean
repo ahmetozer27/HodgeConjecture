@@ -59,7 +59,7 @@ open scoped Manifold ContDiff DirectSum
 
 universe u
 
--- === BÖLÜM 1: Noktasal Dış Çarpım (altWedge), Çekme, Değişme ve Birleşme ===
+-- === SECTION 1: Pointwise Exterior Product (altWedge), Pullback, Commutativity, and Associativity ===
 
 /-- Reindexing continuous alternating maps along an equality of degrees `m = n` via `finCongr h`. -/
 def altDomCast {N m n : ℕ} (h : m = n) :
@@ -761,7 +761,7 @@ theorem altWedge_assoc {N p q r : ℕ}
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
   exact mul_left_cancel₀ hden (hLHS.trans hRHS.symm)
 
--- === BÖLÜM 2: Öklid Dereceli Leibniz Kuralı d(α ∧ β) = dα ∧ β + (-1)^p (α ∧ dβ) ===
+-- === SECTION 2: Euclidean Graded Leibniz Rule d(α ∧ β) = dα ∧ β + (-1)^p (α ∧ dβ) ===
 
 /-- Uniform bijection `Fin (m + 1) × Perm (Fin m) ≃ Perm (Fin (m + 1))` mapping `(i, σ)` to the
 permutation sending `0 ↦ i` and `k.succ ↦ i.succAbove (σ k)`, with exact sign `(-1)^i * sign σ`. -/
@@ -1250,7 +1250,7 @@ theorem extDeriv_smul_real_fun {N k : ℕ}
     ContinuousAlternatingMap.smul_apply, altDomCast_apply, altDomCast_apply, altDomCast_apply]
   congr 1
 
--- === BÖLÜM 3: Global Dış Çarpım (globalWedge), Eşlenik (conjForm) & Global Leibniz Kuralı ===
+-- === SECTION 3: Global Exterior Product (globalWedge), Conjugation (conjForm) & Global Leibniz Rule ===
 
 namespace SmoothDifferentialForm
 
@@ -1594,7 +1594,7 @@ def fubiniStudyVolumeForm (N : ℕ) :
     SmoothDifferentialForm N (ComplexPoints (projSpaceToSpecC.{u} N)) (2 * N) :=
   ((N.factorial : ℂ)⁻¹) • fubiniStudyPower.{u} N N
 
--- === BÖLÜM 4: Keyfi (p, q)-Bidegree Ayrışımı (Ω^k(M) = ⨁_{p+q=k} Ω^{p,q}(M)) ===
+-- === SECTION 4: Arbitrary (p, q)-Bidegree Decomposition (Ω^k(M) = ⨁_{p+q=k} Ω^{p,q}(M)) ===
 
 /-- Weight factor `∏_{j ∈ T} (if j ∈ S then -i else i)` for the `(p, q)`-slot projector. -/
 def slotScale {k : ℕ} (S T : Finset (Fin k)) : ℂ :=
@@ -2757,7 +2757,7 @@ theorem bidegreeForms_one_zero_eq_ZeroOneForms (N : ℕ) (M : Type*)
     simp only [Nat.sub_zero, pow_zero, pow_one, one_mul, Complex.real_smul, hconj]
     ring
 
--- === BÖLÜM 5: Tüm Derecelerde Global ∂, ∂̄, d = ∂ + ∂̄ ve DolbeaultComplexPackage ===
+-- === SECTION 5: Global ∂, ∂̄, d = ∂ + ∂̄ in All Degrees and DolbeaultComplexPackage ===
 
 /-- **Key Integrability Lemma (`d(Ω^{p, q}) ⊆ Ω^{p+1, q} ⊕ Ω^{p, q+1}`)**:
 if `α` is a smooth `(p, k - p)`-form (`p ≤ k`), then its exterior derivative `d α` decomposes
@@ -3179,7 +3179,7 @@ def complexManifoldDolbeaultPackage (N : ℕ) (M : Type u)
     simp only [LinearMap.add_apply, LinearMap.comp_apply, DirectSum.toModule_lof,
       LinearMap.zero_apply, ← map_add, (globalDolbeault_identities α).2.2, map_zero]
 
--- === BÖLÜM 6: Holomorfik Geri-Çekim (pullbackForm) & Projektif Alt-Manifold Kähler Formu ===
+-- === SECTION 6: Holomorphic Pullback (pullbackForm) & Projective Submanifold Kähler Form ===
 
 /-- A holomorphic (`ContMDiff ω`) map between complex manifolds `M₁` (dim `n`) and `M₂`
 (dim `N`). -/

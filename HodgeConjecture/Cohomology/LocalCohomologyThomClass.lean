@@ -55,7 +55,7 @@ universe u
 
 namespace HodgeConjecture.Cohomology
 
--- === BÖLÜM 1: Bağıl Tekil Zincirler, Homoloji, Cisim İkiliği, Üçlü & Açık MV Dizileri ===
+-- === SECTION 1: Relative Singular Chains, Homology, Field Duality, Triple & Open MV Sequences ===
 
 namespace SimplexFamily
 
@@ -631,7 +631,7 @@ theorem relativeHomology_exists_finite_subcover {ι : Type*} (U : ι → Opens M
 
 end RelativeHomologyAndDuality
 
--- === BÖLÜM 1B: Açık Alt Küme Üçlü Kısa Tam Dizisi & Açık Örtü Bağıl Mayer–Vietoris ===
+-- === SECTION 1B: Open Subset Triple Short Exact Sequence & Open Cover Relative Mayer–Vietoris ===
 
 section OpenTripleAndRelativeOpenMV
 
@@ -1169,7 +1169,7 @@ end OpenTripleAndRelativeOpenMV
 
 end SimplexFamily
 
--- === BÖLÜM 2: Çarpım Kutusu, Altmanifold & Katmanlı Bağıl Kohomoloji Sıfırlanması ===
+-- === SECTION 2: Product Box, Submanifold & Stratified Relative Cohomology Vanishing ===
 
 section ProductBoxAndStratifiedVanishing
 
@@ -2434,7 +2434,7 @@ theorem zariskiClosed_relativeCohomology_subsingleton {X : Scheme.{u}} {d c : �
 
 end ProductBoxAndStratifiedVanishing
 
--- === BÖLÜM 3: Tekil Küme Eksizyonu, Yerel Thom Sınıfları ve Global Çevrim Sınıfı ===
+-- === SECTION 3: Singular Locus Excision, Local Thom Classes, and Global Cycle Class ===
 
 section ExcisionAndFiberPoincare
 
@@ -4427,7 +4427,7 @@ theorem fiberBox_exact_of_integral_zero :
 
 end ExcisionAndFiberPoincare
 
--- === BÖLÜM 3B: Grafik-Dışbükey Açıklarda H*_c,dR ve Standart Holomorf ℚ-Thom Sınıfı ===
+-- === SECTION 3B: H*_c,dR on Chart-Convex Open Sets and the Standard Holomorphic ℚ-Thom Class ===
 
 section ChartConvexCompactDeRhamAndThom
 
@@ -5814,7 +5814,7 @@ theorem chartConvex_compactDeRham_props {d : ℕ} {M : Type u} [TopologicalSpace
 
 end ChartConvexCompactDeRhamAndThom
 
--- === BÖLÜM 3B: Standart Top ℚ-Thom Sınıfı ve Holomorfik Geri-Çekme Değişmezliği ===
+-- === SECTION 3B: Standard Top ℚ-Thom Class and Holomorphic Pullback Invariance ===
 
 section StandardBallThomClass
 
@@ -8398,7 +8398,7 @@ theorem stdBallThomClass_holomorphic_pullback (p' : ℕ) {r₁ r₂ : ℝ}
 
 end StandardBallThomClass
 
--- === BÖLÜM 3C: Açık Örtü Yapıştırma, Yerel Thom Sınıfı & İndirgenemez Çevrim Sınıfı ===
+-- === SECTION 3C: Open Cover Gluing, Local Thom Class & Irreducible Cycle Class ===
 
 section LocalSubmanifoldThomAndGlobalCycleClass
 
