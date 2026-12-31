@@ -41,7 +41,7 @@ CMD ["sh", "-c", "python3 scripts/verify_all.py --mode verify && python3 scripts
 # ==============================================================================
 # Stage 2: Full Lean 4 + Mathlib4 Kernel Verification Environment
 # ==============================================================================
-FROM ubuntu:24.04 AS lean
+FROM ubuntu:26.04 AS lean
 
 ENV DEBIAN_FRONTEND=noninteractive \
     ELAN_HOME=/opt/elan \
