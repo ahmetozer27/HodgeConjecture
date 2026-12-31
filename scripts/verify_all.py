@@ -278,6 +278,7 @@ def run_source_and_hygiene_audit(strict_no_sorry=True):
     path_like_re = re.compile(r"(/|\.(md|lean|py|cpp|cu|txt|toml|json|yml|yaml|png|gif|svg|html|sh|ps1|cff)$)", re.I)
     md_files = (
         [p for p in (ROOT / "README.md", ROOT / "AUDIT_REPORT.md", ROOT / "CONTRIBUTING.md", ROOT / "SECURITY.md") if p.is_file()]
+        + sorted((ROOT / "docs").glob("*.md"))
         + sorted((ROOT / "reports").glob("*.md"))
         + sorted((ROOT / "scripts/verification").rglob("README.md"))
     )

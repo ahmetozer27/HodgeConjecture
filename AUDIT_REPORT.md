@@ -243,9 +243,9 @@ $ python3 scripts/verify_all.py --mode audit --strict-no-sorry
   Security files scanned:   373
   Trojan-Source BiDi hits:  0
   Banned binary hits:       0
-  Markdown docs checked:    74
+  Markdown docs checked:    76
   Local-path leaks:         0
-  Relative links valid:     473/473
+  Relative links valid:     475/475
 
 >>> [AUDIT] SOURCE & REPOSITORY HYGIENE AUDIT PASSED 100%! <<<
 ```
