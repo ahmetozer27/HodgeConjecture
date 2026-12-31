@@ -143,7 +143,7 @@ def main():
     t1v = 0.7 + 0.0j
     p18_at_t1 = sp.Poly(P18.subs(t1, sp.Rational(7, 10)), y)
     y_roots = np.roots([complex(c) for c in p18_at_t1.all_coeffs()])
-    yv = max(y_roots, key=lambda z: abs(z.imag))
+    yv = max(y_roots, key=lambda z: (round(abs(z.imag), 9), -z.imag))
     t2v = yv ** (1.0 / 3.0)
     r1 = np.roots([complex(c) for c in sp.Poly(eq_I.as_expr().subs({t1: t1v, y: yv}), s).all_coeffs()])
     r2 = np.roots([complex(c) for c in sp.Poly(eq_II.as_expr().subs({t1: t1v, y: yv}), s).all_coeffs()])
