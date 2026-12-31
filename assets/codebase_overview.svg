@@ -34,13 +34,13 @@
   <rect x="177.8" y="68" width="143.0" height="74" rx="10" fill="#111d36" stroke="#1f3358" stroke-width="1" />
   <rect x="177.8" y="68" width="143.0" height="3" rx="1.5" fill="#a78bfa" />
   <text x="188.8" y="87" fill="#8fa5c7" font-size="9.2" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">LINES OF CODE</text>
-  <text x="188.8" y="114" fill="#f8fafc" font-size="20" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">451,910</text>
-  <text x="188.8" y="132" fill="#a78bfa" font-size="9.0" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">13,063 total declarations</text>
+  <text x="188.8" y="114" fill="#f8fafc" font-size="20" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">451,839</text>
+  <text x="188.8" y="132" fill="#a78bfa" font-size="9.0" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">13,034 total declarations</text>
   <rect x="331.6" y="68" width="143.0" height="74" rx="10" fill="#111d36" stroke="#1f3358" stroke-width="1" />
   <rect x="331.6" y="68" width="143.0" height="3" rx="1.5" fill="#34d399" />
   <text x="342.6" y="87" fill="#8fa5c7" font-size="9.2" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">PROVED THEOREMS</text>
-  <text x="342.6" y="114" fill="#f8fafc" font-size="20" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">7,643</text>
-  <text x="342.6" y="132" fill="#34d399" font-size="9.0" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">2,765 thms · 4,878 lemmas</text>
+  <text x="342.6" y="114" fill="#f8fafc" font-size="20" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">7,641</text>
+  <text x="342.6" y="132" fill="#34d399" font-size="9.0" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">2,763 thms · 4,878 lemmas</text>
   <rect x="485.4" y="68" width="143.0" height="74" rx="10" fill="#111d36" stroke="#1f3358" stroke-width="1" />
   <rect x="485.4" y="68" width="143.0" height="3" rx="1.5" fill="#fbbf24" />
   <text x="496.4" y="87" fill="#8fa5c7" font-size="9.2" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">KERNEL AXIOMS</text>
@@ -72,7 +72,7 @@
   <circle cx="164.0" cy="300.0" r="82.0" fill="none" stroke="#2dd4bf" stroke-width="26" stroke-dasharray="2.16 513.06" stroke-dashoffset="-511.26" transform="rotate(-90 164.0 300.0)" />
   <text x="164" y="295" text-anchor="middle" fill="#f8fafc" font-size="25" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">233</text>
   <text x="164" y="313" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" letter-spacing="0.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">LEAN 4 FILES</text>
-  <text x="164" y="329" text-anchor="middle" fill="#8fa5c7" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">451.9K LOC</text>
+  <text x="164" y="329" text-anchor="middle" fill="#8fa5c7" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">451.8K LOC</text>
 
   <!-- Divider -->
   <line x1="314" y1="172" x2="314" y2="408" stroke="#1b2d50" stroke-width="1" />
@@ -83,22 +83,22 @@
   <text x="348" y="202" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Research/</text>
   <rect x="468" y="191" width="212" height="10" rx="5" fill="#162440" />
   <rect x="468" y="191" width="212.0" height="10" rx="5" fill="#38bdf8" />
-  <text x="692" y="202" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">155 files · 250,002 LOC (55.3%)</text>
+  <text x="692" y="202" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">155 files · 249,939 LOC (55.3%)</text>
   <circle cx="336" cy="231" r="4.5" fill="#a78bfa" />
   <text x="348" y="235" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Cohomology/</text>
   <rect x="468" y="224" width="212" height="10" rx="5" fill="#162440" />
   <rect x="468" y="224" width="144.3" height="10" rx="5" fill="#a78bfa" />
-  <text x="692" y="235" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"> 44 files · 170,214 LOC (37.7%)</text>
+  <text x="692" y="235" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"> 44 files · 170,209 LOC (37.7%)</text>
   <circle cx="336" cy="264" r="4.5" fill="#34d399" />
   <text x="348" y="268" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">DefectAlgebra/</text>
   <rect x="468" y="257" width="212" height="10" rx="5" fill="#162440" />
   <rect x="468" y="257" width="13.0" height="10" rx="5" fill="#34d399" />
-  <text x="692" y="268" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"> 19 files ·  15,373 LOC ( 3.4%)</text>
+  <text x="692" y="268" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"> 19 files ·  15,371 LOC ( 3.4%)</text>
   <circle cx="336" cy="297" r="4.5" fill="#fbbf24" />
   <text x="348" y="301" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Tests/</text>
   <rect x="468" y="290" width="212" height="10" rx="5" fill="#162440" />
   <rect x="468" y="290" width="8.1" height="10" rx="5" fill="#fbbf24" />
-  <text x="692" y="301" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">  3 files ·   9,532 LOC ( 2.1%)</text>
+  <text x="692" y="301" fill="#cbd5e1" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">  3 files ·   9,531 LOC ( 2.1%)</text>
   <circle cx="336" cy="330" r="4.5" fill="#f472b6" />
   <text x="348" y="334" fill="#e2ecfa" font-size="12" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Cycles/</text>
   <rect x="468" y="323" width="212" height="10" rx="5" fill="#162440" />

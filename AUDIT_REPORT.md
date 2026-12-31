@@ -31,7 +31,7 @@ def ClayMillenniumHodgeConjecture : Prop :=
 
 > **Zero-Free-Field & Zero-Packaged-Wrapper Guarantee:** There are no free-field wrapper structures
 > or legacy packaged axioms anywhere in the repository; the entire Lean 4 library (`233` files,
-> `451,910` LOC, `7,643` proved theorems & lemmas, `2,454` kernel `#print axioms` checks) operates
+> `451,839` LOC, `7,641` proved theorems & lemmas, `2,454` kernel `#print axioms` checks) operates
 > directly on canonical objects constructed unconditionally from `SmoothOfRelativeDimension d toSpecC`
 > and `IsProjectiveOverSpecC toSpecC`.
 
@@ -221,14 +221,14 @@ def smoothProjective_canonicalTraceTop
     `no_primitive_phantom_of_cohomologicalDiagonalDecomposition`, **`satisfiesClayHodgeConjecture_fourfold_of_cohomologicalDiagonalDecomposition`**, `primitiveMiddleHodgeOrthoBasisData`, `canonicalPrimitiveHodgeProjector_mem_hodgeClasses`, `canonicalPrimitiveHodgeProjector_idempotent`, **`hasRightConiveauOneHodgeProjector_iff_no_fourfold_primitive_phantom`**, **`satisfiesClayHodgeConjecture_fourfold_of_rightConiveauOneHodgeProjector`**, **`not_cohomologicalDiagonalDecomposition_of_topHolomorphicForm_ne_bot`**, **`fermatQuartic_not_cohomologicalDiagonalDecomposition`**, **`canonicalPrimitiveHodgeProjector_baseChange_kills_topHolomorphic`**
   - `HodgeConjecture/Research/HigherDimDefectAndLefschetzPencilFrontier.lean` (1,303 LOC):
     `contractedMiddleCycle_gysinPushforward_eq_zero`, `evenDim_primitive_pullback_ortho_qFactorialTrivial`, **`evenDim_primitive_blind_of_subsingleton_defect`**, **`evenDim_primitive_detection_forces_nontrivial_defect`**, `evenDim_defect_capture_dichotomy`, `noEvenDimPrimitivePhantom_iff_lower_or_defective_of_finrank_H2_eq_one`, **`calabiYau_sixfold_octic_isolation_threshold`**, **`fermatSextic_shiodaAoki_threePlusThree_splitting`**
-- **Extended Frontier Modules (`DefectAlgebra/` 19 modules · 15,373 LOC; `Research/` 155 modules · 250,002 LOC):**
+- **Extended Frontier Modules (`DefectAlgebra/` 19 modules · 15,371 LOC; `Research/` 155 modules · 249,939 LOC):**
   Full index of all 233 Lean 4 modules, formal research closures (Weil 4/6/8-folds, K3×K3 / hyperkähler, Fermat / BDPP, CICY4 / Enriques CY4, symmetry-free $d \ge 6$ sextic core, monodromy-irreducible obstruction no-go lifted onto `Tests/SolutionHarness.lean`), and 62 technical reports (plus 7 cross-platform verification suites) is maintained in [`reports/README.md`](reports/README.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## 3. Axiom, Forbidden-Escape & Supply-Chain Security Audit
 
 ### 3.1 Cross-Platform Audit (`python3 scripts/verify_all.py --mode audit --strict-no-sorry`)
 
-Verified across all **233 Lean 4 source files (`451,910` LOC · `7,643` proved theorems & lemmas · `13,063` total declarations)**:
+Verified across all **233 Lean 4 source files (`451,839` LOC · `7,641` proved theorems & lemmas · `13,034` total declarations)**:
 
 ```text
 $ python3 scripts/verify_all.py --mode audit --strict-no-sorry

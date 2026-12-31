@@ -4,8 +4,8 @@
 ![Mathlib4](https://img.shields.io/badge/Mathlib4-v4.37.0--rc1%20(unmodified)-informational)
 ![Sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![Custom Axioms](https://img.shields.io/badge/custom%20axioms-0-brightgreen)
-![Verified Files](https://img.shields.io/badge/Lean%20files-233%20(451%2C910%20LOC)-teal)
-![Proved Theorems](https://img.shields.io/badge/theorems%20%26%20lemmas-7%2C643-purple)
+![Verified Files](https://img.shields.io/badge/Lean%20files-233%20(451%2C839%20LOC)-teal)
+![Proved Theorems](https://img.shields.io/badge/theorems%20%26%20lemmas-7%2C641-purple)
 ![Reports](https://img.shields.io/badge/technical%20reports-62-blueviolet)
 ![License](https://img.shields.io/badge/License-Apache--2.0-orange)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--0059--8071-A6CE39)](https://orcid.org/0009-0000-0059-8071)
@@ -18,7 +18,7 @@
 > resolution-free local-cohomology Thom cycle-class, unconditional Hard Lefschetz & Hodge–Riemann
 > polarization, functorial Gysin pushforward, `DefectAlgebra`, and global Coniveau-1 /
 > Phantom-Hodge-Class duality infrastructure required to state and investigate it from first
-> principles—verified across **233 Lean 4 source files (451,910 lines of code, 7,643 proved
+> principles—verified across **233 Lean 4 source files (451,839 lines of code, 7,641 proved
 > theorems and lemmas, 2,454 kernel `#print axioms` checks)** with **zero `sorry`**, **zero
 > custom axioms**, **zero `opaque` declarations**, and **zero local patches to Mathlib4**,
 > accompanied by **62 technical reports** and **7 cross-platform computational verification
@@ -143,7 +143,7 @@ principles:
 ## 3. Formalization Pipeline & Repository Architecture
 
 <p align="center">
-  <img src="assets/codebase_overview.svg" alt="HodgeConjecture Lean 4 Codebase Overview: 233 Files, 451,910 LOC, 7,643 Theorems & Lemmas, 2,454 Kernel Axiom Checks" width="900" />
+  <img src="assets/codebase_overview.svg" alt="HodgeConjecture Lean 4 Codebase Overview: 233 Files, 451,839 LOC, 7,641 Theorems & Lemmas, 2,454 Kernel Axiom Checks" width="900" />
 </p>
 
 ### End-to-End Dependency Pipeline
@@ -152,11 +152,11 @@ principles:
 flowchart TD
     F["Foundations/<br/>Pure & Polarized ℚ-Hodge Structures · Semisimplicity · Linear Kähler 𝔰𝔩₂<br/>(5 files · 1,838 LOC)"]
     C["Cycles/<br/>Codim-p Cycles · Proj Projectivity · Canonical X(ℂ) · Singular Base<br/>(4 files · 3,909 LOC)"]
-    M["Cohomology/ (Manifold, Kähler, Elliptic PDEs & Comparison)<br/>Complex Atlas · Stokes · Δ_d = 2Δ_{∂̄} · Sobolev H^s · Good Covers · Hard Lefschetz · cl_p · Coniveau-1<br/>(44 files · 170,214 LOC)"]
+    M["Cohomology/ (Manifold, Kähler, Elliptic PDEs & Comparison)<br/>Complex Atlas · Stokes · Δ_d = 2Δ_{∂̄} · Sobolev H^s · Good Covers · Hard Lefschetz · cl_p · Coniveau-1<br/>(44 files · 170,209 LOC)"]
     S["Statement/ClayHodgeConjecture.lean<br/>SOLE OFFICIAL TARGET: ClayMillenniumHodgeConjecture<br/>Unconditional Spec ℂ & ∀ N ℙ^N_ℂ (635 LOC)"]
-    DA["DefectAlgebra/<br/>ConiveauStarAlgebra · Phantom Idempotent · Peirce · Morita · Künneth Tower<br/>(19 files · 15,373 LOC)"]
+    DA["DefectAlgebra/<br/>ConiveauStarAlgebra · Phantom Idempotent · Peirce · Morita · Künneth Tower<br/>(19 files · 15,371 LOC)"]
     V["Anti-Vacuity, Red-Team & Verification<br/>CanonicalExamples (ℙ¹, ℙ²) · FermatQuarticNonCollapse (K3) · Tests/ (2,454 #print axioms)"]
-    R["Research/<br/>Zero-Free-Field Research Lab: Phantom-Class Duality · Weil 4/6/8-Folds · K3×K3 / HK · Symmetry-Free X_d^4<br/>(155 files · 250,002 LOC)"]
+    R["Research/<br/>Zero-Free-Field Research Lab: Phantom-Class Duality · Weil 4/6/8-Folds · K3×K3 / HK · Symmetry-Free X_d^4<br/>(155 files · 249,939 LOC)"]
 
     F --> C
     C --> M
@@ -175,17 +175,17 @@ flowchart TD
 | :--- | ---: | ---: | ---: | :--- |
 | [`HodgeConjecture/Foundations/`](HodgeConjecture/Foundations/) | 5 | 1,838 | 64 | Pure $\mathbb{Q}$-Hodge structures (`PureHodgeStructure`), Hodge filtration $F^p$, $\mathrm{Hdg}^p(V)$, Tate structures $\mathbb{Q}(-p)$, polarizations & semisimplicity (`exists_hodge_complement`), `HodgeOperations`, `AlmostComplexStructure`, and linear Kähler $\mathfrak{sl}_2$ triples bridged to Mathlib's `IsSl2Triple`. |
 | [`HodgeConjecture/Cycles/`](HodgeConjecture/Cycles/) | 4 | 3,909 | 107 | Arbitrary-codimension rational algebraic cycles $`Z^p(X)_{\mathbb{Q}}`$, projective embeddings into $`\mathbb{P}^N_{\mathbb{C}} = \mathrm{Proj}(\mathbb{C}[X_0,\dots,X_N])`$, embedding-independent canonical analytic space $X(\mathbb{C})$, Mathlib `singularHomologyFunctor` base, and `AlgebraicCycle.degree` / $\mathrm{Spec}\,\mathbb{C}$ basepoint utilities. |
-| [`HodgeConjecture/Cohomology/`](HodgeConjecture/Cohomology/) | 44 | 170,214 | 2,900 | Holomorphic complex manifold atlas on every smooth projective $X(\mathbb{C})$, global $C^\infty$ forms, $(p,q)$-bidegree & Dolbeault operators (`DolbeaultKahlerPackage`), Stokes integration, Hodge star $\star$, global Kähler identities ($\Delta_d = 2\Delta_{\bar{\partial}}$), Fourier–Sobolev elliptic regularity & Fredholm Hodge decomposition, Alexander–Whitney cup product & Hopf–Chern $c_1(\mathcal{O}(1))$, Hessian convex-ball good covers, multiplicative de Rham–singular ring isomorphism, rational fundamental class $[X(\mathbb{C})]$ & Poincaré duality, resolution-free local-cohomology Thom classes & canonical $\mathrm{cl}_p$, unconditional Hard Lefschetz & Hodge–Riemann polarization (`CanonicalHardLefschetz`), functorial Gysin pushforward & Coniveau-1 equivalence (`ConiveauReductionEquiv`), $\mathbb{P}^1/\mathbb{P}^2$ vacuity checks, and Fermat quartic K3 non-collapse. |
+| [`HodgeConjecture/Cohomology/`](HodgeConjecture/Cohomology/) | 44 | 170,209 | 2,898 | Holomorphic complex manifold atlas on every smooth projective $X(\mathbb{C})$, global $C^\infty$ forms, $(p,q)$-bidegree & Dolbeault operators (`DolbeaultKahlerPackage`), Stokes integration, Hodge star $\star$, global Kähler identities ($\Delta_d = 2\Delta_{\bar{\partial}}$), Fourier–Sobolev elliptic regularity & Fredholm Hodge decomposition, Alexander–Whitney cup product & Hopf–Chern $c_1(\mathcal{O}(1))$, Hessian convex-ball good covers, multiplicative de Rham–singular ring isomorphism, rational fundamental class $[X(\mathbb{C})]$ & Poincaré duality, resolution-free local-cohomology Thom classes & canonical $\mathrm{cl}_p$, unconditional Hard Lefschetz & Hodge–Riemann polarization (`CanonicalHardLefschetz`), functorial Gysin pushforward & Coniveau-1 equivalence (`ConiveauReductionEquiv`), $\mathbb{P}^1/\mathbb{P}^2$ vacuity checks, and Fermat quartic K3 non-collapse. |
 | [`HodgeConjecture/Statement/`](HodgeConjecture/Statement/) | 1 | 635 | 19 | **Sole official Millennium Prize statement:** [`ClayHodgeConjecture.lean`](HodgeConjecture/Statement/ClayHodgeConjecture.lean) (`ClayMillenniumHodgeConjecture`, `SatisfiesClayHodgeConjecture`, zero-free-field conditional Lefschetz $(1,1)$ & $\dim \le 3$ / $d \ge 4$ narrowing, and unconditional proofs for $\mathrm{Spec}\,\mathbb{C}$ and all $\mathbb{P}^N_{\mathbb{C}}$). |
-| [`HodgeConjecture/DefectAlgebra/`](HodgeConjecture/DefectAlgebra/) | 19 | 15,373 | 328 | Non-commutative star-algebraic obstruction framework (`ConiveauStarAlgebra`), phantom idempotent decomposition $e_{\mathrm{Ph}} = z_{\mathrm{Ph}} + e_{\mathrm{br}}$, 4-block Peirce & Artin–Wedderburn structure, full-corner Morita equivalence, Künneth tensor formulas, and multi-layer coniveau spectral towers. |
-| [`HodgeConjecture/Research/`](HodgeConjecture/Research/) | 155 | 250,002 | 4,200 | Zero-free-field research laboratory: Phantom-Hodge-Class Poincaré duality (`ConiveauVanishingDuality.lean`), classical & frontier obstruction walls, Weil abelian 4/6/8-folds, K3×K3 / hyperkähler (`K3^{[n]}`, `OG6`, `Kum_n`), Enriques CY4s, Fano sixfolds $X_4^6$, and symmetry-free $d \ge 6$ sextic fourfold core closures (Pfaffian/Ulrich ceilings, zero-EGH gap closures, Piola adjugate lifts, monodromy-irreducible obstruction no-go). |
-| [`Tests/`](Tests/) | 3 | 9,532 | 25 | Zero-free-field regression suite (`SanityTests.lean`), official Millennium solution & counterexample gate (`SolutionHarness.lean`), and exhaustive 2,454-entry kernel `#print axioms` verification (`AxiomCheck.lean`). |
+| [`HodgeConjecture/DefectAlgebra/`](HodgeConjecture/DefectAlgebra/) | 19 | 15,371 | 328 | Non-commutative star-algebraic obstruction framework (`ConiveauStarAlgebra`), phantom idempotent decomposition $e_{\mathrm{Ph}} = z_{\mathrm{Ph}} + e_{\mathrm{br}}$, 4-block Peirce & Artin–Wedderburn structure, full-corner Morita equivalence, Künneth tensor formulas, and multi-layer coniveau spectral towers. |
+| [`HodgeConjecture/Research/`](HodgeConjecture/Research/) | 155 | 249,939 | 4,200 | Zero-free-field research laboratory: Phantom-Hodge-Class Poincaré duality (`ConiveauVanishingDuality.lean`), classical & frontier obstruction walls, Weil abelian 4/6/8-folds, K3×K3 / hyperkähler (`K3^{[n]}`, `OG6`, `Kum_n`), Enriques CY4s, Fano sixfolds $X_4^6$, and symmetry-free $d \ge 6$ sextic fourfold core closures (Pfaffian/Ulrich ceilings, zero-EGH gap closures, Piola adjugate lifts, monodromy-irreducible obstruction no-go). |
+| [`Tests/`](Tests/) | 3 | 9,531 | 25 | Zero-free-field regression suite (`SanityTests.lean`), official Millennium solution & counterexample gate (`SolutionHarness.lean`), and exhaustive 2,454-entry kernel `#print axioms` verification (`AxiomCheck.lean`). |
 | Root (`HodgeConjecture.lean`, `Tests.lean`) | 2 | 407 | 0 | Public library and test entry points. |
 | [`reports/`](reports/README.md) | 62 MD | — | — | Complete catalog of 62 academic technical reports, formal-verification studies, isolated `c_NL = 426` closure, $G_{162}$ Enriques-fibration & atypical-curve closures, general-type $\kappa = 4$ $SO(4,6)/SO(4,8)$ benchmarks, and symmetry-free core obstruction syntheses. |
 | [`scripts/verification/`](scripts/verification/) | 7 suites | — | — | Self-contained cross-platform Python + C++ verification suites for [Report 56](scripts/verification/sextic_426/README.md), [Report 57](scripts/verification/g162_atypical_curves/README.md), [Report 58](scripts/verification/core_barriers/README.md), [Report 59](scripts/verification/dt4_hmf_and_g162_0d/README.md), [Report 60](scripts/verification/irreducible_core_gates/README.md), [Report 61](scripts/verification/g162_enriques_motive_and_core_walls/README.md), and [Report 62](scripts/verification/kappa4_benchmarks_and_pole1_k1/README.md). |
 | [`docs/`](docs/ARCHITECTURE.md) | 2 MD + 1 HTML | — | — | Full module dependency DAG ([`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)), core bibliography ([`docs/LITERATURE.md`](docs/LITERATURE.md)), and interactive 3D torus explorer ([`docs/hodge_torus_3d.html`](docs/hodge_torus_3d.html)). |
 | [`assets/`](assets/) | 1 GIF + 1 SVG | — | — | 3D animated complex torus ([`assets/hodge_torus_3d.gif`](assets/hodge_torus_3d.gif)) and Lean 4 codebase metrics card ([`assets/codebase_overview.svg`](assets/codebase_overview.svg)). |
-| **Total Verified Lean 4 Codebase** | **233** | **451,910** | **7,643** | **2,765 `theorem` · 4,878 `lemma` · 5,139 `def`/`abbrev` · 128 `structure`/`class` · 153 `instance` (13,063 decls)** |
+| **Total Verified Lean 4 Codebase** | **233** | **451,839** | **7,641** | **2,763 `theorem` · 4,878 `lemma` · 5,139 `def`/`abbrev` · 101 `structure`/`class` · 153 `instance` (13,034 decls)** |
 
 ---
 
@@ -406,7 +406,7 @@ button (backed by [`CITATION.cff`](CITATION.cff)) or cite it as:
   year         = {2026},
   version      = {1.0.0},
   license      = {Apache-2.0},
-  note         = {Lean 4 (v4.37.0-rc1) and Mathlib4 formalization of the official zero-free-field Clay Millennium statement (ClayMillenniumHodgeConjecture), elliptic Hodge decomposition, rational Poincare duality, resolution-free Thom cycle-class map, unconditional Hard Lefschetz and Hodge-Riemann polarization, DefectAlgebra, and Coniveau-1 / Phantom-Hodge-Class duality; 233 files, 451,910 LOC, 7,643 theorems and lemmas, 2,454 kernel axiom checks, 62 technical reports, 7 verification suites, 0 sorry, 0 custom axioms}
+  note         = {Lean 4 (v4.37.0-rc1) and Mathlib4 formalization of the official zero-free-field Clay Millennium statement (ClayMillenniumHodgeConjecture), elliptic Hodge decomposition, rational Poincare duality, resolution-free Thom cycle-class map, unconditional Hard Lefschetz and Hodge-Riemann polarization, DefectAlgebra, and Coniveau-1 / Phantom-Hodge-Class duality; 233 files, 451,839 LOC, 7,641 theorems and lemmas, 2,454 kernel axiom checks, 62 technical reports, 7 verification suites, 0 sorry, 0 custom axioms}
 }
 ```
 
