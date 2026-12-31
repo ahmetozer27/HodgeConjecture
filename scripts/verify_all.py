@@ -271,7 +271,7 @@ def run_source_and_hygiene_audit(strict_no_sorry=True):
         raise RuntimeError(f"Unexpected executable/binary files detected in: {binary_hits[:10]}")
 
     # Report, README, and verification doc link + local-PC/scratch path leak audit
-    leak_re = re.compile(r"(C:\\Users|C:/Users|D:\\Programlar|D:/Programlar|/scratch/|\\scratch\\)", re.I)
+    leak_re = re.compile(r"(C:\\Users|C:/Users|/scratch/|\\scratch\\|[A-Za-z]:\\)", re.I)
     # Match genuine markdown file links (containing '/' or a file extension), ignoring math like `A[x](w)`
     link_re = re.compile(r"(?<![A-Za-z0-9_\\])\[[^\]]+\]\(([^)\s]+)\)")
     img_re = re.compile(r'src="([^"]+)"')
