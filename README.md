@@ -400,10 +400,10 @@ infrastructure, or its verification reports in academic work, use GitHub's *"Cit
 button (backed by [`CITATION.cff`](CITATION.cff)) or cite it as:
 
 ```bibtex
-@software{ozer2026hodgeconjecture,
+@software{ozer2027hodgeconjecture,
   author       = {Özer, Ahmet},
   title        = {{HodgeConjecture: A Machine-Checked Lean 4 Formalization of the Clay Millennium Hodge Conjecture}},
-  year         = {2026},
+  year         = {2027},
   version      = {1.0.0},
   license      = {Apache-2.0},
   note         = {Lean 4 (v4.37.0-rc1) and Mathlib4 formalization of the official zero-free-field Clay Millennium statement (ClayMillenniumHodgeConjecture), elliptic Hodge decomposition, rational Poincare duality, resolution-free Thom cycle-class map, unconditional Hard Lefschetz and Hodge-Riemann polarization, DefectAlgebra, and Coniveau-1 / Phantom-Hodge-Class duality; 233 files, 451,839 LOC, 7,641 theorems and lemmas, 2,454 kernel axiom checks, 62 technical reports, 7 verification suites, 0 sorry, 0 custom axioms}
