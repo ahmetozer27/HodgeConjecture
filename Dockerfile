@@ -11,7 +11,7 @@
 # ==============================================================================
 # Stage 1: Lightweight Mathematical Verification & Source-Audit Environment
 # ==============================================================================
-FROM python:3.12-slim AS verify
+FROM python:3.15-slim AS verify
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
