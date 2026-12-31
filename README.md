@@ -6,7 +6,7 @@
 ![Custom Axioms](https://img.shields.io/badge/custom%20axioms-0-brightgreen)
 ![Verified Files](https://img.shields.io/badge/Lean%20files-233%20(451%2C910%20LOC)-teal)
 ![Proved Theorems](https://img.shields.io/badge/theorems%20%26%20lemmas-7%2C643-purple)
-![Reports](https://img.shields.io/badge/technical%20reports-61-blueviolet)
+![Reports](https://img.shields.io/badge/technical%20reports-62-blueviolet)
 ![License](https://img.shields.io/badge/License-Apache--2.0-orange)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--0059--8071-A6CE39)](https://orcid.org/0009-0000-0059-8071)
 
@@ -21,7 +21,7 @@
 > principles—verified across **233 Lean 4 source files (451,910 lines of code, 7,643 proved
 > theorems and lemmas, 2,454 kernel `#print axioms` checks)** with **zero `sorry`**, **zero
 > custom axioms**, **zero `opaque` declarations**, and **zero local patches to Mathlib4**,
-> accompanied by **61 technical reports** and **6 cross-platform computational verification
+> accompanied by **62 technical reports** and **7 cross-platform computational verification
 > suites** (macOS / Linux / Windows / Docker).
 
 ---
@@ -181,8 +181,8 @@ flowchart TD
 | [`HodgeConjecture/Research/`](HodgeConjecture/Research/) | 155 | 250,002 | 4,200 | Zero-free-field research laboratory: Phantom-Hodge-Class Poincaré duality (`ConiveauVanishingDuality.lean`), classical & frontier obstruction walls, Weil abelian 4/6/8-folds, K3×K3 / hyperkähler (`K3^{[n]}`, `OG6`, `Kum_n`), Enriques CY4s, Fano sixfolds $X_4^6$, and symmetry-free $d \ge 6$ sextic fourfold core closures (Pfaffian/Ulrich ceilings, zero-EGH gap closures, Piola adjugate lifts, monodromy-irreducible obstruction no-go). |
 | [`Tests/`](Tests/) | 3 | 9,532 | 25 | Zero-free-field regression suite (`SanityTests.lean`), official Millennium solution & counterexample gate (`SolutionHarness.lean`), and exhaustive 2,454-entry kernel `#print axioms` verification (`AxiomCheck.lean`). |
 | Root (`HodgeConjecture.lean`, `Tests.lean`) | 2 | 407 | 0 | Public library and test entry points. |
-| [`reports/`](reports/README.md) | 61 MD | — | — | Complete catalog of 61 academic technical reports, formal-verification studies, isolated `c_NL = 426` closure, $G_{162}$ Enriques-fibration & atypical-curve closures, and symmetry-free core obstruction syntheses. |
-| [`scripts/verification/`](scripts/verification/) | 6 suites | — | — | Self-contained cross-platform Python + C++ verification suites for [Report 56](scripts/verification/sextic_426/README.md), [Report 57](scripts/verification/g162_atypical_curves/README.md), [Report 58](scripts/verification/core_barriers/README.md), [Report 59](scripts/verification/dt4_hmf_and_g162_0d/README.md), [Report 60](scripts/verification/irreducible_core_gates/README.md), and [Report 61](scripts/verification/g162_enriques_motive_and_core_walls/README.md). |
+| [`reports/`](reports/README.md) | 62 MD | — | — | Complete catalog of 62 academic technical reports, formal-verification studies, isolated `c_NL = 426` closure, $G_{162}$ Enriques-fibration & atypical-curve closures, general-type $\kappa = 4$ $SO(4,6)/SO(4,8)$ benchmarks, and symmetry-free core obstruction syntheses. |
+| [`scripts/verification/`](scripts/verification/) | 7 suites | — | — | Self-contained cross-platform Python + C++ verification suites for [Report 56](scripts/verification/sextic_426/README.md), [Report 57](scripts/verification/g162_atypical_curves/README.md), [Report 58](scripts/verification/core_barriers/README.md), [Report 59](scripts/verification/dt4_hmf_and_g162_0d/README.md), [Report 60](scripts/verification/irreducible_core_gates/README.md), [Report 61](scripts/verification/g162_enriques_motive_and_core_walls/README.md), and [Report 62](scripts/verification/kappa4_benchmarks_and_pole1_k1/README.md). |
 | [`docs/`](docs/ARCHITECTURE.md) | 2 MD + 1 HTML | — | — | Full module dependency DAG ([`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)), core bibliography ([`docs/LITERATURE.md`](docs/LITERATURE.md)), and interactive 3D torus explorer ([`docs/hodge_torus_3d.html`](docs/hodge_torus_3d.html)). |
 | [`assets/`](assets/) | 1 GIF + 1 SVG | — | — | 3D animated complex torus ([`assets/hodge_torus_3d.gif`](assets/hodge_torus_3d.gif)) and Lean 4 codebase metrics card ([`assets/codebase_overview.svg`](assets/codebase_overview.svg)). |
 | **Total Verified Lean 4 Codebase** | **233** | **451,910** | **7,643** | **2,765 `theorem` · 4,878 `lemma` · 5,139 `def`/`abbrev` · 128 `structure`/`class` · 153 `instance` (13,063 decls)** |
@@ -215,7 +215,7 @@ flowchart TD
 
 ## 5. Technical Reports & Academic Documentation (`reports/`)
 
-All **61 technical reports**—spanning foundational architecture, red-team verification, Weil abelian / hyperkähler / Fano sixfold closures, and symmetry-free sextic fourfold core investigations—are indexed in **[`reports/README.md`](reports/README.md)**. Selected highlights:
+All **62 technical reports**—spanning foundational architecture, red-team verification, Weil abelian / hyperkähler / Fano sixfold closures, and symmetry-free sextic fourfold core investigations—are indexed in **[`reports/README.md`](reports/README.md)**. Selected highlights:
 
 | Report | Description |
 | :--- | :--- |
@@ -229,6 +229,7 @@ All **61 technical reports**—spanning foundational architecture, red-team veri
 | **[`reports/59_EXACT_ALGEBRAIC_GEOMETRIC_BARRIERS_DT4_MOD2_VANISHING_AND_G162_0D_CALIBRATION_REPORT.md`](reports/59_EXACT_ALGEBRAIC_GEOMETRIC_BARRIERS_DT4_MOD2_VANISHING_AND_G162_0D_CALIBRATION_REPORT.md)** | Exact algebraic-geometric positive barriers and $G_{162}$ 0D calibration: unconditional arbitrary-$`(r,c_1,c_3,c_4)`$ mod-2 parity vanishing for reduced Oh–Thomas $DT_4$ on $X_6^4$, Orlov $\mathrm{HMF}^{\mathrm{gr}}$ Polishchuk–Vaintrob $\mathbb{Z}/6\mathbb{Z}$-HRR, BEK/AMMN $W_n$-flat complexity wall, algebraic Type-II proof, true K3 Borcherds degree `240` for `HIT#105`, bad-prime $p=3$ weight-6 Siegel–Weil scaling (`NEW#2` vs `HIT#36`), and Bottleneck 1C `G`-function/Route C2 audit ([`scripts/verification/dt4_hmf_and_g162_0d/`](scripts/verification/dt4_hmf_and_g162_0d/README.md)). |
 | **[`reports/60_IRREDUCIBLE_POSITIVE_AND_NEGATIVE_GATES_ON_THE_SYMMETRY_FREE_HODGE_CORE_REPORT.md`](reports/60_IRREDUCIBLE_POSITIVE_AND_NEGATIVE_GATES_ON_THE_SYMMETRY_FREE_HODGE_CORE_REPORT.md)** | Irreducible positive and negative gates on the symmetry-free Hodge core: Double-Torus Wall K2 ($T^8_{\mathrm{Voisin}}$ vs simple $T^8_{\mathrm{RM}}$), Minimum $\mathrm{Spin}$ Level `4`, kernel-free motivic Gysin, Grauert–Oka degree-0 kill, Exact Syntomic Sandwich (`1752/4333/9332`, `877/2167/4666`), unconditional zero-bad-prime Route C2 & 1D curve closure (`N-C2a`/`N-C2b`/`N-1D`), irreducible positive gates `P1`–`P4` (Zariski-dense Shioda joins, Betti/syzygy match, corrected Brändén–Huh refutation, Total $\mathbb{Z}$-Graded NC Rigidity), and irreducible negative gates `N1`–`N3` (direct $\mathbb{Q}_p$ Schur-complement bad-prime proofs, Voisin §5.3.1 dichotomy & smooth $h^{1,1}=2$ CY4 mirrors, airtight open-Massey & `13/13` Realization-Factorization walls; [`scripts/verification/irreducible_core_gates/`](scripts/verification/irreducible_core_gates/README.md)). |
 | **[`reports/61_G162_ENRIQUES_FIBRATION_MOTIVE_AND_UNIVERSAL_CORE_OBSTRUCTIONS_REPORT.md`](reports/61_G162_ENRIQUES_FIBRATION_MOTIVE_AND_UNIVERSAL_CORE_OBSTRUCTIONS_REPORT.md)** | **Unconditional $G_{162}$ Enriques Surface Fibration & Elliptic-Surface Motive Theorem** (proving every Hodge class in the 37D subspace $`H^4(X_{t_1,t_2}^4, \mathbb{Q})^{\langle D_{27}, \tau \rangle}`$—including all of $V_{12}$, $C_{\mathrm{hidden}}$, $C_{18}$, and `HIT#36`—lies in coniveau 1 and is algebraic for every smooth $`(t_1, t_2) \in \mathbb{C}^2`$, matching **14/14** Frobenius traces across all six primes $`p \in \{7, 13, 19, 31, 37, 43\}`$), alongside universal core obstructions: exact $L_\infty$ boundary & Universal Pólya–Carlson / Bost–Charles / CDT self-defeating theorem, direct 2D Betti-Laplacian Ahlfors–Schwarz & Product Formula lock, `34/34` $p$-adic Ogus–de Rham lifts + certified ordinary `(19, 6, 2)` isotropic syntomic obstruction, `24/24` beyond-Tannakian Gate N-II closure (with repaired SYZ Poincaré sign), Bass–Vaserstein $N = 6$ $`K_1^{\mathrm{alg}}(U)`$ pole-order-1 counterexample & Dual Complexity Divergence, Markman 2025 semiregularity overflow, and sharpened $`O(k^{-3/4})`$ Pell integral-current wall on $`T^8_{\mathrm{RM}}`$ ([`scripts/verification/g162_enriques_motive_and_core_walls/`](scripts/verification/g162_enriques_motive_and_core_walls/README.md)). |
+| **[`reports/62_GENERAL_TYPE_KAPPA4_SO46_SO48_BENCHMARKS_AND_POLE_ORDER_ONE_K1_THEOREM_REPORT.md`](reports/62_GENERAL_TYPE_KAPPA4_SO46_SO48_BENCHMARKS_AND_POLE_ORDER_ONE_K1_THEOREM_REPORT.md)** | **Two General-Type ($\kappa = 4$, Reid–Tai canonical `minAge = 1.0000`) Non-Shimura Polarized Weight-4 VHS Benchmarks** unconditionally immune to all Enriques/K3/abelian/rational surface fibrations by Viehweg–Kawamata $`C_{4,2}`$—rank-10 $`SO(4,6)`$ $`V_{10} \subset H^4(X_8^4/H_{512}, \mathbb{Q})`$ (`45/45` MT Lie algebra, `V_10 HIT#1` smooth with Gershgorin $\rho = 0.6216 < 1$) and rank-12 $`SO(4,8)`$ $`V_{12}^{(A)} = [Z_\Pi]^\perp \subset H^4(X_7^4/G_{882}, \mathbb{Q})`$ (`66/66` MT Lie algebra, 21-plane orbit of $\Pi$, `HIT_A#1` smooth with $\rho = 0.1839 < 1$)—with exact Legendre $p$-adic Pochhammer walls beating 2D Ahlfors–Schwarz ceilings ($`4\log 2 = 2.7726 > 2.3340`$, $`\frac{7}{6}\log 7 = 2.2702 > 1.8175`$), alongside the **All-Even-Degree ($d = 2k$) Pole-Order-1 Flat $`K_1^{\mathrm{alg}}(U_{2k})`$ Non-Vanishing Theorem** ($`A_{2k} = \mathrm{Sym}^2(X(L,G))/F_{2k} \in \mathrm{SL}_{10}`$, universal $5 \to 3$ pole drop $R^{\wedge 3} \equiv 0$), Higher-Gerbe GAGA failure, and exact integral $SU(3)$ $`O(1/m^2)`$ Yang–Mills non-Hodge decay ([`scripts/verification/kappa4_benchmarks_and_pole1_k1/`](scripts/verification/kappa4_benchmarks_and_pole1_k1/README.md)). |
 | **[`AUDIT_REPORT.md`](AUDIT_REPORT.md)** | Raw verbatim audit transcript: exact zero-free-field Lean source excerpts, source-scanner logs, `#print axioms` outputs, Mathlib4 git hash verification, and build transcripts. |
 
 Additional reference documentation: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
@@ -327,7 +328,7 @@ lake build HodgeConjecture.Research.ConiveauVanishingDuality
 pip install -r requirements.txt
 
 # 1. Run all portable Python + C++ mathematical verification suites
-#    (sextic_426, g162_atypical_curves, core_barriers, dt4_hmf_and_g162_0d, irreducible_core_gates, g162_enriques_motive_and_core_walls; auto-handles macOS Apple Clang OpenMP)
+#    (sextic_426, g162_atypical_curves, core_barriers, dt4_hmf_and_g162_0d, irreducible_core_gates, g162_enriques_motive_and_core_walls, kappa4_benchmarks_and_pole1_k1; auto-handles macOS Apple Clang OpenMP)
 python3 scripts/verify_all.py --mode verify
 
 # 2. Run Lean source sorry/admit/custom-axiom/opaque audit + report link/hygiene checks
@@ -405,7 +406,7 @@ button (backed by [`CITATION.cff`](CITATION.cff)) or cite it as:
   year         = {2026},
   version      = {0.2.0},
   license      = {Apache-2.0},
-  note         = {Lean 4 (v4.37.0-rc1) and Mathlib4 formalization of the official zero-free-field Clay Millennium statement (ClayMillenniumHodgeConjecture), elliptic Hodge decomposition, rational Poincare duality, resolution-free Thom cycle-class map, unconditional Hard Lefschetz and Hodge-Riemann polarization, DefectAlgebra, and Coniveau-1 / Phantom-Hodge-Class duality; 233 files, 451,910 LOC, 7,643 theorems and lemmas, 2,454 kernel axiom checks, 61 technical reports, 0 sorry, 0 custom axioms}
+  note         = {Lean 4 (v4.37.0-rc1) and Mathlib4 formalization of the official zero-free-field Clay Millennium statement (ClayMillenniumHodgeConjecture), elliptic Hodge decomposition, rational Poincare duality, resolution-free Thom cycle-class map, unconditional Hard Lefschetz and Hodge-Riemann polarization, DefectAlgebra, and Coniveau-1 / Phantom-Hodge-Class duality; 233 files, 451,910 LOC, 7,643 theorems and lemmas, 2,454 kernel axiom checks, 62 technical reports, 7 verification suites, 0 sorry, 0 custom axioms}
 }
 ```
 

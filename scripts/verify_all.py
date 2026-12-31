@@ -5,7 +5,7 @@ for the HodgeConjecture repository.
 
 Modes:
   --mode verify   Run all portable Python + C++ mathematical verification suites under scripts/verification/
-                  (sextic_426, g162_atypical_curves, core_barriers, dt4_hmf_and_g162_0d, irreducible_core_gates, g162_enriques_motive_and_core_walls). Auto-detects OpenMP on Linux/Windows/macOS
+                  (sextic_426, g162_atypical_curves, core_barriers, dt4_hmf_and_g162_0d, irreducible_core_gates, g162_enriques_motive_and_core_walls, kappa4_benchmarks_and_pole1_k1). Auto-detects OpenMP on Linux/Windows/macOS
                   and falls back cleanly to single-threaded Apple Clang on macOS without Homebrew libomp.
   --mode audit    Run the Lean 4 sorry / admit / custom-axiom / opaque source scanner (exact cross-platform
                   equivalent of scripts/audit_sorries.ps1) plus report link and path-hygiene checks.
@@ -104,7 +104,7 @@ def run_verify_suites(include_heavy_cpp=True):
     t0 = time.time()
     py = sys.executable
 
-    # 1. Python suites across all 6 verification folders
+    # 1. Python suites across all 7 verification folders
     py_jobs = [
         (ROOT / "scripts/verification/sextic_426", "src/verify_hensel_and_gate45.py"),
         (ROOT / "scripts/verification/g162_atypical_curves", "src/verify_c18_algebraic_proof.py"),
@@ -121,6 +121,8 @@ def run_verify_suites(include_heavy_cpp=True):
         (ROOT / "scripts/verification/g162_enriques_motive_and_core_walls", "src/verify_g162_symmetries_modular_and_padic_isotropy.py"),
         (ROOT / "scripts/verification/g162_enriques_motive_and_core_walls", "src/verify_universal_cdt_and_beyond_tannakian_24.py"),
         (ROOT / "scripts/verification/g162_enriques_motive_and_core_walls", "src/verify_positive_core_walls_k1_markman_pell.py"),
+        (ROOT / "scripts/verification/kappa4_benchmarks_and_pole1_k1", "src/verify_pole1_k1_and_ym_gerbe_walls.py"),
+        (ROOT / "scripts/verification/kappa4_benchmarks_and_pole1_k1", "src/verify_kappa4_so46_so48_benchmarks.py"),
     ]
     for cwd, script in py_jobs:
         print(f"\n--- Running {cwd.name}/{script} ---", flush=True)
