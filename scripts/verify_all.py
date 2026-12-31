@@ -5,7 +5,7 @@ for the HodgeConjecture repository.
 
 Modes:
   --mode verify   Run all portable Python + C++ mathematical verification suites under scripts/verification/
-                  (sextic_426, g162_atypical_curves, core_barriers, dt4_hmf_and_g162_0d). Auto-detects OpenMP on Linux/Windows/macOS
+                  (sextic_426, g162_atypical_curves, core_barriers, dt4_hmf_and_g162_0d, irreducible_core_gates, g162_enriques_motive_and_core_walls). Auto-detects OpenMP on Linux/Windows/macOS
                   and falls back cleanly to single-threaded Apple Clang on macOS without Homebrew libomp.
   --mode audit    Run the Lean 4 sorry / admit / custom-axiom / opaque source scanner (exact cross-platform
                   equivalent of scripts/audit_sorries.ps1) plus report link and path-hygiene checks.
@@ -104,7 +104,7 @@ def run_verify_suites(include_heavy_cpp=True):
     t0 = time.time()
     py = sys.executable
 
-    # 1. Python suites across all 4 verification folders
+    # 1. Python suites across all 6 verification folders
     py_jobs = [
         (ROOT / "scripts/verification/sextic_426", "src/verify_hensel_and_gate45.py"),
         (ROOT / "scripts/verification/g162_atypical_curves", "src/verify_c18_algebraic_proof.py"),
@@ -113,6 +113,14 @@ def run_verify_suites(include_heavy_cpp=True):
         (ROOT / "scripts/verification/core_barriers", "src/verify_negative_barriers.py"),
         (ROOT / "scripts/verification/dt4_hmf_and_g162_0d", "src/verify_dt4_and_orlov_hmf.py"),
         (ROOT / "scripts/verification/dt4_hmf_and_g162_0d", "src/verify_g162_k3_and_siegel_weil.py"),
+        (ROOT / "scripts/verification/irreducible_core_gates", "src/verify_analytic_motivic_syntomic_gates.py"),
+        (ROOT / "scripts/verification/irreducible_core_gates", "src/verify_p1_p2_positive_gates.py"),
+        (ROOT / "scripts/verification/irreducible_core_gates", "src/verify_p3_p4_positive_gates.py"),
+        (ROOT / "scripts/verification/irreducible_core_gates", "src/verify_n1_n2_n3_negative_gates.py"),
+        (ROOT / "scripts/verification/g162_enriques_motive_and_core_walls", "src/verify_g162_enriques_fibration_and_14_primes.py"),
+        (ROOT / "scripts/verification/g162_enriques_motive_and_core_walls", "src/verify_g162_symmetries_modular_and_padic_isotropy.py"),
+        (ROOT / "scripts/verification/g162_enriques_motive_and_core_walls", "src/verify_universal_cdt_and_beyond_tannakian_24.py"),
+        (ROOT / "scripts/verification/g162_enriques_motive_and_core_walls", "src/verify_positive_core_walls_k1_markman_pell.py"),
     ]
     for cwd, script in py_jobs:
         print(f"\n--- Running {cwd.name}/{script} ---", flush=True)

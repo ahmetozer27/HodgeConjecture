@@ -23,5 +23,5 @@ abstract: >-
   Clay Millennium Hodge Conjecture statement together with its complex-analytic,
   Kahler harmonic, elliptic Hodge, rational Poincare duality, local-cohomology
   cycle-class, Hard Lefschetz, Hodge-Riemann, and Coniveau-1/Phantom-Hodge-Class
-  infrastructure, accompanied by 59 technical reports and cross-platform executable
-  verification suites for sextic fourfolds and symmetry-free core obstructions.
+  infrastructure, accompanied by 61 technical reports and cross-platform executable
+  verification suites for sextic fourfolds, G162 Enriques-fibration motives, and symmetry-free core obstructions.
