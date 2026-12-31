@@ -4,14 +4,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-if (-not $env:ELAN_HOME -and (Test-Path 'D:\Programlar\lean\elan')) {
-    $env:ELAN_HOME = 'D:\Programlar\lean\elan'
-}
-if (-not $env:MATHLIB_CACHE_DIR -and (Test-Path 'D:\Programlar\lean\mathlib-cache')) {
-    $env:MATHLIB_CACHE_DIR = 'D:\Programlar\lean\mathlib-cache'
-}
-if (-not $env:LAKE_CACHE_DIR -and (Test-Path 'D:\Programlar\lean\lake-cache')) {
-    $env:LAKE_CACHE_DIR = 'D:\Programlar\lean\lake-cache'
+if (-not $env:ELAN_HOME -and (Test-Path (Join-Path $HOME '.elan'))) {
+    $env:ELAN_HOME = Join-Path $HOME '.elan'
 }
 if ($env:ELAN_HOME -and (Test-Path (Join-Path $env:ELAN_HOME 'bin'))) {
     $elanBin = Join-Path $env:ELAN_HOME 'bin'

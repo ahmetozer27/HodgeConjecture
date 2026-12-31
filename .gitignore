@@ -38,4 +38,9 @@ Thumbs.db
 Desktop.ini
 /python_tests/
 
+# Local-only helper and archived exploratory scripts
+scripts/log_entry.ps1
+scripts/wind_tunnel_wave2.py
+scripts/wind_tunnel_wave3.py
+
 

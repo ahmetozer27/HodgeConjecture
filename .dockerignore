@@ -17,3 +17,6 @@ __pycache__/
 Thumbs.db
 AGENTS.md
 RESEARCH_PLAN.md
+scripts/log_entry.ps1
+scripts/wind_tunnel_wave2.py
+scripts/wind_tunnel_wave3.py
