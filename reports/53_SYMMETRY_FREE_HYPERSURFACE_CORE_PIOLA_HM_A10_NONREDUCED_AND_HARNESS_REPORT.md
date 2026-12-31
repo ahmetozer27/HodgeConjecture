@@ -6,7 +6,7 @@
 > - **Library Entry:** `#73` in [`HodgeConjecture.lean`](../HodgeConjecture.lean)
 > - **Sanity Tests:** `TEST 87` (full master synthesis of Theorems 1–6) & `TEST 88` (all `11 / 11` new `Tests/SolutionHarness.lean` §§4–5 gates) in [`Tests/SanityTests.lean`](../Tests/SanityTests.lean)
 > - **Kernel Axiom Verification:** `2,419 / 2,419` theorems (`+18`: `7` Phase 147 theorems + `11` new `Tests.SolutionHarness` theorems) verified strictly under `[propext, Classical.choice, Quot.sound]` in [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean)
-> - **Verification Log:** [`logs/runs/test_20261226_114431.log`](../logs/runs/test_20261226_114431.log) (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings across all `9,028` library + test jobs)
+> - **Verification Log:** `logs/runs/test_20261226_114431.log` (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings across all `9,028` library + test jobs)
 
 ---
 
@@ -150,4 +150,4 @@ To make [`Tests/SolutionHarness.lean`](../Tests/SolutionHarness.lean) directly o
 - **Build Jobs:** `9,019` (main library) + `9,028` (test suite), **`0` warnings** across all jobs
 - **Kernel Axiom Reports (`Tests/AxiomCheck.lean`):** **`2,419 / 2,419`** theorems verified strictly under `[propext, Classical.choice, Quot.sound]` (`0 sorryAx`, `0` custom `axiom`, `0 ofReduceBool`/`trustCompiler`)
 - **Hygiene:** `0 structure`, `0 sorry`, `0 admit`, `0 opaque`, `0 native_decide`, `0` non-import lines `> 100` chars across all 5 created/modified `.lean` files
-- **Full Verification Log:** [`logs/runs/test_20261226_114431.log`](../logs/runs/test_20261226_114431.log)
+- **Full Verification Log:** `logs/runs/test_20261226_114431.log`

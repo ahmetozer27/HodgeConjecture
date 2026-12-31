@@ -3,7 +3,7 @@
 - **Lean 4 Module:** [`HodgeConjecture/Research/UniversalGaloisTwistBlowupSurfaceNetAndMumClosure.lean`](../HodgeConjecture/Research/UniversalGaloisTwistBlowupSurfaceNetAndMumClosure.lean)
 - **Root Import:** [`HodgeConjecture.lean`](../HodgeConjecture.lean) (§46)
 - **Test Gate:** [`Tests/SanityTests.lean`](../Tests/SanityTests.lean) (`TEST 60`), [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean) (`+8` public theorems)
-- **Protocol Compliance:** **100% Section-2 Universal** (`0` Shimura / Kuga–Satake / Torelli / $h^{2,0}=1$ symplectic / $D^b(X)$ / Mukai / $\mathrm{Ext}^2$ / finite-group symmetry scaffolding), **`0` new `structure`**, **`0` `sorry` / `admit` / custom `axiom` / `opaque` / `native_decide`**, **`0` No-Go walls in Lean code** (all eliminated Phase 100 existence walls #61–#62 are archived strictly in [`../logs/dead_ends.md`](../logs/dead_ends.md)).
+- **Protocol Compliance:** **100% Section-2 Universal** (`0` Shimura / Kuga–Satake / Torelli / $h^{2,0}=1$ symplectic / $D^b(X)$ / Mukai / $\mathrm{Ext}^2$ / finite-group symmetry scaffolding), **`0` new `structure`**, **`0` `sorry` / `admit` / custom `axiom` / `opaque` / `native_decide`**, **`0` No-Go walls in Lean code** (all eliminated Phase 100 existence walls #61–#62 are archived strictly in `logs/dead_ends.md`).
 
 ---
 
@@ -63,4 +63,4 @@
 
 - **Command:** `.\scripts\test.ps1 -StrictNoSorry`
 - **Result:** `EXIT 0` — `=== ALL TESTS & KERNEL CHECKS PASSED ===` (`8,955 / 8,964` jobs, `5.5s` module compile, `TEST 60 / 60`, `2,227 / 2,227` verified `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0` new `structure`, `0` `sorry` / `admit` / `axiom` / `opaque` / `native_decide`).
-- **Log:** [`../logs/runs/test_20261216_153410.log`](../logs/runs/test_20261216_153410.log)
+- **Log:** `logs/runs/test_20261216_153410.log`

@@ -5,7 +5,7 @@ PYTHON ?= python3
 
 help:
 	@echo "HodgeConjecture Cross-Platform Targets:"
-	@echo "  make verify         Run all Python + C++ verification suites (sextic_426, g162, core_barriers)"
+	@echo "  make verify         Run all 7 Python + C++ verification suites under scripts/verification/"
 	@echo "  make verify-fast    Run Python suites + G162 R^{25} smoothness certifier (skips heavy C++ sextic_426)"
 	@echo "  make audit          Run Lean 0-sorry/0-axiom/0-opaque source scan + report link/hygiene audit"
 	@echo "  make lean           Build Lean 4 library & Tests + verify all kernel axioms (Tests/AxiomCheck.lean)"

@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-14
 - **Lean 4 Module:** [`HodgeConjecture/Research/X34D3NonCMCY4ExplicitTwoCycleAndInhomogeneousPFClosure.lean`](../HodgeConjecture/Research/X34D3NonCMCY4ExplicitTwoCycleAndInhomogeneousPFClosure.lean) (`1,170` LOC, `20` thms/lemmas, `7` public theorems, `0` new `structure`, `0` warnings, `35s` compile)
-- **Verification Checkpoint:** [`../logs/runs/test_20261214_173741.log`](../logs/runs/test_20261214_173741.log) (`.\scripts\test.ps1 -StrictNoSorry` **`EXIT 0`**, `8,939` library / `8,948` full Lake jobs, `TEST 52`, `2,149 + 5 = 2,154` kernel `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0` custom axioms, `0 native_decide`)
+- **Verification Checkpoint:** `logs/runs/test_20261214_173741.log` (`.\scripts\test.ps1 -StrictNoSorry` **`EXIT 0`**, `8,939` library / `8,948` full Lake jobs, `TEST 52`, `2,149 + 5 = 2,154` kernel `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0` custom axioms, `0 native_decide`)
 - **Research Phases:** Phase 79-C (Rosetta Stone Discovery) & Phase 80 (Independent Annals-Referee Zero-Float Audit & Lean 4 Formalization)
 
 ---

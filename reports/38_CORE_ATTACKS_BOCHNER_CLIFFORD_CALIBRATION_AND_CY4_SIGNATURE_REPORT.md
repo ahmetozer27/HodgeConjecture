@@ -96,5 +96,5 @@ We systematically audited three genuinely global Betti-integrality candidate mec
 
 ## Reproducibility & Formal Verification Log
 
-- **Lean 4 Full Test Gate:** `.\scripts\test.ps1 -StrictNoSorry` — **`EXIT 0`**, `TEST 72/72`, `216` Lean files, `8,988` Lake jobs, `0` warnings, `0 sorry`, `0` custom axioms, `0 opaque`, `2,313 / 2,313` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` (log: [`../logs/runs/test_20261221_145633.log`](../logs/runs/test_20261221_145633.log)).
-- **Negative Walls Logged:** [`../logs/dead_ends.md`](../logs/dead_ends.md) (`128-W1..W3`).
+- **Lean 4 Full Test Gate:** `.\scripts\test.ps1 -StrictNoSorry` — **`EXIT 0`**, `TEST 72/72`, `216` Lean files, `8,988` Lake jobs, `0` warnings, `0 sorry`, `0` custom axioms, `0 opaque`, `2,313 / 2,313` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` (log: `logs/runs/test_20261221_145633.log`).
+- **Negative Walls Logged:** `logs/dead_ends.md` (`128-W1..W3`).

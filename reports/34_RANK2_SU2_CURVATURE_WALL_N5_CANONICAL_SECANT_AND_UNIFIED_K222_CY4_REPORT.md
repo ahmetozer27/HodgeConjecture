@@ -61,5 +61,5 @@ In Phase 124, three concrete, novel families of structural theorems were discove
 
 ## 4. Kernel Verification Gate (TEST 68)
 
-- **Full Verification Log:** [`../logs/runs/test_20261221_084327.log`](../logs/runs/test_20261221_084327.log)
+- **Full Verification Log:** `logs/runs/test_20261221_084327.log`
 - **Result:** `EXIT 0`, `8,980` Lake jobs, `212` Lean files, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `7.3s` module build (`599` LOC), `2,287 / 2,287` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

@@ -2,7 +2,7 @@
 
 **Phase:** 69-B (Lean 4 Formalized & Kernel-Verified)  
 **Lean 4 Module:** [`HodgeConjecture/Research/BeyondShimadaHighConiveauGHCClosure.lean`](../HodgeConjecture/Research/BeyondShimadaHighConiveauGHCClosure.lean) (`724` LOC, `8` public positive theorems, `0` new `structure`, `0 sorry`, `0` custom `axiom`, `0 native_decide`, `5.1s` compile)  
-**Verification Log:** [`logs/runs/test_20261209_130047.log`](../logs/runs/test_20261209_130047.log) (`.\scripts\test.ps1 -StrictNoSorry`, `EXIT 0`, `2,098 / 2,098` verified theorem axiom reports `[propext, Classical.choice, Quot.sound]`, `TEST 46` passed)
+**Verification Log:** `logs/runs/test_20261209_130047.log` (`.\scripts\test.ps1 -StrictNoSorry`, `EXIT 0`, `2,098 / 2,098` verified theorem axiom reports `[propext, Classical.choice, Quot.sound]`, `TEST 46` passed)
 
 ---
 

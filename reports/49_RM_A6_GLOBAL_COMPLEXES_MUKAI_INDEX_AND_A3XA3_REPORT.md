@@ -5,7 +5,7 @@
 > - **Library Entry:** `#69` in [`HodgeConjecture.lean`](../HodgeConjecture.lean)
 > - **Sanity Test:** `TEST 83` & `TEST 83b` in [`Tests/SanityTests.lean`](../Tests/SanityTests.lean)
 > - **Kernel Axiom Verification:** `2,383 / 2,383` theorems verified strictly under `[propext, Classical.choice, Quot.sound]` in [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean)
-> - **Verification Log:** [`logs/runs/test_20261223_205709.log`](../logs/runs/test_20261223_205709.log) (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`)
+> - **Verification Log:** `logs/runs/test_20261223_205709.log` (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`)
 
 ---
 
@@ -83,4 +83,4 @@ Directly from matching all 16 `p143Sec4Moment` equations (`α, β, s ≠ 0`), `p
 - **Command:** `.\scripts\test.ps1 -StrictNoSorry`
 - **Build & Audit:** `9,001` library jobs + test suite (`TEST 83` & `TEST 83b`) passed with exit code `0`, `0` warnings in `Phase143...`, `HodgeConjecture`, `Tests.SanityTests`, `Tests.SolutionHarness`, and `Tests`, `0 sorry`, `0 admit`, `0` custom axioms, `0 native_decide`.
 - **Axiom Count:** `2,383 / 2,383` verified theorem axiom reports strictly in `[propext, Classical.choice, Quot.sound]`.
-- **Raw Log:** [`logs/runs/test_20261223_205709.log`](../logs/runs/test_20261223_205709.log)
+- **Raw Log:** `logs/runs/test_20261223_205709.log`

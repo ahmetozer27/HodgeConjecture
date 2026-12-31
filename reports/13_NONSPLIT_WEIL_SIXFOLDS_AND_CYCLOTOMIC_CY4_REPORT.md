@@ -2,8 +2,8 @@
 
 - **Date:** 2026-12-13 (Phases 71-A & 71-C Positive Closure)
 - **Lean 4 Formalization:** [`HodgeConjecture/Research/NonSplitWeilSixfoldsAndCyclotomicCY4Closure.lean`](../HodgeConjecture/Research/NonSplitWeilSixfoldsAndCyclotomicCY4Closure.lean) (`1,542` LOC, `0` new `structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `23s` compile)
-- **Strict Verification Log:** [`logs/runs/test_20261213_123356.log`](../logs/runs/test_20261213_123356.log) (`.\scripts\test.ps1 -StrictNoSorry`, `EXIT 0`, **`2,107 + 5 = 2,112`** kernel `#print axioms`, `TEST 47`, `8,938` Lake jobs, strictly `[propext, Classical.choice, Quot.sound]`)
-- **Policy Compliance:** Zero dead-end / No-Go theorems in Lean 4 or this report (Phase 57 Constitution). All killed candidates (`2.A_7` over $D=7$, terminal $\frac{1}{2}(1,1,1,1)$ weighted CY4s, $\mathrm{GL}(n)$ Grassmannian reflection wall, higher-symmetry surface-lattice singularities, and Phase 72 Round 1 universal doors) are logged strictly in [`logs/dead_ends.md`](../logs/dead_ends.md).
+- **Strict Verification Log:** `logs/runs/test_20261213_123356.log` (`.\scripts\test.ps1 -StrictNoSorry`, `EXIT 0`, **`2,107 + 5 = 2,112`** kernel `#print axioms`, `TEST 47`, `8,938` Lake jobs, strictly `[propext, Classical.choice, Quot.sound]`)
+- **Policy Compliance:** Zero dead-end / No-Go theorems in Lean 4 or this report (Phase 57 Constitution). All killed candidates (`2.A_7` over $D=7$, terminal $\frac{1}{2}(1,1,1,1)$ weighted CY4s, $\mathrm{GL}(n)$ Grassmannian reflection wall, higher-symmetry surface-lattice singularities, and Phase 72 Round 1 universal doors) are logged strictly in `logs/dead_ends.md`.
 
 ---
 

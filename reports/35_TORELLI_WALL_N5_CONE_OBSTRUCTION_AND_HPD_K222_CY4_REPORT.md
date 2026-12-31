@@ -78,5 +78,5 @@ The three canonical vector-bundle cones breaking the $D < 0$ `Sec₂(𝕊₅⁺)
 
 ## 4. Kernel Verification Gate (TEST 69)
 
-- **Full Verification Log:** [`../logs/runs/test_20261221_113315.log`](../logs/runs/test_20261221_113315.log)
+- **Full Verification Log:** `logs/runs/test_20261221_113315.log`
 - **Result:** `EXIT 0`, `8,982` Lake jobs, `213` Lean files, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `7.9s` module build (`668` LOC), `2,293 / 2,293` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

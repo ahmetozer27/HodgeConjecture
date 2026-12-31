@@ -2,8 +2,8 @@
 
 - **Date:** 2026-12-16
 - **Lean 4 Module:** [`HodgeConjecture/Research/QuadricGITStabilityPluckerConeAndFermatSexticSplitClosure.lean`](../HodgeConjecture/Research/QuadricGITStabilityPluckerConeAndFermatSexticSplitClosure.lean) (`346` LOC, `7` public theorems, `0` new `structure`, `0` warnings, `13s` compile)
-- **Verification Checkpoint:** [`../logs/runs/test_20261216_141935.log`](../logs/runs/test_20261216_141935.log) (`.\scripts\test.ps1 -StrictNoSorry` **`EXIT 0`**, `8,953` library / `8,962` full Lake jobs, `203` Lean source files audited, `TEST 59 / 59`, `2,219` `#print axioms` reports strictly in `[propext, Classical.choice, Quot.sound]`, `fermat_sextic_1001_750_and_steenbrink_totals` strictly `[propext]`, **`0` warnings across the entire suite**, `0 sorry`, `0` custom axioms, `0 opaque`, `0 native_decide`)
-- **Research Phase:** Phase 99-CoreB (Door 27B) — **Positive Structural Findings** ([`logs/parked_discoveries.md`](../logs/parked_discoveries.md) §16; **zero** No-Go/dead-end walls)
+- **Verification Checkpoint:** `logs/runs/test_20261216_141935.log` (`.\scripts\test.ps1 -StrictNoSorry` **`EXIT 0`**, `8,953` library / `8,962` full Lake jobs, `203` Lean source files audited, `TEST 59 / 59`, `2,219` `#print axioms` reports strictly in `[propext, Classical.choice, Quot.sound]`, `fermat_sextic_1001_750_and_steenbrink_totals` strictly `[propext]`, **`0` warnings across the entire suite**, `0 sorry`, `0` custom axioms, `0 opaque`, `0 native_decide`)
+- **Research Phase:** Phase 99-CoreB (Door 27B) — **Positive Structural Findings** (`logs/parked_discoveries.md` §16; **zero** No-Go/dead-end walls)
 
 ---
 
@@ -23,4 +23,4 @@ All `7` public theorems are audited in [`Tests/AxiomCheck.lean`](../Tests/AxiomC
 
 ## 2. Scope Honesty
 
-All `4` eliminated existence walls of Door 27B (and the Phase 100 60-wall synthesis table) remain strictly in [`../logs/dead_ends.md`](../logs/dead_ends.md). The open global Betti-integrality existence step for `ClayMillenniumHodgeConjecture` on `X_d` (`d ≥ 6`) and `K3 × K3` remains open.
+All `4` eliminated existence walls of Door 27B (and the Phase 100 60-wall synthesis table) remain strictly in `logs/dead_ends.md`. The open global Betti-integrality existence step for `ClayMillenniumHodgeConjecture` on `X_d` (`d ≥ 6`) and `K3 × K3` remains open.

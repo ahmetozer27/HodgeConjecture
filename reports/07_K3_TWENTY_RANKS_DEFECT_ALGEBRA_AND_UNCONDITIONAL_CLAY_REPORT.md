@@ -2,7 +2,7 @@
 
 > **Epistemic & Formal Verification Status (Phases 26–56 — December 2026):**
 > - **Lean 4 + Mathlib4 Kernel Formalization:** **COMPLETE & VERIFIED** across 40+ zero-`structure`, zero-`sorry`, zero-`native_decide` modules in `HodgeConjecture/Research/` and `HodgeConjecture/DefectAlgebra/`.
-> - **Strict Axiom & Sanity Audit:** Verified in `.\scripts\test.ps1 -StrictNoSorry` ([`../logs/runs/test_20261207_132513.log`](../logs/runs/test_20261207_132513.log) — crossing 2,000+ axiom reports; current head [`../logs/runs/test_20261208_222452.log`](../logs/runs/test_20261208_222452.log), **2,052 / 2,052** `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0` errors, `0` warnings).
+> - **Strict Axiom & Sanity Audit:** Verified in `.\scripts\test.ps1 -StrictNoSorry` (`logs/runs/test_20261207_132513.log` — crossing 2,000+ axiom reports; current head `logs/runs/test_20261208_222452.log`, **2,052 / 2,052** `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0` errors, `0` warnings).
 
 ---
 

@@ -5,7 +5,7 @@
 > - **Library Entry:** `#72` in [`HodgeConjecture.lean`](../HodgeConjecture.lean)
 > - **Sanity Test:** `TEST 86` in [`Tests/SanityTests.lean`](../Tests/SanityTests.lean)
 > - **Kernel Axiom Verification:** `2,401 / 2,401` theorems verified strictly under `[propext, Classical.choice, Quot.sound]` in [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean)
-> - **Verification Log:** [`logs/runs/test_20261225_224847.log`](../logs/runs/test_20261225_224847.log) (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings across all `9,026` library + test jobs, `230` Lean files scanned)
+> - **Verification Log:** `logs/runs/test_20261225_224847.log` (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings across all `9,026` library + test jobs, `230` Lean files scanned)
 
 ---
 
@@ -128,5 +128,5 @@ All statements below are kernel-verified in `phase146_x4_sixfold_141d_ku_a3_cose
 
 - **Lean 4 Module:** [`HodgeConjecture/Research/CaseIIQKA8G13824ThreeFoldFamilyAndObstructions.lean`](../HodgeConjecture/Research/CaseIIQKA8G13824ThreeFoldFamilyAndObstructions.lean) (`1,028` LOC, `6` public theorems, `23s` compile)
 - **Wired In:** `HodgeConjecture.lean` (`#72`), `Tests/SanityTests.lean` (`TEST 86`), `Tests/AxiomCheck.lean` (`2,401 / 2,401` `[propext, Classical.choice, Quot.sound]`)
-- **Full Suite Log:** [`logs/runs/test_20261225_224847.log`](../logs/runs/test_20261225_224847.log) (`EXIT 0`, `9,026` Lake jobs, `0` warnings, `0 sorry`, `2,401 / 2,401` standard axioms)
+- **Full Suite Log:** `logs/runs/test_20261225_224847.log` (`EXIT 0`, `9,026` Lake jobs, `0` warnings, `0 sorry`, `2,401 / 2,401` standard axioms)
 - **Primary Literature Integrated:** S. Floccari (*Geom. Topol.* 30(3) 2026, `arXiv:2501.02315`), S. Floccari & L. Fu (`arXiv:2607.07528`), E. Markman (`arXiv:2509.23079`, v2 Nov 2026), M. Varesco (*Michigan Math. J.* 75, 2025, `arXiv:2203.09778`), A. M. Cohen (*J. Algebra* 64, 1980), C. Schoen (1988/1998).

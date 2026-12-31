@@ -5,7 +5,7 @@
 > - **Library Entry:** `#71` in [`HodgeConjecture.lean`](../HodgeConjecture.lean)
 > - **Sanity Test:** `TEST 85` in [`Tests/SanityTests.lean`](../Tests/SanityTests.lean)
 > - **Kernel Axiom Verification:** `2,395 / 2,395` theorems verified strictly under `[propext, Classical.choice, Quot.sound]` in [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean)
-> - **Verification Log:** [`logs/runs/test_20261225_185134.log`](../logs/runs/test_20261225_185134.log) (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings across all `9,024` library + test jobs, `229` Lean files scanned)
+> - **Verification Log:** `logs/runs/test_20261225_185134.log` (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings across all `9,024` library + test jobs, `229` Lean files scanned)
 
 ---
 
@@ -140,6 +140,6 @@ The smooth quartic sixfold $X_4^6 \subset \mathbb{P}^7$ ($\dim\mathcal{M} = \bin
 ## 7. Verification Record & References
 
 - **Full Suite Command:** `.\scripts\test.ps1 -StrictNoSorry` & `.\scripts\audit_sorries.ps1`
-- **Log Artifact:** [`logs/runs/test_20261225_185134.log`](../logs/runs/test_20261225_185134.log)
+- **Log Artifact:** `logs/runs/test_20261225_185134.log`
 - **Results:** Exit code `0`, `9,024` Lake jobs, `229` Lean files scanned, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0` warnings across the entire suite, `2,395 / 2,395` theorems strictly verified under `[propext, Classical.choice, Quot.sound]`.
 - **2025–2026 Hypersurface Literature Integrated:** KKPY (`arXiv:2508.05105`), B. E. Diamond (`arXiv:2603.29157`), Lehmann–Sibilla (`arXiv:2605.01641`), Jumagulov (`arXiv:2608.18134`), Lin–Zhang (`arXiv:2609.03784`), Brosnan (`arXiv:2609.14169`), Guéré (`arXiv:2610.40811`), alongside Campana (1992), Kollár–Miyaoka–Mori (1992), Bloch–Srinivas (1983), and BDPP (2013).

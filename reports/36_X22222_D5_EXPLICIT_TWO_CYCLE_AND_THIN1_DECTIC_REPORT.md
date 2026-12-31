@@ -82,5 +82,5 @@ The monodromy parity wall identified in Report 35 (single-bidegree $\mathbb{Q}(t
 
 ## 4. Kernel Verification Gate (TEST 70)
 
-- **Full Verification Log:** [`../logs/runs/test_20261221_122954.log`](../logs/runs/test_20261221_122954.log)
+- **Full Verification Log:** `logs/runs/test_20261221_122954.log`
 - **Result:** `EXIT 0`, `8,984` Lake jobs, `214` Lean files, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `22s` single-module build (`700` LOC), `2,299 / 2,299` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

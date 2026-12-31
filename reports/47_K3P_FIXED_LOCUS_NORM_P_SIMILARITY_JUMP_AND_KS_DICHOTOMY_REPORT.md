@@ -5,7 +5,7 @@
 > - **Library Entry:** `#67` in [`HodgeConjecture.lean`](../HodgeConjecture.lean)
 > - **Sanity Test:** `TEST 81` in [`Tests/SanityTests.lean`](../Tests/SanityTests.lean)
 > - **Kernel Axiom Verification:** `2,370 / 2,370` theorems verified strictly under `[propext, Classical.choice, Quot.sound]` in [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean)
-> - **Verification Log:** [`logs/runs/test_20261223_192837.log`](../logs/runs/test_20261223_192837.log) (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings)
+> - **Verification Log:** `logs/runs/test_20261223_192837.log` (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings)
 
 ---
 
@@ -93,4 +93,4 @@ Theorem `phase141_rm_a6_unbalanced_sec4_universal_trace_and_b1_identity` proves 
 - **Command:** `.\scripts\test.ps1 -StrictNoSorry`
 - **Build & Audit:** `8,997` library jobs + test suite (`TEST 81`) passed with exit code `0`, `0` warnings, `0 sorry`, `0 admit`, `0` custom axioms, `0 native_decide`.
 - **Axiom Count:** `2,370 / 2,370` verified theorem axiom reports strictly in `[propext, Classical.choice, Quot.sound]`.
-- **Raw Log:** [`logs/runs/test_20261223_192837.log`](../logs/runs/test_20261223_192837.log)
+- **Raw Log:** `logs/runs/test_20261223_192837.log`

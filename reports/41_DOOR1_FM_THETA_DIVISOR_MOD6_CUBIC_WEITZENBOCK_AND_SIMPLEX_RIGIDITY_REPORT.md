@@ -2,7 +2,7 @@
 
 **Phase:** 131 (Deep Core Brainstorm + Door 1A Fourier–Mukai Dimension Drop to $D \in |k\Theta| \subset \widehat{A}_5$, Door 1B Non-Symmetric Rank-5/6 $\mathbb{P}^5$ Beilinson Monads, Door 1C Direct Global HYM Cubic Weitzenböck & Exact Zero-HKR Markman Obstruction)  
 **Lean 4 Closure Module:** [`HodgeConjecture/Research/MarkmanHKRCubicWeitzenbockThetaDivisorAndSimplexRigidity.lean`](../HodgeConjecture/Research/MarkmanHKRCubicWeitzenbockThetaDivisorAndSimplexRigidity.lean) (`1,018` LOC)  
-**Verification Status:** Lean 4 + Mathlib4 (`0 sorry`, `0 admit`, `0` custom `axiom`, `0` new `structure`, `0 opaque`, `0 native_decide`, `0` warnings; `TEST 75/75`, `219` Lean files, `2,331 / 2,331` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`; log: [`logs/runs/test_20261222_011439.log`](../logs/runs/test_20261222_011439.log)).
+**Verification Status:** Lean 4 + Mathlib4 (`0 sorry`, `0 admit`, `0` custom `axiom`, `0` new `structure`, `0 opaque`, `0 native_decide`, `0` warnings; `TEST 75/75`, `219` Lean files, `2,331 / 2,331` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`; log: `logs/runs/test_20261222_011439.log`).
 
 ---
 

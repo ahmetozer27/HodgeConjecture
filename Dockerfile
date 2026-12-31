@@ -27,9 +27,12 @@ WORKDIR /workspace
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
+COPY README.md AUDIT_REPORT.md CONTRIBUTING.md SECURITY.md CITATION.cff LICENSE NOTICE ./
 COPY HodgeConjecture.lean Tests.lean lean-toolchain lakefile.toml lake-manifest.json Makefile ./
 COPY HodgeConjecture ./HodgeConjecture
 COPY Tests ./Tests
+COPY assets ./assets
+COPY docs ./docs
 COPY reports ./reports
 COPY scripts ./scripts
 
@@ -63,9 +66,12 @@ RUN curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init
     && lean --version \
     && lake --version
 
+COPY README.md AUDIT_REPORT.md CONTRIBUTING.md SECURITY.md CITATION.cff LICENSE NOTICE ./
 COPY lakefile.toml lake-manifest.json HodgeConjecture.lean Tests.lean Makefile requirements.txt ./
 COPY HodgeConjecture ./HodgeConjecture
 COPY Tests ./Tests
+COPY assets ./assets
+COPY docs ./docs
 COPY reports ./reports
 COPY scripts ./scripts
 

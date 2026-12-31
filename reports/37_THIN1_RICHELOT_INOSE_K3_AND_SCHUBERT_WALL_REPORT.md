@@ -82,5 +82,5 @@ Phase 127 established a crucial diagnostic law for finite-field multisection hun
 
 ## Reproducibility & Formal Verification Log
 
-- **Lean 4 Full Test Gate:** `.\scripts\test.ps1 -StrictNoSorry` — **`EXIT 0`**, `TEST 71/71`, `215` Lean files, `8,986` Lake jobs, `0` warnings, `0 sorry`, `0` custom axioms, `0 opaque`, `2,305 / 2,305` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` (log: [`../logs/runs/test_20261221_133424.log`](../logs/runs/test_20261221_133424.log)).
-- **Negative Walls Logged:** [`../logs/dead_ends.md`](../logs/dead_ends.md) (`127-W1..W3`).
+- **Lean 4 Full Test Gate:** `.\scripts\test.ps1 -StrictNoSorry` — **`EXIT 0`**, `TEST 71/71`, `215` Lean files, `8,986` Lake jobs, `0` warnings, `0 sorry`, `0` custom axioms, `0 opaque`, `2,305 / 2,305` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` (log: `logs/runs/test_20261221_133424.log`).
+- **Negative Walls Logged:** `logs/dead_ends.md` (`127-W1..W3`).

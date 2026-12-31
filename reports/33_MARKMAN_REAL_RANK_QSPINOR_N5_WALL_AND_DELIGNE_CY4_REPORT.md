@@ -60,5 +60,5 @@ This report closes two major strategic lines via zero-float exact algebra, 65–
 
 ## 4. Kernel Verification Gate (TEST 67)
 
-- **Full Verification Log:** [`../logs/runs/test_20261221_013210.log`](../logs/runs/test_20261221_013210.log)
+- **Full Verification Log:** `logs/runs/test_20261221_013210.log`
 - **Result:** `EXIT 0`, `8,978` Lake jobs, `211` Lean files, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `13s` module build (`594` LOC), `2,281 / 2,281` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` (`phase123_q5a_secret_conic_bundle_and_q5c_shioda_join_closure` uses strictly `[propext, Quot.sound]`).

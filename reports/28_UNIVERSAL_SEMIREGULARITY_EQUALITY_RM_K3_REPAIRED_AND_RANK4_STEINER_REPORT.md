@@ -3,7 +3,7 @@
 - **Lean 4 Module:** [`HodgeConjecture/Research/UniversalSemiregularityEqualityRMK3RepairedWindowsAndRank4SteinerClosure.lean`](../HodgeConjecture/Research/UniversalSemiregularityEqualityRMK3RepairedWindowsAndRank4SteinerClosure.lean)
 - **Root Import:** [`HodgeConjecture.lean`](../HodgeConjecture.lean) (§48)
 - **Test Gate:** [`Tests/SanityTests.lean`](../Tests/SanityTests.lean) (`TEST 62`), [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean) (`+7` public theorems)
-- **Protocol Compliance:** **`0` new `structure`**, **`0` `sorry` / `admit` / custom `axiom` / `opaque` / `native_decide`**, **`0` No-Go walls in Lean code** (all Phase 102 obstructions `102B-W1..W4` and `102A-W1..W3` are archived strictly in [`../logs/dead_ends.md`](../logs/dead_ends.md)).
+- **Protocol Compliance:** **`0` new `structure`**, **`0` `sorry` / `admit` / custom `axiom` / `opaque` / `native_decide`**, **`0` No-Go walls in Lean code** (all Phase 102 obstructions `102B-W1..W4` and `102A-W1..W3` are archived strictly in `logs/dead_ends.md`).
 
 ---
 
@@ -40,4 +40,4 @@
 - **Status:** **PASSED (`EXIT 0`, `0` warnings across the entire 206-file Lean 4 library & test suite).**
 - **Module Compile Time:** `4.5s` (`UniversalSemiregularityEqualityRMK3RepairedWindowsAndRank4SteinerClosure.lean`, `306` LOC, `7` public theorems, `0` new `structure`, `0` `sorry`, `0` `native_decide`).
 - **Full Suite:** `TEST 62 / 62` (`Tests/SanityTests.lean`), `2,241 / 2,241` kernel `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
-- **Verification Log:** [`logs/runs/test_20261216_214156.log`](../logs/runs/test_20261216_214156.log).
+- **Verification Log:** `logs/runs/test_20261216_214156.log`.

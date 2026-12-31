@@ -3,7 +3,7 @@
 - **Lean 4 Module:** [`HodgeConjecture/Research/UniversalDT4MatrixFactorizationRMK3AndDworkMirrorMonodromyClosure.lean`](../HodgeConjecture/Research/UniversalDT4MatrixFactorizationRMK3AndDworkMirrorMonodromyClosure.lean)
 - **Root Import:** [`HodgeConjecture.lean`](../HodgeConjecture.lean) (§47)
 - **Test Gate:** [`Tests/SanityTests.lean`](../Tests/SanityTests.lean) (`TEST 61`), [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean) (`+7` public theorems)
-- **Protocol Compliance:** **`0` new `structure`**, **`0` `sorry` / `admit` / custom `axiom` / `opaque` / `native_decide`**, **`0` No-Go walls in Lean code** (all eliminated Phase 101 obstructions `101A-W1..W4` and `101B-W1..W4` are archived strictly in [`../logs/dead_ends.md`](../logs/dead_ends.md)).
+- **Protocol Compliance:** **`0` new `structure`**, **`0` `sorry` / `admit` / custom `axiom` / `opaque` / `native_decide`**, **`0` No-Go walls in Lean code** (all eliminated Phase 101 obstructions `101A-W1..W4` and `101B-W1..W4` are archived strictly in `logs/dead_ends.md`).
 
 ---
 
@@ -43,4 +43,4 @@
 
 - **Command:** `.\scripts\test.ps1 -StrictNoSorry`
 - **Result:** `EXIT 0` — `=== ALL TESTS & KERNEL CHECKS PASSED ===` (`8,957 / 8,966` jobs, `13s` module compile, `TEST 61 / 61`, `2,234 / 2,234` verified `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0` warnings across the entire suite, `0` new `structure`, `0` `sorry` / `admit` / `axiom` / `opaque` / `native_decide`).
-- **Log:** [`../logs/runs/test_20261216_204022.log`](../logs/runs/test_20261216_204022.log)
+- **Log:** `logs/runs/test_20261216_204022.log`

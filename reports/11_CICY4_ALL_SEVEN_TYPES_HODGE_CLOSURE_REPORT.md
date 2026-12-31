@@ -2,7 +2,7 @@
 
 **Status:** Machine-Verified in Lean 4 + Mathlib4 (`0 sorry`, `0 admit`, `0` custom `axiom`, `0` new `structure`, `0 native_decide`, `0` warnings)  
 **Lean Module:** [`HodgeConjecture/Research/CICY4AllSevenTypesFanoAndSaturationClosure.lean`](../HodgeConjecture/Research/CICY4AllSevenTypesFanoAndSaturationClosure.lean) (`826` LOC, `11` positive public theorems)  
-**Verification Log:** [`logs/runs/test_20261209_124508.log`](../logs/runs/test_20261209_124508.log) — `2,090 / 2,090` verified axiom reports (`[propext, Classical.choice, Quot.sound]` only), `TEST 45` passing (`EXIT 0`)  
+**Verification Log:** `logs/runs/test_20261209_124508.log` — `2,090 / 2,090` verified axiom reports (`[propext, Classical.choice, Quot.sound]` only), `TEST 45` passing (`EXIT 0`)  
 **Phase:** Phase 70-A (Smooth Fano Reflection Quotients, 16-K3 Spectral Lattice, Order-7 Fuchs / $\mathrm{O}(7)$ Monodromy, & $F^1$-Saturation Across All 7 CICY4 Deformation Types)
 
 ---
@@ -24,7 +24,7 @@ There are exactly **7** smooth Calabi–Yau 4-fold complete intersection (CICY4)
 | **6** | $X_{(2,2,2,3)} \subset \mathbb{P}^8$ | `(1,183,779,183,1)` | $G(3,3,2)\times\mathbb{Z}_2^5$ | **19D** (codim 164) | 8 Fano (`733/779 = 94.09%`) | `(1,19,46,19,1)` (dim 86) | 0 | **85 / 85** on $F^1$ (ord $\le 3$, 6,930 syz=0) | **100% very general fiber** ($F^1$-Saturation!) |
 | **7** | $X_{(2,2,2,2,2)} \subset \mathbb{P}^9$ | `(1,151,651,151,1)` | $\mathbb{Z}_2^{10}$ | **16D** (codim 135) | 10 Fano (`615/651 = 94.47%`) | `(1,16,36,16,1)` (dim 70) | 0 | **70 / 70** (Aomoto–OS, ord $\le 4$) | **100% very general fiber** |
 
-> **Epistemic Transparency:** On $X_{(6)}$ (`G(6,1,4)`, 3D; `G(6,1,3)` + K3-join, 19D), rational HC holds unconditionally for **every smooth fiber**. On the 6 non-sextic CICY4 types, smooth Fano quotients (+ $Z_{\mathrm{alt}}$ on 7D $X_{(2,2,4)}$) hold unconditionally for **every smooth fiber** (`94.09%–99.70%`), and cyclic/$F^1$-saturation closes **100.00% unconditionally for very general fibers** (outside a countable union of Noether–Lefschetz loci). All Phase 69-B/70-A No-Go walls (pure Tier-1 `h^{2,2}=0` impossibility on non-sextics, `X_{(2^5)}` age-$<1$ No-Go, $r\ge 2$ Shioda K3-join obstruction) are archived strictly in [`logs/dead_ends.md`](../logs/dead_ends.md).
+> **Epistemic Transparency:** On $X_{(6)}$ (`G(6,1,4)`, 3D; `G(6,1,3)` + K3-join, 19D), rational HC holds unconditionally for **every smooth fiber**. On the 6 non-sextic CICY4 types, smooth Fano quotients (+ $Z_{\mathrm{alt}}$ on 7D $X_{(2,2,4)}$) hold unconditionally for **every smooth fiber** (`94.09%–99.70%`), and cyclic/$F^1$-saturation closes **100.00% unconditionally for very general fibers** (outside a countable union of Noether–Lefschetz loci). All Phase 69-B/70-A No-Go walls (pure Tier-1 `h^{2,2}=0` impossibility on non-sextics, `X_{(2^5)}` age-$<1$ No-Go, $r\ge 2$ Shioda K3-join obstruction) are archived strictly in `logs/dead_ends.md`.
 
 ---
 

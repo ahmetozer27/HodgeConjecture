@@ -281,6 +281,21 @@ def run_source_and_hygiene_audit(strict_no_sorry=True):
         + sorted((ROOT / "reports").glob("*.md"))
         + sorted((ROOT / "scripts/verification").rglob("README.md"))
     )
+    # If inside a git repo, also require relative links to resolve to git-tracked files/dirs
+    # so gitignored local files (e.g. logs/) can never mask broken links on GitHub or fresh clones.
+    tracked_paths = None
+    if (ROOT / ".git").exists() and shutil.which("git"):
+        r_git = subprocess.run(["git", "-C", str(ROOT), "ls-files"], text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        if r_git.returncode == 0 and r_git.stdout.strip():
+            tracked_paths = set()
+            for rel_t in r_git.stdout.splitlines():
+                tp = (ROOT / rel_t).resolve()
+                tracked_paths.add(tp)
+                for par in tp.parents:
+                    if par == ROOT.parent:
+                        break
+                    tracked_paths.add(par)
+
     leaks = []
     bad_links = []
     total_links = 0
@@ -307,7 +322,7 @@ def run_source_and_hygiene_audit(strict_no_sorry=True):
                 continue
             total_links += 1
             dest = (md.parent / target_part).resolve()
-            if not dest.exists():
+            if not dest.exists() or (tracked_paths is not None and dest not in tracked_paths):
                 bad_links.append(f"{md.relative_to(ROOT)} -> {href}")
 
     # Validate XML well-formedness of any SVG assets

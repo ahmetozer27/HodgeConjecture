@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-22
 - **Lean 4 Module:** [`HodgeConjecture/Research/BidirectionalExt1KahlerBianchiHRClosedBoxKuranishiDelta3WeilAndCICY4.lean`](../HodgeConjecture/Research/BidirectionalExt1KahlerBianchiHRClosedBoxKuranishiDelta3WeilAndCICY4.lean)
-- **Test & Axiom Verification:** `.\scripts\test.ps1 -StrictNoSorry` → **`EXIT 0`**, **`0` warnings**, **`0 sorry`**, **`2,345 / 2,345` theorems** strictly `[propext, Classical.choice, Quot.sound]` ([`test_20261222_121201.log`](../logs/runs/test_20261222_121201.log)), `TEST 77` (`Tests/SanityTests.lean`).
+- **Test & Axiom Verification:** `.\scripts\test.ps1 -StrictNoSorry` → **`EXIT 0`**, **`0` warnings**, **`0 sorry`**, **`2,345 / 2,345` theorems** strictly `[propext, Classical.choice, Quot.sound]` (`logs/runs/test_20261222_121201.log`), `TEST 77` (`Tests/SanityTests.lean`).
 
 ---
 

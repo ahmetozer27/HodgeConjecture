@@ -2,6 +2,8 @@ cff-version: 1.2.0
 title: "HodgeConjecture: A Machine-Checked Lean 4 Formalization and Research Suite for the Clay Millennium Hodge Conjecture"
 message: "If you use this Lean 4 formalization, verification suite, or technical reports in your work, please cite it using the metadata below."
 type: software
+version: "1.0.0"
+date-released: "2026-12-31"
 authors:
   - family-names: "Özer"
     given-names: "Ahmet"

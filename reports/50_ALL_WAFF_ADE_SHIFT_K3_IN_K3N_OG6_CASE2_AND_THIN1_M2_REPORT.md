@@ -5,7 +5,7 @@
 > - **Library Entry:** `#70` in [`HodgeConjecture.lean`](../HodgeConjecture.lean)
 > - **Sanity Test:** `TEST 84` in [`Tests/SanityTests.lean`](../Tests/SanityTests.lean)
 > - **Kernel Axiom Verification:** `2,389 / 2,389` theorems verified strictly under `[propext, Classical.choice, Quot.sound]` in [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean)
-> - **Verification Log:** [`logs/runs/test_20261225_093319.log`](../logs/runs/test_20261225_093319.log) (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings across all `9,022` library + test jobs)
+> - **Verification Log:** `logs/runs/test_20261225_093319.log` (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings across all `9,022` library + test jobs)
 
 ---
 
@@ -117,4 +117,4 @@ Starting from Report 37's rational Richelot $(2,2)$-isogeny model $\widehat{C}_2
 - **Command:** `.\scripts\test.ps1 -StrictNoSorry` & `.\scripts\audit_sorries.ps1`
 - **Build & Audit:** `9,013` library jobs + full `Tests` suite (`9,022` total jobs, `TEST 84`, `228` Lean source files scanned) passed with exit code `0`, **`0` warnings across the entire library and test suite**, `0 sorry`, `0 admit`, `0` custom axioms, `0 opaque`, `0 native_decide`.
 - **Axiom Count:** `2,389 / 2,389` verified theorem axiom reports strictly in `[propext, Classical.choice, Quot.sound]`.
-- **Raw Log:** [`logs/runs/test_20261225_093319.log`](../logs/runs/test_20261225_093319.log)
+- **Raw Log:** `logs/runs/test_20261225_093319.log`

@@ -58,7 +58,7 @@ This report formalizes the 100%-positive breakthroughs of **Phase 73-A**, advanc
   - Deligne Fixed Part Theorem & Baldi–Klingler–Ullmo (*Invent. Math.* 2024) atypicality finiteness theorem;
   - Macaulay–Carlson–Green duality + Phase 73-A's double-prime (`p = 10007, 10^9+7`) $R^F_{25} = 0$ smoothness & $\dim \mathcal{K}_{\mathrm{fix}} = r$ computations for the 24 sextic NL families.
 - **Negative / Dead-End Results (excluded from Lean per Phase 57 Constitution):**
-  All Phase 73-A obstructions (pure Mechanism A+ on the 5 non-$X_{(2,5)}$ product CY4 hypersurfaces and the dual Plücker/equidistribution wall on all 7 smooth Grassmannian CY4 complete intersections) remain strictly in [`../logs/dead_ends.md`](../logs/dead_ends.md).
+  All Phase 73-A obstructions (pure Mechanism A+ on the 5 non-$X_{(2,5)}$ product CY4 hypersurfaces and the dual Plücker/equidistribution wall on all 7 smooth Grassmannian CY4 complete intersections) remain strictly in `logs/dead_ends.md`.
 
 ---
 

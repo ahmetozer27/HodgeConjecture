@@ -102,7 +102,7 @@
 
 ## 6. Master Index of CLOSED Core Attack Walls (Phases 57–149 — DO NOT RE-PROPOSE!)
 
-Full technical details live in [`logs/dead_ends.md`](../logs/dead_ends.md). Never waste tokens re-opening any of the following closed walls unless a genuinely new mathematical bypass is proved first:
+Full technical details live in `logs/dead_ends.md`. Never waste tokens re-opening any of the following closed walls unless a genuinely new mathematical bypass is proved first:
 
 | Closed Wall ID | Target | Exact Proven Obstruction | Reference |
 | :--- | :--- | :--- | :--- |

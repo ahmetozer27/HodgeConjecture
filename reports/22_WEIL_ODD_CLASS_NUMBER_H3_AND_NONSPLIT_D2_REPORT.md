@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-15
 - **Lean 4 Module:** [`HodgeConjecture/Research/WeilFourAndSixfoldOddClassNumberH3AndNonSplitD2Closure.lean`](../HodgeConjecture/Research/WeilFourAndSixfoldOddClassNumberH3AndNonSplitD2Closure.lean) (`2,229` LOC, `12` public theorems, `0` new `structure`, `0` warnings, `53s` compile)
-- **Verification Checkpoint:** [`../logs/runs/test_20261215_214528.log`](../logs/runs/test_20261215_214528.log) (`.\scripts\test.ps1 -StrictNoSorry` **`EXIT 0`**, `8,947` library / `8,956` full Lake jobs, `TEST 56 / 56`, `2,187` kernel `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0` custom axioms, `0 native_decide`)
+- **Verification Checkpoint:** `logs/runs/test_20261215_214528.log` (`.\scripts\test.ps1 -StrictNoSorry` **`EXIT 0`**, `8,947` library / `8,956` full Lake jobs, `TEST 56 / 56`, `2,187` kernel `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0` custom axioms, `0 native_decide`)
 - **Research Phase:** Phase 94-ParkedD (Zero-Float 6/6 Red-Team Pre-Audit, Independent Disk Re-Verification & Lean 4 Formalization)
 
 ---
@@ -46,4 +46,4 @@ Plus foundational theorems `not_isQuadNorm_d2_of_v5_odd` (unconditional `mod 5` 
 
 - **Kernel-verified inside Lean 4 (`0 sorry`, `[propext, Classical.choice, Quot.sound]`):** All 9 exact PLU Hermitian congruences $P H_{\mathrm{par}} P^\dagger = \mathrm{diag}$, all 9 signatures $(m, m)$, all 8 pure-integer $\mathrm{Nm}(K^\times)$ splitting witnesses, the unconditional `mod 5` Fermat-descent non-norm theorem on `D = 2`, all commuting Schmid nilpotents ($N_i^2 = 0, [N_i, N_j] = 0, N_i^\dagger H + H N_i = 0$) & explicit nonzero minors, the boundary hyperbolic monodromy ($\mathrm{tr} = -4, \det = 1$) on `D = 2`, all 9 Riemann–Hurwitz 100%-étale Schoen identities, and all 9 char-0 `15/15` or `35/35` Kronecker-GMP (`B = 2^{24}, p = 101`) Lie ranks.
 - **External classical algebraic-geometry theorems:** Deligne–Mostow / Shimura–Eichler parabolic cohomology realization of the $G$-cover Prym families, Schoen's (1988) zero-sheaf cyclic-quotient cycle-product theorem (applied to the 100%-étale cyclic subgroups $C_r$ with $V^{C_r} = 0$), and Mumford–Tate / Hodge-genericity from full $\mathfrak{su}(m,m)$ monodromy + Schmid/hyperbolic period rank.
-- **Eliminated candidates:** All 10 eliminated Weil candidates from Phase 94-ParkedD (`D = 14, 21, 35, 51`, `D = 17, 31, 43` at `N = 5`, `M₄₀`, `M₂₀`, `PSL₂(11)` non-split, `2.A₇`) are documented strictly in [`../logs/dead_ends.md`](../logs/dead_ends.md) (zero Lean code).
+- **Eliminated candidates:** All 10 eliminated Weil candidates from Phase 94-ParkedD (`D = 14, 21, 35, 51`, `D = 17, 31, 43` at `N = 5`, `M₄₀`, `M₂₀`, `PSL₂(11)` non-split, `2.A₇`) are documented strictly in `logs/dead_ends.md` (zero Lean code).

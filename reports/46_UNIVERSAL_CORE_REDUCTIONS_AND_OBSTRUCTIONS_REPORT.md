@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-23  
 **Lean 4 Module:** [`HodgeConjecture/Research/UniversalCoreReductionsAndObstructionsClosure.lean`](../HodgeConjecture/Research/UniversalCoreReductionsAndObstructionsClosure.lean) (`1,078` LOC, `7` public theorems, `0` new `structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings)  
-**Verification Gate:** `.\scripts\test.ps1 -StrictNoSorry` — **PASSED** (`exit 0`, `8,995` library jobs, `TEST 80/80`, **`2,364 / 2,364`** verified `#print axioms` reports strictly within `[propext, Classical.choice, Quot.sound]`, log: [`logs/runs/test_20261223_145332.log`](../logs/runs/test_20261223_145332.log))
+**Verification Gate:** `.\scripts\test.ps1 -StrictNoSorry` — **PASSED** (`exit 0`, `8,995` library jobs, `TEST 80/80`, **`2,364 / 2,364`** verified `#print axioms` reports strictly within `[propext, Classical.choice, Quot.sound]`, log: `logs/runs/test_20261223_145332.log`)
 
 ---
 
@@ -85,4 +85,4 @@ Verified theorem axiom reports: 2364
 
 - **Library Build:** `8,995` jobs, `8.2s` standalone module compile, `0` warnings.
 - **Sorry / Custom Axiom Audit (`audit_sorries.ps1`):** `0 sorry`, `0 admit`, `0` custom `axiom`, `0 native_decide`.
-- **Full Run Log:** [`logs/runs/test_20261223_145332.log`](../logs/runs/test_20261223_145332.log).
+- **Full Run Log:** `logs/runs/test_20261223_145332.log`.

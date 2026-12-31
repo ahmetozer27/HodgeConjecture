@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-14
 - **Lean 4 Module:** [`HodgeConjecture/Research/WeilSixfoldElevenFieldsAndTwistedScalarRestrictionClosure.lean`](../HodgeConjecture/Research/WeilSixfoldElevenFieldsAndTwistedScalarRestrictionClosure.lean) (`1,453` LOC, `7` public theorems, `0` new `structure`, `0` warnings, `18s` compile)
-- **Verification Checkpoint:** [`../logs/runs/test_20261214_112713.log`](../logs/runs/test_20261214_112713.log) (`.\scripts\test.ps1 -StrictNoSorry` **`EXIT 0`**, `8,942` Lake jobs, `TEST 49`, `2,124 + 5 = 2,129` kernel `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0` custom axioms, `0 native_decide`)
+- **Verification Checkpoint:** `logs/runs/test_20261214_112713.log` (`.\scripts\test.ps1 -StrictNoSorry` **`EXIT 0`**, `8,942` Lake jobs, `TEST 49`, `2,124 + 5 = 2,129` kernel `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0` custom axioms, `0 native_decide`)
 - **Research Phase:** Phase 73-B (Zero-Sheaf Weil Sixfold >8-Field Barrier Breakthrough)
 
 ---

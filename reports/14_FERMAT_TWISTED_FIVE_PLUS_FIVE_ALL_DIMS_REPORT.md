@@ -2,8 +2,8 @@
 
 - **Date:** 2026-12-13 (Phase 73-C Positive Breakthrough Closure)
 - **Lean 4 Formalization:** [`HodgeConjecture/Research/FermatTwistedFivePlusFiveAllDimsClosure.lean`](../HodgeConjecture/Research/FermatTwistedFivePlusFiveAllDimsClosure.lean) (`5,622` LOC, `33` theorems/lemmas, `10` public theorems, `0` new `structure`, `0 sorry`, `0 admit`, `0` custom `axiom`, `0 opaque`, `0 native_decide`, `0` warnings, `97s` compile)
-- **Strict Verification Log:** [`logs/runs/test_20261213_232048.log`](../logs/runs/test_20261213_232048.log) (`.\scripts\test.ps1 -StrictNoSorry`, `EXIT 0`, **`2,117 + 5 = 2,122`** kernel `#print axioms`, `TEST 48`, `8,940` Lake jobs, `192` `.lean` files, `403,412` LOC, `6,995` theorems/lemmas, strictly `[propext, Classical.choice, Quot.sound]`)
-- **Policy Compliance:** Zero dead-end / No-Go theorems in Lean 4 or this report (Phase 57 Constitution). All killed candidates ($h^{n,0} \ge 1$ persistence on $X_{110}^4, X_{114}^4, X_{168}^4$, RM K3 $m \ge 5$ spin-signature wall, Pfaffian cancellation wall, and Phase 75-A/B low-degree CY4 transfer walls) are logged strictly in [`logs/dead_ends.md`](../logs/dead_ends.md).
+- **Strict Verification Log:** `logs/runs/test_20261213_232048.log` (`.\scripts\test.ps1 -StrictNoSorry`, `EXIT 0`, **`2,117 + 5 = 2,122`** kernel `#print axioms`, `TEST 48`, `8,940` Lake jobs, `192` `.lean` files, `403,412` LOC, `6,995` theorems/lemmas, strictly `[propext, Classical.choice, Quot.sound]`)
+- **Policy Compliance:** Zero dead-end / No-Go theorems in Lean 4 or this report (Phase 57 Constitution). All killed candidates ($h^{n,0} \ge 1$ persistence on $X_{110}^4, X_{114}^4, X_{168}^4$, RM K3 $m \ge 5$ spin-signature wall, Pfaffian cancellation wall, and Phase 75-A/B low-degree CY4 transfer walls) are logged strictly in `logs/dead_ends.md`.
 
 ---
 

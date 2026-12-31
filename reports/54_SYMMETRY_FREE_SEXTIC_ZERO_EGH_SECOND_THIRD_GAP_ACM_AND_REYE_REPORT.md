@@ -6,7 +6,7 @@
 > - **Library Entry:** `#74` in [`HodgeConjecture.lean`](../HodgeConjecture.lean)
 > - **Sanity Tests:** `TEST 89` (full master synthesis of Theorems 1–6 + the new `Tests.SolutionHarness` monodromy no-go gate) & `TEST 89b` (concrete non-vacuous execution witnesses: 2D irreducible 90-degree rotation on $\mathbb{Q}^2$ and sharp truncation boundary $h = v\nu = 4$ of Lemma 7.4 at $p = 3, \nu = 2, v = 2$) in [`Tests/SanityTests.lean`](../Tests/SanityTests.lean)
 > - **Kernel Axiom Verification:** `2,428 / 2,428` theorems (`+9`: `7` Phase 148 main theorems + `monodromy_irreducible_invariant_map_eq_zero` + `Tests.SolutionHarness.monodromy_invariant_clayObstruction_vanishes_on_irreducible_primitive`) verified strictly under `[propext, Classical.choice, Quot.sound]` in [`Tests/AxiomCheck.lean`](../Tests/AxiomCheck.lean)
-> - **Verification Log:** [`logs/runs/test_20261226_162438.log`](../logs/runs/test_20261226_162438.log) (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings across `9,021` library + `9,030` test jobs)
+> - **Verification Log:** `logs/runs/test_20261226_162438.log` (`.\scripts\test.ps1 -StrictNoSorry`, exit code `0`, `0` warnings across `9,021` library + `9,030` test jobs)
 
 ---
 
@@ -123,4 +123,4 @@ On $F_{\mathrm{fake}, 0}^{(d)} = (x_0^d + x_0 x_4^{d-1}) + (x_1^d + x_1 x_5^{d-1
 - **Build Jobs:** `9,021` (main library) + `9,030` (test suite), **`0` warnings** across all jobs
 - **Kernel Axiom Reports (`Tests/AxiomCheck.lean`):** **`2,428 / 2,428`** theorems verified strictly under `[propext, Classical.choice, Quot.sound]` (`0 sorryAx`, `0` custom `axiom`, `0 ofReduceBool`/`trustCompiler`)
 - **Hygiene:** `0 structure`, `0 sorry`, `0 admit`, `0 opaque`, `0 native_decide`, `0` EGH axiom, `0` non-import lines `> 100` UTF-8 characters across all 5 created/modified `.lean` files (`Phase148`: `1,714` LOC; `HodgeConjecture.lean`: `392` LOC; `Tests/SolutionHarness.lean`: `320` LOC; `Tests/SanityTests.lean`: `3,631` LOC; `Tests/AxiomCheck.lean`: `5,014` LOC)
-- **Full Verification Log:** [`logs/runs/test_20261226_162438.log`](../logs/runs/test_20261226_162438.log)
+- **Full Verification Log:** `logs/runs/test_20261226_162438.log`

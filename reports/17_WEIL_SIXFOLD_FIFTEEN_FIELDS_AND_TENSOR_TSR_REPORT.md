@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-14
 - **Lean 4 Module:** [`HodgeConjecture/Research/WeilSixfoldFifteenFieldsAndTensorTSRClosure.lean`](../HodgeConjecture/Research/WeilSixfoldFifteenFieldsAndTensorTSRClosure.lean) (`1,400` LOC, `12` thms/lemmas, `7` public theorems, `0` new `structure`, `0` warnings, `17s` compile)
-- **Verification Checkpoint:** [`../logs/runs/test_20261214_131638.log`](../logs/runs/test_20261214_131638.log) (`.\scripts\test.ps1 -StrictNoSorry` **`EXIT 0`**, `8,937` library / `8,946` full Lake jobs, `TEST 51`, `2,142 + 5 = 2,147` kernel `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0` custom axioms, `0 native_decide`)
+- **Verification Checkpoint:** `logs/runs/test_20261214_131638.log` (`.\scripts\test.ps1 -StrictNoSorry` **`EXIT 0`**, `8,937` library / `8,946` full Lake jobs, `TEST 51`, `2,142 + 5 = 2,147` kernel `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0` custom axioms, `0 native_decide`)
 - **Research Phase:** Phase 78-W (Zero-Sheaf Weil Sixfold 11-Field Barrier Breakthrough)
 
 ---
