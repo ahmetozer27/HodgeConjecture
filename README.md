@@ -12,18 +12,23 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25854285.svg)](https://doi.org/10.5281/zenodo.25854285)
 
 > **Scope & Epistemic Notice:** This repository is **not** a proof (nor a disproof) of the Clay
-> Mathematics Institute Millennium Prize Hodge Conjecture. It is a complete, machine-checked
+> Mathematics Institute Millennium Prize Hodge Conjecture. It combines a complete, machine-checked
 > **Lean 4 + Mathlib4** formalization of the **official zero-free-field Clay statement**
-> (`ClayMillenniumHodgeConjecture`) together with the full complex-analytic, Kähler harmonic,
-> Fourier–Sobolev elliptic Hodge, multiplicative de Rham–singular, rational Poincaré duality,
-> resolution-free local-cohomology Thom cycle-class, unconditional Hard Lefschetz & Hodge–Riemann
-> polarization, functorial Gysin pushforward, `DefectAlgebra`, and global Coniveau-1 /
-> Phantom-Hodge-Class duality infrastructure required to state and investigate it from first
-> principles—verified across **233 Lean 4 source files (451,839 lines of code, 7,641 proved
-> theorems and lemmas, 2,454 kernel `#print axioms` checks)** with **zero `sorry`**, **zero
-> custom axioms**, **zero `opaque` declarations**, and **zero local patches to Mathlib4**,
-> accompanied by **62 technical reports** and **7 cross-platform computational verification
-> suites** (macOS / Linux / Windows / Docker).
+> (`ClayMillenniumHodgeConjecture`) and its underlying geometry/analysis infrastructure (**233 Lean 4
+> files, 451,839 LOC, 7,641 proved theorems and lemmas, 2,454 kernel `#print axioms` checks,
+> 0 `sorry`, 0 custom axioms, 0 `opaque`, stock Mathlib4 `v4.37.0-rc1`**) with **62 technical
+> reports** and **7 cross-platform computational verification suites** (macOS / Linux / Windows /
+> Docker) documenting original mathematical and computational findings on the open fourfold core.
+
+### Highlights: Formalization & Original Research Findings at a Glance
+
+Beyond formalizing the official Clay statement, this repository establishes and independently verifies several concrete mathematical and computational results:
+
+- **Zero-Free-Field Lean 4 Infrastructure & Anti-Vacuity Gate:** Full first-principles construction of canonical complex analytification, global $C^\infty$ Kähler identities ($`\Delta_d = 2\Delta_{\bar{\partial}}`$), Fourier–Sobolev elliptic Hodge decomposition, multiplicative de Rham–singular cohomology, rational Poincaré duality, resolution-free Thom cycle-class map $`\mathrm{cl}_p`$, unconditional Hard Lefschetz & Hodge–Riemann polarization, Gysin pushforward, global Coniveau-1 / Phantom-Hodge-Class duality, unconditional proofs for all $`\mathbb{P}^N_{\mathbb{C}}`$, explicit Hodge non-collapse on the Fermat quartic K3 surface, $d \ge 4$ counterexample narrowing, and formalized Weil abelian 4/6-fold, hyperkähler, and Fano reductions ([Section 4](#4-formalized-mathematical-milestones--key-theorems), [`AUDIT_REPORT.md`](AUDIT_REPORT.md)).
+- **Isolated Maximal-Codimension Noether–Lefschetz Locus ($`c_{\mathrm{NL}} = 426`$):** Independently audited computer-assisted proof of an isolated, reduced maximal-codimension ($`c_{\mathrm{NL}} = 426`$, $`\ker = 0`$, $`\mathrm{Ob}_2 = 0`$) algebraic Noether–Lefschetz locus on smooth sextic fourfolds $`X_6^4 \subset \mathbb{P}^5`$ over $`\overline{\mathbb{Q}} \subset \mathbb{C}`$ ([Report 56](reports/56_ISOLATED_CODIMENSION_426_NOETHER_LEFSCHETZ_ON_SMOOTH_SEXTIC_FOURFOLDS_REPORT.md), [`scripts/verification/sextic_426/`](scripts/verification/sextic_426/README.md)).
+- **Unconditional $`G_{162}`$ Enriques Fibration & Elliptic-Surface Motive Theorem:** Proves every Hodge class in the 37-dimensional invariant subspace $`H^4(X_{t_1,t_2}^4, \mathbb{Q})^{\langle D_{27}, \tau \rangle}`$ (including the atypical curves $`C_{\mathrm{hidden}}`$, $`C_{18}`$, and `HIT#36`) lies in coniveau 1 and is algebraic for every smooth $`(t_1, t_2) \in \mathbb{C}^2`$, matching **14/14** Frobenius traces across $`p \in \{7, 13, 19, 31, 37, 43\}`$ ([Report 57](reports/57_G162_ATYPICAL_HODGE_CURVES_CHIDDEN_C18_AND_MECHANISM_C_REPORT.md), [Report 61](reports/61_G162_ENRIQUES_FIBRATION_MOTIVE_AND_UNIVERSAL_CORE_OBSTRUCTIONS_REPORT.md), [`scripts/verification/g162_enriques_motive_and_core_walls/`](scripts/verification/g162_enriques_motive_and_core_walls/README.md)).
+- **General-Type ($`\kappa = 4`$) Non-Shimura Weight-4 VHS Benchmarks ($`SO(4,6)`$ & $`SO(4,8)`$):** Two Reid–Tai canonical (`minAge = 1.0`) general-type fourfold quotients ($`X_8^4/H_{512}`$ and $`X_7^4/G_{882}`$) unconditionally immune to Enriques, K3, abelian, and rational surface fibrations by Viehweg–Kawamata $`C_{4,2}`$, with exact Mumford–Tate Lie algebras (`45/45` and `66/66`), Gershgorin-certified smooth loci, and exact Legendre $p$-adic Pochhammer walls ([Report 62](reports/62_GENERAL_TYPE_KAPPA4_SO46_SO48_BENCHMARKS_AND_POLE_ORDER_ONE_K1_THEOREM_REPORT.md), [`scripts/verification/kappa4_benchmarks_and_pole1_k1/`](scripts/verification/kappa4_benchmarks_and_pole1_k1/README.md)).
+- **All-Even-Degree Pole-Order-1 Flat $`K_1^{\mathrm{alg}}`$ Theorem & Core Obstruction Map:** Constructive non-vanishing proof of pole-order-1 flat $`A_{2k} \in \mathrm{SL}_{10}`$ with universal $5 \to 3$ pole drop across all even degrees $d = 2k$, alongside systematic positive and negative obstruction theorems on the symmetry-free fourfold core (arbitrary-$`(r,c_1,c_3,c_4)`$ mod-2 $`DT_4`$ parity vanishing, Double-Torus Liouville Wall K2, Minimum $\mathrm{Spin}$ Level 4, $p$-adic Ogus–de Rham / syntomic locks, and `24/24` beyond-Tannakian Gate N-II closures; [Reports 58–62](reports/README.md)).
 
 ---
 
