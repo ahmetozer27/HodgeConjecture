@@ -9,6 +9,7 @@
 ![Reports](https://img.shields.io/badge/technical%20reports-62-blueviolet)
 ![License](https://img.shields.io/badge/License-Apache--2.0-orange)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--0059--8071-A6CE39)](https://orcid.org/0009-0000-0059-8071)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25854285.svg)](https://doi.org/10.5281/zenodo.25854285)
 
 > **Scope & Epistemic Notice:** This repository is **not** a proof (nor a disproof) of the Clay
 > Mathematics Institute Millennium Prize Hodge Conjecture. It is a complete, machine-checked
@@ -405,6 +406,8 @@ button (backed by [`CITATION.cff`](CITATION.cff)) or cite it as:
   title        = {{HodgeConjecture: A Machine-Checked Lean 4 Formalization of the Clay Millennium Hodge Conjecture}},
   year         = {2027},
   version      = {1.0.0},
+  doi          = {10.5281/zenodo.25854285},
+  url          = {https://doi.org/10.5281/zenodo.25854285},
   license      = {Apache-2.0},
   note         = {Lean 4 (v4.37.0-rc1) and Mathlib4 formalization of the official zero-free-field Clay Millennium statement (ClayMillenniumHodgeConjecture), elliptic Hodge decomposition, rational Poincare duality, resolution-free Thom cycle-class map, unconditional Hard Lefschetz and Hodge-Riemann polarization, DefectAlgebra, and Coniveau-1 / Phantom-Hodge-Class duality; 233 files, 451,839 LOC, 7,641 theorems and lemmas, 2,454 kernel axiom checks, 62 technical reports, 7 verification suites, 0 sorry, 0 custom axioms}
 }
